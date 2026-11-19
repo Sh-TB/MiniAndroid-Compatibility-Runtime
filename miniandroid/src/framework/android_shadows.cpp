@@ -504,7 +504,14 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
             "removeIf", "getOrDefault", "forEach", "merge",
             "computeIfAbsent", "compute", "sort", "removeAll",
             "retainAll", "subList", "stream", "streamOf",
-            "remove", "containsKey", "size", "of", "filter", "collect", "toList"};
+            "remove", "containsKey", "size", "of", "filter", "collect",
+            "toList",
+            // ── S27-W5 instrument: the mutation/mint faces — the pz tap
+            // path (Board.placeTilesRandom) minted its source list EMPTY
+            // in every store; this receipt names every (class, method,
+            // recv) the CollectionShadow SEES so the unmodeled fill path
+            // is one-run visible.
+            "add", "addAll", "iterator", "get", "set", "<init>"};
         if (lawcef_on) {
             for (const char* f : lawcef_faces) {
                 if (m == f) {
@@ -7330,6 +7337,12 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                                           << " law)" << std::endl;
                             }
                             content_view_id_ = root_id;
+                            // ── S27-W3: record the APP inflate root under
+                            // its OWN identity — content_view_id_ is re-pointed
+                            // at the subdecor root by the appcompat F165 path,
+                            // and the mContentParent adoption (AOSP
+                            // contentParent.addView) consumes this field.
+                            u007_inflate_root_ = root_id;
                             // ── ADDITIONAL-AUDIT P0-1 (attach-before-measure)
                             // The inflater no longer measures (P0-1 law);
                             // record the first-traversal root — the engine's
@@ -9443,6 +9456,79 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         if (child != 0) remove_child(ctx.receiver_id, child);
         return CallResult::handled_void();
     }
+    // ── F-NEW-685 (W31): the ViewGroup INDEX-based removal family ──────
+    // The runtime had the object-identity removal arms (removeView /
+    // removeViewInLayout above) but NONE of the index arms AOSP apps
+    // drive teardown through: ListView/LinearLayout cleanup code calls
+    // removeViewAt(int) / removeViews(int,int) / removeViewsInLayout(
+    // int,int); every call fell through to the generic stub tail (silent
+    // no-op — the child stayed in mChildren and the app face kept the
+    // removed row). AOSP ViewGroup.java laws (the R-NEW-302 removal
+    // doctrine extended to the index family):
+    //   removeViewAt(int index): getChildAt(index) supplies the child —
+    //     an out-of-range index throws IndexOutOfBoundsException from
+    //     getChildAt's bounds check BEFORE any removal; a valid index
+    //     removes the child (mChildren compacts, child.mParent cleared)
+    //     and requestLayout() fires (the R-NEW-302 full-removal law —
+    //     remove_child() already sets it).
+    //   removeViews(int start, int count): the RANGE removal; the
+    //     out-of-layout form finishes with requestLayout().
+    //   removeViewsInLayout(int start, int count): the layout-pass form —
+    //     identical removal, NO requestLayout (AOSP removeViewInLayout
+    //     contract; the detachViewFromParent family below documents the
+    //     same in-pass rule — a layout request inside the pass it serves
+    //     is meaningless and AOSP does not issue one).
+    //   An invalid range (start<0, count<0, start+count>childCount) walks
+    //     AOSP's raw mChildren[start+i] access → ArrayIndexOutOfBounds-
+    //     Exception; the engine's deferred-throw law carries it as the
+    //     JDK index family (IndexOutOfBoundsException) — the same
+    //     normalization the subList-style bounds arms use. count==0 is
+    //     AOSP's empty-loop no-op (no exception even for a degenerate
+    //     start).
+    if (m == "removeViewAt") {
+        auto* n = find_node(ctx.receiver_id);
+        if (n == nullptr) return CallResult::handled_void();
+        int32_t idx = ctx.arg_as_int(0, -1);
+        if (idx < 0 || static_cast<size_t>(idx) >= n->children.size()) {
+            // AOSP getChildAt bounds check throws before any removal.
+            return CallResult::handled_exception(
+                "Ljava/lang/IndexOutOfBoundsException;",
+                "index=" + std::to_string(idx) + " childCount=" +
+                    std::to_string(n->children.size()));
+        }
+        remove_child(ctx.receiver_id, n->children[static_cast<size_t>(idx)]);
+        return CallResult::handled_void();
+    }
+    if (m == "removeViews" || m == "removeViewsInLayout") {
+        auto* n = find_node(ctx.receiver_id);
+        if (n == nullptr) return CallResult::handled_void();
+        int32_t start = ctx.arg_as_int(0, -1);
+        int32_t count = ctx.arg_as_int(1, 0);
+        if (count == 0) return CallResult::handled_void();
+        if (start < 0 || count < 0 ||
+            static_cast<size_t>(start) + static_cast<size_t>(count) >
+                n->children.size()) {
+            return CallResult::handled_exception(
+                "Ljava/lang/IndexOutOfBoundsException;",
+                "removeViews start=" + std::to_string(start) +
+                    " count=" + std::to_string(count) + " childCount=" +
+                    std::to_string(n->children.size()));
+        }
+        // AOSP removeViewsInLayout iterates BACKWARD (count-1 .. 0) so
+        // the erases stay index-stable; keep the same order.
+        for (int32_t i = count - 1; i >= 0; --i) {
+            const uint32_t child =
+                n->children[static_cast<size_t>(start) +
+                            static_cast<size_t>(i)];
+            if (auto* cn = find_node(child)) cn->parent_id = 0;
+            n->children.erase(n->children.begin() + start + i);
+        }
+        if (m == "removeViews") {
+            // R-NEW-302: the out-of-layout range form → requestLayout.
+            layout_dirty = true;
+        }
+        return CallResult::handled_void();
+    }
     // ── F-NEW-323 (CONT-51): the AOSP ViewGroup detach/attach family ──
     // RecyclerView's ChildHelper drives this family through REAL DEX
     // (solitaire ay$5.c = ChildHelper.Callback.detachViewFromParent,
@@ -9719,6 +9805,53 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
             if (existing == 0 && search_root != 0) {
                 auto it = window_content_nodes_.find(search_root);
                 if (it != window_content_nodes_.end()) existing = it->second;
+            }
+            // ── S25-W1a (PH1, flip DataBinding chain): the content-parent
+            // UNIFICATION law, materialize-branch guard. findViewById
+            // (android.R.id.content) whose rooted BFS missed MUST reuse the
+            // live ContentFrameLayout-family node instead of materializing
+            // a parallel FrameLayout. AOSP answers ONE content parent per
+            // window (PhoneWindow.mContentParent): a parallel node has no
+            // children — the S24-W1 adoption lives on the REAL content
+            // frame inside the sub-decor stack — so framework iteration
+            // over the parallel node sees an empty host and answers null
+            // (flip_a_coin: DataBindingUtil.setContentView → bind(null) →
+            // generated ActivityMainBinding.setPresenter NPE at onCreate
+            // pc=22, baseline rc=1 ×3; F-NEW-220 already documents the same
+            // trap for the materialized-anchor face). Class-family keyed —
+            // never package-name keyed; the BFS-root miss covers both the
+            // unstamped id (the sub-decor id-swap never executed on this
+            // node) and the inside-subtree search-root face.
+            if (existing == 0) {
+                static const bool s25_scan_diag =
+                    std::getenv("MINIANDROID_INFLATE_DIAG") != nullptr;
+                size_t s25_cfl = 0;
+                for (const auto& [s25_nid, s25_n] : nodes_) {
+                    // Class-family match only — the sub-decor's
+                    // ContentFrameLayout may be RECORDED without a parent
+                    // mount (the R005 path links the FitWindows stack, the
+                    // content frame itself is reached through the children
+                    // walk), so a parent_id filter would reject the very
+                    // node this law exists to reuse (flip_w1 measured face).
+                    // The 0x01020002-stamped node matches too: the S25-W1a
+                    // bind-time host (dalvik_bridge.cpp) is a FrameLayout —
+                    // when a lookup's BFS roots BELOW the host (the legacy
+                    // search root is the activity content root), the
+                    // upward host is invisible to the subtree walk and the
+                    // id-stamp is the only identity that survives.
+                    if (s25_n &&
+                        (s25_n->class_desc.find("ContentFrameLayout") !=
+                             std::string::npos ||
+                         s25_n->android_view_id == 0x01020002)) {
+                        ++s25_cfl;
+                        if (existing == 0) existing = s25_nid;
+                    }
+                }
+                if (s25_scan_diag)
+                    std::cerr << "[S25-W1-SCAN] content lookup: nodes="
+                              << nodes_.size() << " ContentFrameLayout="
+                              << s25_cfl << " chosen=" << existing
+                              << std::endl;
             }
             if (existing != 0 && find_node(existing)) {
                 std::cerr << "[P0-2-CONTENT] android.R.id.content REUSED node="
@@ -10792,6 +10925,18 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                 return;
             }
             if (sb && sb->has_pixels) {
+                // S27-W1 (#633/#634): vector-decoded bitmaps ARE the pixels —
+                // rasterized from the parsed vector XML at the C9-3 site —
+                // and the renderer paints them through the SAME
+                // direct-BitmapStore image law as every other stored bitmap.
+                // No provenance re-decode (the vector XML is not a raster).
+                if (sb->source_desc.rfind("vector-decode:", 0) == 0) {
+                    reached_pipeline = true;
+                    evidence = "S27-W1 vector-decoded pixels (" +
+                               sb->source_desc +
+                               ") → direct BitmapStore draw";
+                    return;
+                }
                 evidence = "stored bitmap pixels without APK-path provenance "
                            "(source_desc=" + sb->source_desc +
                            ") — direct-pixel draw is a recorded frontier";
@@ -11182,6 +11327,36 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                                            : ctx.receiver_class);
             const int l = ctx.arg_as_int(0), t = ctx.arg_as_int(1);
             const int r = ctx.arg_as_int(2), b = ctx.arg_as_int(3);
+            // ── S27-W4 (AOSP setFrame authority; the R-NEW-438 layout arm
+            // defense net): a DEGENERATE layout write over a NON-degenerate
+            // canonical frame assigned by the current pass is the
+            // incomplete-emulation poison signature — MEASURED (flip
+            // w4_diag4): the real androidx.ConstraintLayout.onLayout calls
+            // child.layout(0,0,0,0) for every child every frame and the
+            // faithful write clipped the coin face out of the draw walk.
+            // The canonical frame is authoritative; the write is rejected
+            // loudly (AOSP would never produce this shape from a healthy
+            // container: onLayout geometry descends from onMeasure state).
+            // GONE nodes are exempt (a collapsing write is lawful there).
+            if ((r - l <= 0 && b - t <= 0) && n->visibility != 8 &&
+                n->laid_out && n->measured_width > 0 &&
+                n->measured_height > 0) {
+                static thread_local uint64_t s27w4_rej_n = 0;
+                if (s27w4_rej_n < 24)
+                    std::cerr << "[S27-W4-FRAME-REJECT] view="
+                              << ctx.receiver_id << " " << n->class_desc
+                              << " layout(" << l << ',' << t << ',' << r
+                              << ',' << b
+                              << ") rejected over canonical ("
+                              << n->measured_left << ',' << n->measured_top
+                              << ' ' << n->measured_width << 'x'
+                              << n->measured_height
+                              << ") — degenerate DEX onLayout write (the "
+                                 "R-NEW-438 layout arm)"
+                              << std::endl;
+                return m == "setFrame" ? CallResult::handled_bool(false)
+                                       : CallResult::handled_void();
+            }
             n->measured_left = l;
             n->measured_top = t;
             n->measured_right = r;

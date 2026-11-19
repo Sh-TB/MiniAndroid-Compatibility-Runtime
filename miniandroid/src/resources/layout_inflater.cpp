@@ -1290,6 +1290,33 @@ uint32_t LayoutInflater::inflate_element(framework::ViewShadow* views, const Axm
             if (it != id_names_.end()) node->android_id_name = it->second;
         }
     }
+    // ── S25-W1b (PH1): the AOSP View tag law — axml android:tag transfer ─
+    // AOSP LayoutInflater stamps android:tag onto the View's mTag exactly
+    // like android:id stamps the id — the attribute is part of the INFLATE
+    // contract, not a runtime call. DataBinding compilers stamp binding
+    // tags on wrapped-layout roots (flip_a_coin: "binding_1" on the
+    // activity_main root) and View.getTag() is the bind() entry contract;
+    // the engine decoded the attribute only for fragment containers
+    // (F-NEW-339/F-C4-614) — the general transfer was missing, so
+    // DataBindingUtil.bind(root) answered null and the generated
+    // ActivityMainBinding.setPresenter NPE'd (onCreate pc=22, baseline
+    // rc=1 ×3). STRING-kind payload; reference tags resolve as their
+    // literal form (honest limitation, none in the current corpus).
+    if (const AxmlAttribute* vta = el.attr("tag", "android")) {
+        std::string vtag = !vta->raw_value.empty() ? vta->raw_value
+                                                   : vta->value.string_value;
+        if (!vtag.empty()) {
+            node->default_tag.kind =
+                framework::ViewShadow::ViewNode::TagValue::STRING;
+            node->default_tag.string_val = vtag;
+            static const bool inflate_diag =
+                std::getenv("MINIANDROID_INFLATE_DIAG") != nullptr;
+            if (inflate_diag)
+                std::cerr << "[S25-W1-TAG] android:tag=\"" << vtag
+                          << "\" -> view=" << view_id << " el=" << el.name
+                          << std::endl;
+        }
+    }
     // ── F-NEW-339 (AOSP FragmentLayoutInflaterFactory law) ──────────────
     // A <fragment> short tag instantiates the fragment named in
     // android:name (or class=) through the FragmentFactory and attaches
@@ -3139,6 +3166,13 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
                 n->dex_measure_valid = false;
                 n->dex_measured_w = 0;
                 n->dex_measured_h = 0;
+                // ── S27-W4 (the layout arm of the R-NEW-438 law): mark the
+                // node so the paired DEX onLayout re-dispatch (R-NEW-466/
+                // R445) is skipped for this pass when the canonical native
+                // frame is non-degenerate — the same incomplete-emulation
+                // surface, measured poisoning the canonical frames
+                // (flip w4_diag4 [T58-FRAME] child.layout(0,0,0,0) receipts).
+                n->dex_measure_takeover = true;
                 if (getenv("U007_LAYOUT_DEBUG"))
                     fprintf(stderr, "[U007-LAYOUT] R-NEW-438 degenerate DEX "
                                     "onMeasure (%dx%d) at view %u (%s) — "
@@ -4662,7 +4696,9 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
                 "[U007-LAYOUT] %*sview %u %s id_name=%s lp=%d/%d m=%d,%d,%d,%d weight=%d "
                 "orient=%d measured=%dx%d at=(%d,%d) vis=%d clickable=%d "
                 "text_size=%.1f lines=%d below='%s' above='%s' "
-                "right_of='%s' left_of='%s' cgrav=0x%x text='%s'\n",
+                "right_of='%s' left_of='%s' cgrav=0x%x "
+                "clL='%s'%d clT='%s'%d edges=%d cached=(l%d r%d t%d b%d) "
+                "text='%s'\n",
                 depth * 2, "", vid, n->class_desc.c_str(),
                 n->android_id_name.c_str(), n->lp_width, n->lp_height,
                 n->lp_margin_left, n->lp_margin_top,
@@ -4675,6 +4711,10 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
                 n->rel_below_name.c_str(), n->rel_above_name.c_str(),
                 n->rel_right_of_name.c_str(), n->rel_left_of_name.c_str(),
                 n->child_gravity,
+                n->cl_left_to.c_str(), n->cl_left_edge,
+                n->cl_top_to.c_str(), n->cl_top_edge,
+                (int)n->rl_edges_valid, n->rl_cached_left, n->rl_cached_right,
+                n->rl_cached_top, n->rl_cached_bottom,
                 n->text.substr(0, 40).c_str());
             for (uint32_t cid : n->children) dump(cid, depth + 1);
         };
@@ -5075,7 +5115,15 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
                 const int bh = cn->rl_edges_valid
                                    ? std::max(0, cn->rl_cached_bottom - cn->rl_cached_top)
                                    : cn->measured_height;
-                                stack.push_back({cid, bx, by, bw, bh});
+                if (getenv("U007_LAYOUT_DEBUG"))
+                    fprintf(stderr,
+                            "[U007-CLL] parent=%u child=%u box=(%d,%d %dx%d) "
+                            "edges=%d cached=(l%d r%d t%d b%d)\n",
+                            t.id, cid, bx, by, bw, bh,
+                            (int)cn->rl_edges_valid, cn->rl_cached_left,
+                            cn->rl_cached_right, cn->rl_cached_top,
+                            cn->rl_cached_bottom);
+                stack.push_back({cid, bx, by, bw, bh});
             }
         } else if (is_fl || is_rl || is_scroll) {
             if (is_rl) {

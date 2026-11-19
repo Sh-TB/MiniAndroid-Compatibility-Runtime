@@ -3,6 +3,10 @@
 
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -g -O2 -MMD -MP
+# AUD-09 (cross-coder audit 2026-11-20): a failed recipe must not leave a
+# partial/corrupt target artifact behind — behavior demonstrated on a failed
+# rule before enabling (evidence/audit/RAW_LOGS/, MASTER_AUDIT.md).
+.DELETE_ON_ERROR:
 # Repo-root discovery (R11/R23: builds must work outside one developer's VM).
 REPO_ROOT := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 # EXP-097 §7: rlottie headers + rlottie static lib for Lottie rendering.
@@ -25,6 +29,24 @@ ifeq ($(MINIANDROID_HAVE_LOTTIE),1)
 INCLUDES += -I$(RLOTTIE_DIR)/inc
 CXXFLAGS += -DMINIANDROID_HAVE_LOTTIE
 endif
+
+# W23-P120 FASTPROFILE (opt-in): `make FASTPROFILE=1 all` compiles the same
+# -O2 code with -g1 (line tables, no var-tracking/var-location DWARF).
+# Measured: heaviest TU 23.0 s vs 31.7 s at -g; .text sections BYTE-IDENTICAL
+# (sha 3b32cee0e3086459 both — debug-info-only change, zero codegen impact).
+# Full-build -j2: 317.05 s vs 386.35 s at -g. The engine-family rules below
+# already append explicit -g0, which keeps winning over -g1.
+ifeq ($(FASTPROFILE),1)
+CXXFLAGS := $(subst -g , -g1 ,$(CXXFLAGS))
+endif
+
+
+# W23-P2 negative result (BUG-5, kept as a documented dead end): wave-7
+# inline-budget params were probed at 7-13 % per-TU savings on the heavy
+# TUs, but full-build A/B falsified them — with the rules active the CPU
+# total and the BINARY were byte-identical (2bcdcfb8 == 2bcdcfb8). The
+# probe deltas were OS page-cache order bias (baseline always ran first,
+# params second). Do NOT re-adopt without alternating-order repetitions.
 
 # ===== ISSUE-612 WAVE-2: fast developer feedback (P0) =====
 # DEV=1 swaps the optimization profile of EVERY translation unit to
@@ -75,6 +97,19 @@ TESTDIR = tests
 # assignment so the override wins.)
 ifeq ($(DEV),1)
 BUILDDIR := build_dev
+endif
+
+# AUD-47 (#627 E-05 verification profile, opt-in): `make UBSAN=1 <target>`
+# rebuilds with -fsanitize=undefined -fno-sanitize-recover=all so ANY
+# undefined behavior — incl. the const/high16 signed-shift family W22-A
+# fixed at both execution paths — aborts with a nonzero exit instead of
+# silently recovering. -O1 keeps the sanitizer's flow sensitivity while
+# cutting compile cost vs -O2. Artifacts live in build_ubsan/ (same
+# override pattern as DEV=1: a sanitizer tree never mixes objects into the
+# production build tree).
+ifeq ($(UBSAN),1)
+CXXFLAGS := $(filter-out -O2 -g,$(CXXFLAGS)) -O1 -g1 -fsanitize=undefined -fno-sanitize-recover=all
+BUILDDIR := build_ubsan
 endif
 
 # GP583-BUILD-002: ONE shared source manifest consumed by BOTH build
@@ -155,6 +190,95 @@ THUNK_OBJECT = $(BUILDDIR)/jni/native_thunk.o
 
 # Main executable
 MAIN_SOURCE = $(SRCDIR)/main.cpp
+
+# W24 EXP-A: measured per-TU optimization tiering (opt-in: FASTPROFILE=1
+# W24TIERS=1). Probes (ABBA x2, w24_probeA_o1.sh / w24_probeB_o1small.sh):
+# the five bridge domains compile -37..-44 % faster at -O1; the cold
+# small-TU tail -18..-23 %. Adopted ONLY for cold-path TUs: the interpreter
+# keeps its wave-7 contract, the renderer/audio/touch hot paths stay -O2,
+# and every adopted tier is verified by the 49-test battery + 5-APK
+# screenshot gate before shipping. -O1 is appended LAST, so it overrides -O2.
+# The dev-so path compiles the split parts as PIC under build_dev_so/objects/
+# (flat layout, not $(BUILDDIR)) — the gate must exercise the SAME candidate
+# codegen, so the tier-1 domains get their PIC aliases here too. LITERAL path:
+# DEV_SO_DIR is defined further down (line ~702), AFTER this block, so a
+# $(DEV_SO_DIR) reference here would expand empty at parse time. The
+# interpreter/bridge/opcodes PIC parts are deliberately absent (wave-10
+# contracts untouched).
+ifeq ($(FASTPROFILE)$(W24TIERS),11)
+W24_TIER1_PIC := \
+  build_dev_so/objects/dalvik_bridge_domain_jdk.o \
+  build_dev_so/objects/dalvik_bridge_domain_android_core.o \
+  build_dev_so/objects/dalvik_bridge_domain_ui_graphics.o \
+  build_dev_so/objects/dalvik_bridge_domain_app_runtime.o \
+  build_dev_so/objects/dalvik_bridge_domain_io_lang.o
+W24_TIER1_COLD := \
+  $(BUILDDIR)/dex/dalvik_bridge_domain_jdk.o \
+  $(BUILDDIR)/dex/dalvik_bridge_domain_android_core.o \
+  $(BUILDDIR)/dex/dalvik_bridge_domain_ui_graphics.o \
+  $(BUILDDIR)/dex/dalvik_bridge_domain_app_runtime.o \
+  $(BUILDDIR)/dex/dalvik_bridge_domain_io_lang.o \
+  $(BUILDDIR)/runtime/application_runtime.o \
+  $(BUILDDIR)/webview/webview_engine.o
+W24_TIER2_COLD := \
+  $(BUILDDIR)/diagnostics/trace_engine.o \
+  $(BUILDDIR)/resources/resource_parser.o \
+  $(BUILDDIR)/dex/trace_exporter.o \
+  $(BUILDDIR)/jni/dlopen_exec.o \
+  $(BUILDDIR)/diagnostics/install_inspection.o \
+  $(BUILDDIR)/storage/sqlite_shadow.o \
+  $(BUILDDIR)/dex/dex_interpreter_batch.o \
+  $(BUILDDIR)/framework/gl_surface_shadow.o \
+  $(BUILDDIR)/framework/bitmap_shadow.o \
+  $(BUILDDIR)/framework/vector_raster.o \
+  $(BUILDDIR)/resources/resource_runtime.o \
+  $(BUILDDIR)/framework/task_stack_builder_shadow.o \
+  $(BUILDDIR)/webview/html_dom.o \
+  $(BUILDDIR)/resources/arsc_parser.o \
+  $(BUILDDIR)/framework/shadow_registry.o \
+  $(BUILDDIR)/jni/native_dep.o \
+  $(BUILDDIR)/framework/dialog_shadow.o \
+  $(BUILDDIR)/runtime/route_law.o \
+  $(BUILDDIR)/apk/manifest_reader.o \
+  $(BUILDDIR)/api/shared_prefs.o \
+  $(BUILDDIR)/diagnostics/trace_overlay.o \
+  $(BUILDDIR)/dex/dex_parser.o \
+  $(BUILDDIR)/storage/file_sandbox.o \
+  $(BUILDDIR)/apk/apk_parser.o \
+  $(BUILDDIR)/framework/pending_intent_shadow.o \
+  $(BUILDDIR)/storage/data_root.o \
+  $(BUILDDIR)/framework/lifecycle_controller.o \
+  $(BUILDDIR)/resources/s132_svg_reader.o \
+  $(BUILDDIR)/dex/class_resolver.o \
+  $(BUILDDIR)/api/http_client.o \
+  $(BUILDDIR)/api/application_context.o \
+  $(BUILDDIR)/framework/surface_view_shadow.o \
+  $(BUILDDIR)/framework/locks_shadow.o \
+  $(BUILDDIR)/framework/atomic_shadow.o \
+  $(BUILDDIR)/resources/axml_parser.o \
+  $(BUILDDIR)/framework/executor_shadow.o \
+  $(BUILDDIR)/framework/kotlin_shadow.o \
+  $(BUILDDIR)/framework/locale_insets_shadow.o \
+  $(BUILDDIR)/framework/clipboard_shadow.o \
+  $(BUILDDIR)/resources/font_family.o \
+  $(BUILDDIR)/jni/ma_native_bridge.o \
+  $(BUILDDIR)/resources/res_config.o \
+  $(BUILDDIR)/framework/key_event_shadow.o \
+  $(BUILDDIR)/resources/string_pool.o \
+  $(BUILDDIR)/dex/mutf8.o \
+  $(BUILDDIR)/resources/res_id.o \
+  $(BUILDDIR)/diagnostics/crash_forensics.o \
+  $(BUILDDIR)/resources/plurals.o
+$(W24_TIER1_COLD) $(W24_TIER2_COLD) $(W24_TIER1_PIC): CXXFLAGS += -O1
+# Explicit PIC recipes for the tier-1 domains: the generic dev pattern rule
+# hardcodes -O0 AFTER $(CXXFLAGS), which would override the tier -O1. The
+# explicit rule keeps the candidate codegen authoritative on the dev-so path
+# (gate parity). Only active with W24TIERS=1; without it the wave-10 -O0
+# default applies unchanged.
+$(W24_TIER1_PIC): build_dev_so/objects/%.o: $(SRCDIR)/dex/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O1 -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+endif
 MAIN_OBJECT = $(BUILDDIR)/main.o
 EXECUTABLE = $(BUILDDIR)/miniandroid
 
@@ -407,7 +531,13 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s225m_wave_law_test s231_view_resource_law_test \
 	s234_w26_engine_laws_test s235_lane_laws_test s236_port_laws_test s237_append_bounded_law_test s238_achievements_audit_test s239_wave_stack_audit_test s240_generic_law_battery_test s241_compare_law_battery_test s243_font_pipeline_law_test s244_app_font_discovery_law_test s245_font_final_matrix_test s246_layout_closure_law_test s247_grid_rtl_law_test \
 	s248_sqlite_cursor_contract_test s249_adapter_position_contract_test s250_dialog_lifecycle_contract_test s251_activity_result_contract_test s252_view_state_flags_contract_test \
-	s254_version_identity_law_test
+	s254_version_identity_law_test s17_focus_laws_test \
+	s18_dimension_rounding_laws_test s18_weightsum_laws_test \
+	s18_text_layout_laws_test s18_sql_shadow_laws_test \
+	s18_renderer_surface_laws_test \
+	s18_gravity_direction_laws_test s18_linear_extras_laws_test \
+	s18_constraint_law_test s19_grid_scroll_laws_test s25_laws_test \
+	s27_audit_laws_test s255_viewgroup_remove_law_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
 # S225-M wave law test links pthread_shadow.o (the interposition object the
@@ -419,6 +549,53 @@ $(BUILDDIR)/tests/s225m_wave_law_test: $(TESTDIR)/s225m_wave_law_test.cpp \
 	@mkdir -p $(BUILDDIR)/tests
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
 		$(filter-out $<,$^) $(LIBS) $(FONTS_LIBS)
+
+# AUD-47 (#627 E-05) standalone shift-law probes — deliberately NOT battery
+# members (TEST_* groups untouched, the battery stays 49). The fixed-form
+# probe must run CLEAN under `make UBSAN=1` (exit 0, 7/7 rows); the old-form
+# probe contains the pre-W22-A signed shift and must ABORT with a nonzero
+# exit — the machine reproduction of the hub's "UBSan -fsanitize=shift →
+# exit 1" evidence. Explicit rules so the generic %-pattern rule (which
+# pulls the whole core lib) does not apply.
+$(BUILDDIR)/tests/w22_e05_ubshift_probe: $(TESTDIR)/w22_e05_ubshift_probe.cpp
+	@mkdir -p $(BUILDDIR)/tests
+	$(CXX) $(CXXFLAGS) -o $@ $<
+$(BUILDDIR)/tests/w22_e05_ubshift_probe_oldform: $(TESTDIR)/w22_e05_ubshift_probe_oldform.cpp
+	@mkdir -p $(BUILDDIR)/tests
+	$(CXX) $(CXXFLAGS) -o $@ $<
+
+# S27-AUDIT-2 fuzz battery — the three raw-buffer parser surfaces under
+# ASan+UBSan. Standalone (not a battery member): the sanitizer runtime
+# must not leak into the pinned production test groups.
+.PHONY: test-audit2-fuzz
+test-audit2-fuzz: $(BUILDDIR)/tests/s27_audit2_fuzz_test
+	$(BUILDDIR)/tests/s27_audit2_fuzz_test
+$(BUILDDIR)/tests/s27_audit2_fuzz_test: $(TESTDIR)/s27_audit2_fuzz_test.cpp \
+		$(BUILDDIR)/resources/axml_parser.o \
+		$(BUILDDIR)/resources/arsc_parser.o \
+		$(BUILDDIR)/resources/res_config.o \
+		$(BUILDDIR)/resources/res_id.o \
+		$(BUILDDIR)/resources/string_pool.o \
+		$(BUILDDIR)/dex/dex_parser.o \
+		$(BUILDDIR)/dex/mutf8.o
+	@mkdir -p $(BUILDDIR)/tests
+	$(CXX) $(CXXFLAGS) -fsanitize=address,undefined \
+		-fno-omit-frame-pointer -o $@ $< \
+		$(filter-out $<,$^) $(LIBS)
+
+# One-shot E-05 verification: build both probes under UBSAN=1, then the
+# fixed-form probe MUST exit 0 (7/7 bit-exact) and the old-form probe MUST
+# exit nonzero (UB abort). Any other outcome fails the target.
+ubsan-e05: $(BUILDDIR)/tests/w22_e05_ubshift_probe $(BUILDDIR)/tests/w22_e05_ubshift_probe_oldform
+	@set -e; \
+	./$(BUILDDIR)/tests/w22_e05_ubshift_probe; \
+	rc_fixed=$$?; \
+	rc_old=0; \
+	./$(BUILDDIR)/tests/w22_e05_ubshift_probe_oldform > $(BUILDDIR)/tests/w22_e05_oldform.log 2>&1 \
+		|| rc_old=$$?; \
+	echo "fixed-form rc=$$rc_fixed (must be 0), old-form rc=$$rc_old (must be nonzero)"; \
+	cat $(BUILDDIR)/tests/w22_e05_oldform.log; \
+	test $$rc_fixed -eq 0 && test $$rc_old -ne 0
 TEST_TIMEOUT = 300
 
 $(BUILDDIR)/tests/%: $(TESTDIR)/%.cpp $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) | $(VERSION_HEADER)
@@ -433,7 +610,7 @@ failed=0; total=0; \
 for t in $(1); do \
 	exe="$(BUILDDIR)/tests/$$t"; \
 	total=$$((total+1)); \
-	if timeout $(TEST_TIMEOUT) ./"$$exe" > "$(BUILDDIR)/tests/$$t.log" 2>&1; then \
+	if MINIANDROID_VERSION_HEADER="$(BUILDDIR)/generated/miniandroid_version.h" timeout $(TEST_TIMEOUT) ./"$$exe" > "$(BUILDDIR)/tests/$$t.log" 2>&1; then \
 		echo "[PASS] $$t"; \
 	else \
 		rc=$$?; echo "[FAIL] $$t (rc=$$rc) — log: $(BUILDDIR)/tests/$$t.log"; failed=$$((failed+1)); \

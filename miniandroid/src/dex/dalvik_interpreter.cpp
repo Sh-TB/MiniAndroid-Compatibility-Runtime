@@ -197,6 +197,54 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                   << std::endl;
     }
     while (!halted_ && pc_ < bytecode_.size()) {
+        // AUDIT-M5 (2026-11-23): the loop fence was pc_ < size only —
+        // multi-unit formats indexed bytecode_[pc_+1..pc_+4] unchecked, so
+        // a truncated method body read past the vector (and one diag guard
+        // tested pc_+1 while reading pc_+2). Dalvik width law: every
+        // instruction's 16-bit units must lie INSIDE the bytecode; a
+        // truncated tail halts honestly instead of decoding garbage.
+        // Widths are the standard format table (in 16-bit units).
+        {
+            uint8_t op = bytecode_[pc_] & 0xFF;
+            int units = 1;
+            if (op == 0x02 || op == 0x05 || op == 0x08 || op == 0x13 ||
+                op == 0x15 || op == 0x16 || op == 0x19 || op == 0x1a ||
+                op == 0x1c || op == 0x1f || op == 0x20 || op == 0x22 ||
+                op == 0x23 || op == 0x29 ||
+                (op >= 0x2d && op <= 0x37) ||
+                (op >= 0x44 && op <= 0x4e) || (op >= 0x4f && op <= 0x6a) ||
+                (op >= 0x90 && op <= 0xaf) || (op >= 0xd0 && op <= 0xe2))
+                units = 2;
+            else if (op == 0x03 || op == 0x06 || op == 0x09 || op == 0x14 ||
+                     op == 0x17 || op == 0x1b ||
+                     (op >= 0x24 && op <= 0x26) || op == 0x2a ||
+                     op == 0x2b || op == 0x2c ||
+                     (op >= 0x6e && op <= 0x72) ||
+                     (op >= 0x74 && op <= 0x78))
+                units = 3;
+            else if (op == 0x18)
+                units = 5;
+            else if (op == 0xfe || op == 0xff)
+                units = 4;  // invoke-polymorphic(/range), 45cc/4rcc
+            else if (op == 0x00 && pc_ + 1 < bytecode_.size()) {
+                uint16_t nxt = bytecode_[pc_ + 1];
+                if (nxt == 0x0100 || nxt == 0x0200) {
+                    // packed/sparse-switch PAYLOAD pseudo-instruction: its
+                    // header (ident + size) must at least be present.
+                    units = 2;
+                }
+            }
+            if ((size_t)pc_ + (size_t)units > bytecode_.size()) {
+                std::cerr << "[AUDIT-M5] truncated instruction at pc=" << pc_
+                          << " op=0x" << std::hex << (int)op << std::dec
+                          << " needs " << units << " units, has "
+                          << (bytecode_.size() - pc_) << " — halting "
+                          << current_class_ << "." << current_method_
+                          << std::endl;
+                halted_ = true;
+                break;
+            }
+        }
         uint64_t s62_pre0 = phase_clock().on ? __rdtsc() : 0;  // S62 bucket: pre
         InstructionTrace trace;
         // S156-P4 (CONT-42 zero-cost-gate law): the reserve was an
@@ -3413,7 +3461,13 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     "filled-new-array" : "filled-new-array/range";
 
                 uint16_t type_idx;
-                std::vector<uint8_t> src_regs;
+                // AUDIT-M4 (2026-11-23): format 3rc's CCCC is a 16-bit
+                // register number (DEX spec) — the & 0xFF mask wrapped
+                // registers ≥256 (the R8 register-width family the
+                // codebase's own dalvik_engine_types.h:803 law documents
+                // as a real-app breakage shape). The register file bound
+                // is checked at get_register below.
+                std::vector<uint16_t> src_regs;
 
                 if (opcode == Opcode::FILLED_NEW_ARRAY) {
                     // Format 35c: A|G|op BBBB FEDC
@@ -3451,7 +3505,7 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     type_idx = bytecode_[pc_ + 1];
                     uint16_t first_reg = bytecode_[pc_ + 2];
                     for (int i = 0; i < arg_count; i++) {
-                        src_regs.push_back((first_reg + i) & 0xFF);
+                        src_regs.push_back((uint16_t)(first_reg + i));
                     }
                 }
 
@@ -4087,6 +4141,109 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                         std::cerr << " msg=\"" << msg->string_val << "\"";
                 }
                 std::cerr << std::endl;
+
+                // ── S22-LC-PROVIDE (issue #635 chain; AOSP CompositionLocal
+                // law). The compose content wrapper is SUPPOSED to install
+                // `LocalContext provides context` around the app's composable
+                // content (AbstractComposeView.setContent law). The runtime's
+                // composition does not install that provider scope yet, so the
+                // LocalContext accessor's default executes and throws the
+                // AOSP ISE "CompositionLocal LocalContext not present" — the
+                // measure/draw pipeline aborts, the LayoutNode tree stays
+                // empty and dispatchDraw produces 0 ops (dooz: 25× per run,
+                // blank face; freebloks' Compose menu: same family). AOSP
+                // semantic: LocalContext.current INSIDE compose content always
+                // answers the composing view's Context. Emulate the provider
+                // law at the earliest honest point: when the thrown exception
+                // carries the exact AOSP LocalContext failure message and the
+                // method has no handler for it, the accessor RETURNS the
+                // runtime's current Activity object (the Context the provider
+                // would have installed) instead of unwinding. App-agnostic:
+                // the key is the AOSP error string, never an APK name; every
+                // substitution is logged for the evidence chain.
+                //
+                // S23-W1 (easy-APK campaign): the law GENERALIZED to the whole
+                // AOSP CompositionLocal provider family — janken's first
+                // divergence was the SAME accessor-throw shape but with
+                // "CompositionLocal LocalConfiguration not present"; the
+                // AbstractComposeView content wrapper installs LocalContext,
+                // LocalConfiguration and friends in ONE provider scope, so a
+                // message match on "CompositionLocal Local<N> not present"
+                // with a per-local value law is the AOSP-faithful emulation:
+                //   LocalContext        → the current Activity
+                //   LocalConfiguration  → the Resources.getConfiguration()
+                //                         singleton (P0.5 law, C9-22 fed)
+                // Other locals still throw honestly.
+                {
+                    std::string lc_str;
+                    if (exc.object_id != 0) {
+                        auto lc_msg =
+                            heap_.get_object_field(exc.object_id, "message");
+                        if (lc_msg.has_value()) lc_str = lc_msg->string_val;
+                    }
+                    if (!handler_found &&
+                        lc_str.rfind("CompositionLocal Local", 0) == 0 &&
+                        lc_str.size() > 34 &&
+                        lc_str.compare(
+                            lc_str.size() - 12, 12,
+                            " not present") == 0) {
+                        std::string local_name = lc_str.substr(
+                            22, lc_str.size() - 22 - 12);
+                        DalvikValue lc_val = DalvikValue::make_null();
+                        bool provided = false;
+                        if (local_name == "Context") {
+                            uint32_t act_obj = 0;
+                            if (shadow_registry_ != nullptr) {
+                                if (auto* act22 =
+                                        shadow_registry_->find_as<
+                                            framework::ActivityShadow>())
+                                    act_obj = act22->current_activity_id();
+                            }
+                            if (act_obj != 0) {
+                                lc_val = DalvikValue::make_object(
+                                    act_obj, "Landroid/app/Activity;");
+                                provided = true;
+                            }
+                            std::cerr << "[S22-LC-PROVIDE] LocalContext accessor "
+                                         "throw contained — returning activity "
+                                         "Context o" << act_obj
+                                      << " from " << current_class_ << "."
+                                      << current_method_ << std::endl;
+                        } else if (local_name == "Configuration") {
+                            // The P0.5 singleton law: one Configuration
+                            // object per runtime, fields fed from
+                            // device_config() (C9-22) — exactly what the
+                            // provider would install.
+                            DalvikValue cfg_val = get_or_create_singleton(
+                                "Landroid/content/res/Configuration;");
+                            if (cfg_val.type == DalvikType::OBJECT_REF &&
+                                cfg_val.object_id != 0 &&
+                                heap_.has_object(cfg_val.object_id)) {
+                                lc_val = cfg_val;
+                                provided = true;
+                            }
+                            std::cerr << "[S23-W1-PROVIDE] LocalConfiguration "
+                                         "accessor throw contained — returning "
+                                         "Configuration singleton o"
+                                      << (lc_val.type == DalvikType::OBJECT_REF
+                                              ? lc_val.object_id
+                                              : 0)
+                                      << " from " << current_class_ << "."
+                                      << current_method_ << std::endl;
+                        }
+                        if (provided) {
+                        // The execute_return_object contract (halted_ +
+                        // halted_on_return_ end the frame with
+                        // trace.return_value — EXP-055 store semantics).
+                        trace.status = InstructionTrace::Status::HALT_RETURN;
+                        trace.return_value = lc_val;
+                        last_invoke_return_ = lc_val;
+                        halted_ = true;
+                        halted_on_return_ = true;
+                        break;
+                        } // if (provided)
+                    } // combined Local <N> not-present match
+                } // lc_msg scope
 
                 // EXP-053 + UNIFIED_011.3: if any handler (typed or catch-all)
                 // matched, jump to it instead of halting/skipping.

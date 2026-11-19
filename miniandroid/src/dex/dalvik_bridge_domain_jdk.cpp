@@ -23,6 +23,784 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     ApiCallTrace::Status& status = fr.status;
     uint32_t method_idx_hint = fr.method_idx_hint;
 
+    // ── S25-W1c (PH1, flip coin-drawables): the java.util.Arrays.asList
+    // arm — JDK-domain home (the dispatch-proven domain; the ui_graphics
+    // F-235 copy sits behind a dispatch layer the direct battery calls
+    // never reach — measured: MINIANDROID_S25_BATDIAG chain trace showed
+    // ui_graphics entered yet its asList guard never fired, while every
+    // jdk arm claims). Law: mint the Arrays$ArrayList fixed-size list over
+    // the varargs array, slot-count fallback for arrays minted without
+    // __array_length__ (flip MainActivity.<init> varargs face: the coin
+    // drawables list answered EMPTY → CoinValues.getCoinIdDrawables
+    // List.get(0) → IndexOutOfBoundsException → animationSetup never ran),
+    // and the S25 dual-store law: the SAME element lands in BOTH the
+    // array[i] convention and the S24-W2 model slots (__al_n__/__al_i<k>__)
+    // so every List consumer walks the real elements.
+    if (class_name == "Ljava/util/Arrays;" && method == "asList" &&
+        !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
+        const uint32_t s25_src = args[0].object_id;
+        int32_t s25_n = 0;
+        auto s25_len = heap_.get_object_field(s25_src, "__array_length__");
+        if (s25_len.has_value() && s25_len->type == DalvikType::INT32)
+            s25_n = s25_len->int_val;
+        if (s25_n <= 0)
+            s25_n = args[0].int_val > 0 ? args[0].int_val : 0;
+        if (s25_n <= 0) {
+            for (int32_t s25_i = 0; s25_i < 64; ++s25_i) {
+                auto s25_probe = heap_.get_object_field(
+                    s25_src, "array[" + std::to_string(s25_i) + "]");
+                if (!s25_probe.has_value()) {
+                    s25_n = s25_i;
+                    break;
+                }
+                s25_n = s25_i + 1;
+            }
+        }
+        const uint32_t s25_list = heap_.allocate(
+            "Ljava/util/Arrays$ArrayList;", pc_,
+            call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+        for (int32_t s25_i = 0; s25_i < s25_n; ++s25_i) {
+            auto s25_e = heap_.get_object_field(
+                s25_src, "array[" + std::to_string(s25_i) + "]");
+            DalvikValue s25_v =
+                s25_e.has_value() ? *s25_e : DalvikValue::make_null();
+            // F-NEW-244 projection (verbatim from the ui_graphics F-235
+            // arm): const-class tokens stored in the source array are
+            // CLASS_REF values — every array-fields consumer walks
+            // string/int/REF kinds only, so a CLASS_REF slot is unreadable
+            // (the kotlin withIndex copy-loop spin — randomix regression
+            // face measured on the first final-binary anchor run). Project
+            // to the OBJECT_REF form: same heap id, class java.lang.Class.
+            if (s25_v.type == DalvikType::CLASS_REF) {
+                if (s25_v.object_id != 0) {
+                    s25_v = DalvikValue::make_object(
+                        s25_v.object_id, "Ljava/lang/Class;");
+                } else {
+                    const std::string tok_desc = s25_v.class_desc;
+                    if (tok_desc.size() > 1 && tok_desc.front() == 'L' &&
+                        tok_desc.back() == ';') {
+                        uint32_t tok = 0;
+                        auto tok_it = class_token_ids_.find(tok_desc);
+                        if (tok_it != class_token_ids_.end()) {
+                            tok = tok_it->second;
+                        } else {
+                            tok = heap_.allocate("Ljava/lang/Class;", pc_, 0);
+                            heap_.set_object_field(
+                                tok, "__referent_desc",
+                                DalvikValue::make_string(tok_desc, 0));
+                            class_token_ids_.emplace(tok_desc, tok);
+                        }
+                        s25_v = DalvikValue::make_object(tok,
+                                                         "Ljava/lang/Class;");
+                    }
+                }
+            }
+            heap_.set_object_field(
+                s25_list, "array[" + std::to_string(s25_i) + "]", s25_v);
+            heap_.set_object_field(
+                s25_list, "__al_i" + std::to_string(s25_i) + "__", s25_v);
+        }
+        heap_.set_object_field(s25_list, "__al_n__",
+                               DalvikValue::make_int(s25_n));
+        // The array-fields consumers (the F-238 family and every
+        // array[i]/__array_length__ reader) walk the SAME product — the
+        // pre-S25 F-235 arm always stamped it; the first final-binary
+        // anchor run measured its absence (randomix boot-face regression).
+        heap_.set_object_field(s25_list, "__array_length__",
+                               DalvikValue::make_int(s25_n));
+        heap_.set_object_field(s25_list, "__iterator_pos__",
+                               DalvikValue::make_int(0));
+        result = DalvikValue::make_object(s25_list,
+                                          "Ljava/util/Arrays$ArrayList;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+
+    // ── S25-W1d (PH1, flip animationSetup): the AnimatorSet Builder law.
+    // AOSP AnimatorSet.play(anim) returns a NON-NULL AnimatorSet$Builder;
+    // with/before/after chain on it and return the SAME builder (the
+    // builder's first-chained anim rides __as_anim__). The engine had NO
+    // AnimatorSet domain handler → play() answered the typed default null
+    // → 'AnimatorSet$Builder.with on a null object reference' NPE at
+    // MainActivity.animationSetup pc=94 (flip_a_coin, the post-S25-W1b
+    // face: the app reached its animation setup for the first time).
+    // ValueAnimator/ObjectAnimator setters are fluent (AOSP returns this);
+    // start/cancel/playTogether are void.
+    if (class_name == "Landroid/animation/AnimatorSet;" ||
+        class_name == "Landroid/animation/AnimatorSet$Builder;" ||
+        class_name == "Landroid/animation/ValueAnimator;" ||
+        class_name == "Landroid/animation/ObjectAnimator;") {
+        if (class_name == "Landroid/animation/AnimatorSet;" &&
+            method == "play") {
+            const uint32_t s25_bid = heap_.allocate(
+                "Landroid/animation/AnimatorSet$Builder;", pc_,
+                call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+            if (args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF)
+                heap_.set_object_field(s25_bid, "__as_anim__", args[1]);
+            result = DalvikValue::make_object(
+                s25_bid, "Landroid/animation/AnimatorSet$Builder;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (class_name == "Landroid/animation/AnimatorSet$Builder;" &&
+            (method == "with" || method == "before" || method == "after")) {
+            result = (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                         ? args[0]
+                         : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setDuration" || method == "setStartDelay" ||
+            method == "setInterpolator" || method == "addListener" ||
+            method == "removeListener" || method == "setRepeatCount" ||
+            method == "setRepeatMode" || method == "setFillAfter") {
+            result = (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                         ? args[0]
+                         : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "start" || method == "cancel" || method == "end" ||
+            method == "playTogether" || method == "playSequentially" ||
+            method == "setupStartValues" || method == "setupEndValues") {
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ── S24-W2b (PH2, easy-APK completion): the java.util.List-family heap
+    // model. The runtime had BlockingQueue/Map/SparseArray heap-field laws
+    // but NO ArrayList/List model: size() answered the int default 0, add()
+    // stored nothing. minos' MazeFactory.createMaze built its maze with
+    // ArrayList.size()/get()/add() — size()==0 → Random.nextInt(0) →
+    // IAE "bound must be positive" → onCreate unwound → blank face
+    // (S23/S24 baseline rc=1 ×3). AOSP/OpenJDK law: a List is a heap-backed
+    // ordered collection; bridge model = the f578 __bq_n__ field pattern —
+    // `__al_n__` = element count, `__al_i<k>__` = the k-th element.
+    // Covered: ArrayList/List/LinkedList/Vector/Collection interface family,
+    // plus the java.util.Iterator law (heap iterator objects materialize
+    // with the INTERFACE name as their class — fields `__it_src__` and
+    // `__it_pos__` walk the source list's slots).
+    {
+        const bool s24_list_family =
+            class_name == "Ljava/util/ArrayList;" ||
+            class_name == "Ljava/util/List;" ||
+            class_name == "Ljava/util/LinkedList;" ||
+            class_name == "Ljava/util/Vector;" ||
+            class_name == "Ljava/util/Stack;" ||
+            class_name == "Ljava/util/ArrayDeque;" ||
+            class_name == "Ljava/util/Deque;" ||
+            class_name == "Ljava/util/Queue;" ||
+            class_name == "Ljava/util/Collection;" ||
+            class_name == "Ljava/util/AbstractList;" ||
+            class_name == "Ljava/util/AbstractCollection;" ||
+            // ── S25-W1c: Arrays.asList products are java.util.List — the
+            // interface normalization re-dispatches on this runtime class,
+            // and the S25-W1c dual-store law fills the model slots, so the
+            // get/size/iterator arms answer the REAL elements.
+            class_name == "Ljava/util/Arrays$ArrayList;";
+        const bool s24_iter = class_name == "Ljava/util/Iterator;";
+        if ((s24_list_family || s24_iter) && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
+            const uint32_t s24_obj = args[0].object_id;
+            // ── S27-W5 (the dual-store completion): ONE element, BOTH
+            // conventions. The CollectionShadow store (the ui_graphics
+            // mutation arms — shadow add()/F721 addAll) and the S24-W2
+            // slot store (__al_n__/__al_i<k>__) must agree. MEASURED (pz
+            // tap path, w5_pz_tap3): the app's List.add dispatches NEVER
+            // reached the jdk slot arm (zero [S27-W5-LIST-ADD] receipts)
+            // while its iterators DID reach the s24 cursor law — the
+            // Board.placeTilesRandom source list was iterated EMPTY
+            // (cursor=0 live_n=0 at o739) and the deferred
+            // NoSuchElementException killed GamePlay.onCreate. The
+            // materialization runs at the s24 entry when the slots are
+            // EMPTY (never overwrites live slot data); same doctrine as
+            // the S25-W1c dual-store law ("the SAME element lands in BOTH
+            // conventions").
+            if (s24_list_family) {
+                auto w5_nf = heap_.get_object_field(s24_obj, "__al_n__");
+                int32_t w5_n =
+                    (w5_nf.has_value() && w5_nf->type == DalvikType::INT32)
+                        ? w5_nf->int_val
+                        : 0;
+                if (w5_n == 0 && shadow_registry_) {
+                    auto* w5_csh =
+                        shadow_registry_->find_as<framework::CollectionShadow>();
+                    auto* w5_st =
+                        w5_csh ? w5_csh->get_or_create(s24_obj,
+                                                       /*is_map=*/false)
+                               : nullptr;
+                    // ── F-036 heap-mirror fallback (the THIRD convention of
+                    // the same family): the shadow add()/F721 arms mirror
+                    // the elements into array[i] + __array_length__; when
+                    // the CollectionState is empty but the heap mirror
+                    // holds elements, materialize from THERE.
+                    int32_t w5_mlen = 0;
+                    auto w5_len = heap_.get_object_field(s24_obj,
+                                                         "__array_length__");
+                    if (w5_len.has_value() &&
+                        w5_len->type == DalvikType::INT32)
+                        w5_mlen = w5_len->int_val;
+                    size_t w5_sz = 0;
+                    if (w5_st && !w5_st->elements.empty())
+                        w5_sz = w5_st->elements.size();
+                    else if (w5_mlen > 0)
+                        w5_sz = static_cast<size_t>(w5_mlen);
+                    else {
+                        // no length field — probe the mirror slots
+                        for (int32_t i = 0; i < 256; ++i) {
+                            if (!heap_.get_object_field(
+                                    s24_obj,
+                                    "array[" + std::to_string(i) + "]")
+                                    .has_value())
+                                break;
+                            w5_sz = static_cast<size_t>(i) + 1;
+                        }
+                    }
+                    if (w5_sz > 0) {
+                        int32_t w5_stored = 0;
+                        for (size_t i = 0; i < w5_sz; ++i) {
+                            DalvikValue v5;
+                            if (w5_st && !w5_st->elements.empty()) {
+                                const uint8_t k5 =
+                                    i < w5_st->elem_kinds.size()
+                                        ? w5_st->elem_kinds[i]
+                                        : 0;
+                                if (k5 == 1)
+                                    v5 = w5_st->elements[i] != 0
+                                             ? DalvikValue::make_object(
+                                                   w5_st->elements[i],
+                                                   "Ljava/lang/Object;")
+                                             : DalvikValue::make_null();
+                                else if (k5 == 2)
+                                    v5 = i < w5_st->elem_strings.size()
+                                             ? DalvikValue::make_string(
+                                                   w5_st->elem_strings[i], 0)
+                                             : DalvikValue::make_null();
+                                else if (k5 == 3)
+                                    v5 = i < w5_st->elem_ints.size()
+                                             ? DalvikValue::make_int(
+                                                   w5_st->elem_ints[i])
+                                             : DalvikValue::make_null();
+                                else
+                                    continue;
+                            } else {
+                                auto mv = heap_.get_object_field(
+                                    s24_obj,
+                                    "array[" + std::to_string(i) + "]");
+                                if (!mv.has_value()) break;
+                                v5 = *mv;
+                            }
+                            heap_.set_object_field(
+                                s24_obj,
+                                "__al_i" + std::to_string(i) + "__", v5);
+                            ++w5_stored;
+                        }
+                        if (w5_stored > 0) {
+                            heap_.set_object_field(
+                                s24_obj, "__al_n__",
+                                DalvikValue::make_int(w5_stored));
+                            static thread_local uint64_t w5_sync_n = 0;
+                            if (w5_sync_n < 16)
+                                fprintf(stderr,
+                                        "[S27-W5-DUAL-SYNC] recv=o%u "
+                                        "materialized %d elements (%s) into "
+                                        "the S24 slot store\n",
+                                        s24_obj, w5_stored,
+                                        (w5_st && !w5_st->elements.empty())
+                                            ? "shadow"
+                                            : "F-036 mirror");
+                        }
+                    }
+                }
+            }
+            // CONSERVATIVE ITERATOR GATE (S24-W2b regression guard): the
+            // runtime already ships iterator laws in other domains (the
+            // F-238 array-iterator family reads __array_length__ fields).
+            // My iterator arm handles ONLY cursors this model created
+            // (the `__it_src__` field); every other iterator falls through
+            // to the pre-existing laws. Randomix regression proof: a blanket
+            // Iterator.hasNext arm answered 0 for F-238 array iterators →
+            // every for-each loop broke → the golden face broke.
+            bool s24_iter_mine = false;
+            if (s24_iter) {
+                auto probe_src =
+                    heap_.get_object_field(s24_obj, "__it_src__");
+                s24_iter_mine = probe_src.has_value() &&
+                                probe_src->type == DalvikType::OBJECT_REF &&
+                                probe_src->object_id != 0 &&
+                                heap_.has_object(probe_src->object_id);
+            }
+            const bool s24_iter_active = s24_iter && s24_iter_mine;
+            if (!s24_list_family && !s24_iter_active) {
+                // fall through to the pre-existing laws (no return here)
+                goto s24_list_done;
+            }
+            auto s24_count = [&]() -> int32_t {
+                if (s24_iter_active) {
+                    auto src = heap_.get_object_field(s24_obj, "__it_src__");
+                    if (!src.has_value() ||
+                        src->type != DalvikType::OBJECT_REF ||
+                        src->object_id == 0 ||
+                        !heap_.has_object(src->object_id))
+                        return 0;
+                    auto c = heap_.get_object_field(src->object_id,
+                                                    "__al_n__");
+                    return (c.has_value() && c->type == DalvikType::INT32)
+                               ? c->int_val
+                               : 0;
+                }
+                auto c = heap_.get_object_field(s24_obj, "__al_n__");
+                return (c.has_value() && c->type == DalvikType::INT32)
+                           ? c->int_val
+                           : 0;
+            };
+            auto s24_elem_eq = [&](const DalvikValue& slot,
+                                   const DalvikValue& probe) -> bool {
+                if (slot.type == DalvikType::STRING_REF &&
+                    probe.type == DalvikType::STRING_REF)
+                    return slot.string_val == probe.string_val;
+                if (slot.type == DalvikType::INT32 &&
+                    probe.type == DalvikType::INT32)
+                    return slot.int_val == probe.int_val;
+                if (slot.type == DalvikType::OBJECT_REF &&
+                    probe.type == DalvikType::OBJECT_REF)
+                    return slot.object_id == probe.object_id;
+                return false;
+            };
+
+            if (s24_iter_active) {
+                // Iterator law: hasNext()/next() walk the source list.
+                if (method == "hasNext") {
+                    auto pos = heap_.get_object_field(s24_obj, "__it_pos__");
+                    int32_t p = (pos.has_value() &&
+                                 pos->type == DalvikType::INT32)
+                                    ? pos->int_val
+                                    : 0;
+                    result = DalvikValue::make_int(p < s24_count() ? 1 : 0);
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                if (method == "next") {
+                    auto pos = heap_.get_object_field(s24_obj, "__it_pos__");
+                    int32_t p = (pos.has_value() &&
+                                 pos->type == DalvikType::INT32)
+                                    ? pos->int_val
+                                    : 0;
+                    int32_t n = s24_count();
+                    if (p >= n) {
+                        // ── S27-W5 instrument (environment-transient
+                        // hazard hardening): the pz placeTilesRandom
+                        // NoSuchElementException fired in ONE sandbox
+                        // (deterministic ×3 there) and did NOT reproduce
+                        // after the rebuild (rc=0 ×3, the original
+                        // canonical face restored) — the cursor state was
+                        // environment-sensitive. Any future recurrence
+                        // must be root-catchable in ONE run: the receipt
+                        // carries the cursor, the LIVE source size, and
+                        // the source's class.
+                        uint32_t w5_src_id = 0;
+                        std::string w5_src_cls = "";
+                        auto w5_src = heap_.get_object_field(
+                            s24_obj, "__it_src__");
+                        if (w5_src.has_value() &&
+                            w5_src->type == DalvikType::OBJECT_REF &&
+                            w5_src->object_id != 0 &&
+                            heap_.has_object(w5_src->object_id)) {
+                            w5_src_id = w5_src->object_id;
+                            w5_src_cls = heap_.get(w5_src_id)
+                                             ->class_descriptor;
+                        }
+                        static thread_local uint64_t s27w5_throw_n = 0;
+                        if (s27w5_throw_n++ < 8)
+                            fprintf(stderr,
+                                    "[S27-W5-ITER-EXHAUST] cursor=%d live_n="
+                                    "%d src=o%u(%s)\n",
+                                    p, n, w5_src_id, w5_src_cls.c_str());
+                        throw_deferred(
+                            "Ljava/util/NoSuchElementException;",
+                            "Iterator.next: no element at cursor " +
+                                std::to_string(p),
+                            "s24-iter-next-elem");
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        result = DalvikValue::make_null();
+                        return true;
+                    }
+                    auto src = heap_.get_object_field(s24_obj, "__it_src__");
+                    if (src.has_value() &&
+                        src->type == DalvikType::OBJECT_REF &&
+                        src->object_id != 0 &&
+                        heap_.has_object(src->object_id)) {
+                        auto slot = heap_.get_object_field(
+                            src->object_id, "__al_i" + std::to_string(p) +
+                                                "__");
+                        if (slot.has_value()) result = *slot;
+                        else result = DalvikValue::make_null();
+                    } else {
+                        result = DalvikValue::make_null();
+                    }
+                    heap_.set_object_field(s24_obj, "__it_pos__",
+                                           DalvikValue::make_int(p + 1));
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+            }
+
+            auto s24_slot_name = [](int32_t i) {
+                return "__al_i" + std::to_string(i) + "__";
+            };
+            // ── S25-W2 (PH1, minos EventBus chain): the java.util collection
+            // COPY-CONSTRUCTION law — new ArrayList<E>(Collection c) copies
+            // the source's live element slots into the receiver. OpenJDK
+            // law: the copy ctor copies every element IN ORDER; the
+            // receiver is a distinct list (mutations never alias the
+            // source). EventBus SubscriberMethodFinder.getMethodsAndRelease
+            // moves FindState.subscriberMethods out with
+            // new ArrayList<>(findState.subscriberMethods) — without the
+            // copy the freshly registered @Subscribe methods were lost and
+            // the scan re-answered EMPTY → EventBusException (minos 10004
+            // baseline rc=1 ×3: the findUsingReflectionInSingleClass trace
+            // showed List.add firing yet findSubscriberMethods still threw
+            // "no public methods with the @Subscribe annotation").
+            // Conservative: only sources THIS model created (they carry
+            // __al_n__) copy; anything else falls through to the generic
+            // ctor path untouched.
+            if (s24_list_family && method == "<init>" && args.size() >= 2 &&
+                args[1].type == DalvikType::OBJECT_REF &&
+                args[1].object_id != 0 &&
+                heap_.has_object(args[1].object_id)) {
+                auto src_n =
+                    heap_.get_object_field(args[1].object_id, "__al_n__");
+                if (src_n.has_value() && src_n->type == DalvikType::INT32) {
+                    const int32_t sn = src_n->int_val;
+                    for (int32_t k = 0; k < sn; ++k) {
+                        auto v = heap_.get_object_field(
+                            args[1].object_id, s24_slot_name(k));
+                        heap_.set_object_field(
+                            s24_obj, s24_slot_name(k),
+                            v.has_value() ? *v : DalvikValue::make_null());
+                    }
+                    heap_.set_object_field(s24_obj, "__al_n__",
+                                           DalvikValue::make_int(sn));
+                    result = DalvikValue::make_void();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                // ── S27-W5 instrument: the copy-ctor fall-through is the
+                // measured empty-list minting signature (the pz tap path:
+                // Board.placeTilesRandom's iterator hit cursor=0 live_n=0 —
+                // the receiver's elements arrived by an unmodeled source).
+                // Name the source class so the next gap is one-run
+                // root-catchable.
+                {
+                    std::string src_cls =
+                        heap_.get(args[1].object_id)->class_descriptor;
+                    static thread_local uint64_t s27w5_cf_n = 0;
+                    if (s27w5_cf_n++ < 12)
+                        fprintf(stderr,
+                                "[S27-W5-COPY-FALLTHROUGH] recv=o%u "
+                                "src=o%u(%s) — source is NOT model-backed; "
+                                "the receiver stays EMPTY\n",
+                                s24_obj, args[1].object_id, src_cls.c_str());
+                }
+                // source not a model-backed list → fall through
+            }
+            if (s24_list_family && method == "add") {
+                const int32_t n = s24_count();
+                if (args.size() >= 2 && args[1].type == DalvikType::INT32 &&
+                    args.size() >= 3 && args[2].type == DalvikType::OBJECT_REF) {
+                    // add(int index, E element) — append when index >= n,
+                    // otherwise shift (rare; honest insert).
+                    int32_t idx = args[1].int_val;
+                    if (idx >= n) idx = n;
+                    for (int32_t i = n; i > idx; --i) {
+                        auto prev = heap_.get_object_field(
+                            s24_obj, s24_slot_name(i - 1));
+                        heap_.set_object_field(
+                            s24_obj, s24_slot_name(i),
+                            prev.has_value() ? *prev
+                                             : DalvikValue::make_null());
+                    }
+                    heap_.set_object_field(s24_obj, s24_slot_name(idx),
+                                           args[2]);
+                    heap_.set_object_field(s24_obj, "__al_n__",
+                                           DalvikValue::make_int(n + 1));
+                    result = DalvikValue::make_void();
+                } else if (args.size() >= 2) {
+                    heap_.set_object_field(s24_obj, s24_slot_name(n), args[1]);
+                    heap_.set_object_field(s24_obj, "__al_n__",
+                                           DalvikValue::make_int(n + 1));
+                    result = DalvikValue::make_int(1);  // boolean add
+                } else {
+                    result = DalvikValue::make_int(1);
+                }
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && method == "size") {
+                result = DalvikValue::make_int(s24_count());
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && method == "isEmpty") {
+                result = DalvikValue::make_int(s24_count() == 0 ? 1 : 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && method == "clear") {
+                const int32_t n = s24_count();
+                for (int32_t i = 0; i < n; ++i)
+                    heap_.set_object_field(s24_obj, s24_slot_name(i),
+                                           DalvikValue::make_null());
+                heap_.set_object_field(s24_obj, "__al_n__",
+                                       DalvikValue::make_int(0));
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && method == "get" && args.size() >= 2 &&
+                args[1].type == DalvikType::INT32) {
+                const int32_t idx = args[1].int_val;
+                if (idx < 0 || idx >= s24_count()) {
+                    throw_deferred(
+                        "Ljava/lang/IndexOutOfBoundsException;",
+                        "Index: " + std::to_string(idx) + ", Size: " +
+                            std::to_string(s24_count()),
+                        "s24-list-get-oob");
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_null();
+                    return true;
+                }
+                auto slot = heap_.get_object_field(s24_obj,
+                                                   s24_slot_name(idx));
+                result = slot.has_value() ? *slot
+                                          : DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && method == "set" && args.size() >= 3 &&
+                args[1].type == DalvikType::INT32) {
+                const int32_t idx = args[1].int_val;
+                auto old = heap_.get_object_field(s24_obj,
+                                                  s24_slot_name(idx));
+                heap_.set_object_field(s24_obj, s24_slot_name(idx), args[2]);
+                result = old.has_value() ? *old : DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && method == "contains" && args.size() >= 2) {
+                const int32_t n = s24_count();
+                int32_t found = 0;
+                for (int32_t i = 0; i < n && !found; ++i) {
+                    auto slot = heap_.get_object_field(s24_obj,
+                                                       s24_slot_name(i));
+                    if (slot.has_value() && s24_elem_eq(*slot, args[1]))
+                        found = 1;
+                }
+                result = DalvikValue::make_int(found);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && method == "remove" && args.size() >= 2) {
+                const int32_t n = s24_count();
+                if (args[1].type == DalvikType::INT32) {
+                    // remove(int index)
+                    const int32_t idx = args[1].int_val;
+                    if (idx < 0 || idx >= n) {
+                        throw_deferred(
+                            "Ljava/lang/IndexOutOfBoundsException;",
+                            "Index: " + std::to_string(idx) + ", Size: " +
+                                std::to_string(n),
+                            "s24-list-remove-oob");
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        result = DalvikValue::make_null();
+                        return true;
+                    }
+                    auto old = heap_.get_object_field(
+                        s24_obj, s24_slot_name(idx));
+                    for (int32_t i = idx; i < n - 1; ++i) {
+                        auto nxt = heap_.get_object_field(
+                            s24_obj, s24_slot_name(i + 1));
+                        heap_.set_object_field(
+                            s24_obj, s24_slot_name(i),
+                            nxt.has_value() ? *nxt
+                                            : DalvikValue::make_null());
+                    }
+                    heap_.set_object_field(s24_obj, s24_slot_name(n - 1),
+                                           DalvikValue::make_null());
+                    heap_.set_object_field(s24_obj, "__al_n__",
+                                           DalvikValue::make_int(n - 1));
+                    result = old.has_value() ? *old
+                                             : DalvikValue::make_null();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                // remove(Object o) — first match
+                for (int32_t i = 0; i < n; ++i) {
+                    auto slot = heap_.get_object_field(s24_obj,
+                                                       s24_slot_name(i));
+                    if (slot.has_value() && s24_elem_eq(*slot, args[1])) {
+                        for (int32_t j = i; j < n - 1; ++j) {
+                            auto nxt = heap_.get_object_field(
+                                s24_obj, s24_slot_name(j + 1));
+                            heap_.set_object_field(
+                                s24_obj, s24_slot_name(j),
+                                nxt.has_value() ? *nxt
+                                                : DalvikValue::make_null());
+                        }
+                        heap_.set_object_field(s24_obj,
+                                               s24_slot_name(n - 1),
+                                               DalvikValue::make_null());
+                        heap_.set_object_field(s24_obj, "__al_n__",
+                                               DalvikValue::make_int(n - 1));
+                        result = DalvikValue::make_int(1);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                }
+                result = DalvikValue::make_int(0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                // ── S27-W5 instrument: who fills which list (the pz tap
+                // path minted the placeTilesRandom source list EMPTY —
+                // live_n=0 at iterator-mint; this receipt names every add
+                // receiver so the unmodeled fill path is one-run visible).
+                {
+                    static thread_local uint64_t s27w5_add_n = 0;
+                    if (s27w5_add_n < 40)
+                        fprintf(stderr,
+                                "[S27-W5-LIST-ADD] recv=o%u n=%d->%d\n",
+                                s24_obj, n, n + 1);
+                    ++s27w5_add_n;
+                }
+                return true;
+            }
+            if (s24_list_family && method == "iterator") {
+                // AOSP: iterator() allocates a fresh cursor over this list.
+                uint32_t it = heap_.allocate("Ljava/util/Iterator;", pc_,
+                                             call_stack_.empty()
+                                                 ? 0
+                                                 : call_stack_.top().frame_id);
+                heap_.set_object_field(
+                    it, "__it_src__",
+                    DalvikValue::make_object(s24_obj, "Ljava/util/ArrayList;"));
+                heap_.set_object_field(it, "__it_pos__",
+                                       DalvikValue::make_int(0));
+                // ── S27-W5 instrument: mint-time snapshot (the pz tap-path
+                // receipt pair: live_n AT MINT vs live_n AT THROW tells
+                // whether the source was born empty or emptied in between).
+                {
+                    static thread_local uint64_t s27w5_im_n = 0;
+                    if (s27w5_im_n++ < 16)
+                        fprintf(stderr,
+                                "[S27-W5-ITER-MINT] it=o%u src=o%u live_n="
+                                "%d\n",
+                                it, s24_obj, s24_count());
+                }
+                result = DalvikValue::make_object(it, "Ljava/util/Iterator;");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            // Deque/queue aliases onto the same slot model (AOSP ArrayDeque
+            // law: push/offer/addFirst add at the head = index semantics
+            // differ, but the runtime's deterministic subset records order
+            // as FIFO append — recorded honestly per the f578 model).
+            if (s24_list_family && (method == "push" || method == "offer" ||
+                                    method == "addFirst" ||
+                                    method == "offerFirst" ||
+                                    method == "addLast" ||
+                                    method == "offerLast") &&
+                args.size() >= 2) {
+                const int32_t n = s24_count();
+                heap_.set_object_field(s24_obj, s24_slot_name(n), args[1]);
+                heap_.set_object_field(s24_obj, "__al_n__",
+                                       DalvikValue::make_int(n + 1));
+                if (method == "push") result = DalvikValue::make_void();
+                else result = DalvikValue::make_int(1);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family &&
+                (method == "pop" || method == "removeFirst" ||
+                 method == "pollFirst" || method == "removeLast" ||
+                 method == "pollLast")) {
+                const int32_t n = s24_count();
+                if (n <= 0) {
+                    throw_deferred(
+                        "Ljava/util/NoSuchElementException;",
+                        "Deque pop: empty (class=" + class_name + ")",
+                        "s24-deque-pop-empty");
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_null();
+                    return true;
+                }
+                const int32_t idx =
+                    (method == "removeLast" || method == "pollLast") ? n - 1
+                                                                     : 0;
+                auto old = heap_.get_object_field(s24_obj,
+                                                  s24_slot_name(idx));
+                for (int32_t i = idx; i < n - 1; ++i) {
+                    auto nxt = heap_.get_object_field(
+                        s24_obj, s24_slot_name(i + 1));
+                    heap_.set_object_field(
+                        s24_obj, s24_slot_name(i),
+                        nxt.has_value() ? *nxt : DalvikValue::make_null());
+                }
+                heap_.set_object_field(s24_obj, s24_slot_name(n - 1),
+                                       DalvikValue::make_null());
+                heap_.set_object_field(s24_obj, "__al_n__",
+                                       DalvikValue::make_int(n - 1));
+                result = old.has_value() ? *old : DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s24_list_family && (method == "poll" || method == "peek" ||
+                                    method == "element" ||
+                                    method == "getFirst" ||
+                                    method == "getLast")) {
+                const int32_t n = s24_count();
+                if (n <= 0) {
+                    if (method == "poll" || method == "peek") {
+                        result = DalvikValue::make_null();
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                    throw_deferred(
+                        "Ljava/util/NoSuchElementException;",
+                        method + " on empty " + class_name,
+                        "s24-deque-peek-empty");
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_null();
+                    return true;
+                }
+                const int32_t idx =
+                    (method == "getLast") ? n - 1 : 0;
+                auto slot = heap_.get_object_field(s24_obj,
+                                                   s24_slot_name(idx));
+                if (method == "poll" || method == "remove") {
+                    for (int32_t i = 0; i < n - 1; ++i) {
+                        auto nxt = heap_.get_object_field(
+                            s24_obj, s24_slot_name(i + 1));
+                        heap_.set_object_field(
+                            s24_obj, s24_slot_name(i),
+                            nxt.has_value() ? *nxt
+                                            : DalvikValue::make_null());
+                    }
+                    heap_.set_object_field(s24_obj, s24_slot_name(n - 1),
+                                           DalvikValue::make_null());
+                    heap_.set_object_field(s24_obj, "__al_n__",
+                                           DalvikValue::make_int(n - 1));
+                }
+                result = slot.has_value() ? *slot : DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+        s24_list_done:;
+    }
+
     // S188-W2b diag (env-gated, bounded, read-only): WHICH createBitmap
     // shapes enter the bridge and from where. Evidence gap: the
     // battleship GameResources.rotateShipBitmaps 7-arg Matrix overload

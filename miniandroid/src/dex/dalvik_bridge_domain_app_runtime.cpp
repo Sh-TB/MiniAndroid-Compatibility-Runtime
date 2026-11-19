@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "framework/vector_raster.h"  // S27-W1: the vector rasterization law
 #include <limits>  // W20-K (S237-WS6): INVALID_ROW_ID
 
 namespace miniandroid {
@@ -4049,7 +4050,30 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
         std::string prefs_pkg = package_name_.empty() ? std::string("unknown.package") : package_name_;
         // F-NEW-234: per-package law — <root>/data/data/<pkg>/shared_prefs.
         std::string prefs_dir = Storage::context_dir("shared_prefs").string();
-        std::string prefs_file = prefs_dir + "/" + prefs_name + ".xml";
+        // AUDIT-C6 (2026-11-23): the prefs name rides verbatim into the
+        // host path — `../../..` or an absolute name read/wrote ANY host
+        // file. Law: a prefs name is a single path token — keep
+        // [A-Za-z0-9._-], defuse everything else. AOSP
+        // ContextImpl.makeFilename rejects path separators with the same
+        // intent.
+        auto prefs_name_token = [](const std::string& raw) {
+            std::string out;
+            for (char c : raw)
+                if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+                    (c >= '0' && c <= '9') || c == '.' || c == '_' ||
+                    c == '-')
+                    out.push_back(c);
+            // Collapse consecutive dots — a filtered traversal name must
+            // never still contain a ".." substring.
+            std::string collapsed;
+            for (char c : out) {
+                if (c == '.' && !collapsed.empty() && collapsed.back() == '.')
+                    continue;
+                collapsed.push_back(c);
+            }
+            return collapsed.empty() ? std::string("default") : collapsed;
+        };
+        std::string prefs_file = prefs_dir + "/" + prefs_name_token(prefs_name) + ".xml";
         std::ifstream infile(prefs_file);
         if (infile.is_open()) {
             std::string line;
@@ -4245,7 +4269,30 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
         std::string prefs_pkg = package_name_.empty() ? std::string("unknown.package") : package_name_;
         // F-NEW-234: per-package law — <root>/data/data/<pkg>/shared_prefs.
         std::string prefs_dir = Storage::context_dir("shared_prefs").string();
-        std::string prefs_file = prefs_dir + "/" + prefs_name + ".xml";
+        // AUDIT-C6 (2026-11-23): the prefs name rides verbatim into the
+        // host path — `../../..` or an absolute name read/wrote ANY host
+        // file. Law: a prefs name is a single path token — keep
+        // [A-Za-z0-9._-], defuse everything else. AOSP
+        // ContextImpl.makeFilename rejects path separators with the same
+        // intent.
+        auto prefs_name_token = [](const std::string& raw) {
+            std::string out;
+            for (char c : raw)
+                if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+                    (c >= '0' && c <= '9') || c == '.' || c == '_' ||
+                    c == '-')
+                    out.push_back(c);
+            // Collapse consecutive dots — a filtered traversal name must
+            // never still contain a ".." substring.
+            std::string collapsed;
+            for (char c : out) {
+                if (c == '.' && !collapsed.empty() && collapsed.back() == '.')
+                    continue;
+                collapsed.push_back(c);
+            }
+            return collapsed.empty() ? std::string("default") : collapsed;
+        };
+        std::string prefs_file = prefs_dir + "/" + prefs_name_token(prefs_name) + ".xml";
         std::ifstream infile(prefs_file);
         if (infile.is_open()) {
             // ST-6 FIX round-trip: the writer XML-escapes names/values — the
@@ -6486,10 +6533,21 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
                     sub_node && sub_node->parent_id == content_parent;
                 if (!already_under_content && content_parent != r005_sub &&
                     !f220_content_inside_sub) {
-                    vs->add_child(content_parent, r005_sub);
-                    std::cerr << "[F165-CONTENT] view=" << r005_sub
-                              << " installed under content parent="
-                              << content_parent << std::endl;
+                    // Honest receipt law: the print fires only when the edge
+                    // REALLY landed (the baseline printed "installed" even
+                    // when the G11 cycle guard rejected the edge — a false
+                    // receipt for the census gap).
+                    if (vs->add_child(content_parent, r005_sub)) {
+                        std::cerr << "[F165-CONTENT] view=" << r005_sub
+                                  << " installed under content parent="
+                                  << content_parent << std::endl;
+                    } else {
+                        std::cerr << "[F165-CONTENT] view=" << r005_sub
+                                  << " NOT installed under content parent="
+                                  << content_parent
+                                  << " (add_child rejected: cycle/identity law)"
+                                  << std::endl;
+                    }
                 }
                 if (auto* act2 =
                         shadow_registry_->find_as<framework::ActivityShadow>()) {
@@ -6501,6 +6559,99 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
                         vs->layout_dirty = true;
                         std::cerr << "[F165-CONTENT] activity content root="
                                   << r005_sub << std::endl;
+                        // ── S27-W3 (the content-view attachment law,
+                        // appcompat family) ────────────────────────────
+                        // AOSP AppCompatDelegateImpl.setContentView(int):
+                        // ensureSubDecor() FIRST, then inflate(resId,
+                        // mContentParent) — the app layout lands INSIDE the
+                        // id-swapped ContentFrameLayout. The runtime inflates
+                        // FIRST (U007 → u007_inflate_root_) and assembles the
+                        // subdecor SECOND, so the app root stayed OUTSIDE the
+                        // window tree (flip baseline: root 461 carried only
+                        // the S83-inverted stray content child 800100; the
+                        // census walked decor 815 → subdecor 856 →
+                        // ContentFrameLayout 860 children=0 → verdict
+                        // DEFAULT_BACKGROUND_ONLY, rc=1 ×3). Law: the
+                        // id-swapped content parent adopts the U007 app root
+                        // — AOSP contentParent.addView(appLayout).
+                        // Preconditions (all honest):
+                        //   * the root is recorded and is NOT the subdecor
+                        //     itself (never self-mount);
+                        //   * the root is NOT already inside the SUBDECOR
+                        //     subtree (idempotent — composes with the
+                        //     wave-time S24-W1 orphan adoption, which keeps
+                        //     its parent_id==0 gate);
+                        //   * a S83-inversion stray (a 0x01020002-stamped
+                        //     FrameLayout CHILD of the app root — the #676
+                        //     S83-CONTENT-CHILD family artifact: the lazy
+                        //     content materialize ran with receiver=app root)
+                        //     is detached FIRST — the content parent belongs
+                        //     to the window, never to the app root. add_child
+                        //     then re-parents loudly (GP-LAYOUT-003) so the
+                        //     receipt names the old (duality) parent.
+                        // MEASURED guard note (flip w3_fix_r1): the F-023
+                        // PARENTLINK re-parents the app root under the
+                        // ACTIVITY node ([GP-LAYOUT-003] 761→32) and the
+                        // activity node hangs under the DECOR — so an
+                        // ancestor walk to the DECOR would wrongly call the
+                        // root "attached". The census roots at the ACTIVITY
+                        // CONTENT ROOT (the subdecor 854 → ContentFrameLayout
+                        // 858), and the duality branch (decor → activity
+                        // node → app root) is never walked — the guard must
+                        // test reachability from the SUBDECOR, not the decor.
+                        const uint32_t s27w3_root = act2->u007_inflate_root();
+                        if (s27w3_root != 0 && s27w3_root != r005_sub &&
+                            content_parent != 0 &&
+                            content_parent != s27w3_root) {
+                            bool s27w3_inside = false;
+                            for (uint32_t anc = s27w3_root; anc != 0;) {
+                                const auto* an = vs->find_node(anc);
+                                if (an == nullptr) break;
+                                if (anc == r005_sub) {
+                                    s27w3_inside = true;
+                                    break;
+                                }
+                                anc = an->parent_id;
+                            }
+                            if (!s27w3_inside) {
+                                if (const auto* rn =
+                                        vs->find_node(s27w3_root)) {
+                                    for (uint32_t s27c : rn->children) {
+                                        const auto* scn = vs->find_node(s27c);
+                                        if (scn != nullptr &&
+                                            scn->android_view_id ==
+                                                (int32_t)0x01020002) {
+                                            vs->detach_from_parent(s27c);
+                                            std::cerr << "[S27-W3-UNLINK]"
+                                                      << " stray content node="
+                                                      << s27c
+                                                      << " detached from app root="
+                                                      << s27w3_root
+                                                      << " (S83-CONTENT-CHILD"
+                                                      << " inversion, #676 law)"
+                                                      << std::endl;
+                                            break;
+                                        }
+                                    }
+                                }
+                                if (vs->add_child(content_parent, s27w3_root)) {
+                                    std::cerr << "[S27-W3-ADOPT] U007 app root="
+                                              << s27w3_root
+                                              << " adopted under id-swapped"
+                                              << " content parent="
+                                              << content_parent
+                                              << " (AOSP contentParent.addView law)"
+                                              << std::endl;
+                                } else {
+                                    std::cerr << "[S27-W3-ADOPT] app root="
+                                              << s27w3_root
+                                              << " NOT adopted under content parent="
+                                              << content_parent
+                                              << " (add_child rejected)"
+                                              << std::endl;
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -7800,6 +7951,56 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
                     std::cerr << "[RES] C9-3 vector intrinsic " << wpx << "x"
                               << hpx << " (density " << dev_density
                               << ") for " << path << std::endl;
+                    // ── S27-W1 (#633/#634) — the vector rasterization law ──
+                    // AOSP VectorDrawable.draw fills every <path> child (SVG
+                    // pathData + fillColor, document order, viewport→bounds
+                    // aspect-preserving centered) into the drawable's bounds.
+                    // The wrapper previously carried ONLY the intrinsic dims,
+                    // so every setImageDrawable(VectorDrawable) blocked on
+                    // "no probeable bitmap" (flip's coin face, view 569).
+                    // The law rasterizes the SAME parsed AXML ONCE into a
+                    // real Bitmap (BitmapStore pixels at the intrinsic size,
+                    // capped 2048) and binds it as the wrapper's "bitmap"
+                    // field — the R-NEW-360 probe name — so the existing
+                    // g04 fit-rect + draw_image pipeline paints it like
+                    // every other decoded bitmap. No second render path.
+                    const int vr_w = (int)(wpx + 0.5f);
+                    const int vr_h = (int)(hpx + 0.5f);
+                    if (vr_w > 0 && vr_h > 0 && vr_w <= 2048 &&
+                        vr_h <= 2048) {
+                        framework::VectorRasterStats vstats;
+                        std::vector<uint8_t> vrgba;
+                        if (framework::vector_rasterize(ax.root(), vr_w, vr_h,
+                                                        vrgba, vstats) &&
+                            !vrgba.empty()) {
+                            framework::DalvikHeapAdapter vr_heap(&heap_,
+                                                                 this);
+                            const uint32_t vb =
+                                vr_heap.allocate("Landroid/graphics/Bitmap;");
+                            if (vb != 0) {
+                                framework::BitmapStore::instance().store(
+                                    vb, vr_w, vr_h, std::move(vrgba),
+                                    "vector-decode:" +
+                                        path.substr(
+                                            path.find_last_of('/') + 1));
+                                heap_.set_object_field(
+                                    dw, "bitmap",
+                                    DalvikValue::make_object(
+                                        vb, "Landroid/graphics/Bitmap;"));
+                            }
+                            std::cerr << "[S27-W1] vector rasterized " << path
+                                      << " " << vr_w << "x" << vr_h
+                                      << " paths=" << vstats.painted_paths
+                                      << "/" << vstats.paths
+                                      << " contours=" << vstats.contours
+                                      << " bmp_oid=" << vb << std::endl;
+                        } else {
+                            std::cerr << "[S27-W1] vector rasterize SKIPPED "
+                                      << path << " paths=" << vstats.paths
+                                      << " skip=" << vstats.first_skip
+                                      << std::endl;
+                        }
+                    }
                 }
                 // ── S231 (cODER-ohc) — <bitmap> XML BitmapDrawable law ────
                 // AOSP BitmapDrawableInflater.inflate: a res/drawable/*.xml
@@ -8190,6 +8391,50 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     // VibratorManager"). Never-null row per the F-C4-542 family.
     {"vibrator_manager", "Landroid/os/VibratorManager;"},
 };
+
+        // ── S23-W3 (easy-APK campaign): the AOSP getSystemService(Class)
+        // overload law. farmerbb/Notepad's startup hit this gap: androidx
+        // ContextCompat.getSystemService(Context, AutofillManager.class)
+        // passed a materialized Class token (OBJECT_REF of
+        // Ljava/lang/Class; carrying __referent_desc) — the old law only
+        // resolved STRING service names, answered null, and the app's
+        // autofill helper threw ISE "Autofill service could not be
+        // located." → onCreate unwound → blank. AOSP: the manager OBJECT
+        // always exists (enabled-ness is the manager's internal state —
+        // isEnabled()=false without a service, never a null manager).
+        // Law: resolve the token's referent descriptor (CLASS_REF carries
+        // it directly in class_desc — FIX-M3-012; heap tokens carry it in
+        // __referent_desc — the token materialization law) and answer the
+        // singleton of THAT manager class.
+        if (args.size() >= 2) {
+            std::string referent_desc;
+            std::string cls1 = args[1].class_desc;
+            if (args[1].type == DalvikType::CLASS_REF &&
+                cls1.size() > 1 && cls1.front() == 'L' &&
+                cls1.back() == ';' && cls1 != "Ljava/lang/Class;") {
+                referent_desc = cls1;
+            } else if (args[1].type == DalvikType::OBJECT_REF &&
+                       cls1 == "Ljava/lang/Class;" &&
+                       args[1].object_id != 0) {
+                auto rd = heap_.get_object_field(args[1].object_id,
+                                                 "__referent_desc");
+                if (rd.has_value() && rd->type == DalvikType::STRING_REF &&
+                    rd->string_val.size() > 1)
+                    referent_desc = rd->string_val;
+            }
+            if (!referent_desc.empty()) {
+                result = get_or_create_singleton(referent_desc);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                std::cerr << "[S23-W3-GSS-CLASS] getSystemService(<Class "
+                          << referent_desc << ">) → singleton o"
+                          << (result.type == DalvikType::OBJECT_REF
+                                  ? result.object_id
+                                  : 0)
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << std::endl;
+                return true;
+            }
+        }
 
         const char* smp = kv_table_find(t_service_map,
                 sizeof(t_service_map) / sizeof(t_service_map[0]),

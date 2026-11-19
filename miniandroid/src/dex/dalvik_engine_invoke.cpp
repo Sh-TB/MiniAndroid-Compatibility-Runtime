@@ -247,6 +247,232 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     }
 
     struct F107Guard { PhaseClock::Phase& ph; uint64_t t0; ~F107Guard(){{ phase_clock().exit(ph, t0);}} } f107_guard{phase_clock().recursive_invoke, f107_t0};
+
+    // ── S27-W2 (#633/#634) — the androidx viewmodel initializer DSL law ────
+    // AOSP InitializerViewModelFactory.create(Class, CreationExtras): scan
+    // the recorded initializers; the element whose clazz Class equals
+    // modelClass answers through its Function1 lambda — the lambda body IS
+    // the registered initializer and runs REAL bytecode (SavedStateHandleSupport's
+    // initializer { SavedStateHandlesVM() } constructs SavedStateHandlesVM via
+    // its own <init>). flip died at this create's pc=75 IAE ("No initializer
+    // set for given class androidx.lifecycle.SavedStateHandlesVM") inside
+    // LifecycleRegistry.sync → SavedStateHandleAttacher → the provider lazy —
+    // MainActivity.onCreate unwound (APP BOUNDARY), the content tree never
+    // attached, and the S27-W1-rasterized coin face never painted. The law
+    // mirrors the AOSP loop against the REAL heap state: the receiver's
+    // "initializers" array, each ViewModelInitializer's "clazz" Class token
+    // (F-282/F-103 __referent_desc identity) compared to modelClass's
+    // descriptor, and the MATCHING element's "initializer" Function1 invoked
+    // through this same real dispatch path (runtime-class-first, F-068).
+    // No match (or the array absent/empty) → fall through: the REAL loop
+    // bytecode executes unchanged and the AOSP IAE stays honest.
+    if (declaring_class ==
+            "Landroidx/lifecycle/viewmodel/InitializerViewModelFactory;" &&
+        method_name == "create" && args.size() >= 3) {
+        const bool s27w2_diag =
+            std::getenv("MINIANDROID_S27W2_TRACE") != nullptr;
+        const uint32_t s27_recv =
+            !args.empty() && args[0].type == DalvikType::OBJECT_REF
+                ? args[0].object_id
+                : 0;
+        std::string s27_model_desc;
+        if (args.size() > 1) {
+            const DalvikValue& s27_mc = args[1];
+            if (s27_mc.type == DalvikType::CLASS_REF) {
+                s27_model_desc = s27_mc.class_desc;
+            } else if (s27_mc.type == DalvikType::OBJECT_REF &&
+                       s27_mc.object_id != 0) {
+                auto s27_rd = heap_.get_object_field(s27_mc.object_id,
+                                                     "__referent_desc");
+                if (s27_rd.has_value() &&
+                    s27_rd->type == DalvikType::STRING_REF)
+                    s27_model_desc = s27_rd->string_val;
+            }
+        }
+        uint32_t s27_arr_v = 0;
+        if (s27_recv != 0) {
+            auto s27_af =
+                heap_.get_object_field(s27_recv, "initializers");
+            if (s27_af.has_value() &&
+                s27_af->type == DalvikType::OBJECT_REF &&
+                s27_af->object_id != 0) {
+                s27_arr_v = s27_af->object_id;
+            }
+        }
+        const bool s27_arr_found = s27_arr_v != 0;
+        const uint32_t s27_arr = s27_arr_v;
+        int32_t s27_len = 0;
+        if (s27_arr_found) {
+            auto s27_lf =
+                heap_.get_object_field(s27_arr, "__array_length__");
+            if (!s27_lf.has_value() || s27_lf->type != DalvikType::INT32)
+                s27_lf = heap_.get_object_field(s27_arr,
+                                                "__new_array_length__");
+            if (s27_lf.has_value() && s27_lf->type == DalvikType::INT32)
+                s27_len = s27_lf->int_val;
+        }
+        if (s27w2_diag)
+            std::cerr << "[S27-W2] create recv=o" << s27_recv << " model="
+                      << (s27_model_desc.empty() ? "?" : s27_model_desc)
+                      << " arr="
+                      << (s27_arr_found ? std::to_string(s27_arr) : "ABSENT")
+                      << " len=" << s27_len << " caller=" << current_class_
+                      << "." << current_method_ << std::endl;
+        // S27-W2 length-honesty: a RECORDED 0 is authoritative (F-NEW-268b
+        // family), but an ABSENT length field is metadata the allocating
+        // law never wrote (the copyOf family) — the array[i] slots are the
+        // ground truth. Scan the slots directly (bounded) and honor the
+        // recorded length only as a cap.
+        int32_t s27_scan = s27_len > 0 ? s27_len : 64;
+        if (s27_arr_found && s27_len <= 0) {
+            int32_t s27_found = 0;
+            for (int32_t s27_i = 0; s27_i < 64; ++s27_i) {
+                auto s27_pf = heap_.get_object_field(
+                    s27_arr, "array[" + std::to_string(s27_i) + "]");
+                if (!s27_pf.has_value()) break;
+                s27_found = s27_i + 1;
+            }
+            if (s27w2_diag)
+                std::cerr << "[S27-W2] lenfield unrecorded; slot scan found="
+                          << s27_found
+                          << " __array_length__="
+                          << (heap_.get_object_field(s27_arr,
+                                                     "__array_length__")
+                                  .has_value()
+                                  ? "present"
+                                  : "ABSENT")
+                          << std::endl;
+            s27_scan = s27_found;
+        }
+        if (s27_arr_found && s27_scan > 0) {
+            for (int32_t s27_i = 0; s27_i < s27_scan; ++s27_i) {
+                uint32_t s27_elem = 0;
+                auto s27_ef = heap_.get_object_field(
+                    s27_arr, "array[" + std::to_string(s27_i) + "]");
+                s27_elem = (s27_ef.has_value() &&
+                            s27_ef->type == DalvikType::OBJECT_REF)
+                               ? s27_ef->object_id
+                               : 0;
+                if (s27_elem == 0) continue;
+                auto s27_cf = heap_.get_object_field(s27_elem, "clazz");
+                uint32_t s27_clazz =
+                    (s27_cf.has_value() &&
+                     s27_cf->type == DalvikType::OBJECT_REF)
+                        ? s27_cf->object_id
+                        : 0;
+                if (s27_clazz == 0) continue;
+                auto s27_crd =
+                    heap_.get_object_field(s27_clazz, "__referent_desc");
+                if (!s27_crd.has_value() ||
+                    s27_crd->type != DalvikType::STRING_REF)
+                    continue;
+                const bool s27_match =
+                    s27_crd->string_val == s27_model_desc;
+                if (s27w2_diag)
+                    std::cerr << "[S27-W2] initializer[" << s27_i
+                              << "] clazz=" << s27_crd->string_val
+                              << (s27_match ? " MATCH" : "") << std::endl;
+                if (!s27_match) continue;
+                auto s27_lf2 =
+                    heap_.get_object_field(s27_elem, "initializer");
+                uint32_t s27_lambda =
+                    (s27_lf2.has_value() &&
+                     s27_lf2->type == DalvikType::OBJECT_REF)
+                        ? s27_lf2->object_id
+                        : 0;
+                if (s27_lambda == 0) continue;
+                std::string s27_lambda_cls;
+                if (!heap_.get_object_class(s27_lambda, s27_lambda_cls) ||
+                    s27_lambda_cls.empty())
+                    s27_lambda_cls = "Lkotlin/jvm/functions/Function1;";
+                DalvikValue s27_ret;
+                DalvikExecutionResult s27_tmp;
+                std::vector<DalvikValue> s27_args;
+                s27_args.push_back(
+                    DalvikValue::make_object(s27_lambda, s27_lambda_cls));
+                for (size_t s27_k = 2; s27_k < args.size(); ++s27_k)
+                    s27_args.push_back(args[s27_k]);
+                if (try_recursive_invoke(s27_lambda_cls, "invoke", s27_args,
+                                         s27_ret, s27_tmp, "")) {
+                    std::cerr << "[S27-W2] InitializerViewModelFactory.create "
+                                 "matched initializer["
+                              << s27_i << "] for " << s27_model_desc
+                              << " → Function1.invoke ran real bytecode ("
+                              << s27_lambda_cls << " obj#" << s27_lambda
+                              << ")" << std::endl;
+                    return_val = s27_ret;
+                    return true;
+                }
+                if (s27w2_diag)
+                    std::cerr << "[S27-W2] initializer[" << s27_i
+                              << "] lambda invoke failed (" << s27_lambda_cls
+                              << ".invoke) — falling through" << std::endl;
+            }
+        }
+        // no match ran → the REAL loop bytecode executes unchanged
+    }
+    // ── S27-W2 law A: the ViewModelInitializer construction record ───────
+    // AOSP InitializerViewModelFactoryBuilder.addInitializer stores every
+    // element through a List.add; the engine's dispatch dropped the add on
+    // the floor (flip's SavedStateHandleSupport FACTORY built an EMPTY
+    // initializers array — [S27-W2] arr=1084 len=0 with a present,
+    // authoritative __array_length__=0). The element IDENTITY is its own
+    // <init> — record it unconditionally; the build() law (below)
+    // materializes the recorded elements into the REAL array.
+    if (declaring_class ==
+            "Landroidx/lifecycle/viewmodel/ViewModelInitializer;" &&
+        method_name == "<init>" && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0) {
+        const uint32_t s27_oid = args[0].object_id;
+        bool s27_dup = false;
+        for (const uint32_t s27_p : s27w2_pending_initializers_)
+            if (s27_p == s27_oid) { s27_dup = true; break; }
+        if (!s27_dup) s27w2_pending_initializers_.push_back(s27_oid);
+    }
+    // ── S27-W2 law B: Builder.build() materializes the REAL array ────────
+    // AOSP build(): InitializerViewModelFactory(*initializers.toTypedArray())
+    // — the transfer chain (ArrayList backing store → toArray → vararg)
+    // crossed three engine dispatch boundaries and answered EMPTY. The law
+    // materializes the recorded <init> elements DIRECTLY into the vararg
+    // array + constructs the factory on the heap with the array bound as
+    // the "initializers" field (the real create() loop reads exactly this
+    // field — iget field#16169). No app knowledge; androidx-name-scoped.
+    if (declaring_class ==
+            "Landroidx/lifecycle/viewmodel/InitializerViewModelFactoryBuilder;" &&
+        method_name == "build" && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0 &&
+        !s27w2_pending_initializers_.empty()) {
+        const int32_t s27_n =
+            (int32_t)s27w2_pending_initializers_.size();
+        const uint32_t s27_arr = heap_.allocate(
+            "[Landroidx/lifecycle/viewmodel/ViewModelInitializer;", pc_, 0);
+        heap_.set_object_field(s27_arr, "__array_length__",
+                               DalvikValue::make_int(s27_n));
+        for (int32_t s27_i = 0; s27_i < s27_n; ++s27_i) {
+            heap_.set_object_field(
+                s27_arr,
+                "array[" + std::to_string(s27_i) + "]",
+                DalvikValue::make_object(
+                    s27w2_pending_initializers_[(size_t)s27_i],
+                    "Landroidx/lifecycle/viewmodel/ViewModelInitializer;"));
+        }
+        const uint32_t s27_factory = heap_.allocate(
+            "Landroidx/lifecycle/viewmodel/InitializerViewModelFactory;",
+            pc_, 0);
+        heap_.set_object_field(
+            s27_factory, "initializers",
+            DalvikValue::make_object(
+                s27_arr,
+                "[Landroidx/lifecycle/viewmodel/ViewModelInitializer;"));
+        s27w2_pending_initializers_.clear();
+        std::cerr << "[S27-W2] Builder.build materialized " << s27_n
+                  << " recorded initializer(s) → factory obj#" << s27_factory
+                  << " initializers array obj#" << s27_arr << std::endl;
+        return_val = DalvikValue::make_object(
+            s27_factory,
+            "Landroidx/lifecycle/viewmodel/InitializerViewModelFactory;");
+        return true;
+    }
     // ── W10 (Coder-4) CTOR PROBE (diagnostic, env MINIANDROID_W10_CTOR_PROBE)
     // — every try_recursive_invoke entry + candidate-scan row for
     // AutoSizeHelper-family classes. Zero behavior change. Proven the
@@ -2214,6 +2440,12 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                                            " len=" + std::to_string(len) +
                                            " arr_len=" + std::to_string(arr_len),
                                        "STREAM-READ");
+                        // AUDIT-H2 (2026-11-23): this return path skipped
+                        // the recursion_depth_ decrement — every hostile
+                        // read() burned one unit of the 2048 budget
+                        // FOREVER. The sibling success paths decrement
+                        // before their return; so does this one now.
+                        recursion_depth_--;
                         return true;
                     }
                     size_t remaining = content.size() - p;
@@ -7031,6 +7263,10 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                            "f141-null-recv-core");
             return_val = DalvikValue::make_null();
             last_invoke_return_ = return_val;
+            // AUDIT-H2 (2026-11-23): second permanent-budget leak path —
+            // the null-receiver NPE returned without releasing the unit
+            // the entry took (the androidx pattern fires this CONSTANTLY).
+            recursion_depth_--;
             return true;
         }
         uint64_t f107_e0 = 0; phase_clock().enter(phase_clock().invoke_execute, f107_e0);
@@ -8851,6 +9087,10 @@ bool DalvikExecutionEngine::dispatch_custom_view_measure(
         if (node->dex_measure_valid) {
             out_w = node->dex_measured_w;
             out_h = node->dex_measured_h;
+            // S27-W4: a GENUINE DEX write-back supersedes the takeover
+            // judgment — the paired onLayout re-dispatch is trustworthy
+            // again for the next pass.
+            node->dex_measure_takeover = false;
         }
         // R-NEW-466 (CONT-11 W7, AOSP measure→layout pairing): View.java
         // measure() sets PFLAG_LAYOUT_REQUIRED after onMeasure returns —
@@ -9686,6 +9926,36 @@ bool DalvikExecutionEngine::dispatch_view_relayout(
     // R-NEW-441 degenerate-frame gate (same law as the one-shot dispatch):
     // a 0x0 frame is never a laid-out window on real Android.
     if (r - l <= 0 && b - t <= 0) return false;
+    // ── S27-W4 (the layout arm of the R-NEW-438 incomplete-emulation law):
+    // the R-NEW-466/R445 re-layout re-runs the REAL DEX onLayout after
+    // every re-measure. For a container whose DEX onMeasure was judged an
+    // incomplete emulation THIS pass (the R-NEW-438 measure-side takeover
+    // ran — dex_measure_takeover), the same DEX onLayout is the same
+    // unreliable surface: MEASURED (flip w4_diag4), the real
+    // androidx.ConstraintLayout.onLayout calls child.layout(0,0,0,0) for
+    // EVERY child EVERY frame ([T58-FRAME] pc=70 receipts) and the layout
+    // shadow faithfully overwrites the canonical F-148 frames
+    // (374,794 331x331) with 0x0 — the coin face clipped out of the draw
+    // walk. AOSP doctrine (same as the measure arm): the native container
+    // law is authoritative. Skip the re-dispatch when the canonical native
+    // frame is non-degenerate; a degenerate canonical frame keeps the DEX
+    // onLayout (its only placement hope).
+    if (node->dex_measure_takeover) {
+        node->dex_measure_takeover = false;  // consume for this pass
+        if (node->measured_width > 0 && node->measured_height > 0) {
+            static thread_local uint64_t s27w4_skip_n = 0;
+            if (s27w4_skip_n < 16)
+                fprintf(stderr,
+                        "[S27-W4-RELAYOUT-SKIP] %s view=%u: the R-NEW-438 "
+                        "measure-side takeover judged the DEX chain an "
+                        "incomplete emulation this pass; the canonical "
+                        "native frame (%dx%d) is authoritative — DEX "
+                        "onLayout re-dispatch skipped\n",
+                        node->class_desc.c_str(), view_object_id,
+                        node->measured_width, node->measured_height);
+            return false;
+        }
+    }
     // Only views whose DEX chain actually overrides onLayout.
     std::string cls = node->class_desc;
     if (!cls.empty() && cls[0] == 'L' && cls.find('.') != std::string::npos) {
@@ -11588,6 +11858,63 @@ bool DalvikExecutionEngine::dispatch_attached_subtree_from(uint32_t root_view_id
     if (shadow_registry_ == nullptr) return false;
     auto* view_shadow = shadow_registry_->find_as<framework::ViewShadow>();
     if (view_shadow == nullptr) return false;
+
+    // ── S24-W1 (PH1, easy-APK completion campaign): the AOSP mContentParent
+    // adoption law. PhoneWindow.setContentView(res) attaches the inflated
+    // root under the CONTENT PARENT (the android.R.id.content host — in the
+    // appcompat sub-decor stack that host is the ContentFrameLayout). The
+    // sub-decor path (R005-DECOR) links the FitWindows stack under the
+    // window decor, but the U007 res-inflate root was only RECORDED for
+    // first-traversal attach — no node ever adopted it: the renderer walked
+    // the decor alone, ContentFrameLayout reported children=0 and the face
+    // stayed blank (flip_a_coin / tallybook / minos family; S23 baseline:
+    // "[P0-1-ORDER] first-traversal attach wave root=461 attached=0" +
+    // walk root=856 FitWindowsLinearLayout → 860 ContentFrameLayout
+    // children=0). Law: an orphan root (parent_id==0) whose node exists is
+    // adopted by the ContentFrameLayout-family node of the CURRENT
+    // activity's decor subtree — AOSP ViewGroup.addView(mContentParent,
+    // root) ownership, keyed by CLASS FAMILY, never by package name.
+    {
+        const auto* s24_root = view_shadow->find_node(root_view_id);
+        if (s24_root != nullptr && !s24_root->class_desc.empty() &&
+            s24_root->parent_id == 0) {
+            uint32_t s24_act = 0;
+            if (auto* act = shadow_registry_->find_as<
+                    framework::ActivityShadow>())
+                s24_act = act->current_activity_id();
+            auto dit = window_decor_for_activity_.find(s24_act);
+            if (s24_act != 0 && dit != window_decor_for_activity_.end()) {
+                // BFS the decor subtree for the content-frame-family host.
+                std::vector<uint32_t> s24_bfs{dit->second};
+                std::unordered_set<uint32_t> s24_seen;
+                uint32_t s24_content = 0;
+                for (size_t bi = 0;
+                     bi < s24_bfs.size() && s24_content == 0; ++bi) {
+                    uint32_t s24_id = s24_bfs[bi];
+                    if (!s24_seen.insert(s24_id).second) continue;
+                    const auto* n = view_shadow->find_node(s24_id);
+                    if (n == nullptr) continue;
+                    if (n->class_desc.find("ContentFrameLayout") !=
+                            std::string::npos &&
+                        s24_id != root_view_id) {
+                        s24_content = s24_id;
+                        break;
+                    }
+                    for (uint32_t c : n->children) s24_bfs.push_back(c);
+                }
+                if (s24_content != 0 &&
+                    view_shadow->add_child(s24_content, root_view_id)) {
+                    std::cerr << "[S24-W1-ADOPT] first-traversal root "
+                              << root_view_id << " (class="
+                              << s24_root->class_desc
+                              << ") adopted by content frame node "
+                              << s24_content
+                              << " (AOSP mContentParent ownership law)"
+                              << std::endl;
+                }
+            }
+        }
+    }
 
     bool any_ok = false;
     // AOSP View.dispatchAttachedToWindow() is strictly one-shot per attach

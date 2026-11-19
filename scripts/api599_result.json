@@ -1,0 +1,78 @@
+{
+ "issue599": {
+  "number": 599,
+  "title": "[CS-100][Coder jp.takke.cpustats] jp.takke.cpustats \u2014 COMPLETE source-code knowledge transfer + execution route to 100%: the foreground-service/notification statusbar probe (AIDL local bind VERIFIED-DESIGNED, RemoteCallbackList + NotificationManager notify-store + SYSFS cpufreq content laws SPECIFIED, gaps measured at main 788149be) \u2014 F-Droid v2.2.2 vc26 SHA-pinned, LAW-001 pure-DEX",
+  "state": "open",
+  "comments": 19,
+  "created_at": "2026-11-15T18:36:30Z",
+  "updated_at": "2026-11-27T07:56:39Z"
+ },
+ "issue599_body_head": "# Coder `jp.takke.cpustats` \u2014 KNOWLEDGE TRANSFER + EXECUTION ROUTE TO 100%\n\n> **The one goal (user directive):** `jp.takke.cpustats` running **100%** on MiniAndroid.\n> This issue is the complete, self-contained transfer of everything a main coder needs to register, execute, census, and close the gaps for this title \u2014 full source-code analysis, the exact APK artifacts with SHA pins, the live runtime-surface census at current `main`, the five measured gaps with AOSP law specifications, the staged route with exact verify commands, and the acceptance protocol in the repository's own evidence vocabulary.\n> Per Law K-3 this coder pushes nothing and attaches no runtime diff \u2014 **no runtime code was modified**; this is an analysis + route + law-spec transfer in the #588/#593 report family. Every claim below carries its evidence (source file:line of the app, or engine file:line of this repository at the audited HEAD).\n\n---\n\n## 1. WHY THIS TITLE (the strategic fit)\n\n`jp.takke.cpustats` (\"CPU Stats\", by takke, **Apache-2.0**, on F-Droid since 2012) is a **statusbar CPU usage/frequency monitor**. Its *entire purpose* is: a foreground service polls the CPU forever and posts notifications. That makes it:\n\n1. **THE canonical consumer of the #501 `[4APP-S3] FOREGROUND SERVICES + NOTIFICATION RUNTIME` execution path** \u2014 a ~2 MB pure-DEX title whose whole app-graph *is* the foreground-service + notification surface (NewPipe/Joplin/Element X need that path too, but each drags MB-scale complexity",
+ "issue599_body_len": 31900,
+ "fnew685_total": null,
+ "fnew685_items": [],
+ "removeview_total": null,
+ "removeview_items": [],
+ "open_recent": [
+  {
+   "n": 706,
+   "t": "[P0] LAYOUT-GEOMETRY-001 \u2014 ArrayAdapter mutations never reach the engi",
+   "upd": "2026-11-27T08:19:56Z"
+  },
+  {
+   "n": 599,
+   "t": "[CS-100][Coder jp.takke.cpustats] jp.takke.cpustats \u2014 COMPLETE source-",
+   "upd": "2026-11-27T07:56:39Z"
+  },
+  {
+   "n": 699,
+   "t": "[P0] LAYOUT-GEOMETRY-001 \u2014 Independent coder mission: build 10 origina",
+   "upd": "2026-11-27T06:49:05Z"
+  },
+  {
+   "n": 39,
+   "t": "[GAME-015] eu.quelltext.memory \u2014 compatibility report",
+   "upd": "2026-11-27T06:35:48Z"
+  },
+  {
+   "n": 705,
+   "t": "[P0] A DEX boolean argument is silently dropped by 574 INT32-only brid",
+   "upd": "2026-11-26T20:27:08Z"
+  },
+  {
+   "n": 636,
+   "t": "[P0] LAYOUT-GEOMETRY-001 \u2014 Build 10 original Android layout test apps ",
+   "upd": "2026-11-26T20:26:18Z"
+  },
+  {
+   "n": 703,
+   "t": "[P0] LAYOUT-GEOMETRY-001 \u2014 android:textStyle and TextView.setTypeface ",
+   "upd": "2026-11-26T20:11:23Z"
+  },
+  {
+   "n": 697,
+   "t": "[P0] LAYOUT-GEOMETRY-001 \u2014 Programmatic RelativeLayout drops layout ru",
+   "upd": "2026-11-26T20:11:02Z"
+  },
+  {
+   "n": 597,
+   "t": "[W27][Coder-4] The \"777\" root-caused & fixed \u2014 F-NEW-639 StringBuilder",
+   "upd": "2026-11-26T20:10:33Z"
+  },
+  {
+   "n": 617,
+   "t": "Next simple game | Minos 1.0.4 \u2014 source-pinned drag-to-goal maze gamep",
+   "upd": "2026-11-26T19:25:07Z"
+  },
+  {
+   "n": 704,
+   "t": "[P0] LAYOUT-GEOMETRY-001 \u2014 View.setRotation() never reaches the frameb",
+   "upd": "2026-11-26T19:00:41Z"
+  },
+  {
+   "n": 600,
+   "t": "S242 \u2014 com.better.alarm (Simple Alarm Clock 3.15.04, F-Droid) \u2014 F-NEW-",
+   "upd": "2026-11-26T18:45:45Z"
+  }
+ ]
+}

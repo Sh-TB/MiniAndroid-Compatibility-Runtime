@@ -357,7 +357,9 @@ public:
     }
     uint32_t runtime_id() const { return runtime_id_; }
 private:
-    HeapAllocator* heap_ = nullptr;
+    // AUDIT-L2 (2026-11-23): this child used to RE-DECLARE heap_, shadowing
+    // Shadow::heap_ — every base-class read saw null. The base member is
+    // the single store (the init override assigns it directly).
     uint32_t runtime_id_ = 0;
 };
 
@@ -462,7 +464,8 @@ public:
     }
 
 private:
-    HeapAllocator* heap_ = nullptr;
+    // AUDIT-L2: heap_ re-declaration removed (shadowed the base member) —
+    // Shadow::heap_ is the single store.
     std::vector<PendingTx> committed_;
     std::vector<FragmentRec> fragments_;
     bool drain_requested_ = false;
@@ -1119,6 +1122,18 @@ public:
     void set_content_view(uint32_t view_id) { content_view_id_ = view_id; }
     uint32_t content_view_id() const { return content_view_id_; }
 
+    // ── S27-W3 (the content-view attachment law, appcompat family) ──────
+    // The U007 res-inflate APP root (the layout inflated by
+    // setContentView(res)), recorded SEPARATELY from content_view_id_:
+    // the appcompat F165 path re-points content_view_id_ at the SUBDECOR
+    // root when the decoration chain assembles, which silently erased the
+    // app root's identity and left it outside the window tree (flip
+    // baseline: census ContentFrameLayout children=0, verdict
+    // DEFAULT_BACKGROUND_ONLY). The F165 mContentParent adoption consumes
+    // this — AOSP contentParent.addView(appLayout).
+    void set_u007_inflate_root(uint32_t root_id) { u007_inflate_root_ = root_id; }
+    uint32_t u007_inflate_root() const { return u007_inflate_root_; }
+
     // ── G08: Activity stack + result + launch-intent identity ──────────
     // TransactionExecutor law: a launched activity pushes onto the task
     // stack; finish() pops and RESTORES the previous entry (restart law).
@@ -1421,6 +1436,8 @@ private:
             config_overrides_[derived_id] = override_config_id;
     }
     uint32_t content_view_id_ = 0;
+    // S27-W3: the U007 res-inflate app root (see the accessor above).
+    uint32_t u007_inflate_root_ = 0;
     // F-LISTACTIVITY (AOSP ListActivity.getListView law): cached
     // android.R.id.list view id (AOSP ListActivity mList handle) + the
     // pending setListAdapter adapter identity drained by the engine.
@@ -1684,6 +1701,19 @@ public:
         int last_size_w = -1, last_size_h = -1;
         int dex_measured_w = 0, dex_measured_h = 0;
         bool dex_measure_valid = false;
+        // ── S27-W4 (the layout arm of the R-NEW-438 incomplete-emulation
+        // law): set by the canonical measure pass when this node's DEX
+        // onMeasure answer was judged an incomplete emulation and the
+        // native container law took over (R-NEW-438 arm). The paired DEX
+        // onLayout re-dispatch (R-NEW-466/R445) is the SAME unreliable
+        // surface for that pass — MEASURED (flip w4_diag4): the real
+        // androidx.ConstraintLayout.onLayout calls child.layout(0,0,0,0)
+        // for EVERY child EVERY frame and the layout shadow faithfully
+        // overwrites the canonical F-148 frames with 0x0, clipping the app
+        // content out of the draw walk. dispatch_view_relayout consumes
+        // this flag (skip the DEX onLayout when the canonical frame is
+        // non-degenerate).
+        bool dex_measure_takeover = false;
         // R-NEW-438 (S132): transient — set by the canonical measure law on
         // a 0dp+weight child measured under the AOSP AT_MOST wrap branch
         // (LinearLayout lp.width = WRAP_CONTENT restore-after law). The
@@ -2321,6 +2351,8 @@ public:
         return {"<init>", "setId", "getId", "getParent",
                 "addView", "addViewInLayout", "removeView",
                 "removeViewInLayout", "removeAllViews",
+                // F-NEW-685 (W31): the index-based removal family.
+                "removeViewAt", "removeViews", "removeViewsInLayout",
                 "getChildAt", "getChildCount",
                 "findViewById", "findViewWithTag",
                 "setVisibility", "getVisibility",

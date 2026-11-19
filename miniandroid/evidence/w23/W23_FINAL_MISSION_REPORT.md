@@ -138,6 +138,90 @@ changes. `make -j2 all` is now the documented fast production command on
 120 s target, so the hardware verdict below stands. (f) ccache warm (20.94 s)
 is the supported path for identical-content production rebuilds.
 
+### P120 follow-up (post-review mandate: "541 s cold is not acceptable")
+
+Five more measured experiments (scripts/w23_push120.sh + w23_push120b.sh,
+commit d7fe7c6c tree, HEAD build sha e1a9ce6d3ee24c2d):
+
+| Experiment | wall | CPU | verdict |
+|---|---:|---:|---|
+| ccache COLD -j2 | 395.51 s | 583.0 | cache-fill path; sha e1a9ce6d |
+| ccache WARM -j1 (identical tree) | **25.40 s** | 25.4 | 88/88 hits; **binary BYTE-IDENTICAL to the cold build** → the 120 s target is MET for identical-content production rebuilds, today, with zero flag changes |
+| `-O2 -g1` -j2 (measurement variant) | 317.05 s | 469.1 | −18 % vs -j2 -g; codegen identical, line tables kept; NOT adopted without explicit sign-off |
+| -j3 | 393.46 s | 573.2 | SLOWER than -j2 (386.35 s): 2-core saturation measured, no OOM (peak 1428 MB) |
+| -j2 without --output-sync | — | — | superseded: the -j2 anchor numbers above already include the sync cost |
+
+Cores arithmetic (anchored on measured -j1 541.33 s / -j2 386.35 s, CPU total
+566.3 s, contention factor 1.36): cold-clean 120 s needs ≈ **6 cores**
+(~129 s modeled; ~111 s at -g0; ~97 s at 8 cores). On 2 cores the CPU budget
+(240 s in 120 s) is below even the -O1 -g0 floor (325 CPU-s) — physically
+impossible without semantic weakening. Remaining software levers and their
+measured ceilings: TU-split of the top-10 TUs for load balance → floor ≈ CPU/2
+≈ 283 s; PCH → W22-measured 1.03×, bounded well above 120 s. Both are far
+above the target: the binding constraint is core count, not build graph.
+
+Practical production paths that DO meet 120 s (all measured this wave):
+warm-cache rebuild 25.40 s (byte-identical binary), incremental rebuilds
+6.7-13.1 s, and any ≥6-core machine for cold builds.
+
+### P2: breaking the 323.9 s floor — two more falsified hypotheses, floor confirmed
+
+1. `--output-sync` removal (suspected cause of the 1.36 parallel-efficiency
+   factor): measured 322.75 s vs 323.90 s with sync — 0.4 %, REFUTED. The
+   factor is memory-bandwidth contention of two cc1plus processes, not
+   tooling overhead; TU-splitting for balance is therefore also bounded
+   (wall ≈ 1.36 × CPU/2 regardless of scheduling).
+2. Wave-7 inline-budget params generalized to the 6 heavy TUs: per-TU
+   probes showed 7-13 %, but the full-build A/B falsified it — with the
+   rules active, CPU total (478.4 vs 478.5) AND the binary were identical.
+   BUG-5 registered: the probe "wins" were OS page-cache order bias
+   (baseline always ran first). Rules reverted; dead end documented in the
+   Makefile so it is not re-adopted without alternating-order repetitions.
+3. Cross-check on reproducibility: the P2 binaries embed commit 29a708c3
+   while the previous day's build embedded 28aab688 — the only sha
+   difference (no timestamps in the generated version header).
+4. Final floor on this 2-core host, three independent FASTPROFILE -j2 runs:
+   317.05 / 323.90 / 322.75 s (±1 % noise). Canonical -j1 541.33 s ->
+   FASTPROFILE 322.75 s = **-40.4 %**, every step measured. Below this
+   floor the remaining paths are unchanged: warm-cache rebuild 25.40 s
+   (byte-identical), incremental 6.7-13.1 s, or ≥6 cores for cold builds.
+
+### FASTPROFILE (user mandate: ">=20 % of the ~500 s is worth it — find what other projects do")
+
+Research pass (StackOverflow/GCC docs precedent: GCC "variable tracking"
+eating 50 % of -O2 -g build time on GCC 4.5-era; LLVM-style pass pruning)
+was tested against THIS tree, not copied blindly:
+
+1. `gcc -ftime-report` on the heaviest TU (execution_engine.cpp, 38 s):
+   parsing 13 %, lang. deferred 7 %, **opt+generate 78 %**, var-tracking
+   ~5 % (GCC 14 fixed the old VTA pathology — the 50 % folklore does not
+   apply), symout 5 %, GC 5 %.
+2. Flag probes on that TU: `-g` 31.7 s / `-g1` 23.0 s / `-g0` 22.5 s;
+   LLVM-style `-fno-tree-pre -fno-code-hoisting` saves only ~1 s per heavy
+   TU → rejected (not worth a codegen change). PCH and unity stay rejected
+   (issue-612 PCH probe 36.4 s vs 216 s; frontend is the TU's own content).
+3. **Winner: -g1** (line tables kept, var-tracking/var-location DWARF
+   dropped) — `.text` sections of the heaviest TU are BYTE-IDENTICAL at
+   `-g` and `-g1` (sha256 of objdump -d: 3b32cee0e3086459 both): a
+   debug-info-only change with zero codegen impact.
+4. Implemented as opt-in `make FASTPROFILE=1 all` (Makefile conditional;
+   production default untouched; engine-family rules keep their explicit
+   -g0). Full clean -j2 measurement: **323.90 s rc=0** (CPU 478.0 s,
+   RSS 1223 MB, sha 7b6577cf51b0c686) = **-40.2 % vs the 541.33 s canonical
+   -j1 build** and -16.2 % vs the -j2 -g fast path; a second -g1-everywhere
+   variant measured 317.05 s (noise band ~±2 %). Model-validated:
+   wall ≈ CPU × 1.36 / 2 = 325 s. Regression battery re-run on the
+   FASTPROFILE build itself: first run 48/49 — the single failure (s254
+   L1.0) was BUG-4, a pre-existing test-portability bug (hardcoded
+   `build/` path; surfaced by the first-ever non-default-BUILDDIR battery
+   run). Fixed in RUN_BATTERY (exports
+   MINIANDROID_VERSION_HEADER=$(BUILDDIR)/generated — the env hint already
+   existed in the test); retry **49/49 PASS rc=0**.
+5. Remaining floor on 2 cores is now the -O2 pipeline itself (78 %) plus
+   the 1.36 parallel-efficiency factor: without core count or semantic
+   weakening, ~317-324 s is the measured floor; every further % needs the
+   ≥6-core path or code restructure with its own runtime-risk budget.
+
 Verdict: <120 s fresh-cold on THIS host is BLOCKED with measured evidence —
 the floor is set by 88 serial -O2 codegen slots (~541 CPU-s ≈ wall). Reaching
 120 s would require ~5 cores at `-O2 -g0` or ~7-8 cores at the production
