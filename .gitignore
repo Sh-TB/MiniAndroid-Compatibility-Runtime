@@ -147,3 +147,12 @@ androguard.db*
 # ledger: evidence/audit/DUPLICATE_AND_UNUSED_LEDGER.csv)
 /docs/upstream/MessageSchema.java
 /upstream/s43/ui_android_src/androidMain/androidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat.android.kt
+
+# T282: local run artifacts (never commit)
+t282_work/
+run_t282/
+run_t282_os/
+.t282_save/
+t283_work/
+showcase_build/
+run_t279_binary_sha.txt

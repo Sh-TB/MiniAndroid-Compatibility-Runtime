@@ -1707,6 +1707,35 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
             else a.grid_num_columns = atoi(raw.c_str());
         }
         else if (n == "columnWidth") a.grid_column_width = parse_dim_attr(&at, stats);
+        // ── LAYOUT-GEOMETRY-002 (#713): TableLayout column-law XML inputs.
+        // AOSP TableRow.LayoutParams.span/column (TableRow.java:95-99) +
+        // TableLayout Pass columns ("*" = all; "1,3" = listed ids).
+        else if (n == "layout_span") {
+            if (at.value.is_int()) a.layout_span = (int)at.value.data;
+            else a.layout_span = std::max(1, atoi(raw.c_str()));
+        }
+        else if (n == "layout_column") {
+            if (at.value.is_int()) a.layout_column = (int)at.value.data;
+            else a.layout_column = atoi(raw.c_str());  // -1 = UNDEFINED (flow)
+        }
+        else if (n == "stretchColumns" || n == "shrinkColumns" ||
+                 n == "collapseColumns") {
+            std::vector<int>* dst = n == "stretchColumns" ? &a.tl_stretch
+                                    : n == "shrinkColumns" ? &a.tl_shrink
+                                                           : &a.tl_collapse;
+            if (raw == "*") {
+                if (n == "stretchColumns") a.tl_stretch_all = true;
+                else dst->push_back(-2);  // "*" shrink/collapse = every column
+            } else {
+                size_t p = 0;
+                while (p < raw.size()) {
+                    size_t q = raw.find(',', p);
+                    if (q == std::string::npos) q = raw.size();
+                    dst->push_back(atoi(raw.substr(p, q - p).c_str()));
+                    p = q + 1;
+                }
+            }
+        }
         else if (n == "verticalSpacing") a.grid_v_spacing = parse_dim_attr(&at, stats);
         else if (n == "horizontalSpacing") a.grid_h_spacing = parse_dim_attr(&at, stats);
         // ── LAYOUT-PIPE-001 (#606 D-wave): real GridLayout params ──
@@ -2236,6 +2265,14 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
     node.grid_v_spacing = a.grid_v_spacing;
     node.grid_h_spacing = a.grid_h_spacing;
     node.grid_stretch_mode = a.grid_stretch_mode;
+    // LAYOUT-GEOMETRY-002 (#713): TableLayout column-law inputs onto the
+    // node (consumed by the renderer's layout_children_table column law).
+    node.layout_span = std::max(1, a.layout_span);
+    node.layout_column = a.layout_column;
+    node.tl_stretch_all = a.tl_stretch_all;
+    node.tl_stretch = a.tl_stretch;
+    node.tl_shrink = a.tl_shrink;
+    node.tl_collapse = a.tl_collapse;
     // LAYOUT-PIPE-001 (#606 D-wave): GridLayout cells + RTL request pass-through.
     node.grid_row = a.gl_row;
     node.grid_col = a.gl_col;
@@ -4786,6 +4823,190 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
         for (uint32_t cid : n->children) {
             auto* cn = views->find_node(cid);
             if (cn && cn->visibility != 8) kids.push_back(cid);
+        }
+
+        // ── LAYOUT-GEOMETRY-002 (#713): the TableLayout three-pass COLUMN
+        // law (the canonical production site — AOSP TableLayout.java
+        // Passes 1-3 + TableRow.java:95-99/191-249). The row STACK law is
+        // the G12 vertical arm; the COLUMN law is what was missing: ragged
+        // columns (col 1 at x=33 vs x=242 across rows), the 94px span
+        // fragment, no stretch/shrink/collapse, no layout_span.
+        //   Pass 1 findLargestCells (:497-556): column width = the max
+        //     preferred cell width across ALL rows; a span cell's preferred
+        //     width joins EVERY spanned column, split evenly (remainder on
+        //     the first); MATCH_PARENT cells contribute 0 (they resolve at
+        //     the slice).
+        //   Pass 2 shrinkAndStretchColumns/mutateColumnsWidth (:558-632):
+        //     collapseColumns force a 0-width slice; stretchColumns split
+        //     the leftover EQUALLY (remainder on the first listed column,
+        //     "*" = all); shrinkColumns give the deficit back widest-first;
+        //     NO spec → columns keep preferred widths, leftover stays on
+        //     the RIGHT (AOSP left-packed default).
+        //   Pass 3 cell-at-slice (TableRow.java:191-249): x = the slice
+        //     start, width = the slice (match_parent) or the cell's own
+        //     measured/spec width clamped into the slice (AOSP child-spec
+        //     law — a fixed cell never inflates); span slice = the SUM of
+        //     the spanned columns. Row height = the G12-measured content
+        //     height; rows stack top-down, cells top-aligned (baseline
+        //     alignment stays the recorded Phase-3 simplification).
+        if (is_a(n->class_desc, "Landroid/widget/TableLayout;")) {
+            struct TCell { framework::ViewShadow::ViewNode* v; int col; int span; };
+            std::vector<std::vector<TCell>> rows;
+            int total_cols = 0;
+            for (uint32_t rid : kids) {
+                auto* row = views->find_node(rid);
+                if (!row) continue;
+                std::vector<TCell> cells;
+                if (!is_a(row->class_desc, "Landroid/widget/TableRow;")) {
+                    // AOSP: non-TableRow children flow as a full-width row.
+                    cells.push_back({row, 0, 1});
+                } else {
+                    int cur = 0;
+                    std::vector<bool> occupied;
+                    for (uint32_t cid : row->children) {
+                        auto* c = views->find_node(cid);
+                        if (!c || c->visibility == 8) continue;
+                        int col = c->layout_column >= 0 ? c->layout_column : cur;
+                        int span = std::max(1, c->layout_span);
+                        if (col < cur) col = cur;  // never backwards
+                        while ((int)occupied.size() < col + span)
+                            occupied.push_back(false);
+                        // overlap guard: skip slots a previous cell owns
+                        while (occupied[col] && col + span <= (int)occupied.size()) {
+                            ++col;
+                            if (col + span > (int)occupied.size())
+                                occupied.resize(col + span, false);
+                        }
+                        for (int k = col; k < col + span; ++k) occupied[k] = true;
+                        cells.push_back({c, col, span});
+                        cur = col + span;
+                    }
+                }
+                rows.push_back(cells);
+                for (auto& cell : cells)
+                    total_cols = std::max(total_cols, cell.col + cell.span);
+            }
+            if (total_cols > 0) {
+                auto in_set = [&](const std::vector<int>& v, int col) {
+                    for (int k : v) if (k == col) return true;
+                    return false;
+                };
+                std::vector<int> col_w((size_t)total_cols, 0);
+                for (auto& cells : rows)
+                    for (auto& cell : cells) {
+                        auto* c = cell.v;
+                        int pref = c->lp_width >= 0
+                                       ? c->lp_width
+                                       : c->measured_width;  // wrap → measured
+                        if (c->lp_width == -1) pref = 0;      // MATCH_PARENT
+                        pref += c->lp_margin_left + c->lp_margin_right;
+                        int base = pref / cell.span, rem = pref % cell.span;
+                        for (int k = 0; k < cell.span; ++k) {
+                            int idx = cell.col + k;
+                            if (idx >= total_cols) break;
+                            int share = base + (k == 0 ? rem : 0);
+                            col_w[(size_t)idx] =
+                                std::max(col_w[(size_t)idx], share);
+                        }
+                    }
+                // Pass 2: collapse → stretch/shrink.
+                for (int col = 0; col < total_cols; ++col)
+                    if (in_set(n->tl_collapse, col) || in_set(n->tl_collapse, -2))
+                        col_w[(size_t)col] = 0;
+                long long wsum = 0;
+                for (int w : col_w) wsum += w;
+                int leftover = cw - (int)wsum;
+                bool stretch_any =
+                    n->tl_stretch_all || !n->tl_stretch.empty();
+                if (leftover > 0 && stretch_any) {
+                    std::vector<int> st;
+                    for (int col = 0; col < total_cols; ++col)
+                        if (n->tl_stretch_all || in_set(n->tl_stretch, col))
+                            st.push_back(col);
+                    if (!st.empty()) {
+                        int share = leftover / (int)st.size();
+                        int rem = leftover % (int)st.size();
+                        for (size_t i = 0; i < st.size(); ++i)
+                            col_w[(size_t)st[i]] +=
+                                share + (i == 0 ? rem : 0);
+                    }
+                } else if (leftover < 0 && !n->tl_shrink.empty()) {
+                    int deficit = -leftover;
+                    while (deficit > 0) {
+                        int widest = -1;
+                        for (int col = 0; col < total_cols; ++col)
+                            if (in_set(n->tl_shrink, col) &&
+                                col_w[(size_t)col] > 0 &&
+                                (widest < 0 ||
+                                 col_w[(size_t)col] > col_w[(size_t)widest]))
+                                widest = col;
+                        if (widest < 0) break;
+                        col_w[(size_t)widest] =
+                            std::max(0, col_w[(size_t)widest] - deficit);
+                        deficit = 0;
+                    }
+                }
+                std::vector<int> col_x((size_t)total_cols + 1, 0);
+                for (int col = 0; col < total_cols; ++col)
+                    col_x[(size_t)col + 1] =
+                        col_x[(size_t)col] + col_w[(size_t)col];
+                // Pass 3: rows inline, cell Tasks at their slices.
+                int y_cur = ct;
+                for (size_t ri = 0; ri < kids.size() && ri < rows.size(); ++ri) {
+                    auto* row = views->find_node(kids[ri]);
+                    if (!row) continue;
+                    auto& cells = rows[ri];
+                    int row_h = row->measured_height;
+                    if (row_h <= 0 && !cells.empty())
+                        for (auto& cell : cells)
+                            row_h = std::max(row_h,
+                                             cell.v->measured_height +
+                                                 cell.v->lp_margin_top +
+                                                 cell.v->lp_margin_bottom);
+                    // row node geometry (the walk writes these at Task pop —
+                    // the row Task is never pushed; cells carry the walk).
+                    row->measured_left = cl; row->measured_top = y_cur;
+                    row->measured_width = cw;
+                    row->measured_right = cl + cw;
+                    row->measured_bottom = y_cur + row_h;
+                    row->x = cl; row->y = y_cur;
+                    row->width = cw; row->height = row_h;
+                    row->laid_out = true;
+                    bool non_table_row =
+                        !is_a(row->class_desc, "Landroid/widget/TableRow;");
+                    if (non_table_row) {
+                        stack.push_back({kids[ri], cl, y_cur, cw, row_h});
+                    } else {
+                        for (auto& cell : cells) {
+                            auto* c = cell.v;
+                            int slice_w = 0;
+                            for (int k = cell.col;
+                                 k < cell.col + cell.span; ++k)
+                                slice_w += col_w[(size_t)k];
+                            int cml = c->lp_margin_left;
+                            int cmr = c->lp_margin_right;
+                            int w;
+                            if (slice_w <= 0)
+                                w = 0;   // collapsed/empty slice
+                            else if (c->lp_width == -1)
+                                w = slice_w - cml - cmr;  // fills the slice
+                            else if (c->lp_width >= 0)
+                                w = std::min(c->lp_width,
+                                             slice_w - cml - cmr);
+                            else
+                                w = std::min(c->measured_width,
+                                             slice_w - cml - cmr);
+                            w = std::max(0, w);
+                            stack.push_back({c->view_id,
+                                             cl + col_x[(size_t)cell.col] + cml,
+                                             y_cur + c->lp_margin_top, w,
+                                             c->measured_height});
+                        }
+                    }
+                    y_cur += row_h;
+                }
+                continue;   // the table law owns this subtree's placement
+            }
         }
 
         if (is_ll && (horizontal || !is_scroll) && (horizontal || true)) {

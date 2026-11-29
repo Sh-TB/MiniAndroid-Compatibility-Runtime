@@ -22,7 +22,7 @@ AUDIT_596 = """### Mainline Integration Audit — audit/s236 branch (F596 wave)
 - **Current main status:** 95% of the wave was ALREADY main-integrated (selectively re-applied to the split layout by earlier sessions — content-verified, not assumed).
 - **Integration commit (this audit):** the ONLY missing piece — the path-2 composed-CREATE dedupe law — is now ported to main's `sqlite_shadow.cpp` execSQL arm (verbatim from the branch tip, including the dangling-binding fix) + battery row r12. Battery 17/0 ×3; anchor gate byte-identical (gmdice 3891679d / bouncy 37326cb2 / pfdicer 31ffa499 / pfludo 21ea13e1) on binary `8451d6e7`.
 - **Remaining work:** the full opensudoku app journey still blocks at an unrelated compose frontier (IllegalArgumentException, `Let;.b`) BEFORE the DB chain — the dedupe face cannot be re-observed through the full app until that frontier clears; the law itself is proven at the battery level (the branch's own sudoku verification used the same synthetic-harness approach).
-- **Final disposition:** **INTEGRATED INTO MAIN** (path-2 dedupe by this audit; the rest verified as previously integrated). Attribution preserved: the branch receipts and harness evidence remain the discovery record. Exact main SHA to be attached in the next ledger comment after push.
+- **Final disposition:** **INTEGRATED INTO MAIN** (path-2 dedupe by this audit; the rest verified as previously integrated). Attribution preserved: the branch receipts and harness evidence remain the discovery record. Exact main commit: `1b65a2019` (T282, pushed to main).
 
 **INTEGRATED INTO MAIN** — dedupe law + battery row landed; 4 anchors byte-identical; 5 gate batteries green.
 """

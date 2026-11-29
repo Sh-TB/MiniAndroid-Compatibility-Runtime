@@ -2170,6 +2170,19 @@ public:
         bool bg_code_layers_valid = false;
         std::string onClick_handler;     // android:onClick method name (real DEX callback)
         int layout_weight = 0;           // LinearLayout weight
+        // ── LAYOUT-GEOMETRY-002 (#713): the TableLayout column law inputs
+        // (AOSP TableRow.java:95-99 + TableLayout.java Passes). XML seeded
+        // by the inflater (layout_span / layout_column / stretchColumns /
+        // shrinkColumns / collapseColumns), code seeded by TableRow
+        // .LayoutParams(int column[, int span]) + TableLayout
+        // .setColumnStretchable/setColumnShrinkable. Consumed by the
+        // renderer's layout_children_table column law.
+        int layout_span = 1;             // TableRow cell span (>= 1)
+        int layout_column = -1;          // TableRow cell column (-1 = flow)
+        bool tl_stretch_all = false;     // stretchColumns="*"
+        std::vector<int> tl_stretch;     // stretchColumns spec (column ids)
+        std::vector<int> tl_shrink;      // shrinkColumns spec
+        std::vector<int> tl_collapse;    // collapseColumns spec
         // G04 §9: container weightSum (raw XML value; valid flag distinguishes
         // "declared 0" from "not declared" — AOSP mWeightSum law).
         float weight_sum = 0.0f;
@@ -2617,7 +2630,8 @@ public:
     // View.setLayoutParams → requestLayout → performTraversals re-measure).
     void set_layout_params(uint32_t view_id, int w, int h, int gravity,
                            int ml, int mt, int mr, int mb,
-                           float weight = 0.0f) {
+                           float weight = 0.0f,
+                           int span = 1, int column = -1) {
         auto* n = get_or_create_node(view_id, "");
         if (n == nullptr) return;
         n->lp_width = w;
@@ -2635,6 +2649,11 @@ public:
         // 0.001, ratio-preserving but rounding-lossy) and 0.5 → 0 (the
         // weighted branch never fired at all). Normalize at the writer.
         n->layout_weight = (int)std::lround(weight * 1000.0f);
+        // LAYOUT-GEOMETRY-002 (#713): TableRow.LayoutParams column
+        // association (AOSP TableRow.java:95-99) — span >= 1, column -1 =
+        // UNDEFINED (flow after the previous cell).
+        n->layout_span = std::max(1, span);
+        n->layout_column = column;
         layout_dirty = true;
     }
 

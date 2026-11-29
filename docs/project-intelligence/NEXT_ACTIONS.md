@@ -12,6 +12,8 @@ Impact-ranked per LAW 7 (runtime correctness > multi-app > API compat > shared i
 6. **Q6 — monolith fate decision** (verify DALVIK_SPLIT=0 buildable or delete mirror; standalone wave).
 7. **Q7 — contribution feedback loop (LAW 5)**: post Mainline Integration Audit comments on #596 (s236 disposition), #626 (PR retarget), #713/#714 (lost commits, re-implement plan), #627 (S256 re-push request).
 
+8. **Q8 — #597 wave-9 span-payload wave**: Superscript/SubscriptSpan → baselineShift = ∓ceil(|ascent|/2); AbsoluteSizeSpan(size, dip=true) → density law (16dp ≠ 16px); two S186I-STUB methods unrecorded. NOTE: the wave's own probe (`w43_textview_attrs`) was never pushed — the battery must be rebuilt from the comment's findings first (the F-NEW-343 SpannableString ctor law at android_core:5869 is the attach point; no span payload storage exists yet).
+
 ## Blocked / parked
 - cont24/skeleton-light (534 commits) — catalog-only until a review wave.
 - #618/#619/#620/#623 app campaigns — CLOSED; verify their deliverables against main in the next ledger pass (assumed integrated via campaign commits; not individually ancestry-checked yet).

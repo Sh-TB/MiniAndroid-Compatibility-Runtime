@@ -1,5 +1,5 @@
 {
- "checkpoint_version": 2,
+ "checkpoint_version": 3,
  "updated": "2026-11-28",
  "remote_main": "4efb0f21c",
  "issues_total": 714,
@@ -34,7 +34,7 @@
   {
    "id": "Q3",
    "task": "re-implement #713 TableLayout law (lost fix)",
-   "status": "PENDING",
+   "status": "DONE (re-implemented at production site; battery 22/0; gate+anchors green; PUSH PENDING \u2014 PAT expired)",
    "refs": [
     "L-004"
    ]
@@ -42,7 +42,7 @@
   {
    "id": "Q4",
    "task": "m16-litehtml opt-in adoption decision",
-   "status": "PARKED",
+   "status": "DESIGN DONE (Q5_COMPOSE_HOST_DESIGN.md)",
    "refs": [
     "L-003"
    ]
@@ -50,7 +50,7 @@
   {
    "id": "Q5",
    "task": "compose host materialization design",
-   "status": "PENDING",
+   "status": "BUILDABLE+BOOTABLE verified; drift quantified; mirror re-sync = Q6-REMAINING (standalone wave)",
    "refs": [
     "#712",
     "#707"
@@ -70,6 +70,15 @@
    "status": "PENDING",
    "refs": [
     "L-001..L-006"
+   ]
+  },
+  {
+   "id": "Q8",
+   "task": "#597 wave-9 span payloads (setSpan law + baselineShift/density) \u2014 probe lost, rebuild battery from comment",
+   "status": "PENDING",
+   "refs": [
+    "#597",
+    "F-NEW-343"
    ]
   }
  ],
@@ -94,5 +103,11 @@
   "#596": "comment 7244153428",
   "#612(PR626 audit)": "comment 7244162989"
  },
- "note": "PR comments blocked by fine-grained PAT scope \u2014 post PR audits via the parent hub issues."
+ "note": "PR comments blocked by fine-grained PAT scope \u2014 post PR audits via the parent hub issues.",
+ "auth_blocker": "GitHub PAT expired mid-session: push 401 + issue-comment 401. Queued: T283 commit push + Q7 comments (#714, #627). ROTATE the exposed token.",
+ "final_local_commits": [
+  "ce398d2fc (T283 law+battery)",
+  "adaac3039 (ledger rows)",
+  "later (C5+Q8 ledger)"
+ ]
 }

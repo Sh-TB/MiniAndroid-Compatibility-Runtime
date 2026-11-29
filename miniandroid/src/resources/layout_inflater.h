@@ -335,6 +335,13 @@ private:
         int  grid_v_spacing = 0;
         int  grid_h_spacing = 0;
         int  grid_stretch_mode = 0; // 0 none / 1 columnWidth / 2 spacingWidth / 3 uniform
+        // ── LAYOUT-GEOMETRY-002 (#713): TableLayout column-law inputs
+        // (AOSP TableRow.java:95-99 span parse + TableLayout.java column
+        // passes). layout_column uses -1 as the AOSP UNDEFINED sentinel.
+        int  layout_span = 1;
+        int  layout_column = -1;
+        bool tl_stretch_all = false;              // stretchColumns="*"
+        std::vector<int> tl_stretch, tl_shrink, tl_collapse;
         // LAYOUT-PIPE-001 (#606 D-wave): real GridLayout cells + RTL params.
         int  gl_row = -1, gl_col = -1;                  // layout_row / layout_column
         int  gl_row_span = 1, gl_col_span = 1;          // layout_rowSpan / layout_columnSpan

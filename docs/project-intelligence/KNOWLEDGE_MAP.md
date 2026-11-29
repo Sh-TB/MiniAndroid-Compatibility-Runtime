@@ -20,8 +20,8 @@ Cross-references: what is known, where it lives, which apps exercise it.
 | Compose host not materialized in ViewShadow tree | #707 (T280 CIP-1) | pfdicer, itsfrz, janken family | OPEN — top UI frontier |
 | NavHostFragment attach-order NPE | #707, T279-C2 | itsfrz, janken | CLASSIFIED (needs nav state-machine emulation) |
 | ArrayAdapter backing store | #707 KA-KYK-031 | compose/list apps | PENDING |
-| TableRow layout_span | #707 KA-KYK-032 | table UIs | PENDING |
-| TableLayout column law | #713 | table UIs | LOST fix — re-implement (L-004) |
+| TableRow layout_span | #707 KA-KYK-032 | table UIs | ADDRESSED by T283 (ce398d2fc, local pending push) — layout_span parsed XML+programmatic, span slice law live |
+| TableLayout column law | #713 | table UIs | RE-IMPLEMENTED by T283 (L-004 C4; 22/0; push pending) |
 | TextView span/attr surface gaps (F-NEW-804..805) | #597 W27 wave | text-heavy apps | main has W27 waves; wave-9 probe results on issue |
 | Provider stack laws (UriMatcher #, ContentValues mirror, INSERT) | audit/s236 | chess, opensudoku, any provider app | branch-tested, needs re-port (L-001) |
 | getXml leak-shape law (0xFF…) | audit/s236 | chess, opencalc | branch-tested (boot uncaughts 12→0), needs re-port |
