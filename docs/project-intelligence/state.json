@@ -1,5 +1,5 @@
 {
- "checkpoint_version": 3,
+ "checkpoint_version": 4,
  "updated": "2026-11-28",
  "remote_main": "4efb0f21c",
  "issues_total": 714,
@@ -34,7 +34,7 @@
   {
    "id": "Q3",
    "task": "re-implement #713 TableLayout law (lost fix)",
-   "status": "DONE (re-implemented at production site; battery 22/0; gate+anchors green; PUSH PENDING \u2014 PAT expired)",
+   "status": "DONE + PUSHED (2c36ac34f; battery 22/0; comments posted)",
    "refs": [
     "L-004"
    ]
@@ -42,7 +42,7 @@
   {
    "id": "Q4",
    "task": "m16-litehtml opt-in adoption decision",
-   "status": "DESIGN DONE (Q5_COMPOSE_HOST_DESIGN.md)",
+   "status": "DONE: #714 ic-7250804190, #627 ic-7250804381",
    "refs": [
     "L-003"
    ]
@@ -80,6 +80,14 @@
     "#597",
     "F-NEW-343"
    ]
+  },
+  {
+   "id": "B-1",
+   "task": "classify bouncy anchor nondeterminism (3x run on clean rebuild; pin frame or reclass as probe anchor)",
+   "status": "PENDING",
+   "refs": [
+    "C6"
+   ]
   }
  ],
  "lost_progress_verified": [
@@ -104,10 +112,11 @@
   "#612(PR626 audit)": "comment 7244162989"
  },
  "note": "PR comments blocked by fine-grained PAT scope \u2014 post PR audits via the parent hub issues.",
- "auth_blocker": "GitHub PAT expired mid-session: push 401 + issue-comment 401. Queued: T283 commit push + Q7 comments (#714, #627). ROTATE the exposed token.",
+ "auth_blocker": "RESOLVED (fresh PAT in repo-local helper; rotate the old exposed one)",
  "final_local_commits": [
   "ce398d2fc (T283 law+battery)",
   "adaac3039 (ledger rows)",
   "later (C5+Q8 ledger)"
- ]
+ ],
+ "pushed_main": "2c36ac34f"
 }
