@@ -1,6 +1,6 @@
 {
  "checkpoint_version": 1,
- "updated": "2026-11-29T05:00:00Z",
+ "updated": "2026-11-29T12:30:00Z",
  "inventory": {
   "file": "ISSUE_INVENTORY.json",
   "total_issues": 716,
@@ -27,28 +27,53 @@
     "618": 7029674636, "619": 7133278971, "620": 7050045350, "636": 7202680585
    },
    "ledger": "ISSUE_REVIEW_LEDGER.md"
+  },
+  "batch_2": {
+   "date": "2026-11-29",
+   "full_deep_read": [565, 566, 570, 573, 574, 575, 577, 579, 581, 599, 718],
+   "comments_total": 141,
+   "comments_deep_read": 141,
+   "fetch_tool": "scripts/issue_batch2_fetch.py (paged to short page; 0/11 count mismatches)",
+   "condense_tool": "scripts/issue_batch2_condense.py",
+   "raw_dir": "t282_work/issue_batch2/raw",
+   "condensed_dir": "t282_work/issue_batch2/condensed",
+   "plan_note": "plan members 596/612/627 were seed-processed already; slots spent on 599+718",
+   "session_fresh_reads_extra": [709, 713, 717, 719],
+   "reconciliation": {
+    "head": "42992d2a9",
+    "method": "git merge-base --is-ancestor + grep",
+    "landed": ["f34a4b12 (A-R3 R2/R4)", "b24e1765+73a238ce (#577 opcodes)", "96878de8 (F-NEW-685)", "2c36ac34f (TableLayout)", "F-NEW-277 vsync", "W17 regionMatches/contains", "MINIANDROID_HTTP_MODE"],
+    "not_landed": ["W21 17/17 stack (MINIANDROID_F720_LAW 0 hits)", "sysfs virtual8 (MINIANDROID_SYSFS_MODEL 0 hits)", "cpustats W34-37 input-truth (69ebc96c..a4503e4e absent from remote)", "layout-geometry merge bf6b9a7a (absent from remote)", "dooz CONT-133 49f0b649", "A-1 as_bool", "A-2 F-NEW-673/674/675", "A-3 effective_density_dpi", "A-6 s248_color law test"]
+   },
+   "ledger": "ISSUE_REVIEW_LEDGER.md"
   }
  },
  "workstreams": {
-  "WS-layout": {"issues": [636, 520, 697, 696, 713], "note": "LAYOUT-GEOMETRY family; T283 (2c36ac34f) is the TableLayout member"},
+  "WS-layout": {"issues": [636, 520, 697, 696, 713, 718, 719], "note": "LAYOUT-GEOMETRY family; T283 (2c36ac34f) TableLayout member landed; converge merge bf6b9a7a still local-only"},
   "WS-concurrency": {"issues": [519, 441, 619], "note": "java.util.concurrent closure + executor submit laws"},
   "WS-gl-native": {"issues": [557, 441, 354], "note": "libGDX/GL/native chain"},
   "WS-campaign": {"issues": [364, 588, 8], "note": "corpus campaigns + upstream reuse"},
-  "WS-intake": {"issues": [521, 618, 619, 636], "note": "receipted comment-delivered patches never merged — the integration backlog"}
+  "WS-intake": {"issues": [521, 618, 619, 636, 574, 575, 599, 718], "note": "receipted comment-delivered patches / verified-green local trees never merged — the integration backlog; root cause = PAT lacks Contents:write (proven #570)"},
+  "WS-dooz": {"issues": [573, 575, 709], "note": "dooz render frontier: framework_res (closed) -> F720 zombie (gated OFF, unlanded) -> stale-global law (landed); qual-compose-001 local-only"},
+  "WS-tools": {"issues": [570, 565], "note": "tool audit 25/25 closed + K-1..K-7 governance law"}
  },
  "engineering_queue": [
-  {"id": "A-1", "priority": "P0", "task": "boolean-arg law: as_bool reader + sweep 574 INT32 test sites in src/dex/", "source": "#636 comments 7202402849/7202409524 + artifacts 51-54", "status": "PENDING"},
-  {"id": "A-2", "priority": "P1", "task": "land F-NEW-673/674/675 patches from #619 comments", "source": "#619 c-7013135506, c-7013397338", "status": "PENDING"},
-  {"id": "A-3", "priority": "P1", "task": "land #521 S206 assetfd/dpi stack (part1 aadd4f44 → part2b c7da9c58)", "source": "#521 parts 1-10 receipts", "status": "PENDING"},
+  {"id": "G-0", "priority": "P0-BLOCKING", "task": "provide push credential (Contents:R+W PAT) — sandbox PAT is DEAD (401); unblocks B-1/B-2 and every landing", "source": "#570 probe, #599 C24-C28, #719 §6, #718 C4", "status": "BLOCKED-ON-OWNER"},
+  {"id": "B-1", "priority": "P0", "task": "land W21 17/17 gated stack (F-C4-696..721 behind MINIANDROID_F720_LAW DEFAULT-OFF)", "source": "#575 w21_cumulative_src.diff sha256-verified", "status": "PENDING"},
+  {"id": "B-2", "priority": "P0", "task": "push two FF-ready green lines: cpustats 69ebc96c..a4503e4e + layout-geometry merge bf6b9a7a", "source": "#599 C24-C28; #718/#719", "status": "BLOCKED-ON-G-0"},
+  {"id": "B-3", "priority": "P0", "task": "boolean-arg law: as_bool reader + sweep 574 INT32 test sites (re-verified absent 2026-11-29)", "source": "#636 comments 7202402849/7202409524 + artifacts 51-54", "status": "PENDING"},
+  {"id": "B-4", "priority": "P1", "task": "land A-R5 Collections/R23 16-method face + R24/R25/R27", "source": "#581 C4 (patch sha16 35e0c189b6d21746, base 14c4bf4e)", "status": "PENDING"},
+  {"id": "B-5", "priority": "P1", "task": "cpustats G3 sysfs virtual8 law (default or boot line)", "source": "#599 F-NEW-646c + CS-8 lesson", "status": "PENDING"},
+  {"id": "B-6", "priority": "P1", "task": "land F-NEW-673/674/675 (#619) + S206 assetfd/dpi stack (#521) — both re-verified absent", "source": "#619 c-7013135506/c-7013397338; #521 receipts", "status": "PENDING"},
   {"id": "A-4", "priority": "P1", "task": "#441 verify AATLS atlas fix 3b334198 (~1000s run) + regression A/B + RSS watch", "source": "#441 comment 7226321586", "status": "PENDING"},
-  {"id": "A-5", "priority": "P2", "task": "#557 S28 NSEE re-arm cut; #520 R-144..R-187; #636 branch merge decision", "source": "#557/#520/#636", "status": "PENDING"},
-  {"id": "A-6", "priority": "P2", "task": "register s248_color_parse_law_test (38 models) into TEST_LAW", "source": "#618 c-6990532052", "status": "PENDING"},
+  {"id": "A-6", "priority": "P2", "task": "register s248_color_parse_law_test (38 models) into TEST_LAW (re-verified absent 2026-11-29)", "source": "#618 c-6990532052", "status": "PENDING"},
   {"id": "A-7", "priority": "P3", "task": "#354 empty-view-tree family (≈43 tickets shared root)", "source": "#354 S115 sweep", "status": "PENDING"}
  ],
  "next_batch": {
-  "number": 2,
-  "issues": [573, 574, 575, 577, 579, 581, 596, 612, 627, 566, 570, 565],
-  "min_fully_processed": 10
+  "number": 3,
+  "issues": [556, 696, 697, 698, 700, 701, 702, 704, 705, 706, 715, 716],
+  "min_fully_processed": 10,
+  "note": "LAYOUT-GEOMETRY defect family + route-aware execution + recent trackers"
  },
- "recovery_law": "Resume from this file + ISSUE_REVIEW_LEDGER.md; never restart the review from scratch; raw condensed histories in t282_work/issue_batch1/ (session-local; re-derivable via scripts/issue_batch_fetch.py + issue_condense.py)"
+ "recovery_law": "Resume from this file + ISSUE_REVIEW_LEDGER.md; never restart the review from scratch; raw condensed histories in t282_work/issue_batch1/ and t282_work/issue_batch2/ (session-local; re-derivable via scripts/issue_batch_fetch.py / issue_batch2_fetch.py + condensers)"
 }

@@ -39,3 +39,10 @@ Date: 2026-11-29 · Tree: `2c36ac34f` (T283) · Clean binary `8cd4d8efd31bb8b2` 
 - `--jobs > 1` is implemented but unvalidated beyond sequential (the mission allows strictly bounded parallelism; sequential is the default law here).
 - `make test-all` remains disk-impossible by design; use the runner.
 - s254's PASS depends on the build having generated `miniandroid_version.h` (produced by the full build; a standalone per-test make from a bare tree may legitimately still FAIL L1.0 — that is the test's own law, not a runner issue).
+
+## B2 — independent re-verification campaign (2026-11-29, tree `42992d2a9`)
+
+- **Fresh full campaign, results not inherited**: `scripts/batch_test_runner.py` with a SEPARATE ledger (`TEST_CAMPAIGN_LEDGER_B2_VERIFY.json`) so every one of the 64 targets was built, run and classified from scratch in this session (no PASS reuse from the C8-era ledger above).
+- **Result: 64/64 PASS** (TEST_CORE 4 + TEST_HOSTILE 3 + TEST_LAW 57) — 0 FAIL, 0 TIMEOUT, 0 NEEDS_FIXTURE; checkpoint `updated=2026-11-29T13:09:15`.
+- **Reserve law held throughout**: cold-start build of the shared core closure on a recycled sandbox (no ccache, no prior objects), sequential, ~16 min wall; disk free never entered the 2 G reserve (final free 6.2 G).
+- Significance: the D-mission claim ("64/64 battery PASS") is independently reproduced on the current pushed main from a cold toolchain — the battery green baseline is real, not ledger-inherited.

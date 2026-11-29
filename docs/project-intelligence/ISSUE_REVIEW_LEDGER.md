@@ -68,6 +68,54 @@ Coverage honesty: **11 issues fully deep-read (479 comments, every comment)**: #
 - Actionable tasks added: 7 (A-1..A-7); completed this session: campaign infrastructure + T283 (prior).
 - Next issue range: batch 2 = #573, #574, #575, #577, #579, #581, #596, #612, #627, #566, #570, #565 (next by impact/dependency; several are #627-adjacent already partially known).
 
-## Batch-2 plan (queued, not executed yet)
+## BATCH 2 — 11 issues, 141 comments (2026-11-29, executed)
 
-Fetch batch = [573, 574, 575, 577, 579, 581, 596, 612, 627, 566, 570, 565]; process at least 10 fully; checkpoint before/after via ISSUE_REVIEW_STATE.json.
+Coverage honesty: **11 issues fully deep-read, every comment**: #565 #566 #570 #573 #574 #575 #577 #579 #581 #599 #718 (141/141 comments, 0 count mismatches; raw + condensed in `t282_work/issue_batch2/`, fetcher `scripts/issue_batch2_fetch.py`, condenser `scripts/issue_batch2_condense.py`). Batch-2 plan members #596 #612 #627 were already seed-processed (T280–T283); their slots were spent on #599 (29c) and #718 (recent LAYOUT-GEOMETRY consolidation). Coordination cluster also fresh-read this session: #717 (YAR-E-KOMAKI body + contract), #719 (8c), #709 (6c), #713 (3c).
+
+### Per-issue records
+
+| # | Title (state) | C | Subject | Status | Key findings + integration verdict |
+|---|---|---|---|---|---|
+| 565 | GOVERNANCE Knowledge Transfer Law (open) | 2 | K-1..K-7 standing law | LAW ACTIVE | #564's w16 diff (2030 ln, sha16 `b729820a1f8202b1`) never attached → 9 laws unlanded — the motivating case; C2 Preflight Law (apply-check + symbol-collision + env-state annotation, goldens shift with framework-table state); live reassembly defect found (rc=128 orphaned hunk, sha `a623e545`≠`9ee750b2`) → K-2 per-part-metadata amendment proposed [ADOPTION PENDING] |
+| 566 | W17 eleven base-layer laws (open) | 9 | F-C4-619..632 | PARTIALLY LANDED | regionMatches/contains dual-store family PRESENT on main (grep-verified); F-C4-631 provider-authority ARSC law = INTAKE (repro APK requested); w17_laws.diff 1745 ln sha16 `e663db810ce4d996` base `9bc2a115` — LOCAL-ONLY delivery, battery 11/11 |
+| 570 | External tool audit (open) | 24 | independent tool validation | CLOSED 25/25 | F-JNI-1 stale (fixed since S170 `d5c14b83`); **push-403 root cause PROVEN: PAT has Issues:write, lacks Contents:write** (`POST /git/refs` → 403 across 6 owned repos); SwiftShader do-not-integrate (GL deleted upstream; Mesa llvmpipe 3/3 pixel-exact); UBSan 61/61 with live UB found; adopt #680 JNIEnv gate + #686 UB fix |
+| 573 | S168 20-problem dooz render ladder (open) | 29 | dooz frontier ledger | ACTIVE | P1 framework_res CLOSED (restore law `scripts/s168_restore_framework_res.sh`, face `a0fae907` reproduced ×3); F-NEW-277 VSYNC-CONTINUITY PRESENT on main (grep); CONT-132 stale-global return law LANDED per S216 receipt (ISE 45,665→2,284); CONT-133 `49f0b649` patch NOT landed (no receipt); dooz180 re-pin + microtimer arbitration owed; rows #22/#24/#25/#27 core open |
+| 574 | W20 Dagger DI chain (open) | 3 | F-C4-696..721 | NOT LANDED | w20_laws.diff 1981 ln sha16 `48a50f446aa45105` base `a79cab16`; NC 136/136 bindings live in lane; battery 11/11; the W21 merge exposed F-C4-720 zombie → gated OFF (see #575) |
+| 575 | W21 stack landing + F720 zombie root cause (open) | 21 | merge W17–W20 + gating | **NOT LANDED (BLOCKED-HIGH)** | 17/17 cumulative diff sha256-verified complete (`w21_cumulative_src.diff`); zombie root-cause independently endorsed (C17) then re-anchored to corpus pin `dooz_23.apk` `299eab21ac8b3c61` (C18); **`MINIANDROID_F720_LAW` 0 hits on main 42992d2a9 (grep-verified today) → the whole gated W17–W20 stack is absent from main**; OFF restores dooz `a0fae907` byte-exact |
+| 577 | S211 interpreter residue (open) | 14 | move-wide/16, rem-double/2addr, MOVE_16 | **LANDED ✓** | the three opcode fixes travel in the A-R4 re-based landing `b24e1765` → `73a238ce` — both ANCESTOR-OF-MAIN (git-verified today); mwr probe 5/5; G-2 method-handle family 0xFA–0xFF decision still owed |
+| 579 | A-R3 8 families review + R2/R4 fix (open) | 2 | R14..R22 + patches | **LANDED ✓ (R2/R4)** | `f34a4b12` ANCESTOR-OF-MAIN (git-verified); `MINIANDROID_HTTP_MODE` gate PRESENT in `http_client.cpp` (grep); R14 `java.text` absence verdict + R21 owed; 6-pin gate byte-exact at landing |
+| 581 | A-R4 last base families (open) | 4 | R23/R24/R25/R27 | PARTIALLY LANDED | interpreter transfer LANDED via `b24e1765` (pushed, integrity-audited 15/16 blob hashes); **R23 Collections 16-method algorithmic face NOT landed** — A-R5 patch ready (sha16 `35e0c189b6d21746`, base `14c4bf4e`); APK battery env-blocked (dead toolchain symlinks) |
+| 599 | cpustats complete source port (open) | 29 | CS-1..15, W16..37 | PARTIALLY LANDED | **F-NEW-685 `96878de8` ANCESTOR-OF-MAIN ✓**; input-truth line W34–37 (F-NEW-689/690/691/692/693/724) LOCAL-ONLY — fast-forward-ready lineage `69ebc96c..a4503e4e`, owner-side push requested (C24–C28); **`MINIANDROID_SYSFS_MODEL` 0 hits → G3 virtual8 law NOT landed**; 62/62 law battery; 313.4s soak rc=0; 11 recycles survived via cumulative diffs |
+| 718 | LAYOUT-GEOMETRY-001 consolidation (open) | 4 | 10 original layout test apps | LAB GREEN, MERGE UNPUSHED | lab 271/271 boxes+colours verified from decoded PNGs; merged-tree verification (t280 18/18, s253 15/15, s642 7/7, F-NEW-714e probe PASS); merge `bf6b9a7a` 84/84 law battery — **`bf6b9a7a`/`0285095a` MISSING from remote objects** → the converged green tree exists only in the coder sandbox (reconstruct via MERGE_RESOLUTION.patch sha256 `abf2d311…`); SOURCE_APPS_CREATED: 0; two merge-trap laws named (never grep a conflicted file; never union a Makefile TEST_LAW) |
+
+### Reconciliation against current main (2026-11-29, HEAD 42992d2a9 — ancestry via `git merge-base --is-ancestor`, presence via grep)
+
+| Claim | Evidence | Verdict |
+|---|---|---|
+| A-R3 R2/R4 fix (#579) | `f34a4b12` ancestor of main | **LANDED ✓** |
+| #577 opcode fixes (mwr/rd2addr/move16) | `b24e1765` + `73a238ce` ancestors | **LANDED ✓** |
+| F-NEW-685 removeViewAt family (#599) | `96878de8` ancestor | **LANDED ✓** |
+| TableLayout column law (#713) | `2c36ac34f` ancestor | **LANDED ✓** |
+| F-NEW-277 VSYNC-CONTINUITY (#573) | `vsync_keepalive_tick` present (engine files) | **LANDED ✓** |
+| W17 regionMatches/contains (#566) | present in io_lang/engine | **LANDED ✓ (family)**; F-C4-631 intake |
+| R10 HTTP mode gate (#579) | `MINIANDROID_HTTP_MODE` in `http_client.cpp` | **LANDED ✓** |
+| W21 17/17 stack + F-C4-720 gate (#575/#574) | `MINIANDROID_F720_LAW` 0 hits | **NOT LANDED** |
+| G3 sysfs virtual8 law (#599) | `MINIANDROID_SYSFS_MODEL` 0 hits | **NOT LANDED** |
+| cpustats input-truth W34–37 (#599) | tips `245b5a80`/`a4503e4e` missing from remote objects | **NOT LANDED (LOCAL-ONLY)** |
+| layout-geometry convergence merge (#718/#719) | `bf6b9a7a`/`0285095a` missing from remote objects | **NOT LANDED (LOCAL-ONLY)** |
+| dooz CONT-133 (#573) | patch on-issue, no landing receipt | **NOT LANDED** |
+| A-1 boolean-arg law (#636) | `as_bool` 0 hits in `src/dex/` (re-verified today) | **NOT LANDED** |
+| A-2 F-NEW-673/674/675 (#619) | `rl_wrap_w`/`btn_inset` 0 hits (re-verified today) | **NOT LANDED** |
+| A-3 S206 assetfd/dpi stack (#521) | `effective_density_dpi` 0 hits (re-verified today) | **NOT LANDED** |
+| A-6 s248_color law test (#618) | `s248_color` 0 hits in Makefile (a different `s248_sqlite_cursor_contract_test` exists) | **NOT LANDED** |
+
+**Root pattern confirmed across batch 2 (WS-INTAKE extended):** every lane's verified-green tree dies at the same wall — fine-grained PATs with Issues:write but no Contents:write (403 on push; proven #570, hit by #573/#575/#599/#718/#719), and sandbox recycles destroy unpushed commits. The only durable artifacts are the sha16-tagged comment diffs. Landing is a main-coder credential decision, not an engineering one.
+
+### Batch-2 metrics (reporting law §8)
+
+- Fully processed (deep-read every comment): **11**; comments read: **141/141**; incomplete histories: **0**.
+- Session fresh-reads (coordination cluster): #717 #719 #709 #713.
+- Implementation claims verified against main: **16** (table above) — 7 LANDED, 9 NOT LANDED.
+- Actionable tasks added: B-1..B-6 (see NEXT_ACTIONS); A-1/A-2/A-3/A-6 re-verified PENDING today.
+- Duplicate/workstream groupings: WS-intake extended (#575 #574 #599 #718 join #521 #619 #636); new WS-dooz (#573+#575+#709); WS-tools (#570+#565 governance).
+- Next batch: batch 3 = #556 (31c) + the LAYOUT-GEOMETRY defect family #696 #697 #698 #700 #701 #702 #704 #705 #706 + recent #715 #716 (#599-adjacent #505/#439 optional).
