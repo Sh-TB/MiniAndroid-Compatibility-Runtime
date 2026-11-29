@@ -1348,6 +1348,20 @@ public:
     }
     framework::ShadowRegistry* get_shadow_registry() const { return shadow_registry_; }
 
+    // ── F-NEW-695 (#599 G1): the per-package notification store ────────
+    // AOSP law (frameworks/base NotificationManagerService): notify(id, n)
+    // posts/overwrites the per-package notification keyed by id;
+    // cancel(id) removes; cancelAll() clears the package rows;
+    // startForeground(id, n) feeds the SAME store (the foreground
+    // notification is a notification). The statusbar itself is the
+    // documented headless boundary — the store + NOTIFY trace rows are
+    // the honest status surface.
+    static std::map<std::string, std::map<int32_t, uint32_t>>&
+    notify_store() {
+        static std::map<std::string, std::map<int32_t, uint32_t>> s;
+        return s;
+    }
+
     // F-NEW-236d: install the app-equals resolver into CollectionShadow.
     void install_collection_equality_law();
     // F-NEW-236d resolver body: run the app's own equals(Object) law for

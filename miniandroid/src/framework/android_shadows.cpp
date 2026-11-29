@@ -5787,6 +5787,21 @@ CallResult RuntimeShadow::dispatch(const CallContext& ctx) {
     return CallResult::not_handled();
 }
 
+// ── F-NEW-689 (#599, AOSP Looper.java): the drained-worker identity
+// mirror. AOSP: Looper.myLooper() returns the CALLING thread's looper —
+// null for a thread that never called Looper.prepare(). The engine's
+// prepare is the documented no-op, so a drained worker (the app's
+// GatherThread body running under the F-110d identity law) owns NO
+// looper → myLooper() must answer null, which forces
+// Dispatchers.Main.immediate to POST the continuation to the main queue
+// instead of running it inline on the worker (the CPU Stats row-data
+// crossing: updateUsage must re-render on the main identity, else
+// androidx's own main-thread check throws IllegalStateException
+// "addObserver must be called on the main thread"). The F-110d state
+// lives on the ThreadShadow instance; this TU-local mirror carries the
+// same value for the LooperShadow arm (single writer: the setter).
+std::atomic<uint32_t> g_f689_active_drained{0};
+std::atomic<int64_t> g_f642_sc_park_wake{INT64_MIN};
 CallResult LooperShadow::dispatch(const CallContext& ctx) {
     const auto& m = ctx.method;
     // M3 FIX-M3-014 (§9 event loop / deterministic time law):
@@ -5864,6 +5879,32 @@ CallResult LooperShadow::dispatch(const CallContext& ctx) {
                 std::getenv("MINIANDROID_WALL_SLEEP") != nullptr;
             if (!ctx.args.empty()) {
                 int64_t ms = ctx.args[0].long_val;
+                // ── F-NEW-642 half-2: the drained-body PARK law ──────────
+                // AOSP: SystemClock.sleep == Thread.sleep without
+                // interrupts — inside a drained worker body the sleep
+                // PARKS the body (wake = now + ms; the boundary owns the
+                // clock) exactly like the F-150 Thread.sleep law. Outside
+                // drained bodies (main-thread quiescence) the legacy
+                // advance law stands. Bounded receipt.
+                auto* f642_ts = registry_ ? registry_->find_as<ThreadShadow>()
+                                          : nullptr;
+                bool f642_drained =
+                    f642_ts && f642_ts->current_thread_id() !=
+                                   f642_ts->main_thread_id();
+                if (f642_drained && ms > 0) {
+                    int64_t wake = 0;
+                    if (auto* hs = registry_->find_as<HandlerShadow>())
+                        wake = hs->virtual_now_ms() + ms;
+                    g_f642_sc_park_wake.store(
+                        wake ? wake : INT64_MAX,
+                        std::memory_order_relaxed);
+                    static thread_local uint64_t f642_log = 0;
+                    if (f642_log++ < 6)
+                        std::cerr << "[F642-SC-PARK] SystemClock.sleep("
+                                  << ms << "ms) in drained body → park"
+                                  << " (wake=" << wake << ")" << std::endl;
+                    return CallResult::handled_void();
+                }
                 if (auto* hs = registry_ ? registry_->find_as<HandlerShadow>()
                                          : nullptr)
                     hs->advance_virtual(ms < 0 ? 0 : ms);
@@ -5877,8 +5918,26 @@ CallResult LooperShadow::dispatch(const CallContext& ctx) {
         }
     }
     if (ctx.class_name == "Landroid/os/Looper;") {
-        if (m == "getMainLooper" || m == "myLooper") {
+        if (m == "getMainLooper") {
             return CallResult::handled_object(main_looper_id_, "Landroid/os/Looper;");
+        }
+        if (m == "myLooper") {
+            // F-NEW-689: myLooper() is the CALLING thread's looper. A
+            // drained body (F-110d active identity != main) owns no
+            // looper → null (the engine's prepare is the documented
+            // no-op). Bounded receipt for the acceptance evidence.
+            bool f689_is_main = g_f689_active_drained.load(
+                                    std::memory_order_relaxed) == 0;
+            static thread_local uint64_t f689_log = 0;
+            if (!f689_is_main && f689_log < 4) {
+                ++f689_log;
+                std::cerr << "[F689-MYLOOPER] null (drained worker has no"
+                          << " looper)" << std::endl;
+            }
+            return f689_is_main
+                       ? CallResult::handled_object(main_looper_id_,
+                                                    "Landroid/os/Looper;")
+                       : CallResult::handled_null();
         }
         if (m == "getThread") {
             // Critical identity contract: Looper.getThread() must return

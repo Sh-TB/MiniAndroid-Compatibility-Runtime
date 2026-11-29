@@ -8316,6 +8316,32 @@ int ExecutionEngine::pump_compose_frames(int max_frames) {
 // Everything on screen is the APK's own DEX logic reacting to Looper
 // time; the runtime only advances the clock, renders, and captures.
 bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const ExecutionConfig& config) {
+    // ── F-NEW-645 (#599 CS-3): the frame-sequence wall rebate ──────────
+    // The frame sequence is the engine's OWN evidence machinery — the
+    // exact T61 scripted-tap precedent ("this rebate shifts the wall
+    // deadline forward"): without it the wall budget expires inside the
+    // appcompat measure grind and the F-NEW-298 FRAME-HONESTY law
+    // (correctly) refuses to present frames that ran halted — 9/9
+    // kept-prev, DEFAULT_BACKGROUND_ONLY, with a FULLY measured tree
+    // whose pixels never reached the presentation copy. A fixed 120 s
+    // rebate is applied ONCE at the frame-stage start (no per-frame
+    // compounding; runs without --frames return before it;
+    // bit-identical). The F-NEW-298 honesty law itself is UNTOUCHED — a
+    // frame that still cannot complete inside the rebate stays honestly
+    // unpresented. Env-tunable (MINIANDROID_FRAME_WALL_REBATE_MS); 0
+    // disables.
+    {
+        static const char* rb_env =
+            std::getenv("MINIANDROID_FRAME_WALL_REBATE_MS");
+        long long rebate_ms =
+            rb_env ? strtoll(rb_env, nullptr, 10) : 120000;
+        if (rebate_ms > 0) {
+            dalvik_engine_.rebate_wall_ms(rebate_ms);
+            std::cerr << "[F645-REBATE] frame-sequence wall rebate +"
+                      << rebate_ms << " ms (session deadline shifted)"
+                      << std::endl;
+        }
+    }
     trace_engine_.info("ExecutionEngine", "stage_frame_sequence",
                        "FRAME-SEQUENCE capture (" + std::to_string(config.frame_count) +
                        " frames @ +" + std::to_string(config.frame_delay_ms) + "ms virtual each)");

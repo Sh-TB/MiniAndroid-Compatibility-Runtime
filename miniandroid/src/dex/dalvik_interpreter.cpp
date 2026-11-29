@@ -4996,6 +4996,13 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
         if (park_yield_pending_) {
             break;
         }
+        // F-NEW-642 half-2: the SystemClock.sleep park channel (the
+        // RuntimeShadow arm signals through this global — the same
+        // graceful frame-exit semantics as park_yield_pending_).
+        if (miniandroid::framework::g_f642_sc_park_wake.load(std::memory_order_relaxed) !=
+            INT64_MIN) {
+            break;
+        }
         // ────────────────────────────────────────────────────────────────
         // F-NEW-084 CLOSEOUT — FORWARD-PROGRESS LOOP LAW (§7 semantic fix;
         // NOT a cap raise). The visit guard exists to catch STALLED frames

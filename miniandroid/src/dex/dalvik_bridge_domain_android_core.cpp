@@ -1318,6 +1318,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                                       : "onCreate+onBind; ") +
                     "connected=" + (c7_delivered ? "1" : "0"),
                 current_class_ + "." + current_method_);
+            {
+                static thread_local uint64_t c7_bind_log = 0;
+                if (c7_bind_log++ < 6)
+                    std::cerr << "[C7-BIND] svc=" << c7_svc.cls
+                              << " connected=" << (c7_delivered ? 1 : 0)
+                              << " conn=oid" << c7_conn_oid << std::endl;
+            }
             return c7_delivered;
         };
         if (svc.oid == 0) {
@@ -1670,6 +1677,28 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                         current_class_ + "." + current_method_);
                     break;
                 }
+            }
+            // F-NEW-695 (#599 G1): the foreground notification feeds the
+            // SAME per-package store (AOSP: startForeground posts id's
+            // notification exactly like notify does).
+            int32_t f695_fg_id = -1;
+            uint32_t f695_fg_n = 0;
+            for (size_t i = 1; i < args.size(); ++i) {
+                if (args[i].type == DalvikType::INT32 && f695_fg_id < 0)
+                    f695_fg_id = args[i].int_val;
+                else if (args[i].type == DalvikType::OBJECT_REF &&
+                         args[i].object_id != 0)
+                    f695_fg_n = args[i].object_id;
+            }
+            if (f695_fg_id >= 0 && f695_fg_n != 0) {
+                notify_store()[package_name_.empty()
+                                   ? std::string("<app>")
+                                   : package_name_][f695_fg_id] = f695_fg_n;
+                miniandroid::diagnostics::FileIoTrace::instance().record(
+                    "NOTIFY", "id=" + std::to_string(f695_fg_id) +
+                                  " (startForeground)",
+                    true, "foreground notification stored",
+                    current_class_ + "." + current_method_);
             }
         } else if (method == "stopForeground") {
             miniandroid::diagnostics::FileIoTrace::instance().record(
@@ -5906,8 +5935,25 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         }
     }
 
+    // ── F-NEW-644 (#599 CS-3): SpannableStringBuilder joins the real
+    // char-accumulation arm (the sb_value heap convention). The app
+    // builds EVERY screen string through SpannableStringBuilder and
+    // setText's the result; on the stub face every append answered "" and
+    // the TextViewShadow extraction read empty text — the empty-text
+    // kill. AOSP: the buffer content law is IDENTICAL to
+    // StringBuilder's; the styling-span family below are HONEST no-ops
+    // (the software renderer draws the base text at its normal size —
+    // the styled-span presentation frontier stays recorded, not a
+    // content loss).
     if (class_name == "Ljava/lang/StringBuilder;" ||
-        class_name == "Ljava/lang/StringBuffer;") {
+        class_name == "Ljava/lang/StringBuffer;" ||
+        class_name == "Landroid/text/SpannableStringBuilder;") {
+        if (method == "setSpan" || method == "removeSpan" ||
+            method == "clearSpans") {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
         uint32_t sb_id = (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
                              ? args[0].object_id : 0;
         std::string cur;

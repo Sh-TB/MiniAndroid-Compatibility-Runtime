@@ -590,6 +590,45 @@ int LayoutInflater::resolve_size_or_match(const AxmlAttribute* attr, InflateStat
         return v;
     }
     if (attr->value.is_dimension()) return parse_dim_attr(attr, stats);
+    // ── F-NEW-643 (#599 CS-3): the ?attr/… LAYOUT-SIZE law ──────────────
+    // Layout widths/heights compiled as TYPE_ATTRIBUTE (Toolbar
+    // layout_height="?attr/actionBarSize" → the app's renumbered
+    // 0x7f040005) fell through every branch to the string fallbacks and
+    // answered wrap_content (-2): the Toolbar measured the FULL window
+    // (1080×1920), the CL solver replayed the ScrollView to height 0 @
+    // y=1920, and the entire content sat BELOW the visible screen. AOSP
+    // law: TypedValue resolution goes through the theme — the same
+    // F-NEW-491 hop chain parse_dim_attr uses (bounded 8 hops);
+    // dimension terminals via the canonical complex law; MATCH/WRAP int
+    // terminals pass through; unresolvable attrs keep the legacy string
+    // arms (honestly counted as unresolved_refs).
+    if (attr->value.type == DataType::ATTRIBUTE) {
+        auto tv = resources::ResourceRuntime::instance()
+                      .resolve_theme_attr_typed(
+                          apk_path_,
+                          attr->value.ref_id ? attr->value.ref_id
+                                             : attr->value.data);
+        if (tv) {
+            ResValue v = *tv;
+            for (int hop = 0;
+                 v.type == DataType::ATTRIBUTE && hop < 8; ++hop) {
+                auto tv2 = resources::ResourceRuntime::instance()
+                               .resolve_theme_attr_typed(
+                                   apk_path_,
+                                   v.ref_id ? v.ref_id : v.data);
+                if (!tv2) break;
+                v = *tv2;
+            }
+            if (v.is_dimension())
+                return complex_to_dimension_pixel_size(v.data,
+                                                       density_context());
+            if (v.is_int() || v.type == DataType::INT_DEC ||
+                v.type == DataType::INT_HEX)
+                return (int)v.data;   // MATCH/WRAP and px terminals pass
+        }
+        stats.unresolved_refs++;
+        // fall through to the legacy string arms (the honest miss face)
+    }
     // F-NEW-360 companion: layout_width/height="@dimen/…" arrives typed
     // REFERENCE (raw often empty) — the old path fell through to the
     // empty-string sentinel and answered wrap_content (-2). AOSP law:

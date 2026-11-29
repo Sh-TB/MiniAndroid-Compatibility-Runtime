@@ -6275,7 +6275,21 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
                                     "()V");
     park_drain_last_depth_ = saved_drain_depth;
     if (ts_shadow) ts_shadow->set_active_drained_thread(saved_active_thread);
-    if (park_yield_pending_) {
+    bool f642_sc_parked =
+        miniandroid::framework::g_f642_sc_park_wake.load(std::memory_order_relaxed) != INT64_MIN;
+    if (f642_sc_parked) {
+        // F-NEW-642 half-2: consume the SystemClock.sleep park channel —
+        // the same mark_thread_yielded registration the Thread.sleep park
+        // path takes (the body is BLOCKED, not dead; the first scheduler
+        // boundary at/after the wake re-drains it).
+        park_yield_pending_ = false;
+        int64_t sc_wake =
+            miniandroid::framework::g_f642_sc_park_wake.exchange(INT64_MIN,
+                                          std::memory_order_relaxed);
+        if (ts_shadow)
+            ts_shadow->mark_thread_yielded(
+                thread_oid, target_oid ? target_oid : thread_oid, sc_wake);
+    } else if (park_yield_pending_) {
         park_yield_pending_ = false;  // parked worker frame chain fully unwound
         // F-150 (S72-W4): the body is BLOCKED on Thread.sleep (AOSP), not
         // dead — register it with its WAKE time so the first scheduler

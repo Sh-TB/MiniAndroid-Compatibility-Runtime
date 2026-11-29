@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "framework/android_shadows.h"  // F-NEW-689: ThreadShadow full type
 #include "framework/vector_raster.h"  // S27-W1: the vector rasterization law
 #include <limits>  // W20-K (S237-WS6): INVALID_ROW_ID
 
@@ -10073,9 +10074,208 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     // ────────────────────────────────────────────────────────────────────────
     // EXP-043 Phase 3: Looper.myLooper → Looper singleton
     // ────────────────────────────────────────────────────────────────────────
+    // ────────────────────────────────────────────────────────────────────
+    // F-NEW-695 (#599 G1): NotificationManager.notify/cancel/cancelAll
+    // notification-STORE law (the #501 status surface). AOSP laws
+    // (frameworks/base NotificationManagerService):
+    //   · notify(id, Notification) / notify(tag, id, Notification) —
+    //     posts/overwrites the per-package notification keyed by id;
+    //   · cancel(id) — removes that row; cancelAll() — clears the
+    //     package's rows (NotificationPresenter.cancelNotifications /
+    //     stopResident use both);
+    //   · the store also serves getActiveNotifications-style reads (the
+    //     statusbar is the documented headless boundary — the store plus
+    //     the NOTIFY trace rows are the honest status surface).
+    // Every post logs a NOTIFY row with the content title (extracted from
+    // the Notification heap object's string fields — bounded scan), so
+    // the non-zero titles ("CPU Usage 12% 34%…", "CPU Frequency 1.40 GHz")
+    // are observable in evidence.
+    // ────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/app/NotificationManager;" &&
+        (method == "notify" || method == "cancel" ||
+         method == "cancelAll" || method == "asTaggedLookup")) {
+        const std::string f695_pkg = package_name_.empty()
+                                         ? std::string("<app>")
+                                         : package_name_;
+        if (method == "notify") {
+            // args: (self, id, notification) or (self, tag, id, notification)
+            int32_t f695_id = -1;
+            uint32_t f695_n = 0;
+            for (size_t i = 1; i < args.size(); ++i) {
+                if (args[i].type == DalvikType::INT32 && f695_id < 0)
+                    f695_id = args[i].int_val;
+                else if (args[i].type == DalvikType::OBJECT_REF &&
+                         args[i].object_id != 0)
+                    f695_n = args[i].object_id;
+            }
+            if (f695_id >= 0 && f695_n != 0) {
+                notify_store()[f695_pkg][f695_id] = f695_n;
+                std::string f695_title;
+                if (const auto* nobj = heap_.get(f695_n)) {
+                    for (const auto& [fn, fv] : nobj->fields)
+                        if (fv.type == DalvikType::STRING_REF &&
+                            fv.string_val.size() > f695_title.size())
+                            f695_title = fv.string_val;
+                }
+                if (f695_title.size() > 80) f695_title.resize(80);
+                miniandroid::diagnostics::FileIoTrace::instance().record(
+                    "NOTIFY", "id=" + std::to_string(f695_id) +
+                                  (f695_title.empty()
+                                       ? std::string()
+                                       : " title=\"" + f695_title + "\""),
+                    true, "NotificationManager.notify (store)",
+                    current_class_ + "." + current_method_);
+                std::cerr << "[NOTIFY] id=" << f695_id
+                          << (f695_title.empty()
+                                  ? std::string()
+                                  : " title=\"" + f695_title + "\"")
+                          << std::endl;
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "cancel" && args.size() >= 2 &&
+            args[1].type == DalvikType::INT32) {
+            auto& rows = notify_store()[f695_pkg];
+            rows.erase(args[1].int_val);
+            miniandroid::diagnostics::FileIoTrace::instance().record(
+                "CANCEL", "id=" + std::to_string(args[1].int_val), true,
+                "NotificationManager.cancel", current_class_ + "." +
+                                                  current_method_);
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "cancelAll") {
+            notify_store().erase(f695_pkg);
+            miniandroid::diagnostics::FileIoTrace::instance().record(
+                "CANCEL", "package=" + f695_pkg, true,
+                "NotificationManager.cancelAll", current_class_ + "." +
+                                                     current_method_);
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // F-NEW-694 (#599 G2): RemoteCallbackList broadcast law — the
+    // live-update channel from the service to the activity. AOSP laws
+    // (frameworks/base RemoteCallbackList):
+    //   · register(E callback) → true (appends; duplicates ignored);
+    //   · unregister(E callback) → true iff it was registered;
+    //   · beginBroadcast() → the live count N (freezes the snapshot);
+    //   · getBroadcastItem(i) → the i-th callback binder (0 ≤ i < N);
+    //   · finishBroadcast() — mandatory after (void).
+    // The app's distributeToCallbacks then invokes updateUsage on the
+    // returned binder — a LOCAL call through the app's own AIDL stub
+    // (no marshalling). One generic law serves every AIDL-callback app.
+    // ────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/os/RemoteCallbackList;") {
+        static std::map<uint32_t, std::vector<uint32_t>> f694_cbs;
+        static std::map<uint32_t, std::vector<uint32_t>> f694_snap;
+        const uint32_t f694_self =
+            args.empty() ? 0
+                         : (args[0].type == DalvikType::OBJECT_REF
+                                ? args[0].object_id
+                                : 0);
+        if (method == "register" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF &&
+            args[1].object_id != 0) {
+            auto& v = f694_cbs[f694_self];
+            if (std::find(v.begin(), v.end(), args[1].object_id) == v.end())
+                v.push_back(args[1].object_id);
+            {
+                static thread_local uint64_t f694_reg = 0;
+                if (f694_reg++ < 6)
+                    std::cerr << "[RCL-REG] list=o" << f694_self
+                              << " callback=o" << args[1].object_id
+                              << " (the live-update channel)" << std::endl;
+            }
+            result = DalvikValue::make_bool(true);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "unregister" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF) {
+            auto& v = f694_cbs[f694_self];
+            auto it = std::find(v.begin(), v.end(), args[1].object_id);
+            bool had = it != v.end();
+            if (had) v.erase(it);
+            result = DalvikValue::make_bool(had);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "beginBroadcast") {
+            f694_snap[f694_self] = f694_cbs[f694_self];
+            result = DalvikValue::make_int(
+                (int32_t)f694_snap[f694_self].size());
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getBroadcastItem" && args.size() >= 2 &&
+            args[1].type == DalvikType::INT32) {
+            const auto& snap = f694_snap[f694_self];
+            int32_t i = args[1].int_val;
+            if (i >= 0 && (size_t)i < snap.size()) {
+                result = DalvikValue::make_object(
+                    snap[(size_t)i], "Landroid/os/IBinder;");
+            } else {
+                result = DalvikValue::make_null();
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "finishBroadcast") {
+            f694_snap.erase(f694_self);
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ── F-NEW-689 (#599 W33, AOSP Looper.java): myLooper() returns the
+    // CALLING thread's looper — NULL for a thread that never called
+    // Looper.prepare() (the engine's prepare is the documented no-op, so
+    // a drained worker owns no looper). Identity comes from the F-110d
+    // current-thread law: an active drained body ⇒ worker ⇒ null. This
+    // is what forces Dispatchers.Main.immediate to POST the continuation
+    // to the main queue instead of running it inline on the app's worker
+    // (the CPU Stats row-data crossing: updateUsage must re-render on
+    // the main identity, else androidx's own main-thread check throws
+    // IllegalStateException "addObserver must be called on the main
+    // thread" and the rows stay at the min face). Bounded receipt.
     if (method == "myLooper" &&
         class_name.find("Looper") != std::string::npos) {
-        result = get_or_create_singleton("Landroid/os/Looper;");
+        { static thread_local uint64_t f689_probe = 0;
+          if (f689_probe++ < 6) {
+            auto* pts = shadow_registry_
+                ? shadow_registry_->find_as<
+                      miniandroid::framework::ThreadShadow>()
+                : nullptr;
+            std::cerr << "[F689-PROBE] reached ts=" << (const void*)pts
+                      << " cur=" << (pts ? pts->current_thread_id() : 0)
+                      << " main=" << (pts ? pts->main_thread_id() : 0)
+                      << std::endl;
+          } }
+        miniandroid::framework::ThreadShadow* f689_ts =
+            shadow_registry_
+                ? shadow_registry_->find_as<
+                      miniandroid::framework::ThreadShadow>()
+                : nullptr;
+        bool f689_is_main =
+            !f689_ts || f689_ts->current_thread_id() ==
+                            f689_ts->main_thread_id();
+        static thread_local uint64_t f689_log = 0;
+        if (!f689_is_main && f689_log < 4) {
+            ++f689_log;
+            std::cerr << "[F689-MYLOOPER] null (drained worker has no"
+                      << " looper)" << std::endl;
+        }
+        result = f689_is_main
+                     ? get_or_create_singleton("Landroid/os/Looper;")
+                     : DalvikValue::make_null();
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }

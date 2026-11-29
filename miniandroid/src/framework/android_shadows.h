@@ -111,6 +111,22 @@ private:
 //
 // The main_thread_id_ is allocated lazily on first init() call.
 // ─────────────────────────────────────────────────────────────────────────
+// F-NEW-689 drained-worker identity mirror (android_shadows.cpp defines
+// the storage; the ThreadShadow setter is the single writer).
+extern std::atomic<uint32_t> g_f689_active_drained;
+
+// F-NEW-642 half-2 (#599): the SystemClock.sleep park channel. AOSP:
+// SystemClock.sleep(ms) is "equivalent to Thread.sleep(ms, 0) but without
+// interrupt handling" — the SAME scheduler semantics. Inside a drained
+// worker body the sleep must PARK the body (record wake = now + ms and
+// yield to the scheduler boundary), exactly like the F-150 Thread.sleep
+// law — otherwise a resident polling loop (while(active){ execTask();
+// SystemClock.sleep(interval); }) spins INLINE forever and starves the
+// main-thread queue (the CPU Stats onCreate/bind starvation, measured).
+// The RuntimeShadow arm writes (wake_ms, or INT64_MIN = no park); the
+// interpreter loop + the drained-body executor consume and clear.
+extern std::atomic<int64_t> g_f642_sc_park_wake;
+
 class ThreadShadow : public Shadow {
 public:
     static constexpr uint32_t MAIN_THREAD_TID = 1;
@@ -159,7 +175,12 @@ public:
     // returned, the app's own game-thread handoff re-posted loadMap
     // forever and the message queue never drained). The engine sets this
     // for the duration of a drained body (save/restore, nested-safe).
-    void set_active_drained_thread(uint32_t oid) { active_drained_thread_ = oid; }
+    void set_active_drained_thread(uint32_t oid) {
+        active_drained_thread_ = oid;
+        // F-NEW-689 mirror: the LooperShadow myLooper arm reads the same
+        // drained identity (single writer — this setter; TU-local atomic).
+        g_f689_active_drained.store(oid, std::memory_order_relaxed);
+    }
     uint32_t current_thread_id() const {
         return active_drained_thread_ != 0 ? active_drained_thread_ : main_thread_id_;
     }
