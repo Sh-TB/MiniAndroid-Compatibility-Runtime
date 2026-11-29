@@ -50,6 +50,9 @@ std::vector<std::string> DatabaseShadow::implemented_methods() const {
         "SQLiteOpenHelper.<init>", "getWritableDatabase", "getReadableDatabase",
         "getDatabaseName", "close", "setWriteAheadLoggingEnabled",
         "execSQL", "delete", "update", "beginTransaction", "beginTransactionNonExclusive",
+        "beginTransactionWithListener", "beginTransactionWithListenerExclusive",
+        "beginTransactionWithListenerNonExclusive", "beginTransactionWithListenerReadOnly",
+        "beginTransactionReadOnly", "clearBindings",
         "setTransactionSuccessful", "endTransaction", "inTransaction",
         "isOpen", "getPath", "getVersion", "setVersion", "compileStatement",
         "rawQueryWithFactory", "rawQuery", "setMaxSqlCacheSize",
@@ -581,7 +584,26 @@ framework::CallResult DatabaseShadow::db_dispatch(const framework::CallContext& 
         }
         return framework::CallResult::handled_void();
     }
-    if (m == "beginTransaction" || m == "beginTransactionNonExclusive") {
+    if (m == "beginTransaction" || m == "beginTransactionNonExclusive" ||
+        // ── F-C4-713 (W20): the WITH-LISTENER transaction family ──
+        // AOSP SQLiteDatabase.beginTransactionWithListener* /
+        // beginTransactionWithListenerExclusive: the same BEGIN, with
+        // the SQLiteTransactionListener's onBegin/onCommit/onRollback
+        // notifications around it. The listener itself is a plain
+        // app/DEX object — the shadow layer cannot re-enter the
+        // interpreter to invoke it (documented honest gap: the
+        // transaction STATE is exact; the listener notifications are
+        // not delivered — NC's listeners only log). The androidx
+        // FrameworkSQLiteDatabase readonly chain
+        // (internalBeginTransactionWithListenerReadOnly) probes the
+        // hidden getThreadSession API via reflection and falls back
+        // to THIS public family when the probe fails honestly
+        // (F-C4-714, dalvik_engine getDeclaredMethod law).
+        m == "beginTransactionWithListener" ||
+        m == "beginTransactionWithListenerExclusive" ||
+        m == "beginTransactionWithListenerNonExclusive" ||
+        m == "beginTransactionWithListenerReadOnly" ||
+        m == "beginTransactionReadOnly") {
         if (!raw) return framework::CallResult::not_handled();
         char* err = nullptr;
         sqlite3_exec(raw, "BEGIN;", nullptr, nullptr, &err);
@@ -1075,6 +1097,15 @@ framework::CallResult DatabaseShadow::stmt_dispatch(const framework::CallContext
         sqlite3_bind_zeroblob(ps, ctx.args[0].int_val, 0);
         return framework::CallResult::handled_void();
     }
+    // ── F-C4-710 (W20): SQLiteStatement.clearBindings ──────────────────
+    // AOSP SQLiteProgram.clearBindings(): every bound parameter is reset
+    // to NULL on the compiled statement (sqlite3_clear_bindings). The
+    // statement is re-bound before the next execute (TB's compiled
+    // statement reuse loop). Census: ×1 TB.
+    if (m == "clearBindings") {
+        if (ps) sqlite3_clear_bindings(ps);
+        return framework::CallResult::handled_void();
+    }
     if (m == "executeInsert") {
         int rc = sqlite3_step(ps);
         if (rc != SQLITE_DONE) {
@@ -1546,6 +1577,23 @@ framework::CallResult DatabaseShadow::cursor_dispatch(const framework::CallConte
     if (m == "close") {
         close_cursor(cur_oid);
         return framework::CallResult::handled_void();
+    }
+    // ── F-C4-715b (W20): the AbstractCursor notification family ───────
+    // AOSP AbstractCursor.setNotificationUri(resolver, uri) stores the
+    // notify target on the cursor; the observer registrations are
+    // registry no-ops (F-C4-649 family). The CONCRETE dispatch key
+    // (SQLiteCursor) never reached the interface-level Cursor law —
+    // census ×6 NC (FileContentProvider.query wrapping rawQuery
+    // cursors). respond answers the cursor-protocol contract.
+    if (m == "setNotificationUri") {
+        return framework::CallResult::handled_void();
+    }
+    if (m == "registerContentObserver" || m == "unregisterContentObserver" ||
+        m == "registerDataSetObserver" ||
+        m == "unregisterDataSetObserver" || m == "respond") {
+        return m == "respond"
+                   ? framework::CallResult::handled_null()
+                   : framework::CallResult::handled_void();
     }
     return framework::CallResult::not_handled();
 }

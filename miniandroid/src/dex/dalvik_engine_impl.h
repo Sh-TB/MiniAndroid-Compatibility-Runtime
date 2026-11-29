@@ -830,6 +830,23 @@ public:
     // path was stub-answered. Reset per run with the exception state.
     uint64_t api_status_implemented_ = 0, api_status_stubbed_ = 0,
              api_status_missing_ = 0, api_status_error_ = 0;
+    // ── F-C4-633 (W18, Coder-4): GENERIC-STUB CENSUS — the demand
+    // oracle. The uncaught-tail compatibility policy answers unknown
+    // methods with typed defaults SILENTLY (HALTED_MISSING_METHOD is
+    // never assigned), so the only in-run evidence of what an app
+    // DEMANDS but the runtime cannot answer is right here. Env-gated by
+    // MINIANDROID_STUB_CENSUS: records every unique (class.method) that
+    // ended STUBBED/MISSING with live call counts; periodic top-40 dumps
+    // every ~5 s (bounded 200) + a FULL final dump at run end. Zero cost
+    // when the env is unset (one branch on a cached bool). The androguard
+    // static census (W18 evidence/w18) supplies the demand side; this
+    // supplies the LIVE side — the intersection is the true worklist.
+    std::unordered_map<std::string, uint64_t> stub_census_map_;
+    std::unordered_map<std::string, uint64_t> stub_census_by_class_;
+    bool stub_census_on_ = false;
+    std::chrono::steady_clock::time_point stub_census_win_;
+    bool stub_census_win_init_ = false;
+    uint32_t stub_census_dumps_ = 0;
     void note_api_status(const ApiCallTrace& t) {
         switch (t.status) {
             case ApiCallTrace::Status::IMPLEMENTED:
@@ -841,6 +858,43 @@ public:
             case ApiCallTrace::Status::ERROR:
                 ++api_status_error_; break;
         }
+        if (t.status == ApiCallTrace::Status::IMPLEMENTED) return;
+        if (!stub_census_on_) {
+            stub_census_on_ = std::getenv("MINIANDROID_STUB_CENSUS") != nullptr;
+            if (!stub_census_on_) return;
+        }
+        ++stub_census_map_[t.api_class + "." + t.method];
+        ++stub_census_by_class_[t.api_class];
+        if (!stub_census_win_init_) {
+            stub_census_win_ = std::chrono::steady_clock::now();
+            stub_census_win_init_ = true;
+        }
+        auto el_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::steady_clock::now() - stub_census_win_).count();
+        if (el_ms >= 5000 && stub_census_dumps_ < 200) {
+            ++stub_census_dumps_;
+            stub_census_win_ = std::chrono::steady_clock::now();
+            dump_stub_census(40);
+        }
+    }
+    // F-C4-633: full-table dump — top rows to stderr. `rows`=0 prints ALL.
+    void dump_stub_census(size_t rows = 0) {
+        if (stub_census_map_.empty()) return;
+        std::vector<std::pair<std::string, uint64_t>> sorted(
+            stub_census_map_.begin(), stub_census_map_.end());
+        std::sort(sorted.begin(), sorted.end(),
+                  [](const auto& a, const auto& b) {
+                      return a.second > b.second;
+                  });
+        const size_t n = rows == 0 ? sorted.size()
+                                   : std::min(rows, sorted.size());
+        std::cerr << "[STUB-CENSUS] unique=" << stub_census_map_.size()
+                  << " classes=" << stub_census_by_class_.size()
+                  << " rows=" << n << std::endl;
+        for (size_t r = 0; r < n; ++r)
+            std::cerr << "[STUB-CENSUS] " << r + 1 << " "
+                      << sorted[r].first << " = " << sorted[r].second
+                      << std::endl;
     }
     uint64_t api_status_implemented() const { return api_status_implemented_; }
     uint64_t api_status_stubbed() const { return api_status_stubbed_; }
@@ -1953,6 +2007,32 @@ public:
                        const std::vector<DalvikValue>& args, DalvikValue& result,
                        ApiCallTrace::Status& status,
                        uint32_t method_idx_hint = 0xFFFFFFFFu);
+    // ── F-C4-666..691 (W19): the W19 law stack — extracted from
+    // bridge_to_api (TU-size build constraint); same dispatch order.
+    bool bridge_to_api_w19(const std::string& class_name,
+                           const std::string& method,
+                           const std::vector<DalvikValue>& args,
+                           DalvikValue& result,
+                           ApiCallTrace::Status& status);
+    // ── F-C4-697..718 (W20): the W20 law stack — same extraction
+    // pattern as W19 (TU-size build constraint); same dispatch order.
+    bool bridge_to_api_w20(const std::string& class_name,
+                           const std::string& method,
+                           const std::vector<DalvikValue>& args,
+                           DalvikValue& result,
+                           ApiCallTrace::Status& status);
+    // ── F-C4-696 (W20): per-activity CREATED fan-out state. AOSP fires
+    // Application.dispatchActivityCreated INSIDE the framework base
+    // Activity.onCreate (the super-chain bottom), NOT after the app's
+    // onCreate body returns. This flag records that the boundary fan-out
+    // fired for the CURRENT activity so the post-onCreate sites skip
+    // (never double-fire) and act as fallback only when an app's onCreate
+    // never reaches the framework boundary (pathological dex shapes).
+    bool activity_created_fanout_done_ = false;
+    // ── F-C4-716 (W20): the activity the F-696 created-window last
+    // fired for — the startActivity record path has no pre-created
+    // dispatch, so the once-per-activity condition keys on identity.
+    uint32_t activity_created_fanout_last_ = 0;
     // ── S71 ROOT LAW #1: ancestry dispatch ────────────────────────────────
     // 39+ framework guards match with class_name.find("Context")/find(
     // "Activity") — a receiver whose RUNTIME class is an app subclass (or
@@ -2477,6 +2557,11 @@ public:
         component_meta_data_;
     // EXP-093/F008: Permission state map (permission_name → 0=GRANTED, -1=DENIED)
     std::map<std::string, int> permission_state_;
+    // ── F-C4-672 (W19): java.security.Security process-wide provider
+    // registry — (position, Provider heap oid) pairs, position-sorted on
+    // read (OpenJDK Security.getProviders contract).
+    std::mutex security_mutex_;
+    std::vector<std::pair<int, uint32_t>> security_providers_;
     // Map: heap object_id (InputStream) → (asset_name, line_index)
     std::map<uint32_t, std::pair<std::string, size_t>> open_assets_;
     // LOADING-CAMPAIGN (ST-2 FIX): open WRITE streams. heap object_id
@@ -2832,6 +2917,12 @@ public:
                                 std::string& err);
     // Build a Uri heap object from a raw string (the Uri.parse law path).
     uint32_t make_uri_object(const std::string& raw);
+    // ── F-C4-664 (W19): canonical full-string extraction from ANY Uri
+    // heap-object shape — parse()-built (uri_raw field), Builder-built
+    // (scheme/authority/path/query/fragment fields, R-NEW-537), or the
+    // legacy longest-string-field fallback. Mirrors the R-NEW-550
+    // accessor's toString synthesis law.
+    std::string uri_full_string(uint32_t uri_object_id);
     // ContentProvider.onCreate ordering law helper used by the service stage.
     bool invoke_lifecycle_method(uint32_t oid, const std::string& cls,
                                  const std::string& method,

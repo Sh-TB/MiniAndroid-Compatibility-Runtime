@@ -755,7 +755,28 @@ struct DalvikValue {
     std::string to_string() const;
     json to_json() const;
     
-    bool is_integral() const {
+        // ── A-1 / B-3 (#636 systemic): the BOOLEAN-ARG CONTRACT READER ─────
+    // A DEX boolean arrives as DalvikType::BOOLEAN with its payload in
+    // bool_val (1 byte). The union alias means reading int_val for a
+    // BOOLEAN leaves the upper 3 bytes unspecified — the aliasing defect
+    // class #636 documents. This is the ONE sanctioned reader for
+    // "boolean-typed argument": BOOLEAN -> bool_val; integral shapes ->
+    // != 0 (Java int-to-boolean narrowing at call boundaries via
+    // reflection); NULL/unset -> false. Never read int_val off a
+    // BOOLEAN-tagged value anywhere else.
+    bool as_bool() const {
+        switch (type) {
+        case DalvikType::BOOLEAN: return bool_val;
+        case DalvikType::INT32: return int_val != 0;
+        case DalvikType::INT64: return long_val != 0;
+        case DalvikType::BYTE: return byte_val != 0;
+        case DalvikType::SHORT: return short_val != 0;
+        case DalvikType::CHAR: return char_val != 0;
+        default: return false;
+        }
+    }
+
+bool is_integral() const {
         return type == DalvikType::INT32 || type == DalvikType::INT64 ||
                type == DalvikType::BOOLEAN || type == DalvikType::BYTE ||
                type == DalvikType::SHORT || type == DalvikType::CHAR;

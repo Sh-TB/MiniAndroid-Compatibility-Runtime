@@ -1102,19 +1102,59 @@ uint32_t LayoutInflater::inflate_element(framework::ViewShadow* views, const Axm
                         if (inc_wa) inc_w = resolve_size_or_match(inc_wa, stats);
                         const AxmlAttribute* inc_ha = el.attr("layout_height", "");
                         if (inc_ha) inc_h = resolve_size_or_match(inc_ha, stats);
-                        for (const auto& child : sub.root().children)
-                            created = inflate_element(views, child,
+                        // ── F-NEW-641 (CS-1.5, #599): AOSP parseInclude
+                        // PLAIN-ROOT law. The old code inflated the
+                        // included root's CHILDREN directly into the
+                        // parent — that is the <merge> semantics — and
+                        // gated the id/params override on
+                        // children.size()==1, so every include of a
+                        // plain multi-child root (a) DROPPED the included
+                        // root view entirely and (b) never applied the
+                        // include-tag android:id.
+                        // Live kill (jp.takke.cpustats v2.2.2 vc26,
+                        // F-Droid sha16 56e916543f7cb36d):
+                        // activity_main.xml has 8 ×
+                        //   <include android:id="@+id/coreN"
+                        //            layout="@layout/activity_preview_core"/>
+                        // with a 2-child RelativeLayout root — the row
+                        // roots never existed, coreN ids landed nowhere,
+                        // hideAllCoreFreqInfo's first
+                        // findViewById(R.id.core1).setVisibility →
+                        // f141-null-recv NPE → APP-BOUNDARY unwind →
+                        // F-NEW-233 DEFAULT_BACKGROUND_ONLY (measured:
+                        // the ScrollView census showed children=18 =
+                        // 9 includes × 2 spliced inner children; only
+                        // freqImage/freqText1 — the roots' OWN inner ids
+                        // — were findable, core1..core8/freq were not).
+                        // AOSP law (LayoutInflater.parseInclude, API 34
+                        // source + developer.android.com include docs):
+                        //   · <merge root: children splice into the
+                        //     parent, NO id/params override applies;
+                        //   · PLAIN root: the root itself inflates as the
+                        //     single child under the include's parent,
+                        //     the tag's android:id overrides the root's
+                        //     (view.setId), and layout_width/height (BOTH
+                        //     required) override the root's params.
+                        // Supersedes the W12 single-child luck case
+                        // (F-C4-603: the override used to land on the lone
+                        // spliced child — a merge-shaped accident that
+                        // happened to satisfy Nextcloud's empty_list
+                        // viewbinding; the root law serves that case too:
+                        // the binding id belongs to the ROOT).
+                        const bool inc_is_merge = sub.root().name == "merge";
+                        if (inc_is_merge) {
+                            for (const auto& child : sub.root().children)
+                                created = inflate_element(views, child,
+                                                          parent_view_id,
+                                                          stats);
+                        } else {
+                            created = inflate_element(views, sub.root(),
                                                       parent_view_id, stats);
-                        // AOSP applies the override to the INCLUDED ROOT.
-                        // A plain layout has exactly ONE root child; a
-                        // <merge> layout has many and NO single root (the
-                        // id does not apply there — AOSP parseInclude
-                        // only overrides params for the single-root case,
-                        // and the id for the root view; merge children
-                        // keep their own ids).
-                        if (inc_override_id != 0 &&
-                            sub.root().children.size() == 1 && created != 0 &&
-                            views != nullptr) {
+                        }
+                        // AOSP applies the override to the INCLUDED ROOT
+                        // (plain-root case only; merge keeps its own ids).
+                        if (!inc_is_merge && inc_override_id != 0 &&
+                            created != 0 && views != nullptr) {
                             auto* inc_node = views->find_node(created);
                             if (inc_node != nullptr) {
                                 inc_node->android_view_id =
@@ -3372,6 +3412,19 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
             const int myWidth = sw.mode == M_UNSPEC ? -1 : sw.size;
             const int myHeight = sh.mode == M_UNSPEC ? -1 : sh.size;
             const int cg_default = n->child_gravity >= 0 ? n->child_gravity : 0;
+            // AOSP RelativeLayout.onMeasure: `wrapContent = getLayoutParams()
+            // .height == WRAP_CONTENT` (width twin identical). The centre
+            // branches of positionChildHorizontal/Vertical are gated on
+            // `!wrapContent` — a centreInParent/centerVertical child of a
+            // WRAPPING RelativeLayout flows to padding+margin instead of
+            // being centred, because the parent's own size is not known yet
+            // (centring against it would feed the child's height back into
+            // the parent's wrap measurement and inflate it). Without the
+            // gate a centred child pushes the wrap box to the full AT_MOST
+            // bound (#619 header RL measured 1080x1023 for 186px of
+            // content).
+            const bool rl_wrap_w = n->lp_width == -2;
+            const bool rl_wrap_h = n->lp_height == -2;
 
             // ---- horizontal pass (sorted) ----
             for (size_t i : topo(horiz_deps)) {
@@ -3456,15 +3509,19 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
                 } else if (e.l != NOT_SET && e.r == NOT_SET) {
                     e.r = e.l + sz.first;
                 } else if (e.l == NOT_SET && e.r == NOT_SET) {
-                    if (cn->rel_center_in_parent || cn->rel_center_horizontal) {
+                    if ((cn->rel_center_in_parent || cn->rel_center_horizontal) &&
+                        !rl_wrap_w) {
                         // LAYOUT-PIPE-001 (#606): AOSP positionChildHorizontal
                         // center law — centerInParent centers within the
                         // RESOLVED parent width, offset by
-                        // (leftMargin - rightMargin), with NO spec-mode
-                        // condition. The old `sw.mode != M_EXACTLY` guard was
-                        // INVERTED: a normal full-screen RL root IS EXACTLY,
-                        // so every centered child silently fell to flow-left
-                        // (probe P5 measured (0,0) instead of (440,860)).
+                        // (leftMargin - rightMargin). The old `sw.mode !=
+                        // M_EXACTLY` guard was INVERTED: a normal full-screen
+                        // RL root IS EXACTLY, so every centered child silently
+                        // fell to flow-left (probe P5 measured (0,0) instead
+                        // of (440,860)). The AOSP condition is on the PARENT's
+                        // wrap flag (`!wrapContent`), not on the incoming spec
+                        // mode — a wrap_content parent must NOT centre
+                        // (F-NEW-673, #619 header RL).
                         e.l = (myWidth - sz.first) / 2 +
                               cn->lp_margin_left - cn->lp_margin_right;
                         e.r = e.l + sz.first;
@@ -3527,11 +3584,15 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
                 } else if (e.t != NOT_SET && e.b == NOT_SET) {
                     e.b = e.t + sz.second;
                 } else if (e.t == NOT_SET && e.b == NOT_SET) {
-                    if (cn->rel_center_in_parent || cn->rel_center_vertical) {
+                    if ((cn->rel_center_in_parent || cn->rel_center_vertical) &&
+                        !rl_wrap_h) {
                         // LAYOUT-PIPE-001 (#606): the same AOSP
-                        // positionChildVertical center law — no spec-mode
-                        // guard, margin offset applied (see the horizontal
-                        // twin above).
+                        // positionChildVertical center law — margin offset
+                        // applied (see the horizontal twin above). Gated on
+                        // the parent's wrap flag exactly like AOSP's
+                        // `!wrapContent` (F-NEW-673): centring a child inside
+                        // a WRAPPING parent would resolve its top against a
+                        // height that is itself derived from that child.
                         e.t = (myHeight - sz.second) / 2 +
                               cn->lp_margin_top - cn->lp_margin_bottom;
                         e.b = e.t + sz.second;

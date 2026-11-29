@@ -299,6 +299,32 @@ int main() {
                r.get(v)->measured_top == 860,
                "H4.7 centerInParent: (1080-200)/2, (1920-200)/2");
     }
+    {   // H4.7b F-NEW-673 (#619): AOSP gates the centre branches on the
+        // PARENT's wrapContent flag, not on the incoming spec mode. A
+        // centerVertical/centerInParent child of a WRAP_CONTENT
+        // RelativeLayout must NOT be centred — centring it resolves its top
+        // against a height the parent is still deriving FROM that child, so
+        // the wrap box inflates to the full AT_MOST bound. Ground truth:
+        // JamieDawson TicTacToe activity_main — header RL (match_parent x
+        // wrap_content) holding two TextViews (186px of real content) plus
+        // centerVertical+alignParentEnd "reset" Button measured 1080x1023
+        // instead of 1080x186, painting a 714px white band above the grid.
+        Rig r;
+        uint32_t root = r.node("Landroid/widget/LinearLayout;", 0, -1, -1);
+        r.get(root)->orientation = 1;   // vertical, as in the app
+        uint32_t rl = r.node("Landroid/widget/RelativeLayout;", root, -1, -2);
+        uint32_t p1 = r.node("Landroid/view/View;", rl, -2, 93);  // Player 1
+        r.get(p1)->android_id_name = "text_view_p1";
+        uint32_t p2 = r.node("Landroid/view/View;", rl, -2, 93);  // Player 2
+        r.get(p2)->rel_below_name = "text_view_p1";
+        uint32_t btn = r.node("Landroid/widget/Button;", rl, -2, -2);
+        r.get(btn)->rel_center_vertical = true;
+        r.get(btn)->rel_align_parent_right = true;
+        r.measure(root);
+        record(r.get(rl)->measured_height == 186,
+               "H4.7b wrap_content RL ignores centerVertical (F-NEW-673): "
+               "186 not the 1920 AT_MOST bound");
+    }
     {   Rig r;  // H4.8 two-pass chain: C below B below A all resolve
         uint32_t rl = r.node("Landroid/widget/RelativeLayout;", 0, -1, -1);
         const char* names[] = {"a", "b", "c"};

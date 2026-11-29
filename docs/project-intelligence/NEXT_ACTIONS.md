@@ -1,32 +1,35 @@
 # NEXT_ACTIONS.md — prioritized global integration queue
 
 Impact-ranked per LAW 7 (runtime correctness > multi-app > API compat > shared infra > app-specific).
-Updated 2026-11-29 after BATCH 2 deep-read + git-verified reconciliation (HEAD `42992d2a9`).
+Updated 2026-11-29 after the LANDING WAVE (C10): G-0 unblocked, B-1/B-3p1/B-5/B-6h1 LANDED, B-4 retired.
 
-## Gate (owner decision — unblocks everything below)
+## Gate
 
-- **G-0 (BLOCKING): push credential.** Every lane hits the same wall (proven in #570: fine-grained PAT has Issues:write, lacks Contents:write — `POST /git/refs` → 403 across 6 owned repos; hit by #573/#575/#599/#718/#719). The PAT stored in this sandbox's credential helper is additionally **DEAD (401 Bad credentials)** as of 2026-11-29. Provide a PAT with Contents:R+W (or run the B-2 pushes owner-side). Until then all landing work below stays LOCAL-COMMIT-ONLY.
+- **G-0 — RESOLVED**: fresh Contents:R+W PAT installed in the repo-local credential helper (2026-11-29); push + issue comments working (API 5000/5000). Standing law repeated: any PAT that has touched a session log stays revoked; rotate on sight.
 
 ## Queue
 
-1. **B-1 (P0) — land the W21/W20/W17 gated stack** (#575 + #574 + #566): 17/17 cumulative diff sha256-verified (`w21_cumulative_src.diff`); carries F-C4-696..721 (NC Dagger 136/136) behind `MINIANDROID_F720_LAW` **DEFAULT-OFF** (dooz `a0fae907` byte-exact under OFF; ON = exact W20 record). Biggest single runtime unlock currently stuck as an issue comment. (`MINIANDROID_F720_LAW` 0 hits on main — grep-verified today.)
-2. **B-2 (P0) — push the two fast-forward-ready green lines** (needs G-0): (a) #599 cpustats input-truth lineage `69ebc96c..a4503e4e` (F-NEW-689..693/724; pure FF, owner-side push per #599 C24–C28); (b) #718/#719 layout-geometry convergence merge `bf6b9a7a` (84/84 law battery; merge-base `fd160507`) — reconstruct via `MERGE_RESOLUTION.patch` (sha256 `abf2d311…`, applies clean on `4efb0f21`) if the coder sandbox is gone.
-3. **B-3 (P0) — A-1 boolean-arg law** (#636 systemic; re-verified NOT landed today): `DalvikValue::as_bool` reader + sweep the 574 `args[N].type == INT32` sites in `src/dex/` (1 bridge + 5 domain files); law test text on #636 artifacts 51–54.
-4. **B-4 (P1) — A-R5 Collections/R23 face** (#581): patch sha16 `35e0c189b6d21746`, base `14c4bf4e` — lands the 16 `java.util.Collections` algorithmic methods + R24/R25/R27.
-5. **B-5 (P1) — #599 G3 sysfs virtual8 law** (F-NEW-646c): `MINIANDROID_SYSFS_MODEL` 0 hits on main; make virtual8 default or emit `[SYSFS-MODEL]` boot line (CS-8 lesson: silent dead 0% renders).
-6. **B-6 (P1) — legacy intake, re-verified absent today**: F-NEW-673/674/675 (#619; `rl_wrap_w`/`btn_inset` 0 hits); S206 assetfd/dpi stack (#521; `effective_density_dpi` 0 hits).
-7. **A-4 (P1)** — #441 Mindustry AATLS atlas fix `3b334198` verify (~1000s run) + regression A/B + RSS watch — unchanged.
-8. **A-6 (P2)** — register `s248_color_parse_law_test` (38 models, patch on #618) into TEST_LAW — re-verified absent today (only the unrelated `s248_sqlite_cursor_contract_test` exists).
-9. **Q7 feedback loop (LAW 5)** — post integration-audit comments: #717 (batch-2 convergence report — text prepared in `download/issue717_convergence_comment.md`), #719 §6 (push-credential status), #575 (W21 verdict request), #599 (B-2 ack), #581 (R23/R24/R25 verdicts), #579 (R14/R21 verdicts).
-10. **Q1/Q2/Q4/Q5/Q6/Q8** — unchanged (wave10 fixes; s236 re-port; m16-litehtml decision; compose host design; monolith fate; #597 span-payload).
+1. **B-3 remainder (P0) — the 574-site boolean-arg REJECTION sweep** (#636): phase 1 is on main (`DalvikValue::as_bool()` contract + `s646_boolean_arg_law_test` 15/15; the mechanical aliasing sweep was attempted and honestly REVERTED — the union NSDMI makes make_bool values alias deterministically here, so the sweep must be per-site semantic). Convert `args[N].type == INT32` → `is_integral()`/`as_bool()` ONLY at setter-decode sites where the property is boolean-typed; run s235/s238/s646 after each file.
+2. **B-2 (P0) — push the two fast-forward-ready green lines**: (a) #599 cpustats input-truth lineage `69ebc96c..a4503e4e` (F-NEW-689..693/724; pure FF — the objects exist only in the coder sandbox, owner-side push or re-post as patches); (b) #718/#719 layout-geometry convergence merge `bf6b9a7a` (84/84 law battery; merge-base `fd160507`) — reconstruct via `MERGE_RESOLUTION.patch` (sha256 `abf2d311…`, applies clean on `4efb0f21`) if the coder sandbox is gone.
+3. **B-6 remainder (P1) — S206 assetfd/dpi stack** (#521; `effective_density_dpi` 0 hits): the 10-part receipted stack on-issue; apply-check + land like the W21 wave (parts reassembly + semantic validation; expect drift vs current main).
+4. **CONT-133 (P1, coder-side precondition)** — dooz distinct-count law `49f0b649` (patch sha16 `960f98d7af04d630`) targets the S240 tip `0dae5fb8` (s241 lane lineage, not on remote): the base must be reconstructed (or the patch re-based onto current main) before landing.
+5. **A-4 (P1)** — #441 Mindustry AATLS atlas fix `3b334198` verify (~1000s run) + regression A/B + RSS watch — unchanged.
+6. **A-6 (P2)** — register `s248_color_parse_law_test` (38 models, patch on #618) into TEST_LAW — still absent.
+7. **A-7 (P3)** — #354 empty-view-tree family (≈43 tickets shared root) — unchanged.
+8. **Q7 feedback loop (LAW 5)** — DONE for this wave: #717 batch-2 convergence (issuecomment-7256609874) + #717 follow-up + landing receipts #575/#619/#599/#636. Remaining verdict requests: #579 (R14/R21), #575 (F-C4-720 ON-state NC record + the 638b re-merge against the `bundle:` convention), #599 (B-2 FF push ack).
+9. **Q1/Q2/Q4/Q5/Q6/Q8** — unchanged (wave10 fixes; s236 re-port; m16-litehtml decision; compose host design; monolith fate; #597 span-payload).
 
 ## Completed / retired
 
-- **Q3 TableLayout column law — DONE** (`2c36ac34f` pushed; ancestor-verified today; t283 battery 22/0; AOSP findLargestCells comments present at `layout_inflater.cpp:3902/:4834`).
-- #577 interpreter residue — LANDED via `b24e1765`/`73a238ce` (ancestry-verified today); A-R3 R2/R4 — LANDED via `f34a4b12`; F-NEW-685 — LANDED via `96878de8`.
+- **B-1 — DONE (C10)**: W21 17/17 gated stack landed (receipt on #575); one real W21 regression found by the battery and fixed (F-C4-638b duplicate getExtras arm vs F-NEW-642); `MINIANDROID_F720_LAW` DEFAULT-OFF; F-C4-696..721 chains on main.
+- **B-3 phase 1 — DONE (C10)**: as_bool contract + s646 15/15 (see B-3 remainder for the sweep half).
+- **B-4 — RETIRED**: A-R4 landed `b24e1765` (S215 verdict); A-R5 landed `39b7ab69` (#584 GP receipt; r25_dispatch_matrix/setLength/nCopies present on main) — batch-2's #581 verdict row corrected in the ledger.
+- **B-5 — DONE (C10)**: G3 sysfs virtual8 law landed (F-NEW-646c family, env opt-in).
+- **B-6 first half — DONE (C10)**: F-NEW-673/674 landed CLEAN (#619 receipt); 675 = R36 record.
+- Q3 TableLayout column law — DONE (`2c36ac34f`); #577 interpreter residue — LANDED (`b24e1765`/`73a238ce`); A-R3 R2/R4 — LANDED (`f34a4b12`); F-NEW-685 — LANDED (`96878de8`).
 
 ## Blocked / parked
 
 - cont24/skeleton-light (534 commits) — catalog-only until a review wave.
-- #618/#619/#620/#623 app campaigns — CLOSED; F-NEW-673/674/675 individually verified ABSENT from main (batch 1 + today).
+- #618/#619/#620/#623 app campaigns — CLOSED (deliverables landed or recorded per receipt).
 - #441 Mindustry deeper waves — blocked on A-4 verification cycle (2-core host, ~1000s run).
