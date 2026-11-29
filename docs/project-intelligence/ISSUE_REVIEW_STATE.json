@@ -1,0 +1,54 @@
+{
+ "checkpoint_version": 1,
+ "updated": "2026-11-29T05:00:00Z",
+ "inventory": {
+  "file": "ISSUE_INVENTORY.json",
+  "total_issues": 716,
+  "open": 595,
+  "closed": 121,
+  "total_comments": 3113,
+  "fetch_verified": "pages 1-8, last page short (18 rows) — pagination to exhaustion"
+ },
+ "processed": {
+  "seed_prior_sessions": {
+   "issues": [582, 583, 592, 596, 597, 612, 613, 626, 627, 640, 703, 707, 713, 714],
+   "provenance": "T280-T283 sessions (state.json queue + INTEGRATION_LEDGER C1-C7)"
+  },
+  "batch_1": {
+   "date": "2026-11-29",
+   "full_deep_read": [8, 354, 441, 492, 536, 557, 588, 618, 619, 620, 636],
+   "machine_processed_head_tail": [364, 519, 520, 521],
+   "comments_total": 921,
+   "comments_deep_read": 479,
+   "last_comment_ids": {
+    "8": 5685160518, "354": 5961411302, "364": 6342299975, "441": 7226321586,
+    "492": 7184727622, "519": 6830573046, "520": 7058331790, "521": 7039695429,
+    "536": 6800140357, "557": 6776717422, "588": 6883132123,
+    "618": 7029674636, "619": 7133278971, "620": 7050045350, "636": 7202680585
+   },
+   "ledger": "ISSUE_REVIEW_LEDGER.md"
+  }
+ },
+ "workstreams": {
+  "WS-layout": {"issues": [636, 520, 697, 696, 713], "note": "LAYOUT-GEOMETRY family; T283 (2c36ac34f) is the TableLayout member"},
+  "WS-concurrency": {"issues": [519, 441, 619], "note": "java.util.concurrent closure + executor submit laws"},
+  "WS-gl-native": {"issues": [557, 441, 354], "note": "libGDX/GL/native chain"},
+  "WS-campaign": {"issues": [364, 588, 8], "note": "corpus campaigns + upstream reuse"},
+  "WS-intake": {"issues": [521, 618, 619, 636], "note": "receipted comment-delivered patches never merged — the integration backlog"}
+ },
+ "engineering_queue": [
+  {"id": "A-1", "priority": "P0", "task": "boolean-arg law: as_bool reader + sweep 574 INT32 test sites in src/dex/", "source": "#636 comments 7202402849/7202409524 + artifacts 51-54", "status": "PENDING"},
+  {"id": "A-2", "priority": "P1", "task": "land F-NEW-673/674/675 patches from #619 comments", "source": "#619 c-7013135506, c-7013397338", "status": "PENDING"},
+  {"id": "A-3", "priority": "P1", "task": "land #521 S206 assetfd/dpi stack (part1 aadd4f44 → part2b c7da9c58)", "source": "#521 parts 1-10 receipts", "status": "PENDING"},
+  {"id": "A-4", "priority": "P1", "task": "#441 verify AATLS atlas fix 3b334198 (~1000s run) + regression A/B + RSS watch", "source": "#441 comment 7226321586", "status": "PENDING"},
+  {"id": "A-5", "priority": "P2", "task": "#557 S28 NSEE re-arm cut; #520 R-144..R-187; #636 branch merge decision", "source": "#557/#520/#636", "status": "PENDING"},
+  {"id": "A-6", "priority": "P2", "task": "register s248_color_parse_law_test (38 models) into TEST_LAW", "source": "#618 c-6990532052", "status": "PENDING"},
+  {"id": "A-7", "priority": "P3", "task": "#354 empty-view-tree family (≈43 tickets shared root)", "source": "#354 S115 sweep", "status": "PENDING"}
+ ],
+ "next_batch": {
+  "number": 2,
+  "issues": [573, 574, 575, 577, 579, 581, 596, 612, 627, 566, 570, 565],
+  "min_fully_processed": 10
+ },
+ "recovery_law": "Resume from this file + ISSUE_REVIEW_LEDGER.md; never restart the review from scratch; raw condensed histories in t282_work/issue_batch1/ (session-local; re-derivable via scripts/issue_batch_fetch.py + issue_condense.py)"
+}
