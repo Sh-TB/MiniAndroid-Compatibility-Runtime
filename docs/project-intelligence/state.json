@@ -1,5 +1,5 @@
 {
- "checkpoint_version": 4,
+ "checkpoint_version": 5,
  "updated": "2026-11-28",
  "remote_main": "4efb0f21c",
  "issues_total": 714,
@@ -84,7 +84,7 @@
   {
    "id": "B-1",
    "task": "classify bouncy anchor nondeterminism (3x run on clean rebuild; pin frame or reclass as probe anchor)",
-   "status": "PENDING",
+   "status": "CLOSED (deterministic; clean-build baseline 8cd4d8ef; stale-object hazard recorded)",
    "refs": [
     "C6"
    ]
@@ -118,5 +118,12 @@
   "adaac3039 (ledger rows)",
   "later (C5+Q8 ledger)"
  ],
- "pushed_main": "2c36ac34f"
+ "pushed_main": "2c36ac34f",
+ "clean_binary": "8cd4d8efd31bb8b2",
+ "anchor_baseline": {
+  "gmdice": "3891679d",
+  "pfdicer": "31ffa499",
+  "pfludo": "21ea13e1",
+  "bouncy": "47218155 (new clean baseline; 37326cb2 retired = stale-object face)"
+ }
 }
