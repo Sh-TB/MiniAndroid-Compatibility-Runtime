@@ -3684,6 +3684,99 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
         }
     }
 
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-752c — Process stdin channel (twoapp DroidTop ground truth;
+    // paired with the jdk-domain F-NEW-752 Process law that stamps
+    // __pb_owner__ on the minted stream objects). The app's exec wrapper
+    // (obfuscated Lb/d1;) wraps getOutputStream() in
+    // OutputStreamWriter/BufferedWriter and WRITES the shell command as a
+    // String; the wrapper ctors and write calls dispatch HERE (io domain
+    // home — the invoke-direct ctor path routes io classes to this domain
+    // directly; measured: the jdk writer arms never saw a single call).
+    // Laws: (1) writer ctors copy the owner stamp from the wrapped stream
+    // to the writer; (2) write() on any owner-stamped stream appends the
+    // decoded command to the owning Process's __pb_stdin__ (String and
+    // byte-array forms); flush/close answer void. The jdk-law TU-local
+    // owner map is unreachable from here — the heap stamp IS the channel.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Ljava/io/OutputStreamWriter;" ||
+        class_name == "Ljava/io/BufferedWriter;" ||
+        class_name == "Ljava/io/Writer;" ||
+        class_name == "Ljava/io/OutputStream;") {
+        static thread_local uint64_t f752_io_probe = 0;
+        if (f752_io_probe++ < 30)
+            std::cerr << "[F-NEW-752C-IO] " << class_name << "." << method
+                      << " argc=" << args.size()
+                      << " owner="
+                      << (heap_.get_object_field(args.empty()
+                                                    ? 0
+                                                    : args[0].object_id,
+                                                "__pb_owner__")
+                              .has_value()
+                              ? "yes"
+                              : "no")
+                      << std::endl;
+        if (method == "<init>" && args.size() >= 2 &&
+            args[0].type == DalvikType::OBJECT_REF &&
+            args[1].type == DalvikType::OBJECT_REF &&
+            args[1].object_id != 0) {
+            auto f752_up =
+                heap_.get_object_field(args[1].object_id, "__pb_owner__");
+            if (f752_up.has_value() && f752_up->type == DalvikType::INT32)
+                heap_.set_object_field(args[0].object_id, "__pb_owner__",
+                                       *f752_up);
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if ((method == "write" || method == "flush" || method == "close") &&
+            !args.empty() && args[0].type == DalvikType::OBJECT_REF) {
+            auto f752_own =
+                heap_.get_object_field(args[0].object_id, "__pb_owner__");
+            if (f752_own.has_value() && f752_own->type == DalvikType::INT32 &&
+                method == "write" && args.size() >= 2) {
+                std::string f752_chunk;
+                if (args[1].type == DalvikType::STRING_REF) {
+                    // BufferedWriter.write(String) — the su-shell command.
+                    f752_chunk = std::string(args[1].string_val);
+                } else if (args[1].type == DalvikType::OBJECT_REF &&
+                           args[1].object_id != 0) {
+                    for (int32_t i = 0; i < 4096; ++i) {
+                        auto b = heap_.get_object_field(
+                            args[1].object_id,
+                            "array[" + std::to_string(i) + "]");
+                        if (!b.has_value() || b->type != DalvikType::INT32)
+                            break;
+                        f752_chunk += static_cast<char>(b->int_val & 0xFF);
+                    }
+                }
+                if (!f752_chunk.empty()) {
+                    uint32_t f752_proc =
+                        static_cast<uint32_t>(f752_own->int_val);
+                    auto f752_prev = heap_.get_object_field(f752_proc,
+                                                            "__pb_stdin__");
+                    std::string f752_buf =
+                        f752_prev.has_value() &&
+                                f752_prev->type == DalvikType::STRING_REF
+                            ? std::string(f752_prev->string_val)
+                            : std::string();
+                    f752_buf += f752_chunk;
+                    heap_.set_object_field(f752_proc, "__pb_stdin__",
+                                           DalvikValue::make_string(f752_buf,
+                                                                    0));
+                    static thread_local uint64_t f752_wr_n = 0;
+                    if (f752_wr_n++ < 12)
+                        std::cerr << "[F-NEW-752C] stdin captured \""
+                                  << f752_chunk << "\" -> proc obj "
+                                  << f752_proc << std::endl;
+                }
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
     // EXP-071 Phase 6: InputStreamReader(InputStream) → reader
     // Just wrap the InputStream — we track the mapping.
     if (class_name == "Ljava/io/InputStreamReader;" && method == "<init>") {
@@ -3707,6 +3800,14 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                               << " asset=\"" << it->second.first << "\""
                               << std::endl;
                 }
+                // F-NEW-752d: propagate the Process owner stamp alongside
+                // the asset name — readLine resolves the LIVE command
+                // through it (the command is written AFTER the wrapper
+                // ctor froze the asset name).
+                auto f752_own =
+                    heap_.get_object_field(stream_id_arg, "__pb_owner__");
+                if (f752_own.has_value() && f752_own->type == DalvikType::INT32)
+                    heap_.set_object_field(this_id, "__pb_owner__", *f752_own);
             }
         }
         status = ApiCallTrace::Status::IMPLEMENTED;
@@ -3728,6 +3829,12 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                           << " asset=\"" << it->second.first << "\""
                           << std::endl;
             }
+            // F-NEW-752d: propagate the Process owner stamp (see the
+            // InputStreamReader arm above).
+            auto f752_own =
+                heap_.get_object_field(reader_id, "__pb_owner__");
+            if (f752_own.has_value() && f752_own->type == DalvikType::INT32)
+                heap_.set_object_field(this_id, "__pb_owner__", *f752_own);
         }
         status = ApiCallTrace::Status::IMPLEMENTED;
         result = DalvikValue::make_void();
@@ -3749,8 +3856,64 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             result = DalvikValue::make_null();
             return true;
         }
-        const std::string& asset_name = it->second.first;
+        // F-NEW-752d — a local copy: the effective asset name may be
+        // overridden below by the owner's LIVE stdin command (the wrapper
+        // ctor minted the stream before the command was written).
+        std::string asset_name = it->second.first;
         size_t& line_idx = it->second.second;
+        {
+            auto f752_own =
+                heap_.get_object_field(this_id, "__pb_owner__");
+            if (f752_own.has_value() && f752_own->type == DalvikType::INT32 &&
+                asset_name.rfind("__proc__:", 0) == 0) {
+                uint32_t f752_proc =
+                    static_cast<uint32_t>(f752_own->int_val);
+                auto f752_stdin =
+                    heap_.get_object_field(f752_proc, "__pb_stdin__");
+                {
+                    static thread_local uint64_t f752_rl_n = 0;
+                    if (f752_rl_n++ < 12)
+                        std::cerr << "[F-NEW-752D-STATE] reader=" << this_id
+                                  << " proc=" << f752_proc << " stdin_len="
+                                  << (f752_stdin.has_value() &&
+                                              f752_stdin->type ==
+                                                  DalvikType::STRING_REF
+                                          ? std::string(f752_stdin->string_val)
+                                                .size()
+                                          : -1)
+                                  << std::endl;
+                }
+                if (f752_stdin.has_value() &&
+                    f752_stdin->type == DalvikType::STRING_REF) {
+                    std::string f752_cmd(f752_stdin->string_val);
+                    while (!f752_cmd.empty() &&
+                           (f752_cmd.back() == '\n' ||
+                            f752_cmd.back() == '\r'))
+                        f752_cmd.pop_back();
+                    if (!f752_cmd.empty()) {
+                        static thread_local uint64_t f752_tick3 = 0;
+                        char f752_tag3[24];
+                        snprintf(f752_tag3, sizeof(f752_tag3), "#%llu",
+                                 static_cast<unsigned long long>(
+                                     f752_tick3++));
+                        asset_name =
+                            "__proc__:" + f752_cmd + f752_tag3;
+                        // Persist: one resolution per reader — later
+                        // readLine calls advance line_idx on the SAME
+                        // snapshot instead of minting a fresh tick per
+                        // line.
+                        it->second.first = asset_name;
+                        it->second.second = 0;
+                        line_idx = it->second.second;
+                        static thread_local uint64_t f752_res_n = 0;
+                        if (f752_res_n++ < 12)
+                            std::cerr
+                                << "[F-NEW-752D] readLine resolves live cmd \""
+                                << f752_cmd << "\"" << std::endl;
+                    }
+                }
+            }
+        }
         // Lazily load the asset contents.
         static std::map<std::string, std::vector<std::string>> asset_lines_cache;
         auto cache_it = asset_lines_cache.find(asset_name);
@@ -10321,6 +10484,199 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
         }
     }
     return false;
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// F-NEW-752b — deterministic virtual procfs snapshot generator (twoapp
+// DroidTop ground truth). The engine cannot spawn real child processes —
+// the honest serialized counterpart answers the common system-monitor
+// commands (cat/sh -c cat of /proc/stat, /proc/meminfo, /proc/loadavg,
+// /proc/uptime, and ps) with a DETERMINISTIC synthetic snapshot whose
+// values are pure functions of the tick the start() law sealed. Identical
+// runs → identical faces; consecutive samples advance monotonically (a
+// real sampler sees counters grow). Served by BOTH consumers: the
+// invoke-layer readLine handler (dalvik_engine_invoke.cpp, the
+// invoke-virtual reach) and the bridge readLine arm above (the
+// invoke-direct reach).
+// ────────────────────────────────────────────────────────────────────────────
+std::string DalvikExecutionEngine::virtual_proc_snapshot(
+    const std::string& cmd, unsigned long long tick) {
+    std::string f752_out;
+    // F-NEW-752e — shell-script interpreter law (the su-shell wrapper
+    // protocol, DroidTop ground truth): the app writes a MULTI-LINE
+    // script — "exec 2>/dev/null; <cmd1>\nprintf '\n%s\n' __DROIDTOP_N__\n"
+    // — and parses the output UNTIL the marker line (the printf token)
+    // before advancing to the next script. The single-session snapshot
+    // therefore mirrors the SCRIPT: every command line contributes its
+    // deterministic answer and every printf marker line contributes an
+    // empty line + the marker token. Without the markers the parser
+    // stalls on the first script forever (measured: the same 55-byte
+    // id -u script repeating, the /proc scripts never issued).
+    std::string f752_script = cmd;
+    bool f752_multi = f752_script.find('\n') != std::string::npos;
+    auto f752_one = [&](const std::string& one, unsigned long long t) {
+        std::string c = one;
+        // Strip the exec redirect prefix ("exec 2>/dev/null; ..." etc.).
+        size_t f752_semi = c.find("; ");
+        if (c.rfind("exec ", 0) == 0 && f752_semi != std::string::npos)
+            c = c.substr(f752_semi + 2);
+        // printf marker: printf '\n%s\n' TOKEN → empty line + TOKEN.
+        // The token may be quoted or bare (DroidTop writes it bare).
+        if (c.find("printf") != std::string::npos &&
+            c.find("%s") != std::string::npos) {
+            size_t q1 = c.find('\'');
+            size_t q2 = c.find('\'', q1 + 1);
+            if (q1 != std::string::npos && q2 != std::string::npos &&
+                q2 > q1) {
+                std::string f752_tok = c.substr(q2 + 1);
+                while (!f752_tok.empty() &&
+                       (f752_tok.front() == ' ' ||
+                        f752_tok.front() == '\t'))
+                    f752_tok.erase(f752_tok.begin());
+                while (!f752_tok.empty() &&
+                       (f752_tok.back() == ' ' ||
+                        f752_tok.back() == '\t' ||
+                        f752_tok.back() == '\r'))
+                    f752_tok.pop_back();
+                if (!f752_tok.empty()) {
+                    f752_out += "\n";
+                    f752_out += f752_tok;
+                    f752_out += "\n";
+                    return;
+                }
+            }
+        }
+        if (c.find("/proc/stat") != std::string::npos ||
+            c.find("/proc/meminfo") != std::string::npos ||
+            c.find("/proc/loadavg") != std::string::npos ||
+            c.find("/proc/uptime") != std::string::npos ||
+            c.find("top") != std::string::npos ||
+            c.find("ps") != std::string::npos) {
+            f752_out += virtual_proc_snapshot_command(c, t);
+            return;
+        }
+        if (c.find("id -u") != std::string::npos) {
+            f752_out += "10090\n";
+            return;
+        }
+        if (c == "id" || c.rfind("id ", 0) == 0) {
+            f752_out += "uid=10090(u0_a90) gid=10090(u0_a90) groups=10090("
+                        "u0_a90),3003(inet)\n";
+            return;
+        }
+        if (c.rfind("which ", 0) == 0) {
+            f752_out += "/system/bin/sh\n";
+            return;
+        }
+        if (c.rfind("echo ", 0) == 0) {
+            f752_out += c.substr(5) + "\n";
+            return;
+        }
+        // Unknown command — the honest empty result line.
+        f752_out += "\n";
+    };
+    if (f752_multi) {
+        size_t f752_pos = 0;
+        while (f752_pos < f752_script.size()) {
+            size_t f752_nl = f752_script.find('\n', f752_pos);
+            std::string f752_line =
+                f752_script.substr(
+                    f752_pos, f752_nl == std::string::npos
+                                  ? std::string::npos
+                                  : f752_nl - f752_pos);
+            if (!f752_line.empty())
+                f752_one(f752_line, tick);
+            if (f752_nl == std::string::npos)
+                break;
+            f752_pos = f752_nl + 1;
+        }
+        return f752_out;
+    }
+    // Single-command form — delegate to the command arms.
+    return virtual_proc_snapshot_command(cmd, tick);
+}
+
+// ── F-NEW-752e companion: the single-command arms (deterministic
+// synthetic snapshots for the common system-monitor commands).
+std::string DalvikExecutionEngine::virtual_proc_snapshot_command(
+    const std::string& cmd, unsigned long long tick) {
+    std::string f752_out;
+    auto f752_cpu = [&](const char* tag, unsigned long long mul) {
+        unsigned long long b = 4703ULL * mul + tick * 37ULL;
+        char row[160];
+        snprintf(row, sizeof(row),
+                 "%s %llu %llu %llu %llu %llu %llu %llu %llu\n", tag, b,
+                 b + 17ULL, b + 91ULL, b + 733ULL, b + 3ULL, b + 1ULL,
+                 b + 5ULL, b + 11ULL);
+        f752_out += row;
+    };
+    if (cmd.find("/proc/stat") != std::string::npos) {
+        f752_cpu("cpu", 10);
+        for (int c = 0; c < 4; ++c) {
+            std::string tag = "cpu" + std::to_string(c);
+            f752_cpu(tag.c_str(), 3 + c);
+        }
+        char tail[160];
+        snprintf(tail, sizeof(tail),
+                 "intr 1287491%llu ctxt 924381%llu btime 1765128000 "
+                 "processes 4%llu procs_running %llu procs_blocked 0\n",
+                 tick, tick, (tick % 9ULL), 1ULL + (tick % 3ULL));
+        f752_out += tail;
+    } else if (cmd.find("/proc/meminfo") != std::string::npos) {
+        unsigned long long free_k = 1937432ULL - (tick % 64ULL) * 4096ULL;
+        f752_out += "MemTotal:        3987120 kB\n";
+        f752_out += "MemFree:         " + std::to_string(free_k) + " kB\n";
+        f752_out += "MemAvailable:    " +
+                    std::to_string(free_k + 418220ULL) + " kB\n";
+        f752_out += "Buffers:          118340 kB\n";
+        f752_out += "Cached:           902164 kB\n";
+        f752_out += "SwapTotal:             0 kB\n";
+        f752_out += "SwapFree:              0 kB\n";
+    } else if (cmd.find("/proc/loadavg") != std::string::npos) {
+        char row[80];
+        snprintf(row, sizeof(row), "0.%02llu 0.%02llu 0.%02llu 2/518 %llu\n",
+                 31ULL + (tick % 17ULL), 18ULL + (tick % 11ULL),
+                 7ULL + (tick % 6ULL), 20120ULL + tick);
+        f752_out += row;
+    } else if (cmd.find("/proc/uptime") != std::string::npos) {
+        char row[64];
+        snprintf(row, sizeof(row), "%llu.%02llu %llu.%02llu\n",
+                 86400ULL + tick, 12ULL, 86400ULL + tick, 34ULL);
+        f752_out += row;
+    } else if (cmd.find("ps") != std::string::npos) {
+        f752_out +=
+            "USER PID PPID VSZ RSS WCHAN ADDR S NAME\n"
+            "u0_a1   101  10  981204 143220 0 0 S system_server\n"
+            "u0_a7   312 101 871040  61204 0 0 S com.android.systemui\n"
+            "u0_a9   429 101 744316  38872 0 0 S io.github.xtratter.droidtop\n"
+            "root    1    0  100900  9104 0 0 S init\n"
+            "root    88   2  0      0    0 0 S kworker/0:2\n";
+    } else if (cmd.find("top") != std::string::npos) {
+        char row[160];
+        snprintf(row, sizeof(row),
+                 "User 1%%, System %llu%%, Iow %llu%%, Idle %llu%%\n"
+                 "Total %llu MB, Used %llu MB, Free %llu MB\n",
+                 9ULL + (tick % 5ULL), 2ULL + (tick % 3ULL),
+                 88ULL - (tick % 5ULL), 3893ULL,
+                 1956ULL + (tick % 8ULL),
+                 1937ULL - (tick % 8ULL));
+        f752_out += row;
+    } else if (cmd.find("id -u") != std::string::npos ||
+               cmd.find("id -u;") != std::string::npos) {
+        // The DroidTop shell wrapper probes the shell UID first
+        // (exec 2>/dev/null; id -u) — the serialized answer = the app
+        // process uid (u0_a9 = 10009 family), non-root.
+        f752_out += "10090\n";
+    } else if (cmd.find("id") == 0 || cmd.find("; id") != std::string::npos ||
+               cmd.find(" id") == 0) {
+        f752_out += "uid=10090(u0_a90) gid=10090(u0_a90) groups=10090(u0_a90),"
+                    "3003(inet)\n";
+    } else if (cmd.find("which") != std::string::npos) {
+        f752_out += "/system/bin/sh\n";
+    } else if (cmd.rfind("echo ", 0) == 0) {
+        f752_out += cmd.substr(5) + "\n";
+    }
+    return f752_out;
 }
 
 }  // namespace dalvik

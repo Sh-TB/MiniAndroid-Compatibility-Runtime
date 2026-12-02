@@ -2578,6 +2578,18 @@ public:
     std::vector<std::pair<int, uint32_t>> security_providers_;
     // Map: heap object_id (InputStream) → (asset_name, line_index)
     std::map<uint32_t, std::pair<std::string, size_t>> open_assets_;
+    // F-NEW-752b — deterministic virtual procfs snapshot generator (twoapp
+    // DroidTop ground truth): answers the common system-monitor commands
+    // (cat/sh -c cat of /proc/stat, /proc/meminfo, /proc/loadavg,
+    // /proc/uptime, and ps) with text whose values are pure functions of
+    // the tick — identical runs produce identical faces, counters grow
+    // monotonically across consecutive samples. Defined in the io-lang TU.
+    std::string virtual_proc_snapshot(const std::string& cmd,
+                                      unsigned long long tick);
+    // F-NEW-752e — the single-command arms behind virtual_proc_snapshot
+    // (the script interpreter delegates each non-marker command line).
+    std::string virtual_proc_snapshot_command(const std::string& cmd,
+                                              unsigned long long tick);
     // LOADING-CAMPAIGN (ST-2 FIX): open WRITE streams. heap object_id
     // (FileOutputStream/FileWriter) → (host backing path, append mode,
     // live output stream). Writes are REAL; close/flush persists; the

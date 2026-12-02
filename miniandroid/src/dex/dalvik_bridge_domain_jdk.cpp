@@ -79,6 +79,19 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             auto f752_up = f752_ostream_owner().find(args[1].object_id);
             if (f752_up != f752_ostream_owner().end())
                 f752_ostream_owner()[args[0].object_id] = f752_up->second;
+            {
+                static thread_local uint64_t f752_ct_n = 0;
+                if (f752_ct_n++ < 12)
+                    std::cerr << "[F-NEW-752C-CTOR] " << class_name
+                              << " obj=" << args[0].object_id << " up="
+                              << args[1].object_id
+                              << " owned=" << (f752_up !=
+                                                       f752_ostream_owner()
+                                                           .end()
+                                                   ? "yes"
+                                                   : "no")
+                              << std::endl;
+            }
             result = DalvikValue::make_void();
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -89,6 +102,18 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
              class_name == "Ljava/io/BufferedWriter;") &&
             (method == "write" || method == "flush" || method == "close")) {
             auto f752_own = f752_ostream_owner().find(args[0].object_id);
+            {
+                static thread_local uint64_t f752_wr_p = 0;
+                if (f752_wr_p++ < 12)
+                    std::cerr << "[F-NEW-752C-WR] " << class_name << "."
+                              << method << " obj=" << args[0].object_id
+                              << " owned=" << (f752_own !=
+                                                       f752_ostream_owner()
+                                                           .end()
+                                                   ? "yes"
+                                                   : "no")
+                              << std::endl;
+            }
             if (f752_own != f752_ostream_owner().end() &&
                 method == "write" && args.size() >= 2) {
                 std::string f752_chunk;
@@ -256,6 +281,15 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     f752_asset = "__proc__:" + f752_key + f752_tag2;
                 }
                 open_assets_[f752_is] = {f752_asset, 0};
+                // F-NEW-752d: stamp the owning Process on the stream — the
+                // io-domain reader laws propagate it and readLine resolves
+                // the LIVE command lazily (the wrapper ctor calls
+                // getInputStream BEFORE the command is written, so the
+                // asset name frozen here cannot know it yet).
+                heap_.set_object_field(f752_is, "__pb_owner__",
+                                       DalvikValue::make_int(
+                                           static_cast<int32_t>(
+                                               args[0].object_id)));
                 result = DalvikValue::make_object(f752_is,
                                                   "Ljava/io/InputStream;");
                 status = ApiCallTrace::Status::IMPLEMENTED;
@@ -265,10 +299,17 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 // Mint a REAL writable stream bound to this process (the
                 // su-shell pattern writes the command here — a null broke
                 // Lb/d1;.<init> with "getOutputStream(...) must not be
-                // null", the measured third twoapp divergence).
+                // null", the measured third twoapp divergence). The owner
+                // is stamped on the HEAP (cross-TU law sharing — the map
+                // below is jdk-local; the io-domain write arms read the
+                // stamp).
                 uint32_t f752_os =
                     heap_.allocate("Ljava/io/OutputStream;", pc_, 0);
                 f752_ostream_owner()[f752_os] = args[0].object_id;
+                heap_.set_object_field(f752_os, "__pb_owner__",
+                                       DalvikValue::make_int(
+                                           static_cast<int32_t>(
+                                               args[0].object_id)));
                 result = DalvikValue::make_object(f752_os,
                                                   "Ljava/io/OutputStream;");
                 status = ApiCallTrace::Status::IMPLEMENTED;

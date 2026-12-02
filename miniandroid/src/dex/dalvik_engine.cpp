@@ -41261,6 +41261,24 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                           ApiCallTrace::Status& status,
                                           uint32_t method_idx_hint) {
     bridge_census_init();
+    // F-NEW-752 diagnostic: the SECOND bridge_to_api entry — records the
+    // io family calls that cross THIS entry (the invoke-virtual dispatch
+    // reach), which the dalvik_bridge.cpp entry probe never sees.
+    if (diag_env("MINIANDROID_F752_TRACE") &&
+        (class_name == "Ljava/io/OutputStreamWriter;" ||
+         class_name == "Ljava/io/BufferedWriter;" ||
+         class_name == "Ljava/io/Writer;" ||
+         class_name == "Ljava/io/OutputStream;" ||
+         class_name == "Ljava/io/InputStream;" ||
+         class_name == "Ljava/io/InputStreamReader;" ||
+         class_name == "Ljava/io/BufferedReader;")) {
+        static thread_local uint64_t f752_router2_n = 0;
+        if (f752_router2_n++ < 60)
+            std::cerr << "[F752-ROUTER2] " << class_name << "." << method
+                      << " argc=" << args_raw.size()
+                      << " caller=" << current_class_ << "."
+                      << current_method_ << std::endl;
+    }
     BridgeCensusGuard c97_census_guard;
     if (bridge_census().on) c97_census_guard.begin(class_name, method);
     // ────────────────────────────────────────────────────────────────────────
@@ -92168,11 +92186,19 @@ measure_cm_done:;
                 auto it = open_assets_.find(stream_id_arg);
                 if (it != open_assets_.end()) {
                     open_assets_[this_id] = it->second;
-                    std::cerr << "[EXP071-ASSET] InputStreamReader.<init> this=" << this_id
+                    std::cerr << "[EXP071-ASSET][FORK] InputStreamReader.<init> this=" << this_id
                               << " stream=" << stream_id_arg
                               << " asset=\"" << it->second.first << "\""
                               << std::endl;
                 }
+                // F-NEW-752d: propagate the Process owner stamp alongside
+                // the asset name — the invoke-layer readLine handler
+                // resolves the LIVE command through it (the command is
+                // written AFTER the wrapper ctor froze the asset name).
+                auto f752_own =
+                    heap_.get_object_field(stream_id_arg, "__pb_owner__");
+                if (f752_own.has_value() && f752_own->type == DalvikType::INT32)
+                    heap_.set_object_field(this_id, "__pb_owner__", *f752_own);
             }
         }
         status = ApiCallTrace::Status::IMPLEMENTED;
@@ -92189,11 +92215,17 @@ measure_cm_done:;
             auto it = open_assets_.find(reader_id);
             if (it != open_assets_.end()) {
                 open_assets_[this_id] = it->second;
-                std::cerr << "[EXP071-ASSET] BufferedReader.<init> this=" << this_id
+                std::cerr << "[EXP071-ASSET][FORK] BufferedReader.<init> this=" << this_id
                           << " reader=" << reader_id
                           << " asset=\"" << it->second.first << "\""
                           << std::endl;
             }
+            // F-NEW-752d: propagate the Process owner stamp (see the
+            // InputStreamReader arm above).
+            auto f752_own =
+                heap_.get_object_field(reader_id, "__pb_owner__");
+            if (f752_own.has_value() && f752_own->type == DalvikType::INT32)
+                heap_.set_object_field(this_id, "__pb_owner__", *f752_own);
         }
         status = ApiCallTrace::Status::IMPLEMENTED;
         result = DalvikValue::make_void();

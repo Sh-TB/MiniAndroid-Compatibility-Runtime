@@ -302,6 +302,26 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     const std::vector<DalvikValue>& args =
         f580_args_storage.empty() ? args_raw : f580_args_storage;
 
+    // F-NEW-752 diagnostic: bounded router-entry probe for the shell-exec
+    // stdin channel — records EVERY bridge call on the writer/stream
+    // family so the dispatch layer that swallows (or serves) the app's
+    // write() calls is visible. Remove after the channel stabilizes.
+    if (diag_env("MINIANDROID_F752_TRACE") &&
+        (class_name == "Ljava/io/OutputStreamWriter;" ||
+         class_name == "Ljava/io/BufferedWriter;" ||
+         class_name == "Ljava/io/Writer;" ||
+         class_name == "Ljava/io/OutputStream;" ||
+         class_name == "Ljava/io/InputStream;" ||
+         class_name == "Ljava/io/InputStreamReader;" ||
+         class_name == "Ljava/io/BufferedReader;")) {
+        static thread_local uint64_t f752_router_n = 0;
+        if (f752_router_n++ < 60)
+            std::cerr << "[F752-ROUTER] " << class_name << "." << method
+                      << " argc=" << args.size()
+                      << " caller=" << current_class_ << "."
+                      << current_method_ << std::endl;
+    }
+
     // ── S188-W17 (F-NEW-603) EGL Java-surface family law ────────────────
     // The PINNED contract (evidence/s188_w16/W16_P9_EGL_CONTRACT.json):
     // the LIBGDX family (p9 + halma) gates its whole draw stream behind

@@ -2203,8 +2203,97 @@ bool DalvikExecutionEngine::try_recursive_invoke(
             // InputStream), shared with the InputStream read()/available() bridge.
             if (resolve_asset_stream(br_id, asset_path, pos_ptr) &&
                 !asset_path.empty() && pos_ptr != nullptr && !apk_path_.empty()) {
+                // F-NEW-752D — virtual procfs snapshot serving (twoapp
+                // DroidTop ground truth). The ProcessBuilder law registers
+                // the stream under the reserved "__proc__:<argv>#<tick>"
+                // name; the su-shell pattern writes the LIVE command into
+                // the owning Process's __pb_stdin__ AFTER the wrapper ctor
+                // froze that name — so resolve the command lazily HERE:
+                // walk the SAME wrapper chain down to the InputStream,
+                // read its __pb_owner__ stamp, and key the snapshot by the
+                // captured stdin (falling back to the frozen argv). The
+                // generator (virtual_proc_snapshot, io-lang TU) answers
+                // deterministic per-tick text — identical runs produce
+                // identical faces, counters grow monotonically.
+                std::string f752_content;
+                if (asset_path.rfind("__proc__:", 0) == 0) {
+                    std::string f752_cmd;
+                    uint32_t f752_src = br_id;
+                    for (int hop = 0; hop < 4; ++hop) {
+                        auto nxt = heap_.get_object_field(
+                            f752_src, hop == 0 ? "in" : "source");
+                        if (!nxt.has_value() ||
+                            nxt->type != DalvikType::OBJECT_REF ||
+                            nxt->object_id == 0)
+                            break;
+                        f752_src = nxt->object_id;
+                    }
+                    auto f752_own =
+                        heap_.get_object_field(f752_src, "__pb_owner__");
+                    uint32_t f752_proc = f752_own.has_value() &&
+                                                 f752_own->type ==
+                                                     DalvikType::INT32
+                                             ? static_cast<uint32_t>(
+                                                   f752_own->int_val)
+                                             : 0;
+                    std::string f752_stdin_txt;
+                    if (f752_proc != 0) {
+                        auto f752_stdin = heap_.get_object_field(
+                            f752_proc, "__pb_stdin__");
+                        if (f752_stdin.has_value() &&
+                            f752_stdin->type == DalvikType::STRING_REF)
+                            f752_stdin_txt =
+                                std::string(f752_stdin->string_val);
+                    }
+                    {
+                        static thread_local uint64_t f752_st_n = 0;
+                        if (f752_st_n++ < 12)
+                            std::cerr << "[F-NEW-752D-ST] br=" << br_id
+                                      << " src=" << f752_src
+                                      << " proc=" << f752_proc
+                                      << " stdin_len=" << f752_stdin_txt.size()
+                                      << " stdin=\"" << f752_stdin_txt
+                                      << "\"" << std::endl;
+                    }
+                    f752_cmd = f752_stdin_txt;
+                    while (!f752_cmd.empty() && (f752_cmd.back() == '\n' ||
+                                                 f752_cmd.back() == '\r'))
+                        f752_cmd.pop_back();
+                    if (f752_cmd.empty()) {
+                        // Fall back to the frozen ctor argv in the name.
+                        size_t f752_hash = asset_path.rfind('#');
+                        f752_cmd = asset_path.substr(
+                            9, f752_hash == std::string::npos
+                                   ? std::string::npos
+                                   : f752_hash - 9);
+                    }
+                    if (!f752_cmd.empty()) {
+                        // Deterministic tick: reuse the number the start()
+                        // law sealed into the asset name; per-reader fallback
+                        // = a bounded counter (run-order deterministic).
+                        unsigned long long f752_tick = 0;
+                        size_t f752_h = asset_path.rfind('#');
+                        if (f752_h != std::string::npos)
+                            f752_tick = strtoull(asset_path.c_str() + f752_h + 1,
+                                                 nullptr, 10);
+                        else {
+                            static thread_local unsigned long long f752_ct = 0;
+                            f752_tick = f752_ct++;
+                        }
+                        f752_content = virtual_proc_snapshot(f752_cmd, f752_tick);
+                        static thread_local uint64_t f752_sv_n = 0;
+                        if (f752_sv_n++ < 12)
+                            std::cerr << "[F-NEW-752D] readLine serves \""
+                                      << f752_cmd << "\" ("
+                                      << f752_content.size()
+                                      << " bytes)" << std::endl;
+                    }
+                }
                 // Pass-3 (K-34): asset bytes are extracted once and cached.
-                const std::string& content = cached_asset_bytes(asset_path);
+                const std::string& content =
+                    !f752_content.empty()
+                        ? f752_content
+                        : cached_asset_bytes(asset_path);
                 if (*pos_ptr < content.size()) {
                     size_t start = *pos_ptr;
                     size_t nl = content.find('\n', start);
@@ -3699,6 +3788,14 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                           << " asset=\"" << it->second.first << "\""
                           << std::endl;
             }
+            // F-NEW-752d: propagate the Process owner stamp alongside the
+            // asset mapping — the invoke-layer readLine handler resolves
+            // the LIVE stdin command through it (the command is written
+            // AFTER the wrapper ctor froze the asset name).
+            auto f752_own =
+                heap_.get_object_field(wrapped_id, "__pb_owner__");
+            if (f752_own.has_value() && f752_own->type == DalvikType::INT32)
+                heap_.set_object_field(this_id, "__pb_owner__", *f752_own);
         }
         recursion_depth_--;
         return_val = DalvikValue::make_void();
