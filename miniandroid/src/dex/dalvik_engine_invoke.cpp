@@ -1152,6 +1152,51 @@ bool DalvikExecutionEngine::try_recursive_invoke(
         return true;
     }
     // ────────────────────────────────────────────────────────────────────
+    // F-NEW-752g — PLAIN-ACTIVITY findViewById law (twoapp DroidTop ground
+    // truth: MainActivity extends the plain Landroid/app/Activity;). The
+    // S83 findViewById arm below lives inside the appcompat-family gate,
+    // which plain-Activity apps never enter — the F-020 walk reaches this
+    // function with declaring_class == Landroid/app/Activity;, the family
+    // gate misses, and the call fell out to a null bridge stub. In
+    // MainActivity.h the null c made `if-eqz c, +07fh` skip
+    // ListView.setAdapter FOREVER — the adapter-binding divergence. The
+    // arm mirrors the appcompat findViewById arm verbatim (the ctx build
+    // + the ActivityShadow dispatch — find_by_android_id + the R-NEW-441b
+    // full-scan fallback); the class is forced to the plain-Activity
+    // descriptor so the shadow's Activity channel matches.
+    // ────────────────────────────────────────────────────────────────────
+    if (declaring_class == "Landroid/app/Activity;" &&
+        method_name == "findViewById" && args.size() >= 2) {
+        framework::CallContext f752g_ctx;
+        f752g_ctx.caller = current_class_ + "." + current_method_ + " pc=" +
+                           std::to_string(pc_);
+        f752g_ctx.has_receiver = args[0].type == DalvikType::OBJECT_REF;
+        f752g_ctx.receiver_id =
+            f752g_ctx.has_receiver ? args[0].object_id : 0;
+        f752g_ctx.receiver_class =
+            f752g_ctx.has_receiver ? args[0].class_desc
+                                   : "Landroid/app/Activity;";
+        f752g_ctx.class_name = "Landroid/app/Activity;";
+        f752g_ctx.method = "findViewById";
+        for (size_t f752g_i = 1; f752g_i < args.size(); ++f752g_i)
+            f752g_ctx.args.push_back(dalvik_value_to_arg(args[f752g_i]));
+        static thread_local uint64_t f752g_n = 0;
+        if (f752g_n++ < 24)
+            std::cerr << "[F-NEW-752G] plain-Activity findViewById 0x"
+                      << std::hex << args[1].int_val << std::dec
+                      << " recv=o" << f752g_ctx.receiver_id
+                      << " caller=" << current_class_ << "."
+                      << current_method_ << std::endl;
+        auto f752g_cr = shadow_registry_ ? shadow_registry_->dispatch(f752g_ctx)
+                                         : framework::CallResult{};
+        if (f752g_cr.handled) {
+            return_val = call_result_to_dalvik(f752g_cr);
+            last_invoke_return_ = return_val;
+            return true;
+        }
+        // shadow miss → honest fall-through (framework boundary reached)
+    }
+    // ────────────────────────────────────────────────────────────────────
     if (declaring_class == "Landroidx/appcompat/app/AppCompatActivity;" ||
         declaring_class == "Landroidx/fragment/app/FragmentActivity;" ||
         // S83 addition: the LEGACY support library trio — same delegate

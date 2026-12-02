@@ -3361,6 +3361,35 @@ bool DalvikExecutionEngine::execute_sget_object(uint32_t pc, InstructionTrace& t
         if (it != static_field_storage_.end()) {
             result_value = it->second;
         } else {
+            // ── F-NEW-752i — String.CASE_INSENSITIVE_ORDER synthesis. The
+            // java.lang.String static Comparator singleton the JVM defines;
+            // the android.* enum synthesis below never covers it, so every
+            // Kotlin app whose <clinit> wraps it (DroidTop Lb/k1;: the
+            // sort-column USER comparator) got NULL from the SGET-MISS and
+            // died at Intrinsics.checkNotNullExpressionValue
+            // ("CASE_INSENSITIVE_ORDER must not be null") — that NPE killed
+            // Lb/n1;.<init> ← MainActivity.h before findViewById, and the
+            // ListView never bound. Materialize a REAL heap Comparator
+            // marker carrying its contract name; consumers that delegate
+            // compare() to it resolve through the Comparator interface
+            // laws, and identity (==) holds via the same static_key cache.
+            if (field_res.class_descriptor == "Ljava/lang/String;" &&
+                field_res.field_name == "CASE_INSENSITIVE_ORDER") {
+                uint32_t f752i_cmp = heap_.allocate(
+                    "Ljava/util/Comparator;", pc_, 0);
+                heap_.set_object_field(
+                    f752i_cmp, "__comparator_kind__",
+                    DalvikValue::make_string("CASE_INSENSITIVE_ORDER", 0));
+                result_value = DalvikValue::make_object(
+                    f752i_cmp, "Ljava/util/Comparator;");
+                static_field_storage_[static_key] = result_value;
+                static thread_local uint64_t f752i_n = 0;
+                if (f752i_n++ < 8)
+                    std::cerr << "[F-NEW-752I] String.CASE_INSENSITIVE_ORDER"
+                              << " synthesized cmp=o" << f752i_cmp
+                              << " caller=" << current_class_ << "."
+                              << current_method_ << std::endl;
+            }
             // CYCLE-E: framework enum constant synthesis. android.* classes
             // are not defined in app DEX files, so their enum <clinit> never
             // runs and every sget-object of e.g. Paint$Style.STROKE produced

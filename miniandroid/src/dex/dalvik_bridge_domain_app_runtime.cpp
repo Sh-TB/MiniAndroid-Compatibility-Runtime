@@ -7307,6 +7307,40 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
         }
     }
 
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-752h — Context.getString / getText verbatim forward to
+    // Resources (AOSP Context.java contract: getString(id[, fmt]) ==
+    // getResources().getString(id[, fmt]); getText the same). The F-136
+    // law below answers Resources receivers only; plain-Activity apps
+    // call Context.getString directly — DroidTop MainActivity.h got a
+    // null that fed Lj/d;.e (Kotlin Intrinsics.checkNotNullParameter
+    // "<set-?>"), whose NPE killed h() before findViewById → the
+    // ListView never bound. Forward = the F-655 managedQuery pattern: a
+    // fresh Resources receiver + the F-136 canonical ARSC law answers
+    // the rest verbatim (single resolution path, format overload, the
+    // M3-007b honest fallbacks). Gate = the Context family, SEMANTIC
+    // (is_subclass_of on the DEX chain), excluding the Resources
+    // receivers that the F-136 law below already owns.
+    // ────────────────────────────────────────────────────────────────────────
+    if ((method == "getString" || method == "getText") &&
+        class_name.find("Resources") == std::string::npos &&
+        args.size() >= 2 && args[1].type == DalvikType::INT32 &&
+        (class_name == "Landroid/content/Context;" ||
+         class_name == "Landroid/content/ContextWrapper;" ||
+         class_name == "Landroid/view/ContextThemeWrapper;" ||
+         is_subclass_of(class_name, "Landroid/content/Context;"))) {
+        uint32_t f752h_res =
+            heap_.allocate("Landroid/content/Resources;", pc_, 0);
+        std::vector<DalvikValue> f752h_args;
+        f752h_args.push_back(DalvikValue::make_object(
+            f752h_res, "Landroid/content/Resources;"));
+        f752h_args.insert(f752h_args.end(), args.begin() + 1, args.end());
+        std::cerr << "[F-NEW-752H] " << method << " forward Context→Resources"
+                  << " caller=" << current_class_ << "."
+                  << current_method_ << std::endl;
+        return bridge_to_api("Landroid/content/Resources;", method,
+                             f752h_args, result, status, method_idx_hint);
+    }
     // F-136 (S70): Resources.getString(int[, Object...]) / getText(int) → String
     // AOSP LAW (Resources.java:464-592, docs/upstream/aosp/CONTEXT_STRING_LAW.md):
     //   getText(id)      → asset-manager (ARSC) resolution — the canonical

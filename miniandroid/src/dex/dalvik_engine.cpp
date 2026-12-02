@@ -41282,6 +41282,46 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     BridgeCensusGuard c97_census_guard;
     if (bridge_census().on) c97_census_guard.begin(class_name, method);
     // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-752g — PLAIN-ACTIVITY findViewById law (twoapp DroidTop ground
+    // truth: MainActivity extends the plain Landroid/app/Activity;). The
+    // S83 findViewById arm lives inside the appcompat-family gate, which
+    // plain-Activity apps never reach: the dex-level superclass walk stops
+    // at the framework boundary and bridge_to_api receives the RUNTIME
+    // app-class descriptor, which the old Activity-namespace-only gates
+    // missed. MainActivity.h's `if-eqz c, +07fh` then skipped
+    // ListView.setAdapter forever — the adapter-binding divergence. Gate =
+    // SEMANTIC (is_subclass_of on the DEX chain, R-NEW-530 memoized), body
+    // = the SAME ActivityShadow channel the appcompat arm uses
+    // (find_by_android_id + the R-NEW-441b full-scan fallback).
+    // ────────────────────────────────────────────────────────────────────────
+    if (method == "findViewById" && args_raw.size() >= 2 &&
+        args_raw[1].type == DalvikType::INT32 &&
+        shadow_registry_ != nullptr &&
+        (class_name == "Landroid/app/Activity;" ||
+         class_name == "Landroid/app/ListActivity;" ||
+         class_name == "Landroid/app/ExpandableListActivity;" ||
+         is_subclass_of(class_name, "Landroid/app/Activity;"))) {
+        framework::CallContext f752g_ctx;
+        f752g_ctx.caller = current_class_ + "." + current_method_ + " pc=" +
+                           std::to_string(pc_);
+        f752g_ctx.has_receiver = args_raw[0].type == DalvikType::OBJECT_REF;
+        f752g_ctx.receiver_id =
+            f752g_ctx.has_receiver ? args_raw[0].object_id : 0;
+        f752g_ctx.receiver_class =
+            f752g_ctx.has_receiver ? args_raw[0].class_desc
+                                   : "Landroid/app/Activity;";
+        f752g_ctx.class_name = "Landroid/app/Activity;";
+        f752g_ctx.method = "findViewById";
+        for (size_t f752g_i = 1; f752g_i < args_raw.size(); ++f752g_i)
+            f752g_ctx.args.push_back(dalvik_value_to_arg(args_raw[f752g_i]));
+        auto f752g_cr = shadow_registry_->dispatch(f752g_ctx);
+        if (f752g_cr.handled) {
+            result = call_result_to_dalvik(f752g_cr);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ────────────────────────────────────────────────────────────────────────
     // F-NEW-655 (#588 Games-g2) — Activity.managedQuery is a verbatim
     // forward to ContentResolver.query (AOSP Activity.java: managedQuery
     // (Uri, String[], String, String[], String) ==
