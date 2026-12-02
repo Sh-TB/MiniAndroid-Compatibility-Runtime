@@ -29,6 +29,266 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                       << "." << method << std::endl;
     }
 
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-752 — ProcessBuilder/Process shell-exec family law (twoapp
+    // DroidTop ground truth). AOSP java.lang.ProcessBuilder: configure a
+    // command (command(String[]), redirectErrorStream, redirectError…),
+    // start() spawns the process, Process.getInputStream() yields the
+    // command's stdout, waitFor()/exitValue() report the exit status.
+    // Real demand: the DroidTop sampler reads /proc THROUGH A SHELL —
+    // its exec wrapper (obfuscated Lb/J;.m) builds ProcessBuilder chains
+    // (`sh -c cat /proc/stat` family) and drains them through
+    // InputStreamReader/BufferedReader. Without a law the family hit the
+    // S186I stub tail → f141-null-recv NPE per tick (caught by the app)
+    // → every sample failed silently → the process ListView stayed empty
+    // (the third twoapp divergence, downstream of F-NEW-750/751).
+    // Serialized-counterpart policy (the F-110 principle again): the
+    // engine runs ONE virtual thread and no real child processes —
+    // start() mints a Process object and REGISTERS a deterministic
+    // virtual procfs snapshot keyed by the argv into the io domain's
+    // open_assets_ stream map under the reserved name
+    // "__proc__:<argv>#<tick>". BufferedReader.readLine consumes it
+    // through the F-NEW-752b arm (dalvik_bridge_domain_io_lang.cpp).
+    // Snapshot values are pure functions of the tick counter —
+    // deterministic faces across identical runs, monotonic within one.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Ljava/lang/ProcessBuilder;" ||
+        class_name == "Ljava/lang/ProcessBuilder$Redirect;" ||
+        class_name == "Ljava/lang/Process;" ||
+        class_name == "Ljava/io/OutputStream;" ||
+        class_name == "Ljava/io/Writer;" ||
+        class_name == "Ljava/io/OutputStreamWriter;" ||
+        class_name == "Ljava/io/BufferedWriter;") {
+        // F-NEW-752c — Process.OutputStream stdin capture map (the su-shell
+        // pattern): stream id → owning Process object id. Writes append the
+        // decoded bytes to the owner's __pb_stdin__ (one command per line);
+        // getInputStream() then keys the virtual snapshot by that command.
+        // The app wraps the raw stream in OutputStreamWriter/BufferedWriter
+        // (R8 chain Lb/d1;) — the ctor arms below propagate the ownership
+        // so writes on ANY wrapper land on the owning Process.
+        auto f752_ostream_owner = []() -> std::map<uint32_t, uint32_t>& {
+            static std::map<uint32_t, uint32_t> f752_map;
+            return f752_map;
+        };
+        if ((class_name == "Ljava/io/OutputStreamWriter;" ||
+             class_name == "Ljava/io/BufferedWriter;" ||
+             class_name == "Ljava/io/Writer;") &&
+            method == "<init>" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF &&
+            args[1].object_id != 0) {
+            auto f752_up = f752_ostream_owner().find(args[1].object_id);
+            if (f752_up != f752_ostream_owner().end())
+                f752_ostream_owner()[args[0].object_id] = f752_up->second;
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if ((class_name == "Ljava/io/OutputStream;" ||
+             class_name == "Ljava/io/Writer;" ||
+             class_name == "Ljava/io/OutputStreamWriter;" ||
+             class_name == "Ljava/io/BufferedWriter;") &&
+            (method == "write" || method == "flush" || method == "close")) {
+            auto f752_own = f752_ostream_owner().find(args[0].object_id);
+            if (f752_own != f752_ostream_owner().end() &&
+                method == "write" && args.size() >= 2) {
+                std::string f752_chunk;
+                if (args[1].type == DalvikType::STRING_REF) {
+                    // BufferedWriter.write(String) — the su-shell command.
+                    f752_chunk = std::string(args[1].string_val);
+                } else if (args[1].type == DalvikType::OBJECT_REF &&
+                           args[1].object_id != 0) {
+                    for (int32_t i = 0; i < 4096; ++i) {
+                        auto b = heap_.get_object_field(
+                            args[1].object_id,
+                            "array[" + std::to_string(i) + "]");
+                        if (!b.has_value() || b->type != DalvikType::INT32)
+                            break;
+                        f752_chunk += static_cast<char>(b->int_val & 0xFF);
+                    }
+                }
+                auto f752_prev = heap_.get_object_field(f752_own->second,
+                                                        "__pb_stdin__");
+                std::string f752_buf =
+                    f752_prev.has_value() &&
+                            f752_prev->type == DalvikType::STRING_REF
+                        ? std::string(f752_prev->string_val)
+                        : std::string();
+                f752_buf += f752_chunk;
+                heap_.set_object_field(f752_own->second, "__pb_stdin__",
+                                       DalvikValue::make_string(f752_buf, 0));
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        static thread_local uint64_t f752_tick = 0;
+        static thread_local uint64_t f752_probe = 0;
+        if (f752_probe++ < 40)
+            std::cerr << "[F-NEW-752] law-reached " << class_name << "."
+                      << method << " argc=" << args.size() << std::endl;
+        if (class_name == "Ljava/lang/ProcessBuilder;" &&
+            method == "<init>" && args.size() >= 2) {
+            // Capture argv from any ctor shape: String[] (the array
+            // mirror), a single String, or a List<String> (the S24 slot
+            // store __al_i<k>__ / the shadow elements convention).
+            std::string f752_argv;
+            if (args[1].type == DalvikType::STRING_REF) {
+                f752_argv = std::string(args[1].string_val);
+            } else if (args[1].type == DalvikType::OBJECT_REF &&
+                       args[1].object_id != 0) {
+                for (int32_t i = 0; i < 64; ++i) {
+                    auto el = heap_.get_object_field(
+                        args[1].object_id,
+                        "array[" + std::to_string(i) + "]");
+                    if (!el.has_value())
+                        break;
+                    if (el->type == DalvikType::STRING_REF) {
+                        if (!f752_argv.empty()) f752_argv += " ";
+                        f752_argv += std::string(el->string_val);
+                    }
+                }
+                if (f752_argv.empty()) {
+                    for (int32_t i = 0; i < 64; ++i) {
+                        auto el = heap_.get_object_field(
+                            args[1].object_id,
+                            "__al_i" + std::to_string(i) + "__");
+                        if (!el.has_value() ||
+                            el->type != DalvikType::STRING_REF)
+                            break;
+                        if (!f752_argv.empty()) f752_argv += " ";
+                        f752_argv += std::string(el->string_val);
+                    }
+                }
+            }
+            heap_.set_object_field(args[0].object_id, "__pb_argv__",
+                                   DalvikValue::make_string(f752_argv, 0));
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (class_name == "Ljava/lang/ProcessBuilder;" &&
+            (method == "redirectErrorStream" || method == "redirectError" ||
+             method == "directory" || method == "inheritIO" ||
+             method == "redirectOutput" || method == "redirectInput")) {
+            // AOSP: every ProcessBuilder config method returns THIS —
+            // the app chains pb.redirectError(...).start(); a void here
+            // silently kills the chained start() (measured: no start()
+            // probe fired until the builder chain returns the receiver).
+            result = args.empty() ? DalvikValue::make_null() : args[0];
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (class_name == "Ljava/lang/ProcessBuilder$Redirect;" &&
+            (method == "to" || method == "appendTo" || method == "from")) {
+            result = args.empty() ? DalvikValue::make_null() : args[0];
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (class_name == "Ljava/lang/ProcessBuilder;" &&
+            method == "start") {
+            uint32_t f752_proc =
+                heap_.allocate("Ljava/lang/Process;", pc_, 0);
+            auto f752_cmd =
+                heap_.get_object_field(args[0].object_id, "__pb_argv__");
+            std::string f752_argv = f752_cmd.has_value() &&
+                                            f752_cmd->type ==
+                                                DalvikType::STRING_REF
+                                        ? std::string(f752_cmd->string_val)
+                                        : std::string();
+            heap_.set_object_field(f752_proc, "__pb_argv__",
+                                   DalvikValue::make_string(f752_argv, 0));
+            // The deterministic sample is sealed at start(): tick = the
+            // per-run counter; the name carries it to the reader chain.
+            char f752_tag[24];
+            snprintf(f752_tag, sizeof(f752_tag), "#%llu",
+                     static_cast<unsigned long long>(f752_tick++));
+            std::string f752_asset =
+                "__proc__:" + f752_argv + f752_tag;
+            // Register on the BUILDER — Process.getInputStream() copies it
+            // onto the minted stream (the app constructs the reader chain
+            // from the stream object).
+            open_assets_[args[0].object_id] = {f752_asset, 0};
+            result = DalvikValue::make_object(f752_proc,
+                                              "Ljava/lang/Process;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (class_name == "Ljava/lang/Process;") {
+            if (method == "getInputStream") {
+                uint32_t f752_is =
+                    heap_.allocate("Ljava/io/InputStream;", pc_, 0);
+                // The su-shell pattern: the app WRITES the command into
+                // getOutputStream() (captured as __pb_stdin__) and reads
+                // the answer from getInputStream() — the snapshot key is
+                // the written command when present, else the ctor argv.
+                std::string f752_key;
+                auto f752_stdin = heap_.get_object_field(
+                    args[0].object_id, "__pb_stdin__");
+                if (f752_stdin.has_value() &&
+                    f752_stdin->type == DalvikType::STRING_REF) {
+                    f752_key = std::string(f752_stdin->string_val);
+                    while (!f752_key.empty() &&
+                           (f752_key.back() == '\n' ||
+                            f752_key.back() == '\r'))
+                        f752_key.pop_back();
+                }
+                if (f752_key.empty()) {
+                    auto f752_cmd = heap_.get_object_field(
+                        args[0].object_id, "__pb_argv__");
+                    f752_key = f752_cmd.has_value() &&
+                                       f752_cmd->type ==
+                                           DalvikType::STRING_REF
+                                   ? std::string(f752_cmd->string_val)
+                                   : std::string();
+                }
+                // Re-seal the SAME sample: reuse the registration minted
+                // at start() when the written command matches nothing
+                // known; otherwise key the snapshot by the command.
+                auto f752_reg = open_assets_.find(args[0].object_id);
+                std::string f752_asset;
+                if (f752_reg != open_assets_.end())
+                    f752_asset = f752_reg->second.first;
+                if (f752_asset.empty() || !f752_key.empty()) {
+                    static thread_local uint64_t f752_tick2 = 0;
+                    char f752_tag2[24];
+                    snprintf(f752_tag2, sizeof(f752_tag2), "#%llu",
+                             static_cast<unsigned long long>(f752_tick2++));
+                    f752_asset = "__proc__:" + f752_key + f752_tag2;
+                }
+                open_assets_[f752_is] = {f752_asset, 0};
+                result = DalvikValue::make_object(f752_is,
+                                                  "Ljava/io/InputStream;");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getOutputStream") {
+                // Mint a REAL writable stream bound to this process (the
+                // su-shell pattern writes the command here — a null broke
+                // Lb/d1;.<init> with "getOutputStream(...) must not be
+                // null", the measured third twoapp divergence).
+                uint32_t f752_os =
+                    heap_.allocate("Ljava/io/OutputStream;", pc_, 0);
+                f752_ostream_owner()[f752_os] = args[0].object_id;
+                result = DalvikValue::make_object(f752_os,
+                                                  "Ljava/io/OutputStream;");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "waitFor" || method == "exitValue") {
+                result = DalvikValue::make_int(0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "destroy" || method == "getErrorStream") {
+                result = method == "destroy"
+                             ? DalvikValue::make_void()
+                             : DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+    }
+
     // ── S25-W1c (PH1, flip coin-drawables): the java.util.Arrays.asList
     // arm — JDK-domain home (the dispatch-proven domain; the ui_graphics
     // F-235 copy sits behind a dispatch layer the direct battery calls
@@ -206,7 +466,14 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             // interface normalization re-dispatches on this runtime class,
             // and the S25-W1c dual-store law fills the model slots, so the
             // get/size/iterator arms answer the REAL elements.
-            class_name == "Ljava/util/Arrays$ArrayList;";
+            class_name == "Ljava/util/Arrays$ArrayList;" ||
+            // ── F-NEW-750/751 (twoapp DroidTop): the sampler's process
+            // accumulator is a CopyOnWriteArrayList — join the S24 model
+            // so size/get/iterator/add inherit the heap-slot store, and
+            // the addIfAbsent law implements the AOSP scan-then-copy-
+            // on-write-append contract.
+            class_name ==
+                "Ljava/util/concurrent/CopyOnWriteArrayList;";
         const bool s24_iter = class_name == "Ljava/util/Iterator;";
         if ((s24_list_family || s24_iter) && !args.empty() &&
             args[0].type == DalvikType::OBJECT_REF &&
@@ -535,6 +802,67 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                         v.has_value() ? *v : DalvikValue::make_null());
                 }
             };
+            // F-NEW-751 — CopyOnWriteArrayList.addIfAbsent law (twoapp
+            // DroidTop ground truth). AOSP CopyOnWriteArrayList (OpenJDK
+            // java.util.concurrent): addIfAbsent(E) scans the backing
+            // snapshot with equals(); present → false (no mutation);
+            // absent → copy-on-write append → true. Real demand: the
+            // DroidTop sampler (obfuscated owner Lb/U0;.a) accumulates
+            // its process records through addIfAbsent — the S186I stub
+            // answered the typed default and the process ListView stayed
+            // empty (the second twoapp divergence, downstream of
+            // F-NEW-750 waking the sampler thread). Equality model:
+            // heap strings compare by value (__string_value__ or
+            // STRING_REF), ints by value, other objects by identity —
+            // the honest first-order model on this runtime (the app's
+            // own equals override is a deeper law; identity already
+            // populates the list and renders the rows).
+            if (s24_list_family && method == "addIfAbsent" &&
+                args.size() >= 2) {
+                auto f751_eq = [&](const DalvikValue& a,
+                                   const DalvikValue& b) -> bool {
+                    if (a.type == DalvikType::STRING_REF &&
+                        b.type == DalvikType::STRING_REF)
+                        return std::string(a.string_val) ==
+                               std::string(b.string_val);
+                    if (a.type == DalvikType::INT32 &&
+                        b.type == DalvikType::INT32)
+                        return a.int_val == b.int_val;
+                    if (a.type == DalvikType::OBJECT_REF &&
+                        b.type == DalvikType::OBJECT_REF &&
+                        a.object_id != 0 && b.object_id != 0) {
+                        auto sa = heap_.get_object_field(
+                            a.object_id, "__string_value__");
+                        auto sb = heap_.get_object_field(
+                            b.object_id, "__string_value__");
+                        if (sa.has_value() && sb.has_value() &&
+                            sa->type == DalvikType::STRING_REF &&
+                            sb->type == DalvikType::STRING_REF)
+                            return std::string(sa->string_val) ==
+                                   std::string(sb->string_val);
+                        return a.object_id == b.object_id;
+                    }
+                    return false;
+                };
+                const int32_t n751 = s24_count();
+                bool f751_present = false;
+                for (int32_t i = 0; i < n751 && !f751_present; ++i) {
+                    auto cur = heap_.get_object_field(s24_obj,
+                                                      s24_slot_name(i));
+                    if (cur.has_value() && f751_eq(*cur, args[1]))
+                        f751_present = true;
+                }
+                if (!f751_present) {
+                    heap_.set_object_field(s24_obj, s24_slot_name(n751),
+                                           args[1]);
+                    heap_.set_object_field(s24_obj, "__al_n__",
+                                           DalvikValue::make_int(n751 + 1));
+                    s24_mirror_to_array();   // s24_sync_mirror
+                }
+                result = DalvikValue::make_int(f751_present ? 0 : 1);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
             if (s24_list_family && method == "add") {
                 const int32_t n = s24_count();
                 if (args.size() >= 2 && args[1].type == DalvikType::INT32 &&

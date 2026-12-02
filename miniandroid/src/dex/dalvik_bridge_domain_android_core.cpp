@@ -4577,6 +4577,52 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
     }
 
     // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-750 — HandlerThread law (twoapp DroidTop ground truth).
+    // AOSP HandlerThread (android.os.HandlerThread): a Thread subclass that
+    // owns a private Looper; <init> names the thread, start() launches the
+    // looper loop, getLooper() answers the looper, quit()/quitSafely() end
+    // it. Real demand: io.github.xtratter.droidtop v1.12.1 (obfuscated
+    // owner Lb/U0;.c) constructs a HandlerThread, starts it and builds a
+    // Handler on getLooper() to drive its /proc sampler — without a law
+    // the start/getLooper chain answered null, the sampler Handler never
+    // posted and the process ListView stayed children=0 forever (empty
+    // body, first twoapp divergence).
+    // Serialized-counterpart policy (same principle as the F-110 sleep
+    // law): the engine runs ONE virtual thread, so the HandlerThread's
+    // Looper is the shared main Looper object — Handler posts route
+    // through the existing Handler/Looper machinery (HandlerShadow) and
+    // the sampler runnables execute on the main queue deterministically.
+    // Dispatch by the framework runtime class: HandlerThread is never
+    // R8-obfuscated and the app dex declares no override.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/os/HandlerThread;") {
+        static thread_local uint64_t f750_probe = 0;
+        if (f750_probe++ < 8)
+            std::cerr << "[F-NEW-750] law-reached method=" << method
+                      << std::endl;
+        if (method == "<init>" || method == "start") {
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getLooper") {
+            result = get_or_create_singleton("Landroid/os/Looper;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "quit" || method == "quitSafely" || method == "isAlive") {
+            result = DalvikValue::make_int(1);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getThreadId") {
+            result = DalvikValue::make_int(2);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
     // S104-r3 GR-07 — View.getRootView() law (AOSP View.java getRootView):
     // walk the parent chain to the topmost View; an UNATTACHED view (no
     // parent, no shadow node) returns ITSELF — getRootView NEVER returns

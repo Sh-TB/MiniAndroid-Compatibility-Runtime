@@ -3755,6 +3755,112 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
         static std::map<std::string, std::vector<std::string>> asset_lines_cache;
         auto cache_it = asset_lines_cache.find(asset_name);
         if (cache_it == asset_lines_cache.end()) {
+            // ── F-NEW-752b — virtual procfs snapshot arm (twoapp DroidTop
+            // ground truth; paired with the jdk-domain F-NEW-752
+            // ProcessBuilder/Process law that registered the
+            // "__proc__:<argv>#<tick>" asset name). The engine cannot
+            // spawn real child processes — the honest serialized
+            // counterpart answers the common system-monitor commands
+            // (cat/sh -c cat of /proc/stat, /proc/meminfo, /proc/loadavg,
+            // /proc/uptime, and `ps`) with a DETERMINISTIC synthetic
+            // snapshot whose values are pure functions of the tick the
+            // start() law sealed into the name. Identical runs →
+            // identical faces; consecutive samples advance monotonically
+            // (a real sampler sees counters grow).
+            if (asset_name.rfind("__proc__:", 0) == 0) {
+                std::string f752_rest = asset_name.substr(9);
+                unsigned long long f752_t = 0;
+                size_t f752_hash = f752_rest.rfind('#');
+                if (f752_hash != std::string::npos) {
+                    f752_t = strtoull(f752_rest.c_str() + f752_hash + 1,
+                                      nullptr, 10);
+                    f752_rest = f752_rest.substr(0, f752_hash);
+                }
+                std::vector<std::string> f752_lines;
+                auto f752_cpu = [&](const char* tag, unsigned long long mul) {
+                    unsigned long long b = 4703ULL * mul + f752_t * 37ULL;
+                    char row[160];
+                    snprintf(row, sizeof(row),
+                             "%s %llu %llu %llu %llu %llu %llu %llu %llu",
+                             tag, b, b + 17ULL, b + 91ULL, b + 733ULL,
+                             b + 3ULL, b + 1ULL, b + 5ULL, b + 11ULL);
+                    f752_lines.emplace_back(row);
+                };
+                if (f752_rest.find("/proc/stat") != std::string::npos) {
+                    f752_cpu("cpu", 10);
+                    for (int c = 0; c < 4; ++c) {
+                        std::string tag = "cpu" + std::to_string(c);
+                        f752_cpu(tag.c_str(), 3 + c);
+                    }
+                    char tail[120];
+                    snprintf(tail, sizeof(tail),
+                             "intr 1287491%llu ctxt 924381%llu btime 1765128000 "
+                             "processes 4%llu procs_running %llu procs_blocked 0",
+                             f752_t, f752_t, (f752_t % 9ULL),
+                             1ULL + (f752_t % 3ULL));
+                    f752_lines.emplace_back(tail);
+                } else if (f752_rest.find("/proc/meminfo") !=
+                           std::string::npos) {
+                    unsigned long long free_k =
+                        1937432ULL - (f752_t % 64ULL) * 4096ULL;
+                    std::string f752_mem =
+                        "MemTotal:        3987120 kB\n" +
+                        std::string("MemFree:         ") +
+                        std::to_string(free_k) + " kB\n" +
+                        "MemAvailable:    " +
+                        std::to_string(free_k + 418220ULL) + " kB\n" +
+                        "Buffers:          118340 kB\n" +
+                        "Cached:           902164 kB\n" +
+                        "SwapTotal:             0 kB\n" +
+                        "SwapFree:              0 kB";
+                    std::string cur;
+                    for (char c : f752_mem) {
+                        if (c == '\n') {
+                            f752_lines.push_back(cur);
+                            cur.clear();
+                        } else
+                            cur += c;
+                    }
+                    if (!cur.empty()) f752_lines.push_back(cur);
+                } else if (f752_rest.find("/proc/loadavg") !=
+                           std::string::npos) {
+                    char row[80];
+                    snprintf(row, sizeof(row),
+                             "0.%02llu 0.%02llu 0.%02llu 2/518 %llu",
+                             31ULL + (f752_t % 17ULL),
+                             18ULL + (f752_t % 11ULL),
+                             7ULL + (f752_t % 6ULL),
+                             20120ULL + f752_t);
+                    f752_lines.emplace_back(row);
+                } else if (f752_rest.find("/proc/uptime") !=
+                           std::string::npos) {
+                    char row[64];
+                    snprintf(row, sizeof(row), "%llu.%02llu %llu.%02llu",
+                             86400ULL + f752_t, 12ULL,
+                             86400ULL + f752_t, 34ULL);
+                    f752_lines.emplace_back(row);
+                } else if (f752_rest.find("ps") != std::string::npos) {
+                    f752_lines.emplace_back("USER PID PPID VSZ RSS WCHAN ADDR S NAME");
+                    const char* rows[] = {
+                        "u0_a1   101  10  981204 143220 0 0 S system_server",
+                        "u0_a7   312 101 871040  61204 0 0 S com.android.systemui",
+                        "u0_a9   429 101 744316  38872 0 0 S io.github.xtratter.droidtop",
+                        "root    1    0  100900  9104 0 0 S init",
+                        "root    88   2  0      0    0 0 S kworker/0:2",
+                    };
+                    for (auto* r : rows) f752_lines.emplace_back(r);
+                }
+                if (!f752_lines.empty()) {
+                    asset_lines_cache.emplace(asset_name, f752_lines);
+                    static thread_local uint64_t f752_reg_n = 0;
+                    if (f752_reg_n++ < 12)
+                        std::cerr << "[F-NEW-752B] virtual proc snapshot \""
+                                  << f752_rest << "\" tick=" << f752_t << " — "
+                                  << f752_lines.size() << " lines"
+                                  << std::endl;
+                    cache_it = asset_lines_cache.find(asset_name);
+                }
+            }
             // Load from APK.
             std::vector<std::string> lines;
             // A62 LAW (A1–A104 transfer alignment): asset bytes come from the
