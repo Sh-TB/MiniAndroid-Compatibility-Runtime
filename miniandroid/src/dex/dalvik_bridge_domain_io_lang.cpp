@@ -10556,16 +10556,25 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot(
             return;
         }
         if (c.find("id -u") != std::string::npos) {
-            f752_out += "10090\n";
+            // F-NEW-752e su-context law: this whole stdin channel IS the su
+            // process — every command here runs as root (uid 0), which is
+            // what su(1) means on AOSP (execs a shell with uid 0). Serving
+            // the app's own uid made root-gated apps (DroidTop) conclude
+            // "not rooted" and render zero adapter rows.
+            f752_out += "0\n";
             return;
         }
         if (c == "id" || c.rfind("id ", 0) == 0) {
-            f752_out += "uid=10090(u0_a90) gid=10090(u0_a90) groups=10090("
-                        "u0_a90),3003(inet)\n";
+            f752_out += "uid=0(root) gid=0(root) groups=0(root)"
+                        " context=u:r:su:s0\n";
             return;
         }
         if (c.rfind("which ", 0) == 0) {
-            f752_out += "/system/bin/sh\n";
+            if (c.rfind("which su", 0) == 0) {
+                f752_out += "/system/bin/su\n";
+            } else {
+                f752_out += "/system/bin/sh\n";
+            }
             return;
         }
         if (c.rfind("echo ", 0) == 0) {
