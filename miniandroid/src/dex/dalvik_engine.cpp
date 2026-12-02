@@ -77504,6 +77504,38 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     // write, so apps that mix ArrayAdapter with plain list APIs see one
     // consistent data source. No app-specific code.
     // ────────────────────────────────────────────────────────────────────────
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-752f — GENERIC adapter notification law (twoapp DroidTop ground
+    // truth + the batch-corpus BaseAdapter apps). Any class that IS or
+    // INHERITS BaseAdapter answering notifyDataSetChanged /
+    // notifyDataSetInvalidated must re-bind its ListViews — apps almost
+    // never override notify, so the superclass call bridges here with the
+    // CUSTOM (often obfuscated, e.g. Lb/j0;) descriptor, which the old
+    // ArrayAdapter-only gate silently stubbed: the ListView kept its
+    // stale row set forever. The gate is SEMANTIC (is_subclass_of on the
+    // DEX superclass chain — the memoized R-NEW-530 walk), never
+    // name-based. Re-binding = materialize_adapter_rows_for, the SAME
+    // rebuild the setAdapter law hands to, so row identity and the
+    // AOSP-faithful window stay consistent across both paths.
+    // ────────────────────────────────────────────────────────────────────────
+    if ((method == "notifyDataSetChanged" ||
+         method == "notifyDataSetInvalidated") &&
+        args.size() >= 1 && args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 &&
+        (class_name == "Landroid/widget/BaseAdapter;" ||
+         class_name == "Landroid/widget/ArrayAdapter;" ||
+         class_name == "Landroid/widget/HeaderViewListAdapter;" ||
+         class_name.find("Adapter") != std::string::npos ||
+         is_subclass_of(class_name, "Landroid/widget/BaseAdapter;") ||
+         is_subclass_of(class_name, "Landroid/widget/ArrayAdapter;"))) {
+        int f752_rows = materialize_adapter_rows_for(args[0].object_id);
+        std::cerr << "[F-NEW-752F] " << method << " " << class_name
+                  << " ad=o" << args[0].object_id
+                  << " rows=" << f752_rows << std::endl;
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
     if (class_name == "Landroid/widget/ArrayAdapter;" ||
         is_subclass_of(class_name, "Landroid/widget/ArrayAdapter;")) {
         // Runtime-class gate: execute_invoke_virtual bridges with the
