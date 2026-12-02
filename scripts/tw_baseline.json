@@ -1,0 +1,74 @@
+{
+ "droidtop": {
+  "rc": 1,
+  "faces": [
+   [
+    "frame_000.png",
+    "f6464a6e0323bbe3"
+   ],
+   [
+    "frame_001.png",
+    "f6464a6e0323bbe3"
+   ],
+   [
+    "frame_002.png",
+    "f6464a6e0323bbe3"
+   ],
+   [
+    "frame_003.png",
+    "f6464a6e0323bbe3"
+   ],
+   [
+    "frame_004.png",
+    "f6464a6e0323bbe3"
+   ],
+   [
+    "frame_005.png",
+    "f6464a6e0323bbe3"
+   ]
+  ],
+  "deterministic": true,
+  "errors": 0,
+  "activity": [
+   "[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'io.github.xtratter.droidtop.MainActivity'",
+   "[REC-MISS] Landroid/app/Activity;.<init> caller=Lio/github/xtratter/droidtop/MainActivity;.<init>"
+  ],
+  "package_hit": true
+ },
+ "processlens": {
+  "rc": 1,
+  "faces": [
+   [
+    "frame_000.png",
+    "5e7a323f5b178fbb"
+   ],
+   [
+    "frame_001.png",
+    "5e7a323f5b178fbb"
+   ],
+   [
+    "frame_002.png",
+    "5e7a323f5b178fbb"
+   ],
+   [
+    "frame_003.png",
+    "5e7a323f5b178fbb"
+   ],
+   [
+    "frame_004.png",
+    "5e7a323f5b178fbb"
+   ],
+   [
+    "frame_005.png",
+    "5e7a323f5b178fbb"
+   ]
+  ],
+  "deterministic": true,
+  "errors": 0,
+  "activity": [
+   "[EXP086-P1] Configured dalvik_engine_ with 3 DEX files for 'com.processlens.MainActivity'",
+   "[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/Context;"
+  ],
+  "package_hit": true
+ }
+}
