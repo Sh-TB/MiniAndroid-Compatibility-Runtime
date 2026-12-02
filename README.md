@@ -26,6 +26,21 @@ For current project counts and status definitions, see [generated metrics](docs/
 
 The separate GitHub Pages site is a lightweight public gallery. It displays genuine runtime captures and links each entry to its evidence record. The gallery is not part of the engine source tree; adding a verified achievement should update its data manifest and media references, not add bulky screenshots to C++ source directories.
 
+### CPU Spy Reborn + CPU Stats — re-verified on current main (2026-12-02)
+
+Both corpus APKs were re-recovered from F-Droid (CPU Stats SHA-256 byte-identical to the knowledge-transfer pin `56e91654…`) and re-executed on the current HEAD engine:
+
+| App | Face | Determinism | Evidence |
+|---|---|---|---|
+| CPU Spy Reborn (`com.zoffcc.applications.cpuspy` 20004) | data face | ×15 frames | full Time-In-State table + Deep Sleep + Total 0:01:31 + Kernel Info |
+| CPU Stats (`jp.takke.cpustats` v2.2.2 vc26) | main face | ×4 frames | 8-core frequency gauge bars, real app UI |
+
+| CPU Spy Reborn — data face | CPU Stats — main face |
+|---|---|
+| <a href="download/render100_delivery/spy_reverify_2026-12-02/spy_data_face.png"><img src="download/render100_delivery/spy_reverify_2026-12-02/spy_data_face.png" width="300" alt="CPU Spy data face"></a> | <a href="download/render100_delivery/spy_reverify_2026-12-02/cpustats_main_face.png"><img src="download/render100_delivery/spy_reverify_2026-12-02/cpustats_main_face.png" width="300" alt="CPU Stats main face"></a> |
+
+Issue trail: CPU Stats → #599 · CPU Spy → #720 · TWO-APP campaign → #748.
+
 ---
 
 ## Canonical gameplay demonstrations
