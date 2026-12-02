@@ -1,0 +1,53 @@
+== binary: c1a2f93ec4c3a545
+== fresh store install:
+
+[+] Installed. Post-install identity = package name + data-root only.
+install rc=0
+== main journey x3 ==
+main1 rc=0 f000= f003= uncaught=0 f689=0 wake=3
+main2 rc=0 f000= f003= uncaught=0 f689=0 wake=3
+main3 rc=0 f000= f003= uncaught=0 f689=0 wake=3
+== config journey ==
+config rc=0
+  frame_000.png: d6aba51944bb9a23
+  frame_001.png: 99280e87c4f18e68
+  frame_002.png: 99280e87c4f18e68
+  frame_003.png: 99280e87c4f18e68
+  frame_004.png: aa36afa1534d5ec0
+  frame_005.png: aa36afa1534d5ec0
+  frame_006.png: aa36afa1534d5ec0
+  frame_007.png: aa36afa1534d5ec0
+  fragISE=0
+  abcvISE=0
+  uncaught=0
+  f724=0
+  f741=4
+== toggle determinism x2 ==
+toggle1 rc=0
+  frame_000.png: d6aba51944bb9a23
+  frame_001.png: 99280e87c4f18e68
+  frame_002.png: 175ba34073758ea8
+  frame_003.png: 175ba34073758ea8
+  frame_004.png: 175ba34073758ea8
+  frame_005.png: 175ba34073758ea8
+  frame_006.png: 175ba34073758ea8
+  frame_007.png: 175ba34073758ea8
+  pref: ABSENT
+  f724=1
+  f741=11
+  target=target=0 target=0 
+toggle2 rc=0
+  frame_000.png: d6aba51944bb9a23
+  frame_001.png: 99280e87c4f18e68
+  frame_002.png: 175ba34073758ea8
+  frame_003.png: 175ba34073758ea8
+  frame_004.png: 175ba34073758ea8
+  frame_005.png: 175ba34073758ea8
+  frame_006.png: 175ba34073758ea8
+  frame_007.png: 175ba34073758ea8
+  pref: ABSENT
+  f724=1
+  f741=11
+  target=target=0 target=0 
+== WALL DONE ==
+WALL_RC=0

@@ -1,0 +1,60 @@
+// ── F-NEW-646 (G3): the virtual8 model MATERIALIZER ──────────────────
+// The direct-resolution contract (s647 g3): resolve_android_path must
+// return a REAL readable host path carrying the model bytes, byte-equal
+// to what the bridge FIS arm serves in memory. ONE device, ONE table —
+// the lane bridge table is the golden truth:
+//   min 300000 kHz; max 2800000 (big cpu0-3) / 1800000 (little cpu4-7);
+//   cur = min + (max-min)*pct/100, pct = 45,53,61,69 (big) / 30,41,52,63
+//   (little); plus a deterministic time_in_state table. The tree is
+//   materialized once per data root under <root>/sys/devices/system/cpu,
+//   read-only (555/444 — the AOSP sepolicy app fence).
+void ensure_virtual_sysfs_model(const fs::path& store_root) {
+    static std::set<std::string> g_generated;
+    std::string key = store_root.string();
+    if (g_generated.count(key)) return;
+    g_generated.insert(key);
+    fs::path base = store_root / "sys" / "devices" / "system" / "cpu";
+    std::error_code ec;
+    fs::create_directories(base, ec);
+    for (int core = 0; core < 8; ++core) {
+        fs::path cf = base / ("cpu" + std::to_string(core)) / "cpufreq";
+        fs::create_directories(cf / "stats", ec);
+        const bool big = core < 4;
+        const long long mn = 300000;
+        const long long mx = big ? 2800000 : 1800000;
+        const int pct = big ? (45 + core * 8) : (30 + (core - 4) * 11);
+        const long long cur = mn + (mx - mn) * pct / 100;
+        auto write = [&cf](const char* name, const std::string& body) {
+            std::ofstream f(cf / name, std::ios::trunc);
+            f << body;
+        };
+        write("cpuinfo_min_freq", std::to_string(mn) + "\n");
+        write("cpuinfo_max_freq", std::to_string(mx) + "\n");
+        write("scaling_cur_freq", std::to_string(cur) + "\n");
+        write("scaling_available_frequencies",
+              "300000 600000 900000 1200000 1400000 1600000 1800000 "
+              "2000000\n");
+        std::string tis;
+        for (int k = 0; k < 8; ++k)
+            tis += std::to_string(300000 + k * 250000) + " " +
+                   std::to_string(1000 + core * 100 + k * 40) + "\n";
+        write("stats/time_in_state", tis);
+    }
+    // Read-only fence (AOSP sepolicy: apps have NO write perms on sysfs).
+    for (auto& e : fs::recursive_directory_iterator(base)) {
+        fs::permissions(e.path(),
+                        fs::perms::owner_write | fs::perms::group_write |
+                            fs::perms::others_write,
+                        fs::perm_options::remove, ec);
+        (void)ec;
+    }
+    fs::permissions(base,
+                    fs::perms::owner_write | fs::perms::group_write |
+                        fs::perms::others_write,
+                    fs::perm_options::remove, ec);
+    (void)ec;
+    std::cerr << "[SYSFS-MODEL] virtual8 materialized: 8 cores, lane "
+                 "bridge table (golden truth), read-only"
+              << std::endl;
+}
+

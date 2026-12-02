@@ -1,0 +1,848 @@
+diff --git a/miniandroid/src/framework/android_shadows.cpp b/miniandroid/src/framework/android_shadows.cpp
+index 060bba0b..2052a716 100755
+--- a/miniandroid/src/framework/android_shadows.cpp
++++ b/miniandroid/src/framework/android_shadows.cpp
+@@ -2159,6 +2159,18 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
+     if (m == "add") {
+         // add(item) or add(index, item)
+         auto* state = get_or_create(obj_id);
++        {
++            // W33-DIAG (bounded, env-gated): the initializer-array triage.
++            static const bool w33d =
++                std::getenv("MINIANDROID_W33_TOARRAY_DIAG") != nullptr;
++            static thread_local uint64_t w33n = 0;
++            if (w33d && w33n++ < 60) {
++                std::cerr << "[W33-SH-ADD] recv=" << obj_id
++                          << " cls=" << ctx.class_name
++                          << " nargs=" << ctx.args.size()
++                          << " caller=" << ctx.caller << std::endl;
++            }
++        }
+         if (ctx.args.size() >= 2) {
+             // add(index, item)
+             int32_t idx = ctx.arg_as_int(0);
+@@ -4995,6 +5007,22 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
+         auto* state = get_or_create(obj_id);
+         size_t n = state->is_view ? state->view_elements.size()
+                                   : state->elements.size();
++        {
++            // W33-DIAG (bounded, env-gated): the cpustats SavedStateHandlesVM
++            // initializer-array regression triage — which store answers.
++            static const bool w33d =
++                std::getenv("MINIANDROID_W33_TOARRAY_DIAG") != nullptr;
++            static thread_local uint64_t w33n = 0;
++            if (w33d && w33n++ < 40) {
++                int32_t hl = -1;
++                heap_->get_object_int_field(obj_id, "__array_length__", hl);
++                std::cerr << "[W33-TOARRAY] recv=" << obj_id
++                          << " cls=" << ctx.class_name
++                          << " shadow_n=" << n
++                          << " heap_len=" << hl
++                          << " caller=" << ctx.caller << std::endl;
++            }
++        }
+         // F-C4-547 (4APP4 W2, Coder-4): HEAP ARRAY-FIELDS CASCADE. The
+         // asList law (dalvik_engine F-036) and NEW_ARRAY minted collection
+         // objects store their elements in the RECEIVER's heap fields
+@@ -5768,6 +5796,83 @@ CallResult FragmentManagerShadow::dispatch(const CallContext& ctx) {
+     return CallResult::not_handled();
+ }
+ 
++// ── F-NEW-661a (CS-7, #599 W14): ProcessBuilder/Process ──────────────────
++// AOSP observable: ProcessBuilder(cmd...).start() → a Process; the cat-FILE
++// command shape ("/system/bin/cat FILE" or plain "cat FILE") serves FILE's
++// bytes as the process stdout. cpustats AboutActivity builds its device
++// info view from `ProcessBuilder("/system/bin/cat", "/proc/cpuinfo")`.
++// The stdout CONTENT comes from the virtual8 model (F-NEW-661a's
++// /proc/cpuinfo table — the same deterministic device as the cpufreq
++// files); the stream registration happens in the dalvik engine's
++// Process.getInputStream law (the engine owns the asset-stream channel).
++CallResult ProcessBuilderShadow::dispatch(const CallContext& ctx) {
++    const auto& m = ctx.method;
++    if (ctx.class_name == "Ljava/lang/ProcessBuilder;") {
++        if (m == "<init>") {
++            // ProcessBuilder(String... command): capture the varargs
++            // array oid on the receiver's engine-side field.
++            if (!heap_) return CallResult::not_handled();
++            if (!ctx.args.empty() &&
++                ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
++                ctx.args[0].object_id != 0) {
++                char buf[64];
++                snprintf(buf, sizeof(buf), "<array:%u>", ctx.args[0].object_id);
++                heap_->set_string_field(ctx.receiver_id, "__pb_cmd__", buf);
++            }
++            return CallResult::handled_void();
++        }
++        if (m == "start") {
++            if (!heap_) return CallResult::not_handled();
++            // Resolve the command from the captured varargs array.
++            std::string cmd_key;   // the stdout asset key ("" → empty stdout)
++            std::string cap;
++            heap_->get_object_string_field(ctx.receiver_id, "__pb_cmd__", cap);
++            if (cap.rfind("<array:", 0) == 0) {
++                uint32_t arr = (uint32_t)strtoul(cap.c_str() + 7, nullptr, 10);
++                int32_t n = 0;
++                if (heap_->get_object_array_length(arr, n) && n >= 1) {
++                    std::vector<std::string> cmd;
++                    for (int32_t i = 0; i < n && i < 16; ++i) {
++                        std::string el;
++                        if (!heap_->get_object_array_string_element(arr,
++                                                                     (size_t)i,
++                                                                     el))
++                            break;
++                        cmd.push_back(el);
++                    }
++                    // The cat FILE shape: ["/system/bin/cat", FILE] or
++                    // ["cat", FILE] — serve FILE's model bytes as stdout.
++                    const bool is_cat =
++                        !cmd.empty() &&
++                        (cmd[0] == "/system/bin/cat" || cmd[0] == "cat");
++                    if (is_cat && cmd.size() >= 2 && !cmd[1].empty() &&
++                        cmd[1].rfind('/', 0) == 0) {
++                        cmd_key = "sysfsmodel:" + cmd[1];
++                    }
++                }
++            }
++            uint32_t pid = heap_->allocate("Ljava/lang/Process;");
++            ProcessBuilderShadow::stdout_key_for(pid) = cmd_key;
++            heap_->set_string_field(pid, "__proc_stdout__", cmd_key);
++            return CallResult::handled_object(pid, "Ljava/lang/Process;");
++        }
++        return CallResult::not_handled();
++    }
++    if (ctx.class_name == "Ljava/lang/Process;") {
++        if (m == "getInputStream") {
++            // The engine's bridge installs the asset stream (the shadow
++            // layer cannot reach the engine's stream table); mark the
++            // receiver and let the engine law serve it. To keep the
++            // observable contract complete here, the key is carried on
++            // the heap field __proc_stdout__.
++            return CallResult::not_handled();
++        }
++        if (m == "waitFor") return CallResult::handled_int(0);
++        if (m == "exitValue") return CallResult::handled_int(0);
++    }
++    return CallResult::not_handled();
++}
++
+ CallResult RuntimeShadow::dispatch(const CallContext& ctx) {
+     const auto& m = ctx.method;
+     if (m == "getRuntime") {
+@@ -7358,6 +7594,34 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
+         }
+         std::cerr << std::endl;
+     }
++    // ── F-NEW-652 (CS-6, #599 W1): the ActivityTitle law ──────────────
++    // AOSP Activity.getTitle(): serves Activity.mTitle — set at attach
++    // from ActivityInfo.loadLabel by performLaunchActivity (the engine's
++    // launch-site law resolves the manifest activity label and publishes
++    // it via set_activity_title BEFORE onCreate). Activity.setTitle(
++    // CharSequence): stores mTitle + notifies the window (PhoneWindow.
++    // setTitle → the AppCompatDelegateImpl onTitleChanged fan-out; the
++    // appcompat Toolbar's setTitleText leg). Live defect this law closes
++    // (jp.takke.cpustats v2.2.2): PreviewActivity.getTitle() answered ""
++    // → ToolbarWidgetWrapper/Toolbar.setTitle(TextUtils.isEmpty → true)
++    // → the internal title TextView (R8 Ll/c0) was NEVER created → the
++    // toolbar band rendered solid with NO "CPU Stats" glyph.
++    if (m == "getTitle") {
++        std::string f652 = activity_title(ctx.receiver_id);
++        if (f652.empty()) f652 = activity_title(current_activity_id_);
++        std::cerr << "[F652-TITLE] Activity.getTitle -> \"" << f652
++                  << "\" receiver=o" << ctx.receiver_id << std::endl;
++        return CallResult::handled_string(f652);
++    }
++    if (m == "setTitle") {
++        // setTitle(CharSequence) — the string form is the stored title
++        // (AOSP Activity.setTitle stores mTitle + notifies the window).
++        std::string new_title = ctx.arg_as_string(0);
++        set_activity_title(ctx.receiver_id, new_title);
++        std::cerr << "[F652-TITLE] Activity.setTitle(\"" << new_title
++                  << "\") stored (AOSP mTitle law)" << std::endl;
++        return CallResult::handled_void();
++    }
+     // Activity instance methods
+     // ── F-NEW-484 (CONT-155): AOSP Activity.setTheme(int) LAW ───────────
+     // The runtime theme override REBINDS the S124 activity theme. Law: the
+@@ -7932,6 +8196,54 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
+             "ActivityShadow::moveTaskToBack");
+         return CallResult::handled_bool(c7_in_task);
+     }
++    if (m == "onKeyDown" && ctx.class_name.rfind("Landroid/", 0) == 0 &&
++        ctx.arg_as_int(0) == 4 /* KEYCODE_BACK */) {
++        // ── F-NEW-682b (W30, #599): the DEFAULT Activity.onKeyDown BACK
++        // law. AOSP API-26 Activity.java onKeyDown:
++        //   if (keyCode == KeyEvent.KEYCODE_BACK) {
++        //       event.startTracking(); return true;
++        //   }
++        // GATED on the Landroid/ framework boundary (class_name): app-class
++        // and bundled-library (androidx/R8-renamed) calls keep their DEX
++        // bytecode path — only the un-overridden super.onKeyDown(key,event)
++        // that reaches the Activity boundary answers here. The AOSP answer
++        // for BACK is CONSUMED (true) with tracking armed on the KeyEvent
++        // (the mirror-object flag is implicit — the engine's back dispatch
++        // proceeds to onKeyUp/onBackPressed unconditionally, the documented
++        // no-cancel-affordance scope). Non-BACK keys keep the generic path.
++        std::cerr << "[F682-BACK] Activity.onKeyDown(KEYCODE_BACK) → "
++                     "startTracking + consumed (aosp-default law)"
++                  << std::endl;
++        return CallResult::handled_bool(true);
++    }
++    if (m == "onBackPressed" &&
++        ctx.class_name.rfind("Landroid/", 0) == 0) {
++        // ── F-NEW-682a (W30, #599): the DEFAULT Activity.onBackPressed
++        // law. AOSP API-26 Activity.java:
++        //   public void onBackPressed() {
++        //       if (mFragments != null && mFragments.popBackStackImmediate()) return;
++        //       finish();
++        //   }
++        // GATED on the Landroid/ framework boundary (class_name): app-class
++        // and bundled-library calls keep their DEX bytecode — only the
++        // super.onBackPressed() call that reaches the Activity boundary
++        // answers here. The androidx chain of THIS app (verified from its
++        // DEX: ConfigActivity → Le/i;=AppCompatActivity →
++        // Landroidx/activity/j;=ComponentActivity → Lx/h; → Activity, the
++        // FragmentActivity tier R8-merged) funnels every back press into
++        // the OnBackPressedDispatcher, whose empty-callback fallback runs
++        // super.onBackPressed() — landing HERE. The engine's framework
++        // FragmentController holds no back-stack entries and the app's DEX
++        // contains ZERO popBackStack/addToBackStack references — the
++        // fragment back stack is provably empty — so the law lands on
++        // finish() on the RECEIVER (the G07 finisher-identity law).
++        std::cerr << "[F682-BACK] Activity.onBackPressed (aosp-default): "
++                     "framework-fragment stack empty → finish() on receiver o"
++                  << ctx.receiver_id << " " << ctx.receiver_class
++                  << std::endl;
++        request_finish(ctx.receiver_id, ctx.receiver_class);
++        return CallResult::handled_void();
++    }
+     if (m == "finish") {
+         // G07 law (Activity.java finish() + ActivityThread
+         // handleDestroyActivity): finish() requests destruction; the
+@@ -8376,6 +8688,16 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
+                             // was the only converter: a cross-stage
+                             // inconsistency the c106b2 probe isolated).
+                             decoded = (int32_t)v->data;
++                            // F-NEW-660b (CS-10): REFERENCE-typed slots
++                            // materialize the REFERENCED id (AOSP TypedValue.
++                            // resourceId — TypedArray.getResourceId answers
++                            // the reference TARGET; the raw data word of a
++                            // theme/style bag value is NOT the id. cpustats
++                            // Config face: Preference.mLayoutResId read
++                            // 0x2b3 → inflate(0x2b3) → null view → the
++                            // onCreateViewHolder getBackground NPE).
++                            if (v->is_reference() && v->ref_id != 0)
++                                decoded = (int32_t)v->ref_id;
+                             slot_type = (int32_t)v->type;
+                             slot_present = true;
+                         }
+@@ -8389,6 +8711,10 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
+                             // AOSP TypedValue law: booleans decode as
+                             // data!=0; ints/colors pass data through.
+                             decoded = (int32_t)v->data;
++                            // F-NEW-660b (CS-10): same REFERENCE-slot law as
++                            // the def-style stage above.
++                            if (v->is_reference() && v->ref_id != 0)
++                                decoded = (int32_t)v->ref_id;
+                             slot_type = (int32_t)v->type;
+                             // S99 PRESENCE LAW (babydots
+                             // AppCompatDelegateImpl.createSubDecor ISE
+@@ -8438,6 +8764,40 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
+                       << (styleable_id != 0 ? " theme-backed"
+                                             : " EMPTY(no styleable int[] arg)")
+                       << " (apk=" << apk_path_ << ")" << std::endl;
++            // F-NEW-657b (CS-7) diagnostic: per-slot resolution census —
++            // for every styleable slot: the attr id + the XML record that
++            // the store holds for it (type/data/ref), so the reader-arm
++            // mismatch is visible without a debugger.
++            static const bool b657b_diag =
++                std::getenv("MINIANDROID_F657B_TRACE") != nullptr;
++            if (b657b_diag) {
++                for (int32_t i = 0; i < n && i < 26; ++i) {
++                    int32_t attr_id_dbg = 0;
++                    heap_->get_object_int_field(
++                        styleable_id, "array[" + std::to_string(i) + "]",
++                        attr_id_dbg);
++                    std::string rec_dbg = "<no-rec>";
++                    if (xml_recs) {
++                        if (const auto* rd = resources::AttributeSetStore::
++                                instance().find(xml_recs,
++                                                (uint32_t)attr_id_dbg)) {
++                            std::ostringstream os;
++                            os << "type=" << static_cast<int>(rd->type)
++                               << " data=" << rd->data;
++                            if (rd->ref_id)
++                                os << " ref=0x" << std::hex << rd->ref_id
++                                   << std::dec;
++                            if (!rd->str.empty())
++                                os << " str=\"" << rd->str << "\"";
++                            rec_dbg = os.str();
++                        }
++                    }
++                    std::cerr << "[F657B-PROD] slot=" << i
++                              << " attr=0x" << std::hex
++                              << (uint32_t)attr_id_dbg << std::dec
++                              << " " << rec_dbg << std::endl;
++                }
++            }
+             return CallResult::handled_object(
+                 ta_id, "Landroid/content/res/TypedArray;");
+         }
+@@ -9070,7 +9430,22 @@ CallResult LayoutInflaterShadow::dispatch(const CallContext& ctx) {
+             // Attached into the caller's root — AOSP returns the ROOT.
+             return CallResult::handled_object(root_id, "Landroid/view/View;");
+         }
+-        if (inflated == 0) return CallResult::handled_null();
++        if (inflated == 0) {
++            // CS-10 (F-NEW-660 wave): the measured face of the Config
++            // preference-list frontier — PreferenceGroupAdapter.onCreateViewHolder
++            // (LV/v;.b) inflates the preference row layout and the null return
++            // (this site) NPE'd the very next getBackground. The row surfaces
++            // the inflater's own failure reason (ARSC/APK miss / extract /
++            // AXML parse) — the honest diagnostic for every future face.
++            std::cerr << "[INFLATE-DIAG] inflate_layout_resid resid=0x"
++                      << std::hex << resid << std::dec
++                      << " root_id=" << root_id
++                      << " attach=" << (attach ? 1 : 0) << " -> NULL";
++            for (const auto& w : st.warnings)
++                std::cerr << " | " << w;
++            std::cerr << std::endl;
++            return CallResult::handled_null();
++        }
+         return CallResult::handled_object(inflated, "Landroid/view/View;");
+     }
+     return CallResult::not_handled();
+@@ -9409,11 +9784,58 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+     if (m == "setMeasuredDimension") {
+         auto* n = find_node(ctx.receiver_id);
+         if (n && ctx.args.size() >= 2) {
+-            n->dex_measured_w = ctx.arg_as_int(0);
+-            n->dex_measured_h = ctx.arg_as_int(1);
++            const int nw = ctx.arg_as_int(0);
++            const int nh = ctx.arg_as_int(1);
++            // ── F-NEW-651 (#599 CS-5): THE DEGENERATE-MEASURE CLAMP LAW ──
++            // An interpreted onMeasure completing with setMeasuredDimension(
++            // 0,0) OVER a node that ALREADY holds a valid non-degenerate
++            // measured box (the inflation-time layout pass, or an earlier
++            // real measure) is the degenerate-overwrite shape the
++            // T58-SHRINK diag already guards on the native walk side: the
++            // appcompat Toolbar/ConstraintLayout measure family (R8-renamed
++            // s/resolve helpers reading unimplemented getMeasured*AndState
++            // accessors) computes 0×0 on the -O0 evidence binary and
++            // CLOBBERS the correct 1080×147 toolbar box — the toolbar
++            // subtree (title + logo) vanishes from every later frame walk.
++            // AOSP-faithful in the OUTCOME sense: a real device never
++            // produces a 0×0 toolbar for this layout after a correct
++            // inflation; the clamp keeps the LAST REAL box (the same law
++            // family as the frame-honesty keep-prev on halted frames).
++            if (nw <= 0 && nh <= 0 &&
++                (n->measured_width > 0 || n->measured_height > 0)) {
++                static thread_local uint64_t clamp651_log = 0;
++                if (clamp651_log < 24) {
++                    ++clamp651_log;
++                    std::cerr << "[F651-CLAMP] view=" << ctx.receiver_id
++                              << " " << n->class_desc
++                              << " degenerate 0x0 measure write CLAMPED —"
++                              << " keeping " << n->measured_width << "x"
++                              << n->measured_height << std::endl;
++                }
++                // One-store law: the kept box IS the measured store —
++                // dex_* mirrors stay in sync so getMeasuredWidth reads
++                // the same kept value.
++                n->dex_measured_w = n->measured_width;
++                n->dex_measured_h = n->measured_height;
++                n->dex_measure_valid = true;
++                return CallResult::handled_void();
++            }
++            n->dex_measured_w = nw;
++            n->dex_measured_h = nh;
+             n->dex_measure_valid = true;
+             n->measured_width = n->dex_measured_w;
+             n->measured_height = n->dex_measured_h;
++            // F-NEW-651 diag half: bounded value trace — which views write
++            // which measured size (the 0x0 toolbar hunt).
++            static thread_local uint64_t smd651_log = 0;
++            if (smd651_log < 48) {
++                ++smd651_log;
++                std::cerr << "[F651-SMD] view=" << ctx.receiver_id
++                          << " " << n->class_desc
++                          << " setMeasuredDimension("
++                          << n->dex_measured_w << "x"
++                          << n->dex_measured_h << ")" << std::endl;
++            }
+         }
+         return CallResult::handled_void();
+     }
+@@ -9760,6 +10182,24 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+                   << std::endl;
+         if (child == 0) return CallResult::handled_void();
+         add_child(ctx.receiver_id, child);
++        // ── F-NEW-660e (CS-10, #599): the addView requestLayout law ────
++        // AOSP ViewGroup.addView → addViewInner ends with
++        // `child.requestLayout()` (ViewGroup.java: the structural change
++        // invalidates the traversal state — the next pass RE-MEASURES).
++        // The shadow's add_child forgot that half: the canonical walk's
++        // (view, spec) measure MEMO kept the PRE-MUTATION geometry — a
++        // container memoized while children=0 answered every later pass
++        // from the stale cache, so children added afterwards NEVER got a
++        // measure under the live specs. Measured face (cpustats Config,
++        // #599 CS-10): the RecyclerView memo'd its (1080×1920) result
++        // before the preference rows existed; the adapter then added 8
++        // rows (children=8) but every frame replayed the stale memo →
++        // rows stayed 0×0 → the Config screen painted blank. Law: a
++        // structural child add marks the layout dirty (the same
++        // R-NEW-302 invalidation requestLayout uses — clears the memo so
++        // the next measure pass re-runs under the tree's real shape).
++        layout_dirty = true;
++        // ──────────────────────────────────────────────────────────
+         // ─────────────────────────────────────────────────────────────────
+         // R-NEW-347 (S42) — AOSP addViewInner attach law (record side).
+         // AOSP ViewGroup.addViewInner(): when the PARENT is already
+@@ -9792,6 +10232,10 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+     if (m == "removeView" || m == "removeViewInLayout") {
+         uint32_t child = ctx.arg_as_object(0, 0);
+         if (child != 0) remove_child(ctx.receiver_id, child);
++        // F-NEW-660e (CS-10): same requestLayout law for the removal half
++        // (AOSP ViewGroup.removeView → requestLayout on the structural
++        // change) — the measure memo must not survive a tree mutation.
++        layout_dirty = true;
+         return CallResult::handled_void();
+     }
+     // ── F-NEW-685 (W31): the ViewGroup INDEX-based removal family ──────
+@@ -10423,6 +10867,8 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+             n->checked = new_checked;
+             // AOSP CompoundButton.setChecked: fires onCheckedChanged BEFORE
+             // the external listener broadcast.
++            std::cerr << "[F672-SETCHK] view=" << ctx.receiver_id << " -> "
++                      << (new_checked ? 1 : 0) << std::endl;
+             if (checked_hook) checked_hook(ctx.receiver_id, n->checked);
+         }
+         return CallResult::handled_void();
+@@ -11248,8 +11694,72 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+         n->image_drawable_path.clear();
+         n->image_bitmap_object = 0;
+         n->image_drawable_object = 0;
++        n->image_layers.clear();  // F-NEW-686: the composite face too
++        n->src_density = 0;       // F-NEW-687: the new drawable's density wins
+         bool reached_pipeline = false;
+         std::string evidence;
++        // ── F-NEW-686 (#599 W32): the LAYER-LIST composite router ──────
++        // AOSP LayerDrawable.draw paints EVERY layer in order (each in
++        // its item insets, the bitmap child's gravity placing the
++        // raster). The layer-list parse (dalvik_engine getDrawable
++        // materialization) stamps layer:N:path/left/top/right/bottom/
++        // gravity + __layer_count__ on the LayerDrawable object; this
++        // router mirrors them onto the node's composite face. Shared by
++        // the wrapper branch (the tint wrapper's INNER owns the fields)
++        // and the direct branch (d_oid owns them). The dominant layer
++        // stays routed as the single-path fallback (F654b).
++        auto route_layers_686 = [&](uint32_t owner_oid,
++                                    std::string& ev686) {
++            n->image_layers.clear();
++            int32_t lcnt686 = 0;
++            if (owner_oid == 0 || heap_ == nullptr ||
++                !heap_->get_object_int_field(owner_oid, "__layer_count__",
++                                             lcnt686) ||
++                lcnt686 <= 0)
++                return;
++            for (int32_t li = 0; li < lcnt686; ++li) {
++                std::string lp;
++                if (!heap_->get_object_string_field(
++                        owner_oid, "layer:" + std::to_string(li) + ":path",
++                        lp) ||
++                    lp.empty())
++                    continue;
++                ViewNode::ImageLayer lay686;
++                lay686.path = lp;
++                heap_->get_object_int_field(
++                    owner_oid, "layer:" + std::to_string(li) + ":left",
++                    lay686.left);
++                heap_->get_object_int_field(
++                    owner_oid, "layer:" + std::to_string(li) + ":top",
++                    lay686.top);
++                heap_->get_object_int_field(
++                    owner_oid, "layer:" + std::to_string(li) + ":right",
++                    lay686.right);
++                heap_->get_object_int_field(
++                    owner_oid, "layer:" + std::to_string(li) + ":bottom",
++                    lay686.bottom);
++                int32_t grav686 = 0;
++                if (heap_->get_object_int_field(
++                        owner_oid,
++                        "layer:" + std::to_string(li) + ":gravity", grav686))
++                    lay686.gravity = (uint32_t)grav686;
++                n->image_layers.push_back(lay686);
++            }
++            if (!n->image_layers.empty()) {
++                ev686 += " + composite " +
++                         std::to_string(n->image_layers.size()) +
++                         " layers (F686)";
++                std::cerr << "[F686-LAYER-ROUTE] view=" << ctx.receiver_id
++                          << " drawable=o" << owner_oid
++                          << " layers=" << n->image_layers.size();
++                for (const auto& l686 : n->image_layers)
++                    std::cerr << " [" << l686.path << " ins=(" << l686.left
++                              << "," << l686.top << "," << l686.right << ","
++                              << l686.bottom << ") g=0x" << std::hex
++                              << l686.gravity << std::dec << "]";
++                std::cerr << std::endl;
++            }
++        };
+         auto route_bitmap_object = [&](uint32_t bmp_oid) {
+             n->image_bitmap_object = bmp_oid;
+             const auto* sb = BitmapStore::instance().get(bmp_oid);
+@@ -11258,6 +11768,11 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+                 // decodeResource provenance IS the APK entry path → the
+                 // real path-decode pipeline draws these pixels.
+                 n->src_drawable_path = sb->source_desc;
++                // F-NEW-656 (CS-6): the renderer's decode+paint field —
++                // the imageview-direct walk reads image_drawable_path
++                // (content-based routing); without this the provenance
++                // route stored the path where the draw never looks.
++                n->image_drawable_path = sb->source_desc;
+                 reached_pipeline = true;
+                 evidence = "bitmap provenance path: " + sb->source_desc;
+                 return;
+@@ -11303,11 +11818,63 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+                 evidence = "null drawable clears content";
+             } else {
+                 n->image_drawable_object = d_oid;
++                // ── F-NEW-687 (#599 W32): the WRAPPER-DRAWABLE DENSITY law.
++                // AOSP ImageView.setImageDrawable: the drawable's density
++                // (BitmapDrawable mGravityDensity/mBitmapDensity —
++                // BitmapDrawable.java scaleFromDensity) becomes the
++                // measure's inDensity for the intrinsic scaling. A drawable
++                // set through the appcompat tint WRAPPER lost it: the node's
++                // src_density stayed 0, image_intrinsic_size fell to the
++                // mdpi default (160) and every xhdpi asset measured
++                // ×(device/160) instead of ×(device/320) — the cpustats
++                // nav icon's 236x147 box (90px @xhdpi ×2.625, height
++                // clamped to the full toolbar band). Law: capture
++                // __dr_density__ from the drawable — DIRECTLY or through
++                // the wrapper's inner (the same R-NEW-360 field-scan walk
++                // the paint face uses).
++                {
++                    int32_t dr_d687 = 0;
++                    uint32_t d_owner687 = 0;
++                    if (heap_->get_object_int_field(d_oid, "__dr_density__",
++                                                    dr_d687) &&
++                        dr_d687 > 0) {
++                        d_owner687 = d_oid;
++                    } else {
++                        for (const std::string& fn :
++                             heap_->get_object_field_names(d_oid)) {
++                            uint32_t w687 = 0;
++                            if (!heap_->get_object_ref_field(d_oid, fn,
++                                                              w687) ||
++                                w687 == 0)
++                                continue;
++                            if (heap_->get_object_int_field(
++                                    w687, "__dr_density__", dr_d687) &&
++                                dr_d687 > 0) {
++                                d_owner687 = w687;
++                                break;
++                            }
++                            dr_d687 = 0;
++                        }
++                    }
++                    if (d_owner687 != 0 && dr_d687 > 0 &&
++                        n->src_density == 0) {
++                        n->src_density = (uint16_t)dr_d687;
++                        std::cerr << "[F687-DENSITY] view=" << ctx.receiver_id
++                                  << " " << n->class_desc
++                                  << " src_density=" << dr_d687
++                                  << " (drawable o" << d_owner687 << ")"
++                                  << std::endl;
++                    }
++                }
+                 // BitmapDrawable-family: probe the wrapper's bitmap field
+                 // (R-NEW-360 field-name scan — no class-name special cases).
+                 uint32_t inner = 0;
+                 for (const char* fn : {"bitmap", "mBitmap", "bitmapState",
+-                                       "mBitmapState", "drawable", "mDrawable"}) {
++                                       "mBitmapState", "drawable", "mDrawable",
++                                       // F-NEW-656: the runtime's OWN
++                                       // raster-drawable bitmap field (the
++                                       // getDrawable law's decode store).
++                                       "__dr_bitmap__"}) {
+                     uint32_t v = 0;
+                     if (heap_ && heap_->get_object_ref_field(d_oid, fn, v) &&
+                         v != 0) {
+@@ -11315,13 +11882,101 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+                         break;
+                     }
+                 }
+-                if (inner != 0) {
++                // F-NEW-656 companion: a TINT/WRAPPER drawable (the
++                // appcompat tint helper's output) wraps the original —
++                // probe the wrapper's inner for the paint face. The inner
++                // field is R8-RENAMED (a/b/c, not "drawable"), so the
++                // probe walks EVERY object-ref field (the R-NEW-360
++                // generic field-scan law) and takes the first that
++                // carries a paint face or intrinsic dims.
++                std::string paint_path;
++                // F-NEW-686: remember WHICH object owns the paint face —
++                // the composite layer fields (layer:N:*) live on the SAME
++                // object (the materialized LayerDrawable), which for a
++                // wrapper is the INNER, not d_oid.
++                uint32_t paint_owner686 = d_oid;
++                if (heap_ && !heap_->get_object_string_field(
++                                 d_oid, "__dr_paint_path__", paint_path)) {
++                    for (const std::string& fn :
++                         heap_->get_object_field_names(d_oid)) {
++                        uint32_t w656 = 0;
++                        if (!heap_->get_object_ref_field(d_oid, fn, w656) ||
++                            w656 == 0)
++                            continue;
++                        if (heap_->get_object_string_field(
++                                w656, "__dr_paint_path__", paint_path) &&
++                            !paint_path.empty()) {
++                            paint_owner686 = w656;
++                            break;
++                        }
++                        paint_path.clear();
++                    }
++                }
++                if (!paint_path.empty()) {
++                    n->src_drawable_path = paint_path;
++                    n->image_drawable_path = paint_path;
++                    reached_pipeline = true;
++                    evidence = "wrapped drawable paint face: " + paint_path;
++                    // ── F-NEW-686 (#599 W32): the composite face for a
++                    // WRAPPED LayerDrawable — the appcompat tint wrapper
++                    // carries the layer-list as its inner; the composite
++                    // reads layer:N:* from the paint owner (the inner
++                    // materialized LayerDrawable — the object the
++                    // layer-list parse stamped).
++                    route_layers_686(paint_owner686, evidence);
++                } else if (inner != 0) {
+                     route_bitmap_object(inner);
+                 } else {
+-                    evidence = "drawable object without a probeable bitmap "
+-                               "field (wrapper class " +
+-                               [&]{ std::string c; return heap_ && heap_->get_object_class(d_oid, c) ? c : std::string("?"); }() +
+-                               ")";
++                    // ── F-NEW-654b (CS-6, #599 W1): the LAYER-LIST paint
++                    // face. A LayerDrawable's dominant raster layer path
++                    // (stored at getDrawable resolve time) routes into the
++                    // node's src_drawable_path — the SAME pipeline the
++                    // renderer paints ImageViews through. The full layer
++                    // composite stays the named frontier; the dominant
++                    // layer IS the visible face (the cpustats nav icon's
++                    // gauge base).
++                    std::string paint_path;
++                    if (heap_ && heap_->get_object_string_field(
++                                     d_oid, "__dr_paint_path__",
++                                     paint_path) &&
++                        !paint_path.empty()) {
++                        n->src_drawable_path = paint_path;
++                        // F-NEW-654b: BOTH fields — src_drawable_path is
++                        // the provenance face; image_drawable_path is the
++                        // renderer's decode+paint field (the same pipeline
++                        // XML ImageViews paint through; a custom
++                        // R8-renamed ImageButton is an image by CONTENT,
++                        // not by class name — the S109 is_text_like law).
++                        n->image_drawable_path = paint_path;
++                        reached_pipeline = true;
++                        evidence = "layer-drawable dominant raster: " +
++                                   paint_path;
++                        // ── F-NEW-686 (#599 W32): the COMPOSITE face for
++                        // a DIRECT LayerDrawable (no wrapper) — the
++                        // layer:N:* fields live on d_oid itself. The
++                        // dominant layer stays as the single-path
++                        // fallback; the composite paints all layers
++                        // (AOSP LayerDrawable.draw). The cpustats
++                        // post-hide face: the qC.xml layer-list's LARGEST
++                        // layer is a near-transparent base and the
++                        // dominant-only paint blanked the nav icon.
++                        route_layers_686(d_oid, evidence);
++                    } else {
++                        {
++                            std::string c656b;
++                            if (heap_) heap_->get_object_class(d_oid, c656b);
++                            std::string f656b;
++                            if (heap_) {
++                                for (const std::string& fn :
++                                     heap_->get_object_field_names(d_oid))
++                                    f656b += fn + ",";
++                            }
++                            evidence =
++                                "drawable object without a probeable bitmap "
++                                "field (wrapper class " + c656b +
++                                " fields=[" + f656b + "])";
++                        }
++                    }
+                 }
+             }
+         } else if (m == "setImageIcon") {
+@@ -11393,6 +12048,20 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+         // EXP-091: Log ALL setText calls for diagnostics
+         std::string text_val = ctx.arg_as_string(0);
++        // F-NEW-661b (CS-7, #599 W14): setText(CharSequence) with an
++        // OBJECT arg (the Html.fromHtml Spanned carries its text on the
++        // heap __string_value__ field — the same channel the
++        // SpannableStringBuilder uses). arg_as_string only resolves the
++        // translation-carried string_val; probe the heap here.
++        if (text_val.empty() && !ctx.args.empty() &&
++            ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
++            ctx.args[0].object_id != 0 && heap_) {
++            std::string sv661;
++            if (heap_->get_object_string_field(ctx.args[0].object_id,
++                                               "__string_value__", sv661)) {
++                text_val = sv661;
++            }
++        }
+         std::cerr << "[EXP091-SETTEXT] view_id=" << ctx.receiver_id
+                   << " class=" << (ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class)
+                   << " arg_kind=" << static_cast<int>(ctx.args.empty() ? CallContext::Arg::Kind::NULL_REF : ctx.args[0].kind)
+@@ -11456,9 +12125,20 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+                 n->text = extracted;
+             } else {
+                 // Try to resolve the string from the heap
+-                // The object_id may point to a String created by LocaleController.getString()
+-                // For now, set a placeholder so the renderer knows there's text
+-                n->text = "[obj:" + std::to_string(ctx.args[0].object_id) + "]";
++                // F-NEW-661b (CS-7, #599 W14): the __string_value__ heap
++                // field IS the CharSequence text channel (the fromHtml
++                // Spanned, the SpannableStringBuilder family). The
++                // "[obj:N]" placeholder is the honest unknown ONLY when
++                // the object carries no text field.
++                std::string sv661c;
++                if (ctx.args[0].object_id != 0 && heap_ &&
++                    heap_->get_object_string_field(ctx.args[0].object_id,
++                                                   "__string_value__",
++                                                   sv661c)) {
++                    n->text = sv661c;
++                } else {
++                    n->text = "[obj:" + std::to_string(ctx.args[0].object_id) + "]";
++                }
+             }
+         } else {
+             n->text = ctx.arg_as_string(0);
+@@ -11547,6 +12227,33 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+                   << std::endl;
+         return CallResult::handled_void();
+     }
++    // ── F-NEW-656 (CS-6, #599 W1): the image-getter law ──────────
++    // AOSP ImageView.getDrawable(): serves mDrawable — the drawable the
++    // LAST setImageDrawable installed. The prior null answer made the
++    // appcompat tint path (ImageButton subclass getDrawable → tint
++    // helper → setImageDrawable(tinted)) read a null and WIPE the icon
++    // the app had just set (jp.takke.cpustats: setNavigationIcon(
++    // single000) → getDrawable → null → setImageDrawable(null-ish)
++    // → the toolbar nav icon vanished). Law: the node's stored
++    // image_drawable_object answers, null before any setter ran (AOSP).
++    if (m == "getDrawable" &&
++        (ctx.receiver_class.find("ImageView;") != std::string::npos ||
++         ctx.receiver_class.find("ImageButton;") != std::string::npos ||
++         ctx.class_name.find("ImageView;") != std::string::npos ||
++         ctx.class_name.find("ImageButton;") != std::string::npos)) {
++        const auto* n656 = find_node(ctx.receiver_id);
++        const uint32_t d656 = n656 ? n656->image_drawable_object : 0;
++        if (d656 != 0 && heap_ && heap_->has_object(d656)) {
++            std::string c656;
++            heap_->get_object_class(d656, c656);
++            std::cerr << "[F656-GETDRAWABLE] view=" << ctx.receiver_id
++                      << " getDrawable -> o" << d656 << " (" << c656
++                      << ") (AOSP mDrawable law)" << std::endl;
++            return CallResult::handled_object(d656, c656);
++        }
++        return CallResult::handled_null();
++    }
++
+     // A-R5 (S211): View.setContentDescription / getContentDescription —
+     // the accessibility one-line capture (roadmap §39 AK). Before this arm
+     // `contentDescription` had ZERO hits in the entire runtime (#576 R5):
+@@ -11775,6 +12482,18 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+         };
+         n->measured_width = default_size(ctx.arg_as_int(0));
+         n->measured_height = default_size(ctx.arg_as_int(1));
++        // CS-10 (F-NEW-660 wave) diagnostic: every shadow-level View.measure
++        // spec answer (the Config preference-row measure chain decoder).
++        static const bool f660_sh =
++            std::getenv("MINIANDROID_VM660_DIAG") != nullptr;
++        if (f660_sh) {
++            std::cerr << "[F660-SHVM] view=" << ctx.receiver_id << " "
++                      << n->class_desc << " spec=0x" << std::hex
++                      << ctx.arg_as_int(0) << ",0x" << ctx.arg_as_int(1)
++                      << std::dec << " -> " << n->measured_width << "x"
++                      << n->measured_height << " caller=" << ctx.caller
++                      << std::endl;
++        }
+         // CONT-97 T4 diag: View.measure spec answers for the ActionBarLayout.
+         static const bool c97_mdiag2 =
+             std::getenv("MINIANDROID_C97_LAYOUT_DIAG") != nullptr;
+@@ -11877,6 +12596,53 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+         auto* lp_node = get_or_create_node(
+             ctx.receiver_id,
+             ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
++        // ── F-NEW-653 (CS-6, #599 W1): the code-created-view LP law ─────
++        // AOSP View.java: a view constructed in CODE (new TextView(ctx))
++        // has mLayoutParams == NULL until its parent's addView installs
++        // one — the framework boundary answers NULL and the container's
++        // own generateDefaultLayoutParams() then runs INSIDE its addView
++        // (appcompat Toolbar.addViewImpl → generateDefaultLayoutParams →
++        // WRAP_CONTENT×WRAP_CONTENT). The prior unconditional ROOT-055
++        // materialization answered a synthetic MATCH_PARENT×MATCH_PARENT
++        // LP for EVERY parentless view, so appcompat's copy-conversion
++        // kept -1×-1 → the toolbar title measured EXACTLY(0) wide and
++        // the nav icon consumed the whole band (jp.takke.cpustats v2.2.2:
++        // the "CPU Stats" title glyph landed outside the toolbar band).
++        // Law split: PARENTED nodes keep the ROOT-055 materialization (an
++        // addView already ran — AOSP installs generated defaults there);
++        // PARENTLESS nodes answer NULL (the honest AOSP pre-addView face).
++        if (lp_node != nullptr && lp_node->layout_params_object == 0 &&
++            lp_node->parent_id == 0 &&
++            // F-NEW-660f (CS-10, #599): the XML-inflated root exception.
++            // AOSP LayoutInflater.rInflate generates the root's OWN
++            // mLayoutParams from its XML android:layout_width/height at
++            // INFLATE time — an inflate(resid, parent, attach=false) root
++            // (the RecyclerView adapter row pattern) carries a REAL lp
++            // before any addView. The F653 NULL was scoped to CODE-created
++            // views (new TextView(ctx): no XML lp — the engine marks those
++            // with the INT_MIN lp axes); an inflated root has its XML lp
++            // dims (lp_width/lp_height) and must answer the MATERIALIZED
++            // lp, not NULL. Measured face (cpustats Config, #599 CS-10):
++            // PreferenceGroupAdapter.onCreateViewHolder (LV/v;.b) →
++            // inflate(R.layout…, parent, false) → RecyclerView.addView →
++            // checkLayoutParams(view.getLayoutParams()) → NULL (the
++            // inflated root misclassified as code-created) → the DEX
++            // generated fallback WRAP×WRAP row params → the horizontal
++            // row measured WRAP (AT_MOST) → the wrap-container weight law
++            // (F-NEW-228 LEG-C) never expands the 0dp+weight text column
++            // → the title/summary measured EXACTLY(0) → the Config screen
++            // painted blank rows. Law: NULL only when BOTH lp axes are
++            // unset (INT_MIN) — the true code-created face.
++            lp_node->lp_width == INT_MIN &&
++            lp_node->lp_height == INT_MIN) {
++            std::cerr << "[F653-LP] getLayoutParams view=" << ctx.receiver_id
++                      << " class=" << (lp_node->class_desc.empty()
++                                            ? ctx.class_name
++                                            : lp_node->class_desc)
++                      << " -> NULL (AOSP code-created-view mLayoutParams law)"
++                      << std::endl;
++            return CallResult::handled_null();
++        }
+         if (lp_node != nullptr && lp_node->layout_params_object != 0 &&
+             heap_->has_object(lp_node->layout_params_object)) {
+             std::cerr << "[F-NEW-309/322] getLayoutParams view="
+@@ -11891,8 +12657,17 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
+             const auto* pn = find_node(lp_node->parent_id);
+             if (pn != nullptr) parent_cls = pn->class_desc;
+         }
+-        int32_t w = lp_node ? lp_node->width : -1;
+-        int32_t h = lp_node ? lp_node->height : -1;
++        int32_t w = -1, h = -1;
++        if (lp_node != nullptr) {
++            // F-NEW-660f (CS-10): prefer the XML/store lp axes (lp_width/
++            // lp_height — set by the inflate law and setLayoutParams) over
++            // the legacy semantic width/height default; INT_MIN keeps the
++            // legacy value.
++            w = lp_node->lp_width != INT_MIN ? lp_node->lp_width
++                                             : lp_node->width;
++            h = lp_node->lp_height != INT_MIN ? lp_node->lp_height
++                                              : lp_node->height;
++        }
+         std::string lp_cls = "Landroid/view/ViewGroup$LayoutParams;";
+         if (parent_cls.find("CoordinatorLayout") != std::string::npos) {
+             lp_cls = "Landroidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams;";

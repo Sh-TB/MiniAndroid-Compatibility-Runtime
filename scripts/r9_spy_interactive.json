@@ -1,0 +1,99 @@
+{
+ "runs": [
+  {
+   "tag": "interact",
+   "rc": 0,
+   "frames": [
+    [
+     "frame_000.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_001.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_002.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_003.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_004.png",
+     "690791ad620a3b15"
+    ],
+    [
+     "frame_005.png",
+     "690791ad620a3b15"
+    ],
+    [
+     "frame_006.png",
+     "151e598d51463e48"
+    ],
+    [
+     "frame_007.png",
+     "151e598d51463e48"
+    ],
+    [
+     "frame_008.png",
+     "151e598d51463e48"
+    ],
+    [
+     "frame_009.png",
+     "151e598d51463e48"
+    ]
+   ],
+   "out": "/tmp/r9_interact"
+  },
+  {
+   "tag": "coldstart",
+   "rc": 0,
+   "frames": [
+    [
+     "frame_000.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_001.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_002.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_003.png",
+     "72863372b24495f6"
+    ],
+    [
+     "frame_004.png",
+     "72863372b24495f6"
+    ]
+   ],
+   "out": "/tmp/r9_coldstart"
+  }
+ ],
+ "pins": {
+  "data": "72863372b24495f6",
+  "menu": "690791ad620a3b15",
+  "reset": "151e598d51463e48",
+  "cold_offsets": "68a03ccc3f63624e"
+ },
+ "hits": {
+  "data": "frame_000.png",
+  "menu": "frame_004.png",
+  "reset": "frame_006.png"
+ },
+ "receipts": {
+  "menu_prepare": true,
+  "panel_open": true,
+  "tap_dispatch": true,
+  "menu_item": true,
+  "save_offsets": true,
+  "persist": true,
+  "cold_deterministic": true
+ },
+ "verdict": "R9_SPY_INTERACTIVE_PASS"
+}

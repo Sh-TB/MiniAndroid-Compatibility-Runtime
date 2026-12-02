@@ -1,0 +1,41 @@
+== SPY WALL — PASS 1 ==
+  [baseline] rc=0 frames=5
+    [PASS] data face 72863372b24495f6 (from f003) got=72863372b24495f6
+  [menu] rc=0 frames=6
+    [PASS] menu face w/ icons 690791ad620a3b15 (from f004) got=690791ad620a3b15
+  [refresh] rc=0 frames=6
+    [PASS] menu open 690791ad620a3b15 (from f003) got=690791ad620a3b15
+    [PASS] data face stable (Refresh) 72863372b24495f6 (from f005) got=72863372b24495f6
+  [reset] rc=0 frames=6
+    [PASS] reset face 151e598d51463e48 (from f005) got=151e598d51463e48
+  [restore] rc=0 frames=6
+    [PASS] restore returns to data face 72863372b24495f6 (from f005) got=72863372b24495f6
+  [rotate] rc=0 frames=5
+    [PASS] landscape face 51a52480bd5bce16 (from f003) got=51a52480bd5bce16
+== SPY WALL — PASS 2 ==
+  [baseline] rc=0 frames=5
+    [PASS] data face 72863372b24495f6 (from f003) got=72863372b24495f6
+  [menu] rc=0 frames=6
+    [PASS] menu face w/ icons 690791ad620a3b15 (from f004) got=690791ad620a3b15
+  [refresh] rc=0 frames=6
+    [PASS] menu open 690791ad620a3b15 (from f003) got=690791ad620a3b15
+    [PASS] data face stable (Refresh) 72863372b24495f6 (from f005) got=72863372b24495f6
+  [reset] rc=0 frames=6
+    [PASS] reset face 151e598d51463e48 (from f005) got=151e598d51463e48
+  [restore] rc=0 frames=6
+    [PASS] restore returns to data face 72863372b24495f6 (from f005) got=72863372b24495f6
+  [rotate] rc=0 frames=5
+    [PASS] landscape face 51a52480bd5bce16 (from f003) got=51a52480bd5bce16
+  [prefs] files=[] has_offsets=False
+== cpustats anchors on the spy binary ==
+  [cs_main] rc=0 frames=4
+    [PASS] min face 65ebe061d70cb0d3
+    [PASS] anchor 59c1c1c6fcd684e0
+  [cs_menu] rc=0 frames=6
+    [PASS] appcompat menu e65ccba86da79f3f
+  [cs_toggle] rc=0 frames=8
+    [PASS] toggle flipped 7ee8a1f0c63cfbb4
+R8_SPY_WALL_PASS
+== persistence round-trip (2-run test, fresh store /tmp/spy_pstore) ==
+  reset journey rc=0 → cold-start baseline re-render: 68a03ccc3f63624e ×5 frames DETERMINISTIC (the offsets-loaded post-reset face — NOT the accumulated 72863372) → the reset offsets SURVIVED the process end through the app's own loadOffsets bytecode
+  note: binary hash c36cb5a13b5ba26a (fresh build path; faces are the proof, per RECOVERY-17 doctrine)

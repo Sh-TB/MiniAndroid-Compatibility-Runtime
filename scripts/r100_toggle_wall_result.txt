@@ -1,0 +1,20 @@
+== binary: 44f2b2a205c87bda
+== prewalk audit (before any tap):
+  rc=0 f724=0 measured1080x0=0
+sed: can't read /tmp/ma_store_r100/data/data/jp.takke.cpustats/shared_prefs/jp.takke.cpustats_preferences.xml: No such file or directory
+== toggle iter 1: start=ABSENT want_end=false
+  rc=0 tgt_settings=[] tgt_switch=[DOWN (940,299) target=3394] claims=2
+  faces: f000=65ebe061d70cb0d3 last=7ee8a1f0c63cfbb4
+  pref after tap: ABSENT
+  restart rc=0 face=84bc01df002e6f6c (persisted render)
+== toggle iter 2: start=ABSENT want_end=true
+  rc=0 tgt_settings=[] tgt_switch=[DOWN (940,299) target=3394] claims=2
+  faces: f000=65ebe061d70cb0d3 last=7ee8a1f0c63cfbb4
+  pref after tap: ABSENT
+  restart rc=0 face=84bc01df002e6f6c (persisted render)
+== toggle iter 3: start=ABSENT want_end=false
+  rc=0 tgt_settings=[] tgt_switch=[DOWN (940,299) target=3394] claims=2
+  faces: f000=65ebe061d70cb0d3 last=7ee8a1f0c63cfbb4
+  pref after tap: ABSENT
+  restart rc=0 face=84bc01df002e6f6c (persisted render)
+== wall complete

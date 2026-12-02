@@ -111,6 +111,22 @@ private:
 //
 // The main_thread_id_ is allocated lazily on first init() call.
 // ─────────────────────────────────────────────────────────────────────────
+// F-NEW-689 drained-worker identity mirror (android_shadows.cpp defines
+// the storage; the ThreadShadow setter is the single writer).
+extern std::atomic<uint32_t> g_f689_active_drained;
+
+// F-NEW-642 half-2 (#599): the SystemClock.sleep park channel. AOSP:
+// SystemClock.sleep(ms) is "equivalent to Thread.sleep(ms, 0) but without
+// interrupt handling" — the SAME scheduler semantics. Inside a drained
+// worker body the sleep must PARK the body (record wake = now + ms and
+// yield to the scheduler boundary), exactly like the F-150 Thread.sleep
+// law — otherwise a resident polling loop (while(active){ execTask();
+// SystemClock.sleep(interval); }) spins INLINE forever and starves the
+// main-thread queue (the CPU Stats onCreate/bind starvation, measured).
+// The RuntimeShadow arm writes (wake_ms, or INT64_MIN = no park); the
+// interpreter loop + the drained-body executor consume and clear.
+extern std::atomic<int64_t> g_f642_sc_park_wake;
+
 class ThreadShadow : public Shadow {
 public:
     static constexpr uint32_t MAIN_THREAD_TID = 1;
@@ -159,7 +175,12 @@ public:
     // returned, the app's own game-thread handoff re-posted loadMap
     // forever and the message queue never drained). The engine sets this
     // for the duration of a drained body (save/restore, nested-safe).
-    void set_active_drained_thread(uint32_t oid) { active_drained_thread_ = oid; }
+    void set_active_drained_thread(uint32_t oid) {
+        active_drained_thread_ = oid;
+        // F-NEW-689 mirror: the LooperShadow myLooper arm reads the same
+        // drained identity (single writer — this setter; TU-local atomic).
+        g_f689_active_drained.store(oid, std::memory_order_relaxed);
+    }
     uint32_t current_thread_id() const {
         return active_drained_thread_ != 0 ? active_drained_thread_ : main_thread_id_;
     }
@@ -2170,6 +2191,19 @@ public:
         bool bg_code_layers_valid = false;
         std::string onClick_handler;     // android:onClick method name (real DEX callback)
         int layout_weight = 0;           // LinearLayout weight
+        // ── LAYOUT-GEOMETRY-002 (#713): the TableLayout column law inputs
+        // (AOSP TableRow.java:95-99 + TableLayout.java Passes). XML seeded
+        // by the inflater (layout_span / layout_column / stretchColumns /
+        // shrinkColumns / collapseColumns), code seeded by TableRow
+        // .LayoutParams(int column[, int span]) + TableLayout
+        // .setColumnStretchable/setColumnShrinkable. Consumed by the
+        // renderer's layout_children_table column law.
+        int layout_span = 1;             // TableRow cell span (>= 1)
+        int layout_column = -1;          // TableRow cell column (-1 = flow)
+        bool tl_stretch_all = false;     // stretchColumns="*"
+        std::vector<int> tl_stretch;     // stretchColumns spec (column ids)
+        std::vector<int> tl_shrink;      // shrinkColumns spec
+        std::vector<int> tl_collapse;    // collapseColumns spec
         // G04 §9: container weightSum (raw XML value; valid flag distinguishes
         // "declared 0" from "not declared" — AOSP mWeightSum law).
         float weight_sum = 0.0f;
@@ -2617,7 +2651,8 @@ public:
     // View.setLayoutParams → requestLayout → performTraversals re-measure).
     void set_layout_params(uint32_t view_id, int w, int h, int gravity,
                            int ml, int mt, int mr, int mb,
-                           float weight = 0.0f) {
+                           float weight = 0.0f,
+                           int span = 1, int column = -1) {
         auto* n = get_or_create_node(view_id, "");
         if (n == nullptr) return;
         n->lp_width = w;
@@ -2635,6 +2670,11 @@ public:
         // 0.001, ratio-preserving but rounding-lossy) and 0.5 → 0 (the
         // weighted branch never fired at all). Normalize at the writer.
         n->layout_weight = (int)std::lround(weight * 1000.0f);
+        // LAYOUT-GEOMETRY-002 (#713): TableRow.LayoutParams column
+        // association (AOSP TableRow.java:95-99) — span >= 1, column -1 =
+        // UNDEFINED (flow after the previous cell).
+        n->layout_span = std::max(1, span);
+        n->layout_column = column;
         layout_dirty = true;
     }
 

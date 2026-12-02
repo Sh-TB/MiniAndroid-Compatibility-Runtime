@@ -1,0 +1,596 @@
+diff --git a/miniandroid/src/dex/dalvik_engine_impl.h b/miniandroid/src/dex/dalvik_engine_impl.h
+index 86cc984d..d2e7f6e5 100644
+--- a/miniandroid/src/dex/dalvik_engine_impl.h
++++ b/miniandroid/src/dex/dalvik_engine_impl.h
+@@ -2403,6 +2491,16 @@ public:
+     // not the first/newest one. This is the app's own navigation signal.
+     uint32_t last_set_params_view_ = 0;
+ 
++    // ── F-NEW-741 (W38, #599): the RV adapter registration side map ──
++    // adapter object id -> the RecyclerView ViewNode's view id. The
++    // androidx RecyclerView's setAdapter runs as REAL DEX; the
++    // interpreter's invoke-virtual ENTRY sees it (the S109-SFS probe
++    // pattern) and records the binding here, so the later getItemCount
++    // return capture (same handler, post-recursive-invoke) can store the
++    // live count on the RV node (ViewNode::rv_adapter_count). Cleared
++    // never (per-process single app run; ids are per-run).
++    std::unordered_map<uint32_t, uint32_t> f741_adapter_to_rv_;
++
+ public:
+     uint32_t last_set_params_view() const { return last_set_params_view_; }
+ private:
+diff --git a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+index 19b162fb..3259d3d7 100644
+--- a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
++++ b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+@@ -560,6 +560,50 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
+                           "." + method_name_from_dex;
+     }
+     
++    // ── F-NEW-741 (W38, #599): the RV adapter registration. The androidx
++    // RecyclerView's setAdapter runs as REAL DEX (the recursive invoke
++    // below executes its body — no bridge arm sees it); this ENTRY hook
++    // (the S109-SFS probe pattern) records the adapter binding so the
++    // getItemCount return capture further down can keep the RV node's
++    // rv_adapter_count live. That count is the ONE-LIVE-GENERATION
++    // ceiling: AOSP LinearLayoutManager attaches at most one child per
++    // adapter position, so children past the count are the stale
++    // re-dispatch generation (the W38 two-copy config face root cause)
++    // — contained at composition and at the input claim.
++    if (method_name_from_dex == "setAdapter" && args.size() >= 2 &&
++        args[0].type == DalvikType::OBJECT_REF &&
++        args[0].object_id != 0 &&
++        args[1].type == DalvikType::OBJECT_REF &&
++        args[1].object_id != 0) {
++        const std::string& f741_cls =
++            (runtime_type != "<unknown>" && !runtime_type.empty())
++                ? runtime_type
++                : declaring_class;
++        if (f741_cls.find("recyclerview/widget/RecyclerView") !=
++                std::string::npos &&
++            shadow_registry_ != nullptr) {
++            auto* f741_vs =
++                shadow_registry_->find_as<framework::ViewShadow>();
++            if (f741_vs != nullptr) {
++                auto* f741_n =
++                    f741_vs->get_or_create_node(args[0].object_id, f741_cls);
++                if (f741_n != nullptr) {
++                    f741_n->adapter_id = args[1].object_id;
++                    if (!args[1].class_desc.empty())
++                        f741_n->adapter_class = args[1].class_desc;
++                    f741_n->rv_adapter_count = -1;  // until first capture
++                    f741_n->rv_pos_runs.clear();
++                    f741_adapter_to_rv_[args[1].object_id] =
++                        args[0].object_id;
++                    std::cerr << "[F741-REG] rv=" << args[0].object_id
++                              << " adapter=" << args[1].object_id
++                              << " (" << args[1].class_desc << ")"
++                              << std::endl;
++                }
++            }
++        }
++    }
++
+     // S109 forensics: trace setFragmentStack dispatch end-to-end.
+     if (method_name_from_dex == "setFragmentStack") {
+         static thread_local uint64_t sfs_n = 0;
+@@ -734,6 +778,112 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
+             std::cerr << std::endl;
+         }
+     }
++    // ── F-NEW-741 (W38, #599): the RV adapter COUNT capture. The adapter's
++    // getItemCount also runs as REAL DEX (the recursive invoke above ran
++    // its body — return_val holds the app's own answer). A registered
++    // adapter's count becomes the RV node's rv_adapter_count — the
++    // ONE-LIVE-GENERATION ceiling the composition and claim walks enforce.
++    // getItemCount re-runs every layout pass (the state reset), so the
++    // count stays live across adapter data changes.
++    // DIAG (env MINIANDROID_F741_TRACE, bounded, read-only): R8 renames
++    // getItemCount in minimized builds (cpustats: adapter LV/v;, zero
++    // "getItemCount" strings in the whole run) — this trace prints every
++    // registered-adapter call's name/caller/return so the rename-proof
++    // capture arm can be grounded in evidence, not assumption.
++    static thread_local const bool f741_diag =
++        std::getenv("MINIANDROID_F741_TRACE") != nullptr;
++    static thread_local uint64_t f741_diag_n = 0;
++    if (f741_diag && !args.empty() &&
++        args[0].type == DalvikType::OBJECT_REF &&
++        f741_adapter_to_rv_.find(args[0].object_id) !=
++            f741_adapter_to_rv_.end() &&
++        f741_diag_n < 2000) {
++        ++f741_diag_n;
++        std::string f741_args;
++        for (size_t ai = 0; ai < args.size() && ai < 4; ++ai) {
++            f741_args += " a" + std::to_string(ai) + "=";
++            if (args[ai].type == DalvikType::INT32)
++                f741_args += std::to_string(args[ai].int_val);
++            else if (args[ai].type == DalvikType::OBJECT_REF)
++                f741_args += "o" + std::to_string(args[ai].object_id);
++            else
++                f741_args += "t" + std::to_string(
++                                  static_cast<int>(args[ai].type));
++        }
++        std::cerr << "[F741-DIAG] adapter=" << args[0].object_id
++                  << " method=" << method_name_from_dex
++                  << f741_args
++                  << " caller=" << current_class_ << "." << current_method_
++                  << " ret_type=" << static_cast<int>(return_val.type)
++                  << " ret_int=" << return_val.int_val << std::endl;
++    }
++    if (recursively_invoked && !args.empty() &&
++        args[0].type == DalvikType::OBJECT_REF &&
++        args[0].object_id != 0) {
++        const auto f741_it = f741_adapter_to_rv_.find(args[0].object_id);
++        if (f741_it != f741_adapter_to_rv_.end()) {
++            auto* f741_vs =
++                shadow_registry_->find_as<framework::ViewShadow>();
++            if (f741_vs != nullptr) {
++                auto* f741_n = f741_vs->find_node(f741_it->second);
++                if (f741_n != nullptr) {
++                    // Arm 1 — the direct count: getItemCount() (unrenamed
++                    // builds), argc==1, INT32 return.
++                    if (method_name_from_dex == "getItemCount" &&
++                        args.size() == 1 &&
++                        (return_val.type == DalvikType::INT32 ||
++                         return_val.type == DalvikType::BOOLEAN) &&
++                        (int)return_val.int_val > f741_n->rv_adapter_count) {
++                        f741_n->rv_adapter_count = (int)return_val.int_val;
++                        std::cerr << "[F741-COUNT] rv=" << f741_it->second
++                                  << " adapter=" << args[0].object_id
++                                  << " itemCount=" << return_val.int_val
++                                  << std::endl;
++                    }
++                    // Arm 2 — the rename-proof POSITION ceiling. R8 renames
++                    // the whole adapter family in minimized builds (cpustats
++                    // evidence: getItemCount NEVER crosses this handler —
++                    // zero argc==1 INT32 calls on the adapter in the full
++                    // 2000-call census; the per-position family a(pos)=
++                    // getItemViewType, b(holder,pos)= onBindViewHolder DOES
++                    // cross, ~24x per position per run). The fill queries
++                    // positions SEQUENTIALLY 0,1,...,N-1 (never types: the
++                    // type-valued e(pos) stream is not 0-rooted — the
++                    // run-tracker rejects it). The longest 0-rooted run is
++                    // the adapter count; monotone (a shrunken data set
++                    // keeps the stale higher estimate: containment OFF,
++                    // the safe prior behavior).
++                    const DalvikValue& f741_last = args.back();
++                    if (args.size() >= 2 &&
++                        f741_last.type == DalvikType::INT32 &&
++                        f741_last.int_val >= 0 && f741_last.int_val < 4096) {
++                        const int f741_arg = (int)f741_last.int_val;
++                        int& f741_run =
++                            f741_n->rv_pos_runs[method_name_from_dex];
++                        if (f741_arg == f741_run)
++                            ++f741_run;
++                        else if (f741_arg == f741_run - 1)
++                            ;  // duplicate query of the same position
++                        else if (f741_arg == 0 && f741_run != 1)
++                            f741_run = 1;  // a new fill cycle
++                        else if (f741_arg != 0)
++                            f741_run = 0;  // not a position stream
++                        if (f741_run > f741_n->rv_adapter_count) {
++                            f741_n->rv_adapter_count = f741_run;
++                            std::cerr
++                                << "[F741-POS] rv=" << f741_it->second
++                                << " adapter=" << args[0].object_id
++                                << " method=" << method_name_from_dex
++                                << " pos=" << f741_arg
++                                << " -> run " << f741_run
++                                << std::endl;
++                        }
++                    }
++                }
++            }
++        }
++    }
++
+     if (!recursively_invoked && config_.enable_api_bridge) {
+         // Use declaring_class (the static type from method_ids[]) if
+         // runtime_type is unknown — this lets us route framework calls like
+diff --git a/miniandroid/src/framework/android_shadows.h b/miniandroid/src/framework/android_shadows.h
+index fb870118..05646114 100755
+--- a/miniandroid/src/framework/android_shadows.h
++++ b/miniandroid/src/framework/android_shadows.h
+@@ -1906,6 +2086,32 @@ public:
+         // reads the same identity.
+         uint32_t adapter_id = 0;                   // ListAdapter / SpinnerAdapter
+         std::string adapter_class;
++        // ── F-NEW-741 (W38, #599): the RV ONE-LIVE-GENERATION ceiling ──
++        // The androidx RecyclerView runs as REAL DEX (its setAdapter never
++        // crosses a bridge arm); the interpreter's invoke-virtual entry
++        // hook registers the adapter identity (adapter_id above) and the
++        // getItemCount return capture keeps this count live. AOSP
++        // LinearLayoutManager contract: every attached child corresponds
++        // to exactly ONE adapter position — the child count NEVER exceeds
++        // getItemCount(). W38 forensics (diag5): one layout pass ran TWO
++        // complete fills (the second re-dispatch computed a fresh anchor
++        // against the post-detach EMPTY tree and appended a whole second
++        // generation with no intervening detach — 16 children for 8
++        // preferences, the two-copy config face). Containment law:
++        // children at array positions >= the count are the stale
++        // re-dispatch generation — never composed, never claimed.
++        // -1 = no registration (containment OFF — the render-neutral
++        // default for every non-RV container and unregistered RV).
++        int rv_adapter_count = -1;
++        // F-NEW-741 Arm 2 transient: PER-METHOD sequential-position run
++        // counters (the fill queries positions 0,1,...,N-1 in order through
++        // the per-position family — getItemViewType/onBindViewHolder/
++        // getItemId — while OTHER adapter methods carry non-position ints
++        // (cpustats: onCreateViewHolder carries the view-type stream
++        // 8,9,10,... which is NOT 0-rooted and must never pollute the
++        // position runs). The longest 0-rooted run across the position
++        // methods = the adapter count.
++        std::unordered_map<std::string, int> rv_pos_runs;
+         // ── F-NEW-650 (S235-1, #588 Games-g1 lane): AOSP ListView(Context,
+         // AttributeSet) android:entries ctor law — the widget builds its
+         // adapter INSIDE the constructor (no app setAdapter exists). The
+diff --git a/miniandroid/src/runtime/execution_engine.cpp b/miniandroid/src/runtime/execution_engine.cpp
+index 6d476af5..fd1ee305 100755
+--- a/miniandroid/src/runtime/execution_engine.cpp
++++ b/miniandroid/src/runtime/execution_engine.cpp
+@@ -5907,10 +7106,345 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
+                             //   * FrameLayout/other: overlap, gravity centers
+                             bool children_pushed = false;
+                             if (use_measured) {
++                                // F-NEW-668 (CS-11): the RecyclerView parent
++                                // test — its children (LayoutManager rows)
++                                // carry PARENT-RELATIVE frames.
++                                const bool f668_parent_is_rv =
++                                    dalvik_engine_.is_subclass_of(
++                                        node->class_desc,
++                                        "Landroidx/recyclerview/widget/"
++                                        "RecyclerView;");
++                                // F-NEW-671e: the row-stack cursor
++                                // (see the arm below).
++                                int f668_cursor = 0;
++                                // ── F-NEW-660g (CS-10, #599): the never-laid
++                                // children gate. AOSP View.layout(l,t,r,b) →
++                                // onLayout: a container the DEX positions
++                                // (RecyclerView layoutChunk → child.layout)
++                                // ALSO runs its OWN child layout — a
++                                // framework LinearLayout positions its
++                                // children inside the new frame. The old
++                                // push read cn->measured_left/top verbatim:
++                                // when the DEX laid the ROW but nothing ever
++                                // laid the row's children (no layout bridge
++                                // dispatch for the framework container),
++                                // every child pushed at stale (0,0) — all
++                                // preference texts painted stacked at the
++                                // window origin (the cpustats Config
++                                // "garbled overlapping title" face). Law:
++                                // when NO visible child carries a layout,
++                                // the canonical EXP095 two-phase law owns
++                                // this node's children (position by the
++                                // measured sizes, AOSP onLayout semantics).
++                                bool f660g_any_laid = false;
++                                bool f660g_any_visible = false;
++                                for (uint32_t cid : node->children) {
++                                    const auto* cn = view_shadow->find_node(cid);
++                                    if (!cn || cn->visibility == 8 ||
++                                        cn->visibility == 4) continue;
++                                    f660g_any_visible = true;
++                                    if (cn->laid_out) { f660g_any_laid = true; break; }
++                                }
++                                if (!f660g_any_visible || f660g_any_laid) {
+                                 // UNIFIED_007: geometry from real measure/layout —
+                                 // children pop in forward order.
+                                 std::vector<RenderTask> m_tasks;
++                                // ── F-NEW-671 (CS-13, #599 W18): the
++                                // RV-CHILD subtree ORIGIN law ──────────────
++                                // A container that is itself a RecyclerView
++                                // child (the adapter-row family) has its
++                                // subtree positioned by the CANONICAL AOSP
++                                // onLayout law, not by the stored frames:
++                                // the DEX recycler only ever lays the ROW
++                                // (RV layoutChunk → child.layout) — the
++                                // row's OWN children were never laid by any
++                                // pass, and their stored measured_left/top
++                                // are stale recycled absolutes (the CS-13
++                                // measured face: the preference rows' text
++                                // column at parent-relative x=0 — flush to
++                                // the screen edge, the 16dip
++                                // listPreferredItemPaddingLeft NEVER
++                                // applied — and the column tops ~294px
++                                // below the row band, the 197px dead gap
++                                // under the toolbar). LinearLayout.onLayout
++                                // (horizontal): the cursor starts at
++                                // mPaddingLeft; each child places at cursor
++                                // + leftMargin and the cursor advances by
++                                // margins + measured width; the cross axis
++                                // honors center_vertical gravity.
++                                // LinearLayout.onLayout (vertical): the y
++                                // cursor starts at mPaddingTop; x at
++                                // mPaddingLeft + leftMargin. Measured SIZES
++                                // stay authoritative (the F663 weight law
++                                // already distributed them).
++                                const bool f671_row_container =
++                                    node->parent_id != 0 && [&] {
++                                        // the adapter-row family: a child of
++                                        // a RecyclerView, or a child of one
++                                        // (the widget_frame under the row —
++                                        // AOSP recycler layouts never lay the
++                                        // row's OWN subtree; two levels of
++                                        // containers need the canonical law).
++                                        // Non-LinearLayout containers (the
++                                        // text column RelativeLayout) keep
++                                        // their working cached-edge frames —
++                                        // the law only re-derives the
++                                        // LinearLayout onLayout family.
++                                        if (!dalvik_engine_.is_subclass_of(
++                                                node->class_desc,
++                                                "Landroid/widget/"
++                                                "LinearLayout;"))
++                                            return false;
++                                        const auto* p671 =
++                                            view_shadow->find_node(
++                                                node->parent_id);
++                                        if (p671 == nullptr) return false;
++                                        if (dalvik_engine_.is_subclass_of(
++                                                p671->class_desc,
++                                                "Landroidx/recyclerview/"
++                                                "widget/"
++                                                "RecyclerView;"))
++                                            return true;
++                                        if (p671->parent_id != 0) {
++                                            const auto* gp671 =
++                                                view_shadow->find_node(
++                                                    p671->parent_id);
++                                            return gp671 != nullptr &&
++                                                   dalvik_engine_
++                                                       .is_subclass_of(
++                                                           gp671->class_desc,
++                                                           "Landroidx/"
++                                                           "recyclerview/"
++                                                           "widget/"
++                                                           "RecyclerView;");
++                                        }
++                                        return false;
++                                    }();
++                                const bool f671_horizontal =
++                                    node->orientation != 1;
++                                // F671 pass A: effective child sizes (the
++                                // CompoundButton cell floor + the wrap-
++                                // content widget frame semantics), pass B:
++                                // the weight distribution (the F663 law's
++                                // share arithmetic, inline for the measured
++                                // push), pass C: the origin cursor.
++                                std::vector<int> f671_ew, f671_eh;
++                                if (f671_row_container) {
++                                    f671_ew.assign(node->children.size(), -1);
++                                    f671_eh.assign(node->children.size(), -1);
++                                    size_t f671_i = 0;
++                                    for (uint32_t cid : node->children) {
++                                        const auto* cn =
++                                            view_shadow->find_node(cid);
++                                        int ew = cn ? cn->measured_width : 0;
++                                        int eh = cn ? cn->measured_height : 0;
++                                        if (cn && !cn->text.empty()) {
++                                            // leave as measured
++                                        }
++                                        if (cn && cn->text.empty()) {
++                                            const int f672_cell =
++                                                (int)std::lround(
++                                                    32.0f * config.density);
++                                            const bool f672_btn =
++                                                cn->class_desc ==
++                                                    "Landroid/widget/CheckBox;" ||
++                                                cn->class_desc ==
++                                                    "Landroid/widget/RadioButton;" ||
++                                                cn->class_desc ==
++                                                    "Landroid/widget/Switch;" ||
++                                                cn->class_desc ==
++                                                    "Landroid/widget/SwitchCompat;" ||
++                                                cn->class_desc ==
++                                                    "Landroidx/appcompat/widget/"
++                                                    "SwitchCompat;";
++                                            if (f672_btn) {
++                                                // ── F-NEW-672: the material
++                                                // 32dp cell floor.
++                                                if (ew < f672_cell) ew = f672_cell;
++                                                if (eh < f672_cell) eh = f672_cell;
++                                            }
++                                            // wrap_content vertical container
++                                            // whose only visible children are
++                                            // the button family: width = own
++                                            // padding + the widest cell (the
++                                            // androidx preference widget_frame
++                                            // shape).
++                                            if (!f672_btn && ew >= 0 &&
++                                                dalvik_engine_.is_subclass_of(
++                                                    cn->class_desc,
++                                                    "Landroid/widget/"
++                                                    "LinearLayout;") &&
++                                                cn->orientation == 1 &&
++                                                cn->lp_width == -2) {
++                                                int wrap_w =
++                                                    cn->padding_left +
++                                                    cn->padding_right;
++                                                bool only_buttons = true;
++                                                for (uint32_t gc :
++                                                     cn->children) {
++                                                    const auto* gn =
++                                                        view_shadow->find_node(
++                                                            gc);
++                                                    if (!gn ||
++                                                        gn->visibility == 8 ||
++                                                        gn->visibility == 4)
++                                                        continue;
++                                                    const int gcell =
++                                                        (int)std::lround(
++                                                            32.0f *
++                                                            config.density);
++                                                    const bool gbtn =
++                                                        gn->class_desc ==
++                                                            "Landroid/widget/CheckBox;" ||
++                                                        gn->class_desc ==
++                                                            "Landroid/widget/RadioButton;" ||
++                                                        gn->class_desc ==
++                                                            "Landroid/widget/Switch;" ||
++                                                        gn->class_desc ==
++                                                            "Landroid/widget/SwitchCompat;" ||
++                                                        gn->class_desc ==
++                                                            "Landroidx/appcompat/widget/"
++                                                            "SwitchCompat;";
++                                                    if (!gbtn ||
++                                                        !gn->text.empty()) {
++                                                        only_buttons = false;
++                                                        break;
++                                                    }
++                                                    if (gn->measured_width >
++                                                        gcell)
++                                                        wrap_w +=
++                                                            gn->measured_width;
++                                                    else
++                                                        wrap_w += gcell;
++                                                }
++                                                if (only_buttons &&
++                                                    !cn->children.empty() &&
++                                                    ew < wrap_w)
++                                                    ew = wrap_w;
++                                            }
++                                        }
++                                        if (f671_i < f671_ew.size()) {
++                                            f671_ew[f671_i] = ew;
++                                            f671_eh[f671_i] = eh;
++                                        }
++                                        ++f671_i;
++                                    }
++                                    // pass B: the weight share (F663 inline).
++                                    if (f671_horizontal) {
++                                        int f671_used = node->padding_left +
++                                                        node->padding_right;
++                                        int64_t f671_tw = 0;
++                                        int f671_nw = 0;
++                                        size_t f671_j = 0;
++                                        for (uint32_t cid : node->children) {
++                                            const auto* cn =
++                                                view_shadow->find_node(cid);
++                                            if (cn) {
++                                                if (cn->visibility == 8 ||
++                                                    cn->visibility == 4) {
++                                                    ++f671_j;
++                                                    continue;
++                                                }
++                                                const int ew =
++                                                    f671_j < f671_ew.size()
++                                                        ? f671_ew[f671_j]
++                                                        : cn->measured_width;
++                                                if (cn->lp_width == 0 &&
++                                                    cn->layout_weight > 0) {
++                                                    f671_tw +=
++                                                        cn->layout_weight;
++                                                    ++f671_nw;
++                                                    f671_used +=
++                                                        cn->lp_margin_left +
++                                                        cn->lp_margin_right;
++                                                } else {
++                                                    f671_used +=
++                                                        cn->lp_margin_left +
++                                                        ew +
++                                                        cn->lp_margin_right;
++                                                }
++                                            }
++                                            ++f671_j;
++                                        }
++                                        if (f671_nw > 0 && f671_tw > 0) {
++                                            const int f671_avail =
++                                                std::max(0, w - f671_used);
++                                            int f671_given = 0;
++                                            int f671_wi = 0;
++                                            size_t f671_k = 0;
++                                            for (uint32_t cid :
++                                                 node->children) {
++                                                const auto* cn =
++                                                    view_shadow->find_node(
++                                                        cid);
++                                                if (cn) {
++                                                    if (cn->visibility == 8 ||
++                                                        cn->visibility == 4) {
++                                                        ++f671_k;
++                                                        continue;
++                                                    }
++                                                    if (cn->lp_width == 0 &&
++                                                        cn->layout_weight >
++                                                            0) {
++                                                        ++f671_wi;
++                                                        int share =
++                                                            (int)((int64_t)
++                                                                      f671_avail *
++                                                                      cn->layout_weight /
++                                                                      f671_tw);
++                                                        if (f671_wi ==
++                                                            f671_nw)
++                                                            share =
++                                                                f671_avail -
++                                                                f671_given;
++                                                        f671_given += share;
++                                                        if (f671_k <
++                                                            f671_ew.size())
++                                                            f671_ew[f671_k] =
++                                                                share;
++                                                    }
++                                                }
++                                                ++f671_k;
++                                            }
++                                        }
++                                    }
++                                }
++                                int f671_cursor_x = node->padding_left;
++                                int f671_cursor_y = node->padding_top;
++                                size_t f671_idx = 0;
++                                // ── F-NEW-741 (W38, #599): the RV
++                                // ONE-LIVE-GENERATION ceiling (measured
++                                // arm). The children array can hold a
++                                // stale re-dispatch generation past the
++                                // adapter's item count (the W38 two-copy
++                                // face: 16 children for 8 preferences —
++                                // one pass ran two fills with a single
++                                // detach). AOSP LinearLayoutManager
++                                // attaches at most one child per adapter
++                                // position: children at array positions
++                                // >= getItemCount() are contained — never
++                                // composed. -1 = unregistered (no
++                                // containment, the prior behavior).
++                                size_t f741_cap = node->children.size();
++                                if (node->rv_adapter_count >= 0 &&
++                                    (size_t)node->rv_adapter_count <
++                                        f741_cap) {
++                                    f741_cap =
++                                        (size_t)node->rv_adapter_count;
++                                    std::cerr
++                                        << "[F741-CONTAIN] rv="
++                                        << task.view_id << " children="
++                                        << node->children.size()
++                                        << " > adapter itemCount "
++                                        << node->rv_adapter_count
++                                        << " — composing the first "
++                                        << f741_cap
++                                        << " (one live generation)"
++                                        << std::endl;
++                                }
++                                size_t f741_pos = 0;
+                                 for (uint32_t cid : node->children) {
++                                    if (f741_pos++ >= f741_cap) continue;
+                                     const auto* cn = view_shadow->find_node(cid);
+                                     // S86 §F-NEW-168 (AOSP draw-subtree law):
+                                     // View.draw(Canvas, ViewGroup, long) gates
+@@ -6008,7 +7811,19 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
+                             };
+                             std::vector<ChildBox> boxes;
+                             boxes.reserve(node->children.size());
++                            // ── F-NEW-741 (W38, #599): the RV
++                            // ONE-LIVE-GENERATION ceiling (heuristic
++                            // fallback arm — the F671e measured-arm twin;
++                            // see the composition-site law text).
++                            size_t f741b_cap = node->children.size();
++                            if (node->rv_adapter_count >= 0 &&
++                                (size_t)node->rv_adapter_count <
++                                    f741b_cap)
++                                f741b_cap =
++                                    (size_t)node->rv_adapter_count;
++                            size_t f741b_pos = 0;
+                             for (uint32_t child_id : node->children) {
++                                if (f741b_pos++ >= f741b_cap) continue;
+                                 const auto* cnode = view_shadow->find_node(child_id);
+                                 if (!cnode) continue;
+                                 // S67 A4 parity: GONE children render nothing in

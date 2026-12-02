@@ -1,0 +1,164 @@
+{
+ "app.varlorg.unote_30": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "framesets": 6
+ },
+ "bouncy": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "framesets": 6
+ },
+ "com.darkempire78.opencalculator_53": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "framesets": 6
+ },
+ "com.dozingcatsoftware.bouncy_43": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "framesets": 6
+ },
+ "com.emmanuelmess.tictactoe_3": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "com.github.muellerma.stopwatch_6": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "com.traffar.gomoku_4": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "de.duenndns.gmdice_8": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "framesets": 6
+ },
+ "de.saschahlusiak.freebloks_184": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "dooz_23_toplevel": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "dubrowgn.microtimer_8": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "framesets": 6
+ },
+ "fishrings_v1.23_vc6": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "io.github.yamin8000.dooz_23": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "opmt_v0.1.2_vc1": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "framesets": 6
+ },
+ "org.kirkezz.rttt_3": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "org.secuso.privacyfriendlymemory_100": {
+  "verdict": "DIVERGENT",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "stack.tower3d_1": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ },
+ "tripeaks_v1.2.1_vc4": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "framesets": 6
+ }
+}

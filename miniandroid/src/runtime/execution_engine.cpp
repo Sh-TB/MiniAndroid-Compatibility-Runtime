@@ -398,6 +398,12 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
                 std::to_string(f200_error) + " ERROR — success claim is "
                 "stubby-bounded; per-call truth in api_calls.json]";
         }
+        // F-C4-633 (W18, Coder-4): FULL generic-stub census at run end —
+        // every unique (class.method) answered by the silent typed-default
+        // tail, ranked by live call count (env MINIANDROID_STUB_CENSUS).
+        // This is the LIVE demand oracle the androguard static census
+        // (evidence/w18) is diffed against.
+        dalvik_engine_.dump_stub_census(0);
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -1478,7 +1484,74 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                         cls = result.apk_info.package_name + "." + cls;
                     }
                 }
-                prov_identity.emplace_back(cls, p.authorities);
+                // ── F-C4-631 (W17, Coder-4): manifest provider AUTHORITY
+                // resource-reference resolution. AOSP PackageParser
+                // resolves android:authorities="@string/..." (an AXML
+                // REFERENCE, rendered "@0x7F1300A7" by the attribute
+                // reader) through the app's Resources BEFORE the provider
+                // is published — the authority the resolver serves is the
+                // RESOLVED string, never the "@0x…" literal. ROOT (live,
+                // NC 3.50.x on the W17 binary): 5 of 7 providers carry
+                // REFERENCE authorities; the literal registered
+                // "@0x7F1300A7" under provider_by_authority_ → the app's
+                // OWN content resolver query (SyncedFolderProvider.
+                // getSyncedFolders → content://org.nextcloud/syncedFolders)
+                // threw IAE "Unknown authority: org.nextcloud" — uncaught
+                // → MainApp death → the whole app fell to ShowErrorActivity.
+                // Law: parse the "@0x<hex>" resid, resolve through the
+                // SAME ARSC the label law (A7) uses; each ';'-joined
+                // spelling resolves independently; an unresolved reference
+                // stays the literal (honest, reported).
+                std::string auths = p.authorities;
+                if (auths.rfind("@0x", 0) == 0 || auths.rfind("@", 0) == 0) {
+                    auto& f631_rt = resources::ResourceRuntime::instance();
+                    if (!f631_rt.ensure_loaded(result.apk_info.apk_path))
+                        f631_rt.ensure_loaded(result.apk_info.apk_path);
+                    const auto& f631_arsc = f631_rt.arsc();
+                    std::string resolved_all;
+                    size_t start = 0;
+                    bool any_resolved = false;
+                    while (start <= auths.size()) {
+                        size_t semi = auths.find(';', start);
+                        std::string one = auths.substr(
+                            start, semi == std::string::npos
+                                       ? std::string::npos
+                                       : semi - start);
+                        if (one.rfind("@0x", 0) == 0 ||
+                            one.rfind("@", 0) == 0) {
+                            std::string hexpart =
+                                one[0] == '@' ? one.substr(1) : one;
+                            uint32_t resid = 0;
+                            try {
+                                resid = (uint32_t)std::stoul(
+                                    hexpart, nullptr, 16);
+                            } catch (...) {
+                                resid = 0;
+                            }
+                            if (resid != 0) {
+                                auto rs = apk::ManifestReader::
+                                    resolve_resid_string(resid, f631_arsc);
+                                if (rs.has_value()) {
+                                    if (!resolved_all.empty())
+                                        resolved_all += ";";
+                                    resolved_all += *rs;
+                                    any_resolved = true;
+                                    std::cerr
+                                        << "[F-C4-631] provider authority "
+                                        << one << " -> \"" << *rs
+                                        << "\" (" << cls << ")" << std::endl;
+                                }
+                            }
+                        } else if (!one.empty()) {
+                            if (!resolved_all.empty()) resolved_all += ";";
+                            resolved_all += one;
+                        }
+                        if (semi == std::string::npos) break;
+                        start = semi + 1;
+                    }
+                    if (any_resolved) auths = resolved_all;
+                }
+                prov_identity.emplace_back(cls, auths);
             }
             dalvik_engine_.set_manifest_provider_identity(prov_identity);
             // #371: per-provider grantUriPermissions (ProviderInfo law).
@@ -4521,8 +4594,45 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     // solid blue block (semantic fill_ratio
                                     // asset=0.59 observed=1.0) where the
                                     // ImageButton carries background=@null.
-                                    canvas.draw_rect(left, top, right, bottom,
-                                                   renderer::RGBA{0x6F, 0xA8, 0xDC, 0xFF});
+                                    //
+                                    // F-NEW-674 (#619): the fallback used to
+                                    // be a FULL-BLEED opaque rect, so a grid
+                                    // of adjacent Buttons (TicTacToe 3x3)
+                                    // fused into one flat blue block with no
+                                    // visible cell separation. AOSP's real
+                                    // button background is the `btn_default`
+                                    // nine-patch, whose CONTENT INSETS keep
+                                    // the painted face smaller than the
+                                    // view box (leaving the window
+                                    // background visible between adjacent
+                                    // buttons) and whose face carries a
+                                    // stroke. framework_res/ is absent
+                                    // in-tree (S153 purge), so the nine-patch
+                                    // cannot be resolved — reproduce its
+                                    // SHAPE law generically instead of
+                                    // inventing an app-specific divider.
+                                    const int btn_inset = std::max(
+                                        1, int(std::lround(
+                                               3.0 * resources::device_config().density / 160.0)));
+                                    const int fl = int(std::lround(left)) + btn_inset;
+                                    const int ft = int(std::lround(top)) + btn_inset;
+                                    const int fr = int(std::lround(right)) - btn_inset;
+                                    const int fb2 = int(std::lround(bottom)) - btn_inset;
+                                    if (fr > fl && fb2 > ft) {
+                                        const renderer::RGBA face{0x6F, 0xA8, 0xDC, 0xFF};
+                                        const renderer::RGBA edge{0x50, 0x7F, 0xAB, 0xFF};
+                                        canvas.draw_rect(fl, ft, fr, fb2, face);
+                                        // 1px stroke on the four edges of
+                                        // the inset face (AOSP btn_default
+                                        // draws a rounded stroke; a square
+                                        // 1px band is the honest
+                                        // simplification, matching the
+                                        // EditText border law below).
+                                        canvas.draw_rect(fl, ft, fr, ft + 1, edge);
+                                        canvas.draw_rect(fl, fb2 - 1, fr, fb2, edge);
+                                        canvas.draw_rect(fl, ft, fl + 1, fb2, edge);
+                                        canvas.draw_rect(fr - 1, ft, fr, fb2, edge);
+                                    }
                                     drew_bg = true;
                                 }
                             }
@@ -8206,6 +8316,32 @@ int ExecutionEngine::pump_compose_frames(int max_frames) {
 // Everything on screen is the APK's own DEX logic reacting to Looper
 // time; the runtime only advances the clock, renders, and captures.
 bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const ExecutionConfig& config) {
+    // ── F-NEW-645 (#599 CS-3): the frame-sequence wall rebate ──────────
+    // The frame sequence is the engine's OWN evidence machinery — the
+    // exact T61 scripted-tap precedent ("this rebate shifts the wall
+    // deadline forward"): without it the wall budget expires inside the
+    // appcompat measure grind and the F-NEW-298 FRAME-HONESTY law
+    // (correctly) refuses to present frames that ran halted — 9/9
+    // kept-prev, DEFAULT_BACKGROUND_ONLY, with a FULLY measured tree
+    // whose pixels never reached the presentation copy. A fixed 120 s
+    // rebate is applied ONCE at the frame-stage start (no per-frame
+    // compounding; runs without --frames return before it;
+    // bit-identical). The F-NEW-298 honesty law itself is UNTOUCHED — a
+    // frame that still cannot complete inside the rebate stays honestly
+    // unpresented. Env-tunable (MINIANDROID_FRAME_WALL_REBATE_MS); 0
+    // disables.
+    {
+        static const char* rb_env =
+            std::getenv("MINIANDROID_FRAME_WALL_REBATE_MS");
+        long long rebate_ms =
+            rb_env ? strtoll(rb_env, nullptr, 10) : 120000;
+        if (rebate_ms > 0) {
+            dalvik_engine_.rebate_wall_ms(rebate_ms);
+            std::cerr << "[F645-REBATE] frame-sequence wall rebate +"
+                      << rebate_ms << " ms (session deadline shifted)"
+                      << std::endl;
+        }
+    }
     trace_engine_.info("ExecutionEngine", "stage_frame_sequence",
                        "FRAME-SEQUENCE capture (" + std::to_string(config.frame_count) +
                        " frames @ +" + std::to_string(config.frame_delay_ms) + "ms virtual each)");

@@ -1,0 +1,29 @@
+== 1. menu load ==
+  rc=0 frames=6
+  [PASS] run rc==0
+  [PASS] menu face e65ccba8 at f003 (menu LOADED)
+  [PASS] menu face stable f002..f005
+  tap receipts: 0 lines
+== 2/3. menu->About navigation + back revival ==
+  rc=0 frames=9
+  [PASS] run rc==0
+  [PASS] menu face at f002
+  [PASS] About face 100b1c3e at f003 (MENU ITEM RESPONSE)
+  [PASS] About held f004
+  [PASS] BACK revival 59c1c1c6 at f005/f006/f008
+== 4. menu->Hide (notification) ==
+  [PASS] hide face 62593a0c at f003/f005/f007 (HIDE RESPONSE)
+  event receipts in hide run: 10; sample: notification caller=Le0/r;.e
+== 5. menu->Exit ==
+  [PASS] post-exit face 5212a530 at f003/f005/f007 (EXIT RESPONSE)
+== 6. Settings->On Boot toggle ==
+  [PASS] config face 84bc01df before tap (f001/f002)
+  [PASS] toggled face 7ee8a1f0 after tap (f003+)
+  [PASS] CHECKED_CHANGED receipt count == 30 (matches archived era run)
+  [PASS] PREFS persistence receipt present
+== 7. gates freshness (same binary cd9095e787e1e610) ==
+  [PASS] s703: s703: 3/3
+  [PASS] s647: s647: 17/17
+  [PASS] f714: RESULT: 9 passed, 0 failed
+== menu crop saved: download/render100_visual_check/crop_menu_native.png
+R7_INTERACTIVE_PASS

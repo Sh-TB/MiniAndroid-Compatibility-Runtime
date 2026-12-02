@@ -145,6 +145,9 @@ enum class PathCategory {
     VIRTUAL_EXTERNAL,    // /storage/emulated/0/**
     SYSTEM_IMAGE,        // /system/fonts/** (virtual system image backing)
     DEVICE_NODE,         // /dev/urandom|random|null|zero (host node, AOSP-legal)
+    SYSFS_VIRTUAL,       // F-NEW-646-CPU (#599 G3): /sys/devices/system/cpu/**
+                         // backed by the deterministic virtual8 model tree
+                         // (MINIANDROID_SYSFS_MODEL) — reads only
     DENIED_HOST_PATH     // any other absolute host path — NOT in the namespace
 };
 
@@ -159,6 +162,16 @@ struct PathResolution {
 /// R-NEW-346/F-NEW-234 sandbox anchor) or absolute (resolved through the
 /// category table above; unknown absolute paths come back DENIED).
 PathResolution resolve_android_path(const std::string& logical);
+
+// ── F-NEW-646-CPU (#599 G3): the deterministic virtual-sysfs model ──────
+// Materializes (once per data root) the world-readable sysfs tree the
+// CPU-monitor titles read: /sys/devices/system/cpu/cpu{0..7}/cpufreq/
+// {cpuinfo_min_freq,cpuinfo_max_freq,scaling_cur_freq} + stats/
+// time_in_state. Values are FIXED per core (deterministic virtual data —
+// goldens stay byte-identical across machines; this is NOT host
+// telemetry). Gated by the MINIANDROID_SYSFS_MODEL env (the value names
+// the model; "virtual8" = the 8-core schedule).
+void ensure_virtual_sysfs_model(const std::filesystem::path& store_root);
 
 // ═══════════════════════════════════════════════════════════════════════
 // GATE A (issue #370) — REVERSE mapping: host backing → Android-logical.

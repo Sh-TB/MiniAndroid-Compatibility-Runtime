@@ -1,0 +1,139 @@
+{
+ "runs": [
+  {
+   "tag": "baseline",
+   "rc": 0,
+   "faces": [
+    [
+     "frame_000.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_001.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_002.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_003.png",
+     "ab7f77eaedf4c281"
+    ]
+   ]
+  },
+  {
+   "tag": "tap",
+   "rc": 0,
+   "faces": [
+    [
+     "frame_000.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_001.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_002.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_003.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_004.png",
+     "8c209f4b68627ad2"
+    ],
+    [
+     "frame_005.png",
+     "8c209f4b68627ad2"
+    ],
+    [
+     "frame_006.png",
+     "8c209f4b68627ad2"
+    ],
+    [
+     "frame_007.png",
+     "8c209f4b68627ad2"
+    ],
+    [
+     "frame_008.png",
+     "8c209f4b68627ad2"
+    ]
+   ]
+  },
+  {
+   "tag": "menu",
+   "rc": 0,
+   "faces": [
+    [
+     "frame_000.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_001.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_002.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_003.png",
+     "ab7f77eaedf4c281"
+    ],
+    [
+     "frame_004.png",
+     "8c209f4b68627ad2"
+    ],
+    [
+     "frame_005.png",
+     "8c209f4b68627ad2"
+    ],
+    [
+     "frame_006.png",
+     "8c209f4b68627ad2"
+    ],
+    [
+     "frame_007.png",
+     "8c209f4b68627ad2"
+    ]
+   ]
+  }
+ ],
+ "welcome_face": "ab7f77eaedf4c281",
+ "welcome_deterministic": true,
+ "main_face": [
+  "8c209f4b68627ad2"
+ ],
+ "dismissed": true,
+ "click_chain": {
+  "f117_down": true,
+  "click_dispatched": true,
+  "g06_token": true,
+  "f758b_end": true,
+  "f748b_detach": false
+ },
+ "main_screen_nodes": {
+  "title": true,
+  "cpu_usage_row": true,
+  "processes_row": true,
+  "pid_row": true,
+  "memory_button": true
+ },
+ "proc_reads": {
+  "proc_stat": 0,
+  "proc_meminfo": 513,
+  "denied": 1,
+  "synth_exc": 0
+ },
+ "menu_face_differs": true,
+ "menu_receipts": {
+  "prepare": false,
+  "f658": false,
+  "items": []
+ },
+ "verdict": "R9_AM_PARTIAL"
+}

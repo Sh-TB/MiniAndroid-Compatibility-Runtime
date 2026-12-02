@@ -22,6 +22,12 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
     DalvikValue& result = fr.result;
     ApiCallTrace::Status& status = fr.status;
     uint32_t method_idx_hint = fr.method_idx_hint;
+    if (diag_env("MINIANDROID_BRIDGE_ROUTE")) {
+        static thread_local uint64_t brd_android_core = 0;
+        if (brd_android_core++ < 12)
+            std::cerr << "[BRIDGE-ROUTE] domain=android_core " << class_name
+                      << "." << method << std::endl;
+    }
     // ── #371 PHASE B1: ContentValues — the Parcelable key/value carrier
     // providers receive on insert/update. AOSP: put stores, get retrieves.
     if (class_name == "Landroid/content/ContentValues;") {
@@ -1312,6 +1318,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                                       : "onCreate+onBind; ") +
                     "connected=" + (c7_delivered ? "1" : "0"),
                 current_class_ + "." + current_method_);
+            {
+                static thread_local uint64_t c7_bind_log = 0;
+                if (c7_bind_log++ < 6)
+                    std::cerr << "[C7-BIND] svc=" << c7_svc.cls
+                              << " connected=" << (c7_delivered ? 1 : 0)
+                              << " conn=oid" << c7_conn_oid << std::endl;
+            }
             return c7_delivered;
         };
         if (svc.oid == 0) {
@@ -1664,6 +1677,28 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                         current_class_ + "." + current_method_);
                     break;
                 }
+            }
+            // F-NEW-695 (#599 G1): the foreground notification feeds the
+            // SAME per-package store (AOSP: startForeground posts id's
+            // notification exactly like notify does).
+            int32_t f695_fg_id = -1;
+            uint32_t f695_fg_n = 0;
+            for (size_t i = 1; i < args.size(); ++i) {
+                if (args[i].type == DalvikType::INT32 && f695_fg_id < 0)
+                    f695_fg_id = args[i].int_val;
+                else if (args[i].type == DalvikType::OBJECT_REF &&
+                         args[i].object_id != 0)
+                    f695_fg_n = args[i].object_id;
+            }
+            if (f695_fg_id >= 0 && f695_fg_n != 0) {
+                notify_store()[package_name_.empty()
+                                   ? std::string("<app>")
+                                   : package_name_][f695_fg_id] = f695_fg_n;
+                miniandroid::diagnostics::FileIoTrace::instance().record(
+                    "NOTIFY", "id=" + std::to_string(f695_fg_id) +
+                                  " (startForeground)",
+                    true, "foreground notification stored",
+                    current_class_ + "." + current_method_);
             }
         } else if (method == "stopForeground") {
             miniandroid::diagnostics::FileIoTrace::instance().record(
@@ -5900,8 +5935,25 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         }
     }
 
+    // ── F-NEW-644 (#599 CS-3): SpannableStringBuilder joins the real
+    // char-accumulation arm (the sb_value heap convention). The app
+    // builds EVERY screen string through SpannableStringBuilder and
+    // setText's the result; on the stub face every append answered "" and
+    // the TextViewShadow extraction read empty text — the empty-text
+    // kill. AOSP: the buffer content law is IDENTICAL to
+    // StringBuilder's; the styling-span family below are HONEST no-ops
+    // (the software renderer draws the base text at its normal size —
+    // the styled-span presentation frontier stays recorded, not a
+    // content loss).
     if (class_name == "Ljava/lang/StringBuilder;" ||
-        class_name == "Ljava/lang/StringBuffer;") {
+        class_name == "Ljava/lang/StringBuffer;" ||
+        class_name == "Landroid/text/SpannableStringBuilder;") {
+        if (method == "setSpan" || method == "removeSpan" ||
+            method == "clearSpans") {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
         uint32_t sb_id = (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
                              ? args[0].object_id : 0;
         std::string cur;
@@ -7671,6 +7723,49 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         return true;
     }
     // ────────────────────────────────────────────────────────────────────────
+    // LAYOUT-GEOMETRY-002 (#713): the PROGRAMMATIC TableLayout column law
+    // inputs. AOSP TableRow.java:95-99 — TableRow.LayoutParams ctors carry
+    // the cell→column association: (int width, int height[, int span]) and
+    // (int column[, int span]). The 2-int shape is ambiguous (w,h) vs
+    // (column,span): this bridge resolves it as (w,h) — the overwhelmingly
+    // common shape — and the (column[,span]) shapes flow through the 2/3-int
+    // NON-(w,h) arm below only when the first int < 0 is impossible… in
+    // practice the 4-arg (w,h,span) shape carries span. Honest note: a
+    // (column,span) 2-int call is recorded as (w,h) with span=1 unless a
+    // dedicated signature arrives (documented limitation, no fabrication).
+    // TableLayout.setColumnStretchable/Shrinkable/Collapsed(col, bool)
+    // mutate the live table node's column specs (TableLayout.java Passes).
+    if (method == "setColumnStretchable" || method == "setColumnShrinkable" ||
+        method == "setColumnCollapsed") {
+        if (args.size() >= 3 && args[0].type == DalvikType::OBJECT_REF &&
+            args[1].type == DalvikType::INT32) {
+            int col = args[1].int_val;
+            bool on = args[2].type == DalvikType::INT32 && args[2].int_val != 0;
+            if (auto* vs =
+                    shadow_registry_ != nullptr
+                        ? shadow_registry_->find_as<framework::ViewShadow>()
+                        : nullptr) {
+                auto* n = vs->find_node(args[0].object_id);
+                if (n != nullptr) {
+                    std::vector<int>* dst =
+                        method == "setColumnStretchable" ? &n->tl_stretch
+                        : method == "setColumnShrinkable" ? &n->tl_shrink
+                                                          : &n->tl_collapse;
+                    bool have = false;
+                    for (int k : *dst) if (k == col) have = true;
+                    if (on && !have) dst->push_back(col);
+                    if (!on) {
+                        dst->erase(std::remove(dst->begin(), dst->end(), col),
+                                   dst->end());
+                    }
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_void();
+                    return true;
+                }
+            }
+        }
+    }
+    // ────────────────────────────────────────────────────────────────────────
     // F-NEW-405 (CONT-99 T1): MarginLayoutParams.setMargins(l,t,r,b) law.
     // AOSP MarginLayoutParams.java: setMargins writes leftMargin/topMargin/
     // rightMargin/bottomMargin — and since the engine's measure/layout laws
@@ -7725,6 +7820,66 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         status = ApiCallTrace::Status::IMPLEMENTED;
         result = DalvikValue::make_void();
         return true;
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
+    // LAYOUT-GEOMETRY-002 (#713): TableRow.LayoutParams <init> — the
+    // PROGRAMMATIC cell→column association (AOSP TableRow.java:95-99). The
+    // receiver IS the fresh LP object. Overloads handled here:
+    //   (int width, int height)            → span 1, column UNDEFINED
+    //   (int width, int height, int span)  → span = arg3 (>= 1 clamped)
+    //   (int column)                       → column = arg1, WRAP_CONTENT
+    //   ()                                 → falls through to the generic arm
+    // The 2-int (column, span) shape is ambiguous with (width, height) and
+    // resolves as (width, height) — a documented limitation, never fabricated.
+    // The association lands on the LP heap object AND (reverse-lookup by
+    // layout_params_object) the owning ViewNode; layout_children_table
+    // consumes the node fields.
+    if (method == "<init>" &&
+        class_name.find("TableRow$LayoutParams;") != std::string::npos &&
+        args.size() >= 2 && args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
+        uint32_t lp_id = args[0].object_id;
+        int w = -2, h = -2, span = 1, column = -1;
+        bool have = false;
+        auto is_int = [&](size_t i) {
+            return i < args.size() && args[i].type == DalvikType::INT32;
+        };
+        if (args.size() == 2 && is_int(1)) {
+            // (int column)
+            column = args[1].int_val; have = true;
+        } else if (args.size() >= 3 && is_int(1) && is_int(2)) {
+            // (w,h) or (w,h,span)
+            w = args[1].int_val; h = args[2].int_val;
+            if (args.size() >= 4 && is_int(3)) span = args[3].int_val;
+            have = true;
+        }
+        if (have) {
+            auto setf = [&](const char* name, int v) {
+                DalvikValue val; val.type = DalvikType::INT32; val.int_val = v;
+                heap_.set_object_field(lp_id, name, val);
+            };
+            setf("width", w); setf("height", h);
+            setf("gravity", 0);
+            setf("leftMargin", 0); setf("topMargin", 0);
+            setf("rightMargin", 0); setf("bottomMargin", 0);
+            setf("span", std::max(1, span));
+            if (column >= 0) setf("column", column);
+            setf("lp_bridge", 1);
+            if (shadow_registry_ != nullptr) {
+                if (auto* vs = shadow_registry_->find_as<framework::ViewShadow>()) {
+                    for (auto& kv : vs->all_nodes()) {
+                        if (kv.second->layout_params_object != lp_id) continue;
+                        vs->set_layout_params(kv.first, w, h, 0, 0, 0, 0, 0,
+                                              0.0f, std::max(1, span), column);
+                        break;
+                    }
+                }
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
     }
 
     // ────────────────────────────────────────────────────────────────────────
@@ -7825,8 +7980,17 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         if (shadow_registry_ != nullptr) {
             auto* vs = shadow_registry_->find_as<framework::ViewShadow>();
             if (vs != nullptr) {
+                // LAYOUT-GEOMETRY-002 (#713): the TableRow column association
+                // rides the same LP capture (span/column LP fields if set).
+                int span = 1, tcol = -1;
+                auto sv = heap_.get_object_field(lp_id, "span");
+                if (sv.has_value() && sv->type == DalvikType::INT32)
+                    span = sv->int_val;
+                auto cv = heap_.get_object_field(lp_id, "column");
+                if (cv.has_value() && cv->type == DalvikType::INT32)
+                    tcol = cv->int_val;
                 vs->set_layout_params(child_id, w, h, gravity, ml, mt, mr, mb,
-                                      weight);
+                                      weight, span, tcol);
                 // ── F-NEW-403 companion (CONT-99 T1): LP IDENTITY law.
                 // AOSP ViewGroup.addView → child.setLayoutParams(params):
                 // the view OWNS this exact params object for its whole

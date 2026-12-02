@@ -22,6 +22,12 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     DalvikValue& result = fr.result;
     ApiCallTrace::Status& status = fr.status;
     uint32_t method_idx_hint = fr.method_idx_hint;
+    if (diag_env("MINIANDROID_BRIDGE_ROUTE")) {
+        static thread_local uint64_t brd_jdk = 0;
+        if (brd_jdk++ < 12)
+            std::cerr << "[BRIDGE-ROUTE] domain=jdk " << class_name
+                      << "." << method << std::endl;
+    }
 
     // ── S25-W1c (PH1, flip coin-drawables): the java.util.Arrays.asList
     // arm — JDK-domain home (the dispatch-proven domain; the ui_graphics
@@ -508,6 +514,27 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 }
                 // source not a model-backed list → fall through
             }
+            // ── s24_sync_mirror (#599 W33 doctrine; S25-W1c "SAME element,
+            // BOTH conventions" applied to ALL SIX mutating arms) ─────────
+            // The slot model (__al_n__/__al_i<k>__) and the array model
+            // (array[i]/__array_length__) are TWO views of ONE list; every
+            // mutation lands in BOTH (the cross-convention readers — the
+            // F-238 array-iterator family, the app's initializer walks —
+            // read the array side; the SavedStateHandlesVM initializer loop
+            // answered "No initializer set for given class …" off an empty
+            // array view before this mirror).
+            auto s24_mirror_to_array = [&]() {
+                const int32_t n = s24_count();
+                heap_.set_object_field(s24_obj, "__array_length__",
+                                       DalvikValue::make_int(n));
+                for (int32_t i = 0; i < n; ++i) {
+                    auto v = heap_.get_object_field(s24_obj,
+                                                    s24_slot_name(i));
+                    heap_.set_object_field(
+                        s24_obj, "array[" + std::to_string(i) + "]",
+                        v.has_value() ? *v : DalvikValue::make_null());
+                }
+            };
             if (s24_list_family && method == "add") {
                 const int32_t n = s24_count();
                 if (args.size() >= 2 && args[1].type == DalvikType::INT32 &&
@@ -528,11 +555,13 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                            args[2]);
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n + 1));
+                    s24_mirror_to_array();   // s24_sync_mirror
                     result = DalvikValue::make_void();
                 } else if (args.size() >= 2) {
                     heap_.set_object_field(s24_obj, s24_slot_name(n), args[1]);
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n + 1));
+                    s24_mirror_to_array();   // s24_sync_mirror
                     result = DalvikValue::make_int(1);  // boolean add
                 } else {
                     result = DalvikValue::make_int(1);
@@ -557,6 +586,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                            DalvikValue::make_null());
                 heap_.set_object_field(s24_obj, "__al_n__",
                                        DalvikValue::make_int(0));
+                s24_mirror_to_array();   // s24_sync_mirror
                 result = DalvikValue::make_void();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
@@ -587,6 +617,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 auto old = heap_.get_object_field(s24_obj,
                                                   s24_slot_name(idx));
                 heap_.set_object_field(s24_obj, s24_slot_name(idx), args[2]);
+                s24_mirror_to_array();   // s24_sync_mirror
                 result = old.has_value() ? *old : DalvikValue::make_null();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
@@ -633,6 +664,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                            DalvikValue::make_null());
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n - 1));
+                    s24_mirror_to_array();   // s24_sync_mirror
                     result = old.has_value() ? *old
                                              : DalvikValue::make_null();
                     status = ApiCallTrace::Status::IMPLEMENTED;

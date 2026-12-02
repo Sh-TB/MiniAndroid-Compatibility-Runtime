@@ -8592,7 +8592,7 @@ int DalvikExecutionEngine::dispatch_custom_view_draw(uint32_t view_object_id) {
                     std::string d7_e = "?";
                     auto d7_ev = d7_no->get_field("e");
                     if (d7_ev.type == DalvikType::BOOLEAN)
-                        d7_e = d7_ev.bool_val ? "T" : "F";
+                        d7_e = d7_ev.int_val ? "T" : "F";
                     else if (d7_ev.type == DalvikType::INT32)
                         d7_e = d7_ev.int_val ? "T" : "F";
                     if (d7_e == "T") ++d7_placed;

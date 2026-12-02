@@ -1,0 +1,192 @@
+diff --git a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+index 19b162fb..3259d3d7 100644
+--- a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
++++ b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+@@ -560,6 +560,50 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
+                           "." + method_name_from_dex;
+     }
+     
++    // ── F-NEW-741 (W38, #599): the RV adapter registration. The androidx
++    // RecyclerView's setAdapter runs as REAL DEX (the recursive invoke
++    // below executes its body — no bridge arm sees it); this ENTRY hook
++    // (the S109-SFS probe pattern) records the adapter binding so the
++    // getItemCount return capture further down can keep the RV node's
++    // rv_adapter_count live. That count is the ONE-LIVE-GENERATION
++    // ceiling: AOSP LinearLayoutManager attaches at most one child per
++    // adapter position, so children past the count are the stale
++    // re-dispatch generation (the W38 two-copy config face root cause)
++    // — contained at composition and at the input claim.
++    if (method_name_from_dex == "setAdapter" && args.size() >= 2 &&
++        args[0].type == DalvikType::OBJECT_REF &&
++        args[0].object_id != 0 &&
++        args[1].type == DalvikType::OBJECT_REF &&
++        args[1].object_id != 0) {
++        const std::string& f741_cls =
++            (runtime_type != "<unknown>" && !runtime_type.empty())
++                ? runtime_type
++                : declaring_class;
++        if (f741_cls.find("recyclerview/widget/RecyclerView") !=
++                std::string::npos &&
++            shadow_registry_ != nullptr) {
++            auto* f741_vs =
++                shadow_registry_->find_as<framework::ViewShadow>();
++            if (f741_vs != nullptr) {
++                auto* f741_n =
++                    f741_vs->get_or_create_node(args[0].object_id, f741_cls);
++                if (f741_n != nullptr) {
++                    f741_n->adapter_id = args[1].object_id;
++                    if (!args[1].class_desc.empty())
++                        f741_n->adapter_class = args[1].class_desc;
++                    f741_n->rv_adapter_count = -1;  // until first capture
++                    f741_n->rv_pos_runs.clear();
++                    f741_adapter_to_rv_[args[1].object_id] =
++                        args[0].object_id;
++                    std::cerr << "[F741-REG] rv=" << args[0].object_id
++                              << " adapter=" << args[1].object_id
++                              << " (" << args[1].class_desc << ")"
++                              << std::endl;
++                }
++            }
++        }
++    }
++
+     // S109 forensics: trace setFragmentStack dispatch end-to-end.
+     if (method_name_from_dex == "setFragmentStack") {
+         static thread_local uint64_t sfs_n = 0;
+@@ -734,6 +778,112 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
+             std::cerr << std::endl;
+         }
+     }
++    // ── F-NEW-741 (W38, #599): the RV adapter COUNT capture. The adapter's
++    // getItemCount also runs as REAL DEX (the recursive invoke above ran
++    // its body — return_val holds the app's own answer). A registered
++    // adapter's count becomes the RV node's rv_adapter_count — the
++    // ONE-LIVE-GENERATION ceiling the composition and claim walks enforce.
++    // getItemCount re-runs every layout pass (the state reset), so the
++    // count stays live across adapter data changes.
++    // DIAG (env MINIANDROID_F741_TRACE, bounded, read-only): R8 renames
++    // getItemCount in minimized builds (cpustats: adapter LV/v;, zero
++    // "getItemCount" strings in the whole run) — this trace prints every
++    // registered-adapter call's name/caller/return so the rename-proof
++    // capture arm can be grounded in evidence, not assumption.
++    static thread_local const bool f741_diag =
++        std::getenv("MINIANDROID_F741_TRACE") != nullptr;
++    static thread_local uint64_t f741_diag_n = 0;
++    if (f741_diag && !args.empty() &&
++        args[0].type == DalvikType::OBJECT_REF &&
++        f741_adapter_to_rv_.find(args[0].object_id) !=
++            f741_adapter_to_rv_.end() &&
++        f741_diag_n < 2000) {
++        ++f741_diag_n;
++        std::string f741_args;
++        for (size_t ai = 0; ai < args.size() && ai < 4; ++ai) {
++            f741_args += " a" + std::to_string(ai) + "=";
++            if (args[ai].type == DalvikType::INT32)
++                f741_args += std::to_string(args[ai].int_val);
++            else if (args[ai].type == DalvikType::OBJECT_REF)
++                f741_args += "o" + std::to_string(args[ai].object_id);
++            else
++                f741_args += "t" + std::to_string(
++                                  static_cast<int>(args[ai].type));
++        }
++        std::cerr << "[F741-DIAG] adapter=" << args[0].object_id
++                  << " method=" << method_name_from_dex
++                  << f741_args
++                  << " caller=" << current_class_ << "." << current_method_
++                  << " ret_type=" << static_cast<int>(return_val.type)
++                  << " ret_int=" << return_val.int_val << std::endl;
++    }
++    if (recursively_invoked && !args.empty() &&
++        args[0].type == DalvikType::OBJECT_REF &&
++        args[0].object_id != 0) {
++        const auto f741_it = f741_adapter_to_rv_.find(args[0].object_id);
++        if (f741_it != f741_adapter_to_rv_.end()) {
++            auto* f741_vs =
++                shadow_registry_->find_as<framework::ViewShadow>();
++            if (f741_vs != nullptr) {
++                auto* f741_n = f741_vs->find_node(f741_it->second);
++                if (f741_n != nullptr) {
++                    // Arm 1 — the direct count: getItemCount() (unrenamed
++                    // builds), argc==1, INT32 return.
++                    if (method_name_from_dex == "getItemCount" &&
++                        args.size() == 1 &&
++                        (return_val.type == DalvikType::INT32 ||
++                         return_val.type == DalvikType::BOOLEAN) &&
++                        (int)return_val.int_val > f741_n->rv_adapter_count) {
++                        f741_n->rv_adapter_count = (int)return_val.int_val;
++                        std::cerr << "[F741-COUNT] rv=" << f741_it->second
++                                  << " adapter=" << args[0].object_id
++                                  << " itemCount=" << return_val.int_val
++                                  << std::endl;
++                    }
++                    // Arm 2 — the rename-proof POSITION ceiling. R8 renames
++                    // the whole adapter family in minimized builds (cpustats
++                    // evidence: getItemCount NEVER crosses this handler —
++                    // zero argc==1 INT32 calls on the adapter in the full
++                    // 2000-call census; the per-position family a(pos)=
++                    // getItemViewType, b(holder,pos)= onBindViewHolder DOES
++                    // cross, ~24x per position per run). The fill queries
++                    // positions SEQUENTIALLY 0,1,...,N-1 (never types: the
++                    // type-valued e(pos) stream is not 0-rooted — the
++                    // run-tracker rejects it). The longest 0-rooted run is
++                    // the adapter count; monotone (a shrunken data set
++                    // keeps the stale higher estimate: containment OFF,
++                    // the safe prior behavior).
++                    const DalvikValue& f741_last = args.back();
++                    if (args.size() >= 2 &&
++                        f741_last.type == DalvikType::INT32 &&
++                        f741_last.int_val >= 0 && f741_last.int_val < 4096) {
++                        const int f741_arg = (int)f741_last.int_val;
++                        int& f741_run =
++                            f741_n->rv_pos_runs[method_name_from_dex];
++                        if (f741_arg == f741_run)
++                            ++f741_run;
++                        else if (f741_arg == f741_run - 1)
++                            ;  // duplicate query of the same position
++                        else if (f741_arg == 0 && f741_run != 1)
++                            f741_run = 1;  // a new fill cycle
++                        else if (f741_arg != 0)
++                            f741_run = 0;  // not a position stream
++                        if (f741_run > f741_n->rv_adapter_count) {
++                            f741_n->rv_adapter_count = f741_run;
++                            std::cerr
++                                << "[F741-POS] rv=" << f741_it->second
++                                << " adapter=" << args[0].object_id
++                                << " method=" << method_name_from_dex
++                                << " pos=" << f741_arg
++                                << " -> run " << f741_run
++                                << std::endl;
++                        }
++                    }
++                }
++            }
++        }
++    }
++
+     if (!recursively_invoked && config_.enable_api_bridge) {
+         // Use declaring_class (the static type from method_ids[]) if
+         // runtime_type is unknown — this lets us route framework calls like
+@@ -6236,7 +6386,8 @@ std::string DalvikExecutionEngine::java_format_walk(
+ // paths invoke the receiver's REAL DEX run() — AOSP Thread.start()
+ // virtual-dispatch law, no fake callback.
+ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
+-                                                  uint32_t target_oid) {
++                                                  uint32_t target_oid,
++                                                  bool resumed_from_yield) {
+     if (shadow_registry_ == nullptr) return;
+     auto* ts_shadow = shadow_registry_->find_as<framework::ThreadShadow>();
+     uint32_t run_oid = target_oid ? target_oid : thread_oid;
+@@ -6252,6 +6403,13 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
+     DalvikValue run_ret;
+     DalvikExecutionResult run_res;
+     std::vector<DalvikValue> run_args{self};
++    // F-NEW-648b (#599 CS-5): arm the one-shot skip for the first
++    // SystemClock.sleep of a body resumed from a yielded park (the park
++    // already elapsed on the virtual clock — F-NEW-649 boundary
++    // fast-forward). Thread.sleep never consumes it (F-110b bodies
++    // byte-identical). Cleared at drain exit below.
++    bool saved_648b_skip = park_resume_skip_one_sysclock_sleep_;
++    park_resume_skip_one_sysclock_sleep_ = resumed_from_yield;
+     // F-110d (S62+): while this body runs, Thread.currentThread() resolves
+     // to THIS thread's heap object (AOSP identity law). Save/restore so a
+     // nested drain (a body starting another thread) restores the outer

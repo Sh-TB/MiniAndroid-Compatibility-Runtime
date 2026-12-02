@@ -1,0 +1,534 @@
+{
+ "started": "2026-11-29T05:06:57",
+ "tests": {
+  "simple_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s130_laws_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp582_engine_probe_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "w15_dalvik_lit_from16_law_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "g04_hostile_test": {
+   "attempt": 1,
+   "group": "TEST_HOSTILE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": ""
+  },
+  "g06g08_hostile_test": {
+   "attempt": 1,
+   "group": "TEST_HOSTILE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": ""
+  },
+  "resource_hostile_test": {
+   "attempt": 1,
+   "group": "TEST_HOSTILE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "lifecycle_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "input_pipeline_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "linear_layout_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "t280_rectf_choreo_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "t283_tablelayout_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "g10_layout_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "g11_ctor_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "mutf8_string_pool_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "resource_core_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "resource_config_selection_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s98_prefs_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s98_scroll_transform_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s98_text_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_cia_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_gif_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_layout_net_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_text2_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "encoded_value_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp583_gles_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "c9_bitmap_density_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "r25_dispatch_matrix_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp583_img004_bounds_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp_dex003_fuzz_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s225m_wave_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s231_view_resource_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s234_w26_engine_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s235_lane_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s236_port_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s237_append_bounded_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s238_achievements_audit_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s239_wave_stack_audit_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s240_generic_law_battery_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s241_compare_law_battery_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s243_font_pipeline_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s244_app_font_discovery_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s245_font_final_matrix_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s246_layout_closure_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s247_grid_rtl_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s248_sqlite_cursor_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s249_adapter_position_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s250_dialog_lifecycle_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s251_activity_result_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s252_view_state_flags_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s17_focus_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_dimension_rounding_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_weightsum_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_text_layout_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_sql_shadow_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_renderer_surface_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_gravity_direction_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_linear_extras_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_constraint_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s19_grid_scroll_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s25_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s27_audit_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": ""
+  },
+  "s255_viewgroup_remove_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s254_version_identity_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  }
+ },
+ "peak": {
+  "min_free_gb": 5.542377471923828
+ },
+ "reserve_gb": 2.0,
+ "binary_sha": null,
+ "updated": "2026-11-29T05:18:00",
+ "summary": {
+  "counts": {
+   "PASS": 64
+  },
+  "total_discovered": 1,
+  "battery_groups": {
+   "TEST_CORE": 4,
+   "TEST_HOSTILE": 3,
+   "TEST_LAW": 57
+  }
+ }
+}

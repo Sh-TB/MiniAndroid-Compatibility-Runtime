@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-13T07:05:29Z",
+ "generated_utc": "2026-11-28T13:27:47Z",
  "source_of_truth": {
   "titles": "docs/evidence/canonical/registry.json",
   "games": "canonical/game_registry.json",
@@ -7,23 +7,27 @@
   "roots": "root_registry.json (compatibility projection of canonical/root_cause_registry.json)",
   "head": "git"
  },
- "head": "3b2ab6a4443e6bafe920524b230b3eccb0a74578",
- "tree": "ac7ad1bc24fde14dce60d198352f5df28ac7c5f2",
- "tracked_files": 14775,
- "canonical_titles_total": 152,
+ "head": "d2c4bb4613185d308165414447405a25562d44a9",
+ "tree": "94219539e26fd42ef2a3d29f81a0134561454091",
+ "tracked_files": 17237,
+ "canonical_titles_total": 179,
  "canonical_title_status": {
-  "OBSERVED": 112,
+  "OBSERVED": 111,
   "VISUALLY_PARTIAL": 5,
   "FRAME_CAPTURED": 1,
   "VERIFIED": 24,
   "candidate_VISUALLY_VERIFIED": 1,
   "candidate_INTERACTION_VERIFIED": 6,
   "FAILED": 1,
-  "PARTIAL": 2
+  "PARTIAL": 12,
+  "CURRENT-REPRODUCIBLE": 8,
+  "INTERACTIVE": 4,
+  "REGRESSED": 2,
+  "BLOCKED": 4
  },
  "canonical_verified": 24,
  "games_registered": 91,
- "apps_registered": 15,
+ "apps_registered": 21,
  "root_causes_total": 797,
  "abi_scope": "x86 / x86_64 only",
  "excluded_from_readme": [

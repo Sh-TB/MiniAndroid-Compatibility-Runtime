@@ -1,0 +1,30 @@
+{
+ "clone": "/tmp/audit_clone (imported from scripts/render100_lane_r4.bundle, branch render100-lane-r3 @ bc38e9b0, working tree clean after import)",
+ "bundle_sha256": "43fba8db60e556d97f8f9737846c9616a9522e2c0018af0a2be8bc8b4c608a3d",
+ "lane_dir_dependence": false,
+ "tree_identity": {
+   "diff_file": "scripts/r4_tree_diff.txt",
+   "source_differences": 0,
+   "notes": "diff -rq lane vs clone (excluding .git and build): identical source tree incl. the F-NEW-703 restoration; only battery-created runtime/data/*.db leftovers exist in the lane (gitignored, not committed) and one pre-existing dangling symlink reported identically on both sides"
+ },
+ "framework_res": "extracted inside the clone from the pinned platform-26_r02.zip; resources.arsc sha16 6e11f97a1ef88d0b verified before extraction (6892 entries)",
+ "build": {
+   "rc": 0,
+   "binary_sha16": "c4affe8a64559be9",
+   "note": "differs from the lane restoration binary 68b5ac302a91d303 only by embedded absolute build paths in -g debug info — expected, documented"
+ },
+ "gates": {
+   "s703": "3/3 (restored F-NEW-703)",
+   "s647": "17/17",
+   "f714": "9 passed, 0 failed",
+   "golden_faces": {
+     "f000": "65ebe061d70cb0d3",
+     "f003": "59c1c1c6fcd684e0",
+     "byte_exact": true,
+     "uncaught": 0,
+     "main_rc": 0
+   }
+ },
+ "known_harmless": "rm -rf of a previous store leaves the read-only (555/444) virtual8 sysfs materializer files in place; the fresh install + run reproduce the same deterministic model content (materializer is per-process idempotent)",
+ "commit": "bc38e9b0"
+}

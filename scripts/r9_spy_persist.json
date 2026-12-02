@@ -1,0 +1,35 @@
+{
+ "steps": [
+  {
+   "step": "reset",
+   "rc": 0,
+   "prefs_saved_receipt": true,
+   "prefs_exists": true,
+   "long_entries": 14,
+   "has_58900": true
+  },
+  {
+   "step": "cold_with_offsets",
+   "rc": 0,
+   "faces": [
+    "72863372b24495f6"
+   ],
+   "prefs_loaded_receipt": true,
+   "parse_long_entered": true,
+   "deterministic": true
+  },
+  {
+   "step": "restore",
+   "rc": 0,
+   "prefs_exists": true,
+   "long_entries_after": 0,
+   "restored_face_matches_data": true
+  },
+  {
+   "step": "cold_after_restore",
+   "rc": 0,
+   "data_face_72863372": true
+  }
+ ],
+ "verdict": "R9_SPY_PERSIST_PASS"
+}

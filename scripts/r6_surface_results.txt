@@ -1,0 +1,65 @@
+== PASS 1 ==
+[main] rc=0 frames=4
+    f000: 65ebe061d70cb0d3 vs 65ebe061d70cb0d3 [MATCH]
+    f003: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+[config] rc=0 frames=5
+    f002: 84bc01df002e6f6c vs 84bc01df002e6f6c [MATCH]
+    f003: 84bc01df002e6f6c vs 84bc01df002e6f6c [MATCH]
+    f004: 84bc01df002e6f6c vs 84bc01df002e6f6c [MATCH]
+[about] rc=0 frames=5
+    f002: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f003: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f004: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+[menu] rc=0 frames=6
+    f002: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f003: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f004: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f005: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+[hide] rc=0 frames=8
+    f003: 62593a0c30cda2b2 vs 62593a0c30cda2b2 [MATCH]
+    f005: 62593a0c30cda2b2 vs 62593a0c30cda2b2 [MATCH]
+    f007: 62593a0c30cda2b2 vs 62593a0c30cda2b2 [MATCH]
+[exit] rc=0 frames=8
+    f003: 5212a530bb1f5808 vs 5212a530bb1f5808 [MATCH]
+    f005: 5212a530bb1f5808 vs 5212a530bb1f5808 [MATCH]
+    f007: 5212a530bb1f5808 vs 5212a530bb1f5808 [MATCH]
+[aboutback] rc=0 frames=9
+    f002: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f003: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f004: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f005: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+    f006: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+    f008: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+== PASS 2 ==
+[main] rc=0 frames=4
+    f000: 65ebe061d70cb0d3 vs 65ebe061d70cb0d3 [MATCH]
+    f003: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+[config] rc=0 frames=5
+    f002: 84bc01df002e6f6c vs 84bc01df002e6f6c [MATCH]
+    f003: 84bc01df002e6f6c vs 84bc01df002e6f6c [MATCH]
+    f004: 84bc01df002e6f6c vs 84bc01df002e6f6c [MATCH]
+[about] rc=0 frames=5
+    f002: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f003: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f004: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+[menu] rc=0 frames=6
+    f002: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f003: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f004: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f005: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+[hide] rc=0 frames=8
+    f003: 62593a0c30cda2b2 vs 62593a0c30cda2b2 [MATCH]
+    f005: 62593a0c30cda2b2 vs 62593a0c30cda2b2 [MATCH]
+    f007: 62593a0c30cda2b2 vs 62593a0c30cda2b2 [MATCH]
+[exit] rc=0 frames=8
+    f003: 5212a530bb1f5808 vs 5212a530bb1f5808 [MATCH]
+    f005: 5212a530bb1f5808 vs 5212a530bb1f5808 [MATCH]
+    f007: 5212a530bb1f5808 vs 5212a530bb1f5808 [MATCH]
+[aboutback] rc=0 frames=9
+    f002: e65ccba86da79f3f vs e65ccba86da79f3f [MATCH]
+    f003: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f004: 100b1c3e506cc32a vs 100b1c3e506cc32a [MATCH]
+    f005: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+    f006: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+    f008: 59c1c1c6fcd684e0 vs 59c1c1c6fcd684e0 [MATCH]
+R6_SURFACE_WALL_PASS

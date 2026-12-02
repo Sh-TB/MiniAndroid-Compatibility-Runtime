@@ -1,0 +1,518 @@
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+index 016db66b..3ebe146e 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+@@ -879,6 +879,13 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+                         // 327 stage was the only converter, an inconsistency
+                         // across stages).
+                         decoded = (int32_t)v->data;
++                        // F-NEW-660b (CS-10): REFERENCE-typed slots
++                        // materialize the REFERENCED id (TypedValue.
++                        // resourceId law — AOSP getResourceId answers the
++                        // reference target; the raw data word of a theme/
++                        // style bag value is NOT the id).
++                        if (v->is_reference() && v->ref_id != 0)
++                            decoded = (int32_t)v->ref_id;
+                         slot_type = (int32_t)v->type;
+                         slot_present = true;
+                     }
+@@ -891,10 +898,23 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+                         // ints/colors pass data through. Presence recorded
+                         // separately (S99 law: value 0/false is PRESENT).
+                         decoded = (int32_t)v->data;
++                        // F-NEW-660b (CS-10): same law as the def-style
++                        // stage above.
++                        if (v->is_reference() && v->ref_id != 0)
++                            decoded = (int32_t)v->ref_id;
+                         slot_type = (int32_t)v->type;
+                         slot_present = true;
+                     }
+                 }
++                static const bool f660b_diag =
++                    std::getenv("MINIANDROID_TA_REF_DIAG") != nullptr;
++                if (f660b_diag && slot_present) {
++                    std::cerr << "[F660B-DIAG] slot " << i
++                              << " attr=0x" << std::hex << (uint32_t)attr_id
++                              << std::dec << " type=" << slot_type
++                              << " decoded=0x" << std::hex << decoded
++                              << std::dec << std::endl;
++                }
+                 if (slot_present) {
+                     heap_.set_object_field(
+                         ta_id, "array_present[" + std::to_string(i) + "]",
+@@ -7486,6 +7506,65 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+         return true;
+     }
+ 
++    // ── F-NEW-681 (CS-14, #599 W19): Resources.getTextArray(int) →
++    // CharSequence[] — the SAME canonical ARSC array resolution as the
++    // getStringArray law (F-NEW-319), typed for the CharSequence[]
++    // consumers. Evidence (cpustats Config, Icon Count tap): the app's
++    // onCreatePreferences assigns lp.S = ctx.getResources().getTextArray(
++    // R.array.icon_count_entries); the REC-MISS null left S empty and the
++    // ListPreferenceDialogFragment's own validation threw
++    // "ListPreference requires an entries array and an entryValues
++    // array." (IllegalStateException uncaught at APP BOUNDARY).
++    // Heap convention: F-036 array ("[Ljava/lang/CharSequence;" +
++    // __array_length__ + array[i] string items).
++    if (method == "getTextArray" &&
++        class_name.find("Resources") != std::string::npos) {
++        int32_t resid = 0;
++        for (const auto& a : args) {
++            if (a.type == DalvikType::INT32 || a.type == DalvikType::BOOLEAN ||
++                a.type == DalvikType::CHAR) {
++                resid = a.int_val;
++                break;
++            }
++        }
++        auto& rt = resources::ResourceRuntime::instance();
++        std::vector<std::string> items;
++        bool ok = false;
++        if (rt.loaded()) {
++            auto arr = rt.arsc().resolve_string_array((uint32_t)resid);
++            if (arr) { items = std::move(*arr); ok = true; }
++        }
++        if (!ok) {
++            std::cerr << "[F-NEW-681] getTextArray resid=0x" << std::hex
++                      << resid << std::dec << " → NotFoundException (GATE-A)"
++                      << std::endl;
++            if (resid != 0) {
++                throw_deferred("Landroid/content/res/Resources$NotFoundException;",
++                               "Array resource ID #0x" + ([](uint32_t v) {
++                                   char b[16]; snprintf(b, sizeof(b), "%x", v);
++                                   return std::string(b);
++                               })((uint32_t)resid),
++                               "GATEA-RES-TEXTARRAY-NOTFOUND");
++            }
++            status = ApiCallTrace::Status::IMPLEMENTED;
++            result = DalvikValue::make_null();
++            return true;
++        }
++        uint32_t arr = heap_.allocate("[Ljava/lang/CharSequence;", pc_, 0);
++        heap_.set_object_field(
++            arr, "__array_length__", DalvikValue::make_int((int)items.size()));
++        for (size_t i = 0; i < items.size(); ++i)
++            heap_.set_object_field(
++                arr, "array[" + std::to_string(i) + "]",
++                DalvikValue::make_string(items[i], 0));
++        std::cerr << "[F-NEW-681] getTextArray resid=0x" << std::hex
++                  << resid << std::dec << " → CharSequence[" << items.size()
++                  << "]" << std::endl;
++        result = DalvikValue::make_object(arr, "[Ljava/lang/CharSequence;");
++        status = ApiCallTrace::Status::IMPLEMENTED;
++        return true;
++    }
++
+     // EXP-067: Resources.getColor(int, Theme) → int (real resolution)
+     // M3 FIX-M3-007 (§13 ARSC-first law): resolve the color DIRECTLY through
+     // the canonical ARSC resolver (any resid, any package, config-selected)
+@@ -7733,6 +7812,39 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+                 }
+             }
+         }
++        // ── F-NEW-660 (CS-10, #599): the FRAMEWORK-PACKAGE drawable arm ──
++        // AOSP Resources.getDrawable(resid) resolves through the asset
++        // manager's multi-package table: 0x01… ids serve from framework-res
++        // — the file tree ships in framework-res.apk itself, NOT the app
++        // APK (the app-table select_file above is 0x7f-only by
++        // construction). The law: on a package-0x01 id, select_file over
++        // the fw table against the committed framework_res/res tree
++        // (framework_drawable_file), then read the bytes from disk
++        // (framework_res_read — the same root search as the S125 file
++        // law). Measured face: getDrawable(0x01080062) answered
++        // path=<none> → null → the Config preference list died in a
++        // getBackground NPE; with the arm the REAL oreo selector XML
++        // (res/drawable/list_selector_background.xml) serves and the
++        // Drawable shell materializes exactly like a device.
++        const bool f660_fw_pkg =
++            ((static_cast<uint32_t>(resid) >> 24) & 0xff) == 0x01;
++        if (path.empty() && f660_fw_pkg) {
++            auto& rt660 = resources::ResourceRuntime::instance();
++            auto sel660 = rt660.framework_drawable_file(
++                static_cast<uint32_t>(resid));
++            if (sel660) {
++                path = sel660->path;
++                resource_drawable_path_by_resid_[static_cast<uint32_t>(resid)] =
++                    sel660->path;
++                resource_drawable_density_by_resid_[static_cast<uint32_t>(resid)] =
++                    sel660->selected_density();
++                std::cerr << "[F660-FWDR] getDrawable resid=0x" << std::hex
++                          << resid << std::dec
++                          << " -> framework_res file " << sel660->path
++                          << " (density=" << (int)sel660->selected_density()
++                          << ")" << std::endl;
++            }
++        }
+         std::string name;
+         {
+             auto nit = field_name_by_resid_.find(resid);
+@@ -7779,12 +7891,38 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+         std::string drawable_class = "Landroid/graphics/drawable/Drawable;";
+         bool is_layer_list_xml = false;
+         std::vector<std::pair<uint32_t, uint32_t>> layer_ids_resids;
++        // ── F-NEW-686 (#599 W32): per-layer item geometry (insets +
++        // bitmap gravity), parallel to layer_ids_resids — the composite
++        // paint face consumed through the heap fields layer:N:*.
++        struct F686LayerGeo {
++            int il, it, ir, ib;
++            uint32_t gravity;
++        };
++        std::vector<F686LayerGeo> layer_geo;
++        // F-NEW-686: resolved per-layer asset paths (parallel vector —
++        // filled by the intrinsic block, stored on the heap object as
++        // layer:N:path after allocation).
++        std::vector<std::string> layer_paths;
++        // F-NEW-654 (CS-6, #599 W1): the computed LayerDrawable intrinsic
++        // dims (max over the raster layers, density-scaled bucket→device).
++        int32_t f654_layer_w = 0, f654_layer_h = 0;
++        // F-NEW-654b: the dominant raster layer — the paint face.
++        int32_t f654_paint_w = 0, f654_paint_h = 0;
++        std::string f654_paint_path;
++        // F-NEW-687: the dominant layer's source density (stored with the
++        // paint face — the wrapper-drawable density law).
++        uint16_t f654_paint_density = 0;
+         if (path.size() > 4 &&
+             path.compare(path.size() - 4, 4, ".xml") == 0) {
+             std::vector<uint8_t> vxml;
+             {
+                 auto& rt13 = resources::ResourceRuntime::instance();
+-                vxml = rt13.apk().extract_entry_cached(path);
++                // F-NEW-660 (CS-10): framework-origin files read from the
++                // committed framework_res tree (never the app APK — the
++                // framework bytes live on disk, the S125 read law).
++                vxml = f660_fw_pkg
++                          ? rt13.framework_res_read(path)
++                          : rt13.apk().extract_entry_cached(path);
+             }
+             resources::AxmlParser vparser;
+             if (!vxml.empty() && vparser.parse(vxml)) {
+@@ -7815,9 +7953,212 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+                             if (a->value.is_reference())
+                                 lres = a->value.ref_id;
+                         }
++                        // ── F-NEW-686 (#599 W32): the <item> may carry its
++                        // raster as a <bitmap android:src> CHILD (AOSP
++                        // DrawableInflater: <item><bitmap …/></item> is the
++                        // second legal layer form — cpustats' qC.xml uses
++                        // it for the stat-bars overlay). The old parse only
++                        // read the android:drawable attribute, so bitmap-
++                        // child layers resolved to resid 0 and contributed
++                        // NOTHING to the intrinsic/dominant computation.
++                        uint32_t lgravity = 0;
++                        int l_il = 0, l_it = 0, l_ir = 0, l_ib = 0;
++                        auto dim_px = [](const resources::AxmlAttribute* a,
++                                         int def) -> int {
++                            if (a == nullptr) return def;
++                            if (a->value.is_dimension())
++                                return (int)std::lround(
++                                    a->value.dim_value);
++                            if (a->value.type ==
++                                resources::DataType::INT_DEC)
++                                return (int)a->value.data;
++                            return def;
++                        };
++                        for (const auto& child : item.children) {
++                            if (child.name == "bitmap") {
++                                if (const auto* a =
++                                        child.attr("src", "android")) {
++                                    if (a->value.is_reference() && lres == 0)
++                                        lres = a->value.ref_id;
++                                }
++                                if (const auto* a =
++                                        child.attr("gravity", "android")) {
++                                    if (a->value.type ==
++                                        resources::DataType::INT_DEC)
++                                        lgravity = a->value.data;
++                                }
++                            }
++                        }
++                        l_il = dim_px(item.attr("left", "android"), 0);
++                        l_it = dim_px(item.attr("top", "android"), 0);
++                        l_ir = dim_px(item.attr("right", "android"), 0);
++                        l_ib = dim_px(item.attr("bottom", "android"), 0);
+                         layer_ids_resids.emplace_back(lid, lres);
++                        layer_geo.emplace_back(
++                            F686LayerGeo{l_il, l_it, l_ir, l_ib, lgravity});
+                         ++li;
+                     }
++                    // ── F-NEW-654 (CS-6, #599 W1): LayerDrawable INTRINSIC
++                    // DIMS law. AOSP LayerDrawable.getIntrinsicWidth/Height:
++                    // the MAX over the layers' intrinsic dims; a raster
++                    // layer's intrinsic = its bitmap dims, density-scaled
++                    // bucket→device (the Drawable.ConstantState law). The
++                    // runtime resolves each layer resid → selected file →
++                    // PNG IHDR header (no full decode — the header IS the
++                    // dims) and the value is stored as __dr_width__/
++                    // __dr_height__ on the drawable object right after its
++                    // allocation — the SAME fields the raster-drawable
++                    // branch and the getIntrinsicWidth/Height bridge
++                    // already consume. Non-raster/missing layers contribute
++                    // nothing (AOSP: a layer without intrinsic size skips).
++                    {
++                        auto& rt654 = resources::ResourceRuntime::instance();
++                        if (rt654.loaded() ||
++                            rt654.ensure_loaded(apk_path_)) {
++                            // F-NEW-686: resolved paths parallel to
++                            // layer_ids_resids (stored on the heap object
++                            // after allocation — the composite face).
++                            layer_paths.assign(layer_ids_resids.size(),
++                                               std::string());
++                            for (size_t lidx686 = 0;
++                                 lidx686 < layer_ids_resids.size();
++                                 ++lidx686) {
++                                const auto& lir = layer_ids_resids[lidx686];
++                                if (lir.second == 0) continue;
++                                std::string lpath;
++                                auto lhit =
++                                    resource_drawable_path_by_resid_.find(
++                                        lir.second);
++                                if (lhit !=
++                                    resource_drawable_path_by_resid_.end()) {
++                                    lpath = lhit->second;
++                                } else {
++                                    std::vector<std::string> lentries;
++                                    for (const auto& e :
++                                         rt654.apk().list_entries_cached())
++                                        lentries.push_back(e.name);
++                                    auto lsel = rt654.arsc().select_file(
++                                        lir.second, lentries,
++                                        resources::device_config());
++                                    if (lsel) {
++                                        lpath = lsel->path;
++                                        resource_drawable_path_by_resid_
++                                            [lir.second] = lsel->path;
++                                        resource_drawable_density_by_resid_
++                                            [lir.second] =
++                                                lsel->selected_density();
++                                    }
++                                }
++                                // F-NEW-660 (CS-10): framework-origin layers
++                                // resolve from the fw table + the committed
++                                // framework_res tree (the app-table select_file
++                                // above is 0x7f-only).
++                                if (lpath.empty() &&
++                                    ((lir.second >> 24) & 0xff) == 0x01) {
++                                    auto lsel660 =
++                                        rt654.framework_drawable_file(
++                                            lir.second);
++                                    if (lsel660) {
++                                        lpath = lsel660->path;
++                                        resource_drawable_path_by_resid_
++                                            [lir.second] = lsel660->path;
++                                        resource_drawable_density_by_resid_
++                                            [lir.second] =
++                                                lsel660->selected_density();
++                                    }
++                                }
++                                const bool l_fw660 =
++                                    ((lir.second >> 24) & 0xff) == 0x01;
++                                // F-NEW-686: remember the resolved path
++                                // (raster or not — the composite paint
++                                // decodes rasters and skips others).
++                                if (lidx686 < layer_paths.size())
++                                    layer_paths[lidx686] = lpath;
++                                if (lpath.size() > 4 &&
++                                    (lpath.compare(lpath.size() - 4, 4,
++                                                   ".png") == 0 ||
++                                     lpath.compare(lpath.size() - 4, 4,
++                                                   ".PNG") == 0)) {
++                                    auto lbytes =
++                                        l_fw660
++                                            ? rt654.framework_res_read(lpath)
++                                            : rt654.apk().extract_entry_cached(
++                                                  lpath);
++                                    // PNG: 8B signature + 4B len + 4B
++                                    // "IHDR" + width/height (u32 BE).
++                                    if (lbytes.size() >= 24 &&
++                                        lbytes[0] == 0x89 &&
++                                        lbytes[1] == 'P' &&
++                                        lbytes[2] == 'N' &&
++                                        lbytes[3] == 'G') {
++                                        uint32_t bw =
++                                            ((uint32_t)lbytes[16] << 24) |
++                                            ((uint32_t)lbytes[17] << 16) |
++                                            ((uint32_t)lbytes[18] << 8) |
++                                            (uint32_t)lbytes[19];
++                                        uint32_t bh =
++                                            ((uint32_t)lbytes[20] << 24) |
++                                            ((uint32_t)lbytes[21] << 16) |
++                                            ((uint32_t)lbytes[22] << 8) |
++                                            (uint32_t)lbytes[23];
++                                        // Density scale: layer bucket →
++                                        // device (AOSP scaling law; bucket
++                                        // 0/unknown keeps the raw dims).
++                                        float scale = 1.0f;
++                                        auto dit =
++                                            resource_drawable_density_by_resid_
++                                                .find(lir.second);
++                                        uint16_t bucket =
++                                            dit ==
++                                                    resource_drawable_density_by_resid_
++                                                        .end()
++                                                ? 0
++                                                : dit->second;
++                                        uint16_t device_dpi =
++                                            resources::device_config().density;
++                                        if (bucket > 0 && device_dpi > 0 &&
++                                            bucket != device_dpi) {
++                                            scale = (float)device_dpi /
++                                                    (float)bucket;
++                                        }
++                                        int32_t sw =
++                                            (int32_t)(bw * scale + 0.5f);
++                                        int32_t sh =
++                                            (int32_t)(bh * scale + 0.5f);
++                                        if (sw > f654_layer_w) f654_layer_w = sw;
++                                        if (sh > f654_layer_h) f654_layer_h = sh;
++                                        // F-NEW-654b: the largest raster
++                                        // layer (by scaled area) is the
++                                        // drawable's PAINT face (the
++                                        // layer-list composite frontier is
++                                        // named; the dominant layer paints
++                                        // — the gauge base for cpustats'
++                                        // single000 nav icon).
++                                        if ((int64_t)sw * sh >
++                                            (int64_t)f654_paint_w *
++                                                f654_paint_h) {
++                                            f654_paint_w = sw;
++                                            f654_paint_h = sh;
++                                            f654_paint_path = lpath;
++                                            // F-NEW-687: the dominant
++                                            // layer's density — the
++                                            // LayerDrawable's paint-face
++                                            // density for the node capture.
++                                            auto pd687 =
++                                                resource_drawable_density_by_resid_
++                                                    .find(lir.second);
++                                            f654_paint_density =
++                                                pd687 !=
++                                                        resource_drawable_density_by_resid_
++                                                            .end()
++                                                    ? pd687->second
++                                                    : 0;
++                                        }
++                                    }
++                                }
++                            }
++                        }
++                    }
+                 }
+             }
+         }
+@@ -7826,6 +8167,42 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+         dv.type = DalvikType::INT32;
+         dv.int_val = resid;
+         heap_.set_object_field(dw, "resid", dv);
++        // ── F-NEW-654 (CS-6, #599 W1): the LayerDrawable intrinsic dims
++        // (AOSP LayerDrawable.getIntrinsicWidth/Height = max over the
++        // layers' raster dims, density-scaled). Stored on the SAME
++        // __dr_width__/__dr_height__ fields the raster branch and the
++        // getIntrinsicWidth/Height bridge consume — a WRAP_CONTENT
++        // image view holding this drawable then measures at its real
++        // icon size instead of filling the whole parent band (the
++        // cpustats toolbar nav-icon law: single000 layer-list).
++        if (is_layer_list_xml && f654_layer_w > 0 && f654_layer_h > 0) {
++            heap_.set_object_field(dw, "__dr_width__",
++                                   DalvikValue::make_int(f654_layer_w));
++            heap_.set_object_field(dw, "__dr_height__",
++                                   DalvikValue::make_int(f654_layer_h));
++            // F-NEW-654b: the dominant raster layer's APK path — the
++            // paint face consumed by setImageDrawable's probe (the
++            // LayerDrawable composite stays the named frontier).
++            if (!f654_paint_path.empty()) {
++                DalvikValue f654_pv;
++                f654_pv.type = DalvikType::STRING_REF;
++                f654_pv.string_val = f654_paint_path;
++                f654_pv.ref_id = 0;
++                heap_.set_object_field(dw, "__dr_paint_path__", f654_pv);
++                // F-NEW-687: the paint face's density (BitmapDrawable
++                // inDensity — consumed through wrappers by the node's
++                // src_density capture at setImageDrawable).
++                heap_.set_object_field(
++                    dw, "__dr_density__",
++                    DalvikValue::make_int(
++                        (int32_t)f654_paint_density));
++            }
++            std::cerr << "[F654-LAYER-INtrinsic] LayerDrawable resid=0x"
++                      << std::hex << resid << std::dec
++                      << " path=" << path << " intrinsic=" << f654_layer_w
++                      << "x" << f654_layer_h
++                      << " (max over layers, density-scaled)" << std::endl;
++        }
+         // R-NEW-464 closeout: per-layer captured state (AOSP
+         // LayerDrawable.inflate writes mChildren[i] with the item's
+         // android:id + android:drawable).
+@@ -7843,6 +8220,38 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+                     dw, "layer:" + std::to_string(li) + ":resid",
+                     DalvikValue::make_int(
+                         (int32_t)layer_ids_resids[li].second));
++                // ── F-NEW-686 (#599 W32): the COMPOSITE paint face — the
++                // per-layer resolved path + the item's insets + the
++                // bitmap child's gravity, consumed by setImageDrawable's
++                // layer routing and the render walk's composite paint
++                // (AOSP LayerDrawable.draw paints every layer in order).
++                if (li < layer_paths.size() &&
++                    !layer_paths[li].empty()) {
++                    DalvikValue lp686;
++                    lp686.type = DalvikType::STRING_REF;
++                    lp686.string_val = layer_paths[li];
++                    lp686.ref_id = 0;
++                    heap_.set_object_field(
++                        dw, "layer:" + std::to_string(li) + ":path", lp686);
++                }
++                if (li < layer_geo.size()) {
++                    heap_.set_object_field(
++                        dw, "layer:" + std::to_string(li) + ":left",
++                        DalvikValue::make_int(layer_geo[li].il));
++                    heap_.set_object_field(
++                        dw, "layer:" + std::to_string(li) + ":top",
++                        DalvikValue::make_int(layer_geo[li].it));
++                    heap_.set_object_field(
++                        dw, "layer:" + std::to_string(li) + ":right",
++                        DalvikValue::make_int(layer_geo[li].ir));
++                    heap_.set_object_field(
++                        dw, "layer:" + std::to_string(li) + ":bottom",
++                        DalvikValue::make_int(layer_geo[li].ib));
++                    heap_.set_object_field(
++                        dw, "layer:" + std::to_string(li) + ":gravity",
++                        DalvikValue::make_int(
++                            (int32_t)layer_geo[li].gravity));
++                }
+             }
+         }
+         DalvikValue pv;
+@@ -7904,6 +8313,19 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+                                                DalvikValue::make_int(iw));
+                         heap_.set_object_field(dw, "__dr_height__",
+                                                DalvikValue::make_int(ih));
++                        // ── F-NEW-687 (#599 W32): the drawable's SOURCE
++                        // DENSITY — the BitmapDrawable's inDensity. The
++                        // ImageView measure consumes the node's
++                        // src_density; a drawable set through a WRAPPER
++                        // (the appcompat tint path) previously lost it,
++                        // the measure fell to the mdpi default (160) and
++                        // every xhdpi asset measured ×(420/160) instead
++                        // of ×(420/320) — the cpustats nav icon's 236-wide
++                        // box (90px @xhdpi × 2.625). Storing it here lets
++                        // setImageDrawable capture it through wrappers.
++                        heap_.set_object_field(
++                            dw, "__dr_density__",
++                            DalvikValue::make_int((int32_t)r_density));
+                     }
+                 }
+             }
+@@ -8182,6 +8604,14 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+     //                            identically through any (spec >> 30)
+     //                            index reader, so the only consumer of the
+     //                            old convention was DEX-visible getMode.
++    //                            [W35 cross-reference: the same
++    //                            convention bug fired the appcompat ABCV
++    //                            width-contract ISEs of the W33/W34
++    //                            config-lane family — the lost W34 commit
++    //                            67f96fc4 carried the same masked-form
++    //                            fix; this region is the REMOTE canonical
++    //                            landing (f9e1d331), adopted verbatim by
++    //                            the W34 restoration.]
+     //   makeMeasureSpec(size, mode) = (size & ~MODE_MASK) | (mode & MODE_MASK)
+     //                            (AOSP mask form — accepts the mode BIT
+     //                            PATTERN; index-encoded callers 0/1/2

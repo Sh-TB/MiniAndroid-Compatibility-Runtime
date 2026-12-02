@@ -1,0 +1,543 @@
+{
+ "started": "2026-11-29T14:03:08",
+ "tests": {
+  "simple_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s130_laws_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp582_engine_probe_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "w15_dalvik_lit_from16_law_test": {
+   "attempt": 1,
+   "group": "TEST_CORE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "g04_hostile_test": {
+   "attempt": 1,
+   "group": "TEST_HOSTILE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": ""
+  },
+  "g06g08_hostile_test": {
+   "attempt": 1,
+   "group": "TEST_HOSTILE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": ""
+  },
+  "resource_hostile_test": {
+   "attempt": 1,
+   "group": "TEST_HOSTILE",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "lifecycle_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "input_pipeline_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "linear_layout_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "t280_rectf_choreo_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "t283_tablelayout_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "g10_layout_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "g11_ctor_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "mutf8_string_pool_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "resource_core_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "resource_config_selection_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s98_prefs_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s98_scroll_transform_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s98_text_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_cia_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_gif_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_layout_net_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s106_text2_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "encoded_value_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp583_gles_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "c9_bitmap_density_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "r25_dispatch_matrix_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp583_img004_bounds_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "gp_dex003_fuzz_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s225m_wave_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s231_view_resource_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s234_w26_engine_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s235_lane_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "FAIL",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": " \u2014 rc=1 got=1 want=1\n  FAIL  r9a_intent_extras_bool \u2014 rc=1 got=0 want=1\n  PASS  r10a_han_noop \u2014 rc=1 got=24 want=24\n  PASS  r1d_power_service_len \u2014 rc=1 got=5 want=5\n  PASS  r11a_listview_item_id \u2014 rc=1 got=1 want=1\n  PASS  r10b_han_removed \u2014 got=0 want=0\n  PASS  r4a_fragment_get_activity_host \u2014 ret_kind=7 obj=28 want=28\n  PASS  r5a_builder_seticon_identity \u2014 ret_kind=7 obj=29 want=29\n  PASS  r6a_arrayadapter_ctor_seeded \u2014 items=2 backing_ok=1\n  PASS  r7a_entries_listview_rows \u2014 rows=3 children=3\n  PASS  r7b_entries_adapter_backing_bound \u2014 adapter=o34 item[1]=Medium\n== 16 passed / 1 failed ==\n"
+  },
+  "s236_port_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "FAIL",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": "ASS  r9_f655_managed_query_forward \u2014 ok=1 status=0\n  PASS  r10_f656_urimatcher_superseded \u2014 hit=7 nohit=-1\n  PASS  r11_f596_instant_identity_value \u2014 oid1=26 oid2=27 ms1=1795961170088 ms2=1795961170088 (distinct identities; same-ms values may be EQUAL \u2014 the OpenJDK wall-clock face)\n  PASS  r12_f596_instant_negative_epoch \u2014 roundtrip=-1234567890123 (verbatim -1234567890123)\n  PASS  r13_f596_getxml_leak_empty_parser \u2014 obj#29 (the empty-document parser, no throw)\n  PASS  r14_f596_getxml_app_missing_throws \u2014 obj#0 (0 == the deferred NotFoundException, nothing fabricated)\n== 15 passed / 2 failed ==\n"
+  },
+  "s237_append_bounded_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s238_achievements_audit_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "FAIL",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": "ce)\n  PASS  r12_f644_packageinfo_application_info \u2014 pkginfo obj#24 with a live applicationInfo field\n  PASS  r13_s233_managed_query_unknown_authority \u2014 the loud deferred IAE + null (no provider installed; the forward itself ran \u2014 [F-NEW-655] trace)\n  PASS  r14_w19_urimatcher_law \u2014 match->7, miss->-1 (the ctor no-match code)\n  PASS  g1_f636_pd_compile \u2014 vert COMPILE=1 frag COMPILE=1 (both classify PD_TEXTURE_QUAD)\n  PASS  g2_f636_pd_link \u2014 LINK_STATUS=1 (the family-gated GP583-GLES-006 law)\n  PASS  g3_f636_pd_supported_and_locations \u2014 supported=true aXYZW=0 uCamera=1\n== 16 passed / 1 failed ==\n"
+  },
+  "s239_wave_stack_audit_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s240_generic_law_battery_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s241_compare_law_battery_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s243_font_pipeline_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s244_app_font_discovery_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s245_font_final_matrix_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s246_layout_closure_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s247_grid_rtl_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s248_sqlite_cursor_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s249_adapter_position_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s250_dialog_lifecycle_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s251_activity_result_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s252_view_state_flags_contract_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s646_boolean_arg_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s254_version_identity_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s17_focus_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_dimension_rounding_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_weightsum_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_text_layout_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_sql_shadow_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_renderer_surface_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_gravity_direction_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_linear_extras_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s18_constraint_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s19_grid_scroll_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s25_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s27_audit_laws_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  },
+  "s255_viewgroup_remove_law_test": {
+   "attempt": 1,
+   "group": "TEST_LAW",
+   "status": "PASS",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": ""
+  }
+ },
+ "peak": {
+  "min_free_gb": 5.857452392578125
+ },
+ "reserve_gb": 2.0,
+ "binary_sha": null,
+ "updated": "2026-11-29T14:08:55",
+ "summary": {
+  "counts": {
+   "PASS": 62,
+   "FAIL": 3
+  },
+  "total_discovered": 65,
+  "battery_groups": {
+   "TEST_CORE": 4,
+   "TEST_HOSTILE": 3,
+   "TEST_LAW": 58
+  }
+ }
+}

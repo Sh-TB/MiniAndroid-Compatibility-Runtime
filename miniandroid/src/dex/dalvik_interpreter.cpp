@@ -4230,6 +4230,41 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                               : 0)
                                       << " from " << current_class_ << "."
                                       << current_method_ << std::endl;
+                        } else if (local_name == "LifecycleOwner") {
+                            // T279-CONT (2026-11-28): AOSP ComponentActivity
+                            // IS the LocalLifecycleOwner inside compose
+                            // content — the accessor returns the current
+                            // Activity object, and the app's own bundled
+                            // ComponentActivity.getLifecycle() DEX then
+                            // answers its LifecycleRegistry (real androidx
+                            // bytecode, executed like any other app code —
+                            // F058 observers already drive it). Evidence:
+                            // com.attenomy.janken Lf1/a;.a ISE
+                            // "CompositionLocal LocalLifecycleOwner not
+                            // present" every composition pass (T279 unc 33
+                            // frontier; fresh stack run_t279_cont/
+                            // janken_stack.err). Same law family as
+                            // S22-LC-PROVIDE/S23-W1: AOSP error-string key,
+                            // app-agnostic, logged.
+                            uint32_t act_obj_llo = 0;
+                            if (shadow_registry_ != nullptr) {
+                                if (auto* act_llo =
+                                        shadow_registry_->find_as<
+                                            framework::ActivityShadow>())
+                                    act_obj_llo =
+                                        act_llo->current_activity_id();
+                            }
+                            if (act_obj_llo != 0) {
+                                lc_val = DalvikValue::make_object(
+                                    act_obj_llo, "Landroid/app/Activity;");
+                                provided = true;
+                            }
+                            std::cerr << "[T279-LLO-PROVIDE] "
+                                         "LocalLifecycleOwner accessor throw "
+                                         "contained — returning activity "
+                                         "LifecycleOwner o" << act_obj_llo
+                                      << " from " << current_class_ << "."
+                                      << current_method_ << std::endl;
                         }
                         if (provided) {
                         // The execute_return_object contract (halted_ +
@@ -4959,6 +4994,13 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
         // drain boundary clears it, so every enclosing frame in the parked
         // chain also exits.
         if (park_yield_pending_) {
+            break;
+        }
+        // F-NEW-642 half-2: the SystemClock.sleep park channel (the
+        // RuntimeShadow arm signals through this global — the same
+        // graceful frame-exit semantics as park_yield_pending_).
+        if (miniandroid::framework::g_f642_sc_park_wake.load(std::memory_order_relaxed) !=
+            INT64_MIN) {
             break;
         }
         // ────────────────────────────────────────────────────────────────

@@ -1,0 +1,290 @@
+{
+ "app.varlorg.unote_30": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "pins": {
+   "frame_000": "bc3dfe6d406cef57",
+   "frame_001": "bc3dfe6d406cef57",
+   "frame_002": "bc3dfe6d406cef57",
+   "frame_003": "bc3dfe6d406cef57",
+   "frame_004": "bc3dfe6d406cef57",
+   "frame_005": "bc3dfe6d406cef57"
+  }
+ },
+ "bouncy": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "pins": {
+   "frame_000": "fed2314542b3f448",
+   "frame_001": "37326cb2b8bb6bfe",
+   "frame_002": "fed2314542b3f448",
+   "frame_003": "37326cb2b8bb6bfe",
+   "frame_004": "fed2314542b3f448",
+   "frame_005": "37326cb2b8bb6bfe"
+  }
+ },
+ "com.darkempire78.opencalculator_53": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "pins": {
+   "frame_000": "a93342ae82810071",
+   "frame_001": "1f138ca0078da50f",
+   "frame_002": "1f138ca0078da50f",
+   "frame_003": "1f138ca0078da50f",
+   "frame_004": "1f138ca0078da50f",
+   "frame_005": "1f138ca0078da50f"
+  }
+ },
+ "com.dozingcatsoftware.bouncy_43": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "pins": {
+   "frame_000": "fed2314542b3f448",
+   "frame_001": "37326cb2b8bb6bfe",
+   "frame_002": "fed2314542b3f448",
+   "frame_003": "37326cb2b8bb6bfe",
+   "frame_004": "fed2314542b3f448",
+   "frame_005": "37326cb2b8bb6bfe"
+  }
+ },
+ "com.emmanuelmess.tictactoe_3": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ },
+ "com.github.muellerma.stopwatch_6": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "d602648e8e401895",
+   "frame_001": "d602648e8e401895",
+   "frame_002": "d602648e8e401895",
+   "frame_003": "d602648e8e401895",
+   "frame_004": "d602648e8e401895",
+   "frame_005": "d602648e8e401895"
+  }
+ },
+ "com.traffar.gomoku_4": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ },
+ "de.duenndns.gmdice_8": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "pins": {
+   "frame_000": "31e7256af3753385",
+   "frame_001": "31e7256af3753385",
+   "frame_002": "31e7256af3753385",
+   "frame_003": "31e7256af3753385",
+   "frame_004": "31e7256af3753385",
+   "frame_005": "31e7256af3753385"
+  }
+ },
+ "de.saschahlusiak.freebloks_184": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ },
+ "dooz_23_toplevel": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "d602648e8e401895",
+   "frame_001": "d602648e8e401895",
+   "frame_002": "d602648e8e401895",
+   "frame_003": "d602648e8e401895",
+   "frame_004": "d602648e8e401895",
+   "frame_005": "d602648e8e401895"
+  }
+ },
+ "dubrowgn.microtimer_8": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "pins": {
+   "frame_000": "ade7d195d7dad224",
+   "frame_001": "ade7d195d7dad224",
+   "frame_002": "ade7d195d7dad224",
+   "frame_003": "ade7d195d7dad224",
+   "frame_004": "ade7d195d7dad224",
+   "frame_005": "ade7d195d7dad224"
+  }
+ },
+ "fishrings_v1.23_vc6": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ },
+ "io.github.yamin8000.dooz_23": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "d602648e8e401895",
+   "frame_001": "d602648e8e401895",
+   "frame_002": "d602648e8e401895",
+   "frame_003": "d602648e8e401895",
+   "frame_004": "d602648e8e401895",
+   "frame_005": "d602648e8e401895"
+  }
+ },
+ "opmt_v0.1.2_vc1": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   0,
+   0,
+   0
+  ],
+  "pins": {
+   "frame_000": "00991a04d60b68e7",
+   "frame_001": "00991a04d60b68e7",
+   "frame_002": "00991a04d60b68e7",
+   "frame_003": "00991a04d60b68e7",
+   "frame_004": "00991a04d60b68e7",
+   "frame_005": "00991a04d60b68e7"
+  }
+ },
+ "org.kirkezz.rttt_3": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ },
+ "org.secuso.privacyfriendlymemory_100": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ },
+ "stack.tower3d_1": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ },
+ "tripeaks_v1.2.1_vc4": {
+  "verdict": "DETERMINISTIC",
+  "rcs": [
+   1,
+   1,
+   1
+  ],
+  "pins": {
+   "frame_000": "b5a7a35d5fe0564b",
+   "frame_001": "b5a7a35d5fe0564b",
+   "frame_002": "b5a7a35d5fe0564b",
+   "frame_003": "b5a7a35d5fe0564b",
+   "frame_004": "b5a7a35d5fe0564b",
+   "frame_005": "b5a7a35d5fe0564b"
+  }
+ }
+}

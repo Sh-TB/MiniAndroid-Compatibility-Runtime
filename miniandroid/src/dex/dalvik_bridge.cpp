@@ -86,6 +86,12 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                           ApiCallTrace::Status& status,
                                           uint32_t method_idx_hint) {
     bridge_census_init();
+    if (diag_env("MINIANDROID_BRIDGE_ROUTE")) {
+        static thread_local uint64_t brc = 0;
+        if (brc++ < 40)
+            std::cerr << "[BRIDGE-ROUTE] chain-entry " << class_name << "."
+                      << method << std::endl;
+    }
     BridgeCensusGuard c97_census_guard;
     if (bridge_census().on) c97_census_guard.begin(class_name, method);
 
@@ -329,10 +335,18 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     }
     DalvikBridgeFrame fr{class_name, method, args_raw, args,
                              result, status, method_idx_hint};
-    if (bridge_domain_jdk(fr)) return true;
-    if (bridge_domain_android_core(fr)) return true;
-    if (bridge_domain_ui_graphics(fr)) return true;
-    if (bridge_domain_app_runtime(fr)) return true;
+    { static thread_local uint64_t rp = 0;
+      if (method == "myLooper" && rp++ < 6)
+          std::cerr << "[ROUTE-PROBE] domain-chain myLooper" << std::endl; }
+    if (bridge_domain_jdk(fr)) { return true; }
+    if (bridge_domain_android_core(fr)) { return true; }
+    if (bridge_domain_ui_graphics(fr)) { return true; }
+    if (bridge_domain_app_runtime(fr)) {
+        { static thread_local uint64_t rp2 = 0;
+          if (method == "myLooper" && rp2++ < 6)
+              std::cerr << "[ROUTE-PROBE] claimed-by app_runtime" << std::endl; }
+        return true;
+    }
     if (bridge_domain_io_lang(fr)) return true;
     result = DalvikValue::make_void();
     return true;

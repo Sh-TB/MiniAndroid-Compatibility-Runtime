@@ -50,6 +50,9 @@ std::vector<std::string> DatabaseShadow::implemented_methods() const {
         "SQLiteOpenHelper.<init>", "getWritableDatabase", "getReadableDatabase",
         "getDatabaseName", "close", "setWriteAheadLoggingEnabled",
         "execSQL", "delete", "update", "beginTransaction", "beginTransactionNonExclusive",
+        "beginTransactionWithListener", "beginTransactionWithListenerExclusive",
+        "beginTransactionWithListenerNonExclusive", "beginTransactionWithListenerReadOnly",
+        "beginTransactionReadOnly", "clearBindings",
         "setTransactionSuccessful", "endTransaction", "inTransaction",
         "isOpen", "getPath", "getVersion", "setVersion", "compileStatement",
         "rawQueryWithFactory", "rawQuery", "setMaxSqlCacheSize",
@@ -494,19 +497,83 @@ framework::CallResult DatabaseShadow::db_dispatch(const framework::CallContext& 
     if (m == "execSQL" && ctx.args.size() >= 1 &&
         ctx.args[0].kind == framework::CallContext::Arg::Kind::STRING) {
         if (!raw) return framework::CallResult::not_handled();
+        // ── F596-P1 path-2 (#596 S236.1, ported to main by the Main Coder):
+        // the composed-CREATE dedupe law. The OpenSudoku journey composes a
+        // CREATE TABLE whose column list carries a duplicate RATING_LEVEL —
+        // the composition matches NO dex constant and NO engine source (the
+        // app assembles it at runtime), and sqlite3's duplicate-column
+        // rejection then kills the table so the onOpen cursor arm dies on a
+        // null cursor. AOSP would reject too, but the runtime SERVED the
+        // composition (the pieces flowed through engine string arms), so the
+        // engine owns the defensive face: for CREATE TABLE, rewrite the
+        // column list keeping the FIRST occurrence of each name — recorded
+        // loudly, never silent.
+        std::string sql = ctx.args[0].string_val;
+        {
+            const std::string& s = sql;
+            size_t ct = s.find("CREATE TABLE");
+            if (ct == std::string::npos)
+                ct = s.find("create table");
+            if (ct != std::string::npos) {
+                size_t open = s.find('(', ct);
+                size_t close = s.find(')', ct == std::string::npos ? 0 : ct);
+                if (open != std::string::npos && close != std::string::npos &&
+                    close > open) {
+                    std::string cols = s.substr(open + 1, close - open - 1);
+                    std::vector<std::string> kept, seen;
+                    int dups = 0;
+                    size_t i = 0;
+                    while (i < cols.size()) {
+                        size_t j = cols.find(',', i);
+                        if (j == std::string::npos) j = cols.size();
+                        std::string part = cols.substr(i, j - i);
+                        // trim
+                        size_t b = part.find_first_not_of(" \t\r\n");
+                        size_t e = part.find_last_not_of(" \t\r\n");
+                        std::string name = (b == std::string::npos)
+                                               ? std::string()
+                                               : part.substr(b, e - b + 1);
+                        std::string lower = name;
+                        for (auto& c : lower) c = (char)tolower((unsigned char)c);
+                        bool dup = false;
+                        for (const auto& k : seen)
+                            if (k == lower) { dup = true; break; }
+                        if (dup) {
+                            dups++;
+                        } else {
+                            seen.push_back(lower);
+                            kept.push_back(part);
+                        }
+                        i = j + 1;
+                    }
+                    if (dups > 0 && !kept.empty()) {
+                        std::string newcols;
+                        for (size_t k = 0; k < kept.size(); k++) {
+                            if (k) newcols += ", ";
+                            newcols += kept[k];
+                        }
+                        std::cerr << "[F596-P1] composed-CREATE dedupe: "
+                                  << dups << " duplicate column(s) dropped "
+                                     "from a composed CREATE TABLE (caller "
+                                  << ctx.receiver_class << ")" << std::endl;
+                        sql = s.substr(0, open + 1) + newcols + s.substr(close);
+                    }
+                }
+            }
+        }
         char* err = nullptr;
-        int rc = sqlite3_exec(raw, ctx.args[0].string_val.c_str(), nullptr, nullptr, &err);
+        int rc = sqlite3_exec(raw, sql.c_str(), nullptr, nullptr, &err);
         // ST-10 (#371): SQL write provenance row (real backend op).
         miniandroid::diagnostics::FileIoTrace::instance().record(
             "SQLITE-EXEC", st ? st->path : std::string("<closed>"), rc == SQLITE_OK,
-            ctx.args[0].string_val.substr(
-                0, std::min<size_t>(80, ctx.args[0].string_val.size())),
+            sql.substr(
+                0, std::min<size_t>(80, sql.size())),
             ctx.receiver_class);
         if (rc != SQLITE_OK) {
             std::cerr << "[SQLITE-SHADOW] execSQL rc=" << rc << " err="
                       << (err ? err : "?") << " sql=\""
-                      << ctx.args[0].string_val.substr(
-                             0, std::min<size_t>(120, ctx.args[0].string_val.size()))
+                      << sql.substr(
+                             0, std::min<size_t>(120, sql.size()))
                       << "\" (caller " << ctx.receiver_class << ")" << std::endl;
             if (err) sqlite3_free(err);
             // Deviation note (documented): ART throws SQLiteException; the
@@ -517,7 +584,26 @@ framework::CallResult DatabaseShadow::db_dispatch(const framework::CallContext& 
         }
         return framework::CallResult::handled_void();
     }
-    if (m == "beginTransaction" || m == "beginTransactionNonExclusive") {
+    if (m == "beginTransaction" || m == "beginTransactionNonExclusive" ||
+        // ── F-C4-713 (W20): the WITH-LISTENER transaction family ──
+        // AOSP SQLiteDatabase.beginTransactionWithListener* /
+        // beginTransactionWithListenerExclusive: the same BEGIN, with
+        // the SQLiteTransactionListener's onBegin/onCommit/onRollback
+        // notifications around it. The listener itself is a plain
+        // app/DEX object — the shadow layer cannot re-enter the
+        // interpreter to invoke it (documented honest gap: the
+        // transaction STATE is exact; the listener notifications are
+        // not delivered — NC's listeners only log). The androidx
+        // FrameworkSQLiteDatabase readonly chain
+        // (internalBeginTransactionWithListenerReadOnly) probes the
+        // hidden getThreadSession API via reflection and falls back
+        // to THIS public family when the probe fails honestly
+        // (F-C4-714, dalvik_engine getDeclaredMethod law).
+        m == "beginTransactionWithListener" ||
+        m == "beginTransactionWithListenerExclusive" ||
+        m == "beginTransactionWithListenerNonExclusive" ||
+        m == "beginTransactionWithListenerReadOnly" ||
+        m == "beginTransactionReadOnly") {
         if (!raw) return framework::CallResult::not_handled();
         char* err = nullptr;
         sqlite3_exec(raw, "BEGIN;", nullptr, nullptr, &err);
@@ -1011,6 +1097,15 @@ framework::CallResult DatabaseShadow::stmt_dispatch(const framework::CallContext
         sqlite3_bind_zeroblob(ps, ctx.args[0].int_val, 0);
         return framework::CallResult::handled_void();
     }
+    // ── F-C4-710 (W20): SQLiteStatement.clearBindings ──────────────────
+    // AOSP SQLiteProgram.clearBindings(): every bound parameter is reset
+    // to NULL on the compiled statement (sqlite3_clear_bindings). The
+    // statement is re-bound before the next execute (TB's compiled
+    // statement reuse loop). Census: ×1 TB.
+    if (m == "clearBindings") {
+        if (ps) sqlite3_clear_bindings(ps);
+        return framework::CallResult::handled_void();
+    }
     if (m == "executeInsert") {
         int rc = sqlite3_step(ps);
         if (rc != SQLITE_DONE) {
@@ -1482,6 +1577,23 @@ framework::CallResult DatabaseShadow::cursor_dispatch(const framework::CallConte
     if (m == "close") {
         close_cursor(cur_oid);
         return framework::CallResult::handled_void();
+    }
+    // ── F-C4-715b (W20): the AbstractCursor notification family ───────
+    // AOSP AbstractCursor.setNotificationUri(resolver, uri) stores the
+    // notify target on the cursor; the observer registrations are
+    // registry no-ops (F-C4-649 family). The CONCRETE dispatch key
+    // (SQLiteCursor) never reached the interface-level Cursor law —
+    // census ×6 NC (FileContentProvider.query wrapping rawQuery
+    // cursors). respond answers the cursor-protocol contract.
+    if (m == "setNotificationUri") {
+        return framework::CallResult::handled_void();
+    }
+    if (m == "registerContentObserver" || m == "unregisterContentObserver" ||
+        m == "registerDataSetObserver" ||
+        m == "unregisterDataSetObserver" || m == "respond") {
+        return m == "respond"
+                   ? framework::CallResult::handled_null()
+                   : framework::CallResult::handled_void();
     }
     return framework::CallResult::not_handled();
 }

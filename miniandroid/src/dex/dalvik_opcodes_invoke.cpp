@@ -230,6 +230,13 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
     // treats args[0] as `this` (instance method, not static).
     bool saved_is_static = current_invoke_is_static_;
     current_invoke_is_static_ = false;
+    // T280 (KA-KYK-033): RAII scope guard — the F-141 null-receiver early
+    // return exits without the manual tail restore. Same pattern
+    // execute_invoke_interface already uses (F-023).
+    struct IsStaticRestore {
+        bool& flag; bool saved;
+        ~IsStaticRestore() { flag = saved; }
+    } is_static_restore{current_invoke_is_static_, saved_is_static};
 
     // EXP-062: Debug — trace ALL invoke-virtual entry in PhoneView.<init>
     if (diag_env("MINIANDROID_EXP062_TRACE") && current_class_.find("PhoneView") != std::string::npos &&
@@ -1166,6 +1173,13 @@ bool DalvikExecutionEngine::execute_invoke_direct(uint32_t pc, InstructionTrace&
     // for invoke-direct calls (instance methods).
     bool saved_is_static = current_invoke_is_static_;
     current_invoke_is_static_ = false;
+    // T280 (KA-KYK-033): RAII scope guard — the F-141 null-receiver early
+    // return exits without the manual tail restore. Same pattern
+    // execute_invoke_interface already uses (F-023).
+    struct IsStaticRestore {
+        bool& flag; bool saved;
+        ~IsStaticRestore() { flag = saved; }
+    } is_static_restore{current_invoke_is_static_, saved_is_static};
     
     uint16_t instr = bytecode_[pc];
     // EXP-037 Phase B (BLOCKER-015 FIX): 35c format is "AA|op BBBB FEDC"
@@ -1478,6 +1492,15 @@ bool DalvikExecutionEngine::execute_invoke_static(uint32_t pc, InstructionTrace&
     //   - bridge_to_api → try_shadow_dispatch inside callees sees false (instance)
     bool saved_is_static = current_invoke_is_static_;
     current_invoke_is_static_ = true;
+    // T280 (KA-KYK-033): RAII scope guard — the Class.forName /
+    // SystemProperties special exits below advance pc_ and return SUCCESS
+    // without the manual tail restore, leaking TRUE across invoke
+    // boundaries (every later handler's save captures the corrupted
+    // state). Same pattern execute_invoke_interface already uses (F-023).
+    struct IsStaticRestore {
+        bool& flag; bool saved;
+        ~IsStaticRestore() { flag = saved; }
+    } is_static_restore{current_invoke_is_static_, saved_is_static};
 
     uint16_t instr = bytecode_[pc];
     // EXP-037 Phase B (BLOCKER-015 FIX): 35c format is "AA|op BBBB FEDC"
@@ -6252,7 +6275,21 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
                                     "()V");
     park_drain_last_depth_ = saved_drain_depth;
     if (ts_shadow) ts_shadow->set_active_drained_thread(saved_active_thread);
-    if (park_yield_pending_) {
+    bool f642_sc_parked =
+        miniandroid::framework::g_f642_sc_park_wake.load(std::memory_order_relaxed) != INT64_MIN;
+    if (f642_sc_parked) {
+        // F-NEW-642 half-2: consume the SystemClock.sleep park channel —
+        // the same mark_thread_yielded registration the Thread.sleep park
+        // path takes (the body is BLOCKED, not dead; the first scheduler
+        // boundary at/after the wake re-drains it).
+        park_yield_pending_ = false;
+        int64_t sc_wake =
+            miniandroid::framework::g_f642_sc_park_wake.exchange(INT64_MIN,
+                                          std::memory_order_relaxed);
+        if (ts_shadow)
+            ts_shadow->mark_thread_yielded(
+                thread_oid, target_oid ? target_oid : thread_oid, sc_wake);
+    } else if (park_yield_pending_) {
         park_yield_pending_ = false;  // parked worker frame chain fully unwound
         // F-150 (S72-W4): the body is BLOCKED on Thread.sleep (AOSP), not
         // dead — register it with its WAKE time so the first scheduler

@@ -1,0 +1,25 @@
+{
+ "clone": "/tmp/audit_clone (imported from render100_lane_r3.bundle, branch render100-lane-r3 @ 7fa18f99)",
+ "lane_dir_dependence": false,
+ "build": {
+  "rc": 0,
+  "binary_sha16": "d3bf000a927e6484",
+  "note": "differs from the lane binary 98493dd1292297bf only by embedded absolute build paths in -g debug info \u2014 expected, documented"
+ },
+ "gates": {
+  "s647": "17/17",
+  "f714": "9/9",
+  "s703": "3 checks, 0 failures",
+  "golden_faces": {
+   "f000": "65ebe061d70cb0d3",
+   "f003": "59c1c1c6fcd684e0",
+   "byte_exact": true
+  },
+  "toggle": {
+   "rc": "see TOG_RC",
+   "COMPOUND_TOGGLE": "counted in clone_tog.log",
+   "pref_write": "StartOnBoot=true"
+  }
+ },
+ "commit": "7fa18f99"
+}

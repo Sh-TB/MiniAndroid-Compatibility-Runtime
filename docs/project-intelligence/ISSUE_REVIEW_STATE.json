@@ -1,0 +1,311 @@
+{
+ "checkpoint_version": 1,
+ "updated": "2026-11-29T14:40:00Z",
+ "inventory": {
+  "file": "ISSUE_INVENTORY.json",
+  "total_issues": 716,
+  "open": 595,
+  "closed": 121,
+  "total_comments": 3113,
+  "fetch_verified": "pages 1-8, last page short (18 rows) — pagination to exhaustion"
+ },
+ "processed": {
+  "seed_prior_sessions": {
+   "issues": [
+    582,
+    583,
+    592,
+    596,
+    597,
+    612,
+    613,
+    626,
+    627,
+    640,
+    703,
+    707,
+    713,
+    714
+   ],
+   "provenance": "T280-T283 sessions (state.json queue + INTEGRATION_LEDGER C1-C7)"
+  },
+  "batch_1": {
+   "date": "2026-11-29",
+   "full_deep_read": [
+    8,
+    354,
+    441,
+    492,
+    536,
+    557,
+    588,
+    618,
+    619,
+    620,
+    636
+   ],
+   "machine_processed_head_tail": [
+    364,
+    519,
+    520,
+    521
+   ],
+   "comments_total": 921,
+   "comments_deep_read": 479,
+   "last_comment_ids": {
+    "8": 5685160518,
+    "354": 5961411302,
+    "364": 6342299975,
+    "441": 7226321586,
+    "492": 7184727622,
+    "519": 6830573046,
+    "520": 7058331790,
+    "521": 7039695429,
+    "536": 6800140357,
+    "557": 6776717422,
+    "588": 6883132123,
+    "618": 7029674636,
+    "619": 7133278971,
+    "620": 7050045350,
+    "636": 7202680585
+   },
+   "ledger": "ISSUE_REVIEW_LEDGER.md"
+  },
+  "batch_2": {
+   "date": "2026-11-29",
+   "full_deep_read": [
+    565,
+    566,
+    570,
+    573,
+    574,
+    575,
+    577,
+    579,
+    581,
+    599,
+    718
+   ],
+   "comments_total": 141,
+   "comments_deep_read": 141,
+   "fetch_tool": "scripts/issue_batch2_fetch.py (paged to short page; 0/11 count mismatches)",
+   "condense_tool": "scripts/issue_batch2_condense.py",
+   "raw_dir": "t282_work/issue_batch2/raw",
+   "condensed_dir": "t282_work/issue_batch2/condensed",
+   "plan_note": "plan members 596/612/627 were seed-processed already; slots spent on 599+718",
+   "session_fresh_reads_extra": [
+    709,
+    713,
+    717,
+    719
+   ],
+   "reconciliation": {
+    "head": "42992d2a9",
+    "method": "git merge-base --is-ancestor + grep",
+    "landed": [
+     "f34a4b12 (A-R3 R2/R4)",
+     "b24e1765+73a238ce (#577 opcodes)",
+     "96878de8 (F-NEW-685)",
+     "2c36ac34f (TableLayout)",
+     "F-NEW-277 vsync",
+     "W17 regionMatches/contains",
+     "MINIANDROID_HTTP_MODE"
+    ],
+    "not_landed": [
+     "cpustats W34-37 input-truth (69ebc96c..a4503e4e absent from remote)",
+     "layout-geometry merge bf6b9a7a (absent from remote)",
+     "dooz CONT-133 49f0b649 (needs S240 base 0dae5fb8 reconstruction)",
+     "A-3 effective_density_dpi (#521 stack)",
+     "A-6 s248_color law test"
+    ]
+   },
+   "ledger": "ISSUE_REVIEW_LEDGER.md",
+   "corrections": [
+    "#581 verdict corrected: A-R5 LANDED (39b7ab69, #584 GP receipt; ancestry-verified) — batch-2 digest read only comments C1-C4",
+    "#581 A-R4 LANDED (b24e1765, S215 verdict)"
+   ]
+  }
+ },
+ "workstreams": {
+  "WS-layout": {
+   "issues": [
+    636,
+    520,
+    697,
+    696,
+    713,
+    718,
+    719
+   ],
+   "note": "LAYOUT-GEOMETRY family; T283 (2c36ac34f) TableLayout member landed; converge merge bf6b9a7a still local-only"
+  },
+  "WS-concurrency": {
+   "issues": [
+    519,
+    441,
+    619
+   ],
+   "note": "java.util.concurrent closure + executor submit laws"
+  },
+  "WS-gl-native": {
+   "issues": [
+    557,
+    441,
+    354
+   ],
+   "note": "libGDX/GL/native chain"
+  },
+  "WS-campaign": {
+   "issues": [
+    364,
+    588,
+    8
+   ],
+   "note": "corpus campaigns + upstream reuse"
+  },
+  "WS-intake": {
+   "issues": [
+    521,
+    618,
+    619,
+    636,
+    574,
+    575,
+    599,
+    718
+   ],
+   "note": "receipted comment-delivered patches / verified-green local trees never merged — the integration backlog; root cause = PAT lacks Contents:write (proven #570)"
+  },
+  "WS-dooz": {
+   "issues": [
+    573,
+    575,
+    709
+   ],
+   "note": "dooz render frontier: framework_res (closed) -> F720 zombie (gated OFF, unlanded) -> stale-global law (landed); qual-compose-001 local-only"
+  },
+  "WS-tools": {
+   "issues": [
+    570,
+    565
+   ],
+   "note": "tool audit 25/25 closed + K-1..K-7 governance law"
+  }
+ },
+ "engineering_queue": [
+  {
+   "id": "G-0",
+   "priority": "P0-BLOCKING",
+   "task": "provide push credential (Contents:R+W PAT) — sandbox PAT is DEAD (401); unblocks B-1/B-2 and every landing",
+   "source": "#570 probe, #599 C24-C28, #719 §6, #718 C4",
+   "status": "RESOLVED (2026-11-29)"
+  },
+  {
+   "id": "B-1",
+   "priority": "P0",
+   "task": "land W21 17/17 gated stack (F-C4-696..721 behind MINIANDROID_F720_LAW DEFAULT-OFF)",
+   "source": "#575 w21_cumulative_src.diff sha256-verified",
+   "status": "DONE (C10 landing wave)"
+  },
+  {
+   "id": "B-2",
+   "priority": "P0",
+   "task": "push two FF-ready green lines: cpustats 69ebc96c..a4503e4e + layout-geometry merge bf6b9a7a",
+   "source": "#599 C24-C28; #718/#719",
+   "status": "BLOCKED-ON-G-0"
+  },
+  {
+   "id": "B-3",
+   "priority": "P0",
+   "task": "boolean-arg law: as_bool reader + sweep 574 INT32 test sites (re-verified absent 2026-11-29)",
+   "source": "#636 comments 7202402849/7202409524 + artifacts 51-54",
+   "status": "PHASE1 DONE; 574-site sweep open (per-site semantic)"
+  },
+  {
+   "id": "B-4",
+   "priority": "P1",
+   "task": "land A-R5 Collections/R23 16-method face + R24/R25/R27",
+   "source": "#581 C4 (patch sha16 35e0c189b6d21746, base 14c4bf4e)",
+   "status": "RETIRED (already landed: b24e1765 + 39b7ab69)"
+  },
+  {
+   "id": "B-5",
+   "priority": "P1",
+   "task": "cpustats G3 sysfs virtual8 law (default or boot line)",
+   "source": "#599 F-NEW-646c + CS-8 lesson",
+   "status": "DONE (env opt-in; default-vs-boot-line open)"
+  },
+  {
+   "id": "B-6",
+   "priority": "P1",
+   "task": "land F-NEW-673/674/675 (#619) + S206 assetfd/dpi stack (#521) — both re-verified absent",
+   "source": "#619 c-7013135506/c-7013397338; #521 receipts",
+   "status": "673/674 DONE; S206 stack open (B-6 remainder)"
+  },
+  {
+   "id": "A-4",
+   "priority": "P1",
+   "task": "#441 verify AATLS atlas fix 3b334198 (~1000s run) + regression A/B + RSS watch",
+   "source": "#441 comment 7226321586",
+   "status": "PENDING"
+  },
+  {
+   "id": "A-6",
+   "priority": "P2",
+   "task": "register s248_color_parse_law_test (38 models) into TEST_LAW (re-verified absent 2026-11-29)",
+   "source": "#618 c-6990532052",
+   "status": "PENDING"
+  },
+  {
+   "id": "A-7",
+   "priority": "P3",
+   "task": "#354 empty-view-tree family (≈43 tickets shared root)",
+   "source": "#354 S115 sweep",
+   "status": "PENDING"
+  }
+ ],
+ "next_batch": {
+  "number": 3,
+  "issues": [
+   556,
+   696,
+   697,
+   698,
+   700,
+   701,
+   702,
+   704,
+   705,
+   706,
+   715,
+   716
+  ],
+  "min_fully_processed": 10,
+  "note": "LAYOUT-GEOMETRY defect family + route-aware execution + recent trackers"
+ },
+ "recovery_law": "Resume from this file + ISSUE_REVIEW_LEDGER.md; never restart the review from scratch; raw condensed histories in t282_work/issue_batch1/ and t282_work/issue_batch2/ (session-local; re-derivable via scripts/issue_batch_fetch.py / issue_batch2_fetch.py + condensers)",
+ "landing_wave": {
+  "date": "2026-11-29",
+  "gate": "G-0 resolved (fresh Contents:R+W PAT; push+comments working)",
+  "landed": {
+   "B-1": "#575 W21 17/17 gated stack (non-destructive head reconciliation; F-C4-638b duplicate getExtras arm regression found by battery + fixed; MINIANDROID_F720_LAW DEFAULT-OFF)",
+   "B-3p1": "#636 as_bool contract + s646_boolean_arg_law_test 15/15 (aliasing sweep honestly reverted — NSDMI zero-fill)",
+   "B-5": "#599 G3 sysfs virtual8 law (env opt-in)",
+   "B-6h1": "#619 F-NEW-673/674 (CLEAN applies)"
+  },
+  "retired": {
+   "B-4": "A-R4 b24e1765 + A-R5 39b7ab69 already landed (ancestry-verified)"
+  },
+  "campaigns": [
+   "TEST_CAMPAIGN_LEDGER_B2_LAND.json (caught 3 regressions)",
+   "TEST_CAMPAIGN_LEDGER_B2_LAND2.json (final fresh 65-target)"
+  ],
+  "receipts": [
+   "#575",
+   "#619",
+   "#599",
+   "#636",
+   "#717 follow-up"
+  ]
+ }
+}

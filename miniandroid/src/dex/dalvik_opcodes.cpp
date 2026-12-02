@@ -2455,7 +2455,7 @@ bool DalvikExecutionEngine::execute_iput(uint32_t pc, InstructionTrace& trace) {
                         ? obj_ref.object_id : 0;
                 std::string d8_v = "?";
                 if (src_val.type == DalvikType::BOOLEAN)
-                    d8_v = src_val.bool_val ? "T" : "F";
+                    d8_v = src_val.int_val ? "T" : "F";
                 else if (src_val.type == DalvikType::INT32)
                     d8_v = src_val.int_val ? "T" : "F";
                 std::cerr << "[D8-EWRITE] w#" << d8_wn

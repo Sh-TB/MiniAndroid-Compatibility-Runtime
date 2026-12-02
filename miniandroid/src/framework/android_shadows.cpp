@@ -22,6 +22,7 @@
 #include <atomic>
 #include <algorithm>
 #include <chrono>
+#include <thread>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
@@ -977,11 +978,152 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
     //  * emptyList()          — immutable empty list.
     // ────────────────────────────────────────────────────────────────────────
     if (ctx.class_name == "Ljava/util/Collections;" && !ctx.has_receiver) {
+        // ── F-C4-621 (W15, Coder-4): Collections.sort(List) NATURAL ORDER ──
+        // OpenJDK contract: in-place stable sort by each element's OWN
+        // natural ordering (Comparable.compareTo), TimSort-visible as a
+        // stable total order. Pre-fix: NO handler for the static 1-arg
+        // form (the K14 face covers only the instance
+        // List.sort(Comparator)) → the typed-default no-op left lists
+        // UNORDERED — live root (Tusky 33.1, W12 chain, re-measured W15
+        // on main@912f644a): okio's BOM table (R8-relocated into the
+        // glide package, Lcom/bumptech/glide/h;.d) is built from a list
+        // the app sorts with Collections.sort — unsorted → binary-search
+        // AIOOBE at pc=0x5b/0x1a8/0x11b ×N → glide request manager init
+        // dies → every avatar/emoji list stays empty. Element-kind law:
+        // string slots compare with the String.compareTo char order
+        // inline (no DEX round-trip), int slots with Integer natural
+        // order, object slots with the element's REAL DEX compareTo on
+        // its runtime class (the engine dispatches the app's own
+        // Comparable). Mixed kinds / non-Comparable / >4096 elements →
+        // honest not_handled (K14 parity bound).
+        if (m == "sort" && ctx.args.size() >= 1) {
+            const auto& dex_invoke = CollectionShadow::dex_invoke_slot();
+            uint32_t list_id = ctx.arg_as_object(0, 0);
+            if (list_id == 0) return CallResult::not_handled();
+            auto* sstate = get_or_create(list_id, /*is_map=*/false);
+            if (!sstate || sstate->is_map)
+                return CallResult::not_handled();
+            const int32_t n = static_cast<int32_t>(sstate->elements.size());
+            if (n < 2) return CallResult::handled_void();
+            if (n > 4096) return CallResult::not_handled();  // honesty bound
+            auto slot_to_arg621 = [](const CollectionState& st,
+                                     int32_t i) -> CallContext::Arg {
+                CallContext::Arg a;
+                uint8_t k = i < static_cast<int32_t>(st.elem_kinds.size())
+                                ? st.elem_kinds[i]
+                                : (st.elements[i] != 0 ? uint8_t{1} : uint8_t{0});
+                if (k == 4) {
+                    a.kind = CallContext::Arg::Kind::NULL_REF;
+                } else if (k == 3) {
+                    a.kind = CallContext::Arg::Kind::INT;
+                    a.int_val = i < static_cast<int32_t>(st.elem_ints.size())
+                                    ? st.elem_ints[i] : 0;
+                } else if (k == 2) {
+                    a.kind = CallContext::Arg::Kind::STRING;
+                    a.string_val = i < static_cast<int32_t>(st.elem_strings.size())
+                                       ? st.elem_strings[i] : std::string();
+                } else {
+                    a.kind = CallContext::Arg::Kind::OBJECT;
+                    a.object_id = st.elements[i];
+                }
+                return a;
+            };
+            // Natural compare of slots a<b; false = cannot order honestly.
+            auto nat_cmp = [&](int32_t a, int32_t b,
+                               int32_t& out) -> bool {
+                const uint8_t ka = a < (int32_t)sstate->elem_kinds.size()
+                                       ? sstate->elem_kinds[a] : uint8_t{0};
+                const uint8_t kb = b < (int32_t)sstate->elem_kinds.size()
+                                       ? sstate->elem_kinds[b] : uint8_t{0};
+                if (ka == 2 && kb == 2) {
+                    // OpenJDK String.compareTo: char-wise, then length.
+                    const std::string& x = sstate->elem_strings[a];
+                    const std::string& y = sstate->elem_strings[b];
+                    size_t i = 0;
+                    while (i < x.size() && i < y.size() && x[i] == y[i]) ++i;
+                    const int32_t cx = i < x.size()
+                                           ? (int32_t)(unsigned char)x[i] : 0;
+                    const int32_t cy = i < y.size()
+                                           ? (int32_t)(unsigned char)y[i] : 0;
+                    out = cx != cy
+                              ? (cx - cy)
+                              : ((int32_t)x.size() - (int32_t)y.size());
+                    return true;
+                }
+                if (ka == 3 && kb == 3) {
+                    // Integer natural order (64-bit diff — no overflow).
+                    out = (int32_t)((int64_t)sstate->elem_ints[a] -
+                                    (int64_t)sstate->elem_ints[b]);
+                    return true;
+                }
+                if (ka == 1 && kb == 1 && sstate->elements[a] != 0 &&
+                    sstate->elements[b] != 0) {
+                    if (!dex_invoke) return false;
+                    DexCallOutcome o = dex_invoke(
+                        sstate->elements[a], "compareTo",
+                        {slot_to_arg621(*sstate, b)});
+                    if (!o.ok || o.kind != 1) return false;
+                    out = o.int_val;
+                    return true;
+                }
+                return false;  // mixed/non-Comparable — honest decline
+            };
+            // Stable insertion sort (TimSort's visible contract for small
+            // runs: stable, total, natural-order driven).
+            for (int32_t i = 1; i < n; ++i) {
+                for (int32_t j = i; j > 0; --j) {
+                    int32_t c = 0;
+                    if (!nat_cmp(j - 1, j, c))
+                        return CallResult::not_handled();
+                    if (c <= 0) break;  // in order (stable: <= keeps)
+                    std::swap(sstate->elements[j - 1], sstate->elements[j]);
+                    std::swap(sstate->elem_kinds[j - 1], sstate->elem_kinds[j]);
+                    std::swap(sstate->elem_strings[j - 1],
+                              sstate->elem_strings[j]);
+                    std::swap(sstate->elem_ints[j - 1], sstate->elem_ints[j]);
+                }
+            }
+            std::cerr << "[F-C4-621] Collections.sort natural order -> "
+                      << n << " elements reordered on list oid=" << list_id
+                      << " (caller " << ctx.descriptor << ")" << std::endl;
+            return CallResult::handled_void();
+        }
         if (m == "synchronizedMap") {
             std::cerr << "[COLLECTIONS] synchronizedMap → backing map (single-thread law)"
                       << std::endl;
             return CallResult::handled_object(ctx.arg_as_object(0, 0),
                                               "Ljava/util/Map;");
+        }
+        // ── F-C4-646 (W18, Coder-4): Collections.reverse(List) law ────
+        // OpenJDK Collections.reverse: in-place element reversal
+        // (SwapRows: for i<n/2 swap(i, n-1-i)). Live: CB 3 (the
+        // ConnectBot host-list ordering). Kind-faithful: all four
+        // parallel stores swap in lockstep (the LAW-A coherence law).
+        if (m == "reverse" && ctx.args.size() >= 1) {
+            uint32_t list_id = ctx.arg_as_object(0, 0);
+            if (list_id == 0) return CallResult::not_handled();
+            auto* sstate = get_or_create(list_id, /*is_map=*/false);
+            if (!sstate || sstate->is_map)
+                return CallResult::not_handled();
+            const int32_t n = static_cast<int32_t>(
+                sstate->elements.size());
+            for (int32_t i = 0; i < n / 2; ++i) {
+                const int32_t j = n - 1 - i;
+                std::swap(sstate->elements[i], sstate->elements[j]);
+                if (i < (int32_t)sstate->elem_kinds.size() &&
+                    j < (int32_t)sstate->elem_kinds.size())
+                    std::swap(sstate->elem_kinds[i],
+                              sstate->elem_kinds[j]);
+                if (i < (int32_t)sstate->elem_strings.size() &&
+                    j < (int32_t)sstate->elem_strings.size())
+                    std::swap(sstate->elem_strings[i],
+                              sstate->elem_strings[j]);
+                if (i < (int32_t)sstate->elem_ints.size() &&
+                    j < (int32_t)sstate->elem_ints.size())
+                    std::swap(sstate->elem_ints[i],
+                              sstate->elem_ints[j]);
+            }
+            return CallResult::handled_void();
         }
         if (m == "newSetFromMap") {
             uint32_t set_id = heap_->allocate("Ljava/util/HashSet;");
@@ -2957,6 +3099,36 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
         // get(index) uses the integer index to look up elements[].
         if (state->is_map) {
             std::string key = map_key_value_law(ctx, 0, heap_);
+            // ── W20 F-C4-718 forensics (env-gated MINIANDROID_W20_MAP): ──
+            // the maybeInject get — the key + hit state + (first miss) a
+            // full dump of the injector map's stored key set.
+            if (std::getenv("MINIANDROID_W20_MAP") != nullptr &&
+                ctx.caller.find("maybeInject") != std::string::npos) {
+                bool w20_hit =
+                    state->map_string_entries.count(key) > 0 ||
+                    (state->map_entries.count(key) > 0 &&
+                     state->map_entries[key] != 0);
+                static thread_local uint64_t w20_get_n = 0;
+                if (w20_get_n < 40) {
+                    ++w20_get_n;
+                    std::cerr << "[W20-GET] map=" << obj_id
+                              << " key=\"" << key << "\" hit="
+                              << (w20_hit ? 1 : 0)
+                              << " obj_entries="
+                              << state->map_entries.size()
+                              << " str_entries="
+                              << state->map_string_entries.size()
+                              << std::endl;
+                    if (!w20_hit) {
+                        for (const auto& wk : state->map_entries)
+                            std::cerr << "    MAPKEY(obj): " << wk.first
+                                      << std::endl;
+                        for (const auto& wk : state->map_string_entries)
+                            std::cerr << "    MAPKEY(str): " << wk.first
+                                      << std::endl;
+                    }
+                }
+            }
             // S173 NDFE probe (env-gated, bounded 64): the Koin instance
             // index lookups for the featureflag family — the residual
             // NoDefinitionFoundException unwinding Scope.get→resolve→
@@ -3598,7 +3770,75 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                       << " caller=" << ctx.class_name << "." << ctx.method
                       << std::endl;
         }
-        if (heap_) {
+        // ── W17 (Coder-4) F-C4-629 PROBE: contains() forensics for the
+        // CB NavHost death — getArgumentsNames().contains(name) answered
+        // FALSE for a list whose toString printed the element. Captures:
+        // the item kind + value, the backing-store census (array fields
+        // vs shadow elems + their kinds), and the final answer. Env-gated
+        // MINIANDROID_F624_PROBE=1, bounded 40, zero behavior change.
+        static thread_local uint64_t f624p_n = 0;
+        static thread_local const bool f624p_diag =
+            std::getenv("MINIANDROID_F624_PROBE") != nullptr;
+        bool f624p_logged = false;
+        if (f624p_diag && f624p_n < 40 &&
+            item.kind == CallContext::Arg::Kind::STRING) {
+            ++f624p_n;
+            f624p_logged = true;
+            int32_t f624p_alen = -1;
+            heap_->get_object_array_length(obj_id, f624p_alen);
+            auto* f624p_st = get_or_create(obj_id);
+            size_t f624p_n2 = 0, f624p_n1 = 0, f624p_n3 = 0, f624p_n4 = 0,
+                   f624p_n0 = 0;
+            if (f624p_st && !f624p_st->is_map) {
+                for (uint8_t k : f624p_st->elem_kinds) {
+                    if (k == 2) ++f624p_n2;
+                    else if (k == 1) ++f624p_n1;
+                    else if (k == 3) ++f624p_n3;
+                    else if (k == 4) ++f624p_n4;
+                    else ++f624p_n0;
+                }
+            }
+            std::string f624p_kinds;
+            if (f624p_st && !f624p_st->is_map &&
+                f624p_st->elem_kinds.size() <= 8) {
+                for (uint8_t k : f624p_st->elem_kinds)
+                    f624p_kinds += std::to_string((int)k);
+            }
+            std::cerr << "[F624-PROBE] contains recv=" << obj_id
+                      << " cls=" << ctx.class_name << " item=\""
+                      << item.string_val.substr(0, 32) << "\" array_len="
+                      << f624p_alen << " shadow_n="
+                      << (f624p_st && !f624p_st->is_map
+                              ? f624p_st->elements.size()
+                              : 0)
+                      << " (k1=" << f624p_n1 << " k2=" << f624p_n2
+                      << " k3=" << f624p_n3 << " k4=" << f624p_n4
+                      << " k0=" << f624p_n0 << ") kinds=" << f624p_kinds
+                      << " caller=" << ctx.class_name << "." << ctx.method
+                      << std::endl;
+        }
+        // ── F-C4-629 (W17, Coder-4): DUAL-STORE COHERENCE — the shadow
+        // store answers FIRST when it has elements. ROOT (live, ConnectBot
+        // 1.11.1 on main@9bc2a115): NavDestinationBuilder.build →
+        // missingRequiredArguments filters the destination arguments map,
+        // then calls the lambda `!deepLink.getArgumentsNames().contains(
+        // name)`; getArgumentsNames is a CollectionsKt.plus product whose
+        // add()s land in the SHADOW store (kind-2 string "hostId") while
+        // the list ALSO carries engine-materialized array fields
+        // (array_len=1, the F-101 write-back family). The OLD order ran
+        // the heap-array branch first: get_object_array_string_element
+        // only reads STRING_REF array[i] slots — this list's array[0] held
+        // a non-string form, the element was SKIPPED, and contains
+        // answered false while toString printed "[hostId]" → the IAE
+        // "Cannot set route ... missing: [hostId]" → the whole NavHost
+        // composition died. Law: same precedence the F-C4-602 single-truth
+        // render already uses — shadow store (when non-empty) is the
+        // answer; the heap-array branch stays authoritative for the
+        // asList/F-101 products whose shadow state is EMPTY.
+        auto* state = get_or_create(obj_id);
+        const bool f629_shadow_has =
+            state && !state->is_map && !state->elements.empty();
+        if (!f629_shadow_has && heap_) {
             int32_t n = 0;
             if (heap_->get_object_array_length(obj_id, n) && n > 0) {
                 bool found = false;
@@ -3633,7 +3873,6 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 return CallResult::handled_bool(found);
             }
         }
-        auto* state = get_or_create(obj_id);
         // F-NEW-236d: distinct heap object ids must consult the element's
         // own app-defined equals(Object) law (OpenJDK contains contract),
         // not bare identity. Resolver identity: engine-installed; absent
@@ -3698,11 +3937,75 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 e != 0) {
                 // AOSP: o.equals(element) — string content equality for
                 // string-heap elements, identity otherwise.
+                // F-C4-629: the heap-string content convention is the
+                // THREE-field fallback (sb_value / value /
+                // __string_value__) — a single-field read missed elements
+                // whose String object carried another field name.
                 std::string es;
-                if (heap_->get_object_string_field(e, "__string_value__", es) &&
+                if ((heap_->get_object_string_field(e, "__string_value__",
+                                                     es) ||
+                     heap_->get_object_string_field(e, "value", es) ||
+                     heap_->get_object_string_field(e, "sb_value", es)) &&
                     es == item.string_val)
                     return CallResult::handled_bool(true);
             }
+            // ── F-C4-629 arm B: the ITEM is a String OBJECT and the
+            // element is an inline kind-2 string — OpenJDK
+            // String.equals(String) is CONTENT equality.
+            if (item.kind == CallContext::Arg::Kind::OBJECT &&
+                item.object_id != 0 && heap_ &&
+                ei < state->elem_kinds.size() &&
+                state->elem_kinds[ei] == 2 &&
+                ei < state->elem_strings.size()) {
+                std::string item_cls629;
+                const bool cls_known629 =
+                    heap_->get_object_class(item.object_id, item_cls629);
+                if (!cls_known629 ||
+                    item_cls629 == "Ljava/lang/String;") {
+                    std::string is629;
+                    if ((heap_->get_object_string_field(
+                             item.object_id, "__string_value__", is629) ||
+                         heap_->get_object_string_field(
+                             item.object_id, "value", is629) ||
+                         heap_->get_object_string_field(
+                             item.object_id, "sb_value", is629)) &&
+                        is629 == state->elem_strings[ei])
+                        return CallResult::handled_bool(true);
+                }
+            }
+            // ── F-C4-629 arm C: BOTH sides are String objects with
+            // different heap oids — content equality (String.equals).
+            if (item.kind == CallContext::Arg::Kind::OBJECT &&
+                item.object_id != 0 && e != 0 && e != item.object_id &&
+                heap_) {
+                std::string item_cls629, el_cls629;
+                const bool item_is_str629 =
+                    heap_->get_object_class(item.object_id, item_cls629) &&
+                    item_cls629 == "Ljava/lang/String;";
+                const bool el_is_str629 =
+                    heap_->get_object_class(e, el_cls629) &&
+                    el_cls629 == "Ljava/lang/String;";
+                if (item_is_str629 && el_is_str629) {
+                    std::string is629, es629;
+                    if ((heap_->get_object_string_field(
+                             item.object_id, "__string_value__", is629) ||
+                         heap_->get_object_string_field(
+                             item.object_id, "value", is629) ||
+                         heap_->get_object_string_field(
+                             item.object_id, "sb_value", is629)) &&
+                        (heap_->get_object_string_field(
+                             e, "__string_value__", es629) ||
+                         heap_->get_object_string_field(e, "value", es629) ||
+                         heap_->get_object_string_field(
+                             e, "sb_value", es629)) &&
+                        is629 == es629)
+                        return CallResult::handled_bool(true);
+                }
+            }
+        }
+        if (f624p_diag && f624p_logged) {
+            std::cerr << "[F624-PROBE] contains ANSWER=false recv=" << obj_id
+                      << " (shadow path, no match)" << std::endl;
         }
         if (f572c_diag && f572c_n <= 60 &&
             item.kind == CallContext::Arg::Kind::OBJECT)
@@ -4395,6 +4698,18 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
     if (m == "put") {
         auto* state = get_or_create(obj_id, true);
         if (ctx.args.size() >= 2) {
+            // ── W20 F-C4-718 forensics (env-gated MINIANDROID_W20_MAP): ──
+            // the dagger DispatchingAndroidInjector merge put — EVERY key
+            // (unbounded for this caller) so the injector map's true key
+            // set is attributable when a maybeInject get misses.
+            if (std::getenv("MINIANDROID_W20_MAP") != nullptr &&
+                ctx.caller.find("DispatchingAndroidInjector") !=
+                    std::string::npos) {
+                std::cerr << "[W20-PUT] map=" << obj_id
+                          << " key=\"" << map_key_value_law(ctx, 0, heap_)
+                          << "\" argkind=" << (int)ctx.args[0].kind
+                          << " caller=" << ctx.caller << std::endl;
+            }
             std::string key = map_key_value_law(ctx, 0, heap_);
             // F-089 diagnostics (bounded): Map.put visibility for the
             // navigation registration chain (dooz "composable" frontier).
@@ -5472,6 +5787,21 @@ CallResult RuntimeShadow::dispatch(const CallContext& ctx) {
     return CallResult::not_handled();
 }
 
+// ── F-NEW-689 (#599, AOSP Looper.java): the drained-worker identity
+// mirror. AOSP: Looper.myLooper() returns the CALLING thread's looper —
+// null for a thread that never called Looper.prepare(). The engine's
+// prepare is the documented no-op, so a drained worker (the app's
+// GatherThread body running under the F-110d identity law) owns NO
+// looper → myLooper() must answer null, which forces
+// Dispatchers.Main.immediate to POST the continuation to the main queue
+// instead of running it inline on the worker (the CPU Stats row-data
+// crossing: updateUsage must re-render on the main identity, else
+// androidx's own main-thread check throws IllegalStateException
+// "addObserver must be called on the main thread"). The F-110d state
+// lives on the ThreadShadow instance; this TU-local mirror carries the
+// same value for the LooperShadow arm (single writer: the setter).
+std::atomic<uint32_t> g_f689_active_drained{0};
+std::atomic<int64_t> g_f642_sc_park_wake{INT64_MIN};
 CallResult LooperShadow::dispatch(const CallContext& ctx) {
     const auto& m = ctx.method;
     // M3 FIX-M3-014 (§9 event loop / deterministic time law):
@@ -5529,18 +5859,85 @@ CallResult LooperShadow::dispatch(const CallContext& ctx) {
             // SystemClock.sleep(ms) — sleeps WITHOUT interrupt handling.
             // Deterministic subset: advance the virtual clock by the
             // requested delta (no wall time, no thread suspension).
+            // ── F-NEW-642 (CS-2, #599): WALL-PACING OPTION for resident
+            // polling apps. Determinism default: sleep advances ONLY the
+            // virtual clock (byte-reproducible goldens). But a resident
+            // polling app (jp.takke.cpustats' UsageUpdateService
+            // GatherThread: while(active){ execTask();
+            // SystemClock.sleep(intervalMs); }) executes as a SPIN loop
+            // under the virtual clock — measured ~3,600 execTask
+            // cycles/second of interpreter work that starves the
+            // main-thread measure/draw pass and floods the heap with
+            // per-cycle objects (OOM at the 45 s evidence run).
+            // MINIANDROID_WALL_SLEEP=1 opts the run into the DEVICE law
+            // instead: the virtual clock still advances (timeline
+            // unchanged) AND the host thread sleeps the same delta
+            // (bounded at 1 s so a rogue sleep can never freeze a run),
+            // matching the real-device polling cadence. Goldens never
+            // enable it; interactive/evidence runs may.
+            static const bool wall_pace =
+                std::getenv("MINIANDROID_WALL_SLEEP") != nullptr;
             if (!ctx.args.empty()) {
                 int64_t ms = ctx.args[0].long_val;
+                // ── F-NEW-642 half-2: the drained-body PARK law ──────────
+                // AOSP: SystemClock.sleep == Thread.sleep without
+                // interrupts — inside a drained worker body the sleep
+                // PARKS the body (wake = now + ms; the boundary owns the
+                // clock) exactly like the F-150 Thread.sleep law. Outside
+                // drained bodies (main-thread quiescence) the legacy
+                // advance law stands. Bounded receipt.
+                auto* f642_ts = registry_ ? registry_->find_as<ThreadShadow>()
+                                          : nullptr;
+                bool f642_drained =
+                    f642_ts && f642_ts->current_thread_id() !=
+                                   f642_ts->main_thread_id();
+                if (f642_drained && ms > 0) {
+                    int64_t wake = 0;
+                    if (auto* hs = registry_->find_as<HandlerShadow>())
+                        wake = hs->virtual_now_ms() + ms;
+                    g_f642_sc_park_wake.store(
+                        wake ? wake : INT64_MAX,
+                        std::memory_order_relaxed);
+                    static thread_local uint64_t f642_log = 0;
+                    if (f642_log++ < 6)
+                        std::cerr << "[F642-SC-PARK] SystemClock.sleep("
+                                  << ms << "ms) in drained body → park"
+                                  << " (wake=" << wake << ")" << std::endl;
+                    return CallResult::handled_void();
+                }
                 if (auto* hs = registry_ ? registry_->find_as<HandlerShadow>()
                                          : nullptr)
                     hs->advance_virtual(ms < 0 ? 0 : ms);
+                if (wall_pace && ms > 0) {
+                    int64_t wms = ms > 1000 ? 1000 : ms;
+                    std::this_thread::sleep_for(
+                        std::chrono::milliseconds(wms));
+                }
             }
             return CallResult::handled_void();
         }
     }
     if (ctx.class_name == "Landroid/os/Looper;") {
-        if (m == "getMainLooper" || m == "myLooper") {
+        if (m == "getMainLooper") {
             return CallResult::handled_object(main_looper_id_, "Landroid/os/Looper;");
+        }
+        if (m == "myLooper") {
+            // F-NEW-689: myLooper() is the CALLING thread's looper. A
+            // drained body (F-110d active identity != main) owns no
+            // looper → null (the engine's prepare is the documented
+            // no-op). Bounded receipt for the acceptance evidence.
+            bool f689_is_main = g_f689_active_drained.load(
+                                    std::memory_order_relaxed) == 0;
+            static thread_local uint64_t f689_log = 0;
+            if (!f689_is_main && f689_log < 4) {
+                ++f689_log;
+                std::cerr << "[F689-MYLOOPER] null (drained worker has no"
+                          << " looper)" << std::endl;
+            }
+            return f689_is_main
+                       ? CallResult::handled_object(main_looper_id_,
+                                                    "Landroid/os/Looper;")
+                       : CallResult::handled_null();
         }
         if (m == "getThread") {
             // Critical identity contract: Looper.getThread() must return

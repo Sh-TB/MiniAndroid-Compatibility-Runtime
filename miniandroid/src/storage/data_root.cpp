@@ -1,4 +1,7 @@
 // data_root.cpp — M3 FINDING-012 implementation (see data_root.h for the law).
+#include <set>
+#include <fstream>
+#include <system_error>
 #include "data_root.h"
 #include "sqlite_shadow.h"
 
@@ -174,6 +177,69 @@ std::filesystem::path external_obb_dir() {
 
 // ── LOADING-CAMPAIGN: the ONE canonical Android-path law ────────────────
 // See data_root.h for the AOSP source law. Every consumer routes here.
+// ── F-NEW-646-CPU (#599 G3): the virtual-sysfs model implementation ────
+// AOSP truth: /sys/devices/system/cpu/** is world-readable sysfs and the
+// ONLY content source of cpufreq-monitor titles (jp.takke.cpustats reads
+// the three cpufreq files per core + the core-count directory listing).
+// The host /sys differs per machine (and per host the values drift), so
+// goldens MUST run on a deterministic model. The model here is a
+// materialized tree under the store root, generated once per root with
+// FIXED per-core values: min 300000 kHz, max 2000000 kHz, cur
+// 1400000 + core*75000 kHz (8 cores → 1.4…1.925 GHz — the observed
+// virtual8 spread), and a small deterministic time_in_state table.
+// CLEARLY VIRTUALIZED DATA — never labeled as host telemetry.
+void ensure_virtual_sysfs_model(const fs::path& store_root) {
+    static std::set<std::string> g_generated;
+    std::string key = store_root.string();
+    if (g_generated.count(key)) return;
+    g_generated.insert(key);
+    fs::path base = store_root / "sys" / "devices" / "system" / "cpu";
+    std::error_code ec;
+    fs::create_directories(base, ec);
+    for (int core = 0; core < 8; ++core) {
+        fs::path cf = base / ("cpu" + std::to_string(core)) / "cpufreq";
+        fs::create_directories(cf / "stats", ec);
+        auto write = [&cf](const char* name, const std::string& body) {
+            std::ofstream f(cf / name, std::ios::trunc);
+            f << body;
+        };
+        write("cpuinfo_min_freq", "300000\n");
+        write("cpuinfo_max_freq", "2000000\n");
+        int cur = 1400000 + core * 75000;
+        write("scaling_cur_freq", std::to_string(cur) + "\n");
+        write("scaling_available_frequencies",
+              "300000 600000 900000 1200000 1400000 1600000 1800000 "
+              "2000000\n");
+        // deterministic time_in_state (kHz ns)
+        std::string tis;
+        for (int k = 0; k < 8; ++k)
+            tis += std::to_string(300000 + k * 250000) + " " +
+                   std::to_string(1000 + core * 100 + k * 40) + "\n";
+        std::ofstream tf(cf / "stats" / "time_in_state", std::ios::trunc);
+        tf << tis;
+    }
+    // Read-only fence (AOSP sepolicy: apps have NO write perms on sysfs):
+    // the model tree is 555/444, so any writer hits host EACCES and the
+    // stream arms throw the honest AOSP FileNotFoundException/EACCES.
+    for (auto& e : fs::recursive_directory_iterator(base)) {
+        fs::permissions(e.path(), fs::perms::owner_write | fs::perms::group_write |
+                                      fs::perms::others_write,
+                        fs::perm_options::remove, ec);
+        (void)ec;
+    }
+    fs::permissions(base.parent_path(), fs::perms::owner_write | fs::perms::group_write |
+                                            fs::perms::others_write,
+                    fs::perm_options::remove, ec);
+    (void)ec;
+    fs::permissions(base, fs::perms::owner_write | fs::perms::group_write |
+                              fs::perms::others_write,
+                    fs::perm_options::remove, ec);
+    (void)ec;
+    std::cerr << "[SYSFS-MODEL] virtual8: 8 cores, min 300000 max 2000000"
+              << " kHz, deterministic virtual data (not host telemetry)"
+              << std::endl;
+}
+
 PathResolution resolve_android_path(const std::string& logical) {
     PathResolution r;
 
@@ -209,6 +275,29 @@ PathResolution resolve_android_path(const std::string& logical) {
             }
         }
         return r;  // DENIED
+    }
+
+    // ── F-NEW-646-CPU (#599 G3): the virtual-sysfs cpufreq family.
+    // Env-gated by MINIANDROID_SYSFS_MODEL (the CS-2 route contract);
+    // without the env the DENIED face stands (the CS-1 census). Reads
+    // only — the write arms deny the category below (sysfs is read-only
+    // to apps: AOSP sepolicy).
+    if (logical.rfind("/sys/devices/system/cpu", 0) == 0) {
+        static const bool sysfs_model_on =
+            std::getenv("MINIANDROID_SYSFS_MODEL") != nullptr;
+        if (!sysfs_model_on) return r;  // DENIED (the honest CS-1 face)
+        ensure_virtual_sysfs_model(fs::path(g_app_data_root));
+        fs::path base =
+            fs::path(g_app_data_root) / "sys" / "devices" / "system" / "cpu";
+        std::string tail = logical.substr(strlen("/sys/devices/system/cpu"));
+        fs::path host = (base / (tail.empty() ? std::string(".")
+                                              : tail.substr(1)))
+                            .lexically_normal();
+        if (!path_contained(base, host)) return r;  // the sandbox fence
+        r.category = PathCategory::SYSFS_VIRTUAL;
+        r.host_path = host;
+        r.allowed = true;
+        return r;
     }
 
     // ── /data family. Shape: /data/<flavor>/<pkg>/<rest…> where flavor ∈

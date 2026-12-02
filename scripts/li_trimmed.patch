@@ -1,0 +1,689 @@
+diff --git a/miniandroid/src/resources/layout_inflater.cpp b/miniandroid/src/resources/layout_inflater.cpp
+index a803d902..a944bb10 100644
+--- a/miniandroid/src/resources/layout_inflater.cpp
++++ b/miniandroid/src/resources/layout_inflater.cpp
+@@ -58,6 +58,43 @@ static inline uint32_t li_parse_hex_color(const std::string& s) {
+     return 0;
+ }
+ 
++// ── F-NEW-665 (CS-11, #599 W15): the FRAMEWORK-ID reference resolution ──
++// AOSP RelativeLayout rules bind by the RESOURCE NAME behind an id: a
++// layout_below="@android:id/title" (a package-0x01 compiled reference,
++// value type 0x03, no raw string) resolves through the FRAMEWORK
++// resource table (framework_res/resources.arsc — the CS-10 data), never
++// the app APK's table. The app-side id_names_ fallback answered EMPTY for
++// every 0x01 id → the androidx preference rows' title/summary sibling
++// rules (layout_below="@android:id/title") never bound → the summary
++// painted ON TOP of the title. Law: a 0x01-package id the app table
++// misses resolves via the fw table's id entries.
++static const std::map<uint32_t, std::string>& f665_fw_id_names() {
++    static const std::map<uint32_t, std::string> fw_ids = [] {
++        std::map<uint32_t, std::string> m;
++        auto rt = resources::ResourceRuntime::instance().arsc_router();
++        if (rt.fw != nullptr) {
++            for (auto& [rid, nm] : rt.fw->list_type("", "id"))
++                m[rid] = nm;
++        }
++        return m;
++    }();
++    return fw_ids;
++}
++
++// The F665 resolution arm: app table first (0x7f ids), then the fw table
++// for package-0x01 ids. Returns "" when neither knows the id.
++static std::string f665_resolve_id_name(
++    const std::map<uint32_t, std::string>& app_ids, uint32_t ref_id) {
++    auto it = app_ids.find(ref_id);
++    if (it != app_ids.end()) return it->second;
++    if (((ref_id >> 24) & 0xff) == 0x01) {
++        const auto& fw = f665_fw_id_names();
++        auto fit = fw.find(ref_id);
++        if (fit != fw.end()) return fit->second;
++    }
++    return "";
++}
++
+ LayoutInflater::ParsedRef LayoutInflater::parse_ref(const std::string& v) {
+     ParsedRef out;
+     if (v.empty()) return out;
+@@ -565,6 +602,23 @@ uint32_t LayoutInflater::parse_color_attr(const AxmlAttribute* attr, InflateStat
+         return attr->value.data;
+     }
+     if (attr->value.is_reference()) {
++        // ── F-NEW-676 (CS-15, #599 W21): the ELEMENT-tier themed color hop —
++        // android:textColor="?attr/textColorSecondary" compiles to the same
++        // ATTRIBUTE word as the style-bag arm; resolve through the theme
++        // (AOSP TypedValue resolution) before the plain @color deref.
++        if (attr->value.type == DataType::ATTRIBUTE) {
++            auto tv = resources::ResourceRuntime::instance()
++                          .resolve_theme_attr_typed(
++                              apk_path_,
++                              attr->value.ref_id ? attr->value.ref_id
++                                                 : attr->value.data);
++            if (tv && (tv->is_color() || tv->is_int())) {
++                stats.colors_resolved++;
++                return tv->data;
++            }
++            stats.unresolved_refs++;
++            return 0;
++        }
+         auto val = arsc_.resolve_value(attr->value.ref_id);
+         if (val && (val->is_color() || val->is_int())) {
+             stats.colors_resolved++;
+@@ -655,6 +760,9 @@ uint32_t LayoutInflater::resolve_id_attr(const AxmlAttribute* attr, InflateStats
+ // (textAppearance attr data=0x01030042) and the 22sp→58px G46 runtime law.
+ static constexpr uint32_t ATTR_TEXT_SIZE  = 0x01010095;
+ static constexpr uint32_t ATTR_TEXT_COLOR = 0x01010098;
++// F-NEW-670c (CS-12): android:textAppearance (public-final.xml 0x01010034)
++// — the style-bag appearance key (PreferenceSummaryTextStyle).
++static constexpr uint32_t ATTR_TEXT_APPEARANCE = 0x01010034;
+ // M3 FIX-M3-002 (style-bag layout params — AOSP obtainStyledAttributes
+ // precedence law): the element's `style=` reference participates in
+ // layout_* attribute resolution on real Android (LayoutInflater derives
+@@ -690,20 +798,36 @@ bool LayoutInflater::apply_style_item(Attrs& a, uint32_t attr_key,
+     if (v.type == DataType::ATTRIBUTE) {
+         auto tv = resources::ResourceRuntime::instance().resolve_theme_attr_typed(
+             apk_path_, v.ref_id);
+-        if (!tv) return false;
+-        v = *tv;
+-        // F-NEW-491 (S188): the theme service surfaces RAW ATTRIBUTE words
+-        // when the hop lands on an 0x01 platform attr whose framework-res
+-        // styles are absent — keep hopping to the terminal value (bounded,
+-        // AOSP kMaxIterations spirit) instead of dropping the item.
+-        for (int hop = 0; v.type == DataType::ATTRIBUTE && hop < 8; ++hop) {
+-            auto tv2 =
+-                resources::ResourceRuntime::instance().resolve_theme_attr_typed(
+-                    apk_path_, v.ref_id ? v.ref_id : v.data);
+-            if (!tv2) return false;
+-            v = *tv2;
++        if (!tv) {
++            // ── F-NEW-673 (CS-13, #599 W18): the theme service misses APP
++            // attrs only the androidx preference CONTEXT-THEME-WRAPPER
++            // overlay defines (preferenceCategoryTitleTextAppearance —
++            // a device resolves it through PreferenceThemeOverlay →
++            // TextAppearance.AppCompat.Body2 14sp). Instead of dropping
++            // the item, fall through with the raw attr id so the F670c
++            // arm's overlay-family fallback owns it.
++            if (attr_key == ATTR_TEXT_APPEARANCE) {
++                stats.unresolved_theme_attrs++;
++                // keep v as-is (the ATTRIBUTE word carries the attr id)
++            } else {
++                return false;
++            }
++        } else {
++            v = *tv;
++            // F-NEW-491 (S188): the theme service surfaces RAW ATTRIBUTE
++            // words when the hop lands on an 0x01 platform attr whose
++            // framework-res styles are absent — keep hopping to the
++            // terminal value (bounded, AOSP kMaxIterations spirit)
++            // instead of dropping the item.
++            for (int hop = 0; v.type == DataType::ATTRIBUTE && hop < 8; ++hop) {
++                auto tv2 =
++                    resources::ResourceRuntime::instance().resolve_theme_attr_typed(
++                        apk_path_, v.ref_id ? v.ref_id : v.data);
++                if (!tv2) return false;
++                v = *tv2;
++            }
++            stats.theme_attrs_resolved++;
+         }
+-        stats.theme_attrs_resolved++;
+     }
+     // AOSP Style law: a style item may itself be a reference
+     // (e.g. <item name="textColor">@color/foo</item>) — dereference through
+@@ -787,10 +911,115 @@ bool LayoutInflater::apply_style_item(Attrs& a, uint32_t attr_key,
+         a.from_style_text_size = true;
+         return true;
+     }
++    // ── F-NEW-670c (CS-12, #599 W17): the STYLE-TIER textAppearance law ───
++    // A style bag may carry android:textAppearance (0x01010034) pointing at
++    // a theme attr — the androidx preference 1.2.1 PreferenceSummaryTextStyle
++    // shape (values.xml: <item name="android:textAppearance">
++    // ?attr/textAppearanceListItemSecondary</item>, live in this APK as
++    // style 0x7f0f00c8 bag key 0x01010034 = ATTRIBUTE 0x01010432). AOSP
++    // TextView: a style-tier appearance rides applyTextAppearance — the
++    // theme resolves ?attr to the STYLE resid, then the style's textSize
++    // bag (parent chain incl.) sets the APPEARANCE tier size (explicit
++    // textSize > style textSize > appearance). The S68 W2 hop above already
++    // resolved the ATTRIBUTE word to its terminal theme value — for this
++    // chain that terminal IS the style REFERENCE (TextAppearance.Material.
++    // ListItemSecondary 0x01030386 → parent Body1 → @dimen/
++    // text_size_body_1_material = 14sp; title ListItem → Subhead → 16sp).
++    // The old code fell to the generic reference deref (app-table-only)
++    // which cannot read a framework style bag — the item was dropped and
++    // the summary painted at the title's size (the T90-2 measured face).
++    if (attr_key == ATTR_TEXT_APPEARANCE) {
++        uint32_t f670c_style = v.is_reference() ? (v.ref_id ? v.ref_id : v.data) : 0;
++        if (f670c_style != 0) {
++            if (!resolve_text_appearance(f670c_style, a, stats)) {
++                // ── F-NEW-673 (CS-13, #599 W18): the PREFERENCE-OVERLAY
++                // textAppearance fallback ─────────────────────────────────
++                // The androidx preference styles reference APP attrs the
++                // ACTIVITY theme never defines:
++                //   PreferenceCategoryTitleTextStyle (live 0x7f0f00c3) =
++                //     <item name="android:textAppearance">
++                //        ?attr/preferenceCategoryTitleTextAppearance</item>
++                // AOSP: PreferenceFragmentCompat builds a STYLED CONTEXT —
++                // new ContextThemeWrapper(activity,
++                //   R.style.PreferenceThemeOverlay) — and every row/category
++                // inflation resolves through THAT theme; the overlay chain
++                // (PreferenceThemeOverlay → BasePreferenceThemeOverlay → …
++                // → v14.Material) defines the attr as
++                // @style/TextAppearance.AppCompat.Body2 (14sp). This
++                // runtime's single-theme resolver misses it (the category
++                // header painted at the 16sp row-title size). Law: when the
++                // style-tier appearance attr is an APP attr the theme could
++                // not serve, resolve it through the committed
++                // PreferenceThemeOverlay family in the app table — the same
++                // merge a device performs, read live from the APK bag.
++                uint32_t f673_style = 0;
++                static const char* const kF673Family[] = {
++                    "PreferenceThemeOverlay.v14.Material",
++                    "PreferenceThemeOverlay.v14",
++                    "PreferenceThemeOverlay",
++                    "BasePreferenceThemeOverlay",
++                };
++                for (const char* f673_name : kF673Family) {
++                    auto f673_oid = arsc_.find_id("", "style", f673_name);
++                    if (!f673_oid) continue;
++                    auto f673_r = arsc_.resolve(*f673_oid);
++                    if (!f673_r || !f673_r->best() ||
++                        !f673_r->best()->is_complex)
++                        continue;
++                    const auto& f673_keys = f673_r->best()->complex_keys;
++                    const auto& f673_items = f673_r->best()->complex_items;
++                    for (size_t f673_i = 0;
++                         f673_i < f673_keys.size() &&
++                         f673_i < f673_items.size();
++                         ++f673_i) {
++                        if (f673_keys[f673_i] != f670c_style) continue;
++                        const ResValue& f673_v = f673_items[f673_i];
++                        if (f673_v.is_reference() &&
++                            (f673_v.ref_id ? f673_v.ref_id : f673_v.data) !=
++                                0) {
++                            f673_style = f673_v.ref_id ? f673_v.ref_id
++                                                       : f673_v.data;
++                        }
++                        break;
++                    }
++                    if (f673_style != 0) {
++                        std::cerr << "[F673-CATTITLE] attr 0x" << std::hex
++                                  << f670c_style << " -> overlay "
++                                  << f673_name << " -> style 0x"
++                                  << f673_style << std::dec << std::endl;
++                        break;
++                    }
++                }
++                if (f673_style != 0)
++                    resolve_text_appearance(f673_style, a, stats);
++            }
++            return true;
++        }
++        return false;
++    }
+     if (attr_key == ATTR_TEXT_COLOR) {
+         if (a.style_text_color != 0) return false;
+-        if (!v.is_color() && !v.is_int()) return false;
+-        a.style_text_color = v.data;
++        ResValue f676_v = v;
++        // ── F-NEW-676 (CS-15, #599 W21): the themed text-color hop. AOSP
++        // ApplyStyle resolves a bag's color item THROUGH the theme when the
++        // value is a ?attr/ reference — the androidx preference 1.2.x
++        // summary style carries android:textColor=?attr/textColorSecondary
++        // (compiled ATTRIBUTE word, data = 0x01010038). The old arm
++        // rejected non-color/int types outright → the summary kept the
++        // theme-default textColorPrimary (full-white) — the device composes
++        // the dim secondary (0xb2ffffff, 70% alpha) with the alpha carried
++        // into the paint. Law: hop the ATTRIBUTE word through the theme
++        // chain (the F-NEW-491 dimension precedent), then keep the color law.
++        if (f676_v.type == DataType::ATTRIBUTE) {
++            auto f676_tv = resources::ResourceRuntime::instance()
++                               .resolve_theme_attr_typed(
++                                   apk_path_,
++                                   f676_v.ref_id ? f676_v.ref_id
++                                                 : f676_v.data);
++            if (f676_tv) f676_v = *f676_tv;
++        }
++        if (!f676_v.is_color() && !f676_v.is_int()) return false;
++        a.style_text_color = f676_v.data;
+         return true;
+     }
+     // ── S124 THEME-BASE: widget-template keys (the themed widget base) ────
+@@ -982,20 +1211,69 @@ bool LayoutInflater::resolve_text_appearance(uint32_t style_resid, Attrs& a,
+     // 1) GENERIC path: query the style bag by the AOSP textSize key through
+     //    the canonical resolver — works for ANY app-local style (any package),
+     //    parent inheritance included, cycle-safe.
+-    if (auto item = arsc_.bag_value(style_resid, ATTR_TEXT_SIZE, device_config())) {
+-        ResValue v = *item;
+-        if (v.is_reference()) {
+-            auto rv = arsc_.resolve_value(v.ref_id);
+-            if (!rv) return false;
+-            v = *rv;
+-        }
+-        if (v.is_dimension()) {
+-            a.appearance_text_size_px =
+-                complex_to_dimension_pixel_size(v.data, density_context());
+-            a.appearance_resolved = true;
+-            return true;
++    // ── F-NEW-670b/673 (CS-12/CS-13, #599): the CROSS-PACKAGE routed bag
++    // walk. The style bag read + the terminal-value deref are PACKAGE-
++    // ROUTED (ArscRouter, fw table preferred for 0x01… ids), AND the parent
++    // chain re-routes at EVERY hop: the androidx preference textAppearance
++    // chain crosses packages (TextAppearance.AppCompat.Body2 0x7f0f00df →
++    // Base.TextAppearance.AppCompat.Body2 → FRAMEWORK
++    // TextAppearance.Material.Body2 0x010301ef → … where the 14sp textSize
++    // lives) — a single-parser parent walk (the ArscParser::bag_value
++    // default) dies at the package boundary and the header fell back to the
++    // row-title size. Law: resolve each hop through rt.for_id(cur), read
++    // the ATTR_TEXT_SIZE key from the hop's own bag, follow bag_parent
++    // (bounded, cycle-safe), and dereference a reference terminal through
++    // the ROUTER as well.
++    {
++        auto rt = resources::ResourceRuntime::instance().arsc_router();
++        uint32_t f673_cur = style_resid;
++        int f673_hops = 0;
++        std::unordered_set<uint32_t> f673_seen{style_resid};
++        while (f673_cur != 0 && f673_hops < 32) {
++            const resources::ArscParser* f673_p = rt.for_id(f673_cur);
++            if (f673_p == nullptr) break;
++            auto f673_r = f673_p->resolve(f673_cur);
++            if (!f673_r) break;
++            const resources::ArscEntry* f673_e = f673_r->best();
++            if (!f673_e) break;
++            const ResValue* f673_item = nullptr;
++            for (size_t f673_i = 0;
++                 f673_i < f673_e->complex_keys.size() &&
++                 f673_i < f673_e->complex_items.size();
++                 ++f673_i) {
++                if (f673_e->complex_keys[f673_i] == ATTR_TEXT_SIZE) {
++                    f673_item = &f673_e->complex_items[f673_i];
++                    break;
++                }
++            }
++            if (f673_item != nullptr) {
++                ResValue v = *f673_item;
++                if (v.is_reference()) {
++                    const resources::ArscParser* f673_rp = rt.for_id(v.ref_id);
++                    if (f673_rp == nullptr) f673_rp = &arsc_;
++                    auto rv = f673_rp->resolve_value(v.ref_id);
++                    if (!rv) return false;
++                    v = *rv;
++                }
++                if (v.is_dimension()) {
++                    a.appearance_text_size_px =
++                        complex_to_dimension_pixel_size(v.data, density_context());
++                    a.appearance_resolved = true;
++                    stats.theme_attrs_resolved++;
++                    std::cerr << "[F670-TEXTAPP] style 0x" << std::hex
++                              << style_resid << (f673_hops > 0 ? " (via hop)" : "")
++                              << std::dec << " textSize "
++                              << a.appearance_text_size_px << "px (routed bag)"
++                              << std::endl;
++                    return true;
++                }
++                return false;
++            }
++            if (f673_e->bag_parent == 0) break;
++            if (!f673_seen.insert(f673_e->bag_parent).second) break;
++            f673_cur = f673_e->bag_parent;
++            ++f673_hops;
+         }
+-        return false;
+     }
+     // 2) Framework style table — byte-verified entries only (see the constant
+     //    block above). Unknown framework ids stay unresolved with a warning;
+@@ -1322,12 +1600,14 @@ uint32_t LayoutInflater::inflate_element(framework::ViewShadow* views, const Axm
+             // aapt strips the raw string for compiled @id/name references —
+             // resolve the name through resources.arsc (id → key name) so
+             // RelativeLayout sibling rules can bind by name.
++            // F-NEW-665 (CS-11): a package-0x01 id (android:id/title etc.)
++            // resolves through the FRAMEWORK table — the app table only
++            // knows the app's own 0x7f ids.
+             if (id_names_.empty()) {
+                 for (auto& [rid, nm] : arsc_.list_type("", "id"))
+                     id_names_[rid] = nm;
+             }
+-            auto it = id_names_.find(aid);
+-            if (it != id_names_.end()) node->android_id_name = it->second;
++            node->android_id_name = f665_resolve_id_name(id_names_, aid);
+         }
+     }
+     // ── S25-W1b (PH1): the AOSP View tag law — axml android:tag transfer ─
+@@ -1886,7 +2166,34 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
+             // through the canonical bag resolver (key 0x01010095, parent
+             // inheritance included); framework styles fall to the byte-
+             // verified framework table.
++            // ── F-NEW-670 (CS-12, #599 W17): the THEME-ATTRIBUTE arm ────
++            // `?attr/textAppearanceListItem(Secondary)` compiles as a
++            // TYPE_ATTRIBUTE value whose id names an ATTR, not a style.
++            // AOSP TextView.<init> obtainStyledAttributes: the THEME
++            // resolves the attribute FIRST (Theme.resolveAttribute → the
++            // activity theme bag), yielding the style resid; ONLY THEN
++            // does applyTextAppearance read the style. The old code fed
++            // the ATTR id straight to the style-bag reader, which missed
++            // (an attr is not a style) and dropped the appearance.
+             uint32_t sid = at.value.is_reference() ? at.value.ref_id : 0;
++            std::cerr << "[F670-DBG] textAppearance raw type=0x"
++                      << (unsigned)(uint8_t)at.value.type << " data=0x"
++                      << std::hex << at.value.data << " ref_id=0x"
++                      << at.value.ref_id << std::dec << " raw=\""
++                      << raw << "\"" << std::endl;
++            if (sid != 0 && at.value.type == resources::DataType::ATTRIBUTE) {
++                auto tv = resources::ResourceRuntime::instance()
++                              .resolve_theme_attr_typed(apk_path_, sid);
++                if (tv && tv->is_reference() && tv->ref_id != 0) {
++                    std::cerr << "[F670-THEME] ?attr 0x" << std::hex << sid
++                              << " -> style 0x" << tv->ref_id << std::dec
++                              << " (theme-resolved textAppearance)"
++                              << std::endl;
++                    sid = tv->ref_id;
++                } else {
++                    sid = 0;  // unresolvable theme attr — honest miss
++                }
++            }
+             if (sid != 0) {
+                 if (!resolve_text_appearance(sid, a, stats)) {
+                     stats.unresolved_refs++;
+@@ -2027,7 +2334,10 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
+                 a.visibility = raw == "invisible" ? 4 : raw == "gone" ? 8 : 0;
+             }
+         }
+-        else if (n == "clickable") a.clickable = (raw == "true") || at.value.is_reference();
++        else if (n == "clickable") {
++            a.clickable = (raw == "true") || at.value.is_reference();
++            a.clickable_set = true;   // F-NEW-678: explicit XML presence
++        }
+         else if (n == "enabled") node.enabled = raw != "false";
+         else if (n == "lines") a.num_lines = atoi(raw.c_str());
+         else if (n == "singleLine") a.single_line = at.value.is_bool() ? at.value.data != 0 : raw == "true";
+@@ -2092,8 +2402,10 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
+                 if (id_names_.empty())
+                     for (auto& [rid, rnm] : arsc_.list_type("", "id"))
+                         id_names_[rid] = rnm;
+-                auto it = id_names_.find(at.value.ref_id);
+-                if (it != id_names_.end()) nm = it->second;
++                // F-NEW-665 (CS-11): framework-package ids (0x01…) resolve
++                // through the REAL framework table — layout_below=
++                // "@android:id/title" binds by the fw id name "title".
++                nm = f665_resolve_id_name(id_names_, at.value.ref_id);
+             }
+             if (n == "layout_below") a.rel_below = nm;
+             else if (n == "layout_above") a.rel_above = nm;
+@@ -2375,7 +2687,21 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
+             }
+         }
+     }
+-    node.clickable = node.clickable || a.clickable || !a.onClick.empty();
++    // ── F-NEW-678 (CS-14, #599 W19): the XML-OVER-STYLE clickable law. ──
++    // AOSP precedence: an EXPLICIT android:clickable attr (either value)
++    // overrides the widget style default (View constructor: attrs consume
++    // R.styleable.View_clickable BEFORE the defStyle styles_xml fallback).
++    // androidx preference's CheckBox ships android:clickable="false"+
++    // android:focusable="false" — on a real device the checkbox NEVER
++    // claims a touch (the preference ROW is the click surface); the row's
++    // listener then runs the app's own performClick → toggle → persist
++    // chain. android:onClick still implies clickable (AOSP
++    // setOnClickListener sets clickable=true).
++    if (a.clickable_set) {
++        node.clickable = a.clickable || !a.onClick.empty();
++    } else {
++        node.clickable = node.clickable || a.clickable || !a.onClick.empty();
++    }
+     node.num_lines = a.num_lines;
+     node.ellipsize = a.ellipsize;  // MG-073 (S98)
+     if (!a.onClick.empty()) node.onClick_handler = a.onClick;
+@@ -2715,6 +3041,87 @@ void LayoutInflater::apply_layer_list_background(framework::ViewShadow::ViewNode
+                 // <item><color android:color="#..."/></item> — ColorDrawable law
+                 uint32_t c = parse_color_attr(ch.attr("color", "android"), stats);
+                 if (c != 0) { L.kind = 1; L.color = c; }
++            } else if (ch.name == "bitmap") {
++                // ── F-NEW-680 (CS-16, #599 W29): the <bitmap> layer child
++                // (AOSP DrawableInflater → BitmapDrawable.inflate). The
++                // android:src reference resolves through the SAME canonical
++                // ARSC chain as android:drawable (drawable_file_for_resid
++                // for reference values, drawable_path_for_name for string
++                // @drawable/name forms); android:gravity parses to the
++                // Gravity flag bits (Gravity.java API 26). A <bitmap>
++                // element WITHOUT gravity keeps its default FILL only when
++                // the attribute is absent-with-no-fill... AOSP truth:
++                // BitmapDrawable.inflate sets mGravity from android:gravity
++                // when present; the class default is Gravity.FILL — but the
++                // documented purpose of the element ("To avoid scaling
++                // items in the list, use a <bitmap> element … and define
++                // the gravity to something that is not fill") means the
++                // gravity attribute is the POSITIONING law; absent gravity
++                // behaves as the legacy stretch (FILL).
++                const AxmlAttribute* bsrc = ch.attr("src", "android");
++                std::string bpath;
++                uint16_t bden = 0;
++                if (bsrc) {
++                    if (bsrc->value.is_reference()) {
++                        uint16_t sel_d = 0;
++                        bpath = drawable_file_for_resid(bsrc->value.ref_id, &sel_d);
++                        bden = sel_d;
++                    } else if (!bsrc->raw_value.empty() &&
++                               bsrc->raw_value[0] == '@') {
++                        auto ref = parse_ref(bsrc->raw_value);
++                        if (ref.kind == RefKind::DRAWABLE)
++                            bpath = drawable_path_for_name(ref.name);
++                    }
++                }
++                if (!bpath.empty()) {
++                    L.kind = 3;                 // bitmap layer
++                    L.path = bpath;
++                    L.src_density = bden;
++                    L.bitmap_gravity = 0x77;    // FILL (the class default)
++                    if (const auto* bg_ = ch.attr("gravity", "android")) {
++                        int g = 0;
++                        // F-NEW-680a: aapt COMPILES android:gravity to the
++                        // integer flag word (cpustats freq_20.xml carries
++                        // android:gravity="0x00000003" = Gravity.LEFT —
++                        // aapt2 turns the string into INT_HEX at build
++                        // time; only decompiled sources show the string).
++                        if (bg_->value.type == DataType::INT_DEC ||
++                            bg_->value.type == DataType::INT_HEX) {
++                            g = (int)bg_->value.data;
++                        } else {
++                        std::string gs = !bg_->raw_value.empty()
++                                       ? bg_->raw_value
++                                       : bg_->value.string_value;
++                        // parse |-separated gravity tokens (Gravity.java)
++                        auto tok = [&gs](const char* t) {
++                            size_t p = 0;
++                            while ((p = gs.find(t, p)) != std::string::npos) {
++                                bool left_ok = p == 0 || gs[p-1] == '|';
++                                size_t e = p + strlen(t);
++                                bool right_ok = e == gs.size() || gs[e] == '|';
++                                if (left_ok && right_ok) return true;
++                                p = e;
++                            }
++                            return false;
++                        };
++                        if (tok("fill_horizontal")) g |= 0x07;
++                        else {
++                            if (tok("left")) g |= 0x03;
++                            if (tok("right")) g |= 0x05;
++                            if (tok("center_horizontal")) g |= 0x01;
++                        }
++                        if (tok("fill_vertical")) g |= 0x70;
++                        else {
++                            if (tok("top")) g |= 0x30;
++                            if (tok("bottom")) g |= 0x50;
++                            if (tok("center_vertical")) g |= 0x10;
++                        }
++                        if (tok("fill")) g |= 0x77;
++                        if (tok("center")) g |= 0x11;
++                        }
++                        if (g != 0) L.bitmap_gravity = g;
++                    }
++                }
+             } else if (ch.name == "shape") {
+                 L.kind = 2;
+                 if (const auto* k = ch.attr("shape", "android")) {
+@@ -2817,6 +3224,12 @@ uint32_t LayoutInflater::inflate_layout_resid(framework::ViewShadow* views, uint
+         stats.warnings.push_back("AXML parse failed: " + *path + " (" + parser.last_error() + ")");
+         return 0;
+     }
++    static const bool f670i_diag =
++        std::getenv("MINIANDROID_INFLATE_DIAG") != nullptr;
++    if (f670i_diag)
++        std::cerr << "[F670-INFLATE] layout resid=0x" << std::hex << layout_resid
++                  << std::dec << " path=" << *path << " root=" << parser.root().name
++                  << std::endl;
+     // inflate root element as the content root. parent_view_id != 0 is the
+     // LayoutInflater.inflate(resId, root[, attachToRoot=true]) path — the
+     // inflated root attaches INTO the given parent (G11 FIX-G11-002).
+@@ -3213,13 +3626,47 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
+                 if (!incomplete_emulation && is_container_node(n)) {
+                     size_t visible = 0;
+                     bool any_child_measured = false;
++                    // F-NEW-660d (CS-10, #599): the STALE-AXIS refinement.
++                    // AOSP re-measures a container's children on EVERY
++                    // layout pass (ViewRootImpl traversal → measure → onMeasure
++                    // → measureChildren); "a child is measured" means BOTH
++                    // axes carry the current pass's demand. The old
++                    // width>0||height>0 predicate counted a child measured
++                    // when only ONE axis resolved — a child measured under an
++                    // earlier EXACTLY(0)-height degenerate pass kept width>0
++                    // with height 0, and the early-return then blocked the
++                    // re-measure forever after the parent's later passes
++                    // delivered the real height. Measured face (cpustats
++                    // Config, #599 CS-10): the preference rows measured ONCE
++                    // under the appcompat content pass's EXACTLY(0) height
++                    // (row 1080/AT_MOST × 0/AT_MOST, M71 row), every later
++                    // RecyclerView pass (1080×1626/1773/1920) answered via
++                    // the hook early-return → the 8 rows stayed height 0 →
++                    // the render tree carried 0x0 rows → the Config screen
++                    // painted blank behind the toolbar. Law: when the
++                    // incoming height spec demands positive size, a
++                    // height-0 child is NOT measured; when it does not
++                    // (UNSPEC/0-spec passes), the old width-axis predicate
++                    // keeps its exact semantics.
++                    const bool f660d_h_demands =
++                        (sh.mode == M_EXACTLY && sh.size > 0) ||
++                        (sh.mode == M_AT_MOST && sh.size > 0);
+                     for (uint32_t cid : n->children) {
+                         auto* c = views->find_node(cid);
+                         if (!c || c->visibility == 8) continue;
+                         ++visible;
+-                        if (c->measured_width > 0 || c->measured_height > 0) {
+-                            any_child_measured = true;
+-                            break;
++                        if (f660d_h_demands) {
++                            if (c->measured_width > 0 &&
++                                c->measured_height > 0) {
++                                any_child_measured = true;
++                                break;
++                            }
++                        } else {
++                            if (c->measured_width > 0 ||
++                                c->measured_height > 0) {
++                                any_child_measured = true;
++                                break;
++                            }
+                         }
+                     }
+                     if (visible > 0 && !any_child_measured)
+@@ -3629,6 +4076,25 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
+                 if (e.r != INT_MIN) content_w = std::max(content_w, e.r + cn->lp_margin_right);
+                 if (e.b != INT_MIN) content_h = std::max(content_h, e.b + cn->lp_margin_bottom);
+             }
++            // ── F-NEW-675d (CS-15, #599 W21): the RL PADDING-BOX content law.
++            // The child edges above are seeded in the CONTAINER space (a
++            // parent-anchored child's top = mPaddingTop + margin; AOSP
++            // RelativeLayout applyVerticalSizeRules anchors TRUE against
++            // mPaddingTop) — so the max-extent already carries the padding
++            // offset. The resolve stage then adds vpad/hpad again
++            // (content + padding, the View resolveSizeAndState law), double-
++            // counting one padding side. AOSP observable law (RelativeLayout
++            // setMeasuredDimension(height + mPaddingTop + mPaddingBottom)
++            // with height = the children's extent over the PADDING BOX):
++            // the wrap content is the extent MEASURED FROM the padding box,
++            // the padding enters exactly once. Live face (cpustats Config,
++            // androidx preference 1.2.x rows): the row RelativeLayout
++            // (paddingTop=paddingBottom=16dip=42px, title 44px) measured
++            // content 86 (=42+44) + 84 = 170 → 3 padding units where the
++            // device composes 42+44+42 = 128 (the engine's 175/219 rhythm
++            // vs the device's 126/176 after the minHeight floor law).
++            if (content_h > 0) content_h = std::max(0, content_h - n->padding_top);
++            if (content_w > 0) content_w = std::max(0, content_w - n->padding_left);
+             (void)cg_default;
+             rl_edges_aggregated = true;
+         } else if (is_cl_container) {
+@@ -4028,6 +4494,18 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
+                 std::string::npos)
+                 csw = {std::max(0, sw.size - hpad), M_UNSPEC};
+             child_sizes[i] = measure_node(views, kids[i], csw, csh, depth + 1);
++            // CS-10 (F-NEW-660 wave) diagnostic: the generic children-pass
++            // spec derivation — child lp + parent spec → child spec.
++            static const bool f660_cs =
++                std::getenv("MINIANDROID_CS660_DIAG") != nullptr;
++            if (f660_cs)
++                fprintf(stderr,
++                        "[F660-CSPEC] parent=%u %s -> child=%u %s "
++                        "lp=%dx%d parentspec=%d/%d -> childspec=%d/%d x %d/%d\n",
++                        vid, n->class_desc.c_str(), kids[i],
++                        cn->class_desc.c_str(), cw_, ch_, sw.size,
++                        (int)sw.mode, csw.size, (int)csw.mode, csh.size,
++                        (int)csh.mode);
+         }
+ 
+         // ===================================================================
+@@ -4328,10 +4806,23 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
+                 content_w = std::max(content_w, iw);
+                 content_h = std::max(content_h, ih);
+                 n->src_w = iw; n->src_h = ih;   // evidence + draw-path reuse
+-            } else if (!n->src_drawable_path.empty() ||
+-                (n->image_drawable_path.empty() && n->class_desc.find("ImageView") != std::string::npos)) {
+-                // image default 48dp when no intrinsic size is known (AOSP
+-                // ImageView wrap fallback).
++            } else if (!n->src_drawable_path.empty() || n->image_resource_id != 0) {
++                // image default 48dp when a drawable was REFERENCED (a src
++                // path or an image resource id) but its intrinsic size is
++                // unprobeable (no file / absent id / undecodable) — the AOSP
++                // wrap fallback for an unresolvable drawable (G04 §8; the
++                // hostile battery's [8] missing-drawable row).
++                // ── F-NEW-675b (CS-15, #599 W21): a view with NO drawable
++                // AT ALL (no XML src, no DEX-set image, no resource id —
++                // the androidx preference rows' INVISIBLE null-icon
++                // PreferenceImageView) measures 0×0 content, NOT the 48dp
++                // placeholder: AOSP ImageView.onMeasure (API 26):
++                // "If no drawable, its intrinsic size is 0, 0." The old
++                // unconditional ImageView-family arm fed the null icon a
++                // 126×126 box (48dp @420dpi) whose padded icon frame
++                // (image_frame.xml: +4dp top/bottom padding) drove every
++                // cpustats Config row to 148px+ — the device composes
++                // rows at the 48dip listPreferredItemHeightSmall floor.
+                 content_w = std::max(content_w, (int)std::lround(48 * metrics_.density));
+                 content_h = std::max(content_h, (int)std::lround(48 * metrics_.density));
+             }
+@@ -4586,6 +5077,30 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
+         int lph = n->lp_height == INT_MIN ? -2 : n->lp_height;
+         int total_content_w = content_w + hpad;
+         int total_content_h = content_h + vpad;
++        // ── F-NEW-675a (CS-15, #599 W21): the SUGGESTED-MINIMUM resolve
++        // law. AOSP View: getSuggestedMinimumWidth/Height() =
++        // max(mMinWidth/mMinHeight, background minimum); LinearLayout.
++        // measureVertical/measureHorizontal fold it into mTotalLength
++        // BEFORE resolveSizeAndState, and FrameLayout does the same for
++        // wrap content. The seed existed since F-NEW-448 but was never
++        // CONSUMED at the resolve site — the androidx preference 1.2.x
++        // rows ride minHeight=?attr/listPreferredItemHeightSmall (48dip
++        // → 126px @420dpi) and measured at their raw wrap content
++        // (cpustats Config: rows 148/175/219 vs the device's 126/176 —
++        // the 148 was the null-icon frame's padded 48dp fallback, and
++        // the 48dip floor never applied). Law: the suggested minimum
++        // RAISES the resolved content before the spec resolve — an
++        // EXACTLY spec still wins (resolveSizeAndState caps after).
++        if (n->min_width > 0)
++            total_content_w = std::max(total_content_w, n->min_width);
++        if (n->min_height > 0)
++            total_content_h = std::max(total_content_h, n->min_height);
++        static const bool f675_diag =
++            std::getenv("MINIANDROID_F675_DIAG") != nullptr;
++        if (f675_diag)
++            fprintf(stderr, "[F675] view %u %s min_h=%d min_w=%d content=%dx%d pad=%dx%d -> %dx%d\n",
++                    vid, n->class_desc.c_str(), n->min_height, n->min_width,
++                    content_w, content_h, hpad, vpad, total_content_w, total_content_h);
+         // MASTER-2 FIX-MEASURE-003 (AOSP resolveSizeAndState law): an
+         // EXACTLY spec is the PARENT'S COMMAND and ALWAYS wins — the view's
+         // own lp never enters its own resolve (LinearLayout's weight re-

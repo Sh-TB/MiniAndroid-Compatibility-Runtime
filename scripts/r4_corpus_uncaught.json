@@ -1,0 +1,362 @@
+{
+ "app.varlorg.unote_30": [
+  {
+   "run": 1,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "bouncy": [
+  {
+   "run": 1,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 4
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "com.darkempire78.opencalculator_53": [
+  {
+   "run": 1,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "com.dozingcatsoftware.bouncy_43": [
+  {
+   "run": 1,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "com.emmanuelmess.tictactoe_3": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "com.github.muellerma.stopwatch_6": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "com.traffar.gomoku_4": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "de.duenndns.gmdice_8": [
+  {
+   "run": 1,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "de.saschahlusiak.freebloks_184": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 29
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 29
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 29
+  }
+ ],
+ "dooz_23_toplevel": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 22
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 22
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 22
+  }
+ ],
+ "dubrowgn.microtimer_8": [
+  {
+   "run": 1,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "fishrings_v1.23_vc6": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "io.github.yamin8000.dooz_23": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 22
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 22
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 22
+  }
+ ],
+ "opmt_v0.1.2_vc1": [
+  {
+   "run": 1,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "org.kirkezz.rttt_3": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "org.secuso.privacyfriendlymemory_100": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "stack.tower3d_1": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ],
+ "tripeaks_v1.2.1_vc4": [
+  {
+   "run": 1,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 2,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  },
+  {
+   "run": 3,
+   "rc": 1,
+   "uncaught": 0,
+   "ISE": 0
+  }
+ ]
+}

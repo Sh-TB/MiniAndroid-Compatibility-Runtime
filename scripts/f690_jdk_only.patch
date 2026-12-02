@@ -1,0 +1,126 @@
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+index bead4ee9..5f034a43 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+@@ -245,18 +245,29 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
+                     // the CollectionState is empty but the heap mirror
+                     // holds elements, materialize from THERE.
+                     int32_t w5_mlen = 0;
++                    bool w5_len_present = false;
+                     auto w5_len = heap_.get_object_field(s24_obj,
+                                                          "__array_length__");
+                     if (w5_len.has_value() &&
+-                        w5_len->type == DalvikType::INT32)
++                        w5_len->type == DalvikType::INT32) {
+                         w5_mlen = w5_len->int_val;
++                        w5_len_present = true;
++                    }
+                     size_t w5_sz = 0;
+                     if (w5_st && !w5_st->elements.empty())
+                         w5_sz = w5_st->elements.size();
+-                    else if (w5_mlen > 0)
+-                        w5_sz = static_cast<size_t>(w5_mlen);
++                    else if (w5_len_present)
++                        // ── F-NEW-690 (W34): a PRESENT __array_length__ is
++                        // AUTHORITATIVE — 0 = definitively empty, NO raw
++                        // field probe. The old law treated 0 as "length
++                        // unknown" and fell through to the array[i] probe,
++                        // resurrecting the stale mirror tail that
++                        // ArrayList.clear() had left behind (the W34
++                        // "Fragment already added" family, ×15).
++                        w5_sz = static_cast<size_t>(
++                            w5_mlen > 0 ? w5_mlen : 0);
+                     else {
+-                        // no length field — probe the mirror slots
++                        // NO length field at all — probe the mirror slots
+                         for (int32_t i = 0; i < 256; ++i) {
+                             if (!heap_.get_object_field(
+                                     s24_obj,
+@@ -458,6 +469,54 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
+             auto s24_slot_name = [](int32_t i) {
+                 return "__al_i" + std::to_string(i) + "__";
+             };
++            // ── W33 (the S25-W1c dual-store doctrine completed on the WRITE
++            // side): every slot mutation also lands in the F-036 heap mirror
++            // (array[i] + __array_length__) — the convention the
++            // CollectionShadow toArray (F-066/F-C4-547), the io_lang F-238
++            // cascade and the ui_graphics F-036 family all read. The S24-W2
++            // arms wrote ONLY the slot model, so every cross-convention
++            // consumer answered EMPTY. Live evidence (cpustats v2.2.2,
++            // #599 W33 integration): androidx/activity/l;.c builds its
++            // ViewModelInitializer array with ArrayList.add(T/d) →
++            // toArray(T/d[0]) — the shadow answered length 0 → the
++            // initializer loop never matched → IAE "No initializer set for
++            // given class androidx.lifecycle.K" escaping
++            // PreviewActivity.onCreate (rc=1, the whole cpustats lane
++            // downgraded). [W33-SYNC] is the env-gated receipt.
++            auto s24_sync_mirror = [&](int32_t n) {
++                // ── F-NEW-690 (W34): the MIRROR-TRUNCATION law. OpenJDK
++                // ArrayList.clear()/truncate nulls elementData[0..size) —
++                // the mirror tail must NOT survive a shrink. The old law
++                // synced __array_length__=n but left the stale array[i]
++                // fields populated past n, so any raw field probe (the
++                // DUAL-SYNC materializer's absent-length fallback, the
++                // io_lang append scan) RESURRECTED the ghost elements —
++                // measured live: FragmentManagerImpl.mPendingActions
++                // (o1528) resurrected right after execPendingActions'
++                // clear() → the while-loop re-ran the SAME committed op →
++                // "Fragment already added" ×15 (the whole W33 config-lane
++                // rc=1 family). Law: when the mirror shrinks, the tail
++                // [n..old_n) is nulled in the same sync.
++                int32_t w690_old_n = n;
++                auto w690_old = heap_.get_object_field(s24_obj,
++                                                        "__array_length__");
++                if (w690_old.has_value() &&
++                    w690_old->type == DalvikType::INT32)
++                    w690_old_n = w690_old->int_val;
++                for (int32_t i = n; i < w690_old_n && i < 65536; ++i)
++                    heap_.set_object_field(
++                        s24_obj, "array[" + std::to_string(i) + "]",
++                        DalvikValue::make_null());
++                for (int32_t i = 0; i < n; ++i) {
++                    auto v = heap_.get_object_field(s24_obj,
++                                                    s24_slot_name(i));
++                    heap_.set_object_field(
++                        s24_obj, "array[" + std::to_string(i) + "]",
++                        v.has_value() ? *v : DalvikValue::make_null());
++                }
++                heap_.set_object_field(s24_obj, "__array_length__",
++                                       DalvikValue::make_int(n));
++            };
+             // ── S25-W2 (PH1, minos EventBus chain): the java.util collection
+             // COPY-CONSTRUCTION law — new ArrayList<E>(Collection c) copies
+             // the source's live element slots into the receiver. OpenJDK
+@@ -552,6 +613,32 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
+                 return true;
+             }
+             if (s24_list_family && method == "isEmpty") {
++                // ── F-NEW-690 receipt (W34, bounded, env-gated): the dual-
++                // convention state at the isEmpty probe — slots_n =
++                // __al_n__ (the S24 slot count), mirror_n = __array_length__
++                // (-1 = absent). The W34 triage that named the
++                // "Fragment already added" family ran on this probe
++                // (mPendingActions: clear() left slots_n=0 with a stale
++                // mirror; the DUAL-SYNC resurrection then re-ran the
++                // committed ops).
++                {
++                    static const bool w34d = std::getenv(
++                        "MINIANDROID_W34_FRAG_DIAG") != nullptr;
++                    static thread_local uint64_t w34n = 0;
++                    if (w34d && w34n++ < 64) {
++                        auto mn = heap_.get_object_field(s24_obj,
++                                                         "__array_length__");
++                        std::cerr << "[W34-LIST] isEmpty recv=o" << s24_obj
++                                  << " slots_n=" << s24_count()
++                                  << " mirror_n="
++                                  << (mn.has_value() &&
++                                              mn->type == DalvikType::INT32
++                                          ? std::to_string(mn->int_val)
++                                          : "-1")
++                                  << " caller=" << current_class_ << ";."
++                                  << current_method_ << std::endl;
++                    }
++                }
+                 result = DalvikValue::make_int(s24_count() == 0 ? 1 : 0);
+                 status = ApiCallTrace::Status::IMPLEMENTED;
+                 return true;
