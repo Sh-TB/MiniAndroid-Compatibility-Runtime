@@ -1,0 +1,1007 @@
+[*] Execution mode: REAL_DALVIK (bytecode interpretation)
+[*] MAX-SECONDS enabled (150 s wall-clock soft budget)
+[*] FRAME-SEQUENCE enabled (12 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] frame delay: 500ms virtual
+[*] INSTALLED-PACKAGE MODE: io.github.xtratter.droidtop
+[*] codePath: /tmp/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk
+[*] Running APK: /tmp/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk
+[*] Output directory: /tmp/tw_dt_f750
+[ROUTE] NO_PROFILE for stem=io.github.xtratter.droidtop — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[DATA-ROOT] app data root = /tmp/store_droidtop
+[DEVICE-CLOCK] boot_base=11540ms (device=/tmp/store_droidtop)
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=12.1523
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=5
+[BOOT-RSS] stage=parse_dex rss_mb=13.4492
+[U007-RES] ResourceRuntime loaded: /tmp/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk named_ids=340 types=9
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=27
+[BOOT-RSS] stage=initialize_runtime rss_mb=22.1289
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=27
+[BOOT-RSS] stage=load_classes rss_mb=22.1289
+[DATA-ROOT] fresh-data-per-run: reset io.github.xtratter.droidtop (removed 7 entries)
+[DATA-ROOT] fresh-data-per-run: reset io.github.xtratter.droidtop (removed 7 entries)
+[DATA-ROOT] context package = io.github.xtratter.droidtop (data dir /tmp/store_droidtop/data/data/io.github.xtratter.droidtop)
+[S123-ACTION-REG] activities=1 action_targets=1
+FONT_SOURCE apk=/tmp/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 299 entries (249 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'io.github.xtratter.droidtop.MainActivity'
+[ARSC-VALUES] apk=/tmp/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk strings=295 colors=3 dimens=0 bools=0 integers=0 raw=0 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "DroidTop" (resid @0x7f080017)
+[A7b] icon @0x7f060000 -> res/E4.xml DECODE FAILED (adaptive-icon: layers reference app resources but no resolver was provided) — honest miss
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=29)
+[S1-PROVIDER] manifest providers transferred: 1
+[S1-PROVIDER]   rikka.shizuku.ShizukuProvider
+[C7-STORE] base.apk ok=1 pkg=io.github.xtratter.droidtop cache=WARM
+[C7-STORE-AUTO] /tmp/store_droidtop/data/app ok=1 packages=1 apks=1 cold=0 warm=1 failed=0
+[C7-W8] install-store auto-index root=/tmp/store_droidtop packages=1 cold=0 warm=1 failed=0
+[C7-STORE-OWN] io.github.xtratter.droidtop ok=1 components: a=1 s=2 r=0 p=1
+[R341-APP] default Application bound: obj#14
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.<init> dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.<init> caller=Lrikka/shizuku/ShizukuProvider;.<init>
+[S186I-STUB] Landroid/content/ContentProvider;.<init> argc=1 caller=Lrikka/shizuku/ShizukuProvider;.<init>
+[MEM] method_exit: Lrikka/shizuku/ShizukuProvider;.<init> insns=2 RSS=29.9258 MB
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.attachInfo dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.attachInfo dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.attachInfo caller=Lrikka/shizuku/ShizukuProvider;.attachInfo
+[F-NEW-471-RES-GAP] super-call Landroid/content/ContentProvider;.attachInfo method_id=70 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lrikka/shizuku/ShizukuProvider;.attachInfo
+[S186I-STUB] Landroid/content/ContentProvider;.attachInfo argc=3 caller=Lrikka/shizuku/ShizukuProvider;.attachInfo
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.onCreate dex_report=YES
+[SGET] class=Lrikka/shizuku/ShizukuProvider; method=onCreate pc=0 field=Ld/f;.a value=0
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.getContext dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.getContext dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.getContext caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/content/ContentProvider;.getContext dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.getContext caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/app/Application;.getPackageName dex_report=YES
+[REC-MISS] Landroid/app/Application;.getPackageName caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/content/Context;.getPackageName dex_report=YES
+[REC-MISS] Landroid/content/Context;.getPackageName caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S71-ANCESTRY] re-dispatch Landroid/app/Application; as Landroid/content/Context; for .getPackageName
+[CLASS_INIT] class=Lr/g; method=<clinit> bytecode_size=46
+[TRY-ENTRY] Lr/g;.<clinit> dex_report=YES
+[TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
+[TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
+[R354-FORNAME] "android.os.ServiceManager" -> framework registry Landroid/os/ServiceManager;
+[TRY-ENTRY] Ljava/lang/Class;.getMethod dex_report=YES
+[REC-MISS] Ljava/lang/Class;.getMethod caller=Lr/g;.<clinit>
+[CLASS_INIT] class=Lr/g; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=38
+[SGET] class=Lrikka/shizuku/ShizukuProvider; method=onCreate pc=13 field=Lr/g;.a obj_id=17
+[TRY-ENTRY] Ljava/util/HashMap;.get dex_report=YES
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=17 caller=Lrikka/shizuku/ShizukuProvider;.onCreate pc=17
+[SGET] class=Lrikka/shizuku/ShizukuProvider; method=onCreate pc=26 field=Lr/g;.b obj_id=21
+[TRY-ENTRY] Ljava/lang/reflect/Method;.invoke dex_report=YES
+[REC-MISS] Ljava/lang/reflect/Method;.invoke caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[F526-SM] getService('activity') -> oid=23 (never-null law)
+[TRY-ENTRY] Ljava/util/HashMap;.put dex_report=YES
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=17 caller=Lrikka/shizuku/ShizukuProvider;.onCreate pc=52
+[TRY-ENTRY] Landroid/os/Parcel;.obtain dex_report=YES
+[REC-MISS] Landroid/os/Parcel;.obtain caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/os/Parcel;.obtain dex_report=YES
+[REC-MISS] Landroid/os/Parcel;.obtain caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/os/Parcel;.writeInterfaceToken dex_report=YES
+[REC-MISS] Landroid/os/Parcel;.writeInterfaceToken caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S186I-STUB] Landroid/os/Parcel;.writeInterfaceToken argc=2 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.writeInt caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/IBinder;.transact caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S186I-STUB] Landroid/os/Binder;.transact argc=5 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.readException caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S186I-STUB] Landroid/os/Parcel;.readException argc=1 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.readStrongBinder caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S186I-STUB] Landroid/os/Parcel;.readStrongBinder argc=1 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.recycle caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.recycle caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/util/Log;.d caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+LOG/d/ShizukuProvider: Initialize Sui: false
+[S1-PROVIDER] installed rikka.shizuku.ShizukuProvider obj#15 attachInfo+onCreate OK
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lio/github/xtratter/droidtop/MainActivity;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+[F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=27)
+[REC-MISS] Ljava/util/HashSet;.<init> caller=Lio/github/xtratter/droidtop/MainActivity;.<init>
+[CLASS_INIT] class=Le/p; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Le/p; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=41
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=<init> pc=13 field=Le/p;.a obj_id=29
+[REC-MISS] Landroid/widget/BaseAdapter;.<init> caller=Lb/j0;.<init>
+[CLASS_INIT] class=Le/o; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Le/o; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=42
+[SGET] class=Lb/j0; method=<init> pc=5 field=Le/o;.a obj_id=31
+[M3-LONG-PUT] field=Lb/j0;.b caller=Lb/j0;.<init> value=100
+[CLASS_INIT] class=Lb/p0; method=<clinit> bytecode_size=37
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p0;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p0;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p0;.<clinit>
+[CLASS_INIT] class=Lb/p0; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=46
+[SGET] class=Lb/j0; method=<init> pc=13 field=Lb/p0;.a obj_id=32
+[CLASS_INIT] class=Ld/g; method=<clinit> bytecode_size=17
+[CLASS_INIT] class=Ld/g; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=48
+[SGET] class=Ld/d; method=<init> pc=5 field=Ld/g;.b obj_id=38
+[U0113-ACTIVITY] activity heap object #27 (Lio/github/xtratter/droidtop/MainActivity;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lio/github/xtratter/droidtop/MainActivity;' id=27
+[S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
+[CLASS_INIT] class=Lb/w0; method=<clinit> bytecode_size=252
+[CLASS_INIT] class=Lj/m; method=<clinit> bytecode_size=25
+[R350-FORNAME] "kotlin.reflect.jvm.internal.ReflectionFactoryImpl" → ClassNotFoundException
+[SYNTH-EXC] R350-FORNAME (deferred): Ljava/lang/ClassNotFoundException; (kotlin.reflect.jvm.internal.ReflectionFactoryImpl) method=Lj/m;.<clinit> pc=3 → deferred handler @0x0xe type=Ljava/lang/ClassNotFoundException;
+[CLASS_INIT] class=Lj/m; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=49
+[SGET] class=Lb/w0; method=<clinit> pc=9 field=Lj/m;.a obj_id=43
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/w0;.<clinit>
+[CLASS_INIT] class=Lb/w0; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=50
+[CLASS_INIT] class=Lj/d; method=<clinit> bytecode_size=6
+[CLASS_INIT] class=Lj/d; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=51
+[REC-MISS] Landroid/app/Activity;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/w0;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Application;.getSharedPreferences caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lb/w0;.<init>
+[W15-C16] dest=2 lit=2000 rf_size=6
+[W15-C16] dest=3 lit=12 rf_size=6
+[CLASS_INIT] class=Lb/m1; method=<clinit> bytecode_size=91
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/m1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/m1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/m1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/m1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/m1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/m1;.<init>
+[CLASS_INIT] class=Lb/n1; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Lb/n1; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=56
+[CLASS_INIT] class=Lb/m1; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=57
+[SGET] class=Lb/w0; method=<init> pc=102 field=Lb/m1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/w0;.<init>
+[SGET] class=Lb/w0; method=<init> pc=107 field=Lb/m1;.b obj_id=85
+[W15-C16] dest=2 lit=85 rf_size=6
+[W15-C16] dest=2 lit=63 rf_size=6
+[W15-C16] dest=2 lit=100 rf_size=6
+[W15-C16] dest=2 lit=184 rf_size=6
+[W15-C16] dest=1 lit=160 rf_size=6
+[SGET] class=Lb/w0; method=g pc=0 field=Lb/w0;.x obj_id=66
+[W15-C16] dest=1 lit=8 rf_size=4
+[REC-MISS] Landroid/content/SharedPreferences;.getString caller=Lb/O;.a
+[REC-MISS] Ljava/lang/Enum;.valueOf caller=Lb/m1;.valueOf
+[SGET] class=Lb/w0; method=g pc=24 field=Lb/m1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/w0;.g
+[SGET] class=Lb/w0; method=g pc=29 field=Lb/m1;.c obj_id=77
+[SGET-MISS] key=Lb/n1;.b storage_size=57 same_class_keys=1 engine=0x7ffe8d128358 first=Lb/n1;.a
+[SGET-MISS]   landed: Lb/m1;.b
+[SGET-MISS]   landed: Lb/p0;.b
+[SGET-MISS]   landed: Ld/g;.b
+[SGET-MISS]   landed: Lr/g;.b
+[SGET] class=Lb/n1; method=d pc=5 field=Lb/n1;.b obj_id=0
+[SGET] class=Lb/w0; method=g pc=0 field=Lb/w0;.x obj_id=66
+[REC-MISS] Landroid/content/SharedPreferences;.getString caller=Lb/O;.a
+[REC-MISS] Ljava/lang/Enum;.valueOf caller=Lb/m1;.valueOf
+[SGET] class=Lb/w0; method=g pc=24 field=Lb/m1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/w0;.g
+[SGET] class=Lb/w0; method=g pc=29 field=Lb/m1;.c obj_id=77
+[EXP062-INIT] Lc/l; static_fields=35 with_defaults=16
+[CLASS_INIT] class=Lc/l; method=<clinit> bytecode_size=161
+[REC-MISS] Landroid/graphics/Typeface;.create caller=Lc/l;.<clinit>
+[SGET] class=Lc/l; method=<clinit> pc=107 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[F-NEW-294] synthesized Typeface.DEFAULT family=sans-serif style=0 oid=105
+[SGET] class=Lc/l; method=<clinit> pc=115 field=Landroid/graphics/Typeface;.DEFAULT obj_id=105
+[REC-MISS] Landroid/graphics/Typeface;.create caller=Lb/c;.b
+[SGET] class=Lc/l; method=<clinit> pc=134 field=Landroid/graphics/Typeface;.DEFAULT obj_id=105
+[REC-MISS] Landroid/graphics/Typeface;.create caller=Lb/c;.c
+[SGET] class=Lc/l; method=<clinit> pc=149 field=Landroid/graphics/Typeface;.DEFAULT obj_id=105
+[CLASS_INIT] class=Lc/l; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=93
+[SGET] class=Lb/n1; method=a pc=11 field=Lc/l;.a value=-5715974
+[REC-MISS] Ljava/lang/Enum;.ordinal caller=Lb/n1;.e
+[REC-MISS] Ljava/lang/Enum;.ordinal caller=Lb/n1;.e
+[CLASS_INIT] class=Lc/k; method=<clinit> bytecode_size=57
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/k;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/k;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/k;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/k;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/k;.<clinit>
+[CLASS_INIT] class=Lc/k; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=99
+[SGET] class=Lb/n1; method=e pc=40 field=Lc/k;.a obj_id=108
+[REC-MISS] Landroid/app/Activity;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/w0;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Application;.getSharedPreferences caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lb/w0;.<init>
+[SGET] class=Lb/w0; method=<init> pc=102 field=Lb/m1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/w0;.<init>
+[SGET] class=Lb/w0; method=<init> pc=107 field=Lb/m1;.b obj_id=85
+[SGET] class=Lb/n1; method=a pc=22 field=Lb/w0;.x obj_id=66
+[REC-MISS] Landroid/content/SharedPreferences;.getBoolean caller=Lb/u0;.b
+[REC-MISS] Ljava/lang/Boolean;.valueOf caller=Lb/u0;.b
+[REC-MISS] Ljava/lang/Boolean;.booleanValue caller=Lb/n1;.a
+[SGET] class=Lb/n1; method=a pc=38 field=Lb/m1;.d obj_id=82
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lc/l;.e
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lc/l;.e
+[REC-MISS] Landroid/content/Context;.getResources caller=Lc/l;.e
+[REC-MISS] Landroid/content/Context;.getResources caller=Lc/l;.e
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lc/l;.e
+[SGET] class=Lb/n1; method=a pc=58 field=Lc/k;.b obj_id=109
+[SGET] class=Lb/n1; method=a pc=60 field=Lc/k;.c obj_id=110
+[SGET] class=Lb/n1; method=a pc=65 field=Lc/k;.a obj_id=108
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lc/l;.e
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lc/l;.e
+[REC-MISS] Landroid/content/Context;.getResources caller=Lc/l;.e
+[REC-MISS] Landroid/content/Context;.getResources caller=Lc/l;.e
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lc/l;.e
+[SGET] class=Lb/n1; method=a pc=80 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Lb/n1; method=a pc=98 field=Lc/k;.e obj_id=112
+[SGET] class=Lb/n1; method=a pc=107 field=Lc/l;.e value=0
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/n1;.a
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/n1;.a
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/n1;.a
+[SGET] class=Lb/n1; method=a pc=462 field=Lc/k;.d obj_id=111
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/n1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/n1;.a
+[SGET] class=Lb/n1; method=a pc=551 field=Lc/l;.a value=0
+[SGET] class=Lb/n1; method=a pc=553 field=Lc/l;.c value=0
+[SGET] class=Lc/l; method=f pc=0 field=Lc/l;.e value=0
+[SGET] class=Lc/l; method=f pc=47 field=Lc/l;.d value=1493172224
+[SGET] class=Lc/l; method=f pc=49 field=Lc/l;.a value=0
+[SGET] class=Lc/l; method=f pc=60 field=Lc/l;.d value=1493172224
+[SGET] class=Lc/l; method=f pc=62 field=Lc/l;.b value=0
+[SGET] class=Lb/n1; method=a pc=566 field=Lc/l;.e value=0
+[EXP062-INIT] Lb/J; static_fields=11 with_defaults=11
+[CLASS_INIT] class=Lb/J; method=<clinit> bytecode_size=31
+[CLASS_INIT] class=Lb/J; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=114
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=36 field=Lc/l;.e value=0
+[REC-MISS] Landroid/app/Activity;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/ContextWrapper;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTheme class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=11 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[CLASS_INIT] class=Lc/o; method=<clinit> bytecode_size=12
+[REC-MISS] Ljava/util/HashSet;.<init> caller=Lc/o;.<clinit>
+[CLASS_INIT] class=Lc/o; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=116
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=52 field=Lc/o;.a obj_id=143
+[REC-MISS] Ljava/util/HashSet;.clear caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[CLASS_INIT] class=Lb/U0; method=<clinit> bytecode_size=33
+[REC-MISS] Landroid/os/Looper;.getMainLooper caller=Lb/U0;.<clinit>
+[BRIDGE-TID] Landroid/os/Looper;.getMainLooper static=1 shadow=YES
+[REC-MISS] Landroid/os/Handler;.<init> caller=Lb/U0;.<clinit>
+[REC-MISS] Ljava/util/concurrent/CopyOnWriteArrayList;.<init> caller=Lb/U0;.<clinit>
+[CLASS_INIT] class=Lb/U0; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=120
+[SGET-MISS] key=Lb/U0;.a storage_size=120 same_class_keys=4 engine=0x7ffe8d128358 first=Lb/U0;.k
+[SGET-MISS]   landed: Lb/J;.a
+[SGET-MISS]   landed: Lc/k;.a
+[SGET-MISS]   landed: Lc/o;.a
+[SGET-MISS]   landed: Lc/l;.a
+[SGET-MISS]   landed: Lb/p0;.a
+[SGET-MISS]   landed: Lj/m;.a
+[SGET-MISS]   landed: Lr/g;.a
+[SGET-MISS]   landed: Lorg/telegram/messenger/ApplicationLoader;.applicationContext
+[SGET-MISS]   landed: Le/o;.a
+[SGET-MISS]   landed: Ld/f;.a
+[SGET-MISS]   landed: Le/p;.a
+[SGET-MISS]   landed: Lj/d;.a
+[SGET-MISS]   landed: Lb/n1;.a
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=57 field=Lb/U0;.a obj_id=0
+[SGET] class=Lb/U0; method=c pc=0 field=Lb/U0;.a obj_id=0
+[REC-MISS] Landroid/app/Activity;.getApplicationContext caller=Lb/U0;.c
+[REC-MISS] Landroid/content/ContextWrapper;.getApplicationContext caller=Lb/U0;.c
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/U0;.c
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/U0;.c
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lio/github/xtratter/droidtop/MainActivity;
+[SGET] class=Lb/U0; method=c pc=13 field=Lb/U0;.a obj_id=14
+[REC-MISS] Landroid/app/Application;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/w0;.<init>
+[REC-MISS] Landroid/app/Application;.getSharedPreferences caller=Lb/w0;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lb/w0;.<init>
+[SGET] class=Lb/w0; method=<init> pc=102 field=Lb/m1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/w0;.<init>
+[SGET] class=Lb/w0; method=<init> pc=107 field=Lb/m1;.b obj_id=85
+[CLASS_INIT] class=Lb/B0; method=<clinit> bytecode_size=10
+[REC-MISS] Ljava/util/regex/Pattern;.compile caller=Lj/l;.<init>
+[CLASS_INIT] class=Lb/B0; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=123
+[SGET] class=Lb/U0; method=c pc=24 field=Landroid/system/OsConstants;._SC_PAGESIZE value=0
+[REC-MISS] Landroid/system/Os;.sysconf caller=Lb/U0;.c
+[S186I-STUB] Landroid/system/Os;.sysconf argc=1 caller=Lb/U0;.c
+[SGET] class=Lb/U0; method=c pc=30 field=Landroid/system/OsConstants;._SC_CLK_TCK value=0
+[REC-MISS] Landroid/system/Os;.sysconf caller=Lb/U0;.c
+[S186I-STUB] Landroid/system/Os;.sysconf argc=1 caller=Lb/U0;.c
+[M3-LONG-PUT] field=Lb/B0;.a caller=Lb/B0;.<init> value=0
+[M3-LONG-PUT] field=Lb/B0;.b caller=Lb/B0;.<init> value=0
+[CLASS_INIT] class=Le/q; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Le/q; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=126
+[SGET] class=Lb/B0; method=<init> pc=32 field=Le/q;.a obj_id=177
+[REC-MISS] Ljava/lang/Runtime;.getRuntime caller=Lb/B0;.<init>
+[REC-MISS] Ljava/lang/Runtime;.availableProcessors caller=Lb/B0;.<init>
+[REC-MISS] Landroid/os/HandlerThread;.<init> caller=Lb/U0;.c
+[REC-MISS] Landroid/os/HandlerThread;.start caller=Lb/U0;.c
+[REC-MISS] Ljava/lang/Thread;.start caller=Lb/U0;.c
+[REC-MISS] Landroid/os/HandlerThread;.getLooper caller=Lb/U0;.c
+[REC-MISS] Landroid/os/Handler;.<init> caller=Lb/U0;.c
+[CLASS_INIT] class=Lc/g; method=<clinit> bytecode_size=21
+[CLASS_INIT] class=Lc/f; method=<clinit> bytecode_size=59
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/f;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/f;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/f;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/f;.<init>
+[CLASS_INIT] class=Lc/f; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=132
+[SGET] class=Lc/g; method=<clinit> pc=0 field=Lc/f;.b obj_id=183
+[CLASS_INIT] class=Lc/d; method=<clinit> bytecode_size=47
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/d;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/d;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/d;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lc/d;.<clinit>
+[CLASS_INIT] class=Lc/d; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=139
+[SGET] class=Lc/g; method=<clinit> pc=6 field=Lc/d;.a obj_id=187
+[CLASS_INIT] class=Lc/g; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=141
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=62 field=Lc/g;.a obj_id=183
+[REC-MISS] Landroid/app/Activity;.getSharedPreferences caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/ContextWrapper;.getSharedPreferences caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getSharedPreferences class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getSharedPreferences class=Landroid/app/Activity;
+[REC-MISS] Landroid/app/Activity;.getApplicationContext caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/ContextWrapper;.getApplicationContext caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lio/github/xtratter/droidtop/MainActivity;
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=80 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Application;.getSystemService caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[F713P-GSS] receiver=Landroid/app/Application; argc=2 arg1_type=6 arg1_desc=Landroid/os/VibratorManager; arg1_str= caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[S23-W3-GSS-CLASS] getSystemService(<Class Landroid/os/VibratorManager;>) → singleton o194 caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/os/VibratorManager;.getDefaultVibrator caller=Lb/u;.b
+[REC-MISS] Landroid/content/SharedPreferences;.getString caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/NullPointerException;.<init> caller=Lj/d;.b
+[REC-MISS] Ljava/lang/Class;.getName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/NullPointerException;.getStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.getStackTrace caller=Lj/d;.f
+[M3-19-THROWTRACE] Ljava/lang/NullPointerException;.getStackTrace() -> 3 real frames (top=Lj/d;)
+[M3-19-THROWTRACE]   frame[0] Lj/d;.f
+[M3-19-THROWTRACE]   frame[1] Lj/d;.b
+[M3-19-THROWTRACE]   frame[2] Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/util/Arrays;.copyOfRange caller=Lj/d;.f
+[REC-MISS] Ljava/lang/NullPointerException;.setStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.setStackTrace caller=Lj/d;.f
+[EXCEPTION] method=Lj/d;.b pc=11 exception=Ljava/lang/NullPointerException; try_range=(none) handler=NOT_FOUND
+[EXCEPTION] no handler for Ljava/lang/NullPointerException; in Lj/d;.b — unwinding frame (propagate to caller)
+[EXC-PROPAGATE] Ljava/lang/NullPointerException; caught at caller Lio/github/xtratter/droidtop/MainActivity;.onCreate invoke_pc=123 handler=0x0x83 type=<catch-all>
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=143 field=Lc/g;.a obj_id=183
+[REC-MISS] Landroid/content/SharedPreferences;.getString caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/NullPointerException;.<init> caller=Lj/d;.b
+[REC-MISS] Ljava/lang/Class;.getName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/NullPointerException;.getStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.getStackTrace caller=Lj/d;.f
+[M3-19-THROWTRACE] Ljava/lang/NullPointerException;.getStackTrace() -> 3 real frames (top=Lj/d;)
+[M3-19-THROWTRACE]   frame[0] Lj/d;.f
+[M3-19-THROWTRACE]   frame[1] Lj/d;.b
+[M3-19-THROWTRACE]   frame[2] Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/util/Arrays;.copyOfRange caller=Lj/d;.f
+[REC-MISS] Ljava/lang/NullPointerException;.setStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.setStackTrace caller=Lj/d;.f
+[EXCEPTION] method=Lj/d;.b pc=11 exception=Ljava/lang/NullPointerException; try_range=(none) handler=NOT_FOUND
+[EXCEPTION] no handler for Ljava/lang/NullPointerException; in Lj/d;.b — unwinding frame (propagate to caller)
+[EXC-PROPAGATE] Ljava/lang/NullPointerException; caught at caller Lio/github/xtratter/droidtop/MainActivity;.onCreate invoke_pc=155 handler=0x0xa3 type=<catch-all>
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=170 field=Lc/d;.a obj_id=187
+[CLASS_INIT] class=Lc/i; method=<clinit> bytecode_size=10
+[CLASS_INIT] class=Lc/i; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=144
+[REC-MISS] Landroid/app/Activity;.getWindow caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Landroid/app/Activity; recv_oid=27 act_oid=27)
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=h pc=9 field=Lc/l;.g value=1
+[REC-MISS] Landroid/graphics/drawable/Drawable;.<init> caller=Lc/m;.<init>
+[REC-MISS] Landroid/graphics/Paint;.<init> caller=Lc/m;.<init>
+[REC-MISS] Landroid/graphics/Paint;.<init> caller=Lc/m;.<init>
+[REC-MISS] Landroid/view/Window;.setBackgroundDrawable caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[S186I-STUB] Landroid/view/Window;.setBackgroundDrawable argc=2 caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=h pc=29 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Activity;.getWindow caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Landroid/app/Activity; recv_oid=27 act_oid=27)
+[REC-MISS] Landroid/view/Window;.setDecorFitsSystemWindows caller=Lb/T;.h
+[REC-MISS] Landroid/app/Activity;.getWindow caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Landroid/app/Activity; recv_oid=27 act_oid=27)
+[REC-MISS] Landroid/view/Window;.setNavigationBarContrastEnforced caller=Lb/U;.o
+[S186I-STUB] Landroid/view/Window;.setNavigationBarContrastEnforced argc=2 caller=Lb/U;.o
+[REC-MISS] Landroid/app/Activity;.getWindow caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Landroid/app/Activity; recv_oid=27 act_oid=27)
+[REC-MISS] Landroid/view/Window;.setStatusBarContrastEnforced caller=Lb/U;.s
+[S186I-STUB] Landroid/view/Window;.setStatusBarContrastEnforced argc=2 caller=Lb/U;.s
+[REC-MISS] Landroid/app/Activity;.setContentView caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[REC-MISS] Landroid/app/Activity;.setContentView caller=Lio/github/xtratter/droidtop/MainActivity;.h
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Lio/github/xtratter/droidtop/MainActivity; args=1 arg0_kind=0 arg0_int=2130968576
+[U007-INFLATE] setContentView(layoutResId=0x7f040000)
+[U007-INFLATE] root_id=217 views=16 strings=2 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=217 recorded for first-traversal attach+measure
+[REC-MISS] Landroid/graphics/Paint;.<init> caller=Lb/l1;.<init>
+[F-NEW-294] synthesized Typeface.MONOSPACE family=monospace style=0 oid=235
+[SGET] class=Lb/l1; method=<init> pc=11 field=Landroid/graphics/Typeface;.MONOSPACE obj_id=235
+[REC-MISS] Landroid/graphics/Paint;.setTypeface caller=Lb/l1;.<init>
+[ANT6-STF] recv=234 tf=235 face=-1 caller=Lb/l1;.<init> pc=13
+[CLASS_INIT] class=Lb/k; method=<clinit> bytecode_size=206
+[CLASS_INIT] class=Lb/i1; method=<clinit> bytecode_size=176
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/i1;.<init>
+[SGET-MISS] key=Ljava/lang/String;.CASE_INSENSITIVE_ORDER storage_size=146 same_class_keys=0 engine=0x7ffe8d128358
+[SGET] class=Lb/i1; method=<clinit> pc=20 field=Ljava/lang/String;.CASE_INSENSITIVE_ORDER obj_id=0
+[STR] concat("CASE_INSENSITIVE_ORDER", " must not be null")
+[REC-MISS] Ljava/lang/NullPointerException;.<init> caller=Lj/d;.d
+[THROWABLE-MSG] Ljava/lang/NullPointerException; msg="CASE_INSENSITIVE_ORDER must not be null" caller=Lj/d;.d pc=11 depth=6
+[THROWABLE-STACK] #0 Lj/d;.d
+[THROWABLE-STACK] #1 Lb/i1;.<clinit>
+[THROWABLE-STACK] #2 Lb/k;.<clinit>
+[THROWABLE-STACK] #3 Lb/l1;.<init>
+[THROWABLE-STACK] #4 Lio/github/xtratter/droidtop/MainActivity;.h
+[THROWABLE-STACK] #5 Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[THROWABLE-STACK-PC] #0 Lj/d;.d caller_pc=24
+[THROWABLE-STACK-PC] #1 Lb/i1;.<clinit> caller_pc=2
+[THROWABLE-STACK-PC] #2 Lb/k;.<clinit> caller_pc=18
+[THROWABLE-STACK-PC] #3 Lb/l1;.<init> caller_pc=89
+[THROWABLE-STACK-PC] #4 Lio/github/xtratter/droidtop/MainActivity;.h caller_pc=190
+[THROWABLE-STACK-PC] #5 Lio/github/xtratter/droidtop/MainActivity;.onCreate caller_pc=0
+[REC-MISS] Ljava/lang/Class;.getName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/NullPointerException;.getStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.getStackTrace caller=Lj/d;.f
+[M3-19-THROWTRACE] Ljava/lang/NullPointerException;.getStackTrace() -> 7 real frames (top=Lj/d;)
+[M3-19-THROWTRACE]   frame[0] Lj/d;.f
+[M3-19-THROWTRACE]   frame[1] Lj/d;.d
+[M3-19-THROWTRACE]   frame[2] Lb/i1;.<clinit>
+[M3-19-THROWTRACE]   frame[3] Lb/k;.<clinit>
+[M3-19-THROWTRACE]   frame[4] Lb/l1;.<init>
+[M3-19-THROWTRACE]   frame[5] Lio/github/xtratter/droidtop/MainActivity;.h
+[M3-19-THROWTRACE]   frame[6] Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/util/Arrays;.copyOfRange caller=Lj/d;.f
+[REC-MISS] Ljava/lang/NullPointerException;.setStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.setStackTrace caller=Lj/d;.f
+[EXCEPTION] method=Lj/d;.d pc=17 exception=Ljava/lang/NullPointerException; msg="CASE_INSENSITIVE_ORDER must not be null" try_range=(none) handler=NOT_FOUND msg="CASE_INSENSITIVE_ORDER must not be null"
+[EXCEPTION] no handler for Ljava/lang/NullPointerException; in Lj/d;.d — unwinding frame (propagate to caller)
+[CLASS_INIT] class=Lb/i1; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=147
+[SGET] class=Lb/k; method=<clinit> pc=2 field=Lb/i1;.c obj_id=237
+[CLASS_INIT] class=Lb/k; method=<clinit> result=OK engine=0x7ffe8d128358 storage_size=147
+[SGET-MISS] key=Lb/k;.f storage_size=147 same_class_keys=0 engine=0x7ffe8d128358
+[SGET-MISS]   landed: Lc/g;.f
+[SGET-MISS]   landed: Lb/J;.f
+[SGET-MISS]   landed: Lb/m1;.f
+[SGET-MISS]   landed: Lc/l;.f
+[SGET-MISS]   landed: Lc/k;.f
+[SGET-MISS]   landed: Lb/U0;.f
+[SGET] class=Lb/l1; method=<init> pc=18 field=Lb/k;.f obj_id=0
+[EXC-PROPAGATE] Ljava/lang/NullPointerException; uncaught at caller Lio/github/xtratter/droidtop/MainActivity;.onCreate invoke_pc=190 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lio/github/xtratter/droidtop/MainActivity; runtime_class=Lio/github/xtratter/droidtop/MainActivity;
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Landroid/app/Activity; runtime_class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Activity;.onStart caller=Lio/github/xtratter/droidtop/MainActivity;.onStart
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onStart method_id=13 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lio/github/xtratter/droidtop/MainActivity;.onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.onStart argc=1 caller=Lio/github/xtratter/droidtop/MainActivity;.onStart
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onStart pc=11 field=Lb/U0;.a obj_id=14
+[SGET] class=Lb/U0; method=a pc=5 field=Lb/U0;.f obj_id=145
+[REC-MISS] Ljava/util/concurrent/CopyOnWriteArrayList;.addIfAbsent caller=Lb/U0;.a
+[S186I-STUB] Ljava/util/concurrent/CopyOnWriteArrayList;.addIfAbsent argc=2 caller=Lb/U0;.a
+[G07-LIFECYCLE] Lio/github/xtratter/droidtop/MainActivity;.onStart() dispatched via DEX engine (ok=1, instructions=21)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lio/github/xtratter/droidtop/MainActivity; runtime_class=Lio/github/xtratter/droidtop/MainActivity;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Landroid/app/Activity; runtime_class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Activity;.onResume caller=Lio/github/xtratter/droidtop/MainActivity;.onResume
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onResume method_id=12 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lio/github/xtratter/droidtop/MainActivity;.onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.onResume argc=1 caller=Lio/github/xtratter/droidtop/MainActivity;.onResume
+[IGET-MISS-DIAG] asked="Lio/github/xtratter/droidtop/MainActivity;->F" obj#27 cls=Lio/github/xtratter/droidtop/MainActivity; keys: Lio/github/xtratter/droidtop/MainActivity;->p Lio/github/xtratter/droidtop/MainActivity;->o p o E n caller=Lio/github/xtratter/droidtop/MainActivity;.onResume
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lj/d;.g
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lj/d;.g
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lj/d;.g
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lj/d;.g
+[REC-MISS] Ljava/lang/RuntimeException;.<init> caller=Lj/d;.g
+[REC-MISS] Ljava/lang/Class;.getName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/RuntimeException;.getStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.getStackTrace caller=Lj/d;.f
+[M3-19-THROWTRACE] Ld/a;.getStackTrace() -> 4 real frames (top=Lj/d;)
+[M3-19-THROWTRACE]   frame[0] Lj/d;.f
+[M3-19-THROWTRACE]   frame[1] Lj/d;.g
+[M3-19-THROWTRACE]   frame[2] Lio/github/xtratter/droidtop/MainActivity;.s
+[M3-19-THROWTRACE]   frame[3] Lio/github/xtratter/droidtop/MainActivity;.onResume
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/lang/StackTraceElement;.getClassName caller=Lj/d;.f
+[REC-MISS] Ljava/util/Arrays;.copyOfRange caller=Lj/d;.f
+[REC-MISS] Ljava/lang/RuntimeException;.setStackTrace caller=Lj/d;.f
+[REC-MISS] Ljava/lang/Throwable;.setStackTrace caller=Lj/d;.f
+[EXCEPTION] method=Lj/d;.g pc=27 exception=Ld/a; try_range=(none) handler=NOT_FOUND
+[EXCEPTION] no handler for Ld/a; in Lj/d;.g — unwinding frame (propagate to caller)
+[EXC-PROPAGATE] Ld/a; uncaught at caller Lio/github/xtratter/droidtop/MainActivity;.onCreate invoke_pc=194 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[G07-LIFECYCLE] Lio/github/xtratter/droidtop/MainActivity;.onResume() dispatched via DEX engine (ok=1, instructions=74)
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=249 nodes=20 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[REC-MISS] Landroid/widget/FrameLayout;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ListView;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/view/View;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/view/View;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageView;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/EditText;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onAttachedToWindow caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=51
+[BOOT-RSS] stage=execute_application rss_mb=45.582
+[REC-MISS] Landroid/widget/FrameLayout;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/FrameLayout;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ListView;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ListView;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/view/View;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/view/View;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/view/View;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/view/View;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageView;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageView;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/EditText;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/EditText;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.dispatchApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/ImageButton;.onApplyWindowInsets caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[F384-ROOTINSETS] root=o217 cls=Landroid/widget/FrameLayout; insets=o259 dispatched=false
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=217
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[P0-1-ORDER] first-traversal attach wave root=217 attached=0 (attach strictly precedes measure)
+[TEXTSHAPER] READY primary=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bold=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf fallback=/usr/share/fonts/truetype/freefont/FreeSerif.ttf emoji=/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf(strike=109) monospace=/home/z/my-project/miniandroid/build/../runtime/data/fonts/DroidSansMono.ttf cjk=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+FONT_RESOLUTION source=SYSTEM bold=0 (app did not request an app face)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=85
+[BOOT-RSS] stage=render_frame rss_mb=57.1445
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=241
+[BOOT-RSS] stage=capture_output rss_mb=65
+[F645-REBATE] frame-sequence wall rebate +120000 ms (session deadline shifted)
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=217
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_1: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=217
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_2: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=217
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_3: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=217
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_4: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=217
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_5: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_6: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_7: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_8: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_9: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_10: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+[FRAME-SEQ] frame_11: runnables_fired=0, diff_px=0
+[FRAME-SEQ] done: runnables_fired=0 frames=12 dir=/tmp/tw_dt_f750/frames
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=217 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=217 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=218 class=Landroid/widget/ListView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=219 class=Landroid/view/View; text="" children=0 depth=1 pos=(0,0) size=(1080x315)
+[EXP092-RENDER] node=220 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=221 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=222 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=223 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=224 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=225 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=226 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=227 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=228 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-COPY] fb has 2064270 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2064270 non-white pixels
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Execution completed successfully [F-016 exception-honesty: 2 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 368 IMPLEMENTED, 18 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 13
+Execution Time: 0ms
+Errors: 5
+Warnings: 1
+
+Screenshot: /tmp/tw_dt_f750/screenshot.png
+Report: /tmp/tw_dt_f750/report.md
+[DEVICE-CLOCK] persist=17040ms (prev=11540)
