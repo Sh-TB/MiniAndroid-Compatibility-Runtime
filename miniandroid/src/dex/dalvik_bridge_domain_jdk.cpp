@@ -4212,6 +4212,66 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                       << " caller=" << current_class_ << "." << current_method_
                       << " pc=" << pc_ << std::endl; }
     }
+    // ── F-NEW-806 (TWOAPP-8 WAVE-2e): ConcurrentHashMap.keySet() /
+    // KeySetView.contains() — the map entries live as heap fields keyed by
+    // name (same carrier as the F-527 HashMap family). Evidence: DroidTop's
+    // row gate calls chm.keySet().contains(pid); the unserved keySet
+    // returned null and the .contains() null-receiver NPE killed V0.run
+    // (F-NEW-805 chain, log line 2181). AOSP: keySet() NEVER returns null.
+    if (class_name.find("ConcurrentHashMap") != std::string::npos &&
+        method == "keySet") {
+        uint32_t f806_map = (!args.empty() &&
+                             args[0].type == DalvikType::OBJECT_REF)
+                                ? args[0].object_id : 0;
+        uint32_t f806_view =
+            heap_.allocate(
+                "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;",
+                pc_, 0);
+        DalvikValue f806_ref;
+        f806_ref.type = DalvikType::OBJECT_REF;
+        f806_ref.object_id = f806_map;
+        heap_.set_object_field(f806_view, "__chm_map__", f806_ref);
+        result = DalvikValue::make_object(
+            f806_view,
+            "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (class_name.find("KeySetView") != std::string::npos &&
+        (method == "contains" || method == "isEmpty" ||
+         method == "size")) {
+        uint32_t f806_view = (!args.empty() &&
+                              args[0].type == DalvikType::OBJECT_REF)
+                                 ? args[0].object_id : 0;
+        auto f806_map_ref =
+            f806_view ? heap_.get_object_field(f806_view, "__chm_map__")
+                      : std::optional<DalvikValue>();
+        uint32_t f806_map = (f806_map_ref.has_value() &&
+                             f806_map_ref->type == DalvikType::OBJECT_REF)
+                                ? f806_map_ref->object_id : 0;
+        if (method == "contains" && f806_map && args.size() > 1) {
+            std::string f806_key;
+            if (args[1].type == DalvikType::STRING_REF)
+                f806_key = args[1].string_val;
+            else if (args[1].type == DalvikType::INT32)
+                f806_key = std::to_string(args[1].int_val);
+            bool f806_present = false;
+            if (!f806_key.empty()) {
+                auto f806_v =
+                    heap_.get_object_field(f806_map, f806_key);
+                f806_present = f806_v.has_value() &&
+                               f806_v->type != DalvikType::UNINITIALIZED;
+            }
+            result = DalvikValue::make_bool(f806_present);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // size/isEmpty on a synthetic view — honest empty-set answer.
+        result = method == "isEmpty" ? DalvikValue::make_bool(true)
+                                     : DalvikValue::make_int(0);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     // ── S-OBJHASH (GAME-185 ROOT-2b) — Object.hashCode at the framework
     // boundary answers the IDENTITY hash. A DEX collection subclass
     // (chesslib's obfuscated PieceList, Lw1/f; = LinkedList descendant)

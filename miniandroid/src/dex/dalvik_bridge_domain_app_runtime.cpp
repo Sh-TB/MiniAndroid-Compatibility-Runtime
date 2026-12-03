@@ -9338,6 +9338,39 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     // package name when no label is set. DroidTop calls
     // info.loadLabel(pm).toString() per row; without this bridge the miss
     // returned null and the .toString() NPE killed V0.run.
+    // F-NEW-805 (TWOAPP-8 WAVE-2d): PackageManager.getApplicationLabel —
+    // AOSP returns a NON-null CharSequence (the ApplicationInfo label, or
+    // the package name when no label). DroidTop calls
+    // pm.getApplicationLabel(info).toString() per row; the miss returned
+    // null and the .toString() NPE killed V0.run after one poll cycle
+    // (the F-NEW-804 evidence chain: app_labels=true → per-row label
+    // lookup → death at pc=3383).
+    if (method == "getApplicationLabel" &&
+        class_name.find("PackageManager") != std::string::npos) {
+        uint32_t f805_info = 0;
+        for (const auto& a : args)
+            if (a.type == DalvikType::OBJECT_REF && a.object_id != 0) {
+                f805_info = a.object_id;
+                break;
+            }
+        std::string f805_label;
+        if (f805_info && heap_.has_object(f805_info)) {
+            auto f805_l = heap_.get_object_field(f805_info, "label");
+            if (f805_l.has_value() && f805_l->type == DalvikType::STRING_REF)
+                f805_label = f805_l->string_val;
+            if (f805_label.empty()) {
+                auto f805_p =
+                    heap_.get_object_field(f805_info, "packageName");
+                if (f805_p.has_value() &&
+                    f805_p->type == DalvikType::STRING_REF)
+                    f805_label = f805_p->string_val;
+            }
+        }
+        result = DalvikValue::make_string(
+            f805_label.empty() ? std::string("unknown") : f805_label, 1);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (method == "loadLabel" &&
         class_name.find("ApplicationInfo") != std::string::npos) {
         uint32_t f804b_recv = (!args.empty() &&
