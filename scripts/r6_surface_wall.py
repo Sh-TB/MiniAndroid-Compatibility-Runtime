@@ -9,7 +9,7 @@
 import hashlib, shutil, subprocess, sys
 from pathlib import Path
 
-W = Path("/home/z/my-project/render100/miniandroid")
+W = Path("/home/z/my-project/miniandroid")
 ENG = W / "build" / "miniandroid"
 APK = Path("/home/z/my-project/download/render100_assets/cpustats_26.apk")
 STORE = Path("/tmp/ma_store_r6")
