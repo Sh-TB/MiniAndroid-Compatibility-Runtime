@@ -10555,6 +10555,47 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot(
             f752_out += virtual_proc_snapshot_command(c, t);
             return;
         }
+        if (c.find("/proc/[0-9]") != std::string::npos ||
+            (c.find("/proc/") != std::string::npos &&
+             c.find("stat") != std::string::npos)) {
+            // F-NEW-802 (TWOAPP-8 WAVE-2b): per-process /proc stat GLOB arm.
+            // Evidence: DroidTop's su script enumerates
+            // `/proc/[0-9]*/stat` (and `cat` of the same); the matcher above
+            // only recognized the LITERAL /proc/stat, so every glob line
+            // fell through to the honest-empty arm — the census showed
+            // exactly 77 empty lines interleaved with the 77 cpu-sample
+            // blocks, and the app built ZERO process rows. Kernel format:
+            //   pid (comm) state ppid pgrp session tty tpgid flags minflt
+            //   cminflt majflt cmajflt utime stime cutime cstime priority
+            //   nice num_threads itrealvalue starttime vsize rss ...
+            // DroidTop parses pid/comm/utime/stime and diffs consecutive
+            // samples, so utime+stime must grow per tick (deterministic).
+            auto p802_row = [&](int pid, const char* comm,
+                                unsigned long long utick,
+                                unsigned long long st_tick) {
+                unsigned long long u = 120ULL + utick * (pid % 7 + 2);
+                unsigned long long s = 40ULL + st_tick * (pid % 5 + 1);
+                char row[256];
+                snprintf(row, sizeof(row),
+                         "%d (%s) S %d %d 0 0 -1 4194560 800 0 0 0 "
+                         "%llu %llu 0 0 20 0 %d 0 900 %llu %llu 0 0 "
+                         "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+                         pid, comm, 100 + pid % 40, 100 + pid % 40, u,
+                         s, 4 + pid % 5, 3800000ULL + pid * 4096ULL,
+                         8000ULL + pid * 512ULL);
+                f752_out += row;
+            };
+            // Same deterministic set as the ps arm (stable pids).
+            p802_row(1, "init", t, t);
+            p802_row(88, "kworker/0:2", t / 2, t / 3);
+            p802_row(89, "zygote64", t / 2, t);
+            p802_row(101, "system_server", t * 3, t * 2);
+            p802_row(253, "surfaceflinger", t * 2, t);
+            p802_row(277, "com.android.launcher3", t, t / 2);
+            p802_row(312, "com.android.systemui", t * 2, t * 2);
+            p802_row(429, "io.github.xtratter.droidtop", t * 4, t * 2);
+            return;
+        }
         if (c.find("id -u") != std::string::npos) {
             // F-NEW-752e su-context law: this whole stdin channel IS the su
             // process — every command here runs as root (uid 0), which is
@@ -10610,6 +10651,22 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot(
 std::string DalvikExecutionEngine::virtual_proc_snapshot_command(
     const std::string& cmd, unsigned long long tick) {
     std::string f752_out;
+    // F-NEW-803 (TWOAPP-8 WAVE-2c): grep -H file-prefix law. DroidTop's su
+    // script = `grep -svH '^intr ' /proc/stat /proc/meminfo /proc/loadavg
+    // /proc/uptime /proc/[0-9]*/stat` — grep -H ALWAYS prefixes every line
+    // with "<file>:", and V0.run's parser routes each line by that prefix
+    // ("/proc/stat:", "/proc/<pid>/stat:" ...). Serving unprefixed lines
+    // made the parser drop EVERY line (the /proc/ prefix test failed), so
+    // the monitor set stayed empty and rows never rendered. Detect the
+    // grep form and serve prefixed lines + the per-process glob block.
+    const bool f803_grep =
+        cmd.find("grep") != std::string::npos ||
+        cmd.find("/proc/[0-9]") != std::string::npos;
+    auto f803_prefix = [&](const char* file, const std::string& body) {
+        if (f803_grep)
+            return std::string(file) + ":" + body;
+        return body;
+    };
     auto f752_cpu = [&](const char* tag, unsigned long long mul) {
         unsigned long long b = 4703ULL * mul + tick * 37ULL;
         char row[160];
@@ -10617,8 +10674,67 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot_command(
                  "%s %llu %llu %llu %llu %llu %llu %llu %llu\n", tag, b,
                  b + 17ULL, b + 91ULL, b + 733ULL, b + 3ULL, b + 1ULL,
                  b + 5ULL, b + 11ULL);
-        f752_out += row;
+        f752_out += f803_prefix("/proc/stat", row);
     };
+    // F-NEW-803b: per-process stat rows for the /proc/[0-9]*/stat glob
+    // (grep -H prefixed). utime/stime grow deterministically per tick so
+    // the app's consecutive-sample diff is nonzero. Same pid set as the
+    // ps arm.
+    auto p803_proc_rows = [&]() {
+        auto p803_row = [&](int pid, const char* comm,
+                            unsigned long long m1, unsigned long long m2) {
+            unsigned long long u = 120ULL + tick * m1 * (pid % 7 + 2);
+            unsigned long long s = 40ULL + tick * m2 * (pid % 5 + 1);
+            char row[256];
+            snprintf(row, sizeof(row),
+                     "%d (%s) S %d %d 0 0 -1 4194560 800 0 0 0 "
+                     "%llu %llu 0 0 20 0 %d 0 900 %llu %llu 0 0 "
+                     "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+                     pid, comm, 100 + pid % 40, 100 + pid % 40, u,
+                     s, 4 + pid % 5, 3800000ULL + pid * 4096ULL,
+                     8000ULL + pid * 512ULL);
+            char path[48];
+            snprintf(path, sizeof(path), "/proc/%d/stat", pid);
+            f752_out += f803_prefix(path, row);
+        };
+        p803_row(1, "init", 1, 1);
+        p803_row(88, "kworker/0:2", 0, 0);
+        p803_row(89, "zygote64", 0, 1);
+        p803_row(101, "system_server", 3, 2);
+        p803_row(253, "surfaceflinger", 2, 1);
+        p803_row(277, "com.android.launcher3", 1, 0);
+        p803_row(312, "com.android.systemui", 2, 2);
+        p803_row(429, "io.github.xtratter.droidtop", 4, 2);
+    };
+    if (f803_grep) {
+        // grep multi-file form: stat + meminfo + loadavg + uptime + glob,
+        // each prefixed, intr line dropped by `grep -v '^intr '`.
+        f752_cpu("cpu", 10);
+        for (int c = 0; c < 4; ++c) {
+            std::string tag = "cpu" + std::to_string(c);
+            f752_cpu(tag.c_str(), 3 + c);
+        }
+        unsigned long long free_k = 1937432ULL - (tick % 64ULL) * 4096ULL;
+        f752_out += f803_prefix("/proc/meminfo",
+            "MemTotal:        3987120 kB\n");
+        f752_out += f803_prefix("/proc/meminfo",
+            "MemFree:         " + std::to_string(free_k) + " kB\n");
+        f752_out += f803_prefix("/proc/meminfo",
+            "MemAvailable:    " + std::to_string(free_k + 418220ULL) +
+                " kB\n");
+        char lrow[80];
+        snprintf(lrow, sizeof(lrow),
+                 "0.%02llu 0.%02llu 0.%02llu 2/518 %llu\n",
+                 31ULL + (tick % 17ULL), 18ULL + (tick % 11ULL),
+                 7ULL + (tick % 6ULL), 20120ULL + tick);
+        f752_out += f803_prefix("/proc/loadavg", lrow);
+        char urow[64];
+        snprintf(urow, sizeof(urow), "%llu.%02llu %llu.%02llu\n",
+                 86400ULL + tick, 12ULL, 86400ULL + tick, 34ULL);
+        f752_out += f803_prefix("/proc/uptime", urow);
+        p803_proc_rows();
+        return f752_out;
+    }
     if (cmd.find("/proc/stat") != std::string::npos) {
         f752_cpu("cpu", 10);
         for (int c = 0; c < 4; ++c) {

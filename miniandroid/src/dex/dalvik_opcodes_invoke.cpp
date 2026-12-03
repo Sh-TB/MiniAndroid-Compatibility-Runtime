@@ -1,7 +1,21 @@
 /*
  * MiniAndroid Runtime v0.2 - Real Dalvik Execution Engine Implementation
  * EXP-030: Real Bytecode Execution
- * 
+ *
+ * ██ T281 BUILD-MODE HAZARD (KA-KYK-034 corrected) ██
+ * This monolith is NOT compiled in the default build. Makefile DALVIK_SPLIT=1
+ * (default) builds the split TUs (dalvik_engine_core/_invoke/_tail,
+ * dalvik_interpreter, dalvik_opcodes, dalvik_opcodes_invoke, dalvik_bridge,
+ * dalvik_bridge_domain_*). This file is the DALVIK_SPLIT=0 fallback mirror
+ * only — edits here are invisible to production APK runs unless the fallback
+ * mode is explicitly built. T280's bridge_to_api fix at line ~59471 landed
+ * here and was INERT in the default build; the LIVE bridge_to_api is
+ * dalvik_bridge.cpp:82 (the domain-chain dispatcher — verified as the ONLY
+ * definition in the linked binary: GLOBAL symbol from dalvik_bridge.o;
+ * engine_core/engine_invoke/opcodes_invoke hold UND references only).
+ * Route diagnostic: MINIANDROID_BRIDGE_ROUTE=1 logs [BRIDGE-ROUTE] hops.
+ * Verify any bridge edit against the SPLIT build before claiming integration.
+ *
  * Complete implementation of Dalvik register machine with:
  * - 25+ opcodes executed
  * - Real register state changes
@@ -13,6 +27,7 @@
 #include "dalvik_engine_impl.h"
 #include "dex_parser.h"
 #include "mutf8.h"
+#include "../src/compat/glibc_mallinfo2.h"  // W15 #627 D-03/H-03: mallinfo2 fallback (glibc < 2.33)
 #include <dlfcn.h>  // #371 PHASE B2: real dlopen/dlerror boundary diagnostics
 #include <openssl/evp.h>  // #371 PHASE B2: sha16 file identity for loadLibrary law
 #include <atomic>  // CONT-86 F-NEW-390 bounded diag counters
@@ -166,24 +181,263 @@ bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
 // gone. Value-using sites (find(getenv(...)), env[0]=='0') keep their
 // raw getenv by design.
 // ────────────────────────────────────────────────────────────────────────
+#include "dex/dalvik_engine_internal.h"
 static bool diag_env(const char* name) {
     struct Entry { const char* name; bool value; };
-    static thread_local Entry table[96];
-    static thread_local uint32_t count = 0;
-    for (uint32_t i = 0; i < count; ++i)
-        if (table[i].name == name) return table[i].value;
-    const bool v = std::getenv(name) != nullptr;
-    if (count < 96) {
-        table[count].name = name;
-        table[count].value = v;
-        ++count;
+    static thread_local Entry table[96];                              << " engine=" << (const void*)this
+                              << (sample.empty() ? "" : " first=" + sample)
+                              << std::endl;
+                    // Where did a write with THIS field name land?
+                    for (const auto& [k, v] : static_field_storage_) {
+                        if (k.find("." + field_res.field_name) !=
+                            std::string::npos) {
+                            std::cerr << "[SGET-MISS]   landed: " << k
+                                      << std::endl;
+                        }
+                    }
+                }
+                static_field_storage_[static_key] = result_value;
+                }
+            }
+        }
     }
-    return v;
+
+    // EXP-053: Trace sget-object (for singleton cache observation).
+    if (field_res.resolved) {
+        static thread_local uint64_t sget_obj_log_count = 0;
+        if (sget_obj_log_count < 100) {
+            sget_obj_log_count++;
+            std::cerr << "[SGET] class=" << current_class_
+                      << " method=" << current_method_
+                      << " pc=" << pc
+                      << " field=" << field_res.class_descriptor << "."
+                      << field_res.field_name
+                      << " obj_id=" << result_value.object_id
+                      << std::endl;
+        }
+    }
+
+    set_register(dest_reg, result_value);
+    // S157-B: trace_cap==0 gate (never-read trace — see iget block).
+    if (config_.trace_cap > 0) {
+    trace.operands.push_back({"v" + std::to_string(dest_reg), "destination"});
+    trace.operands.push_back({"source", "REAL_DALVIK_INTERPRETER"});
+    }
+
+    pc_ = pc + 2;
+    return true;
 }
 
-#include "dex/dalvik_engine_internal.h"
-namespace miniandroid {
-namespace dalvik {
+bool DalvikExecutionEngine::execute_sput(uint32_t pc, InstructionTrace& trace) {
+    // Format: 21c sput vAA, field@BBBB (2 code units)
+    // EXP-042 Phase 2 FIX: never return false — advance pc_ on failure.
+    if (pc + 1 >= bytecode_.size()) { pc_ = pc + 1; return true; }
+    
+    uint16_t instr = bytecode_[pc];
+    uint8_t src_reg = (instr >> 8) & 0xFF;
+    uint16_t field_idx = bytecode_[pc + 1];
+    
+    FieldResolution field_res = resolve_field(field_idx);
+    DalvikValue src_val = get_register(src_reg);
+    // CONT-126: FIELD-TRACE statics coverage (sput family) — same law and
+    // same env gate as the sget hook; read-only diagnostics.
+    if (field_res.resolved &&
+        field_trace_filter_set() &&
+        field_trace_active(field_res.field_name.c_str(),
+                           (current_class_ + "." + current_method_).c_str(),
+                           field_res.class_descriptor.c_str())) {
+        std::cerr << "[FIELD-TRACE] put-static " << current_class_ << "."
+                  << current_method_ << " " << field_res.class_descriptor
+                  << "." << field_res.field_name << " reg=v"
+                  << (int)src_reg << std::endl;
+    }
+    
+    // F-NEW-215: sput is ACTIVE USE (JVMS 5.5) — the write must trigger
+    // class initialization exactly like sget, and an ERRONEOUS class must
+    // raise NoClassDefFoundError instead of silently writing a static the
+    // class's own <clinit> never got to build.
+    if (field_res.resolved) {
+        ensure_class_initialized(field_res.class_descriptor);
+        if (class_clinit_failed(field_res.class_descriptor) &&
+            !clinit_exc_already_in_flight()) {  // F-NEW-395: no double-raise at the triggering use
+            static std::atomic<uint64_t> f215_sput_n{0};
+            if (f215_sput_n.fetch_add(1, std::memory_order_relaxed) < 8) {
+                std::cerr << "[F-NEW-215] ACTIVE-USE sput class="
+                          << field_res.class_descriptor << " caller="
+                          << current_class_ << "." << current_method_
+                          << std::endl;
+            }
+            throw_deferred("Ljava/lang/NoClassDefFoundError;",
+                           field_res.class_descriptor +
+                               " <clinit> failed previously (erroneous class)",
+                           "F-NEW-215");
+            pc_ = pc + 2;
+            return false;
+        }
+    }
+    
+    if (field_res.resolved) {
+        std::string static_key = field_res.class_descriptor + "." + field_res.field_name;
+        // F-NEW-657 (#588 Games-g2): the sput half of R-NEW-561 — the
+        // write lands in the DECLARING class's ONE storage cell. A
+        // subclass <clinit> rebind of an inherited static keyed by the
+        // access-site class was invisible to the superclass query()'s
+        // cell (the chess provider face); key the write at the DEX
+        // declarer when the chain declares the static. Engine-synthetic
+        // statics (no DEX declarer) keep the ref-class key unchanged.
+        std::string f657_decl = static_field_declarer_of(
+            field_res.class_descriptor, field_res.field_name);
+        if (!f657_decl.empty() && f657_decl != field_res.class_descriptor) {
+            static thread_local uint64_t f657_writes = 0;
+            if (f657_writes++ < 8)
+                std::cerr << "[F-NEW-657] sput declarer-key "
+                          << field_res.class_descriptor << "."
+                          << field_res.field_name << " -> " << f657_decl
+                          << " (caller " << current_class_ << "."
+                          << current_method_ << ")" << std::endl;
+            static_key = f657_decl + "." + field_res.field_name;
+        }
+        static_field_storage_[static_key] = src_val;
+    }
+    
+    trace.operands.push_back({"v" + std::to_string(src_reg), "source"});
+    trace.operands.push_back({"source", "REAL_DALVIK_INTERPRETER"});
+    
+    pc_ = pc + 2;
+    return true;
+}
+
+bool DalvikExecutionEngine::execute_sput_object(uint32_t pc, InstructionTrace& trace) {
+    // Format: 21c sput-object vAA, field@BBBB (2 code units)
+    // EXP-042 Phase 2 FIX: never return false — advance pc_ on failure.
+    if (pc + 1 >= bytecode_.size()) { pc_ = pc + 1; return true; }
+    
+    uint16_t instr = bytecode_[pc];
+    uint8_t src_reg = (instr >> 8) & 0xFF;
+    uint16_t field_idx = bytecode_[pc + 1];
+    
+    FieldResolution field_res = resolve_field(field_idx);
+    DalvikValue src_val = get_register(src_reg);
+    // CONT-126: FIELD-TRACE statics coverage (sput-object family) — same
+    // law and same env gate as the sget hook; read-only diagnostics.
+    if (field_res.resolved &&
+        field_trace_filter_set() &&
+        field_trace_active(field_res.field_name.c_str(),
+                           (current_class_ + "." + current_method_).c_str(),
+                           field_res.class_descriptor.c_str())) {
+        std::cerr << "[FIELD-TRACE] put-static " << current_class_ << "."
+                  << current_method_ << " " << field_res.class_descriptor
+                  << "." << field_res.field_name << " reg=v"
+                  << (int)src_reg << std::endl;
+    }
+    
+    // F-NEW-215: sput-object is ACTIVE USE — same law as sput (init
+    // trigger + NoClassDefFoundError on an erroneous class).
+    if (field_res.resolved) {
+        ensure_class_initialized(field_res.class_descriptor);
+        if (class_clinit_failed(field_res.class_descriptor) &&
+            !clinit_exc_already_in_flight()) {  // F-NEW-395: no double-raise at the triggering use
+            static std::atomic<uint64_t> f215_sputo_n{0};
+            if (f215_sputo_n.fetch_add(1, std::memory_order_relaxed) < 8) {
+                std::cerr << "[F-NEW-215] ACTIVE-USE sput-object class="
+                          << field_res.class_descriptor << " caller="
+                          << current_class_ << "." << current_method_
+                          << std::endl;
+            }
+            throw_deferred("Ljava/lang/NoClassDefFoundError;",
+                           field_res.class_descriptor +
+                               " <clinit> failed previously (erroneous class)",
+                           "F-NEW-215");
+            pc_ = pc + 2;
+            return false;
+        }
+    }
+    
+    if (field_res.resolved) {
+        std::string static_key = field_res.class_descriptor + "." + field_res.field_name;
+        // F-NEW-657: the sput-object declarer-key law — same as the
+        // sput scalar half (the sUriMatcher face is an OBJECT static).
+        std::string f657_decl = static_field_declarer_of(
+            field_res.class_descriptor, field_res.field_name);
+        if (!f657_decl.empty() && f657_decl != field_res.class_descriptor) {
+            static thread_local uint64_t f657_owrites = 0;
+            if (f657_owrites++ < 8)
+                std::cerr << "[F-NEW-657] sput-object declarer-key "
+                          << field_res.class_descriptor << "."
+                          << field_res.field_name << " -> " << f657_decl
+                          << " (caller " << current_class_ << "."
+                          << current_method_ << ")" << std::endl;
+            static_key = f657_decl + "." + field_res.field_name;
+        }
+        static_field_storage_[static_key] = src_val;
+        // S123 DIAG (bounded): where do ContainerHelpers' static writes land?
+        if (current_method_ == "<clinit>" &&
+            static_key.find("ContainerHelpers") != std::string::npos) {
+            std::cerr << "[S123-SPUT-CH] key=" << static_key
+                      << " val_type=" << static_cast<int>(src_val.type)
+                      << " obj=" << src_val.object_id
+                      << " caller=" << current_class_ << "." << current_method_
+                      << std::endl;
+        }
+    } else {
+        // M3 FINDING-013 diag: an UNRESOLVED sput-object silently vanishes —
+        // exactly the invisible-state-loss class that cost dooz its
+        // Lifecycle.State enum. Cap-limited visibility, semantics unchanged.
+        static thread_local uint64_t sput_miss_count = 0;
+        if (sput_miss_count < 40) {
+            sput_miss_count++;
+            std::cerr << "[SPUT-UNRESOLVED] field_idx=" << field_idx
+                      << " src_class=" << src_val.class_desc
+                      << " caller=" << current_class_ << "."
+                      << current_method_ << std::endl;
+        }
+    }
+    
+    // S157-B: trace_cap==0 gate (never-read trace — see iget block).
+    if (config_.trace_cap > 0) {
+    trace.operands.push_back({"v" + std::to_string(src_reg), "source"});
+    trace.operands.push_back({"source", "REAL_DALVIK_INTERPRETER"});
+    }
+    
+    pc_ = pc + 2;
+    return true;
+}
+
+// ============================================================================
+// OPCODE IMPLEMENTATIONS — Invokes
+// ============================================================================
+
+// ────────────────────────────────────────────────────────────────────────
+// F-NEW-249 (CONT-6): STABLE CLASS-TOKEN IDENTITY LAW (Object.getClass).
+// ART ClassLinker mints ONE java.lang.Class instance per runtime class —
+// identity is observable (==, HashSet<Class>, synchronized(Class), and
+// androidx's NavigatorProvider name cache keyed by Class). The engine's
+// const-class opcode already honors this via the F-069 class_token_ids_
+// map; getClass stamped ref_id = instruction_sequence_, producing a
+// DIFFERENT token per call site for the same class. This helper returns
+// the stable per-descriptor token: first call allocates the backing heap
+// object ("Ljava/lang/Class;" with __referent_desc) exactly like
+// const-class, later calls reuse it. Type stays CLASS_REF with
+// class_desc = the REFERRED descriptor (existing consumer contract).
+// ────────────────────────────────────────────────────────────────────────
+DalvikValue DalvikExecutionEngine::make_stable_class_token(
+    const std::string& type_desc) {
+    if (type_desc.empty())
+        return DalvikValue::make_class("Ljava/lang/Class;",
+                                       instruction_sequence_);
+    uint32_t token = 0;
+    auto tok_it = class_token_ids_.find(type_desc);
+    if (tok_it != class_token_ids_.end()) {
+        token = tok_it->second;
+    } else {
+        token = heap_.allocate("Ljava/lang/Class;", pc_, 0);
+        heap_.set_object_field(token, "__referent_desc",
+                               DalvikValue::make_string(type_desc, 0));
+        class_token_ids_.emplace(type_desc, token);
+    }
+    return DalvikValue::make_class(type_desc, token);
+}
+
 bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace& trace,
                                                   DalvikExecutionResult& result) {
     // Format: 35c [op] {vC..}, method@BBBB
@@ -230,13 +484,6 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
     // treats args[0] as `this` (instance method, not static).
     bool saved_is_static = current_invoke_is_static_;
     current_invoke_is_static_ = false;
-    // T280 (KA-KYK-033): RAII scope guard — the F-141 null-receiver early
-    // return exits without the manual tail restore. Same pattern
-    // execute_invoke_interface already uses (F-023).
-    struct IsStaticRestore {
-        bool& flag; bool saved;
-        ~IsStaticRestore() { flag = saved; }
-    } is_static_restore{current_invoke_is_static_, saved_is_static};
 
     // EXP-062: Debug — trace ALL invoke-virtual entry in PhoneView.<init>
     if (diag_env("MINIANDROID_EXP062_TRACE") && current_class_.find("PhoneView") != std::string::npos &&
@@ -1126,6 +1373,82 @@ uint8_t arg_count = static_cast<uint8_t>((instr >> 12) & 0xF);
             }
             if (!boundary.empty()) bridge_cls = boundary;
         }
+        // ── F-C4-696 (W20): AOSP BASE-ONCREATE ACTIVITYCREATED FAN-OUT ──
+        // AOSP Activity.onCreate — the BASE class body that runs when the
+        // super chain reaches the framework boundary — ends with:
+        //     mFragments.dispatchCreate();
+        //     dispatchActivityCreated(savedInstanceState);
+        //     ...
+        // (frameworks/base/core/java/android/app/Activity.java, onCreate
+        // lines: dispatchActivityCreated(savedInstanceState) sits INSIDE
+        // the base onCreate, i.e. DURING super.onCreate(), BEFORE the
+        // app's own onCreate body continues). Every
+        // Application.ActivityLifecycleCallbacks.onActivityCreated
+        // observer therefore runs in that window. dagger.android's
+        // ActivityInjector (registered by NC MainApp.onCreate via
+        // registerActivityLifecycleCallbacks) performs the @Inject field
+        // injection in exactly this window; LauncherActivity's LAST
+        // onCreate statement (scheduleSplashScreen → lifecycleScope.launch
+        // → openNextScreen) then reads accountManager AFTER injection.
+        // OUR defect (the NC W19 uncaught ROOT, root-killed this wave):
+        // the fan-out fired AFTER the whole app onCreate returned — the
+        // coroutine ran openNextScreen() first → the lateinit
+        // accountManager read threw UninitializedPropertyAccessException →
+        // ShowErrorActivity → UEH death. LAW: when a super-call of
+        // onCreate resolves onto the framework Activity boundary, fire
+        // the fragments-created drain + the onActivityCreated fan-out
+        // HERE — inside the super chain, exactly where AOSP does. The
+        // post-onCreate sites skip when this flag is set (no
+        // double-fire); the flag resets at each onActivityPreCreated
+        // (per-activity lifecycle).
+        //
+        // ── F-C4-716 (W20): ACTIVITY-IDENTITY GATE ───────────────────
+        // The pre-created reset never ran for startActivity-launched
+        // activities (the S123-SA record path has no F-058 pre-created
+        // dispatch), so the flag stayed true and the SECOND activity's
+        // boundary never fired — NC's AuthenticatorActivity (started by
+        // LauncherActivity.openNextScreen) read its @Inject
+        // viewThemeUtilsFactory before injection → NPE. LAW: the once-
+        // per-activity condition keys on the ActivityShadow's CURRENT
+        // activity identity, not on the pre-created event: the fan-out
+        // fires for the base-onCreate boundary of EVERY distinct
+        // activity (manifest-launched, startActivity-launched, and
+        // relaunched), exactly once each.
+        bool f696_new_activity = false;
+        {
+            auto* as696 =
+                shadow_registry_
+                    ? shadow_registry_->find_as<framework::ActivityShadow>()
+                    : nullptr;
+            uint32_t f696_cur =
+                as696 ? as696->current_activity_id() : 0;
+            f696_new_activity = f696_cur != 0 &&
+                                f696_cur != activity_created_fanout_last_;
+        }
+        if (bridge_cls == "Landroid/app/Activity;" &&
+            method_name == "onCreate" &&
+            (f696_new_activity || !activity_created_fanout_done_)) {
+            activity_created_fanout_done_ = true;
+            {
+                auto* as696b =
+                    shadow_registry_
+                        ? shadow_registry_->find_as<
+                              framework::ActivityShadow>()
+                        : nullptr;
+                if (as696b)
+                    activity_created_fanout_last_ =
+                        as696b->current_activity_id();
+            }
+            advance_fragments_to_created(result);  // mFragments.dispatchCreate()
+            size_t f696_n =
+                dispatch_activity_lifecycle_callbacks("onActivityCreated",
+                                                      result);
+            std::cerr << "[F696-CREATED-WINDOW] base Activity.onCreate "
+                         "boundary: onActivityCreated fan-out "
+                      << f696_n << " observers (AOSP super-chain position; "
+                                 "caller=" << current_class_ << "."
+                      << current_method_ << ")" << std::endl;
+        }
         bridge_to_api(bridge_cls, method_name,
                       args, return_val, api_status, method_idx);
         last_invoke_return_ = return_val;
@@ -1173,13 +1496,6 @@ bool DalvikExecutionEngine::execute_invoke_direct(uint32_t pc, InstructionTrace&
     // for invoke-direct calls (instance methods).
     bool saved_is_static = current_invoke_is_static_;
     current_invoke_is_static_ = false;
-    // T280 (KA-KYK-033): RAII scope guard — the F-141 null-receiver early
-    // return exits without the manual tail restore. Same pattern
-    // execute_invoke_interface already uses (F-023).
-    struct IsStaticRestore {
-        bool& flag; bool saved;
-        ~IsStaticRestore() { flag = saved; }
-    } is_static_restore{current_invoke_is_static_, saved_is_static};
     
     uint16_t instr = bytecode_[pc];
     // EXP-037 Phase B (BLOCKER-015 FIX): 35c format is "AA|op BBBB FEDC"
@@ -1492,15 +1808,6 @@ bool DalvikExecutionEngine::execute_invoke_static(uint32_t pc, InstructionTrace&
     //   - bridge_to_api → try_shadow_dispatch inside callees sees false (instance)
     bool saved_is_static = current_invoke_is_static_;
     current_invoke_is_static_ = true;
-    // T280 (KA-KYK-033): RAII scope guard — the Class.forName /
-    // SystemProperties special exits below advance pc_ and return SUCCESS
-    // without the manual tail restore, leaking TRUE across invoke
-    // boundaries (every later handler's save captures the corrupted
-    // state). Same pattern execute_invoke_interface already uses (F-023).
-    struct IsStaticRestore {
-        bool& flag; bool saved;
-        ~IsStaticRestore() { flag = saved; }
-    } is_static_restore{current_invoke_is_static_, saved_is_static};
 
     uint16_t instr = bytecode_[pc];
     // EXP-037 Phase B (BLOCKER-015 FIX): 35c format is "AA|op BBBB FEDC"
@@ -2520,6 +2827,106 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
                       << " caller=" << current_class_ << "."
                       << current_method_ << " pc=" << pc << std::endl;
         }
+    }
+
+    DalvikValue p801_ret = DalvikValue::make_void();
+    // ── F-NEW-801 (TWOAPP-8 WAVE-2): SharedPreferences interface-getter
+    // intercept, BEFORE the F-068 runtime-class walk. DroidTop evidence: the
+    // default-selection load (`Lb/w0;->b` reads SharedPreferences.getBoolean)
+    // fell through the walk as [REC-MISS] (receiver carrier may unwrap to a
+    // non-heap/null object), leaving the monitor set EMPTY — the row gate
+    // `v10.isEmpty() || !contains(pid)` then skipped every row BY DESIGN and
+    // setAdapter stayed count=0 despite the su channel fully serving the
+    // /proc/stat stream (611 readlines, 0 EOF, markers 1..77). AOSP law
+    // (SharedPreferencesImpl.java): getXxx(key, defValue) returns the stored
+    // value for the key, else defValue; a NULL-string default stays NULL
+    // (F-114). Scalars only — the prefs object carries entries as heap fields
+    // keyed by name (see getDefaultSharedPreferences allocation).
+    if (class_name.find("SharedPreferences") != std::string::npos &&
+        (method_name == "getBoolean" || method_name == "getInt" ||
+         method_name == "getLong" || method_name == "getFloat" ||
+         method_name == "getString")) {
+        std::string p801_key;
+        if (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+            p801_key = args[1].string_val;
+        bool p801_handled = false;
+        if (args.size() > 1 && !p801_key.empty()) {
+            uint32_t p801_recv = (args[0].type == DalvikType::OBJECT_REF)
+                                     ? args[0].object_id : 0;
+            if (p801_recv && heap_.has_object(p801_recv)) {
+                auto p801_val = heap_.get_object_field(p801_recv, p801_key);
+                if (p801_val.has_value()) {
+                    if (method_name == "getString" &&
+                        p801_val->type == DalvikType::STRING_REF) {
+                        p801_ret = DalvikValue::make_string(p801_val->string_val, 1);
+                        p801_handled = true;
+                    } else if (method_name == "getBoolean" &&
+                               p801_val->type == DalvikType::BOOLEAN) {
+                        p801_ret = DalvikValue::make_bool(p801_val->bool_val);
+                        p801_handled = true;
+                    } else if ((method_name == "getInt" || method_name == "getLong" ||
+                                method_name == "getFloat") &&
+                               p801_val->type == DalvikType::INT32) {
+                        if (method_name == "getLong")
+                            p801_ret = DalvikValue::make_long(
+                                static_cast<int64_t>(p801_val->int_val));
+                        else if (method_name == "getFloat")
+                            p801_ret = DalvikValue::make_float(
+                                static_cast<float>(p801_val->int_val));
+                        else
+                            p801_ret = DalvikValue::make_int(p801_val->int_val);
+                        p801_handled = true;
+                    } else if (method_name == "getBoolean" &&
+                               p801_val->type == DalvikType::INT32) {
+                        p801_ret = DalvikValue::make_bool(p801_val->int_val != 0);
+                        p801_handled = true;
+                    }
+                }
+            }
+        }
+        if (!p801_handled) {
+            // Miss on the heap field → AOSP defValue contract.
+            if (method_name == "getString") {
+                const bool p801_null_def =
+                    (args.size() > 2) &&
+                    (args[2].is_null || args[2].type == DalvikType::NULL_REF);
+                if (p801_null_def)
+                    p801_ret = DalvikValue::make_null();
+                else if (args.size() > 2 && args[2].type == DalvikType::STRING_REF)
+                    p801_ret = DalvikValue::make_string(args[2].string_val, 1);
+                else
+                    p801_ret = DalvikValue::make_null();
+            } else if (method_name == "getBoolean") {
+                bool p801_def = (args.size() > 2 && args[2].type == DalvikType::BOOLEAN)
+                                    ? args[2].bool_val : false;
+                p801_ret = DalvikValue::make_bool(p801_def);
+            } else if (method_name == "getInt") {
+                int p801_def = (args.size() > 2 && args[2].type == DalvikType::INT32)
+                                   ? args[2].int_val : 0;
+                p801_ret = DalvikValue::make_int(p801_def);
+            } else if (method_name == "getLong") {
+                int64_t p801_def = (args.size() > 2 && args[2].type == DalvikType::INT64)
+                                       ? args[2].long_val : 0;
+                p801_ret = DalvikValue::make_long(p801_def);
+            } else {
+                float p801_def = (args.size() > 2 && args[2].type == DalvikType::FLOAT)
+                                     ? args[2].float_val : 0.0f;
+                p801_ret = DalvikValue::make_float(p801_def);
+            }
+        }
+        static thread_local uint64_t p801_n = 0;
+        if (p801_n++ < 40)
+            std::cerr << "[F-NEW-801-PREFS] " << method_name << " key=" << p801_key
+                      << " handled_heap=" << p801_handled
+                      << " recv=" << ((args[0].type == DalvikType::OBJECT_REF)
+                                          ? args[0].object_id : 0)
+                      << std::endl;
+        last_invoke_return_ = p801_ret;
+        if (config_.trace_cap > 0) {
+            trace.invoked_method = class_name + "." + method_name;
+        }
+        pc_ = pc + 3;
+        return true;
     }
 
     // ── F-068 (R-NEW-292): RUNTIME-CLASS-FIRST interface dispatch law ─────
@@ -5218,20 +5625,6 @@ bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
         }
     }
     if (method == "getSystemService") {
-        // F-NEW-713 diag (PIC R339 site): entry probe — every gss reaching
-        // this law prints its arg shape (capped), so a silent miss is
-        // visible (farmerbb/Notepad autofill helper ISE evidence).
-        static thread_local uint64_t f713p_n = 0;
-        if (f713p_n++ < 16) {
-            std::cerr << "[F713P-GSS] receiver=" << class_name
-                      << " argc=" << args.size();
-            if (args.size() >= 2)
-                std::cerr << " arg1_type=" << static_cast<int>(args[1].type)
-                          << " arg1_desc=" << args[1].class_desc
-                          << " arg1_str=" << args[1].string_val;
-            std::cerr << " caller=" << current_class_ << "."
-                      << current_method_ << std::endl;
-        }
         // R-NEW-540 guard fix (CONT-36, site A): substring-only guard
         // missed Application/Service receivers whose runtime class lacks
         // the literal "Context"/"Activity" (the S85-FIX law shape — AOSP:
@@ -5258,6 +5651,19 @@ bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
         }
         if (gss_ctx540) {
         std::string svc_name339;
+        // F-NEW-713 diag (R339 site): entry probe — every gss reaching this
+        // law prints its arg shape (capped), so a silent miss is visible.
+        static thread_local uint64_t f713r_n = 0;
+        if (f713r_n++ < 16) {
+            std::cerr << "[F713R-GSS] receiver=" << class_name
+                      << " argc=" << args.size();
+            if (args.size() >= 2)
+                std::cerr << " arg1_type=" << static_cast<int>(args[1].type)
+                          << " arg1_desc=" << args[1].class_desc
+                          << " arg1_str=" << args[1].string_val;
+            std::cerr << " caller=" << current_class_ << "."
+                      << current_method_ << std::endl;
+        }
         if (args.size() >= 2 && args[1].type == DalvikType::STRING_REF) {
             svc_name339 = args[1].string_val;
         } else if (args.size() >= 2 && args[1].type == DalvikType::CLASS_REF) {
@@ -5974,6 +6380,54 @@ void DalvikExecutionEngine::seed_framework_device_statics() {
         seed_uri(
             "Landroid/provider/Settings$System;.DEFAULT_ALARM_ALERT_URI",
             "content://settings/system/alarm_alert");
+        // ────────────────────────────────────────────────────────────────
+        // F-C4-625 (W17, Coder-4 — reconstructed from the W16 issue #564
+        // spec, never landed by S194): MediaStore + ContactsContract
+        // CONTENT-URI statics. ROOT (live, NC 3.50.x W16 analysis; the
+        // cascade re-arms once MainApp.insertConscrypt survives):
+        //   BackgroundJobManagerImpl.scheduleContentObserverJob ←
+        //   MainApp.onCreate:
+        //     1. MediaStore.Images.Media.INTERNAL_CONTENT_URI → SGET-MISS
+        //        → typed-null → Kotlin checkNotNullExpressionValue NPE
+        //        "INTERNAL_CONTENT_URI must not be null" → MainApp.onCreate
+        //        DIED → every lateinit service (accountManager...) stayed
+        //        null → LauncherActivity throwUninitializedPropertyAccess.
+        // AOSP MediaStore.java mints these in static init as real Uri
+        // objects; they are NEVER null on any device. Same for the
+        // high-frequency ContactsContract roots (AOSP ContactsContract).
+        // ────────────────────────────────────────────────────────────────
+        seed_uri("Landroid/provider/MediaStore$Images$Media;.INTERNAL_CONTENT_URI",
+                 "content://media/internal/images/media");
+        seed_uri("Landroid/provider/MediaStore$Images$Media;.EXTERNAL_CONTENT_URI",
+                 "content://media/external/images/media");
+        seed_uri("Landroid/provider/MediaStore$Video$Media;.INTERNAL_CONTENT_URI",
+                 "content://media/internal/video/media");
+        seed_uri("Landroid/provider/MediaStore$Video$Media;.EXTERNAL_CONTENT_URI",
+                 "content://media/external/video/media");
+        seed_uri("Landroid/provider/MediaStore$Audio$Media;.INTERNAL_CONTENT_URI",
+                 "content://media/internal/audio/media");
+        seed_uri("Landroid/provider/MediaStore$Audio$Media;.EXTERNAL_CONTENT_URI",
+                 "content://media/external/audio/media");
+        seed_uri("Landroid/provider/MediaStore$Audio$Media;.CONTENT_URI",
+                 "content://media/external/audio/media");
+        seed_uri("Landroid/provider/MediaStore$Images$Thumbnails;.EXTERNAL_CONTENT_URI",
+                 "content://media/external/images/thumbnails");
+        seed_uri("Landroid/provider/MediaStore$Video$Thumbnails;.EXTERNAL_CONTENT_URI",
+                 "content://media/external/video/thumbnails");
+        seed_uri("Landroid/provider/MediaStore$Downloads;.EXTERNAL_CONTENT_URI",
+                 "content://media/external/downloads");
+        seed("Landroid/provider/MediaStore;.AUTHORITY",
+             DalvikValue::make_string("media", 0));
+        seed_uri("Landroid/provider/ContactsContract$Contacts;.CONTENT_URI",
+                 "content://com.android.contacts/contacts");
+        seed_uri("Landroid/provider/ContactsContract$RawContacts;.CONTENT_URI",
+                 "content://com.android.contacts/raw_contacts");
+        seed_uri("Landroid/provider/ContactsContract$CommonDataKinds$Phone;.CONTENT_URI",
+                 "content://com.android.contacts/data/phones");
+        seed_uri("Landroid/provider/ContactsContract$CommonDataKinds$Email;.CONTENT_URI",
+                 "content://com.android.contacts/data/emails");
+        seed("Landroid/provider/ContactsContract;.AUTHORITY",
+             DalvikValue::make_string("com.android.contacts", 0));
     }
 }
 
@@ -6123,67 +6577,6 @@ std::string DalvikExecutionEngine::java_format_walk(
                     if (have) {
                         if (elem.type == DalvikType::INT32) n = elem.int_val;
                         else if (elem.type == DalvikType::INT64) n = elem.long_val;
-                        else if (elem.type == DalvikType::OBJECT_REF) {
-                            auto fv = heap_.has_object(elem.object_id)
-                                          ? heap_.get_object_field(elem.object_id, "value")
-                                          : std::nullopt;
-                            if (fv.has_value() && fv->type == DalvikType::INT32) n = fv->int_val;
-                            else if (fv.has_value() && fv->type == DalvikType::INT64) n = fv->long_val;
-                        }
-                    }
-                    piece = std::to_string(n);
-                    if (plus && n >= 0) piece = "+" + piece;
-                    piece = pad(piece, width, zero, left);
-                    break;
-                }
-                case 'x': case 'X': {
-                    uint64_t n = 0;
-                    if (have) {
-                        if (elem.type == DalvikType::INT32) n = (uint32_t)elem.int_val;
-                        else if (elem.type == DalvikType::INT64) n = (uint64_t)elem.long_val;
-                        else if (elem.type == DalvikType::OBJECT_REF) {
-                            auto fv = heap_.has_object(elem.object_id)
-                                          ? heap_.get_object_field(elem.object_id, "value")
-                                          : std::nullopt;
-                            if (fv.has_value() && fv->type == DalvikType::INT32)
-                                n = (uint32_t)fv->int_val;
-                        }
-                    }
-                    piece = alt ? ("0x" + (conv == 'x'
-                                        ? [] (uint64_t v) { std::string s; std::stringstream ss; ss << std::hex << v; s = ss.str(); return s; }(n)
-                                        : [] (uint64_t v) { std::string s; std::stringstream ss; ss << std::uppercase << std::hex << v; s = ss.str(); return s; }(n)))
-                                : (conv == 'x'
-                                        ? [] (uint64_t v) { std::string s; std::stringstream ss; ss << std::hex << v; s = ss.str(); return s; }(n)
-                                        : [] (uint64_t v) { std::string s; std::stringstream ss; ss << std::uppercase << std::hex << v; s = ss.str(); return s; }(n));
-                    piece = pad(piece, width, zero, left);
-                    break;
-                }
-                case 'f': case 'F': {
-                    double d = 0.0;
-                    if (have) {
-                        if (elem.type == DalvikType::FLOAT32) d = elem.float_val;
-                        else if (elem.type == DalvikType::FLOAT64) d = elem.double_val;
-                        else if (elem.type == DalvikType::INT32) d = elem.int_val;
-                        else if (elem.type == DalvikType::OBJECT_REF) {
-                            auto fv = heap_.has_object(elem.object_id)
-                                          ? heap_.get_object_field(elem.object_id, "value")
-                                          : std::nullopt;
-                            if (fv.has_value() && fv->type == DalvikType::FLOAT32) d = fv->float_val;
-                            else if (fv.has_value() && fv->type == DalvikType::FLOAT64) d = fv->double_val;
-                            else if (fv.has_value() && fv->type == DalvikType::INT32) d = fv->int_val;
-                        }
-                    }
-                    char buf[64];
-                    snprintf(buf, sizeof(buf), "%.*f", prec >= 0 ? prec : 6, d);
-                    piece = pad(buf, width, zero, left);
-                    break;
-                }
-                case 's': case 'S': {
-                    piece = have ? elem_to_string(elem) : "null";
-                    if (prec >= 0 && (int)piece.size() > prec) piece = piece.substr(0, prec);
-                    if (conv == 'S')
-                        std::transform(piece.begin(), piece.end(), piece.begin(), ::toupper);
-                    piece = pad(piece, width, /*zero=*/false, left);
                     break;
                 }
                 case 'b': case 'B': {
@@ -6275,21 +6668,7 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
                                     "()V");
     park_drain_last_depth_ = saved_drain_depth;
     if (ts_shadow) ts_shadow->set_active_drained_thread(saved_active_thread);
-    bool f642_sc_parked =
-        miniandroid::framework::g_f642_sc_park_wake.load(std::memory_order_relaxed) != INT64_MIN;
-    if (f642_sc_parked) {
-        // F-NEW-642 half-2: consume the SystemClock.sleep park channel —
-        // the same mark_thread_yielded registration the Thread.sleep park
-        // path takes (the body is BLOCKED, not dead; the first scheduler
-        // boundary at/after the wake re-drains it).
-        park_yield_pending_ = false;
-        int64_t sc_wake =
-            miniandroid::framework::g_f642_sc_park_wake.exchange(INT64_MIN,
-                                          std::memory_order_relaxed);
-        if (ts_shadow)
-            ts_shadow->mark_thread_yielded(
-                thread_oid, target_oid ? target_oid : thread_oid, sc_wake);
-    } else if (park_yield_pending_) {
+    if (park_yield_pending_) {
         park_yield_pending_ = false;  // parked worker frame chain fully unwound
         // F-150 (S72-W4): the body is BLOCKED on Thread.sleep (AOSP), not
         // dead — register it with its WAKE time so the first scheduler
@@ -6374,463 +6753,5 @@ uint64_t DalvikExecutionEngine::drain_park_queues_bounded(const char* reason) {
                     // run-to-completion body (F-110d binds the worker
                     // identity there — correct for the body itself), so
                     // without this re-bind the delivery INHERITS the worker
-                    // identity and main-thread asserts throw
-                    // (composeStopwatch ground truth: R8-renamed
-                    // DefaultTaskExecutor.isMainThread Lca;.P()Z answered
-                    // false -> Lcm0;.a ISE "Cannot invoke setValue on a
-                    // background thread" -> DEFAULT_BACKGROUND_ONLY frame).
-                    // Save/restore mirrors run_thread_start_body's F-110d
-                    // pattern; 0 = main identity. No-op when already main.
-                    //
-                    // F-C4-593 (W10): the law is now PER-TASK —
-                    // delivery_thread_id 0 (Handler.post on the main
-                    // Looper) keeps the main identity verbatim;
-                    // non-zero (an Executor.execute task) binds the
-                    // EXECUTOR'S worker identity (AOSP ThreadPoolExecutor
-                    // delivery — Room's assertNotMainThread must see a
-                    // worker thread, or every background query ISE'd).
-                    uint32_t saved_mq_identity = 0;
-                    bool bound_mq_identity = false;
-                    if (ts) {
-                        if (ts->current_thread_id() !=
-                                ts->main_thread_id() ||
-                            delivery_tid != 0) {
-                            saved_mq_identity = ts->current_thread_id();
-                            ts->set_active_drained_thread(delivery_tid);
-                            bound_mq_identity = true;
-                        }
-                    }
-                    try_recursive_invoke(rcls, "run", run_args, ret, res, "()V");
-                    if (bound_mq_identity)
-                        ts->set_active_drained_thread(saved_mq_identity);
-                }
-                work_units += drained.size();
-            }
-        }
-        // 2) Choreographer due frame callbacks (vsync during park — the
-        //    withFrameNanos continuation resume path). F-NEW-289: doFrame
-        //    is a MAIN-looper delivery (AOSP Choreographer rides the main
-        //    thread) — same identity law as arm 1.
-        if (cs && cs->has_pending_callbacks()) {
-            auto due = cs->take_due_callbacks();
-            for (auto& d : due) {
-                ++work_units;
-                DalvikValue ret;
-                DalvikExecutionResult res;
-                std::vector<DalvikValue> cb_args{
-                    DalvikValue::make_object(d.callback_id, d.callback_class),
-                    DalvikValue::make_long(d.frame_time_nanos)};
-                uint32_t saved_frame_identity = 0;
-                bool bound_frame_identity = false;
-                if (ts && ts->current_thread_id() != ts->main_thread_id()) {
-                    saved_frame_identity = ts->current_thread_id();
-                    ts->set_active_drained_thread(0);
-                    bound_frame_identity = true;
-                }
-                try_recursive_invoke(d.callback_class, "doFrame", cb_args, ret,
-                                     res);
-                if (bound_frame_identity)
-                    ts->set_active_drained_thread(saved_frame_identity);
-            }
-            if (!due.empty()) did_work = true;
-        }
-        // 3) pending Thread starts (worker spawns observed while parked).
-        if (ts) {
-            uint32_t t_oid = 0, r_oid = 0;
-            int started = 0;
-            while (started < 4 && ts->consume_pending_start(t_oid, r_oid)) {
-                ++started;
-                ++work_units;
-                did_work = true;
-                run_thread_start_body(t_oid, r_oid);
-            }
-        }
-        if (!did_work) break;
-    }
-    --park_drain_depth;
-    park_drain_last_depth_ = park_drain_depth;
-    // R-NEW-345: work dispatched through THIS drain that parked mid-way has
-    // unwound by now; clear the yield flag so the caller's loop (main-thread
-    // joinBlocking or the worker loop itself) resumes normally.
-    park_yield_pending_ = false;
-    if (do_log) {
-        ++park_log;
-        std::cerr << "[PARK-DRAIN] " << reason << " depth=" << park_drain_depth
-                  << " work_units=" << work_units << std::endl;
-    }
-    return work_units;
-}
-
-// ─────────────────────────────────────────────────────────────────────────
-// F-103 (S58, R-NEW-378): OpenJDK Class.isAssignableFrom assignability walk.
-// Law (OpenJDK Class.java / AOSP): `to.isAssignableFrom(from)` is true iff
-// `from` is the same class, a subclass, a implementor of `to` (transitively),
-// or — for arrays — component-covariant into `to`. `java.lang.Object`
-// accepts every reference type. Primitives only match themselves. The walk
-// is bounded (16 super hops / 8 interface expansions) like the existing
-// try_recursive_invoke_on_super bound.
-// ─────────────────────────────────────────────────────────────────────────
-bool DalvikExecutionEngine::dalvik_class_assignable(const std::string& from_desc,
-                                                    const std::string& to_desc) {
-    if (from_desc.empty() || to_desc.empty()) return false;
-    if (from_desc == to_desc) return true;
-    if (to_desc == "Ljava/lang/Object;") {
-        // Reference types (L...; and [...) are Objects; primitives are not.
-        return from_desc[0] == 'L' || from_desc[0] == '[';
-    }
-    // Array covariance: X[] assignable to Y[] iff X assignable to Y;
-    // every array is assignable to Object[]'s super-chain (Object,
-    // Cloneable, java.io.Serializable).
-    if (from_desc[0] == '[' && to_desc[0] == '[') {
-        // Component-wise: strip one bracket pair and recurse.
-        return dalvik_class_assignable(from_desc.substr(1), to_desc.substr(1));
-    }
-    if (from_desc[0] == '[' && (to_desc == "Ljava/lang/Cloneable;" ||
-                                to_desc == "Ljava/io/Serializable;")) {
-        return true;  // JLS: arrays implement Cloneable + Serializable
-    }
-    // Primitive descriptors only match by identity (handled above).
-    if (from_desc.size() == 1 || to_desc.size() == 1) return false;
-    // ── CONT-124 (F-NEW-469): SUPERINTERFACE CLOSURE LAW ────────────────────
-    // JVMS 5.1 / ART Class::IsAssignableFrom: an interface S is assignable
-    // to interface T when S extends T TRANSITIVELY (iface→iface chains of
-    // any depth). The prior walk checked each hop's DIRECTLY declared
-    // interfaces only — a three-level chain (class implements I3; I3
-    // extends I2; I2 extends I1) answered FALSE and the aput-object
-    // store-check threw a BOGUS ArrayStoreException on a legal store.
-    // Live face (dooz v23, binary 04a89c52): Liw0;.b stored Lf6; (implements
-    // Lbu0;) into [Lxt0; — Lbu0; extends Lvt0; extends Lxt0; — the walk
-    // answered FALSE, the AIOOBE escaped the Lr;.g recovery re-throw, the
-    // LayoutNode placement pass (Lel0;.c/.d) unwound, no Placeable.position
-    // write ever landed, and dooz rendered the bare themed background.
-    // Law: BFS the superinterface graph from every interface encountered
-    // (the start class's own list AND every superclass hop's list) through
-    // BOTH the DEX tables (class_to_interfaces_) and the F-NEW-236 framework
-    // tables (framework_implements), visited-set bounded. Only previously-
-    // FALSE answers can flip to TRUE — permissive in exactly the direction
-    // the JVMS law demands; illegal stores are still rejected.
-    auto interface_reaches = [&](const std::string& iface,
-                                 const std::string& target) -> bool {
-        if (iface == target) return true;
-        std::vector<std::string> work{iface};
-        std::unordered_set<std::string> visited{iface};
-        int hops = 0;
-        while (!work.empty() && hops < 64) {
-            std::string cur = work.back();
-            work.pop_back();
-            ++hops;
-            auto it = class_to_interfaces_.find(cur);
-            if (it != class_to_interfaces_.end()) {
-                for (const auto& sup : it->second) {
-                    if (sup == target) return true;
-                    if (visited.insert(sup).second) work.push_back(sup);
-                }
-            }
-            // Platform interfaces carry their parents only in the framework
-            // tables (libcore law) — same consult the F-NEW-253 tail makes.
-            std::unordered_set<std::string> fw_closure;
-            framework::framework_interface_closure(cur, fw_closure);
-            for (const auto& sup : fw_closure) {
-                if (sup == target) return true;
-                if (visited.insert(sup).second) work.push_back(sup);
-            }
-        }
-        return false;
-    };
-    // R-NEW-010 store-check completion (CONT-122, tower3d live face):
-    // JVMS 5.1 / AOSP Class.isAssignableFrom — the STARTING class's OWN
-    // declared interfaces count. The walk below only inspects interfaces
-    // of the SUPERCLASSES it hops through, so an anonymous class that
-    // DIRECTLY implements the target interface
-    // (Lcom/badlogic/gdx/backends/android/AndroidApplication$1; implements
-    // Lcom/badlogic/gdx/LifecycleListener;) answered FALSE and the
-    // aput-object store-check rejected a legal LifecycleListener[] store.
-    if (to_desc[0] == 'L') {
-        auto own_ifc = class_to_interfaces_.find(from_desc);
-        if (own_ifc != class_to_interfaces_.end()) {
-            for (const auto& ifc : own_ifc->second)
-                if (interface_reaches(ifc, to_desc)) return true;
-        }
-        if (framework::framework_implements(from_desc, to_desc)) return true;
-    }
-    // Superclass walk (bounded, same bound as try_recursive_invoke_on_super).
-    static constexpr int kMaxAssignHops = 16;
-    std::string walk = from_desc;
-    for (int hop = 0; hop < kMaxAssignHops; ++hop) {
-        auto sup_it = class_to_superclass_.find(walk);
-        // F-NEW-254 (CONT-7 W3): DEX + FRAMEWORK HIERARCHY COMPOSITION —
-        // one walk. When the DEX tables end at the platform boundary
-        // (e.g. Ljava/util/concurrent/CancellationException; has no
-        // class_def in the APK), continue through the F-NEW-236 framework
-        // extends table instead of stopping — the SAME fallback law
-        // is_subclass_of (instance-of path) already implements. Without
-        // it, Class.isInstance(Throwable-target) on a platform exception
-        // subclass answered FALSE and kotlinx Finishing threw its own
-        // ISE "State is …" during dooz composition.
-        std::string sup = (sup_it != class_to_superclass_.end())
-                              ? sup_it->second
-                              : framework::framework_superclass_of(walk);
-        if (sup.empty()) break;
-        walk = sup;
-        if (walk.empty()) break;
-        if (walk == to_desc) return true;
-        // Interface declared anywhere along the super chain counts —
-        // through the FULL superinterface closure (F-NEW-469), not just
-        // the directly declared list.
-        auto ifc_it = class_to_interfaces_.find(walk);
-        if (ifc_it != class_to_interfaces_.end()) {
-            for (const auto& ifc : ifc_it->second)
-                if (interface_reaches(ifc, to_desc)) return true;
-        }
-        // F-NEW-292: the hop class may itself be a PLATFORM class whose
-        // libcore implements metadata lives in the framework tables
-        // (Ljava/lang/Enum; implements Serializable, Comparable — an
-        // R8-minified app enum carries those edges ONLY through this hop;
-        // its own class_def declares none). Same consult the F-NEW-253
-        // tail performs for from_desc, applied per hop so every
-        // intermediate platform hop sees the same boot-classpath truth.
-        if (framework::framework_implements(walk, to_desc)) return true;
-    }
-    // Directly-declared interfaces of `from` itself.
-    auto ifc_it = class_to_interfaces_.find(from_desc);
-    if (ifc_it != class_to_interfaces_.end()) {
-        for (const auto& ifc : ifc_it->second)
-            if (interface_reaches(ifc, to_desc)) return true;
-    }
-    // ── F-NEW-253 (CONT-7 W3): PLATFORM HIERARCHY FALLBACK — one central
-    // point. Class.isInstance/isAssignableFrom ask assignability between
-    // types that may be ENGINE-SHADOWED PLATFORM classes (Landroid/os/Bundle;
-    // etc.) with no DEX class_def and no entry in class_to_superclass_ /
-    // class_to_interfaces_. The F-NEW-236 framework tables (libcore +
-    // android.os source law) are the runtime's boot-classpath metadata:
-    // consult the same transitive closure here, after the DEX walk, so
-    // EVERY consumer of this walk (the F-103 isInstance law, the
-    // saveable platform check, future reflection-family callers) sees
-    // the same truth ART sees from its boot classpath.
-    // Live face (dooz v23): Parcelable.isInstance(Bundle) answered FALSE
-    // → rememberSaveable IAE at registerValue → composition died before
-    // the first app frame.
-    {
-        std::unordered_set<std::string> platform_closure;
-        framework::framework_interface_closure(from_desc, platform_closure);
-        if (platform_closure.count(to_desc)) return true;
-    }
-    return false;
-}
-
-// ────────────────────────────────────────────────────────────────────────
-// F-NEW-223 (user campaign §H) — VIRTUAL EXTERNAL-STORAGE VOLUME LAW.
-// AOSP Environment.java + StorageManager: every device has a PRIMARY
-// external storage volume, EMULATED, mounted at /storage/emulated/0,
-// state MEDIA_MOUNTED, readable+writable by the app. Apps probe it at
-// startup (user evidence: opencalc's onCreate died because the path
-// "does not exist" — the honest R-NEW-346 metadata law answered ABSENT
-// for the raw absolute path, which on real hardware is a MOUNT POINT
-// that always exists). The runtime emulates a device: the volume is a
-// VIRTUAL MOUNT backed physically by <data_root>/storage/emulated/0
-// (the ONE sandbox root law — no writes escape the sandbox, deterministic
-// across runs). Translation is a pure prefix map; the backing root is
-// materialized on demand so exists() on the mount point is TRUE without
-// any app-side mkdirs (AOSP: the volume is mounted at boot, before any
-// app runs).
-// ────────────────────────────────────────────────────────────────────────
-static std::string host_path_for_virtual_volume(const std::string& p) {
-    static const char* kMount = "/storage/emulated/0";
-    if (p.empty() || p.rfind(kMount, 0) != 0)
-        return p;
-    namespace fs = std::filesystem;
-    fs::path backing =
-        fs::path(Storage::app_data_root()) / "storage" / "emulated" / "0";
-    // The mount point itself exists from boot (materialize once, idempotent).
-    std::error_code mk_ec;
-    fs::create_directories(backing, mk_ec);
-    std::string rest = p.size() > strlen(kMount) ? p.substr(strlen(kMount)) : "";
-    std::string hp = (backing.string() + rest);
-    // Collapse the mount point to its canonical host form without
-    // touching the caller's spelling of the virtual path.
-    return hp;
-}
-
-// ─── CONT-97 T1: bridge dispatch census (env MINIANDROID_BRIDGE_CENSUS=1) ───
-// Answers: which (class,method) keys consume the measured 145.7K cycles/call
-// aggregate? Bounded map keyed on the call's (class,method); RAII record on
-// scope exit so the WHOLE law-chain cost is attributed to the key. Zero cost
-// when disabled (one relaxed load). Prints at atexit, top 48 by ticks.
-
-// ── CODER7 WAVE-2: the service BRING-DOWN path (AOSP ActiveServices
-// bringDownServiceLocked). Law: when a live service is torn down by ANY
-// caller (stopService / stopSelf / stopSelfResult) while bound connections
-// exist, onUnbind(bindingIntent) is delivered BEFORE onDestroy — exactly as
-// the unbind-driven destruction path already does. The wave-1 tree delivered
-// onUnbind only on the unbind path; the stop paths skipped it (recorded
-// PENDING in the wave-1 issue §7). onDestroy ALWAYS follows on the
-// bring-down path (an onUnbind==true return does NOT keep the instance
-// alive here — ActiveServices continues bringDownServiceLocked after the
-// unbind delivery).
-void DalvikExecutionEngine::c7_service_bring_down(ServiceInstance& svc,
-                                                  const char* reason) {
-    if (!svc.created || svc.destroyed) return;
-    if (svc.bindings > 0) {
-        // The binding intent of the FIRST live connection is the onUnbind
-        // argument (AOSP passes the binding Intent; with several
-        // connections the dispatcher delivers one onUnbind for the record —
-        // same shape as the unbind path).
-        uint32_t c7_bint_oid = 0;
-        for (const auto& [conn_oid, cb] : svc.conn_bindings) {
-            if (cb.bind_intent_oid != 0) {
-                c7_bint_oid = cb.bind_intent_oid;
-                break;
-            }
-        }
-        DalvikValue c7_bint =
-            (c7_bint_oid != 0 && heap_.has_object(c7_bint_oid))
-                ? DalvikValue::make_object(c7_bint_oid,
-                                           "Landroid/content/Intent;")
-                : DalvikValue::make_null();
-        DalvikValue c7_ub;
-        bool c7_has_unbind = invoke_lifecycle_method(
-            svc.oid, svc.cls, "onUnbind", {c7_bint}, c7_ub);
-        miniandroid::diagnostics::FileIoTrace::instance().record(
-            "SVC-UNBIND", svc.cls, true,
-            std::string("bring-down (") + reason + "): onUnbind delivered" +
-                (c7_has_unbind ? " (override answered)" : " (default)"),
-            current_class_ + "." + current_method_);
-    }
-    DalvikValue c7_ignore;
-    invoke_lifecycle_method(svc.oid, svc.cls, "onDestroy", {}, c7_ignore);
-    svc.destroyed = true;
-    svc.started = false;
-    svc.bindings = 0;
-    svc.conn_bindings.clear();
-    miniandroid::diagnostics::FileIoTrace::instance().record(
-        "SVC-STOP", svc.cls, true,
-        std::string(reason) + " → onDestroy delivered",
-        current_class_ + "." + current_method_);
-}
-
-namespace {
-// ── C9-7 (CODER 9) — in-memory PNG encode (Bitmap.compress FORMAT_PNG) ──
-// libpng-backed RGBA encoder (the SAME library the runtime's PNG decoder
-// uses — one PNG authority). The write callback appends to a std::vector.
-// Error-path note: the setjmp branch leaks only the `rows` pointer array
-// (h * sizeof(void*) — bounded, error-only); no other C++ object crosses
-// the longjmp.
-bool c9_png_encode_rgba(int w, int h,
-                               const std::vector<uint8_t>& rgba,
-                               std::vector<uint8_t>* out) {
-    if (w <= 0 || h <= 0 || rgba.size() != (size_t)w * h * 4 || !out)
-        return false;
-    png_structp p = png_create_write_struct(PNG_LIBPNG_VER_STRING,
-                                            nullptr, nullptr, nullptr);
-    if (!p) return false;
-    png_infop info = png_create_info_struct(p);
-    if (!info) {
-        png_destroy_write_struct(&p, nullptr);
-        return false;
-    }
-    std::vector<uint8_t*> rows(h);
-    for (int y = 0; y < h; ++y)
-        rows[y] = const_cast<uint8_t*>(&rgba[(size_t)y * w * 4]);
-    if (setjmp(png_jmpbuf(p))) {
-        png_destroy_write_struct(&p, &info);
-        return false;
-    }
-    auto write_fn = [](png_structp pp, png_bytep data, png_size_t len) {
-        static_cast<std::vector<uint8_t>*>(png_get_io_ptr(pp))
-            ->insert(static_cast<std::vector<uint8_t>*>(png_get_io_ptr(pp))
-                         ->end(),
-                     data, data + len);
-    };
-    auto flush_fn = [](png_structp) {};
-    png_set_write_fn(p, out, write_fn, flush_fn);
-    png_set_IHDR(p, info, (png_uint_32)w, (png_uint_32)h, 8,
-                 PNG_COLOR_TYPE_RGBA, PNG_INTERLACE_NONE,
-                 PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
-    png_write_info(p, info);
-    png_write_image(p, rows.data());
-    png_write_end(p, nullptr);
-    png_destroy_write_struct(&p, &info);
-    return true;
-}
-
-// ── C9-10 (CODER 9) — DisplayMetrics device-profile law ────────────────
-// ONE density authority: resources::device_config() — the SAME
-// ResTableConfig the bucket selection (AssetManager2 match) and the C9-1
-// BitmapFactory inTargetDensity use. The previous constants
-// (2.625/420/1080x1920 hardcoded) diverged from the runtime device the
-// moment MINIANDROID_DENSITY selected another bucket (the registered §2
-// gap: densityDpi answered 420 while the bucket law served 160/240-
-// selected resources). density = dpi/160 (AOSP DisplayMetrics law);
-// scaledDensity = density (fontScale 1.0); xdpi/ydpi = densityDpi.
-void c9_fill_display_metrics(DalvikHeap& heap,
-                                    uint32_t dm_id) {
-    if (dm_id == 0 || !heap.has_object(dm_id)) return;
-    const auto& cfg = resources::device_config();
-    const float density = (float)cfg.density / 160.0f;
-    auto set_f = [&](const char* f, float v) {
-        heap.set_object_field(dm_id, f, DalvikValue::make_float(v));
-    };
-    auto set_i = [&](const char* f, int32_t v) {
-        heap.set_object_field(dm_id, f, DalvikValue::make_int(v));
-    };
-    set_f("density", density);
-    set_i("densityDpi", (int32_t)cfg.density);
-    set_f("scaledDensity", density);
-    set_i("widthPixels", (int32_t)cfg.screenWidth);
-    set_i("heightPixels", (int32_t)cfg.screenHeight);
-    set_f("xdpi", (float)cfg.density);
-    set_f("ydpi", (float)cfg.density);
-    static thread_local uint64_t c9_dm_log = 0;
-    if (c9_dm_log++ < 8)
-        std::cerr << "[C9-10] DisplayMetrics <- device_config(): density="
-                  << density << " dpi=" << cfg.density << " "
-                  << cfg.screenWidth << "x" << cfg.screenHeight
-                  << std::endl;
-}
-}  // namespace
-
-// ── F-NEW-659 (#588 Games-g2) — the framework (0x01-package) string-id
-// table.android-4.4w_r1 public.xml (docs/upstream/aosp/public.xml,
-// byte-verified ids) × the tag's own core/res/res/values/strings.xml
-// (values fetched + verified per row from the googlesource tag; the two
-// newer-than-4.4w rows 0x01040018/0x01040019 are NOT carried — their
-// texts cannot be verified in this tag). The GATE-A law resolves from
-// this table BEFORE the NotFoundException throw: GameControl.newGame
-// pc=52 died on android.R.string.unknownName (0x0104000e) — a framework
-// id the APK's ARSC table never carries. NOTE: the 4.4w truth for
-// unknownName is "(Unknown)" (the lane's log paraphrased "Unknown");
-// every value here is the tag's byte-verified English default.
-struct F659FrameworkString { uint32_t id; const char* text; };
-static const F659FrameworkString f659_table[] = {
-    {0x01040000, "Cancel"},
-    {0x01040001, "Copy"},
-    {0x01040002, "Copy URL"},
-    {0x01040003, "Cut"},
-    {0x01040004, "Voicemail"},
-    {0x01040005, "MSISDN1"},
-    {0x01040006, "(No phone number)"},
-    {0x01040007, "Couldn't open the page because the URL is invalid."},
-    {0x01040008, "The protocol isn't supported."},
-    {0x01040009, "Cancel"},                 // android.R.string.no
-    {0x0104000a, "OK"},                     // android.R.string.ok
-    {0x0104000b, "Paste"},
-    {0x0104000c, "Search"},
-    {0x0104000d, "Select all"},
-    {0x0104000e, "(Unknown)"},              // android.R.string.unknownName
-    {0x0104000f, "<Untitled>"},
-    {0x01040010, "OK"},
-    {0x01040011, "Can't play this video."},
-    {0x01040012, "Video problem"},
-    {0x01040013, "OK"},                     // android.R.string.yes
-    {0x01040014, "Attention"},
-    {0x01040015, "This video isn't valid for streaming to this device."},
-    {0x01040016, "Select text"},
-    {0x01040017, "999+"},
-};
-const char* framework_string_id_text(uint32_t resid) {
-    for (const auto& row : f659_table)
-        if (row.id == resid) return row.text;
-    return nullptr;
-}
 } // namespace dalvik
 } // namespace miniandroid

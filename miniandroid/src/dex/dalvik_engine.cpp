@@ -34606,6 +34606,106 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
         }
     }
 
+    DalvikValue p801_ret = DalvikValue::make_void();
+    // ── F-NEW-801 (TWOAPP-8 WAVE-2): SharedPreferences interface-getter
+    // intercept, BEFORE the F-068 runtime-class walk. DroidTop evidence: the
+    // default-selection load (`Lb/w0;->b` reads SharedPreferences.getBoolean)
+    // fell through the walk as [REC-MISS] (receiver carrier may unwrap to a
+    // non-heap/null object), leaving the monitor set EMPTY — the row gate
+    // `v10.isEmpty() || !contains(pid)` then skipped every row BY DESIGN and
+    // setAdapter stayed count=0 despite the su channel fully serving the
+    // /proc/stat stream (611 readlines, 0 EOF, markers 1..77). AOSP law
+    // (SharedPreferencesImpl.java): getXxx(key, defValue) returns the stored
+    // value for the key, else defValue; a NULL-string default stays NULL
+    // (F-114). Scalars only — the prefs object carries entries as heap fields
+    // keyed by name (see getDefaultSharedPreferences allocation).
+    if (class_name.find("SharedPreferences") != std::string::npos &&
+        (method_name == "getBoolean" || method_name == "getInt" ||
+         method_name == "getLong" || method_name == "getFloat" ||
+         method_name == "getString")) {
+        std::string p801_key;
+        if (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+            p801_key = args[1].string_val;
+        bool p801_handled = false;
+        if (args.size() > 1 && !p801_key.empty()) {
+            uint32_t p801_recv = (args[0].type == DalvikType::OBJECT_REF)
+                                     ? args[0].object_id : 0;
+            if (p801_recv && heap_.has_object(p801_recv)) {
+                auto p801_val = heap_.get_object_field(p801_recv, p801_key);
+                if (p801_val.has_value()) {
+                    if (method_name == "getString" &&
+                        p801_val->type == DalvikType::STRING_REF) {
+                        p801_ret = DalvikValue::make_string(p801_val->string_val, 1);
+                        p801_handled = true;
+                    } else if (method_name == "getBoolean" &&
+                               p801_val->type == DalvikType::BOOLEAN) {
+                        p801_ret = DalvikValue::make_bool(p801_val->bool_val);
+                        p801_handled = true;
+                    } else if ((method_name == "getInt" || method_name == "getLong" ||
+                                method_name == "getFloat") &&
+                               p801_val->type == DalvikType::INT32) {
+                        if (method_name == "getLong")
+                            p801_ret = DalvikValue::make_long(
+                                static_cast<int64_t>(p801_val->int_val));
+                        else if (method_name == "getFloat")
+                            p801_ret = DalvikValue::make_float(
+                                static_cast<float>(p801_val->int_val));
+                        else
+                            p801_ret = DalvikValue::make_int(p801_val->int_val);
+                        p801_handled = true;
+                    } else if (method_name == "getBoolean" &&
+                               p801_val->type == DalvikType::INT32) {
+                        p801_ret = DalvikValue::make_bool(p801_val->int_val != 0);
+                        p801_handled = true;
+                    }
+                }
+            }
+        }
+        if (!p801_handled) {
+            // Miss on the heap field → AOSP defValue contract.
+            if (method_name == "getString") {
+                const bool p801_null_def =
+                    (args.size() > 2) &&
+                    (args[2].is_null || args[2].type == DalvikType::NULL_REF);
+                if (p801_null_def)
+                    p801_ret = DalvikValue::make_null();
+                else if (args.size() > 2 && args[2].type == DalvikType::STRING_REF)
+                    p801_ret = DalvikValue::make_string(args[2].string_val, 1);
+                else
+                    p801_ret = DalvikValue::make_null();
+            } else if (method_name == "getBoolean") {
+                bool p801_def = (args.size() > 2 && args[2].type == DalvikType::BOOLEAN)
+                                    ? args[2].bool_val : false;
+                p801_ret = DalvikValue::make_bool(p801_def);
+            } else if (method_name == "getInt") {
+                int p801_def = (args.size() > 2 && args[2].type == DalvikType::INT32)
+                                   ? args[2].int_val : 0;
+                p801_ret = DalvikValue::make_int(p801_def);
+            } else if (method_name == "getLong") {
+                int64_t p801_def = (args.size() > 2 && args[2].type == DalvikType::INT64)
+                                       ? args[2].long_val : 0;
+                p801_ret = DalvikValue::make_long(p801_def);
+            } else {
+                float p801_def = (args.size() > 2 && args[2].type == DalvikType::FLOAT)
+                                     ? args[2].float_val : 0.0f;
+                p801_ret = DalvikValue::make_float(p801_def);
+            }
+        }
+        static thread_local uint64_t p801_n = 0;
+        if (p801_n++ < 40)
+            std::cerr << "[F-NEW-801-PREFS] " << method_name << " key=" << p801_key
+                      << " handled_heap=" << p801_handled
+                      << " recv=" << ((args[0].type == DalvikType::OBJECT_REF)
+                                          ? args[0].object_id : 0)
+                      << std::endl;
+        last_invoke_return_ = p801_ret;
+        if (config_.trace_cap > 0) {
+            trace.invoked_method = class_name + "." + method_name;
+        }
+        pc_ = pc + 3;
+        return true;
+    }
+
     // ── F-068 (R-NEW-292): RUNTIME-CLASS-FIRST interface dispatch law ─────
     // DEX invoke-interface dispatch: ART resolves the target against the
     // RECEIVER'S RUNTIME CLASS — the most specific implementation among
@@ -83351,6 +83451,34 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     // (getDeclaredField("primaryCpuAbi")), passes it to its recorder, and
     // NPEs 'String.equals on null' when absent.
     // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-804b (TWOAPP-8 WAVE-2d): ApplicationInfo.loadLabel — AOSP
+    // PackageManager.loadLabel NEVER returns null: it falls back to the
+    // package name when no label is set (AndroidManifest label chain).
+    // DroidTop calls info.loadLabel(pm).toString() per row; without this
+    // bridge the miss returned null and the .toString() NPE killed V0.run.
+    if (method == "loadLabel" &&
+        class_name.find("ApplicationInfo") != std::string::npos) {
+        uint32_t f804b_recv = (!args.empty() &&
+                               args[0].type == DalvikType::OBJECT_REF)
+                                  ? args[0].object_id : 0;
+        std::string f804b_label;
+        if (f804b_recv && heap_.has_object(f804b_recv)) {
+            auto f804b_l = heap_.get_object_field(f804b_recv, "label");
+            if (f804b_l.has_value() && f804b_l->type == DalvikType::STRING_REF)
+                f804b_label = f804b_l->string_val;
+            if (f804b_label.empty()) {
+                auto f804b_p =
+                    heap_.get_object_field(f804b_recv, "packageName");
+                if (f804b_p.has_value() &&
+                    f804b_p->type == DalvikType::STRING_REF)
+                    f804b_label = f804b_p->string_val;
+            }
+        }
+        result = DalvikValue::make_string(
+            f804b_label.empty() ? std::string("unknown") : f804b_label, 1);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (method == "getApplicationInfo" &&
         (class_name.find("Context") != std::string::npos ||
          class_name.find("Activity") != std::string::npos)) {
@@ -83600,6 +83728,47 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             return true;
         }
         if (!own) {
+            // F-NEW-804 (TWOAPP-8 WAVE-2d): known-synthetic system packages
+            // answer a seeded ApplicationInfo instead of NameNotFoundException.
+            // Evidence: DroidTop's row builder looks up the package behind
+            // every /proc pid row (the ps/stat census includes
+            // com.android.systemui / com.android.launcher3 / system_server —
+            // all REAL packages on any Android device). The deferred
+            // NameNotFoundException + null-result pair then killed V0.run
+            // with a null `.toString()` NPE one pc later, stopping the poll
+            // after ONE cycle. AOSP PackageManager NEVER returns null from
+            // getApplicationInfo — it either throws or returns a real info.
+            static const char* const f804_synth_pkgs[] = {
+                "com.android.systemui", "com.android.launcher3",
+                "com.android.settings", "com.android.providers.contacts",
+                "com.android.providers.media", "com.android.phone",
+                "com.android.server.telecom", "android"};
+            bool f804_known = false;
+            for (const char* sp : f804_synth_pkgs)
+                if (want_pkg == sp) { f804_known = true; break; }
+            if (f804_known) {
+                result = get_or_create_singleton(
+                    "Landroid/content/pm/ApplicationInfo;");
+                if (result.type == DalvikType::OBJECT_REF &&
+                    heap_.has_object(result.object_id)) {
+                    heap_.set_object_field(
+                        result.object_id, "packageName",
+                        DalvikValue::make_string(want_pkg, 0));
+                    heap_.set_object_field(
+                        result.object_id, "label",
+                        DalvikValue::make_string(want_pkg, 0));
+                    heap_.set_object_field(
+                        result.object_id, "dataDir",
+                        DalvikValue::make_string(
+                            "/data/data/" + want_pkg, 0));
+                    heap_.set_object_field(result.object_id, "enabled",
+                                           DalvikValue::make_bool(true));
+                }
+                std::cerr << "[F-NEW-804-APPINFO] synthetic " << want_pkg
+                          << std::endl;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
             // AOSP: throws NameNotFoundException for an uninstalled package.
             raise_synthetic_exception(
                 "Landroid/content/pm/PackageManager$NameNotFoundException;",

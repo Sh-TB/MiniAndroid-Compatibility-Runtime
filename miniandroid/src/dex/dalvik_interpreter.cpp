@@ -1,7 +1,21 @@
 /*
  * MiniAndroid Runtime v0.2 - Real Dalvik Execution Engine Implementation
  * EXP-030: Real Bytecode Execution
- * 
+ *
+ * ██ T281 BUILD-MODE HAZARD (KA-KYK-034 corrected) ██
+ * This monolith is NOT compiled in the default build. Makefile DALVIK_SPLIT=1
+ * (default) builds the split TUs (dalvik_engine_core/_invoke/_tail,
+ * dalvik_interpreter, dalvik_opcodes, dalvik_opcodes_invoke, dalvik_bridge,
+ * dalvik_bridge_domain_*). This file is the DALVIK_SPLIT=0 fallback mirror
+ * only — edits here are invisible to production APK runs unless the fallback
+ * mode is explicitly built. T280's bridge_to_api fix at line ~59471 landed
+ * here and was INERT in the default build; the LIVE bridge_to_api is
+ * dalvik_bridge.cpp:82 (the domain-chain dispatcher — verified as the ONLY
+ * definition in the linked binary: GLOBAL symbol from dalvik_bridge.o;
+ * engine_core/engine_invoke/opcodes_invoke hold UND references only).
+ * Route diagnostic: MINIANDROID_BRIDGE_ROUTE=1 logs [BRIDGE-ROUTE] hops.
+ * Verify any bridge edit against the SPLIT build before claiming integration.
+ *
  * Complete implementation of Dalvik register machine with:
  * - 25+ opcodes executed
  * - Real register state changes
@@ -167,24 +181,124 @@ bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
 // gone. Value-using sites (find(getenv(...)), env[0]=='0') keep their
 // raw getenv by design.
 // ────────────────────────────────────────────────────────────────────────
+#include "dex/dalvik_engine_internal.h"
 static bool diag_env(const char* name) {
     struct Entry { const char* name; bool value; };
-    static thread_local Entry table[96];
-    static thread_local uint32_t count = 0;
-    for (uint32_t i = 0; i < count; ++i)
-        if (table[i].name == name) return table[i].value;
-    const bool v = std::getenv(name) != nullptr;
-    if (count < 96) {
-        table[count].name = name;
-        table[count].value = v;
-        ++count;
-    }
-    return v;
+    static thread_local Entry table[96];    // Outside any draw window: the S154 hard channel is preserved (the
+    // runaway is not a draw walk — the UP-priority unwind semantics are
+    // the already-proven F084 family path).
+    awaitup_deadline_hit_ = true;
+    if (draw_window_active_) draw_window_budget_halted_ = true;
+    halted_ = true;
+    halted_on_return_ = false;
+    halt_reason_ =
+        "AWAIT-UP-GATE: tap render window budget reached (scoped deadline; "
+        "input priority — the UP dispatch proceeds)";
+    log("HALT(scoped): " + halt_reason_);
+    std::cerr << "[AWAIT-UP-GATE] scoped render window reached in "
+              << current_class_ << "." << current_method_
+              << " — post-DOWN draw loop bounded, delivering the UP (AOSP: "
+                 "input outruns frame production)"
+              << std::endl;
 }
 
-#include "dex/dalvik_engine_internal.h"
-namespace miniandroid {
-namespace dalvik {
+// Post-gate cleanup, called by the tap path (the engine's OWN evidence
+// machinery) after the scoped unwind. T61 law: a budget artifact must
+// never masquerade as app behavior — the UP dispatch must not be eaten by
+// the deferred VirtualMachineError the gate's unwind raised (exactly the
+// TRAIN-61 face: "UP halted at Lt4;.dispatchTouchEvent pc=0x2 BEFORE
+// anything ran"). Only the gate's own artifact chain is cleared: halt
+// state + the in-flight/deferred error slots + the redirect arm. A
+// handler-less app unwind count from the window is honest and stays.
+void DalvikExecutionEngine::awaitup_gate_abort_reset() {
+    halted_ = false;
+    halted_on_return_ = false;
+    halt_reason_.clear();
+    pending_exception_ = DalvikValue::make_null();
+    deferred_exception_ = DalvikValue::make_null();
+    frame_unwind_exception_valid_ = false;
+    frame_unwind_exception_ = DalvikValue::make_null();
+    exc_redirect_pending_ = false;
+    exc_redirect_addr_ = 0;
+    // CONT-130b: the soft channel's flags clear here too (the tap path
+    // owns the per-tap state cycle begin → window → end → abort_reset).
+    awaitup_soft_stop_ = false;
+    awaitup_soft_stop_active_ = false;
+    std::cerr << "[AWAIT-UP-GATE] artifact state reset — UP dispatch clean"
+              << std::endl;
+}
+
+// ── S222-A: per-frame S221 measure-bridge service reset ─────────────────
+// The auditor's #582 id 6812985391 / #583 id 6812986803 demand: move the
+// remeasure into the correct traversal phase — the once-per-node-EVER
+// bridge set could not win against the per-frame density flip (each
+// recomposition re-births/flip-flops the cache, so the node needs its
+// mark+drain EVERY frame before its draw). The render pass calls this at
+// frame entry; within one frame each node is still serviced at most once
+// (bounded), across frames the drain now re-runs with the real tree.
+void DalvikExecutionEngine::reset_s221_bridge_frame() {
+    g_s221_bridged.clear();
+}
+
+// ── CONT-130 F-NEW-277 slice-2: VSYNC-CONTINUITY KEEP-ALIVE (row #21) ───
+// Called from the interpreter instruction epilogue. AOSP law: vsync
+// belongs to the DISPLAY — a long DEX body (class-init chains, bitmap
+// decode, big compute) must NOT starve the frame pipeline; on a device
+// the display delivers vsync every 16.6 ms regardless of what the main
+// thread runs. Every 256K instructions the tick fires the ONE canonical
+// compose pump through the hook wired on the real-dalvik app path.
+// BYTE-INERT while the hook is unset (one null check per instruction).
+void DalvikExecutionEngine::vsync_keepalive_tick(uint64_t /*total_insns*/) {
+    if (!vsync_keepalive_hook_) return;  // zero-cost when unwired (CONT-42)
+    if (vsync_keepalive_enabled_ < 0) {
+        const char* off = std::getenv("MINIANDROID_VSYNC_KEEPALIVE");
+        vsync_keepalive_enabled_ =
+            (off && off[0] == '0' && off[1] == '\0') ? 0 : 1;
+        vsync_tick_interval_ = 262144;  // 256K-insn cadence
+        if (const char* e = std::getenv("MINIANDROID_VSYNC_TICK_INTERVAL")) {
+            unsigned long long v = strtoull(e, nullptr, 10);
+            if (v >= 4096) vsync_tick_interval_ = (uint64_t)v;  // floor 4096
+        }
+    }
+    if (vsync_keepalive_enabled_ == 0) return;
+    if (++vsync_insn_acc_ < vsync_tick_interval_) return;
+    vsync_insn_acc_ = 0;
+    if (vsync_tick_active_) return;  // reentrancy guard (the pump interprets)
+    // Scope guard: the keep-alive only matters while the compose family
+    // actually owns (part of) the screen — pending frame callbacks — or
+    // while the handler queue holds work the pipeline must drain.
+    auto* registry = get_shadow_registry();
+    auto* cs = registry ? registry->find_as<framework::ChoreographerShadow>()
+                        : nullptr;
+    auto* hs = registry ? registry->find_as<framework::HandlerShadow>() : nullptr;
+    const bool cb_pending = cs && cs->has_pending_callbacks();
+    const bool queue_work = hs && hs->queue_size() > 0;
+    if (!cb_pending && !queue_work) return;
+    vsync_tick_active_ = true;
+    // INTERACTIVE-SESSION CLOCK (row #22 law): when a frame callback is
+    // pending AND the handler queue head is future-due, ONE bounded
+    // deterministic advance(next_ready - now) before the pump — the
+    // delay(100ms) dice / delay(500ms) AI chains resume while a frame
+    // callback is pending (the compose family owns the screen).
+    if (cb_pending && queue_work) {
+        int64_t next_ready = hs->next_ready_ms();
+        int64_t now_ms = hs->virtual_now_ms();
+        if (next_ready > now_ms) {
+            hs->advance_virtual(next_ready - now_ms);
+            std::cerr << "[F-NEW-277-CLOCK] interactive session advance to "
+                      << "virtual_ms=" << next_ready
+                      << " (delta=" << (next_ready - now_ms)
+                      << "ms; frame callback pending)" << std::endl;
+        }
+    }
+    int fired = vsync_keepalive_hook_(8);  // the ONE canonical pump
+    if (fired > 0)
+        std::cerr << "[VSYNC-KEEPALIVE] tick fired " << fired
+                  << " compose frame(s) from the interpreter epilogue"
+                  << std::endl;
+    vsync_tick_active_ = false;
+}
+
 bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) {
     uint64_t f107_t0 = 0; phase_clock().enter(phase_clock().fetch_exec, f107_t0);
     struct F107Guard { PhaseClock::Phase& ph; uint64_t t0; ~F107Guard(){{ phase_clock().exit(ph, t0);}} } f107_guard{phase_clock().fetch_exec, f107_t0};
@@ -197,54 +311,6 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                   << std::endl;
     }
     while (!halted_ && pc_ < bytecode_.size()) {
-        // AUDIT-M5 (2026-11-23): the loop fence was pc_ < size only —
-        // multi-unit formats indexed bytecode_[pc_+1..pc_+4] unchecked, so
-        // a truncated method body read past the vector (and one diag guard
-        // tested pc_+1 while reading pc_+2). Dalvik width law: every
-        // instruction's 16-bit units must lie INSIDE the bytecode; a
-        // truncated tail halts honestly instead of decoding garbage.
-        // Widths are the standard format table (in 16-bit units).
-        {
-            uint8_t op = bytecode_[pc_] & 0xFF;
-            int units = 1;
-            if (op == 0x02 || op == 0x05 || op == 0x08 || op == 0x13 ||
-                op == 0x15 || op == 0x16 || op == 0x19 || op == 0x1a ||
-                op == 0x1c || op == 0x1f || op == 0x20 || op == 0x22 ||
-                op == 0x23 || op == 0x29 ||
-                (op >= 0x2d && op <= 0x37) ||
-                (op >= 0x44 && op <= 0x4e) || (op >= 0x4f && op <= 0x6a) ||
-                (op >= 0x90 && op <= 0xaf) || (op >= 0xd0 && op <= 0xe2))
-                units = 2;
-            else if (op == 0x03 || op == 0x06 || op == 0x09 || op == 0x14 ||
-                     op == 0x17 || op == 0x1b ||
-                     (op >= 0x24 && op <= 0x26) || op == 0x2a ||
-                     op == 0x2b || op == 0x2c ||
-                     (op >= 0x6e && op <= 0x72) ||
-                     (op >= 0x74 && op <= 0x78))
-                units = 3;
-            else if (op == 0x18)
-                units = 5;
-            else if (op == 0xfe || op == 0xff)
-                units = 4;  // invoke-polymorphic(/range), 45cc/4rcc
-            else if (op == 0x00 && pc_ + 1 < bytecode_.size()) {
-                uint16_t nxt = bytecode_[pc_ + 1];
-                if (nxt == 0x0100 || nxt == 0x0200) {
-                    // packed/sparse-switch PAYLOAD pseudo-instruction: its
-                    // header (ident + size) must at least be present.
-                    units = 2;
-                }
-            }
-            if ((size_t)pc_ + (size_t)units > bytecode_.size()) {
-                std::cerr << "[AUDIT-M5] truncated instruction at pc=" << pc_
-                          << " op=0x" << std::hex << (int)op << std::dec
-                          << " needs " << units << " units, has "
-                          << (bytecode_.size() - pc_) << " — halting "
-                          << current_class_ << "." << current_method_
-                          << std::endl;
-                halted_ = true;
-                break;
-            }
-        }
         uint64_t s62_pre0 = phase_clock().on ? __rdtsc() : 0;  // S62 bucket: pre
         InstructionTrace trace;
         // S156-P4 (CONT-42 zero-cost-gate law): the reserve was an
@@ -2778,16 +2844,8 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     DalvikValue result_val; \
                     result_val.type = DalvikType::INT32; \
                     int32_t b_val = dalvik_int_value(b); \
-                    /* K-29: lit8 div/rem by zero throws (deferred mechanism).  */ \
-                    /* W15 (#627 E-02, mirroring the GP-INT-012/015 /2addr law): */ \
-                    /* lit8/lit16 kept the 23x/2addr-era defects — `op == "div"`  */ \
-                    /* compared literal POINTER addresses (unspecified per        */ \
-                    /* [expr.eq]; worked only by string-pool luck) and the signed */ \
-                    /* add/sub/mul/div/rem arithmetic was C++ UB on overflow and  */ \
-                    /* on the INT32_MIN/-1 edge. DEX/Java law (JLS 15.17.2/15.19):*/ \
-                    /* two's-complement wrap; MIN/-1 division == MIN, MIN/-1 rem  */ \
-                    /* == 0. Computed in unsigned width, stored as the identical  */ \
-                    /* bit pattern.                                               */ \
+                    /* W15 (#627 E-02 monolith parity): strcmp dispatch (was    */ \
+                    /* literal-ptr compare), unsigned-width wrap, MIN/-1 edge.  */ \
                     if ((strcmp(op, "div") == 0 || strcmp(op, "rem") == 0) && lit == 0) { \
                         throw_deferred("Ljava/lang/ArithmeticException;", "divide by zero", "ARITH-LIT8"); \
                         pc_ = pc_ + 2; \
@@ -2844,9 +2902,8 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     DalvikValue result_val; \
                     result_val.type = DalvikType::INT32; \
                     int32_t b_val = dalvik_int_value(b); \
-                    /* W15 (#627 E-02): same lit-family law as ARITH_LIT8 —   */ \
-                    /* strcmp dispatch (was literal-ptr compare), unsigned-    */ \
-                    /* width wrap semantics, MIN/-1 div/rem edge (JLS 15.17.2).*/ \
+                    /* W15 (#627 E-02 monolith parity): strcmp dispatch (was    */ \
+                    /* literal-ptr compare), unsigned-width wrap, MIN/-1 edge.  */ \
                     if ((strcmp(op, "div") == 0 || strcmp(op, "rem") == 0) && lit == 0) { \
                         throw_deferred("Ljava/lang/ArithmeticException;", "divide by zero", "ARITH-LIT16"); \
                         pc_ = pc_ + 2; \
@@ -2890,22 +2947,14 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                 if (pc_ + 1 >= bytecode_.size()) return false;
                 uint8_t dest = (bytecode_[pc_] >> 8) & 0xFF;
                 uint16_t src = bytecode_[pc_ + 1];
-                // W15 (#627 E-01): /from16 carries a 16-BIT source register
-                // (exists for methods with >255 registers — R8 emits them
-                // then). The static_cast<uint8_t> aliased v256+ onto
-                // v0..255 and read the WRONG register (the object variant
-                // execute_move_object_from16 was already correct; the int
-                // and wide variants were missed — intra-family drift).
-                // Pass the full uint16_t, mirroring the object law.
+                // W15 (#627 E-01 monolith parity): pass the full 16-bit source register
+                // (v256+ must not alias onto v0..255; matches the split-path law).
                 DalvikValue val = get_register(src);
                 static thread_local uint64_t w15_m16 = 0;
                 if (w15_m16++ < 8)
-                    std::cerr << "[W15-M16S] src=" << src << " val_type="
+                    std::cerr << "[W15-M16] src=" << src << " val_type="
                               << (int)val.type << " int_val=" << val.int_val
-                              << " dest=" << (int)dest
-                              << " rf_size=" << (current_registers_
-                                  ? current_registers_->get_size() : 0)
-                              << std::endl;
+                              << " dest=" << (int)dest << std::endl;
                 set_register(dest, val);
                 trace.opcode_name = "move/from16";
                 pc_ += 2;
@@ -3220,7 +3269,7 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     else if (strcmp(op, "sub") == 0) result_val.float_val = bf - cf; \
                     else if (strcmp(op, "mul") == 0) result_val.float_val = bf * cf; \
                     else if (strcmp(op, "div") == 0) result_val.float_val = bf / cf; \
-                    else if (strcmp(op, "rem") == 0) result_val.float_val = fmodf(bf, cf); /* W22 #627 E-02 drift: literal-pointer == */ \
+                    else if (op == "rem") result_val.float_val = fmodf(bf, cf); \
                     set_register(vAA, result_val); \
                     trace.opcode_name = op_name; \
                     pc_ += 2; \
@@ -3461,13 +3510,7 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     "filled-new-array" : "filled-new-array/range";
 
                 uint16_t type_idx;
-                // AUDIT-M4 (2026-11-23): format 3rc's CCCC is a 16-bit
-                // register number (DEX spec) — the & 0xFF mask wrapped
-                // registers ≥256 (the R8 register-width family the
-                // codebase's own dalvik_engine_types.h:803 law documents
-                // as a real-app breakage shape). The register file bound
-                // is checked at get_register below.
-                std::vector<uint16_t> src_regs;
+                std::vector<uint8_t> src_regs;
 
                 if (opcode == Opcode::FILLED_NEW_ARRAY) {
                     // Format 35c: A|G|op BBBB FEDC
@@ -3505,7 +3548,7 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     type_idx = bytecode_[pc_ + 1];
                     uint16_t first_reg = bytecode_[pc_ + 2];
                     for (int i = 0; i < arg_count; i++) {
-                        src_regs.push_back((uint16_t)(first_reg + i));
+                        src_regs.push_back((first_reg + i) & 0xFF);
                     }
                 }
 
@@ -4142,144 +4185,6 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                 }
                 std::cerr << std::endl;
 
-                // ── S22-LC-PROVIDE (issue #635 chain; AOSP CompositionLocal
-                // law). The compose content wrapper is SUPPOSED to install
-                // `LocalContext provides context` around the app's composable
-                // content (AbstractComposeView.setContent law). The runtime's
-                // composition does not install that provider scope yet, so the
-                // LocalContext accessor's default executes and throws the
-                // AOSP ISE "CompositionLocal LocalContext not present" — the
-                // measure/draw pipeline aborts, the LayoutNode tree stays
-                // empty and dispatchDraw produces 0 ops (dooz: 25× per run,
-                // blank face; freebloks' Compose menu: same family). AOSP
-                // semantic: LocalContext.current INSIDE compose content always
-                // answers the composing view's Context. Emulate the provider
-                // law at the earliest honest point: when the thrown exception
-                // carries the exact AOSP LocalContext failure message and the
-                // method has no handler for it, the accessor RETURNS the
-                // runtime's current Activity object (the Context the provider
-                // would have installed) instead of unwinding. App-agnostic:
-                // the key is the AOSP error string, never an APK name; every
-                // substitution is logged for the evidence chain.
-                //
-                // S23-W1 (easy-APK campaign): the law GENERALIZED to the whole
-                // AOSP CompositionLocal provider family — janken's first
-                // divergence was the SAME accessor-throw shape but with
-                // "CompositionLocal LocalConfiguration not present"; the
-                // AbstractComposeView content wrapper installs LocalContext,
-                // LocalConfiguration and friends in ONE provider scope, so a
-                // message match on "CompositionLocal Local<N> not present"
-                // with a per-local value law is the AOSP-faithful emulation:
-                //   LocalContext        → the current Activity
-                //   LocalConfiguration  → the Resources.getConfiguration()
-                //                         singleton (P0.5 law, C9-22 fed)
-                // Other locals still throw honestly.
-                {
-                    std::string lc_str;
-                    if (exc.object_id != 0) {
-                        auto lc_msg =
-                            heap_.get_object_field(exc.object_id, "message");
-                        if (lc_msg.has_value()) lc_str = lc_msg->string_val;
-                    }
-                    if (!handler_found &&
-                        lc_str.rfind("CompositionLocal Local", 0) == 0 &&
-                        lc_str.size() > 34 &&
-                        lc_str.compare(
-                            lc_str.size() - 12, 12,
-                            " not present") == 0) {
-                        std::string local_name = lc_str.substr(
-                            22, lc_str.size() - 22 - 12);
-                        DalvikValue lc_val = DalvikValue::make_null();
-                        bool provided = false;
-                        if (local_name == "Context") {
-                            uint32_t act_obj = 0;
-                            if (shadow_registry_ != nullptr) {
-                                if (auto* act22 =
-                                        shadow_registry_->find_as<
-                                            framework::ActivityShadow>())
-                                    act_obj = act22->current_activity_id();
-                            }
-                            if (act_obj != 0) {
-                                lc_val = DalvikValue::make_object(
-                                    act_obj, "Landroid/app/Activity;");
-                                provided = true;
-                            }
-                            std::cerr << "[S22-LC-PROVIDE] LocalContext accessor "
-                                         "throw contained — returning activity "
-                                         "Context o" << act_obj
-                                      << " from " << current_class_ << "."
-                                      << current_method_ << std::endl;
-                        } else if (local_name == "Configuration") {
-                            // The P0.5 singleton law: one Configuration
-                            // object per runtime, fields fed from
-                            // device_config() (C9-22) — exactly what the
-                            // provider would install.
-                            DalvikValue cfg_val = get_or_create_singleton(
-                                "Landroid/content/res/Configuration;");
-                            if (cfg_val.type == DalvikType::OBJECT_REF &&
-                                cfg_val.object_id != 0 &&
-                                heap_.has_object(cfg_val.object_id)) {
-                                lc_val = cfg_val;
-                                provided = true;
-                            }
-                            std::cerr << "[S23-W1-PROVIDE] LocalConfiguration "
-                                         "accessor throw contained — returning "
-                                         "Configuration singleton o"
-                                      << (lc_val.type == DalvikType::OBJECT_REF
-                                              ? lc_val.object_id
-                                              : 0)
-                                      << " from " << current_class_ << "."
-                                      << current_method_ << std::endl;
-                        } else if (local_name == "LifecycleOwner") {
-                            // T279-CONT (2026-11-28): AOSP ComponentActivity
-                            // IS the LocalLifecycleOwner inside compose
-                            // content — the accessor returns the current
-                            // Activity object, and the app's own bundled
-                            // ComponentActivity.getLifecycle() DEX then
-                            // answers its LifecycleRegistry (real androidx
-                            // bytecode, executed like any other app code —
-                            // F058 observers already drive it). Evidence:
-                            // com.attenomy.janken Lf1/a;.a ISE
-                            // "CompositionLocal LocalLifecycleOwner not
-                            // present" every composition pass (T279 unc 33
-                            // frontier; fresh stack run_t279_cont/
-                            // janken_stack.err). Same law family as
-                            // S22-LC-PROVIDE/S23-W1: AOSP error-string key,
-                            // app-agnostic, logged.
-                            uint32_t act_obj_llo = 0;
-                            if (shadow_registry_ != nullptr) {
-                                if (auto* act_llo =
-                                        shadow_registry_->find_as<
-                                            framework::ActivityShadow>())
-                                    act_obj_llo =
-                                        act_llo->current_activity_id();
-                            }
-                            if (act_obj_llo != 0) {
-                                lc_val = DalvikValue::make_object(
-                                    act_obj_llo, "Landroid/app/Activity;");
-                                provided = true;
-                            }
-                            std::cerr << "[T279-LLO-PROVIDE] "
-                                         "LocalLifecycleOwner accessor throw "
-                                         "contained — returning activity "
-                                         "LifecycleOwner o" << act_obj_llo
-                                      << " from " << current_class_ << "."
-                                      << current_method_ << std::endl;
-                        }
-                        if (provided) {
-                        // The execute_return_object contract (halted_ +
-                        // halted_on_return_ end the frame with
-                        // trace.return_value — EXP-055 store semantics).
-                        trace.status = InstructionTrace::Status::HALT_RETURN;
-                        trace.return_value = lc_val;
-                        last_invoke_return_ = lc_val;
-                        halted_ = true;
-                        halted_on_return_ = true;
-                        break;
-                        } // if (provided)
-                    } // combined Local <N> not-present match
-                } // lc_msg scope
-
                 // EXP-053 + UNIFIED_011.3: if any handler (typed or catch-all)
                 // matched, jump to it instead of halting/skipping.
                 if (handler_found) {
@@ -4386,8 +4291,8 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                 if (pc_ + 1 >= bytecode_.size()) return false;
                 uint8_t dest = (bytecode_[pc_] >> 8) & 0xFF;
                 uint16_t src = bytecode_[pc_ + 1];
-                // W15 (#627 E-01): same 16-bit-source law as move/from16 —
-                // the uint8_t cast aliased v256+ onto v0..255.
+                // W15 (#627 E-01 monolith parity): pass the full 16-bit source register
+                // (v256+ must not alias onto v0..255; matches the split-path law).
                 DalvikValue val = get_register(src);
                 // F-028b: wide values occupy TWO slots (vDest, vDest+1) —
                 // fill the shadow with the high 32-bit word (ART layout).
@@ -4668,9 +4573,7 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
             // const-wide/16 (21s: AA|op BBBB, 2 code units)
             case Opcode::CONST_WIDE_16: {
                 if (pc_ + 1 >= bytecode_.size()) return false;
-                // W15 (#627 E-01 family): 21s dest untruncated (v256+ law).
-                uint16_t vAA =
-                    static_cast<uint16_t>((bytecode_[pc_] >> 8) & 0xFF);
+                uint8_t vAA = (bytecode_[pc_] >> 8) & 0xFF;
                 int16_t val = static_cast<int16_t>(bytecode_[pc_ + 1]);
                 // EXP-071 Phase 8: write to long_val (64-bit) for INT64 type,
                 // NOT int_val (32-bit). The previous bug left long_val with
@@ -4994,13 +4897,6 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
         // drain boundary clears it, so every enclosing frame in the parked
         // chain also exits.
         if (park_yield_pending_) {
-            break;
-        }
-        // F-NEW-642 half-2: the SystemClock.sleep park channel (the
-        // RuntimeShadow arm signals through this global — the same
-        // graceful frame-exit semantics as park_yield_pending_).
-        if (miniandroid::framework::g_f642_sc_park_wake.load(std::memory_order_relaxed) !=
-            INT64_MIN) {
             break;
         }
         // ────────────────────────────────────────────────────────────────
@@ -6232,20 +6128,12 @@ bool DalvikExecutionEngine::execute_const_4(uint32_t pc, InstructionTrace& trace
 bool DalvikExecutionEngine::execute_const_16(uint32_t pc, InstructionTrace& trace) {
     // Format: 21s [op] vAA, #+BBBB
     if (pc + 1 >= bytecode_.size()) return false;
-
+    
     uint16_t instr = bytecode_[pc];
-    // W15 (#627 E-01 family): the 21s dest is a full 8-bit register index —
-    // keep it untruncated so v256+ methods address the right slot (mirrors
-    // the move/from16 law).
+    // W15 (#627 E-01 family): 21s dest untruncated (v256+ law).
     uint16_t dest_reg = static_cast<uint16_t>((instr >> 8) & 0xFF);
     int16_t literal = static_cast<int16_t>(bytecode_[pc + 1]);
-
-    static thread_local uint64_t w15_c16 = 0;
-    if (w15_c16++ < 8)
-        std::cerr << "[W15-C16] dest=" << dest_reg << " lit=" << literal
-                  << " rf_size=" << (current_registers_
-                      ? current_registers_->get_size() : 0)
-                  << std::endl;
+    
     set_register(dest_reg, DalvikValue::make_int(static_cast<int32_t>(literal)));
     
     trace.operands.push_back({"v" + std::to_string(dest_reg), std::to_string(literal)});
@@ -6408,151 +6296,5 @@ bool DalvikExecutionEngine::execute_move_object(uint32_t pc, InstructionTrace& t
         val = DalvikValue::make_null();
     }
     set_register(dest, val);
-    
-    trace.operands.push_back({"v" + std::to_string(dest), register_name(src)});
-    
-    pc_ = pc + 1;
-    return true;
-}
-
-// EXP-038 (BLOCKER-026): move-object/from16
-// Format: 22x AA|op BBBB
-//   code[0]: AA (8-bit dest register) | op (8-bit opcode)
-//   code[1]: BBBB (16-bit source register)
-// Copies an object reference from vBBBB to vAA.
-// Used by Telegram's LaunchActivity.onCreate() at PC=1 to move
-// the `this` reference from the parameter register to a local register.
-bool DalvikExecutionEngine::execute_move_object_from16(uint32_t pc, InstructionTrace& trace) {
-    if (pc + 1 >= bytecode_.size()) return false;
-    
-    uint16_t instr = bytecode_[pc];
-    uint8_t dest = (instr >> 8) & 0xFF;  // 8-bit dest register (was 0xF for move-object)
-    uint16_t src = bytecode_[pc + 1];    // 16-bit source register
-    
-    DalvikValue val = get_register(src);
-    if (val.type == DalvikType::REGISTER_UNSET || val.type == DalvikType::UNINITIALIZED) {
-        val = DalvikValue::make_null();
-    }
-    set_register(dest, val);
-    
-    trace.operands.push_back({"v" + std::to_string(dest), "v" + std::to_string(src)});
-    
-    pc_ = pc + 2;  // 22x format = 2 code units
-    return true;
-}
-
-// FINAL-CAMPAIGN PHASE 3 (F-NEW-169 face-2): move-object/16 (DEX spec opcode
-// 0x09, format 32x: op | vAAAA | vBBBB = 3 code units). The enum defined the
-// opcode but the interpreter had NO case — execution fell to the default
-// UNIMPLEMENTED arm which skips ONE unit instead of THREE, desynchronizing
-// the pc and decoding garbage mid-instruction (measured: WhatsApp
-// LX/07r;.<init> @0x5a — new-instance 00D flow corrupted → "invoke
-// LX/00D;.<init> on a null object reference" → ctor broken → DI provider
-// slots left unfilled → downstream Intrinsics NPE chain → white screen).
-// AOSP law: ART MterpMoveObject16 — 16-bit register move of an object ref.
-bool DalvikExecutionEngine::execute_move_object_16(uint32_t pc, InstructionTrace& trace) {
-    if (pc + 2 >= bytecode_.size()) return false;
-
-    uint16_t dest = bytecode_[pc + 1];  // vAAAA — 16-bit dest register
-    uint16_t src = bytecode_[pc + 2];   // vBBBB — 16-bit source register
-
-    DalvikValue val = get_register(src);
-    if (val.type == DalvikType::REGISTER_UNSET || val.type == DalvikType::UNINITIALIZED) {
-        val = DalvikValue::make_null();
-    }
-    set_register(dest, val);
-    
-    trace.operands.push_back({"v" + std::to_string(dest), "v" + std::to_string(src)});
-    
-    pc_ = pc + 3;  // 32x format = 3 code units
-    return true;
-}
-
-bool DalvikExecutionEngine::execute_move_result(uint32_t pc, InstructionTrace& trace) {
-    // Format: 11x [op] vAA — move return value from last invoke to register
-    // EXP-050 Phase 2 CRITICAL FIX: Previously returned placeholder 0, silently
-    // discarding ALL return values from ALL method calls. Now reads from
-    // last_invoke_return_ which is set by every invoke-* handler.
-    if (pc >= bytecode_.size()) return false;
-
-    uint16_t instr = bytecode_[pc];
-    uint8_t dest = (instr >> 8) & 0xFF;
-
-    set_register(dest, last_invoke_return_);
-
-    // EXP-059: Debug — log move-result in addFragmentToStack
-    if (current_method_ == "addFragmentToStack" &&
-        current_class_.find("ActionBarLayout") != std::string::npos) {
-        std::cerr << "[EXP059-MOVE-RESULT] " << current_class_ << "." << current_method_
-                  << " PC=" << pc
-                  << " dest=v" << (int)dest
-                  << " type=" << static_cast<int>(last_invoke_return_.type)
-                  << " int_val=" << last_invoke_return_.int_val
-                  << " obj=" << last_invoke_return_.object_id
-                  << std::endl;
-    }
-
-    // S157-B: trace_cap==0 gate (never-read trace — see iget block).
-    if (config_.trace_cap > 0) {
-    trace.operands.push_back({"v" + std::to_string(dest), last_invoke_return_.to_string()});
-    }
-    trace.return_value = last_invoke_return_;
-
-    pc_ = pc + 1;
-    return true;
-}
-
-bool DalvikExecutionEngine::execute_move_result_object(uint32_t pc, InstructionTrace& trace) {
-    if (pc >= bytecode_.size()) return false;
-
-    uint16_t instr = bytecode_[pc];
-    uint8_t dest = (instr >> 8) & 0xFF;
-
-    // EXP-057: Debug — log move-result-object in onCreate for login path.
-    if (current_method_ == "onCreate" && current_class_.find("LaunchActivity") != std::string::npos) {
-        std::cerr << "[EXP057-MRO] move-result-object v" << (int)dest
-                  << " type=" << static_cast<int>(last_invoke_return_.type)
-                  << " obj=" << last_invoke_return_.object_id
-                  << " pc=" << pc
-                  << std::endl;
-    }
-
-    // F-075 (S21) — POLYMORPHIC-ZERO-AT-REFERENCE-USE LAW (move side).
-    // move-result-object IS a reference context: the moved value must be a
-    // reference (the preceding invoke's declared return type is L...; or
-    // [...). An INT32(0) here is the polymorphic zero word = the null
-    // reference (ART Zero reg-type); a VOID/unset return is a bridge's
-    // null answer. Without this, identity consumers (if-eq/if-ne against
-    // real objects) mis-compare 0-vs-0 through the int fallback.
-    {
-        DalvikValue rv = last_invoke_return_;
-        if ((rv.type == DalvikType::INT32 && rv.int_val == 0) ||
-            rv.type == DalvikType::VOID_) {
-            rv = DalvikValue::make_null();
-            last_invoke_return_ = rv;
-        }
-        set_register(dest, rv);
-    }
-
-    // S157-B: trace_cap==0 gate (never-read trace — see iget block).
-    if (config_.trace_cap > 0) {
-    trace.operands.push_back({"v" + std::to_string(dest), last_invoke_return_.to_string()});
-    }
-    trace.return_value = last_invoke_return_;
-
-    pc_ = pc + 1;
-    return true;
-}
-
-// ============================================================================
-// OPCODE IMPLEMENTATIONS — Objects
-// ============================================================================
-
 } // namespace dalvik
 } // namespace miniandroid
-// W23-BENCH op=C run=1 t=1795119412
-// W23-BENCH op=C run=2 t=1795119747
-// W23-BENCH op=C run=3 t=1795119773
-// W23-BENCH op=C run=1 t=1795120025
-// W23-BENCH op=C run=2 t=1795120039
-// W23-BENCH op=C run=3 t=1795120052

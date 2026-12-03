@@ -9333,6 +9333,34 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     // (getDeclaredField("primaryCpuAbi")), passes it to its recorder, and
     // NPEs 'String.equals on null' when absent.
     // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-804b (TWOAPP-8 WAVE-2d): ApplicationInfo.loadLabel — AOSP
+    // PackageManager.loadLabel NEVER returns null: it falls back to the
+    // package name when no label is set. DroidTop calls
+    // info.loadLabel(pm).toString() per row; without this bridge the miss
+    // returned null and the .toString() NPE killed V0.run.
+    if (method == "loadLabel" &&
+        class_name.find("ApplicationInfo") != std::string::npos) {
+        uint32_t f804b_recv = (!args.empty() &&
+                               args[0].type == DalvikType::OBJECT_REF)
+                                  ? args[0].object_id : 0;
+        std::string f804b_label;
+        if (f804b_recv && heap_.has_object(f804b_recv)) {
+            auto f804b_l = heap_.get_object_field(f804b_recv, "label");
+            if (f804b_l.has_value() && f804b_l->type == DalvikType::STRING_REF)
+                f804b_label = f804b_l->string_val;
+            if (f804b_label.empty()) {
+                auto f804b_p =
+                    heap_.get_object_field(f804b_recv, "packageName");
+                if (f804b_p.has_value() &&
+                    f804b_p->type == DalvikType::STRING_REF)
+                    f804b_label = f804b_p->string_val;
+            }
+        }
+        result = DalvikValue::make_string(
+            f804b_label.empty() ? std::string("unknown") : f804b_label, 1);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (method == "getApplicationInfo" &&
         (class_name.find("Context") != std::string::npos ||
          class_name.find("Activity") != std::string::npos)) {
@@ -9582,7 +9610,44 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
             return true;
         }
         if (!own) {
-            // AOSP: throws NameNotFoundException for an uninstalled package.
+            // F-NEW-804 (TWOAPP-8 WAVE-2d): known-synthetic system packages
+            // answer a seeded ApplicationInfo instead of NameNotFoundException.
+            // Evidence: DroidTop's row builder looks up the package behind
+            // every /proc pid row (com.android.systemui / com.android.launcher3
+            // are REAL packages on any Android device). The deferred throw +
+            // null-result pair then killed V0.run with a null `.toString()`
+            // NPE one pc later, stopping the poll after ONE cycle. AOSP
+            // PackageManager NEVER returns null from getApplicationInfo.
+            static const char* const f804_synth_pkgs[] = {
+                "com.android.systemui", "com.android.launcher3",
+                "com.android.settings", "com.android.providers.contacts",
+                "com.android.providers.media", "com.android.phone",
+                "com.android.server.telecom", "android"};
+            bool f804_known = false;
+            for (const char* sp : f804_synth_pkgs)
+                if (want_pkg == sp) { f804_known = true; break; }
+            if (f804_known) {
+                result = get_or_create_singleton(
+                    "Landroid/content/pm/ApplicationInfo;");
+                if (result.type == DalvikType::OBJECT_REF &&
+                    heap_.has_object(result.object_id)) {
+                    heap_.set_object_field(
+                        result.object_id, "packageName",
+                        DalvikValue::make_string(want_pkg, 0));
+                    heap_.set_object_field(
+                        result.object_id, "label",
+                        DalvikValue::make_string(want_pkg, 0));
+                    heap_.set_object_field(
+                        result.object_id, "dataDir",
+                        DalvikValue::make_string("/data/data/" + want_pkg, 0));
+                    heap_.set_object_field(result.object_id, "enabled",
+                                           DalvikValue::make_bool(true));
+                }
+                std::cerr << "[F-NEW-804-APPINFO] synthetic " << want_pkg
+                          << std::endl;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
             raise_synthetic_exception(
                 "Landroid/content/pm/PackageManager$NameNotFoundException;",
                 want_pkg, "f488-name-not-found");
