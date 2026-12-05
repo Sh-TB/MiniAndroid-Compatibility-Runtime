@@ -935,9 +935,18 @@ CallResult ArrayAdapterShadow::dispatch(const CallContext& ctx) {
     if (m == "getContext") {
         return CallResult::handled_int(0);  // caller expects the Activity — rare in dialogs
     }
-    if (m == "notifyDataSetChanged" || m == "notifyDataSetInvalidated" ||
-        m == "setNotifyOnChange" || m == "setDropDownViewResource") {
+    if (m == "setNotifyOnChange" || m == "setDropDownViewResource") {
+        // store-only framework ops (no re-bind side effect) — the heap-sync
+        // for setNotifyOnChange(false) rides the domain law.
         return CallResult::handled_void();
+    }
+    if (m == "notifyDataSetChanged" || m == "notifyDataSetInvalidated") {
+        // MW-002/#706 + SEC-12: the notify faces MUST re-bind rows — defer
+        // to the F-NEW-752f generic notification law in the app_runtime
+        // domain (materialize_adapter_rows_for). The old handled_void
+        // short-circuit pre-empted the re-bind: the ListView kept its stale
+        // row set forever (the issue's exact face).
+        return CallResult::not_handled();
     }
     if (m == "getView" || m == "getDropDownView") {
         // F-NEW-650 (S235-1, #588 Games-g1 lane): pass-through — the
