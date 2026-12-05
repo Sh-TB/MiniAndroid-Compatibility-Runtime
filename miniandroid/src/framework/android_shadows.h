@@ -2215,6 +2215,21 @@ public:
         int measured_left = 0, measured_top = 0;   // final geometry (measure/layout)
         int measured_width = 0, measured_height = 0;
         int measured_right = 0, measured_bottom = 0;
+        // ── F-NEW-762 (O1 closure): frame-convention flag. TRUE = the current
+        // measured_* frame was written by a DEX View.layout()/setFrame() call
+        // (AOSP verbatim: the caller passed PARENT-LOCAL coordinates and
+        // View.java setFrame stores l/t/r/b into mLeft/mTop/mRight/mBottom
+        // unchanged — LayoutManager layoutDecoratedWithMargins RV-local rows,
+        // SlidingUpPanelLayout dimChildToDimen reads, ...). FALSE =
+        // engine-side assignment (inflater Task walk, F655/F677 write-backs)
+        // which stores ABSOLUTE window coordinates. The F-NEW-409
+        // parent-relative getter correction must apply ONLY to the absolute
+        // convention: subtracting the parent origin from a DEX-written frame
+        // re-introduces the O1 dual-frame seam (RecyclerView children read
+        // back −61/−147/−294 decorated edges and a phantom 2128 gap that
+        // launched the second fixLayoutStartGap/EndGap fill generation —
+        // investigations/O1-double-fill-root-cause-RESOLVED.md).
+        bool dex_layout_frame = false;
         // ── F-NEW-448 (CONT-111): AOSP View.mMinWidth/mMinHeight ────────────
         // Seeded by android:minWidth (0x01010150) / android:minHeight
         // (0x01010151) at inflation (XML element attr + style/theme bag via

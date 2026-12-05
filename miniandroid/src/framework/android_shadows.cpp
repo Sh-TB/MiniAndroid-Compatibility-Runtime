@@ -10829,6 +10829,39 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
     if (m == "getLeft" || m == "getTop" || m == "getRight" || m == "getBottom") {
         const auto* n = find_node(ctx.receiver_id);
         if (!n) return CallResult::handled_int(0);
+        // ── F-NEW-762 (O1 closure): if the current frame was written by a
+        // DEX View.layout()/setFrame() call (dex_layout_frame == true), the
+        // stored coordinates ARE ALREADY the parent-relative AOSP frame —
+        // the DEX caller passed parent-local arguments (LayoutManager
+        // layoutDecoratedWithMargins with RV-local rows, ...) and AOSP
+        // setFrame stores them verbatim into mLeft/mTop/mRight/mBottom.
+        // Answer verbatim. Subtracting the parent's absolute origin here
+        // was the O1 dual-frame seam: OrientationHelper.getDecoratedStart/
+        // End read −61/−147/−294 edges and a phantom 2128 gap, and
+        // fixLayoutStartGap/EndGap launched a SECOND full fill generation
+        // every onLayoutChildren pass (investigations/
+        // O1-double-fill-root-cause-RESOLVED.md). The F-NEW-409 correction
+        // below stays for engine-assigned absolute frames.
+        if (n->dex_layout_frame) {
+            static const bool f762_diag =
+                std::getenv("MINIANDROID_F762_DIAG") != nullptr;
+            if (f762_diag) {
+                static thread_local uint64_t f762_n = 0;
+                if (f762_n < 32) {
+                    f762_n++;
+                    std::cerr << "[F762-FRAME] " << m << " view="
+                              << ctx.receiver_id << " " << n->class_desc
+                              << " verbatim=(" << n->measured_left << ','
+                              << n->measured_top << ',' << n->measured_right
+                              << ',' << n->measured_bottom << ") caller="
+                              << ctx.caller << std::endl;
+                }
+            }
+            if (m == "getLeft")   return CallResult::handled_int(n->measured_left);
+            if (m == "getTop")    return CallResult::handled_int(n->measured_top);
+            if (m == "getRight")  return CallResult::handled_int(n->measured_right);
+            return CallResult::handled_int(n->measured_bottom);
+        }
         // CONT-99 T2 (F-NEW-409): AOSP View.getLeft/getTop/getRight/
         // getBottom are PARENT-RELATIVE (View.java: "Left position of this
         // view relative to its parent"). The engine stores ABSOLUTE
@@ -11792,6 +11825,12 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
             n->width = r - l;
             n->height = b - t;
             n->laid_out = true;
+            // ── F-NEW-762 (O1 closure): this store is DEX-driven
+            // (View.layout/setFrame reached from real bytecode) — AOSP
+            // stores the caller's PARENT-LOCAL arguments verbatim, so the
+            // R-NEW-441 getters must answer this frame WITHOUT the
+            // F-NEW-409 parent-origin subtraction (see the getter law).
+            n->dex_layout_frame = true;
             // CONT-97 T4 diag: who frames the ActionBarLayout (the 295x150
             // box source hunt at the Telegram login face).
             static const bool c97_fdiag =

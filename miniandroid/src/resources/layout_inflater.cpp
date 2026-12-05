@@ -4872,6 +4872,9 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
         n->measured_right = t.left + t.width;
         n->measured_bottom = t.top + t.height;
         n->x = t.left; n->y = t.top;
+        // F-NEW-762 (O1 closure): inflater Task walk — ABSOLUTE window
+        // frame; clears the DEX verbatim convention flag.
+        n->dex_layout_frame = false;
         // TRAIN-58 (S144) shrink-event diag: this walk writing a degenerate
         // Task box OVER a materialized larger frame is the dooz compose
         // surface kill (1080x1920 -> 1x1 every frame). Render-neutral,
@@ -5072,6 +5075,9 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
                     row->x = cl; row->y = y_cur;
                     row->width = cw; row->height = row_h;
                     row->laid_out = true;
+                    // F-NEW-762 (O1 closure): engine-side row geometry —
+                    // ABSOLUTE walk frame; clears the DEX verbatim flag.
+                    row->dex_layout_frame = false;
                     bool non_table_row =
                         !is_a(row->class_desc, "Landroid/widget/TableRow;");
                     if (non_table_row) {
