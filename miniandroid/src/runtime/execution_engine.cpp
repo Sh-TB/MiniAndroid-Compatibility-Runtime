@@ -8496,7 +8496,29 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
     // drains, so posted frame callbacks (Recomposer re-posts) step once.
     pump_compose_frames(/*max_frames=*/1);
     for (int k = 1; k < config.frame_count; ++k) {
-        hs->advance_virtual(config.frame_delay_ms);
+        // ── ENG-117 (GAME-002): ABSOLUTE frame-cadence law. The frame
+        // cadence is the harness contract — frame k renders at virtual
+        // 250k ms (frame_delay × k), as every sim/verifier models it
+        // (s80_tet_autoplay: "frame k renders at virtual 250k ms"). The
+        // scripted-tap pipeline legitimately advances the clock INSIDE a
+        // frame's virtual window (the DOWN/UP/UnsetPressedState law
+        // windows: +20/+30/+70ms — AOSP touch event timing); the old
+        // RELATIVE advance (+frame_delay per iteration) accumulated those
+        // windows into the cadence (29-tap burst = +3480ms → the effective
+        // period grew to ~285ms/frame), so the app's postDelayed(420)
+        // ticker due times crossed DIFFERENT frame indices than the model
+        // predicts — the GAME-002 cycle-4/frame-203 settled-stack
+        // divergence with a consistent lock count (exactly a tick-to-frame
+        // alignment shift). Advance to the NEXT ABSOLUTE boundary instead:
+        // the tap's internal time is absorbed into the frame's own virtual
+        // window and the cadence stays 250k forever.
+        {
+            const int64_t target_ms =
+                (int64_t)k * (int64_t)config.frame_delay_ms;
+            const int64_t cur_ms = hs->virtual_now_ms();
+            if (target_ms > cur_ms)
+                hs->advance_virtual(target_ms - cur_ms);
+        }
         // ── CODER7 WAVE-9: the system-signal dispatch point (frame 2 —
         // AOSP delivers trim/config signals AFTER launch settles). The
         // env stand-ins carry the deterministic system signal; empty ⇒
