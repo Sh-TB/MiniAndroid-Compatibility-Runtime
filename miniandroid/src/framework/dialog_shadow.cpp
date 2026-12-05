@@ -867,46 +867,31 @@ CallResult ArrayAdapterShadow::dispatch(const CallContext& ctx) {
         }
         return CallResult::handled_void();
     }
-    if (m == "add" || m == "insert" || m == "addLast") {
+    if (m == "add") {
+        // ── #706 walk-side closure (MW-002 continuation): DEFER to the S191
+        // F-NEW-602 domain add law (dalvik_bridge_domain_app_runtime.cpp).
+        // AOSP ArrayAdapter.add appends AND (mNotifyOnChange=true, the
+        // default) auto-notifies → the ListView re-materializes its rows.
+        // The old shadow short-circuit (items_ push + handled_void, present
+        // since before the F-NEW-605 "defer" comment claimed otherwise)
+        // pre-empted that chain: rows added after setAdapter/setListAdapter
+        // never reached the row renderer — the "ListView children=0" face.
+        // The domain law appends into the SAME heap backing store this
+        // shadow's ctor-seeded face already writes (array[i]/
+        // __array_length__), honors __ad_notify__, and calls
+        // materialize_adapter_rows_for. items_for() reads the heap, so the
+        // dialog row chain (DialogShadow windows) stays consistent.
+        return CallResult::not_handled();
+    }
+    if (m == "insert" || m == "addLast") {
         std::string s = ctx.arg_as_string(0);
-        // ── MW-002 (#706) defect-A closure: sync the append into the HEAP
-        // backing store (`__ad_objects__` ArrayList, array[i]/
-        // __array_length__ convention — the same store the F-NEW-602
-        // getView bridge law renders from). The old arm wrote ONLY this
-        // shadow's private items_ map, so every row added AFTER <init>
-        // (setAdapter → add → notifyDataSetChanged) stayed invisible to
-        // the row-render law — the issue's "ListView renders zero rows"
-        // face. The ctor-seeded path already synced the heap; now the add
-        // face does too, and the AOSP mNotifyOnChange law re-arms the flag.
-        if (heap_) {
-            uint32_t backing = 0;
-            if (!heap_->get_object_ref_field(recv, "__ad_objects__",
-                                             backing) || backing == 0) {
-                backing = heap_->allocate("Ljava/util/ArrayList;");
-                heap_->set_object_ref_field(recv, "__ad_objects__", backing,
-                                            "Ljava/util/ArrayList;", "", false);
-            }
-            int32_t n = 0;
-            heap_->get_object_int_field(backing, "__array_length__", n);
-            heap_->set_object_string_field(backing,
-                                           "array[" + std::to_string(n) + "]",
-                                           s);
-            heap_->set_object_int_field(backing, "__array_length__", n + 1);
-            int32_t notify = 1;
-            heap_->get_object_int_field(recv, "__ad_notify__", notify);
-            if (notify != 0)
-                heap_->set_object_int_field(recv, "__ad_notify__", 1);
-            std::cerr << "[ARRAY-ADAPTER] heap-sync obj=" << recv
-                      << " backing=o" << backing << " add idx=" << n
-                      << " size=" << (n + 1) << " (MW-002 #706)" << std::endl;
-        }
+        // rare faces (no runtime corpus receipt): keep the dialog-chain
+        // store warm; the heap sync rides the same pattern as add when a
+        // live app exercises them (registered as a follow-up).
         if (!s.empty() && s.rfind("[obj:", 0) != 0) {
             items_[recv].push_back(s);
-            std::cerr << "[ARRAY-ADAPTER] obj=" << recv << " add \"" << s
-                      << "\" size=" << items_[recv].size() << std::endl;
             return CallResult::handled_void();
         }
-        // Object arg: try toString via the registry (CollectionShadow etc.)
         items_[recv].push_back(s);
         return CallResult::handled_void();
     }
@@ -962,6 +947,38 @@ CallResult ArrayAdapterShadow::dispatch(const CallContext& ctx) {
 }
 
 std::vector<std::string> ArrayAdapterShadow::items_for(uint32_t adapter_obj_id) const {
+    // #706 walk-side closure: the CANONICAL store is the heap backing
+    // (__ad_objects__ ArrayList, array[i]/__array_length__ — the same store
+    // the S191 domain add law appends to and the F-NEW-602 getView law
+    // renders from). The private items_ map stays as a fallback for
+    // adapter objects that never reached the heap-sync path.
+    std::vector<std::string> rows;
+    if (heap_) {
+        uint32_t backing = 0;
+        if (heap_->get_object_ref_field(adapter_obj_id, "__ad_objects__",
+                                        backing) && backing != 0) {
+            int32_t n = 0;
+            heap_->get_object_int_field(backing, "__array_length__", n);
+            for (int32_t i = 0; i < n; ++i) {
+                std::string cell;
+                if (!heap_->get_object_string_field(
+                        backing, "array[" + std::to_string(i) + "]", cell))
+                    continue;
+                // object-ref cells: resolve the heap String payload
+                if (cell.empty()) {
+                    uint32_t oid = 0;
+                    if (heap_->get_object_ref_field(
+                            backing, "array[" + std::to_string(i) + "]",
+                            oid) && oid != 0) {
+                        heap_->get_object_string_field(oid, "__value__",
+                                                       cell);
+                    }
+                }
+                rows.push_back(cell);
+            }
+            if (!rows.empty()) return rows;
+        }
+    }
     auto it = items_.find(adapter_obj_id);
     return it != items_.end() ? it->second : std::vector<std::string>{};
 }
