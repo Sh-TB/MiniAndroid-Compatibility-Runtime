@@ -17,7 +17,7 @@ Every proposal carries exactly one explicit decision, a published Issue response
 | 10 | #737 duplicate of #738 | agent filing | #737 | **DUPLICATE** — closed not_planned (decision 7442601246, published 2026-12-05) | already published | ledger + publication status | none |
 | 11 | #597/#745 credentials blockade → unblocked writes | Main Coder prior cycle | #597, #745 | **ACCEPTED (RESOLVED)** — decisions already published (7442478162 / 7442483879) | already published | publication status §credential; pushes rc=0 throughout | none |
 
-## Main Coder verification battery (52 items — ALL PASS, scripts/reconcile_battery.py)
+## Main Coder verification battery (52 items — ALL PASS, scripts/reconcile_battery.py) [SCENE-RECOVERY-01: re-run independently 2026-12-06b — S261 11/11, S262 15/15, walls exact]
 
 - 52/52 PASS at main `3b1d4aaf8` (fresh runs this cycle; honest corrections applied to three earlier claims:
   direct UI-EVENT click receipts = 4 (not 101 — the broader grep counted dispatch internals);
@@ -26,3 +26,17 @@ Every proposal carries exactly one explicit decision, a published Issue response
 - New unit evidence created this cycle: S262 options-menu battery **15/15 PASS** (tests/s262_menu_subsystem_test.cpp).
 - Fresh wall reruns: notepad `894a69b0`×6 + lrceditor `09a653c6` (NPLRC=0), r6 honest state
   (1 current face vs 7 archive pins — the pre-existing scene defect, precisely measured), DroidTop pins exact.
+
+## SCENE-RECOVERY-01 addendum (2026-12-06, second session) — rows 12-14
+
+| # | Proposal/Finding | Author | Original Issue | Main Coder Decision | Issue Response (re-fetched) | Evidence | Next Action |
+|---|---|---|---|---|---|---|---|
+| 12 | ENG-115 re-pin (the 11th unclassified proposal — the accounting gap) | CPU Coder | #756 (tracker) | **DEFERRED → UNBLOCKED** (the reopening condition "scenes work" is now MET by the F-NEW-696 re-land) | #756 comment 7444792543 | the boot→live transition recovered ×3 (#599 7444775098) | re-pin ENG-115 on the F696-complete main |
+| 13 | F-NEW-696 absent from linear main (the lineage-vs-linear-main gap) | Main Coder (this session) | #599 + #748 | **CONFIRMED + FIXED (re-landed, ×3 proven)** | #599 7444775098, #748 7444786787 | faces `581933d4`×4→`062f012c`×6 byte-exact vs audit 7404921965; walls zero-drift | none (core); DroidTop/ProcessLens re-run |
+| 14 | r6 archive-era pin set stale for the current app era | Main Coder (this session) | #756 | **CONFIRMED (pin-generation debt, not a failure)** — the archive pins `100b1c3e`/`59c1c1c6` predate the current app era; the wall now shows the live transition | #756 7444792543 | scripts/r6_surface_results.txt (2026-12-06 run) | regenerate the pin set for the current era |
+| 15 | #702 setAlpha paint-side fix (F-NEW-646) | OpenHands/audit coder | #702 | **OPEN on main** (storage ✓, paint ✗) — the branch fix must LAND | #702 7444782508 | zero `->alpha` reads in the paint walk | land F-NEW-646 + probe A/B |
+| 16 | #705 BOOLEAN gate migration (621 gates) | OpenHands/audit coder | #705 | **PARTIALLY OPEN on main** (Shadow layer ✓ via arg_as_bool; 622 raw INT32 gates in src/dex) | #705 7444782891 | grep census 2026-12-06 | land the gate migration + setClickable A/B |
+| 17 | #703 textStyle family | OpenHands/audit coder | #703 | **FIXED on main** (static: parse+mask+layout-read verified) | #703 7444779383 | layout_inflater.cpp:1938/2309-2310/4304-4305 | pixel A/B in the pin regeneration |
+| 18 | #701 num_lines measure-const | OpenHands/audit coder | #701 | **LIKELY FIXED on main (static)** — cap-guard present, no clobber site found | #701 7444786463 | layout_inflater.cpp:4317 | pixel A/B on main |
+| 19 | F754 decision on its OWN issue (was tracker-only) | Main Coder | #754 | **PARTIALLY ACCEPTED** (fixes verified landed; artifacts DEFERRED/BLOCKED author-side) | #754 7444778995 | publication status + the cross-cited verifications | reopen on artifact republication |
+| 20 | #718 landing-queue rollup (the family of 4) | Main Coder | #718 | **THE PATTERN: branch-verified fixes not landed on linear main** | #718 7444792124 | the 4-row table | CPU Coder lands F-NEW-646 + gate migration |

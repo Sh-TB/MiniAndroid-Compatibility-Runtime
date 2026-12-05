@@ -474,6 +474,11 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         result = DalvikValue::make_bool(false);  // AOSP post(null) → false
         return true;
     }
+    { static thread_local uint64_t f696_r = 0;
+      if (f696_r++ < 10 && (method == "attachInterface" ||
+          method == "queryLocalInterface" || method == "asInterface"))
+          std::cerr << "[F696-ROUTE] bridge_to_api class=" << class_name
+                    << " method=" << method << std::endl; }
     DalvikBridgeFrame fr{class_name, method, args_raw, args,
                              result, status, method_idx_hint};
     { static thread_local uint64_t rp = 0;

@@ -1891,6 +1891,123 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ────────────────────────────────────────────────────────────────────
+    // F-NEW-696 (#599, re-land on main 2026-12-06): the AOSP Binder
+    // LOCAL-interface law. AOSP frameworks/base Binder.java:
+    //   · attachInterface(owner, descriptor) → records mDescriptor and the
+    //     owner; the binder becomes a LOCAL object of this process;
+    //   · queryLocalInterface(descriptor) → returns the LOCAL owner when the
+    //     descriptor matches, null otherwise (a remote binder never matches);
+    //   · getInterfaceDescriptor → the recorded descriptor;
+    //   · isBinderAlive/pingBinder → true for a live local binder.
+    // The AIDL Stub.asInterface generated code calls queryLocalInterface
+    // FIRST — a non-null hit converts the whole RPC channel into DIRECT app
+    // DEX calls on the local stub (no marshalling), which is exactly the
+    // CPU Stats registerCallback→RCL hop. Without this law the attach
+    // chain was REC-MISS and every asInterface returned null → the app's
+    // callback registration died silently → the live-update face never
+    // appeared.
+    // ────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/os/Binder;" ||
+        class_name == "Landroid/os/IBinder;" ||
+        class_name == "Landroid/os/BinderProxy;" ||
+        // The AIDL Stub pattern: the receiver's RUNTIME class is the app's
+        // generated Stub subclass (Le0/o;), whose method_ids point at the
+        // framework Binder methods. ART resolves those onto
+        // android.os.Binder; the domain chain sees the app class name, so
+        // the Binder method set must be recognized by NAME
+        // (attachInterface/queryLocalInterface/getInterfaceDescriptor are
+        // unambiguous Binder API — no non-Binder class declares them).
+        method == "attachInterface" ||
+        method == "queryLocalInterface" ||
+        method == "getInterfaceDescriptor") {
+        static std::map<uint32_t, std::string> f696_desc;   // obj → descriptor
+        static std::map<std::string, uint32_t> f696_local;  // descriptor → obj
+        static uint64_t f696_said = 0;
+        auto f696_emit = [&](const char* what, uint32_t oid,
+                             const std::string& desc) {
+            if (f696_said++ < 14)
+                std::cerr << "[F696-BINDER] " << what << " o" << oid
+                          << " desc=" << desc << std::endl;
+        };
+        const uint32_t f696_self =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id
+                : 0;
+        static uint64_t f696_seen = 0;
+        if (f696_seen++ < 8)
+            std::cerr << "[F696-ARM-SEEN] class=" << class_name
+                      << " method=" << method << " argc=" << args.size()
+                      << " self=o" << f696_self << std::endl;
+        if (method == "attachInterface" && args.size() >= 2) {
+            // AOSP Binder.attachInterface(IInterface owner, String
+            // descriptor): argc=3 = receiver + owner + descriptor — the
+            // string is the LAST arg (the first run read args[1], the owner
+            // object, and stored an empty descriptor).
+            const DalvikValue* descv = nullptr;
+            if (args.size() >= 3 && args[2].type == DalvikType::STRING_REF)
+                descv = &args[2];
+            else if (args[1].type == DalvikType::STRING_REF)
+                descv = &args[1];
+            std::string desc = descv ? std::string(descv->string_val.c_str())
+                                     : std::string();
+            f696_desc[f696_self] = desc;
+            if (!desc.empty()) f696_local[desc] = f696_self;
+            f696_emit("attach", f696_self, desc);
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "queryLocalInterface") {
+            std::string desc =
+                (args.size() >= 2 && args[1].type == DalvikType::STRING_REF)
+                    ? std::string(args[1].string_val.c_str())
+                    : std::string();
+            if (desc.empty()) {
+                auto dit = f696_desc.find(f696_self);
+                if (dit != f696_desc.end()) desc = dit->second;
+            }
+            auto it = f696_local.find(desc);
+            if (!desc.empty() && it != f696_local.end() &&
+                it->second != 0) {
+                f696_emit("query-local-hit", it->second, desc);
+                result = DalvikValue::make_object(
+                    it->second, "Landroid/os/IBinder;");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            f696_emit("query-local-miss", f696_self, desc);
+            result = DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getInterfaceDescriptor") {
+            auto dit = f696_desc.find(f696_self);
+            if (dit != f696_desc.end() && !dit->second.empty()) {
+                result = DalvikValue::make_string(
+                    dit->second, 0);
+            } else {
+                result = DalvikValue::make_null();
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "isBinderAlive" || method == "pingBinder") {
+            result = DalvikValue::make_bool(true);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "linkToDeath") {
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "unlinkToDeath") {
+            result = DalvikValue::make_bool(true);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
     if ((method == "registerReceiver" || method == "unregisterReceiver" ||
          method == "removeStickyBroadcast" ||
          method == "replaceStickyBroadcast" ||
