@@ -12626,7 +12626,24 @@ bool DalvikExecutionEngine::try_recursive_invoke(
             // bytecode now.
             const bool f566_compute_desc =
                 method_descriptor.find("BiFunction") != std::string::npos;
-            should_bypass =
+            // F-NEW-807/808 (platform mint redirect): newKeySet AND the
+            // 0-arg keySet() mint their synthetic views through the bridge's
+            // F-NEW-806/806b KeySetView handlers — the real dex bodies build
+            // an unusable KeySetView receiver, and DroidTop's row gate
+            // (chm.keySet().contains(pid), Lb/b;.a pc=41) then died on the
+            // F447 null-receiver NPE, killing MainActivity.onCreate before
+            // the adapter-fill wiring (tw_dt801.log line 2181, twice).
+            // ROOT-CAUSE HONESTY: F-NEW-807 (WAVE-2f) was patched ONLY into
+            // the dormant try_recursive_invoke copy (dalvik_engine_invoke.cpp)
+            // — this ACTIVE dispatcher never had it, which is why the 807
+            // commit did not change the run. Law duplicated in both copies
+            // now; the [F-NEW-806] bridge receipt proves the served layer.
+            const bool f807_platform_mint =
+                declaring_class == "Ljava/util/concurrent/ConcurrentHashMap;" &&
+                (method_name == "newKeySet" ||
+                 (method_name == "keySet" &&
+                  method_descriptor.rfind("()", 0) == 0));
+            should_bypass = f807_platform_mint ||
                 (declaring_class == "Lj$/util/concurrent/ConcurrentHashMap;" &&
                  f566_compute_desc &&
                  (method_name == ".e" || method_name == "e" ||
@@ -37003,7 +37020,27 @@ framework_enum_constants(const std::string& class_desc) {
 // arm could never fire. Table = AOSP MotionEvent.java values.
 static int framework_static_int(const std::string& class_desc,
                                 const std::string& field_name) {
+    {
+        static thread_local uint64_t f817_probe = 0;
+        if (f817_probe++ < 40)
+            std::cerr << "[F817-SGET] probe class=" << class_desc
+                      << " field=" << field_name << std::endl;
+    }
     static const miniandroid::dalvik::KvInt kStaticInts[] = {
+    // F-NEW-817 (ENG-002): android.system.OsConstants sysconf name block.
+    // DroidTop's sampler reads pagesize + clk_tck through
+    // Os.sysconf(OsConstants._SC_PAGESIZE/_SC_CLK_TCK): without a
+    // synthesis law both sgets missed → sysconf answered 0 →
+    // mem = rss*0 = "0K" rows and cpu% = Δticks/(elapsed*0) = inf →
+    // "inf?" chips. The engine owns BOTH the constant identity (here)
+    // and the sysconf value mapping (app-runtime bridge) so the pair is
+    // internally consistent; the numbers mirror bionic's sysconf name
+    // block (bionic unistd.h: _SC_PAGESIZE=0x27=39, _SC_CLK_TCK=0x28=40,
+    // _SC_NPROCESSORS_CONF=0x60=96, _SC_NPROCESSORS_ONLN=0x61=97).
+    {"Landroid/system/OsConstants;._SC_PAGESIZE", 39},
+    {"Landroid/system/OsConstants;._SC_CLK_TCK", 40},
+    {"Landroid/system/OsConstants;._SC_NPROCESSORS_CONF", 96},
+    {"Landroid/system/OsConstants;._SC_NPROCESSORS_ONLN", 97},
     {"Landroid/view/MotionEvent;.ACTION_DOWN", 0},
     {"Landroid/view/MotionEvent;.ACTION_UP", 1},
     {"Landroid/view/MotionEvent;.ACTION_MOVE", 2},
@@ -83765,6 +83802,16 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                            DalvikValue::make_bool(true));
                 }
                 std::cerr << "[F-NEW-804-APPINFO] synthetic " << want_pkg
+                          << " oid=" << result.object_id
+                          << " pkg_back="
+                          << [&]() -> std::string {
+                                 auto pb = heap_.get_object_field(
+                                     result.object_id, "packageName");
+                                 return (pb.has_value() &&
+                                         pb->type == DalvikType::STRING_REF)
+                                            ? pb->string_val
+                                            : std::string("<unset>");
+                             }()
                           << std::endl;
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
@@ -97744,6 +97791,12 @@ measure_cm_done:;
                 arg.string_val = args[i].class_desc;
             }
             ctx.args.push_back(arg);
+        }
+        {
+            static thread_local uint64_t f817_probe = 0;
+            if (f817_probe++ < 40)
+                std::cerr << "[F817-GATE] try-shadow class=" << ctx.class_name
+                          << " method=" << ctx.method << std::endl;
         }
         auto cr = shadow_registry_->dispatch(ctx);
         if (cr.handled) {

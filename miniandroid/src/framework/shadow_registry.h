@@ -227,16 +227,16 @@ public:
     }
     // CYCLE-E: generic object field reads for shadows (RectF geometry,
     // synthesized framework enum ordinals).
-    virtual bool get_object_float_field(uint32_t object_id,
-                                        const std::string& field_name,
-                                        float& out) {
+    virtual bool get_object_float_field([[maybe_unused]] uint32_t object_id,
+                                        [[maybe_unused]] const std::string& field_name,
+                                        [[maybe_unused]] float& out) {
         return false;  // default: adapters without field access
-    }
-    virtual bool get_object_int_field(uint32_t object_id,
-                                      const std::string& field_name,
-                                      int32_t& out) {
+    }  // T9-M11: base no-op, structural params
+    virtual bool get_object_int_field([[maybe_unused]] uint32_t object_id,
+                                      [[maybe_unused]] const std::string& field_name,
+                                      [[maybe_unused]] int32_t& out) {
         return false;
-    }
+    }  // T9-M11: base no-op, params structural (subclass overrides use them)
     // M3 F-ROOM-CHAIN: String[] element access for shadows
     // (SQLiteDatabase.rawQueryWithFactory selectionArgs reads,
     //  Cursor.getColumnNames materialization).

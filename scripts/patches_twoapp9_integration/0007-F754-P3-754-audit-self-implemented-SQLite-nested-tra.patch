@@ -1,0 +1,113 @@
+From ac5b1183e28e759dea3290c7281c0b1f5106e9d1 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Fri, 4 Dec 2026 05:45:57 +0000
+Subject: [PATCH 7/7] =?UTF-8?q?F754-P3=20(#754=20audit,=20self-implemented?=
+ =?UTF-8?q?)=20=E2=80=94=20SQLite=20nested-transaction=20AOSP=20SQLiteSess?=
+ =?UTF-8?q?ion=20law:=20the=20shadow=20re-issued=20a=20bare=20BEGIN;=20on?=
+ =?UTF-8?q?=20every=20beginTransaction=20(nested=20begin=20failed=20inside?=
+ =?UTF-8?q?=20SQLite,=20the=20error=20was=20swallowed,=20and=20the=20OUTER?=
+ =?UTF-8?q?=20transaction=20was=20left=20broken)=20and=20endTransaction=20?=
+ =?UTF-8?q?COMMIT/ROLLBACKed=20unconditionally=20(an=20inner=20end=20kille?=
+ =?UTF-8?q?d=20the=20outer=20transaction).=20New=20depth=20law:=20tx=5Fdep?=
+ =?UTF-8?q?th=20on=20DbState;=20nested=20begin=20JOINS=20the=20outer=20(no?=
+ =?UTF-8?q?=20re-BEGIN,=20depth++);=20end=20decrements=20and=20only=20the?=
+ =?UTF-8?q?=20OUTERMOST=20end=20commits/rolls=20back=20(resetting=20state?=
+ =?UTF-8?q?=20at=20depth=200);=20unbalanced=20end=20=3D=20loud-stderr=20no?=
+ =?UTF-8?q?-op=20(AOSP=20IllegalStateException,=20no=20exception=20channel?=
+ =?UTF-8?q?);=20inTransaction=20answers=20depth>0=20(autocommit=20probe=20?=
+ =?UTF-8?q?kept=20as=20physical=20cross-check).=20Engine=20rebuild=20rc=3D?=
+ =?UTF-8?q?0;=20DT=20wall=20b7d73a91x14=20byte-stable.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ miniandroid/src/storage/sqlite_shadow.cpp | 47 +++++++++++++++++------
+ miniandroid/src/storage/sqlite_shadow.h   |  1 +
+ 2 files changed, 37 insertions(+), 11 deletions(-)
+
+diff --git a/miniandroid/src/storage/sqlite_shadow.cpp b/miniandroid/src/storage/sqlite_shadow.cpp
+index 6fde72a2d..ed5ace9a4 100644
+--- a/miniandroid/src/storage/sqlite_shadow.cpp
++++ b/miniandroid/src/storage/sqlite_shadow.cpp
+@@ -605,11 +605,20 @@ framework::CallResult DatabaseShadow::db_dispatch(const framework::CallContext&
+         m == "beginTransactionWithListenerReadOnly" ||
+         m == "beginTransactionReadOnly") {
+         if (!raw) return framework::CallResult::not_handled();
+-        char* err = nullptr;
+-        sqlite3_exec(raw, "BEGIN;", nullptr, nullptr, &err);
+-        if (err) sqlite3_free(err);
++        // F754-P3 (#754 audit): AOSP SQLiteSession nesting law — a nested
++        // beginTransaction on the same session JOINS the outer transaction
++        // (depth counter); the previous code re-issued a bare BEGIN; which
++        // fails inside SQLite ("within a transaction"), the error was
++        // swallowed, and the OUTER transaction was left broken for the
++        // commit path. Only the outermost begin issues BEGIN.
++        if (st->tx_depth == 0) {
++            char* err = nullptr;
++            sqlite3_exec(raw, "BEGIN;", nullptr, nullptr, &err);
++            if (err) sqlite3_free(err);
++            st->tx_successful = false;
++        }
++        st->tx_depth += 1;
+         st->in_transaction = true;
+-        st->tx_successful = false;
+         return framework::CallResult::handled_void();
+     }
+     if (m == "setTransactionSuccessful") {
+@@ -618,17 +627,33 @@ framework::CallResult DatabaseShadow::db_dispatch(const framework::CallContext&
+     }
+     if (m == "endTransaction") {
+         if (!raw) return framework::CallResult::not_handled();
+-        char* err = nullptr;
+-        sqlite3_exec(raw, st->tx_successful ? "COMMIT;" : "ROLLBACK;", nullptr,
+-                     nullptr, &err);
+-        if (err) sqlite3_free(err);
+-        st->in_transaction = false;
+-        st->tx_successful = false;
++        // F754-P3: AOSP law — only the OUTERMOST endTransaction commits or
++        // rolls back; inner ends decrement the nesting depth. An unbalanced
++        // end (depth 0) is an AOSP IllegalStateException; the CallResult
++        // channel has no exception kind, so it is loud on stderr and a
++        // no-op (same convention as the failure diag above).
++        if (st->tx_depth == 0) {
++            std::cerr << "[F754-P3] endTransaction with no active transaction"
++                      << " (AOSP: IllegalStateException) — no-op" << std::endl;
++            return framework::CallResult::handled_void();
++        }
++        st->tx_depth -= 1;
++        if (st->tx_depth == 0) {
++            char* err = nullptr;
++            sqlite3_exec(raw, st->tx_successful ? "COMMIT;" : "ROLLBACK;",
++                         nullptr, nullptr, &err);
++            if (err) sqlite3_free(err);
++            st->in_transaction = false;
++            st->tx_successful = false;
++        }
+         return framework::CallResult::handled_void();
+     }
+     if (m == "inTransaction") {
++        // F754-P3: depth-aware (AOSP SQLiteSession.isTransactionActive);
++        // the autocommit probe stays as the physical cross-check.
+         return framework::CallResult::handled_bool(
+-            raw ? sqlite3_get_autocommit(raw) == 0 : false);
++            st ? st->tx_depth > 0
++               : (raw ? sqlite3_get_autocommit(raw) == 0 : false));
+     }
+     if (m == "isOpen") {
+         return framework::CallResult::handled_bool(raw != nullptr);
+diff --git a/miniandroid/src/storage/sqlite_shadow.h b/miniandroid/src/storage/sqlite_shadow.h
+index e0e0ade64..7e095b320 100644
+--- a/miniandroid/src/storage/sqlite_shadow.h
++++ b/miniandroid/src/storage/sqlite_shadow.h
+@@ -133,6 +133,7 @@ private:
+         sqlite3* db = nullptr;
+         std::string path;          // ":memory:" or sandbox file path
+         bool in_transaction = false;
++        int tx_depth = 0;  // F754-P3: AOSP SQLiteSession nesting depth
+         bool tx_successful = false;
+         bool wal_enabled = false;
+     };
+-- 
+2.47.3
+

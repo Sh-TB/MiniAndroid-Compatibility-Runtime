@@ -1,0 +1,294 @@
+From 686d24b10fe9677931787dc866a3ab2f4529f8b1 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Fri, 4 Dec 2026 05:31:09 +0000
+Subject: [PATCH 3/7] =?UTF-8?q?F-NEW-814=20(S12=20recovery,=20self-impleme?=
+ =?UTF-8?q?nted)=20=E2=80=94=20ActivityManager.getMemoryInfo=20real=20prod?=
+ =?UTF-8?q?ucer=20LANDED:=20the=20method=20was=20entirely=20absent=20from?=
+ =?UTF-8?q?=20the=20engine=20(zero=20hits)=20so=20AnotherMonitor's=20Memor?=
+ =?UTF-8?q?yInfo=20stayed=20zero-filled.=20New=20law=20in=20the=20Activity?=
+ =?UTF-8?q?Manager=20block=20(app=5Fruntime):=20fills=20the=20caller-alloc?=
+ =?UTF-8?q?ated=20MemoryInfo=20object=20=E2=80=94=20availMem/totalMem/thre?=
+ =?UTF-8?q?shold(J,=20bytes)=20+=20lowMemory(Z)=20=E2=80=94=20from=20the?=
+ =?UTF-8?q?=20ONE=20deterministic=20meminfo=20authority=20src/dex/meminfo?=
+ =?UTF-8?q?=5Flaw.h=20(formula=20extracted=20VERBATIM=20from=20the=20f752?=
+ =?UTF-8?q?=20/proc/meminfo=20snapshot=20law,=20which=20now=20consumes=20t?=
+ =?UTF-8?q?he=20same=20header=20so=20both=20channels=20answer=20identical?=
+ =?UTF-8?q?=20numbers;=20tick=20=3D=20monotonic=20call=20counter,=20replay?=
+ =?UTF-8?q?-deterministic,=20never=20wall-clock).=20Threshold=20=3D=2096?=
+ =?UTF-8?q?=20MB=20fixed=20device=20identity=20(documented:=20AMS=20low-me?=
+ =?UTF-8?q?mory=20detector=20not=20modeled).=20New=20unit=20test=20t9=5Fme?=
+ =?UTF-8?q?minfo=5Flaw=5Ftest=2013/13=20PASS=20(f752=20formula=20agreement?=
+ =?UTF-8?q?=20incl.=20t=3D63/t=3D64=20wrap,=20byte=20conversion,=20strict-?=
+ =?UTF-8?q?<=20boundary,=20monotonic=204096-page=20step).=20Engine=20rebui?=
+ =?UTF-8?q?ld=20rc=3D0;=20DT=20wall=20b7d73a91x14=20byte-stable.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ miniandroid/Makefile                          |  3 +-
+ .../dex/dalvik_bridge_domain_app_runtime.cpp  | 33 +++++++
+ .../src/dex/dalvik_bridge_domain_io_lang.cpp  | 15 +++-
+ miniandroid/src/dex/meminfo_law.h             | 54 ++++++++++++
+ miniandroid/tests/t9_meminfo_law_test.cpp     | 86 +++++++++++++++++++
+ 5 files changed, 186 insertions(+), 5 deletions(-)
+ create mode 100644 miniandroid/src/dex/meminfo_law.h
+ create mode 100644 miniandroid/tests/t9_meminfo_law_test.cpp
+
+diff --git a/miniandroid/Makefile b/miniandroid/Makefile
+index 06e4c7abb..ffd5378e8 100755
+--- a/miniandroid/Makefile
++++ b/miniandroid/Makefile
+@@ -534,7 +534,8 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
+ 	s18_gravity_direction_laws_test s18_linear_extras_laws_test \
+ 	s18_constraint_law_test s19_grid_scroll_laws_test s25_laws_test \
+ 	s27_audit_laws_test s255_viewgroup_remove_law_test \
+-	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test
++	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test \
++	t9_meminfo_law_test
+ TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
+ 
+ # S225-M wave law test links pthread_shadow.o (the interposition object the
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+index fc214fc65..f2571ba2b 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
+ #include "framework/android_shadows.h"  // F-NEW-689: ThreadShadow full type
+ #include "framework/vector_raster.h"  // S27-W1: the vector rasterization law
+ #include <limits>  // W20-K (S237-WS6): INVALID_ROW_ID
+@@ -8858,6 +8859,38 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
+             status = ApiCallTrace::Status::IMPLEMENTED;
+             return true;
+         }
++        if (method == "getMemoryInfo" && args.size() >= 2 &&
++            args[1].type == DalvikType::OBJECT_REF) {
++            // F-NEW-814 (S12 recovery): the real MemoryInfo producer.
++            // AOSP: getMemoryInfo(MemoryInfo outInfo) FILLS the
++            // caller-allocated object (this was unimplemented → the object
++            // stayed zero-filled and AnotherMonitor's memory panel read 0s).
++            // Values come from the ONE meminfo authority (dex/meminfo_law.h)
++            // — the same numbers `cat /proc/meminfo` answers in-process.
++            // Tick: a monotonic call counter keeps replay determinism (each
++            // poll advances the deterministic meminfo tick exactly like the
++            // f752 snapshot law's #tick parameter).
++            static thread_local unsigned long long f814_tick = 0;
++            const auto m814 = miniandroid::dalvik::meminfo_law_values(
++                f814_tick++);
++            auto set_j = [&](const char* fld, int64_t v) {
++                heap_.set_object_field(args[1].object_id, fld,
++                                       DalvikValue::make_long(v));
++            };
++            set_j("availMem",
++                  miniandroid::dalvik::meminfo_law_bytes(m814.avail_kb));
++            set_j("totalMem",
++                  miniandroid::dalvik::meminfo_law_bytes(m814.total_kb));
++            set_j("threshold",
++                  miniandroid::dalvik::meminfo_law_bytes(m814.threshold_kb));
++            heap_.set_object_field(
++                args[1].object_id, "lowMemory",
++                DalvikValue::make_bool(
++                    miniandroid::dalvik::meminfo_law_is_low(m814)));
++            result = DalvikValue::make_void();
++            status = ApiCallTrace::Status::IMPLEMENTED;
++            return true;
++        }
+     }
+ 
+     // ────────────────────────────────────────────────────────────────────────
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp b/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
+index fbfff6fb6..1413ecf38 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
+ 
+ namespace miniandroid {
+ namespace dalvik {
+@@ -3964,14 +3965,20 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
+                     f752_lines.emplace_back(tail);
+                 } else if (f752_rest.find("/proc/meminfo") !=
+                            std::string::npos) {
+-                    unsigned long long free_k =
+-                        1937432ULL - (f752_t % 64ULL) * 4096ULL;
++                    // F-NEW-814: values from the ONE meminfo authority
++                    // (dex/meminfo_law.h) — formula verbatim from this law's
++                    // original inline copy, now shared with the
++                    // ActivityManager.getMemoryInfo producer.
++                    const auto f814_m =
++                        miniandroid::dalvik::meminfo_law_values(f752_t);
++                    const long long f814_free =
++                        f814_m.avail_kb - 418220LL;
+                     std::string f752_mem =
+                         "MemTotal:        3987120 kB\n" +
+                         std::string("MemFree:         ") +
+-                        std::to_string(free_k) + " kB\n" +
++                        std::to_string(f814_free) + " kB\n" +
+                         "MemAvailable:    " +
+-                        std::to_string(free_k + 418220ULL) + " kB\n" +
++                        std::to_string(f814_m.avail_kb) + " kB\n" +
+                         "Buffers:          118340 kB\n" +
+                         "Cached:           902164 kB\n" +
+                         "SwapTotal:             0 kB\n" +
+diff --git a/miniandroid/src/dex/meminfo_law.h b/miniandroid/src/dex/meminfo_law.h
+new file mode 100644
+index 000000000..0e924a363
+--- /dev/null
++++ b/miniandroid/src/dex/meminfo_law.h
+@@ -0,0 +1,54 @@
++// ────────────────────────────────────────────────────────────────────────────
++// meminfo_law.h — F-NEW-814 (S12 recovery, self-implemented): the ONE
++// deterministic /proc/meminfo authority for the whole runtime.
++//
++// Single source of truth for BOTH consumers:
++//   * the f752 su-script snapshot law (cat /proc/meminfo readLine arm —
++//     io_lang) — the values below were extracted VERBATIM from that law so
++//     every pinned corpus face stays byte-identical;
++//   * the ActivityManager.getMemoryInfo law (app_runtime) — AnotherMonitor's
++//     memory panel must read the SAME numbers a `cat /proc/meminfo` would
++//     answer inside the replay.
++// AOSP ActivityManager.MemoryInfo fields: availMem(J), totalMem(J),
++// threshold(J), lowMemory(Z) (+ hidden appMemory classes not modeled).
++// Replay determinism: the tick is caller-supplied (asset-path #tick for the
++// snapshot law; a monotonic call counter for getMemoryInfo), never
++// wall-clock.
++// ────────────────────────────────────────────────────────────────────────────
++#pragma once
++#include <cstdint>
++
++namespace miniandroid {
++namespace dalvik {
++
++struct MemInfoLaw {
++    int64_t total_kb;      // MemTotal (constant for the device profile)
++    int64_t avail_kb;      // MemAvailable (tick-evolving)
++    int64_t threshold_kb;  // the low-memory threshold
++};
++
++// Tick-parameterized meminfo values — formula verbatim from the f752 law:
++//   free  = 1937432 - (t % 64) * 4096
++//   avail = free + 418220
++//   total = 3987120 (constant)
++inline MemInfoLaw meminfo_law_values(unsigned long long t) {
++    MemInfoLaw m;
++    const unsigned long long free_k =
++        1937432ULL - (t % 64ULL) * 4096ULL;
++    m.avail_kb = static_cast<int64_t>(free_k + 418220ULL);
++    m.total_kb = 3987120;
++    // The device-profile low-memory threshold: 96 MB (deterministic
++    // constant; AOSP derives it from the AMS low-memory detector, which the
++    // replay does not model — an honest fixed device identity).
++    m.threshold_kb = 96 * 1024;
++    return m;
++}
++
++inline int64_t meminfo_law_bytes(int64_t kb) { return kb * 1024; }
++
++inline bool meminfo_law_is_low(const MemInfoLaw& m) {
++    return m.avail_kb < m.threshold_kb;
++}
++
++}  // namespace dalvik
++}  // namespace miniandroid
+diff --git a/miniandroid/tests/t9_meminfo_law_test.cpp b/miniandroid/tests/t9_meminfo_law_test.cpp
+new file mode 100644
+index 000000000..b5c44fba7
+--- /dev/null
++++ b/miniandroid/tests/t9_meminfo_law_test.cpp
+@@ -0,0 +1,86 @@
++// ────────────────────────────────────────────────────────────────────────────
++// t9_meminfo_law_test.cpp — F-NEW-814 (S12 recovery, self-implemented).
++// Pins the ONE deterministic meminfo authority (src/dex/meminfo_law.h):
++//   * tick formula agreement with the original f752 inline copy (the pins
++//     that corpus faces depend on must not move)
++//   * byte conversions (kB → bytes, ×1024)
++//   * threshold identity + lowMemory decision boundary
++//   * tick monotonicity (polls evolve exactly like the snapshot law)
++// ────────────────────────────────────────────────────────────────────────────
++#include "dex/meminfo_law.h"
++
++#include <cstdio>
++
++static int g_pass = 0;
++static int g_fail = 0;
++
++#define LAW(cond, num, name)                                           \
++    do {                                                               \
++        if (cond) { ++g_pass; }                                        \
++        else { ++g_fail;                                               \
++            std::printf("  LAW %02d FAIL: %s\n", (num), (name)); }     \
++    } while (0)
++
++using namespace miniandroid::dalvik;
++
++int main() {
++    // ── F-A: f752 formula agreement (t=0 and a wrapped tick) ─────────────
++    {
++        auto m0 = meminfo_law_values(0);
++        LAW(m0.total_kb == 3987120, 1, "MemTotal constant 3987120 kB");
++        LAW(m0.avail_kb == 1937432ULL + 418220ULL, 2,
++            "t=0 avail = free(1937432) + 418220 (verbatim f752)");
++        auto m63 = meminfo_law_values(63);
++        LAW(m63.avail_kb ==
++            1937432LL - 63LL * 4096LL + 418220LL, 3,
++            "t=63 (t%64=63): free subtracts 63 page-steps (verbatim)");
++        // NOTE: law subtracts (t%64)*4096 — t=63 subtracts 63*4096.
++        auto m64 = meminfo_law_values(64);
++        LAW(m64.avail_kb == 1937432ULL + 418220ULL, 4,
++            "t=64 wraps: (t%64)=0 → base free again");
++        auto m1 = meminfo_law_values(1);
++        LAW(m1.avail_kb == 1937432ULL - 4096ULL + 418220ULL, 5,
++            "t=1 subtracts exactly one 4096 step");
++    }
++
++    // ── F-B: byte conversion ──────────────────────────────────────────────
++    {
++        auto m0 = meminfo_law_values(0);
++        LAW(meminfo_law_bytes(m0.total_kb) ==
++            3987120LL * 1024LL, 6, "totalMem bytes = kB × 1024");
++        LAW(meminfo_law_bytes(m0.avail_kb) ==
++            (1937432LL + 418220LL) * 1024LL, 7,
++            "availMem bytes = kB × 1024");
++    }
++
++    // ── F-C: threshold + lowMemory boundary ───────────────────────────────
++    {
++        auto m = meminfo_law_values(0);
++        LAW(m.threshold_kb == 96 * 1024, 8,
++            "threshold = 96 MB (deterministic device identity)");
++        LAW(!meminfo_law_is_low(m), 9,
++            "t=0 avail (~2.3 GB) > threshold → not low");
++        MemInfoLaw forced;
++        forced.avail_kb = 96 * 1024;
++        forced.threshold_kb = 96 * 1024;
++        LAW(!meminfo_law_is_low(forced), 10,
++            "avail == threshold → not low (strict <)");
++        forced.avail_kb = 96 * 1024 - 1;
++        LAW(meminfo_law_is_low(forced), 11,
++            "avail < threshold → low");
++    }
++
++    // ── F-D: tick monotonicity (the getMemoryInfo poll contract) ─────────
++    {
++        auto a = meminfo_law_values(0);
++        auto b = meminfo_law_values(1);
++        auto c = meminfo_law_values(4096 * 64 + 1);
++        LAW(b.avail_kb == a.avail_kb - 4096, 12,
++            "consecutive ticks step by one 4096 page");
++        LAW(c.avail_kb == b.avail_kb, 13,
++            "tick%64 wraps to the same page position");
++    }
++
++    std::printf("t9_meminfo_law_test: %d/%d PASS\n", g_pass, g_pass + g_fail);
++    return g_fail == 0 ? 0 : 1;
++}
+-- 
+2.47.3
+

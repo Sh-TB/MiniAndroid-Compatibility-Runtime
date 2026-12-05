@@ -139,6 +139,11 @@ private:
 //   MINIANDROID_DENSITY  (dpi int)                              default 480 (xxhdpi)
 const ResTableConfig& device_config();
 
+// T9-M03 (#752): override the screen size the runtime requests (px).
+// Called by the --width/--height CLI flags; also honors env
+// MINIANDROID_SCREEN="WxH". Idempotent; safe pre/post first device_config().
+void override_device_screen(int32_t w, int32_t h);
+
 } // namespace resources
 } // namespace miniandroid
 

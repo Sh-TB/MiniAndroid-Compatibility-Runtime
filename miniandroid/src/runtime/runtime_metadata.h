@@ -350,15 +350,15 @@ struct StaticFieldEntry {
     // === Constructor ===
     StaticFieldEntry()
         : field_idx(0), access_flags(0), declaring_class_idx(0),
-          initialized(false), is_wide(false), is_object_ref(false),
-          value(nullptr) {}
+          value(nullptr), initialized(false), is_wide(false),
+          is_object_ref(false) {}  // T9-M11: declaration order
     
     StaticFieldEntry(uint32_t idx, const std::string& n, const std::string& type,
                      uint32_t flags, uint32_t decl_idx)
         : field_idx(idx), name(n), type_descriptor(type),
           access_flags(flags), declaring_class_idx(decl_idx),
-          initialized(false), is_wide(false), is_object_ref(false),
-          value(nullptr)
+          value(nullptr), initialized(false), is_wide(false),
+          is_object_ref(false)  // T9-M11: declaration order
     {
         infer_type_properties();
     }

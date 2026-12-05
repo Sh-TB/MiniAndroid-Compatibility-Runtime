@@ -1158,9 +1158,7 @@ public:
         // readable_class derivation, same census/trace/log rows).
         const uint32_t oid = next_id_++;
         const uint64_t seq = alloc_sequence_++;
-        HeapObject& obj =
-            objects_.try_emplace(oid, oid, class_desc, seq, pc, frame_id)
-                .first->second;
+        objects_.try_emplace(oid, oid, class_desc, seq, pc, frame_id);
         // F-NEW-542: env-gated live allocation histogram (see the member
         // comment). One cached-branch load per allocation when unset.
         if (heap_census_enabled()) note_alloc_class(class_desc);

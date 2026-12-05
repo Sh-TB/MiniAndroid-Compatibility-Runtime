@@ -605,11 +605,20 @@ framework::CallResult DatabaseShadow::db_dispatch(const framework::CallContext& 
         m == "beginTransactionWithListenerReadOnly" ||
         m == "beginTransactionReadOnly") {
         if (!raw) return framework::CallResult::not_handled();
-        char* err = nullptr;
-        sqlite3_exec(raw, "BEGIN;", nullptr, nullptr, &err);
-        if (err) sqlite3_free(err);
+        // F754-P3 (#754 audit): AOSP SQLiteSession nesting law — a nested
+        // beginTransaction on the same session JOINS the outer transaction
+        // (depth counter); the previous code re-issued a bare BEGIN; which
+        // fails inside SQLite ("within a transaction"), the error was
+        // swallowed, and the OUTER transaction was left broken for the
+        // commit path. Only the outermost begin issues BEGIN.
+        if (st->tx_depth == 0) {
+            char* err = nullptr;
+            sqlite3_exec(raw, "BEGIN;", nullptr, nullptr, &err);
+            if (err) sqlite3_free(err);
+            st->tx_successful = false;
+        }
+        st->tx_depth += 1;
         st->in_transaction = true;
-        st->tx_successful = false;
         return framework::CallResult::handled_void();
     }
     if (m == "setTransactionSuccessful") {
@@ -618,17 +627,33 @@ framework::CallResult DatabaseShadow::db_dispatch(const framework::CallContext& 
     }
     if (m == "endTransaction") {
         if (!raw) return framework::CallResult::not_handled();
-        char* err = nullptr;
-        sqlite3_exec(raw, st->tx_successful ? "COMMIT;" : "ROLLBACK;", nullptr,
-                     nullptr, &err);
-        if (err) sqlite3_free(err);
-        st->in_transaction = false;
-        st->tx_successful = false;
+        // F754-P3: AOSP law — only the OUTERMOST endTransaction commits or
+        // rolls back; inner ends decrement the nesting depth. An unbalanced
+        // end (depth 0) is an AOSP IllegalStateException; the CallResult
+        // channel has no exception kind, so it is loud on stderr and a
+        // no-op (same convention as the failure diag above).
+        if (st->tx_depth == 0) {
+            std::cerr << "[F754-P3] endTransaction with no active transaction"
+                      << " (AOSP: IllegalStateException) — no-op" << std::endl;
+            return framework::CallResult::handled_void();
+        }
+        st->tx_depth -= 1;
+        if (st->tx_depth == 0) {
+            char* err = nullptr;
+            sqlite3_exec(raw, st->tx_successful ? "COMMIT;" : "ROLLBACK;",
+                         nullptr, nullptr, &err);
+            if (err) sqlite3_free(err);
+            st->in_transaction = false;
+            st->tx_successful = false;
+        }
         return framework::CallResult::handled_void();
     }
     if (m == "inTransaction") {
+        // F754-P3: depth-aware (AOSP SQLiteSession.isTransactionActive);
+        // the autocommit probe stays as the physical cross-check.
         return framework::CallResult::handled_bool(
-            raw ? sqlite3_get_autocommit(raw) == 0 : false);
+            st ? st->tx_depth > 0
+               : (raw ? sqlite3_get_autocommit(raw) == 0 : false));
     }
     if (m == "isOpen") {
         return framework::CallResult::handled_bool(raw != nullptr);

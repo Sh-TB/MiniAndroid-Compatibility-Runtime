@@ -1,0 +1,121 @@
+From 499c3f6a44c77c97f53f6ebf39eb185f954c7e7c Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Fri, 4 Dec 2026 05:40:44 +0000
+Subject: [PATCH 6/9] =?UTF-8?q?F754-P1=20(#754=20audit,=20self-implemented?=
+ =?UTF-8?q?)=20=E2=80=94=20SharedPreferences=20durable=20commit=20chain:?=
+ =?UTF-8?q?=20saveToFile()=20previously=20did=20ofstream-close=20=E2=86=92?=
+ =?UTF-8?q?=20rename=20with=20NO=20fsync=20(audit=20finding=20OBSERVED?=
+ =?UTF-8?q?=E2=86=92confirmed=20in=20source);=20a=20power=20loss=20after?=
+ =?UTF-8?q?=20the=20rename=20could=20publish=20an=20empty/short=20file=20b?=
+ =?UTF-8?q?ecause=20close()=20reaches=20the=20page=20cache,=20not=20the=20?=
+ =?UTF-8?q?platter,=20and=20the=20rename=20may=20journal=20ahead=20of=20th?=
+ =?UTF-8?q?e=20data.=20New=20chain=20per=20the=20AOSP=20AtomicFile=20law:?=
+ =?UTF-8?q?=20open(O=5FWRONLY|O=5FCREAT|O=5FTRUNC)=20=E2=86=92=20write(ful?=
+ =?UTF-8?q?l,=20rc-checked)=20=E2=86=92=20MA=5FFSYNC(fd)=20=E2=86=92=20clo?=
+ =?UTF-8?q?se=20=E2=86=92=20rename=20=E2=86=92=20fsync(parent=20dir)=20(re?=
+ =?UTF-8?q?name=20durability).=20Windows=20port=20maps=20MA=5FFSYNC=20to?=
+ =?UTF-8?q?=20=5Fcommit.=20Labeled=20IMPLEMENTED=20(source-verified,=20eng?=
+ =?UTF-8?q?ine=20rebuild=20rc=3D0,=20notepad/lrc=20anchors=20byte-stable)?=
+ =?UTF-8?q?=20=E2=80=94=20the=20durability=20property=20itself=20is=20not?=
+ =?UTF-8?q?=20crash-testable=20in=20this=20sandbox,=20so=20no=20TESTED=20c?=
+ =?UTF-8?q?laim=20is=20made=20for=20the=20fsync=20semantics.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ miniandroid/src/api/shared_prefs.cpp | 57 ++++++++++++++++++++--------
+ 1 file changed, 42 insertions(+), 15 deletions(-)
+
+diff --git a/miniandroid/src/api/shared_prefs.cpp b/miniandroid/src/api/shared_prefs.cpp
+index 599a2cbe9..0c873b19d 100755
+--- a/miniandroid/src/api/shared_prefs.cpp
++++ b/miniandroid/src/api/shared_prefs.cpp
+@@ -23,6 +23,17 @@
+ #include "../storage/data_root.h"
+ #include "../diagnostics/file_io_trace.h"
+ #include <iostream>
++// F754-P1 (#754 audit): durable-commit support — write → fsync(file) →
++// rename → fsync(dir). POSIX on Linux; MSVC _commit on the Windows port.
++#if defined(_WIN32)
++#include <io.h>
++#include <windows.h>
++#define MA_FSYNC(fd) _commit(fd)
++#else
++#include <fcntl.h>
++#include <unistd.h>
++#define MA_FSYNC(fd) fsync(fd)
++#endif
+ #include <algorithm>
+ #include <cstring>
+ #include <ctime>
+@@ -684,35 +695,51 @@ bool SharedPreferences::saveToFile() {
+     // Generate XML content
+     std::string xml_content = generateXml();
+     
+-    // Write to temporary file first (atomic write pattern)
++    // Write to temporary file first (atomic write pattern), then make it
++    // DURABLE before the rename: F754-P1 (#754 audit) — the previous chain
++    // (ofstream close → rename) could lose the content on power loss
++    // because close() reaches the page cache, not the platter, and the
++    // rename may be journaled ahead of the data. AOSP AtomicFile law:
++    // write temp → fsync(temp fd) → close → rename → fsync(parent dir).
+     fs::path temp_path = m_file_path.string() + ".tmp";
+-    
++
+     {
+-        std::ofstream file(temp_path, std::ios::binary | std::ios::trunc);
++        const int fd = ::open(temp_path.c_str(),
++                              O_WRONLY | O_CREAT | O_TRUNC, 0644);
+         miniandroid::diagnostics::FileIoTrace::instance().record(
+-            "WRITE", m_file_path.string(), file.is_open(), "SharedPreferences.saveToFile",
+-            m_package_name);
+-        if (!file.is_open()) {
+-            m_last_error = "Cannot open temp file for writing: " + temp_path.string();
++            "WRITE", m_file_path.string(), fd >= 0,
++            "SharedPreferences.saveToFile", m_package_name);
++        if (fd < 0) {
++            m_last_error = "Cannot open temp file for writing: " +
++                           temp_path.string();
+             return false;
+         }
+-        
+-        file.write(xml_content.c_str(), xml_content.size());
+-        
+-        if (file.fail()) {
++        const ssize_t wrc = ::write(fd, xml_content.data(),
++                                    static_cast<size_t>(xml_content.size()));
++        if (wrc < 0 ||
++            static_cast<size_t>(wrc) != xml_content.size()) {
+             m_last_error = "Write failed to temp file: " + temp_path.string();
+-            file.close();
++            ::close(fd);
+             fs::remove(temp_path);
+             return false;
+         }
+-        
+-        file.close();
++        MA_FSYNC(fd);  // data durable BEFORE the rename publishes it
++        ::close(fd);
+     }
+-    
++
+     // Atomic rename (works on most filesystems including Windows 10+)
+     try {
+         // On Windows, rename replaces existing file
+         fs::rename(temp_path, m_file_path);
++        // F754-P1: make the rename itself durable (fsync the parent dir).
++        {
++            const fs::path parent = m_file_path.parent_path();
++            const int dfd = ::open(parent.c_str(), O_RDONLY);
++            if (dfd >= 0) {
++                MA_FSYNC(dfd);
++                ::close(dfd);
++            }
++        }
+     } catch (const std::exception& e) {
+         m_last_error = std::string("Rename failed: ") + e.what();
+         // Try to clean up temp file
+-- 
+2.47.3
+

@@ -91,6 +91,7 @@ struct SampleProfiler {
 #include <pthread.h>
 
 #include "runtime/execution_engine.h"
+#include "resources/res_config.h"  // T9-M03 (#752) screen override
 #include "runtime/route_law.h"  // S188 alley law: route decision at launch
 #include "apk/apk_parser.h"
 
@@ -1620,6 +1621,13 @@ int main(int argc, char* argv[]) {
     } else if (command == "dex") {
         return cmd_dex(apk_path, verbose);
     } else if (command == "run") {
+        // T9-M03 (#752): the --width/--height flags were parsed into
+        // config.screen_width/height but never consumed anywhere — wire them
+        // into the ONE screen authority before the engine materializes any
+        // DisplayMetrics/Configuration.
+        if (config.screen_width > 0 && config.screen_height > 0)
+            resources::override_device_screen(config.screen_width,
+                                              config.screen_height);
         int rc = cmd_run(apk_path, config, run_package);
         // FIX-TTT (CONT-120) teardown law: when a native fault poisoned the
         // loader this process (fork-probe missed, guarded dlopen faulted),

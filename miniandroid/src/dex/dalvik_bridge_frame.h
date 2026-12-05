@@ -186,5 +186,27 @@ struct DalvikBridgeFrame {
     uint32_t method_idx_hint;
 };
 
+// ── Windows cross-build portability helpers (TWOAPP-8 P4) ──────────────
+// mingw struct tm has no tm_gmtoff; the virtualized device answers UTC
+// (+0000) — the same honest contract the F690 case-Z arm documents.
+// readlink has no Windows CRT equivalent (the /proc/self/exe anchor
+// degrades to the env-dir anchors, rc=-1). std::filesystem::path::
+// c_str() yields wchar_t* on Windows: dlopen sites must go through
+// .string() (narrow on both hosts). M_PI needs the _USE_MATH_DEFINES
+// equivalent guard under strict mingw <cmath>.
+#if defined(_WIN32)
+inline long ma_gmtoff(const struct tm&) { return 0; }
+inline long ma_readlink(const char*, char*, size_t) { return -1; }
+#else
+inline long ma_gmtoff(const struct tm& t) { return t.tm_gmtoff; }
+inline long ma_readlink(const char* p, char* b, size_t s) {
+    return ::readlink(p, b, s);
+}
+#endif
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+
 }  // namespace dalvik
 }  // namespace miniandroid

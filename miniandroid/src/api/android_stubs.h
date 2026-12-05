@@ -134,7 +134,8 @@ public:
     void set_package_name(const std::string& name) { package_name_ = name; }
     
     // Resource access
-    virtual int getResourceId(const std::string& name, const std::string& def_type) {
+    virtual int getResourceId(const std::string& name,
+                              [[maybe_unused]] const std::string& def_type) {
         trace("getResourceId", name);
         return resource_ids_.count(name) ? resource_ids_.at(name) : 0;
     }
@@ -337,7 +338,8 @@ public:
         // Default: do nothing
     }
     
-    virtual void measure(int width_spec, int height_spec) {
+    virtual void measure([[maybe_unused]] int width_spec,
+                         [[maybe_unused]] int height_spec) {
         trace("measure");
         // Default: use measured dimensions
     }

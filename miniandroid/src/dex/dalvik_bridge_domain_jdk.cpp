@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
 
 namespace miniandroid {
 namespace dalvik {
@@ -906,8 +907,29 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             }
             if (s24_list_family && method == "add") {
                 const int32_t n = s24_count();
-                if (args.size() >= 2 && args[1].type == DalvikType::INT32 &&
-                    args.size() >= 3 && args[2].type == DalvikType::OBJECT_REF) {
+                // F-NEW-815 (S12 recovery): the indexed-add form is decided
+                // by the pure classifier (list_indexed_add_law.h) — the old
+                // gate required OBJECT_REF for the item and REJECTED
+                // STRING_REF, so add(0, "text") fell to the 2-arg arm and
+                // stored the int index 0 as the element (String dropped).
+                // The item slot accepts OBJECT_REF (incl. null) AND
+                // STRING_REF; a DEX list never holds a raw primitive.
+                auto l815_kind = [](const DalvikValue& v) {
+                    if (v.type == DalvikType::INT32)
+                        return ListArgKind::INT32;
+                    if (v.type == DalvikType::OBJECT_REF)
+                        return ListArgKind::OBJECT_REF;
+                    if (v.type == DalvikType::STRING_REF)
+                        return ListArgKind::STRING_REF;
+                    return ListArgKind::OTHER;
+                };
+                ListArg l815_args[3] = {
+                    {l815_kind(args[0]), args[0].is_null},
+                    {l815_kind(args[1]), args[1].is_null},
+                    {l815_kind(args.size() > 2 ? args[2] : DalvikValue()),
+                     args.size() > 2 && args[2].is_null}};
+                if (args.size() >= 3 &&
+                    list_indexed_add_is_indexed_form(l815_args, 3)) {
                     // add(int index, E element) — append when index >= n,
                     // otherwise shift (rare; honest insert).
                     int32_t idx = args[1].int_val;
@@ -4231,15 +4253,61 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
         f806_ref.type = DalvikType::OBJECT_REF;
         f806_ref.object_id = f806_map;
         heap_.set_object_field(f806_view, "__chm_map__", f806_ref);
+        // F-NEW-808 receipt: prove the bridge layer actually serves this
+        // callsite (law-receipt convention — a law with 0 receipts at its
+        // claimed layer is dead code).
+        {
+            static thread_local uint64_t f806_ks = 0;
+            if (f806_ks < 200) { ++f806_ks;
+                std::cerr << "[F-NEW-806] CHM.keySet view=o" << f806_view
+                          << " map=o" << f806_map
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc_
+                          << std::endl; }
+        }
         result = DalvikValue::make_object(
             f806_view,
             "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;");
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── F-NEW-809 (2026-12-04): static ConcurrentHashMap.newKeySet() —
+    // AOSP mints a standalone set-backed view. The 807/808 bypasses only
+    // ROUTED the call into the bridge; nothing ANSWERED it (the 806 gate
+    // matches method=="keySet" only) → the interpreter stored <unset> via
+    // sput → Lb/b;.b stayed null forever → Lb/b;.a pc=41 (unit count)
+    // F447 NPE killed MainActivity.onCreate on every DroidTop run. This
+    // handler mints the view with its OWN fresh backing map so later
+    // contains/add answers are honest set semantics, and the [F-NEW-809]
+    // receipt proves the served layer.
+    if (class_name.find("ConcurrentHashMap") != std::string::npos &&
+        method == "newKeySet") {
+        uint32_t f809_map = heap_.allocate(
+            "Ljava/util/concurrent/ConcurrentHashMap;", pc_, 0);
+        uint32_t f809_view = heap_.allocate(
+            "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;", pc_, 0);
+        DalvikValue f809_ref;
+        f809_ref.type = DalvikType::OBJECT_REF;
+        f809_ref.object_id = f809_map;
+        heap_.set_object_field(f809_view, "__chm_map__", f809_ref);
+        {
+            static thread_local uint64_t f809_n = 0;
+            if (f809_n < 50) { ++f809_n;
+                std::cerr << "[F-NEW-809] CHM.newKeySet view=o" << f809_view
+                          << " fresh_map=o" << f809_map
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc_
+                          << std::endl; }
+        }
+        result = DalvikValue::make_object(
+            f809_view,
+            "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (class_name.find("KeySetView") != std::string::npos &&
         (method == "contains" || method == "isEmpty" ||
-         method == "size")) {
+         method == "size" || method == "add")) {
         uint32_t f806_view = (!args.empty() &&
                               args[0].type == DalvikType::OBJECT_REF)
                                  ? args[0].object_id : 0;
@@ -4266,11 +4334,139 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        // F-NEW-809b: add(E) on a KeySetView = map.put(key, PRESENT) (AOSP
+        // KeySetView.add delegates to map). Without this the set stayed a
+        // black hole even with the mint handler in place.
+        if (method == "add" && f806_map && args.size() > 1) {
+            std::string f809_key;
+            if (args[1].type == DalvikType::STRING_REF)
+                f809_key = args[1].string_val;
+            else if (args[1].type == DalvikType::INT32)
+                f809_key = std::to_string(args[1].int_val);
+            if (!f809_key.empty()) {
+                DalvikValue f809_present;
+                f809_present.type = DalvikType::INT32;
+                f809_present.int_val = 1;
+                heap_.set_object_field(f806_map, f809_key, f809_present);
+            }
+            result = DalvikValue::make_bool(true);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
         // size/isEmpty on a synthetic view — honest empty-set answer.
         result = method == "isEmpty" ? DalvikValue::make_bool(true)
                                      : DalvikValue::make_int(0);
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
+    }
+    // ── F-NEW-811 (2026-12-04): Comparator interface laws for marker
+    // comparators. Evidence chain: DroidTop MainActivity.n (sort-column
+    // comparator, androguard pc=2242) calls Comparator.reversed() — the
+    // Java-8 default method had NO law → null → Kotlin Intrinsics
+    // (Lj/d;.b) NPE killed the UI-update runnable chain
+    // (Lb/U0;.run → MainActivity.b → n) at the same point where the
+    // F-NEW-752i CASE_INSENSITIVE_ORDER marker is consumed. AOSP law:
+    // reversed() returns a comparator that inverts the delegate — never
+    // null. The marker keeps the delegate oid (__cmp_delegate__) plus a
+    // REVERSED kind; compare() on any __comparator_kind__ marker serves
+    // here: CASE_INSENSITIVE_ORDER compares strings case-insensitively,
+    // REVERSED delegates (markers delegate transitively) and inverts.
+    if (class_name.find("Comparator") != std::string::npos &&
+        method == "reversed" && !args.empty()) {
+        uint32_t f811_rev = heap_.allocate("Ljava/util/Comparator;", pc_, 0);
+        DalvikValue f811_ref;
+        f811_ref.type = DalvikType::OBJECT_REF;
+        f811_ref.object_id = args[0].type == DalvikType::OBJECT_REF
+                                 ? args[0].object_id : 0;
+        heap_.set_object_field(f811_rev, "__cmp_delegate__", f811_ref);
+        heap_.set_object_field(
+            f811_rev, "__comparator_kind__",
+            DalvikValue::make_string("REVERSED", 0));
+        {
+            static thread_local uint64_t f811_n = 0;
+            if (f811_n < 40) { ++f811_n;
+                std::cerr << "[F-NEW-811] Comparator.reversed view=o"
+                          << f811_rev << " delegate=o" << f811_ref.object_id
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc_
+                          << std::endl; }
+        }
+        result = DalvikValue::make_object(f811_rev,
+                                          "Ljava/util/Comparator;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (class_name.find("Comparator") != std::string::npos &&
+        method == "compare" && args.size() >= 3) {
+        auto f811_kind =
+            args[0].type == DalvikType::OBJECT_REF
+                ? heap_.get_object_field(args[0].object_id,
+                                         "__comparator_kind__")
+                : std::optional<DalvikValue>();
+        if (f811_kind.has_value() &&
+            f811_kind->type == DalvikType::STRING_REF) {
+            int f811_result = 0;
+            bool f811_served = false;
+            if (f811_kind->string_val == "CASE_INSENSITIVE_ORDER") {
+                std::string f811_a = args[1].type == DalvikType::STRING_REF
+                                         ? args[1].string_val : "";
+                std::string f811_b = args[2].type == DalvikType::STRING_REF
+                                         ? args[2].string_val : "";
+                auto f811_low = [](std::string s) {
+                    for (auto& c : s)
+                        if (c >= 'A' && c <= 'Z') c = char(c - 'A' + 'a');
+                    return s;
+                };
+                f811_result = f811_low(f811_a).compare(f811_low(f811_b));
+                f811_served = true;
+            } else if (f811_kind->string_val == "REVERSED") {
+                auto f811_del =
+                    heap_.get_object_field(args[0].object_id,
+                                           "__cmp_delegate__");
+                if (f811_del.has_value() &&
+                    f811_del->type == DalvikType::OBJECT_REF) {
+                    auto f811_del_kind = heap_.get_object_field(
+                        f811_del->object_id, "__comparator_kind__");
+                    if (f811_del_kind.has_value() &&
+                        f811_del_kind->type == DalvikType::STRING_REF &&
+                        f811_del_kind->string_val ==
+                            "CASE_INSENSITIVE_ORDER") {
+                        std::string f811_a =
+                            args[1].type == DalvikType::STRING_REF
+                                ? args[1].string_val : "";
+                        std::string f811_b =
+                            args[2].type == DalvikType::STRING_REF
+                                ? args[2].string_val : "";
+                        auto f811_low = [](std::string s) {
+                            for (auto& c : s)
+                                if (c >= 'A' && c <= 'Z')
+                                    c = char(c - 'A' + 'a');
+                            return s;
+                        };
+                        f811_result =
+                            -f811_low(f811_a).compare(f811_low(f811_b));
+                        f811_served = true;
+                    }
+                }
+            }
+            if (f811_served) {
+                {
+                    static thread_local uint64_t f811_c = 0;
+                    if (f811_c < 40) { ++f811_c;
+                        std::cerr << "[F-NEW-811] compare kind="
+                                  << f811_kind->string_val
+                                  << " result=" << f811_result
+                                  << " caller=" << current_class_ << "."
+                                  << current_method_ << " pc=" << pc_
+                                  << std::endl; }
+                }
+                result = DalvikValue::make_int(f811_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+        // Non-marker (app-owned) comparators fall through to their real
+        // DEX compare bodies — this law only owns the framework markers.
     }
     // ── S-OBJHASH (GAME-185 ROOT-2b) — Object.hashCode at the framework
     // boundary answers the IDENTITY hash. A DEX collection subclass

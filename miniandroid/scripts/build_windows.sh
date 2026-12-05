@@ -23,6 +23,18 @@ DEP=$WORK/win_deps
 SRC=$WORK/win_src
 mkdir -p "$DEP/include" "$DEP/lib" "$SRC"
 
+# ---- win_compat shim layer (TWOAPP-8 session-3) ----------------------------
+# Post-Leghorn sources gained POSIX-only includes (#371 dlfcn diagnostics,
+# glibc execinfo backtraces) that broke the cross build. The shims map the
+# used surface onto KERNEL32 honestly instead of patching engine sources.
+SHIM_DIR="$RA/scripts/win_shims"
+if [ -d "$SHIM_DIR" ]; then
+  cp -f "$SHIM_DIR"/*.h "$DEP/include/"
+  mkdir -p "$DEP/include/openssl" "$DEP/include/sys"
+  cp -f "$SHIM_DIR"/openssl/*.h "$DEP/include/openssl/"
+  cp -f "$SHIM_DIR"/sys/*.h "$DEP/include/sys/"
+fi
+
 # ---- pinned upstream dependency versions (all official repos) --------------
 ZLIB_VER=1.3.1            ZLIB_URL="https://github.com/madler/zlib/archive/refs/tags/v1.3.1.tar.gz"
 LIBPNG_VER=1.6.44         LIBPNG_URL="https://github.com/pnggroup/libpng/archive/refs/tags/v1.6.44.tar.gz"
@@ -174,8 +186,15 @@ INC="-Isrc -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diag
 # Source enumeration mirrors the Linux Makefile's canonical lists (DEX,
 # RESOURCES, FRAMEWORK are CURATED lists there — e.g. exception_system.cpp is
 # intentionally not in the build — so a blind wildcard would drag dead code in).
+# T9-M04: split-TU set (the monolith exceeds COFF section limits at codegen)
 SRCS="src/apk/apk_parser.cpp src/apk/manifest_reader.cpp
-src/dex/dex_parser.cpp src/dex/mutf8.cpp src/dex/class_resolver.cpp src/dex/dex_interpreter_batch.cpp src/dex/dalvik_engine.cpp src/dex/trace_exporter.cpp
+src/dex/dex_parser.cpp src/dex/mutf8.cpp src/dex/class_resolver.cpp src/dex/dex_interpreter_batch.cpp src/dex/dalvik_engine_core.cpp src/dex/dalvik_engine_invoke.cpp \
+src/dex/dalvik_interpreter.cpp src/dex/dalvik_opcodes.cpp \
+src/dex/dalvik_opcodes_invoke.cpp src/dex/dalvik_engine_tail.cpp \
+src/dex/dalvik_bridge.cpp \
+src/dex/dalvik_bridge_domain_jdk.cpp src/dex/dalvik_bridge_domain_android_core.cpp \
+src/dex/dalvik_bridge_domain_ui_graphics.cpp src/dex/dalvik_bridge_domain_app_runtime.cpp \
+src/dex/dalvik_bridge_domain_io_lang.cpp src/dex/trace_exporter.cpp
 src/runtime/execution_engine.cpp src/runtime/application_runtime.cpp
 src/diagnostics/trace_engine.cpp
 src/resources/res_id.cpp src/resources/res_config.cpp src/resources/resource_parser.cpp src/resources/string_pool.cpp src/resources/arsc_parser.cpp src/resources/axml_parser.cpp src/resources/layout_inflater.cpp src/resources/resource_runtime.cpp

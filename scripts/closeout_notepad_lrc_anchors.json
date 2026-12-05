@@ -1,0 +1,30 @@
+{
+ "notepad": {
+  "rc": 1,
+  "frames": 6,
+  "sha_prefixes": [
+   "894a69b0d4f16baa",
+   "894a69b0d4f16baa",
+   "894a69b0d4f16baa",
+   "894a69b0d4f16baa",
+   "894a69b0d4f16baa",
+   "894a69b0d4f16baa"
+  ],
+  "pin": "894a69b0",
+  "pin_hits": 6
+ },
+ "lrceditor": {
+  "rc": 0,
+  "frames": 6,
+  "sha_prefixes": [
+   "09a653c682baa419",
+   "ea62ee67239a0fbb",
+   "ea62ee67239a0fbb",
+   "ea62ee67239a0fbb",
+   "ea62ee67239a0fbb",
+   "ea62ee67239a0fbb"
+  ],
+  "pin": "09a653c6",
+  "pin_hits": 1
+ }
+}

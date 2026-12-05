@@ -1,0 +1,98 @@
+{
+ "2048": {
+  "install_rc": 0,
+  "pkg": "com.miniandroid.g2048",
+  "run_rc": 0,
+  "frames": 12,
+  "distinct_faces": 2,
+  "face_list": [
+   "ffb546243934021f",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6",
+   "f43face08299ffc6"
+  ],
+  "uncaught": 0,
+  "c102_adapter": 0,
+  "fatal_lines": 0
+ },
+ "MiniTetris": {
+  "install_rc": 0,
+  "pkg": "com.miniandroid.tetris",
+  "run_rc": 0,
+  "frames": 12,
+  "distinct_faces": 1,
+  "face_list": [
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e",
+   "b818a6a7016bea8e"
+  ],
+  "uncaught": 0,
+  "c102_adapter": 0,
+  "fatal_lines": 0
+ },
+ "SnakeDeluxe": {
+  "install_rc": 0,
+  "pkg": "com.miniandroid.snakedeluxe",
+  "run_rc": 0,
+  "frames": 12,
+  "distinct_faces": 2,
+  "face_list": [
+   "5e8277da93d06c12",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b",
+   "5235683fc7b1f04b"
+  ],
+  "uncaught": 0,
+  "c102_adapter": 0,
+  "fatal_lines": 0
+ },
+ "MiniCraft": {
+  "install_rc": 0,
+  "pkg": "com.miniandroid.minicraft",
+  "run_rc": 0,
+  "frames": 12,
+  "distinct_faces": 1,
+  "face_list": [
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375",
+   "c324e431677b8375"
+  ],
+  "uncaught": 0,
+  "c102_adapter": 0,
+  "fatal_lines": 0
+ }
+}
