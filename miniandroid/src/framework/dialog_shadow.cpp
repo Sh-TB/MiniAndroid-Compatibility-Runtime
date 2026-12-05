@@ -869,6 +869,37 @@ CallResult ArrayAdapterShadow::dispatch(const CallContext& ctx) {
     }
     if (m == "add" || m == "insert" || m == "addLast") {
         std::string s = ctx.arg_as_string(0);
+        // ── MW-002 (#706) defect-A closure: sync the append into the HEAP
+        // backing store (`__ad_objects__` ArrayList, array[i]/
+        // __array_length__ convention — the same store the F-NEW-602
+        // getView bridge law renders from). The old arm wrote ONLY this
+        // shadow's private items_ map, so every row added AFTER <init>
+        // (setAdapter → add → notifyDataSetChanged) stayed invisible to
+        // the row-render law — the issue's "ListView renders zero rows"
+        // face. The ctor-seeded path already synced the heap; now the add
+        // face does too, and the AOSP mNotifyOnChange law re-arms the flag.
+        if (heap_) {
+            uint32_t backing = 0;
+            if (!heap_->get_object_ref_field(recv, "__ad_objects__",
+                                             backing) || backing == 0) {
+                backing = heap_->allocate("Ljava/util/ArrayList;");
+                heap_->set_object_ref_field(recv, "__ad_objects__", backing,
+                                            "Ljava/util/ArrayList;", "", false);
+            }
+            int32_t n = 0;
+            heap_->get_object_int_field(backing, "__array_length__", n);
+            heap_->set_object_string_field(backing,
+                                           "array[" + std::to_string(n) + "]",
+                                           s);
+            heap_->set_object_int_field(backing, "__array_length__", n + 1);
+            int32_t notify = 1;
+            heap_->get_object_int_field(recv, "__ad_notify__", notify);
+            if (notify != 0)
+                heap_->set_object_int_field(recv, "__ad_notify__", 1);
+            std::cerr << "[ARRAY-ADAPTER] heap-sync obj=" << recv
+                      << " backing=o" << backing << " add idx=" << n
+                      << " size=" << (n + 1) << " (MW-002 #706)" << std::endl;
+        }
         if (!s.empty() && s.rfind("[obj:", 0) != 0) {
             items_[recv].push_back(s);
             std::cerr << "[ARRAY-ADAPTER] obj=" << recv << " add \"" << s
