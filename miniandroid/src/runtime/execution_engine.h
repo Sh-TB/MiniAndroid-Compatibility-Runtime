@@ -470,6 +470,21 @@ public:
     // after the walk were NOT produced by this draw pass (system chrome /
     // pipeline fills) and can never masquerade as app content.
     std::vector<uint8_t> frame_baseline_;
+    // ── F-GLZ-2b (#751): the under-lay witness pair ──────────────────────
+    // frame_walk_face_ = the walk's copy-back face (what the walk PRESENTED;
+    // persists across keep-last-complete frames — it is only overwritten on
+    // a real copy-back). frame_window_bg_argb_ = the ARGB the walk's fb was
+    // cleared with (the resolved windowBackground). The GL under-lay test is
+    //   covered ⟺ walk_face(px) != window_bg(px)
+    // — frame-STABLE for identical repaints. The F-GLZ-2 change-detection
+    // witness (framebuffer_ vs the frame-entry baseline) oscillated: the
+    // frame-entry baseline equals the PREVIOUS frame's end state INCLUDING
+    // its GL blit, so an identically-repainted overlay (a static table-select
+    // menu) read "not covered" on every second frame and the GL face flipped
+    // the test back — the period-2 alternation #751 measured.
+    std::vector<uint8_t> frame_walk_face_;
+    uint32_t frame_window_bg_argb_ = 0xFF303030u;  // L-S95-DEFTHEME-1 default
+    bool frame_walk_face_valid_ = false;
 };
 
 } // namespace runtime

@@ -3771,6 +3771,12 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                       << "," << (int)win_bg.b << ")" << std::endl;
                         }
                     }
+                    // F-GLZ-2b (#751): record the window background the walk
+                    // fb is cleared with — the under-lay witness pairs it
+                    // with the walk's copy-back face (see execution_engine.h).
+                    frame_window_bg_argb_ =
+                        (uint32_t(win_bg.r) << 16) | (uint32_t(win_bg.g) << 8) |
+                        uint32_t(win_bg.b);
                     fb.clear(win_bg);
                     renderer::SoftwareCanvas canvas(&fb);
                     renderer::BitmapFont font;
@@ -6497,6 +6503,13 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             framebuffer_[i * 4 + 2] = pixels[i].b;
                             framebuffer_[i * 4 + 3] = pixels[i].a;
                         }
+                        // F-GLZ-2b (#751): snapshot the PRESENTED walk face.
+                        // Only a real copy-back overwrites it — on the
+                        // keep-last-complete path the previous walk face
+                        // persists (the witness must be the last PRESENTED
+                        // walk face, not the GL-blit-contaminated end state).
+                        frame_walk_face_ = framebuffer_;
+                        frame_walk_face_valid_ = true;
                         std::cerr << "[EXP092-COPY] framebuffer_ updated, checking..." << std::endl;
                         for (size_t i = 0; i < framebuffer_.size(); i += 4) {
                             if (framebuffer_[i] != 255 || framebuffer_[i+1] != 255 || framebuffer_[i+2] != 255) {
@@ -6786,7 +6799,24 @@ bool ExecutionEngine::blit_gl_surface_at(uint32_t vid, int gx, int gy, int gw,
     // frame_baseline_ is the walk-position-free witness of "before this
     // frame's draw content".
     size_t covered_px = 0;
-    const bool guard_ok = frame_baseline_.size() == framebuffer_.size();
+    // ── F-GLZ-2b (#751): the under-lay witness is the LAST PRESENTED walk
+    // face vs the window background the walk cleared with:
+    //   covered ⟺ walk_face(px) != window_bg(px)
+    // (the issue's law as written: "the window background lets the surface
+    // show through; real draw content covers it"). The F-GLZ-2 change-
+    // detection witness (framebuffer_ vs the frame-entry baseline) could not
+    // distinguish "the walk painted this pixel this frame" from "this pixel
+    // equals the previous frame's value": an identically-repainted overlay
+    // answered "not covered" on every second frame (the frame-entry baseline
+    // equals the previous frame's end INCLUDING its GL blit) — the measured
+    // period-2 oscillation. Byte-inert by construction for GL apps with no
+    // post-GL overlay (walk face = window bg in the GL region → not covered,
+    // identical blit) and for every app with NO GL surface (loop never runs).
+    const bool walk_face_ok =
+        frame_walk_face_valid_ && frame_walk_face_.size() == framebuffer_.size();
+    const uint8_t bg_r = (uint8_t)((frame_window_bg_argb_ >> 16) & 0xFF);
+    const uint8_t bg_g = (uint8_t)((frame_window_bg_argb_ >> 8) & 0xFF);
+    const uint8_t bg_b = (uint8_t)(frame_window_bg_argb_ & 0xFF);
     for (int y = y0; y < y1; ++y) {
         for (int x = x0; x < x1; ++x) {
             const int sx = x - gx;
@@ -6796,12 +6826,11 @@ bool ExecutionEngine::blit_gl_surface_at(uint32_t vid, int gx, int gy, int gw,
             const size_t idx =
                 ((size_t)y * config.screen_width + x) * 4;
             if (idx + 3 >= framebuffer_.size()) continue;
-            if (guard_ok && idx + 3 < frame_baseline_.size()) {
+            if (walk_face_ok && idx + 3 < frame_walk_face_.size()) {
                 const bool covered =
-                    framebuffer_[idx + 0] != frame_baseline_[idx + 0] ||
-                    framebuffer_[idx + 1] != frame_baseline_[idx + 1] ||
-                    framebuffer_[idx + 2] != frame_baseline_[idx + 2] ||
-                    framebuffer_[idx + 3] != frame_baseline_[idx + 3];
+                    frame_walk_face_[idx + 0] != bg_r ||
+                    frame_walk_face_[idx + 1] != bg_g ||
+                    frame_walk_face_[idx + 2] != bg_b;
                 if (covered) { ++covered_px; continue; }
             }
             ++blitted_px;
