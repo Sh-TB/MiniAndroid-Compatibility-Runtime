@@ -55,7 +55,13 @@ through the monolith route and passed 5/5 through the live
 
 ## Publication state
 
-10 comments published + re-fetch verified 2026-12-05 (ledger:
-ENGINEERING_PUBLICATION_STATUS.md). Write access verified end-to-end
-(metadata, issues-write, contents-write via two real pushes
-`ac5beb2cf..844a4795d` and `844a4795d..87c6c1238`).
+12 comments published + re-fetch verified 2026-12-05 (ledger:
+ENGINEERING_PUBLICATION_STATUS.md). CORRECTED 2026-12-05b by API evidence
+(12/12 comment IDs re-fetched OK): 7442478162→#597, 7442478585→#720a,
+7442479016→#720b, 7442479530→#754, 7442479941→#755, 7442480346→#756,
+7442483879→#745, 7442601246→#737, 7442781959→#734, 7442788974→#753,
+7442792611→#752, 7442829979→#706. Earlier figures (10, then 11)
+undercounted — #720 carries TWO publications. Write access verified
+end-to-end (metadata, issues-write, contents-write via FOUR real pushes:
+`ac5beb2cf..844a4795d`, `844a4795d..87c6c1238`, `87c6c1238..4ede14d11`,
+`4ede14d11..77c63b80f`; the earlier "two/three pushes" wording undercounted).
