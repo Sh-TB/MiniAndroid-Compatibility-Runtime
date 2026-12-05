@@ -79,3 +79,12 @@ end-to-end (metadata, issues-write, contents-write via FOUR real pushes:
 - **MW-008 / MW-009 NOT EXECUTED this cycle** — ENG-116 (toolbar icons) and ENG-117 (Tetris frame scheduling) each need their own deep investigation + wall cycle; carrying them forward as the next batch unchanged (no false progress claimed).
 - **Issue population fact** — the per-issue audit (docs/ISSUE_AUDIT_LEDGER.json + ISSUE_AUDIT_SUMMARY.md) recorded **755 issues individually** (the repository grew from 422 during the cycle: 633 open / 122 closed at fetch time), not 422.
 - **Pushes this cycle**: f4c3c2ede (ledger), 74fce07d3 (F-GLZ-2b + MW-002), 740e2148a (762 port) — plus the session-closing register push.
+
+
+## 2026-12-06 cycle (MC-2026-12-06-RECOVERY-01)
+
+- **#706 CLOSED completed** — the walk-side defect fixed (commit 617c692a6): the ArrayAdapterShadow add face short-circuited the S191 domain add law since before the F-NEW-605 defer comment; the face now defers, the domain law appends to the heap store, honors mNotifyOnChange and re-materializes rows. Runtime (gmdice): add ad=o84 notify=1 rows=1; getView row text = the real DEX toString; ListView children 0->3. S261 rewritten to the new contract: 11/11 PASS. Walls exact. Comment 7443591295.
+- **MW-008 PARTIAL (menu subsystem IMPLEMENTED+TESTED, commit 6be9a864a)** — the engine had ZERO menu laws; now: MenuShadow store, onCreateOptionsMenu drain (real DEX dispatch), MenuInflater.inflate (ARSC->AXML->items), toolbar action rows (measured rects per the R-NEW-436 queue law), onOptionsItemSelected tap dispatch. Runtime on CPU Stats 26: 5 real menu items from the app's XML, rows materialized (children 1->6), receipts [ENG-116]. Walls exact (zero regression).
+- **ENG-116 scene defect: precise negative findings** — the wall's constant face 581933d4 predates this cycle (byte-identical to the ac5beb2cf-era results: no regression from any of this cycle's changes). The app's own toolbar buttons receive taps and dispatch (101 UI-EVENT receipts); the handler's effect is NOT setContentView (P1-9-REPLACE=0), NOT setVisibility (P1-1-VIS=0), NOT a dialog (0 receipts), NOT startActivity (0). Next: instrument the post-click bridge-call window (the effect vanishes inside the app DEX).
+- **ENG-115 (r6 re-pin) stays BLOCKED** per the catalog rule — the scene faces are not restored yet.
+- **Pushes this cycle**: 617c692a6 (#706 walk-side), 6be9a864a (ENG-116 menu subsystem).
