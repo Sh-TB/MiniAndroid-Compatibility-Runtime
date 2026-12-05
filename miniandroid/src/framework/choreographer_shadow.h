@@ -91,6 +91,21 @@ public:
                 "removeFrameCallback", "getFrameTimeNanos", "getFrameTime"};
     }
 
+    // F1b (#734) delay-observability hook: the delay the View post-family
+    // arms received (invalidate faces record it here; postOnAnimationDelayed
+    // records through the same hook from its arm). -1 = never set. The
+    // regression test asserts REQUESTED delay == OBSERVED delay — the
+    // issue's own mutation check against the false pass where the assertion
+    // read a stale/unused field.
+    int64_t last_scheduled_invalidate_delay_ms_ = -1;
+
+    int64_t last_scheduled_invalidate_delay_ms() const {
+        return last_scheduled_invalidate_delay_ms_;
+    }
+    void record_scheduled_invalidate_delay(int64_t delay_ms) {
+        last_scheduled_invalidate_delay_ms_ = delay_ms;
+    }
+
     // ── Frame-pump API (engine side; mirrors HandlerShadow layering) ──
 
     // True when at least one callback is scheduled (any delay).

@@ -41094,10 +41094,43 @@ if (class_name == "Landroid/view/animation/LinearInterpolator;" &&
     return true;
 }
 
-// postInvalidateOnAnimation — AOSP schedules an invalidate on the next
-// animation frame (the frame loop owns invalidation here — the call is
-// a legal no-op). By name (census ×5 TextInputLayout + View family).
-if (method == "postInvalidateOnAnimation" && args.size() <= 3) {
+// postInvalidate family — AOSP View.postInvalidate* (6 public names; the
+// rect-bearing overloads collapse onto the plain names under name-keyed
+// dispatch). F1b (#734): the OI-04 report described six members but shipped
+// five — postInvalidateOnAnimationDelayed fell to the stub tail, and the
+// delayed faces read the delay at the runnable index → every delayed
+// invalidate silently ran at delay 0. The frame loop owns invalidation
+// here (the engine draws every captured frame), so a request is a legal
+// no-op — but the name is now RECOGNIZED (IMPLEMENTED, not a generic stub)
+// and the requested delay is OBSERVABLE via
+// ChoreographerShadow::record_scheduled_invalidate_delay + a bounded
+// receipt, so the delay can never be silently 0 again. These are instance
+// methods with NO runnable arg: args[0]=receiver, args[1]=delayMs for the
+// delayed faces (the mirror-image of the shadow ctx where the receiver is
+// already stripped).
+if ((method == "postInvalidate" || method == "postInvalidateDelayed" ||
+     method == "postInvalidateOnAnimation" ||
+     method == "postInvalidateOnAnimationDelayed") && args.size() <= 6) {
+    int64_t f1b_delay = 0;
+    if (method == "postInvalidateDelayed" ||
+        method == "postInvalidateOnAnimationDelayed") {
+        if (args.size() >= 2) {
+            if (args[1].type == DalvikType::INT64)
+                f1b_delay = args[1].long_val;
+            else if (args[1].type == DalvikType::INT32)
+                f1b_delay = args[1].int_val;
+        }
+    }
+    if (auto* f1b_cs = shadow_registry_
+                            ? shadow_registry_->find_as<
+                                  framework::ChoreographerShadow>()
+                            : nullptr)
+        f1b_cs->record_scheduled_invalidate_delay(f1b_delay);
+    static thread_local uint64_t f1b_log = 0;
+    if (f1b_log++ < 12)
+        std::cerr << "[F1B-INV] View." << method << " delay=" << f1b_delay
+                  << "ms (frame loop owns invalidation — legal no-op)"
+                  << std::endl;
     status = ApiCallTrace::Status::IMPLEMENTED;
     result = DalvikValue::make_void();
     return true;
@@ -61990,9 +62023,13 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     // AOSP View.postOnAnimation(action) == postDelayed(action,
     // next-frame time) — the runnable must RUN, not drop (the F-NEW-332
     // law's own doctrine: a swallowed runnable is a swallowed behavior).
-    // Route to the HandlerShadow queue with delay 0 (next drain = next
-    // frame under the serialized engine). Live: 4 (TB/CB the
-    // choreographer-adjacent animation lambdas).
+    // Route to the HandlerShadow queue. F1b delay-index law (#734):
+    // postOnAnimation(Runnable) has NO delay (0 = next drain = next frame
+    // under the serialized engine); postOnAnimationDelayed(Runnable, long)
+    // carries the delay at args[2] (receiver args[0], runnable args[1]) —
+    // the previous arm hardcoded 0 for BOTH faces, so a delayed post ran
+    // on the next frame. Live: 4 (TB/CB the choreographer-adjacent
+    // animation lambdas).
     if ((class_name == "Landroid/view/View;" ||
          class_name.find("/View;") != std::string::npos) &&
         (method == "postOnAnimation" || method == "postOnAnimationDelayed")) {
@@ -62003,7 +62040,19 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                      ? shadow_registry_->find_as<
                                            framework::HandlerShadow>()
                                      : nullptr) {
-                f661_hs->enqueue(args[1].object_id, 0,
+                int64_t f1b_delay = 0;
+                if (method == "postOnAnimationDelayed" && args.size() >= 3) {
+                    if (args[2].type == DalvikType::INT64)
+                        f1b_delay = args[2].long_val;
+                    else if (args[2].type == DalvikType::INT32)
+                        f1b_delay = args[2].int_val;
+                }
+                if (auto* f1b_cs = shadow_registry_
+                                        ? shadow_registry_->find_as<
+                                              framework::ChoreographerShadow>()
+                                        : nullptr)
+                    f1b_cs->record_scheduled_invalidate_delay(f1b_delay);
+                f661_hs->enqueue(args[1].object_id, f1b_delay,
                                  "Landroid/view/View;." + method);
                 result = DalvikValue::make_bool(true);
                 status = ApiCallTrace::Status::IMPLEMENTED;
