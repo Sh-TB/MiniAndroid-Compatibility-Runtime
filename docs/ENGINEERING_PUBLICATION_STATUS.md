@@ -56,3 +56,20 @@ Wall verification ledger (this sandbox, real runs):
 - r6: PARTIAL=pre-existing at ac5beb2cf (committed results file matches; control run byte-identical;
   toolbar-empty visual root cause → ENG-115/116)
 - spy: not re-run this session (known GAP tolerated, ENG-091)
+
+
+## Published comments ledger
+
+### 2026-12-05 — GitHub WRITE ACCESS RESTORED (replacement token)
+- Credential diagnosis: the stored credential was an EXPIRED PAT hardcoded in `.git/config`'s inline credential.helper (401 on /user — TOKEN_EXPIRED per protocol §1, A1 single-try respected). Replacement token provisioned through a 0600-permission file OUTSIDE the git tree + an inline helper that reads it; the expired secret was removed from the config. Token material never printed/committed.
+- Verified effective permissions (Phase 5 A–F): /user → Sh-TB (owner); /repos/... → push=true admin=true; issues list/read 100+/page OK; comment POST OK; contents write OK via real push `ac5beb2cf..844a4795d` (rc=0). Branch protection: none blocking main (owner account).
+- Published + re-fetch VERIFIED (content-match=True on every one):
+  1. #597 comment 7442478162 — combined 597/745 blockade payload
+  2. #720 comment 7442478585 — CPU Spy law verification (CS-SPY-8/9)
+  3. #720 comment 7442479016 — ENG-002 COMPLETE (F-NEW-813/816/817/818+818b)
+  4. #754 comment 7442479530 — integration status of audit fixes
+  5. #755 comment 7442479941 — F10 verdict (PARTIAL-APPROVE, G4)
+  6. #756 comment 7442480346 — session report incl. Appendix 3
+  7. #745 comment 7442483879 — blockade cross-reference (now UNBLOCKED for writes)
+- Issue-state actions: #737 closed as superseded by #738 (comment 7442601246, state_reason=not_planned) — the duplicate-resolution the coder could not perform when issue-creation worked but commenting did not.
+- Remaining artifact-fetch items (ENG-104, #706 artifacts 7–11, #754 patches #22/#26): the auth-gated attachments are issue-attachment URLs, not API artifacts; direct fetch not yet exercised — queued.
