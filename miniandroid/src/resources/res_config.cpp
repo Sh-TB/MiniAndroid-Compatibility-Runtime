@@ -389,7 +389,23 @@ std::string ResTableConfig::to_string() const {
 // ---------------------------------------------------------------------------
 // Device configuration (the runtime's request). 1080x1920 @ 480dpi phone.
 // ---------------------------------------------------------------------------
+// T9-M03 (#752): pending screen override (0 = unset).
+struct ScreenOverride { int32_t w = 0, h = 0; };
+static ScreenOverride g_screen_override;
+
 static ResTableConfig build_device_config() {
+    // T9-M03 (#752): env screen override "WxH" (same contract as the CLI
+    // flags — --width/--height land in override_device_screen()).
+    {
+        const char* scr = std::getenv("MINIANDROID_SCREEN");
+        if (scr && *scr) {
+            int w = 0, h = 0;
+            if (std::sscanf(scr, "%dx%d", &w, &h) == 2 && w > 0 && h > 0) {
+                g_screen_override.w = w;
+                g_screen_override.h = h;
+            }
+        }
+    }
     ResTableConfig c;
     // locale: MINIANDROID_LOCALE ("fa", "fa-IR", "en-US"...) — default en-US
     const char* loc = std::getenv("MINIANDROID_LOCALE");
@@ -419,7 +435,10 @@ static ResTableConfig build_device_config() {
         int d = std::atoi(dens);
         if (d > 0) c.density = (uint16_t)d;
     }
-    // screen: 1080x1920, 360x640dp, portrait, finger, nokeys, night=no
+    // screen: 1080x1920, 360x640dp, portrait, finger, nokeys, night=no.
+    // T9-M03 (#752): overridable — env MINIANDROID_SCREEN ("WxH") and/or
+    // the --width/--height CLI flags via override_device_screen() — so the
+    // F6 DeviceMetrics injection reaches every DM/Configuration path.
     c.orientation = ORIENTATION_PORTRAIT;
     c.touchscreen = 3;            // TOUCHSCREEN_FINGER
     c.keyboard = 1;               // KEYBOARD_NOKEYS
@@ -443,8 +462,40 @@ static ResTableConfig build_device_config() {
     // 64 = the ResTable_config size aapt2 8.x emits for these tables
     // (matches ResTableConfig::from_bytes' field window).
     c.size = 64;
+    // T9-M03 (#752): apply the runtime screen override (CLI --width/--height
+    // / env MINIANDROID_SCREEN) — density-independent dp = px / (dpi/160).
+    if (g_screen_override.w > 0 && g_screen_override.h > 0) {
+        c.screenWidth = (uint16_t)g_screen_override.w;
+        c.screenHeight = (uint16_t)g_screen_override.h;
+        uint32_t dpi = c.density ? c.density : 420;
+        c.screenWidthDp = (uint16_t)(c.screenWidth * 160 / dpi);
+        c.screenHeightDp = (uint16_t)(c.screenHeight * 160 / dpi);
+        c.smallestScreenWidthDp =
+            c.screenWidthDp < c.screenHeightDp ? c.screenWidthDp
+                                               : c.screenHeightDp;
+    }
     c.compute_fields();
     return c;
+}
+
+// T9-M03 (#752): pending screen override (0 = unset). Read by
+// build_device_config(); override_device_screen() also re-applies onto the
+// already-built static so a late CLI parse still wins.
+void override_device_screen(int32_t w, int32_t h) {
+    g_screen_override.w = w;
+    g_screen_override.h = h;
+    if (w > 0 && h > 0) {
+        ResTableConfig& cfg =
+            const_cast<ResTableConfig&>(device_config());
+        cfg.screenWidth = (uint16_t)w;
+        cfg.screenHeight = (uint16_t)h;
+        uint32_t dpi = cfg.density ? cfg.density : 420;
+        cfg.screenWidthDp = (uint16_t)(w * 160 / dpi);
+        cfg.screenHeightDp = (uint16_t)(h * 160 / dpi);
+        cfg.smallestScreenWidthDp =
+            cfg.screenWidthDp < cfg.screenHeightDp ? cfg.screenWidthDp
+                                                   : cfg.screenHeightDp;
+    }
 }
 
 const ResTableConfig& device_config() {

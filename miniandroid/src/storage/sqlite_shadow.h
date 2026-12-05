@@ -133,6 +133,7 @@ private:
         sqlite3* db = nullptr;
         std::string path;          // ":memory:" or sandbox file path
         bool in_transaction = false;
+        int tx_depth = 0;  // F754-P3: AOSP SQLiteSession nesting depth
         bool tx_successful = false;
         bool wal_enabled = false;
     };

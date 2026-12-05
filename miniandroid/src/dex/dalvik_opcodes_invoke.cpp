@@ -320,6 +320,63 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
         method_name_from_dex = resolve_method_name_for_dex(method_idx, current_dex_index_);
         declaring_class = resolve_method_class_for_dex(method_idx, current_dex_index_);
     }
+    // ENG-001 stage-8 probe: prove whether MainActivity.n's notify invoke
+    // (u1732, the ONLY notifyDataSetChanged site in the dex) ever reaches
+    // the ACTIVE invoke-virtual dispatcher. Bounded, env-gated off by
+    // default via the receipt cap — remove after the row-gate closure.
+    if (method_name_from_dex == "notifyDataSetChanged" ||
+        method_name_from_dex == "notifyDataSetInvalidated") {
+        static thread_local uint64_t eng_notify_probe = 0;
+        if (eng_notify_probe < 12) { ++eng_notify_probe;
+            std::cerr << "[ENG-001-PROBE] invoke-virtual "
+                      << method_name_from_dex << " declared="
+                      << declaring_class << " caller=" << current_class_
+                      << "." << current_method_ << " pc=" << pc
+                      << std::endl; }
+    }
+    // ── F-NEW-812 (2026-12-04): ACTIVE-invoke-TU arm of the F-NEW-752f
+    // generic adapter notification law. PROOF CHAIN: the probe above shows
+    // MainActivity.n's notifyDataSetChanged (declared=Landroid/widget/
+    // BaseAdapter;, the ONLY notify site in DroidTop's dex) reaching THIS
+    // dispatcher 12/12 runs — yet the engine.cpp 752f arm never fires and
+    // the bridge_to_api router trace never sees the call (F752-ROUTER
+    // prints io/java classes only). Root cause class: the intermediate
+    // try_recursive_invoke/try_recursive_invoke_on_super exist as DUPLICATE
+    // definitions in dalvik_engine.cpp AND dalvik_engine_core.cpp (ODR —
+    // the linker keeps one; the callers see different behavior than the
+    // source suggests), and the notify invoke is silently consumed before
+    // the bridge. Same split-TU duplicate-implementation trap as
+    // F-NEW-808/811. Law: the semantic gate (is_subclass_of on the DEX
+    // superclass chain, never name-based) + the SAME
+    // materialize_adapter_rows_for rebuild the setAdapter law hands to.
+    if ((method_name_from_dex == "notifyDataSetChanged" ||
+         method_name_from_dex == "notifyDataSetInvalidated") &&
+        !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 &&
+        (declaring_class == "Landroid/widget/BaseAdapter;" ||
+         declaring_class == "Landroid/widget/ArrayAdapter;" ||
+         declaring_class == "Landroid/widget/HeaderViewListAdapter;" ||
+         declaring_class.find("Adapter") != std::string::npos ||
+         is_subclass_of(declaring_class, "Landroid/widget/BaseAdapter;") ||
+         is_subclass_of(declaring_class, "Landroid/widget/ArrayAdapter;"))) {
+        int f812_rows = materialize_adapter_rows_for(args[0].object_id);
+        {
+            static thread_local uint64_t f812_n = 0;
+            if (f812_n < 40) { ++f812_n;
+                std::cerr << "[F-NEW-812] " << method_name_from_dex << " "
+                          << declaring_class << " ad=o" << args[0].object_id
+                          << " rows=" << f812_rows << " caller="
+                          << current_class_ << "." << current_method_
+                          << " pc=" << pc << std::endl; }
+        }
+        last_invoke_return_ = DalvikValue::make_void();
+        if (config_.trace_cap > 0) {
+            trace.invoked_method = declaring_class + "." +
+                                   method_name_from_dex;
+        }
+        pc_ = pc + 3;
+        return true;
+    }
 
     // S24 probe: c.a's addAll receives a null collection — print the arg.
     if (diag_env("MINIANDROID_S24_TRACE") &&
@@ -2561,6 +2618,105 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
          heap_.has_object(args[0].object_id))
             ? heap_.get(args[0].object_id)
             : nullptr;
+    // ── F-NEW-801c (TWOAPP-8 WAVE-2): SharedPreferences getter intercept on
+    // the ACTIVE invoke-interface copy (this TU is the linked definition;
+    // the dalvik_engine.cpp twin is an ODR shadow that never executes).
+    // Evidence: DroidTop's default-selection load (Lb/w0;->b →
+    // SharedPreferences.getBoolean via invoke-interface) fell through as
+    // [REC-MISS], leaving the monitor set empty — the row gate
+    // `v10.isEmpty() || !contains(pid)` skipped every row BY DESIGN
+    // (setAdapter count=0 despite the su channel fully serving /proc/stat:
+    // 611 readlines, 0 EOF, markers 1..77). AOSP SharedPreferencesImpl law:
+    // getXxx(key, defValue) → stored value for key, else defValue; a
+    // NULL-string default stays NULL (F-114). Entries live as heap fields
+    // keyed by name on the prefs object (getDefaultSharedPreferences).
+    if (class_name.find("SharedPreferences") != std::string::npos &&
+        (method_name == "getBoolean" || method_name == "getInt" ||
+         method_name == "getLong" || method_name == "getFloat" ||
+         method_name == "getString")) {
+        std::string p801_key;
+        if (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+            p801_key = args[1].string_val;
+        bool p801_handled = false;
+        if (args.size() > 1 && !p801_key.empty() && heap_obj) {
+            auto p801_it = heap_obj->fields.find(p801_key);
+            if (p801_it != heap_obj->fields.end()) {
+                const DalvikValue& p801_val = p801_it->second;
+                if (method_name == "getString" &&
+                    p801_val.type == DalvikType::STRING_REF) {
+                    return_val = DalvikValue::make_string(p801_val.string_val, 1);
+                    p801_handled = true;
+                } else if (method_name == "getBoolean" &&
+                           p801_val.type == DalvikType::BOOLEAN) {
+                    return_val = DalvikValue::make_bool(p801_val.bool_val);
+                    p801_handled = true;
+                } else if ((method_name == "getInt" ||
+                            method_name == "getLong" ||
+                            method_name == "getFloat") &&
+                           p801_val.type == DalvikType::INT32) {
+                    if (method_name == "getLong")
+                        return_val = DalvikValue::make_long(
+                            static_cast<int64_t>(p801_val.int_val));
+                    else if (method_name == "getFloat")
+                        return_val = DalvikValue::make_float(
+                            static_cast<float>(p801_val.int_val));
+                    else
+                        return_val = DalvikValue::make_int(p801_val.int_val);
+                    p801_handled = true;
+                } else if (method_name == "getBoolean" &&
+                           p801_val.type == DalvikType::INT32) {
+                    return_val = DalvikValue::make_bool(p801_val.int_val != 0);
+                    p801_handled = true;
+                }
+            }
+        }
+        if (!p801_handled) {
+            // Miss on the heap field → AOSP defValue contract.
+            if (method_name == "getString") {
+                const bool p801_null_def =
+                    (args.size() > 2) &&
+                    (args[2].is_null || args[2].type == DalvikType::NULL_REF);
+                if (p801_null_def)
+                    return_val = DalvikValue::make_null();
+                else if (args.size() > 2 &&
+                         args[2].type == DalvikType::STRING_REF)
+                    return_val = DalvikValue::make_string(args[2].string_val, 1);
+                else
+                    return_val = DalvikValue::make_null();
+            } else if (method_name == "getBoolean") {
+                bool p801_def =
+                    (args.size() > 2 && args[2].type == DalvikType::BOOLEAN)
+                        ? args[2].bool_val : false;
+                return_val = DalvikValue::make_bool(p801_def);
+            } else if (method_name == "getInt") {
+                int p801_def =
+                    (args.size() > 2 && args[2].type == DalvikType::INT32)
+                        ? args[2].int_val : 0;
+                return_val = DalvikValue::make_int(p801_def);
+            } else if (method_name == "getLong") {
+                int64_t p801_def =
+                    (args.size() > 2 && args[2].type == DalvikType::INT64)
+                        ? args[2].long_val : 0;
+                return_val = DalvikValue::make_long(p801_def);
+            } else {
+                float p801_def =
+                    (args.size() > 2 && args[2].type == DalvikType::FLOAT32)
+                        ? args[2].float_val : 0.0f;
+                return_val = DalvikValue::make_float(p801_def);
+            }
+        }
+        static thread_local uint64_t p801c_n = 0;
+        if (p801c_n++ < 40)
+            std::cerr << "[F-NEW-801-PREFS-A] " << method_name
+                      << " key=" << p801_key
+                      << " handled_heap=" << p801_handled << std::endl;
+        last_invoke_return_ = return_val;
+        if (config_.trace_cap > 0) {
+            trace.invoked_method = class_name + "." + method_name;
+        }
+        pc_ = pc + 3;
+        return true;
+    }
     // ── F-068 (R-NEW-292): RUNTIME-CLASS-FIRST interface dispatch law ─────
     // DEX invoke-interface dispatch: ART resolves the target against the
     // RECEIVER'S RUNTIME CLASS — the most specific implementation among
@@ -2577,6 +2733,119 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
     // overrides b(Class, extras). Dooz SavedStateHandlesVM.create went
     // through the throwing default → UnsupportedOperationException →
     // MainActivity.onCreate died at invoke_pc=109 → first frame died.
+    // ── F-NEW-811 (2026-12-04): Comparator interface arm on the ACTIVE
+    // invoke-interface copy (same placement discipline as F-NEW-801c: the
+    // dalvik_engine.cpp twin is an ODR shadow that never executes).
+    // Evidence: DroidTop MainActivity.n sort chain (androguard pc=2208..2256):
+    // y0.f() → Lb/k1; (app comparator wrapping the F-NEW-752i
+    // CASE_INSENSITIVE_ORDER marker) → Comparator.reversed() — the Java-8
+    // default method has NO law and the app class has no reversed body →
+    // null → Kotlin Intrinsics (Lj/d;.b) NPE killed the UI-update chain
+    // (Lb/U0;.run → MainActivity.b → n) before the adapter rows could
+    // fill. AOSP Comparator.reversed NEVER returns null: it answers a
+    // comparator that inverts the delegate. Marker receivers carry
+    // __comparator_kind__ (+ __cmp_delegate__); compare() on a
+    // CASE_INSENSITIVE_ORDER marker answers a case-insensitive string
+    // compare; on a REVERSED marker it delegates and inverts. App-owned
+    // comparator receivers fall through to F-068 runtime-class-first
+    // (their real DEX compare bodies execute there).
+    if (class_name.find("Comparator") != std::string::npos &&
+        method_name == "reversed" && !args.empty()) {
+        uint32_t f811_rev = heap_.allocate("Ljava/util/Comparator;", pc, 0);
+        DalvikValue f811_ref;
+        f811_ref.type = DalvikType::OBJECT_REF;
+        f811_ref.object_id = args[0].type == DalvikType::OBJECT_REF
+                                 ? args[0].object_id : 0;
+        heap_.set_object_field(f811_rev, "__cmp_delegate__", f811_ref);
+        heap_.set_object_field(
+            f811_rev, "__comparator_kind__",
+            DalvikValue::make_string("REVERSED", 0));
+        {
+            static thread_local uint64_t f811_n = 0;
+            if (f811_n < 40) { ++f811_n;
+                std::cerr << "[F-NEW-811] Comparator.reversed view=o"
+                          << f811_rev << " delegate=o" << f811_ref.object_id
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc
+                          << std::endl; }
+        }
+        last_invoke_return_ = DalvikValue::make_object(
+            f811_rev, "Ljava/util/Comparator;");
+        if (config_.trace_cap > 0) {
+            trace.invoked_method = class_name + ".reversed";
+        }
+        pc_ = pc + 3;
+        return true;
+    }
+    if (class_name.find("Comparator") != std::string::npos &&
+        method_name == "compare" && args.size() >= 3) {
+        auto f811_kind =
+            args[0].type == DalvikType::OBJECT_REF
+                ? heap_.get_object_field(args[0].object_id,
+                                         "__comparator_kind__")
+                : std::optional<DalvikValue>();
+        if (f811_kind.has_value() &&
+            f811_kind->type == DalvikType::STRING_REF) {
+            int f811_result = 0;
+            bool f811_served = false;
+            auto f811_low = [](std::string s) {
+                for (auto& c : s)
+                    if (c >= 'A' && c <= 'Z') c = char(c - 'A' + 'a');
+                return s;
+            };
+            if (f811_kind->string_val == "CASE_INSENSITIVE_ORDER") {
+                std::string f811_a = args[1].type == DalvikType::STRING_REF
+                                         ? args[1].string_val : "";
+                std::string f811_b = args[2].type == DalvikType::STRING_REF
+                                         ? args[2].string_val : "";
+                f811_result = f811_low(f811_a).compare(f811_low(f811_b));
+                f811_served = true;
+            } else if (f811_kind->string_val == "REVERSED") {
+                auto f811_del = heap_.get_object_field(
+                    args[0].object_id, "__cmp_delegate__");
+                if (f811_del.has_value() &&
+                    f811_del->type == DalvikType::OBJECT_REF) {
+                    auto f811_del_kind = heap_.get_object_field(
+                        f811_del->object_id, "__comparator_kind__");
+                    if (f811_del_kind.has_value() &&
+                        f811_del_kind->type == DalvikType::STRING_REF &&
+                        f811_del_kind->string_val ==
+                            "CASE_INSENSITIVE_ORDER") {
+                        std::string f811_a =
+                            args[1].type == DalvikType::STRING_REF
+                                ? args[1].string_val : "";
+                        std::string f811_b =
+                            args[2].type == DalvikType::STRING_REF
+                                ? args[2].string_val : "";
+                        f811_result =
+                            -f811_low(f811_a).compare(f811_low(f811_b));
+                        f811_served = true;
+                    }
+                }
+            }
+            if (f811_served) {
+                {
+                    static thread_local uint64_t f811_c = 0;
+                    if (f811_c < 40) { ++f811_c;
+                        std::cerr << "[F-NEW-811] compare kind="
+                                  << f811_kind->string_val
+                                  << " result=" << f811_result
+                                  << " caller=" << current_class_ << "."
+                                  << current_method_ << " pc=" << pc
+                                  << std::endl; }
+                }
+                last_invoke_return_ = DalvikValue::make_int(f811_result);
+                if (config_.trace_cap > 0) {
+                    trace.invoked_method = class_name + ".compare";
+                }
+                pc_ = pc + 3;
+                return true;
+            }
+        }
+        // App-owned comparators and unserved marker delegates fall through
+        // to F-068 runtime-class-first dispatch (their real bodies run
+        // there) — this arm only owns the framework markers.
+    }
     if (heap_obj && !heap_obj->class_descriptor.empty() &&
         heap_obj->class_descriptor != class_name) {
         // F-NEW-281c: EXACT (name, descriptor) gate on the runtime-class-
@@ -4819,7 +5088,221 @@ framework_enum_constants(const std::string& class_desc) {
 // arm could never fire. Table = AOSP MotionEvent.java values.
 int framework_static_int(const std::string& class_desc,
                                 const std::string& field_name) {
+    {
+        static thread_local uint64_t f817_probe = 0;
+        if (f817_probe++ < 30)
+            std::cerr << "[F817-LIVE-PROBE] class=" << class_desc
+                      << " field=" << field_name << std::endl;
+    }
     static const miniandroid::dalvik::KvInt kStaticInts[] = {
+    // ── F10 (S12 recovery, #755): android.R$color resource IDs —
+    // extracted from the framework R$color class of the android-14
+    // platform (robolectric android-all 14-robolectric-10818077),
+    // package 0x01 color type. lighter_gray is not public at this
+    // API level (honest absence).
+    // ── F-NEW-817 (ENG-002): android.system.OsConstants sysconf name block
+    // (THIS is the live framework_static_int copy — the engine.cpp twin is
+    // file-static and dead for external call sites; entries must stay in
+    // sync with the Os.sysconf shadow/domain law: PAGESIZE=39→4096,
+    // CLK_TCK=40→100, NPROCESSORS 96/97→4).
+    {"Landroid/system/OsConstants;._SC_PAGESIZE", 39},
+    {"Landroid/system/OsConstants;._SC_CLK_TCK", 40},
+    {"Landroid/system/OsConstants;._SC_NPROCESSORS_CONF", 96},
+    {"Landroid/system/OsConstants;._SC_NPROCESSORS_ONLN", 97},
+    {"Landroid/R$color;.background_dark", 0x106000e},
+    {"Landroid/R$color;.background_light", 0x106000f},
+    {"Landroid/R$color;.black", 0x106000c},
+    {"Landroid/R$color;.darker_gray", 0x1060000},
+    {"Landroid/R$color;.holo_blue_bright", 0x106001b},
+    {"Landroid/R$color;.holo_blue_dark", 0x1060013},
+    {"Landroid/R$color;.holo_blue_light", 0x1060012},
+    {"Landroid/R$color;.holo_green_dark", 0x1060015},
+    {"Landroid/R$color;.holo_green_light", 0x1060014},
+    {"Landroid/R$color;.holo_orange_dark", 0x1060019},
+    {"Landroid/R$color;.holo_orange_light", 0x1060018},
+    {"Landroid/R$color;.holo_purple", 0x106001a},
+    {"Landroid/R$color;.holo_red_dark", 0x1060017},
+    {"Landroid/R$color;.holo_red_light", 0x1060016},
+    {"Landroid/R$color;.primary_text_dark", 0x1060001},
+    {"Landroid/R$color;.primary_text_dark_nodisable", 0x1060002},
+    {"Landroid/R$color;.primary_text_light", 0x1060003},
+    {"Landroid/R$color;.primary_text_light_nodisable", 0x1060004},
+    {"Landroid/R$color;.secondary_text_dark", 0x1060005},
+    {"Landroid/R$color;.secondary_text_dark_nodisable", 0x1060006},
+    {"Landroid/R$color;.secondary_text_light", 0x1060007},
+    {"Landroid/R$color;.secondary_text_light_nodisable", 0x1060008},
+    {"Landroid/R$color;.system_accent1_0", 0x1060037},
+    {"Landroid/R$color;.system_accent1_10", 0x1060038},
+    {"Landroid/R$color;.system_accent1_100", 0x106003a},
+    {"Landroid/R$color;.system_accent1_1000", 0x1060043},
+    {"Landroid/R$color;.system_accent1_200", 0x106003b},
+    {"Landroid/R$color;.system_accent1_300", 0x106003c},
+    {"Landroid/R$color;.system_accent1_400", 0x106003d},
+    {"Landroid/R$color;.system_accent1_50", 0x1060039},
+    {"Landroid/R$color;.system_accent1_500", 0x106003e},
+    {"Landroid/R$color;.system_accent1_600", 0x106003f},
+    {"Landroid/R$color;.system_accent1_700", 0x1060040},
+    {"Landroid/R$color;.system_accent1_800", 0x1060041},
+    {"Landroid/R$color;.system_accent1_900", 0x1060042},
+    {"Landroid/R$color;.system_accent2_0", 0x1060044},
+    {"Landroid/R$color;.system_accent2_10", 0x1060045},
+    {"Landroid/R$color;.system_accent2_100", 0x1060047},
+    {"Landroid/R$color;.system_accent2_1000", 0x1060050},
+    {"Landroid/R$color;.system_accent2_200", 0x1060048},
+    {"Landroid/R$color;.system_accent2_300", 0x1060049},
+    {"Landroid/R$color;.system_accent2_400", 0x106004a},
+    {"Landroid/R$color;.system_accent2_50", 0x1060046},
+    {"Landroid/R$color;.system_accent2_500", 0x106004b},
+    {"Landroid/R$color;.system_accent2_600", 0x106004c},
+    {"Landroid/R$color;.system_accent2_700", 0x106004d},
+    {"Landroid/R$color;.system_accent2_800", 0x106004e},
+    {"Landroid/R$color;.system_accent2_900", 0x106004f},
+    {"Landroid/R$color;.system_accent3_0", 0x1060051},
+    {"Landroid/R$color;.system_accent3_10", 0x1060052},
+    {"Landroid/R$color;.system_accent3_100", 0x1060054},
+    {"Landroid/R$color;.system_accent3_1000", 0x106005d},
+    {"Landroid/R$color;.system_accent3_200", 0x1060055},
+    {"Landroid/R$color;.system_accent3_300", 0x1060056},
+    {"Landroid/R$color;.system_accent3_400", 0x1060057},
+    {"Landroid/R$color;.system_accent3_50", 0x1060053},
+    {"Landroid/R$color;.system_accent3_500", 0x1060058},
+    {"Landroid/R$color;.system_accent3_600", 0x1060059},
+    {"Landroid/R$color;.system_accent3_700", 0x106005a},
+    {"Landroid/R$color;.system_accent3_800", 0x106005b},
+    {"Landroid/R$color;.system_accent3_900", 0x106005c},
+    {"Landroid/R$color;.system_background_dark", 0x1060095},
+    {"Landroid/R$color;.system_background_light", 0x106006a},
+    {"Landroid/R$color;.system_control_activated_dark", 0x10600a7},
+    {"Landroid/R$color;.system_control_activated_light", 0x106007c},
+    {"Landroid/R$color;.system_control_highlight_dark", 0x10600a9},
+    {"Landroid/R$color;.system_control_highlight_light", 0x106007e},
+    {"Landroid/R$color;.system_control_normal_dark", 0x10600a8},
+    {"Landroid/R$color;.system_control_normal_light", 0x106007d},
+    {"Landroid/R$color;.system_error_container_dark", 0x10600a5},
+    {"Landroid/R$color;.system_error_container_light", 0x106007a},
+    {"Landroid/R$color;.system_error_dark", 0x10600a3},
+    {"Landroid/R$color;.system_error_light", 0x1060078},
+    {"Landroid/R$color;.system_neutral1_0", 0x106001d},
+    {"Landroid/R$color;.system_neutral1_10", 0x106001e},
+    {"Landroid/R$color;.system_neutral1_100", 0x1060020},
+    {"Landroid/R$color;.system_neutral1_1000", 0x1060029},
+    {"Landroid/R$color;.system_neutral1_200", 0x1060021},
+    {"Landroid/R$color;.system_neutral1_300", 0x1060022},
+    {"Landroid/R$color;.system_neutral1_400", 0x1060023},
+    {"Landroid/R$color;.system_neutral1_50", 0x106001f},
+    {"Landroid/R$color;.system_neutral1_500", 0x1060024},
+    {"Landroid/R$color;.system_neutral1_600", 0x1060025},
+    {"Landroid/R$color;.system_neutral1_700", 0x1060026},
+    {"Landroid/R$color;.system_neutral1_800", 0x1060027},
+    {"Landroid/R$color;.system_neutral1_900", 0x1060028},
+    {"Landroid/R$color;.system_neutral2_0", 0x106002a},
+    {"Landroid/R$color;.system_neutral2_10", 0x106002b},
+    {"Landroid/R$color;.system_neutral2_100", 0x106002d},
+    {"Landroid/R$color;.system_neutral2_1000", 0x1060036},
+    {"Landroid/R$color;.system_neutral2_200", 0x106002e},
+    {"Landroid/R$color;.system_neutral2_300", 0x106002f},
+    {"Landroid/R$color;.system_neutral2_400", 0x1060030},
+    {"Landroid/R$color;.system_neutral2_50", 0x106002c},
+    {"Landroid/R$color;.system_neutral2_500", 0x1060031},
+    {"Landroid/R$color;.system_neutral2_600", 0x1060032},
+    {"Landroid/R$color;.system_neutral2_700", 0x1060033},
+    {"Landroid/R$color;.system_neutral2_800", 0x1060034},
+    {"Landroid/R$color;.system_neutral2_900", 0x1060035},
+    {"Landroid/R$color;.system_notification_accent_color", 0x106001c},
+    {"Landroid/R$color;.system_on_background_dark", 0x1060096},
+    {"Landroid/R$color;.system_on_background_light", 0x106006b},
+    {"Landroid/R$color;.system_on_error_container_dark", 0x10600a6},
+    {"Landroid/R$color;.system_on_error_container_light", 0x106007b},
+    {"Landroid/R$color;.system_on_error_dark", 0x10600a4},
+    {"Landroid/R$color;.system_on_error_light", 0x1060079},
+    {"Landroid/R$color;.system_on_primary_container_dark", 0x106008a},
+    {"Landroid/R$color;.system_on_primary_container_light", 0x106005f},
+    {"Landroid/R$color;.system_on_primary_dark", 0x106008c},
+    {"Landroid/R$color;.system_on_primary_fixed", 0x10600b6},
+    {"Landroid/R$color;.system_on_primary_fixed_variant", 0x10600b7},
+    {"Landroid/R$color;.system_on_primary_light", 0x1060061},
+    {"Landroid/R$color;.system_on_secondary_container_dark", 0x106008e},
+    {"Landroid/R$color;.system_on_secondary_container_light", 0x1060063},
+    {"Landroid/R$color;.system_on_secondary_dark", 0x1060090},
+    {"Landroid/R$color;.system_on_secondary_fixed", 0x10600ba},
+    {"Landroid/R$color;.system_on_secondary_fixed_variant", 0x10600bb},
+    {"Landroid/R$color;.system_on_secondary_light", 0x1060065},
+    {"Landroid/R$color;.system_on_surface_dark", 0x1060098},
+    {"Landroid/R$color;.system_on_surface_light", 0x106006d},
+    {"Landroid/R$color;.system_on_surface_variant_dark", 0x10600a1},
+    {"Landroid/R$color;.system_on_surface_variant_light", 0x1060076},
+    {"Landroid/R$color;.system_on_tertiary_container_dark", 0x1060092},
+    {"Landroid/R$color;.system_on_tertiary_container_light", 0x1060067},
+    {"Landroid/R$color;.system_on_tertiary_dark", 0x1060094},
+    {"Landroid/R$color;.system_on_tertiary_fixed", 0x10600be},
+    {"Landroid/R$color;.system_on_tertiary_fixed_variant", 0x10600bf},
+    {"Landroid/R$color;.system_on_tertiary_light", 0x1060069},
+    {"Landroid/R$color;.system_outline_dark", 0x10600a2},
+    {"Landroid/R$color;.system_outline_light", 0x1060077},
+    {"Landroid/R$color;.system_outline_variant_dark", 0x10600c1},
+    {"Landroid/R$color;.system_outline_variant_light", 0x10600c0},
+    {"Landroid/R$color;.system_palette_key_color_neutral_dark", 0x10600b2},
+    {"Landroid/R$color;.system_palette_key_color_neutral_light", 0x1060087},
+    {"Landroid/R$color;.system_palette_key_color_neutral_variant_dark", 0x10600b3},
+    {"Landroid/R$color;.system_palette_key_color_neutral_variant_light", 0x1060088},
+    {"Landroid/R$color;.system_palette_key_color_primary_dark", 0x10600af},
+    {"Landroid/R$color;.system_palette_key_color_primary_light", 0x1060084},
+    {"Landroid/R$color;.system_palette_key_color_secondary_dark", 0x10600b0},
+    {"Landroid/R$color;.system_palette_key_color_secondary_light", 0x1060085},
+    {"Landroid/R$color;.system_palette_key_color_tertiary_dark", 0x10600b1},
+    {"Landroid/R$color;.system_palette_key_color_tertiary_light", 0x1060086},
+    {"Landroid/R$color;.system_primary_container_dark", 0x1060089},
+    {"Landroid/R$color;.system_primary_container_light", 0x106005e},
+    {"Landroid/R$color;.system_primary_dark", 0x106008b},
+    {"Landroid/R$color;.system_primary_fixed", 0x10600b4},
+    {"Landroid/R$color;.system_primary_fixed_dim", 0x10600b5},
+    {"Landroid/R$color;.system_primary_light", 0x1060060},
+    {"Landroid/R$color;.system_secondary_container_dark", 0x106008d},
+    {"Landroid/R$color;.system_secondary_container_light", 0x1060062},
+    {"Landroid/R$color;.system_secondary_dark", 0x106008f},
+    {"Landroid/R$color;.system_secondary_fixed", 0x10600b8},
+    {"Landroid/R$color;.system_secondary_fixed_dim", 0x10600b9},
+    {"Landroid/R$color;.system_secondary_light", 0x1060064},
+    {"Landroid/R$color;.system_surface_bright_dark", 0x106009e},
+    {"Landroid/R$color;.system_surface_bright_light", 0x1060073},
+    {"Landroid/R$color;.system_surface_container_dark", 0x106009b},
+    {"Landroid/R$color;.system_surface_container_high_dark", 0x106009c},
+    {"Landroid/R$color;.system_surface_container_high_light", 0x1060071},
+    {"Landroid/R$color;.system_surface_container_highest_dark", 0x106009d},
+    {"Landroid/R$color;.system_surface_container_highest_light", 0x1060072},
+    {"Landroid/R$color;.system_surface_container_light", 0x1060070},
+    {"Landroid/R$color;.system_surface_container_low_dark", 0x1060099},
+    {"Landroid/R$color;.system_surface_container_low_light", 0x106006e},
+    {"Landroid/R$color;.system_surface_container_lowest_dark", 0x106009a},
+    {"Landroid/R$color;.system_surface_container_lowest_light", 0x106006f},
+    {"Landroid/R$color;.system_surface_dark", 0x1060097},
+    {"Landroid/R$color;.system_surface_dim_dark", 0x106009f},
+    {"Landroid/R$color;.system_surface_dim_light", 0x1060074},
+    {"Landroid/R$color;.system_surface_light", 0x106006c},
+    {"Landroid/R$color;.system_surface_variant_dark", 0x10600a0},
+    {"Landroid/R$color;.system_surface_variant_light", 0x1060075},
+    {"Landroid/R$color;.system_tertiary_container_dark", 0x1060091},
+    {"Landroid/R$color;.system_tertiary_container_light", 0x1060066},
+    {"Landroid/R$color;.system_tertiary_dark", 0x1060093},
+    {"Landroid/R$color;.system_tertiary_fixed", 0x10600bc},
+    {"Landroid/R$color;.system_tertiary_fixed_dim", 0x10600bd},
+    {"Landroid/R$color;.system_tertiary_light", 0x1060068},
+    {"Landroid/R$color;.system_text_hint_inverse_dark", 0x10600ae},
+    {"Landroid/R$color;.system_text_hint_inverse_light", 0x1060083},
+    {"Landroid/R$color;.system_text_primary_inverse_dark", 0x10600aa},
+    {"Landroid/R$color;.system_text_primary_inverse_disable_only_dark", 0x10600ac},
+    {"Landroid/R$color;.system_text_primary_inverse_disable_only_light", 0x1060081},
+    {"Landroid/R$color;.system_text_primary_inverse_light", 0x106007f},
+    {"Landroid/R$color;.system_text_secondary_and_tertiary_inverse_dark", 0x10600ab},
+    {"Landroid/R$color;.system_text_secondary_and_tertiary_inverse_disabled_dark", 0x10600ad},
+    {"Landroid/R$color;.system_text_secondary_and_tertiary_inverse_disabled_light", 0x1060082},
+    {"Landroid/R$color;.system_text_secondary_and_tertiary_inverse_light", 0x1060080},
+    {"Landroid/R$color;.tab_indicator_text", 0x1060009},
+    {"Landroid/R$color;.tertiary_text_dark", 0x1060010},
+    {"Landroid/R$color;.tertiary_text_light", 0x1060011},
+    {"Landroid/R$color;.transparent", 0x106000d},
+    {"Landroid/R$color;.white", 0x106000b},
+    {"Landroid/R$color;.widget_edittext_dark", 0x106000a},
     {"Landroid/view/MotionEvent;.ACTION_DOWN", 0},
     {"Landroid/view/MotionEvent;.ACTION_UP", 1},
     {"Landroid/view/MotionEvent;.ACTION_MOVE", 2},

@@ -295,8 +295,8 @@ public:
     explicit VirtualDispatcher(MethodResolver* r)
         : resolver(r) {
         // Default executor just logs the call
-        executor = [](const RuntimeMethodInfo* method,
-                      const std::vector<json>& args,
+        executor = []([[maybe_unused]] const RuntimeMethodInfo* method,
+                      [[maybe_unused]] const std::vector<json>& args,
                       InvocationContext& ctx) -> json {
             ctx.executed_successfully = true;
             ctx.return_value = nullptr;  // void method
@@ -631,8 +631,8 @@ public:
         container.add_class(std::move(cat));
         
         // Set up a simple executor that logs which method runs
-        dispatcher.set_executor([](const RuntimeMethodInfo* method,
-                                   const std::vector<json>& args,
+        dispatcher.set_executor([]([[maybe_unused]] const RuntimeMethodInfo* method,
+                                   [[maybe_unused]] const std::vector<json>& args,
                                    InvocationContext& ctx) -> json {
             // Simulate different behavior based on method name
             std::string sound;

@@ -2316,6 +2316,15 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                         // Deterministic tick: reuse the number the start()
                         // law sealed into the asset name; per-reader fallback
                         // = a bounded counter (run-order deterministic).
+                        // F-NEW-816 (ENG-002 cpu%): the sealed tick NEVER
+                        // advances for a long-lived su session — every app
+                        // sampling cycle re-read the same stream and got the
+                        // identical snapshot, so proc-time deltas were 0/0 →
+                        // NaN → the app rendered "?" for cpu%. A real kernel
+                        // advances /proc totals between reads: keep a
+                        // per-reader monotonic read counter ON THE STREAM
+                        // object (heap field) and add it to the sealed tick.
+                        // Same run order → same counter sequence → same faces.
                         unsigned long long f752_tick = 0;
                         size_t f752_h = asset_path.rfind('#');
                         if (f752_h != std::string::npos)
@@ -2325,7 +2334,28 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                             static thread_local unsigned long long f752_ct = 0;
                             f752_tick = f752_ct++;
                         }
-                        f752_content = virtual_proc_snapshot(f752_cmd, f752_tick);
+                        // F-NEW-818 (ENG-002 calibration): a kernel's
+                        // /proc totals advance with TIME, not with read
+                        // calls. The per-read counter (816 rev1) inflated
+                        // the tick rate to ~13×clk_tck and the app rendered
+                        // >400% chips. Derive the tick from the ONE device
+                        // clock (clk_tck=100 → 1 tick per 10ms); the sealed
+                        // asset tick stays as the no-clock fallback.
+                        unsigned long long f818_tick_eff = f752_tick;
+                        if (shadow_registry_) {
+                            if (auto* f818_hs =
+                                    shadow_registry_->find_as<
+                                        framework::HandlerShadow>()) {
+                                int64_t f818_now =
+                                    f818_hs->device_now_ms();
+                                if (f818_now > 0)
+                                    f818_tick_eff =
+                                        static_cast<unsigned long long>(
+                                            f818_now / 10);
+                            }
+                        }
+                        f752_content = virtual_proc_snapshot(f752_cmd,
+                                                             f818_tick_eff);
                         static thread_local uint64_t f752_sv_n = 0;
                         if (f752_sv_n++ < 12)
                             std::cerr << "[F-NEW-752D] readLine serves \""
@@ -3268,7 +3298,34 @@ bool DalvikExecutionEngine::try_recursive_invoke(
             // bytecode now.
             const bool f566_compute_desc =
                 method_descriptor.find("BiFunction") != std::string::npos;
-            should_bypass =
+            // F-NEW-807 (TWOAPP-8 WAVE-2f): also force-bridge newKeySet on
+            // the PLATFORM class. The bundled framework dex carries a real
+            // body (`new KeySetView(new CHM(), TRUE)`), but the synthetic
+            // KeySetView construction leaves the receiver unusable —
+            // DroidTop's `view.contains(pid)` then died on a null receiver
+            // (F447 receipt, tw_dt801.log line 2181) AFTER the label chain
+            // (F-NEW-804/804b/805) was fixed. The bridge's F-NEW-806/806b
+            // KeySetView handlers own this surface now: a synthetic view
+            // whose __chm_map__ backing store actually answers add/contains.
+            // The desugared j$ CHM keeps executing real bytecode (F-467 law
+            // unchanged — only the platform class is redirected).
+            // F-NEW-808 (2026-12-04, this session): the 807 bypass covered
+            // ONLY newKeySet — but DroidTop's row gate calls the 0-ARG
+            // keySet() (descriptor "()..."), whose real desugared body ran
+            // the same unusable synthetic construction → the SAME F447
+            // null-receiver NPE reproduced at Lb/b;.a pc=41, killing
+            // MainActivity.onCreate before the adapter-fill wiring (fresh
+            // tw_dt801.log line 2181, byte-identical line number = the
+            // 807 fix never covered this call). LAW: the platform-class
+            // redirect owns BOTH minting entry points (newKeySet and the
+            // 0-arg keySet); the mapped-value keySet(V) overload keeps its
+            // real body (different backing semantics, no evidence yet).
+            const bool f807_platform_newkeyset =
+                declaring_class == "Ljava/util/concurrent/ConcurrentHashMap;" &&
+                (method_name == "newKeySet" ||
+                 (method_name == "keySet" &&
+                  method_descriptor.rfind("()", 0) == 0));
+            should_bypass = f807_platform_newkeyset ||
                 (declaring_class == "Lj$/util/concurrent/ConcurrentHashMap;" &&
                  f566_compute_desc &&
                  (method_name == ".e" || method_name == "e" ||

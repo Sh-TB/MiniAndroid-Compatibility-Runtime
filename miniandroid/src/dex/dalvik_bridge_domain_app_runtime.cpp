@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
 #include "framework/android_shadows.h"  // F-NEW-689: ThreadShadow full type
 #include "framework/vector_raster.h"  // S27-W1: the vector rasterization law
 #include <limits>  // W20-K (S237-WS6): INVALID_ROW_ID
@@ -8858,6 +8859,38 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        if (method == "getMemoryInfo" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF) {
+            // F-NEW-814 (S12 recovery): the real MemoryInfo producer.
+            // AOSP: getMemoryInfo(MemoryInfo outInfo) FILLS the
+            // caller-allocated object (this was unimplemented → the object
+            // stayed zero-filled and AnotherMonitor's memory panel read 0s).
+            // Values come from the ONE meminfo authority (dex/meminfo_law.h)
+            // — the same numbers `cat /proc/meminfo` answers in-process.
+            // Tick: a monotonic call counter keeps replay determinism (each
+            // poll advances the deterministic meminfo tick exactly like the
+            // f752 snapshot law's #tick parameter).
+            static thread_local unsigned long long f814_tick = 0;
+            const auto m814 = miniandroid::dalvik::meminfo_law_values(
+                f814_tick++);
+            auto set_j = [&](const char* fld, int64_t v) {
+                heap_.set_object_field(args[1].object_id, fld,
+                                       DalvikValue::make_long(v));
+            };
+            set_j("availMem",
+                  miniandroid::dalvik::meminfo_law_bytes(m814.avail_kb));
+            set_j("totalMem",
+                  miniandroid::dalvik::meminfo_law_bytes(m814.total_kb));
+            set_j("threshold",
+                  miniandroid::dalvik::meminfo_law_bytes(m814.threshold_kb));
+            heap_.set_object_field(
+                args[1].object_id, "lowMemory",
+                DalvikValue::make_bool(
+                    miniandroid::dalvik::meminfo_law_is_low(m814)));
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
     }
 
     // ────────────────────────────────────────────────────────────────────────
@@ -9333,6 +9366,90 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     // (getDeclaredField("primaryCpuAbi")), passes it to its recorder, and
     // NPEs 'String.equals on null' when absent.
     // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-804b (TWOAPP-8 WAVE-2d): ApplicationInfo.loadLabel — AOSP
+    // PackageManager.loadLabel NEVER returns null: it falls back to the
+    // package name when no label is set. DroidTop calls
+    // info.loadLabel(pm).toString() per row; without this bridge the miss
+    // returned null and the .toString() NPE killed V0.run.
+    // F-NEW-805 (TWOAPP-8 WAVE-2d): PackageManager.getApplicationLabel —
+    // AOSP returns a NON-null CharSequence (the ApplicationInfo label, or
+    // the package name when no label). DroidTop calls
+    // pm.getApplicationLabel(info).toString() per row; the miss returned
+    // null and the .toString() NPE killed V0.run after one poll cycle
+    // (the F-NEW-804 evidence chain: app_labels=true → per-row label
+    // lookup → death at pc=3383).
+    if (method == "getApplicationLabel" &&
+        class_name.find("PackageManager") != std::string::npos) {
+        uint32_t f805_info = 0;
+        for (const auto& a : args)
+            if (a.type == DalvikType::OBJECT_REF && a.object_id != 0) {
+                f805_info = a.object_id;
+                break;
+            }
+        std::string f805_label;
+        if (f805_info && heap_.has_object(f805_info)) {
+            auto f805_l = heap_.get_object_field(f805_info, "label");
+            if (f805_l.has_value() && f805_l->type == DalvikType::STRING_REF)
+                f805_label = f805_l->string_val;
+            if (f805_label.empty()) {
+                auto f805_p =
+                    heap_.get_object_field(f805_info, "packageName");
+                if (f805_p.has_value() &&
+                    f805_p->type == DalvikType::STRING_REF)
+                    f805_label = f805_p->string_val;
+            }
+        }
+        // F-NEW-813: AOSP PackageManager.getApplicationLabel NEVER returns
+        // null/empty — the label chain ends at the package name. When the
+        // info object reached us field-empty (split-TU singleton split,
+        // o1337-vs-o1339 evidence 2026-12-04), resolve through the package
+        // the app looked up immediately before this call.
+        if (f805_label.empty() && !f805_last_appinfo_pkg_.empty())
+            f805_label = f805_last_appinfo_pkg_;
+        {
+            static thread_local uint64_t f813_n = 0;
+            if (f813_n < 16) { ++f813_n;
+                std::cerr << "[F-NEW-813-LABEL] \"" << f805_label
+                          << "\" info=o" << f805_info << std::endl; }
+        }
+        result = DalvikValue::make_string(
+            f805_label.empty() ? std::string("unknown") : f805_label, 1);
+        // ENG-001 stage-10 diag: is THIS 805 law actually reached, and what
+        // does it read? Bounded receipt; answers the unknown-rows split-TU
+        // question directly.
+        {
+            static thread_local uint64_t f805_diag = 0;
+            if (f805_diag < 16) { ++f805_diag;
+                std::cerr << "[F-NEW-805-DIAG] label=\"" << f805_label
+                          << "\" info=o" << f805_info << " argn=" << args.size()
+                          << std::endl; }
+        }
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "loadLabel" &&
+        class_name.find("ApplicationInfo") != std::string::npos) {
+        uint32_t f804b_recv = (!args.empty() &&
+                               args[0].type == DalvikType::OBJECT_REF)
+                                  ? args[0].object_id : 0;
+        std::string f804b_label;
+        if (f804b_recv && heap_.has_object(f804b_recv)) {
+            auto f804b_l = heap_.get_object_field(f804b_recv, "label");
+            if (f804b_l.has_value() && f804b_l->type == DalvikType::STRING_REF)
+                f804b_label = f804b_l->string_val;
+            if (f804b_label.empty()) {
+                auto f804b_p =
+                    heap_.get_object_field(f804b_recv, "packageName");
+                if (f804b_p.has_value() &&
+                    f804b_p->type == DalvikType::STRING_REF)
+                    f804b_label = f804b_p->string_val;
+            }
+        }
+        result = DalvikValue::make_string(
+            f804b_label.empty() ? std::string("unknown") : f804b_label, 1);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (method == "getApplicationInfo" &&
         (class_name.find("Context") != std::string::npos ||
          class_name.find("Activity") != std::string::npos)) {
@@ -9526,6 +9643,56 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── F-NEW-810 (2026-12-04): PackageManager.getApplicationIcon(String)
+    // and (ApplicationInfo) — AOSP PackageManager.getApplicationIcon NEVER
+    // returns null for a known package (throws NameNotFoundException
+    // otherwise). Evidence: DroidTop's process loader (Lb/V0;.run →
+    // Lb/b;.a, androguard pc=96 = engine unit 48) calls
+    // pm.getApplicationIcon(pkg) for every row package; the unanswered
+    // law returned null and Kotlin Intrinsics (Lj/d;.d) threw
+    // "getApplicationIcon(...) must not be null" → the loader thread died
+    // BEFORE its CHM icon-cache put and before the adapter rows filled
+    // (C102 count=0 chain, tw_dt801.log line 2200). The M3 F-005 law
+    // already proves bare Drawable objects survive the app draw path
+    // (setBounds/createBitmap/draw), so this returns a REAL Drawable
+    // labeled with the package. PARTIAL honesty note: the unknown-package
+    // NameNotFoundException contract is deferred (no label census yet) —
+    // every package answers non-null for now; icons render via the
+    // existing generic drawable pipeline (blank content, no app-specific
+    // art), which is honest runtime behavior, not a visual substitution.
+    if (method == "getApplicationIcon" &&
+        class_name.find("PackageManager") != std::string::npos &&
+        !args.empty()) {
+        uint32_t f810_drawable = heap_.allocate(
+            "Landroid/graphics/drawable/Drawable;", pc_, 0);
+        std::string f810_pkg;
+        if (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+            f810_pkg = args[1].string_val;
+        else if (args.size() > 1 && args[1].type == DalvikType::OBJECT_REF) {
+            auto f810_pn =
+                heap_.get_object_field(args[1].object_id, "packageName");
+            if (f810_pn.has_value() &&
+                f810_pn->type == DalvikType::STRING_REF)
+                f810_pkg = f810_pn->string_val;
+        }
+        if (!f810_pkg.empty())
+            heap_.set_object_field(
+                f810_drawable, "__icon_pkg__",
+                DalvikValue::make_string(f810_pkg, 0));
+        {
+            static thread_local uint64_t f810_n = 0;
+            if (f810_n < 40) { ++f810_n;
+                std::cerr << "[F-NEW-810] getApplicationIcon pkg=" << f810_pkg
+                          << " drawable=o" << f810_drawable
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc_
+                          << std::endl; }
+        }
+        result = DalvikValue::make_object(
+            f810_drawable, "Landroid/graphics/drawable/Drawable;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     // ── F-NEW-488 (CONT-156 Train 5): PackageManager.getApplicationInfo ──
     // ROOT CAUSE (ricochlime decode): Lu0/j;.t calls getPackageManager().
     // getApplicationInfo(pkg, GET_META_DATA=128) and reads .metaData — the
@@ -9541,6 +9708,14 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
         args.size() >= 2) {
         std::string want_pkg;
         if (args[1].type == DalvikType::STRING_REF) want_pkg = args[1].string_val;
+        // F-NEW-813 (stage-10 label resolution): record the package this
+        // lookup is for. AOSP apps call getApplicationInfo(pkg) and
+        // getApplicationLabel(info) back-to-back; the label law below uses
+        // this as the identity source when the info object it receives
+        // carries no fields (the split-TU singleton split: two live
+        // get_or_create_singleton impls returned o1337 vs o1339 — the
+        // label law saw the EMPTY one).
+        f805_last_appinfo_pkg_ = want_pkg;
         const bool own = want_pkg.empty() || want_pkg == package_name_;
         // ── CODER7 WAVE-9: consult the W5 store index BEFORE declaring
         // "not installed" — an INSTALLED foreign package answers a REAL
@@ -9582,7 +9757,45 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
             return true;
         }
         if (!own) {
-            // AOSP: throws NameNotFoundException for an uninstalled package.
+            // F-NEW-804 (TWOAPP-8 WAVE-2d): known-synthetic system packages
+            // answer a seeded ApplicationInfo instead of NameNotFoundException.
+            // Evidence: DroidTop's row builder looks up the package behind
+            // every /proc pid row (com.android.systemui / com.android.launcher3
+            // are REAL packages on any Android device). The deferred throw +
+            // null-result pair then killed V0.run with a null `.toString()`
+            // NPE one pc later, stopping the poll after ONE cycle. AOSP
+            // PackageManager NEVER returns null from getApplicationInfo.
+            static const char* const f804_synth_pkgs[] = {
+                "com.android.systemui", "com.android.launcher3",
+                "com.android.settings", "com.android.providers.contacts",
+                "com.android.providers.media", "com.android.phone",
+                "com.android.server.telecom", "android"};
+            bool f804_known = false;
+            for (const char* sp : f804_synth_pkgs)
+                if (want_pkg == sp) { f804_known = true; break; }
+            if (f804_known) {
+                result = get_or_create_singleton(
+                    "Landroid/content/pm/ApplicationInfo;");
+                if (result.type == DalvikType::OBJECT_REF &&
+                    heap_.has_object(result.object_id)) {
+                    heap_.set_object_field(
+                        result.object_id, "packageName",
+                        DalvikValue::make_string(want_pkg, 0));
+                    heap_.set_object_field(
+                        result.object_id, "label",
+                        DalvikValue::make_string(want_pkg, 0));
+                    heap_.set_object_field(
+                        result.object_id, "dataDir",
+                        DalvikValue::make_string("/data/data/" + want_pkg, 0));
+                    heap_.set_object_field(result.object_id, "enabled",
+                                           DalvikValue::make_bool(true));
+                }
+                std::cerr << "[F-NEW-804-APPINFO] synthetic " << want_pkg
+                          << " oid=" << result.object_id
+                          << std::endl;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
             raise_synthetic_exception(
                 "Landroid/content/pm/PackageManager$NameNotFoundException;",
                 want_pkg, "f488-name-not-found");

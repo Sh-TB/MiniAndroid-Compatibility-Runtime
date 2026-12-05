@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "dex/anim_state_law.h"  // T9-M01: Animation state pure law
 
 namespace miniandroid {
 namespace dalvik {
@@ -5942,18 +5943,104 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
-    if (class_name == "Landroid/view/animation/Animation;" ||
+    if (class_name.rfind("Landroid/view/animation/", 0) == 0 ||
         (class_name.find("Interpolator;") != std::string::npos &&
          method != "<init>")) {
-        // View-animation state family (AOSP Animation.java): the setters
-        // are void/fluent no-ops over per-object fields; getters answer
-        // the stored defaults; start/cancel/reset are void.
-        if (method == "setInterpolator" || method == "setDuration" ||
-            method == "setRepeatCount" || method == "setRepeatMode" ||
-            method == "setFillAfter" || method == "setFillBefore" ||
-            method == "setStartOffset" || method == "setZAdjustment" ||
+        // View-animation state family (AOSP Animation.java). T9-M01: the
+        // per-object state is now STORED on the animation object's heap
+        // fields instead of answering constants — setDuration(1000) +
+        // getDuration() must round-trip (was hardcoded 300), hasStarted/
+        // hasEnded follow start()/cancel()/end() (were constant false).
+        // Receiver = args[0] (same convention as every other instance
+        // law here). Defaults match AOSP Animation.java field init:
+        // mDuration=300, mStartOffset=0, mRepeatCount=0, fill flags false.
+        const uint32_t anim_oid =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+             args[0].object_id != 0)
+                ? args[0].object_id : 0u;
+        // Heap-backed state: read the __anim_*__ fields into the pure-law
+        // struct (missing fields = AOSP defaults), mutate through the pure
+        // law, write back. Single mapping source = anim_state_field().
+        AnimStateLaw st;
+        if (anim_oid) {
+            auto rd_i64 = [&](const char* slot) {
+                if (auto v = heap_.get_object_field(
+                        anim_oid, anim_state_field(slot));
+                    v.has_value() && v->type == DalvikType::INT64)
+                    return v->long_val;
+                return int64_t(0);
+            };
+            auto rd_b = [&](const char* slot) {
+                if (auto v = heap_.get_object_field(
+                        anim_oid, anim_state_field(slot));
+                    v.has_value() && v->type == DalvikType::BOOLEAN)
+                    return v->bool_val;
+                return false;
+            };
+            st.duration = rd_i64("duration");
+            st.start_offset = rd_i64("start_offset");
+            st.repeat_count = rd_i64("repeat_count");
+            st.fill_after = rd_b("fill_after");
+            st.fill_before = rd_b("fill_before");
+            st.started = rd_b("started");
+            st.ended = rd_b("ended");
+            st.canceled = rd_b("canceled");
+            // duration default 300 (AOSP mDuration) — slot stores 0 when
+            // absent, so re-apply the default if the field never existed.
+            if (!heap_.get_object_field(
+                     anim_oid, anim_state_field("duration")).has_value())
+                st.duration = 300;
+        }
+        if (anim_state_is_store_method(method)) {
+            bool has_l = false, has_b = false;
+            int64_t lval = 0; bool bval = false;
+            if (anim_state_uses_long_arg(method) && args.size() > 1) {
+                if (args[1].type == DalvikType::INT64) {
+                    lval = args[1].long_val; has_l = true;
+                } else if (args[1].type == DalvikType::INT32) {
+                    lval = args[1].int_val; has_l = true;
+                }
+            }
+            if (anim_state_uses_bool_arg(method) && args.size() > 1) {
+                if (args[1].type == DalvikType::BOOLEAN) {
+                    bval = args[1].bool_val; has_b = true;
+                }
+            }
+            anim_state_apply(st, method, has_l, lval, has_b, bval);
+            if (anim_oid) {
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("duration"),
+                    DalvikValue::make_long(st.duration));
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("start_offset"),
+                    DalvikValue::make_long(st.start_offset));
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("repeat_count"),
+                    DalvikValue::make_long(st.repeat_count));
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("fill_after"),
+                    DalvikValue::make_bool(st.fill_after));
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("fill_before"),
+                    DalvikValue::make_bool(st.fill_before));
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("started"),
+                    DalvikValue::make_bool(st.started));
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("ended"),
+                    DalvikValue::make_bool(st.ended));
+                heap_.set_object_field(
+                    anim_oid, anim_state_field("canceled"),
+                    DalvikValue::make_bool(st.canceled));
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setInterpolator" || method == "setRepeatMode" ||
+            method == "setZAdjustment" ||
             method == "setBackgroundColor" || method == "setDetachWallpaper"||
-            method == "start" || method == "cancel" || method == "reset" ||
+            method == "reset" ||
             method == "setAnimationListener" || method == "initialize" ||
             method == "restrictDuration" || method == "scaleCurrentDuration" ||
             method == "setRepeatable" || method == "setAllowRunAsynchronously") {
@@ -5961,21 +6048,21 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
-        if (method == "hasStarted" || method == "hasEnded") {
-            result = DalvikValue::make_bool(false);
-            status = ApiCallTrace::Status::IMPLEMENTED;
-            return true;
+        {
+            int64_t qi = 0; bool qb = false;
+            if (anim_state_query(st, method, qi, qb)) {
+                if (method == "getDuration" || method == "getStartOffset" ||
+                    method == "getRepeatCount" ||
+                    method == "computeDurationHint")
+                    result = DalvikValue::make_long(qi);
+                else
+                    result = DalvikValue::make_bool(qb);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
         }
-        if (method == "getDuration") {
-            result = DalvikValue::make_long(300);
-            status = ApiCallTrace::Status::IMPLEMENTED;
-            return true;
-        }
-        if (method == "getTransformation" || method == "computeDurationHint") {
-            if (method == "computeDurationHint")
-                result = DalvikValue::make_long(300);
-            else
-                result = DalvikValue::make_bool(true);
+        if (method == "getTransformation") {
+            result = DalvikValue::make_bool(true);
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
@@ -7485,7 +7572,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             time_t now = ::time(nullptr);
             struct tm lt {};
             localtime_r(&now, &lt);
-            return static_cast<int32_t>(lt.tm_gmtoff) * 1000;
+            return static_cast<int32_t>(ma_gmtoff(lt)) * 1000;
         };
         auto materialize_zone = [&](const std::string& id) -> uint32_t {
             static std::map<std::string, uint32_t> s108_zone_cache;
@@ -7650,7 +7737,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             localtime_r(&nowt, &lt);
             heap_.set_object_field(
                 cid, "__cal_zone_offset__",
-                DalvikValue::make_int((int32_t)lt.tm_gmtoff * 1000));
+                DalvikValue::make_int((int32_t)ma_gmtoff(lt) * 1000));
             result = DalvikValue::make_object(cid, "Ljava/util/Calendar;");
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -7689,7 +7776,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                        DalvikValue::make_long(now_ms()));
                 heap_.set_object_field(
                     rid, "__cal_zone_offset__",
-                    DalvikValue::make_int((int32_t)nlt.tm_gmtoff * 1000));
+                    DalvikValue::make_int((int32_t)ma_gmtoff(nlt) * 1000));
                 result = DalvikValue::make_void();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;

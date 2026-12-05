@@ -223,7 +223,7 @@ bool DalvikExecutionEngine::execute_new_instance(uint32_t pc, InstructionTrace& 
         heap_.set_object_field(obj_id, "fontScale", s222_fs);
         DalvikValue s222_dd;
         s222_dd.type = DalvikType::INT32;
-        s222_dd.int_val = 420;  // the ONE device density (F-149/C9-22)
+        s222_dd.int_val = (int32_t)resources::device_config().density;
         heap_.set_object_field(obj_id, "densityDpi", s222_dd);
         DalvikValue s222_or;
         s222_or.type = DalvikType::INT32;
@@ -234,25 +234,33 @@ bool DalvikExecutionEngine::execute_new_instance(uint32_t pc, InstructionTrace& 
         s222_sl.int_val = 0x40;  // SCREENLAYOUT_SIZE_NORMAL
         heap_.set_object_field(obj_id, "screenLayout", s222_sl);
     } else if (class_desc == "Landroid/util/DisplayMetrics;") {
+        // T9-M03 (#752): read the ONE screen authority (device_config) so
+        // --width/--height / MINIANDROID_SCREEN reach new-instance
+        // materializations too — the previous 1080x1920/2.625/420 hardcode
+        // violated this TU's own "ONE device identity law" comment whenever
+        // the runtime asked for another screen.
+        const auto& s222_cfg = resources::device_config();
+        const float s222_den =
+            s222_cfg.density ? (float)s222_cfg.density / 160.0f : 2.625f;
         DalvikValue s222_dm;
         s222_dm.type = DalvikType::FLOAT32;
-        s222_dm.float_val = 2.625f;  // THE device-density law (F-149)
+        s222_dm.float_val = s222_den;  // THE device-density law (F-149)
         heap_.set_object_field(obj_id, "density", s222_dm);
         DalvikValue s222_sd;
         s222_sd.type = DalvikType::FLOAT32;
-        s222_sd.float_val = 2.625f;  // scaledDensity = density × fontScale 1.0
+        s222_sd.float_val = s222_den;  // scaledDensity = density x fontScale
         heap_.set_object_field(obj_id, "scaledDensity", s222_sd);
         DalvikValue s222_ddm;
         s222_ddm.type = DalvikType::INT32;
-        s222_ddm.int_val = 420;
+        s222_ddm.int_val = (int32_t)s222_cfg.density;
         heap_.set_object_field(obj_id, "densityDpi", s222_ddm);
         DalvikValue s222_wp;
         s222_wp.type = DalvikType::INT32;
-        s222_wp.int_val = 1080;
+        s222_wp.int_val = (int32_t)s222_cfg.screenWidth;
         heap_.set_object_field(obj_id, "widthPixels", s222_wp);
         DalvikValue s222_hp;
         s222_hp.type = DalvikType::INT32;
-        s222_hp.int_val = 1920;
+        s222_hp.int_val = (int32_t)s222_cfg.screenHeight;
         heap_.set_object_field(obj_id, "heightPixels", s222_hp);
     }
 
@@ -3148,6 +3156,18 @@ bool DalvikExecutionEngine::execute_sget(uint32_t pc, InstructionTrace& trace) {
             } else {
                 result_value = DalvikValue::make_int(0);
             }
+            static_field_storage_[static_key] = result_value;
+        } else if (const int f817_val = framework_static_int(
+                       field_res.class_descriptor, field_res.field_name);
+                   f817_val >= 0) {
+            // F-NEW-817 (ENG-002): framework static INT synthesis for the
+            // INT-sget miss tail — the typed-default law here answered 0
+            // BEFORE the framework_static_int arm further down could run
+            // (probe evidence 2026-12-05: OsConstants._SC_PAGESIZE/_SC_CLK_TCK
+            // resolved to 0 and were CACHED as 0, so Os.sysconf saw name=0 →
+            // -1 → DroidTop mem "0K" + cpu% "inf?"). Consult the synthesis
+            // table first (same pattern as the R500 MeasureRect arm above).
+            result_value = DalvikValue::make_int(f817_val);
             static_field_storage_[static_key] = result_value;
         } else {
             static_field_storage_[static_key] = result_value;

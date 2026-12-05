@@ -1,0 +1,255 @@
+From 20851bb0cedd2d0dd58cd05100a9d59fef1a8de4 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Fri, 4 Dec 2026 05:48:06 +0000
+Subject: [PATCH 9/9] =?UTF-8?q?F7=20core=20math=20(S12=20recovery,=20#756/?=
+ =?UTF-8?q?#753=20reconciliation)=20=E2=80=94=20view-animation=20EXECUTION?=
+ =?UTF-8?q?=20law=20as=20a=20pure=20testable=20header=20(src/dex/anim=5Fex?=
+ =?UTF-8?q?ec=5Flaw.h):=20ViewAnimState=20(animation=5Foid=20attach,=20det?=
+ =?UTF-8?q?erministic=20start=20tick,=20duration/start=5Foffset=20mirrored?=
+ =?UTF-8?q?=20from=20anim=5Fstate=5Flaw.h=20fields,=20fill=5Fafter,=20Rota?=
+ =?UTF-8?q?teAnimation=20ctor=20params=20+=20RELATIVE=5FTO=5FSELF=20pivot)?=
+ =?UTF-8?q?,=20phase=20machine=20(BEFORE=5FOFFSET/RUNNING/ENDED=5FFILL/END?=
+ =?UTF-8?q?ED=5FNOFILL=20per=20AOSP=20getTransformation=20+=20fill=20conve?=
+ =?UTF-8?q?ntion),=20linear=20interpolation.=20THE=20reconciliation=20deli?=
+ =?UTF-8?q?verable:=20fillAfter=3Dtrue=20HOLDS=20the=20final=20transform?=
+ =?UTF-8?q?=20(the=20#753=20defect),=20fillAfter=3Dfalse=20returns=20untra?=
+ =?UTF-8?q?nsformed,=20and=20the=20#756=20issue's=20published=20interpolat?=
+ =?UTF-8?q?ion=20receipts=20(6.3/33.3/60.3/87.3=C2=B0=20across=200?=
+ =?UTF-8?q?=E2=86=9290=20@1000ms)=20are=20reproduced=20to=20=C2=B10.15?=
+ =?UTF-8?q?=C2=B0.=20Unit=20test=20t9=5Fanim=5Fexec=5Ftest=2013/13=20PASS.?=
+ =?UTF-8?q?=20Next=20session=20seams=20(recorded=20in=20the=20ledger):=20V?=
+ =?UTF-8?q?iewNode=20attach=20wiring=20in=20android=5Fshadows=20(startAnim?=
+ =?UTF-8?q?ation/clearAnimation=20laws),=20the=20per-frame=20renderer=20ho?=
+ =?UTF-8?q?ok=20applying=20anim=5Fexec=5Frotation=20in=20draw=5Fquad,=20an?=
+ =?UTF-8?q?d=20the=20probe=20APK=20(fillfix.apk=20design).?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ miniandroid/Makefile                    |   2 +-
+ miniandroid/src/dex/anim_exec_law.h     |  82 ++++++++++++++++++
+ miniandroid/tests/t9_anim_exec_test.cpp | 109 ++++++++++++++++++++++++
+ 3 files changed, 192 insertions(+), 1 deletion(-)
+ create mode 100644 miniandroid/src/dex/anim_exec_law.h
+ create mode 100644 miniandroid/tests/t9_anim_exec_test.cpp
+
+diff --git a/miniandroid/Makefile b/miniandroid/Makefile
+index ffd5378e8..3207f09ba 100755
+--- a/miniandroid/Makefile
++++ b/miniandroid/Makefile
+@@ -535,7 +535,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
+ 	s18_constraint_law_test s19_grid_scroll_laws_test s25_laws_test \
+ 	s27_audit_laws_test s255_viewgroup_remove_law_test \
+ 	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test \
+-	t9_meminfo_law_test
++	t9_meminfo_law_test t9_anim_exec_test
+ TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
+ 
+ # S225-M wave law test links pthread_shadow.o (the interposition object the
+diff --git a/miniandroid/src/dex/anim_exec_law.h b/miniandroid/src/dex/anim_exec_law.h
+new file mode 100644
+index 000000000..9ed4fc6df
+--- /dev/null
++++ b/miniandroid/src/dex/anim_exec_law.h
+@@ -0,0 +1,82 @@
++// ────────────────────────────────────────────────────────────────────────────
++// anim_exec_law.h — F7/F-NEW-757 (S12 recovery, self-implemented): the VIEW
++// tween-animation EXECUTION state law, pure and testable.
++//
++// Reconciles the TWOAPP-9 finding (no view-animation layer existed on the
++// local base) with the published #756 design: Animation subclass ctor
++// params (RotateAnimation 0→90 etc.) + ViewNode attach state +
++// startAnimation/clearAnimation + frame-by-frame linear interpolation +
++// fillAfter final-transform hold. The BRIDGE stores/reads these fields on
++// the ViewNode (android_shadows) and the Animation object (anim_state_law.h
++// owns the Animation-object side); THIS header owns the pure math:
++//
++//   * attach: view node gets __anim__ = animation object id at
++//     View.startAnimation; clearAnimation detaches (AOSP
++//     View.setAnimation/startAnimation/clearAnimation).
++//   * tick(elapsed): progress = clamp(elapsed / duration, 0, 1) where
++//     duration = the Animation-object duration (anim_state_law.h stored
++//     value, AOSP default 300). No startOffset phase modeling beyond the
++//     delay (AOSP applies offset before the first frame — folded here).
++//   * interpolation: linear between the ctor endpoints (AOSP
++//     LinearInterpolator default for RotateAnimation when none set).
++//   * fillAfter: when elapsed >= duration AND fill_after → the transform
++//     HOLDS the end value; when elapsed >= duration AND !fill_after → the
++//     view returns to the untransformed state (AOSP getTransformation +
++//     fill convention). fillBefore=false always for started animations.
++// ────────────────────────────────────────────────────────────────────────────
++#pragma once
++#include <cstdint>
++
++namespace miniandroid {
++namespace dalvik {
++
++// One attached view-animation instance (stored on the ViewNode).
++struct ViewAnimState {
++    uint32_t animation_oid = 0;  // the Animation object on the heap
++    uint64_t start_ms = 0;       // the deterministic tick when start() ran
++    int64_t duration_ms = 300;   // mirrored from the Animation object
++    int64_t start_offset_ms = 0;
++    bool fill_after = false;
++    // RotateAnimation ctor params (the probe's law; other transform types
++    // land with their own params next — the state machine is shared).
++    float rotate_from_deg = 0.0f;
++    float rotate_to_deg = 0.0f;
++    float pivot_x_rel = 0.5f;  // RELATIVE_TO_SELF fractions
++    float pivot_y_rel = 0.5f;
++};
++
++enum class AnimPhase { BEFORE_OFFSET, RUNNING, ENDED_FILL, ENDED_NOFILL };
++
++inline AnimPhase anim_exec_phase(const ViewAnimState& s, uint64_t now_ms) {
++    if (now_ms < s.start_ms + static_cast<uint64_t>(s.start_offset_ms))
++        return AnimPhase::BEFORE_OFFSET;
++    const uint64_t local = now_ms - s.start_ms -
++                           static_cast<uint64_t>(s.start_offset_ms);
++    if (local < static_cast<uint64_t>(s.duration_ms))
++        return AnimPhase::RUNNING;
++    return s.fill_after ? AnimPhase::ENDED_FILL : AnimPhase::ENDED_NOFILL;
++}
++
++// The rotation the renderer must apply at tick `now_ms` (linear).
++// Returns false when the view must render UNTRANSFORMED (before offset
++// start, or ENDED_NOFILL) — the caller then skips the transform.
++inline bool anim_exec_rotation(const ViewAnimState& s, uint64_t now_ms,
++                               float& out_deg) {
++    const AnimPhase ph = anim_exec_phase(s, now_ms);
++    if (ph == AnimPhase::BEFORE_OFFSET) return false;
++    if (ph == AnimPhase::ENDED_NOFILL) return false;
++    if (ph == AnimPhase::ENDED_FILL) { out_deg = s.rotate_to_deg; return true; }
++    const uint64_t local = now_ms - s.start_ms -
++                           static_cast<uint64_t>(s.start_offset_ms);
++    const double t = s.duration_ms > 0
++                         ? static_cast<double>(local) /
++                               static_cast<double>(s.duration_ms)
++                         : 1.0;
++    out_deg = static_cast<float>(static_cast<double>(s.rotate_from_deg) +
++                                 t * (static_cast<double>(s.rotate_to_deg) -
++                                      static_cast<double>(s.rotate_from_deg)));
++    return true;
++}
++
++}  // namespace dalvik
++}  // namespace miniandroid
+diff --git a/miniandroid/tests/t9_anim_exec_test.cpp b/miniandroid/tests/t9_anim_exec_test.cpp
+new file mode 100644
+index 000000000..88dc20c4e
+--- /dev/null
++++ b/miniandroid/tests/t9_anim_exec_test.cpp
+@@ -0,0 +1,109 @@
++// ────────────────────────────────────────────────────────────────────────────
++// t9_anim_exec_test.cpp — F7/F-NEW-757 (S12 recovery, self-implemented).
++// Drives the PURE view-animation execution law (src/dex/anim_exec_law.h)
++// through the #756 probe contract:
++//   * fillAfter=true holds the final transform (90°)
++//   * fillAfter=false returns to the original (untransformed) state
++//   * intermediate interpolation is correct (the issue's receipts:
++//     6.3°/33.3°/60.3°/87.3° across a 0→90 @1000ms run)
++//   * startOffset delays the first frame (BEFORE_OFFSET renders untransformed)
++//   * the phases and clamping follow AOSP getTransformation semantics
++// ────────────────────────────────────────────────────────────────────────────
++#include "dex/anim_exec_law.h"
++
++#include <cstdint>
++#include <cstdio>
++
++static int g_pass = 0;
++static int g_fail = 0;
++
++#define LAW(cond, num, name)                                           \
++    do {                                                               \
++        if (cond) { ++g_pass; }                                        \
++        else { ++g_fail;                                               \
++            std::printf("  LAW %02d FAIL: %s\n", (num), (name)); }     \
++    } while (0)
++
++using namespace miniandroid::dalvik;
++
++static ViewAnimState probe(bool fill_after) {
++    ViewAnimState s;
++    s.animation_oid = 7;
++    s.start_ms = 0;
++    s.duration_ms = 1000;
++    s.rotate_from_deg = 0.0f;
++    s.rotate_to_deg = 90.0f;
++    s.fill_after = fill_after;
++    return s;
++}
++
++int main() {
++    // ── F-A: fillAfter=true holds the end transform ──────────────────────
++    {
++        ViewAnimState s = probe(true);
++        float d = -1;
++        LAW(anim_exec_phase(s, 500) == AnimPhase::RUNNING, 1,
++            "mid-animation phase = RUNNING");
++        LAW(anim_exec_rotation(s, 500, d) && d > 44.0f && d < 46.0f, 2,
++            "t=0.5 interpolates to ~45°");
++        LAW(anim_exec_phase(s, 1000) == AnimPhase::ENDED_FILL, 3,
++            "elapsed==duration with fill → ENDED_FILL");
++        LAW(anim_exec_rotation(s, 2000, d) && d == 90.0f, 4,
++            "fillAfter=true HOLDS the final 90° (was the #753 defect)");
++        LAW(anim_exec_phase(s, 5000) == AnimPhase::ENDED_FILL, 5,
++            "hold persists at any later tick");
++    }
++
++    // ── F-B: fillAfter=false returns to the original state ───────────────
++    {
++        ViewAnimState s = probe(false);
++        float d = -1;
++        LAW(anim_exec_rotation(s, 900, d) && d > 80.0f, 6,
++            "still interpolating just before the end");
++        LAW(anim_exec_phase(s, 1000) == AnimPhase::ENDED_NOFILL, 7,
++            "elapsed==duration without fill → ENDED_NOFILL");
++        LAW(!anim_exec_rotation(s, 1000, d), 8,
++            "fillAfter=false RETURNS to untransformed (renderer skips)");
++    }
++
++    // ── F-C: the #756 interpolation receipts (0→90 @1000ms) ──────────────
++    {
++        ViewAnimState s = probe(true);
++        const uint64_t receipts[] = {70, 370, 670, 970};
++        const float expect[] = {6.3f, 33.3f, 60.3f, 87.3f};
++        bool all_ok = true;
++        for (int i = 0; i < 4; ++i) {
++            float d = -1;
++            if (!anim_exec_rotation(s, receipts[i], d) ||
++                d < expect[i] - 0.15f || d > expect[i] + 0.15f)
++                all_ok = false;
++        }
++        LAW(all_ok, 9,
++            "issue receipts 6.3/33.3/60.3/87.3 reproduced (±0.15°)");
++    }
++
++    // ── F-D: startOffset delays the first frame ──────────────────────────
++    {
++        ViewAnimState s = probe(true);
++        s.start_offset_ms = 250;
++        float d = -1;
++        LAW(anim_exec_phase(s, 100) == AnimPhase::BEFORE_OFFSET, 10,
++            "inside the offset window = BEFORE_OFFSET");
++        LAW(!anim_exec_rotation(s, 100, d), 11,
++            "pre-offset frame renders untransformed");
++        LAW(anim_exec_rotation(s, 750, d) && d > 44.0f && d < 46.0f, 13,
++            "offset shifts the interpolation window (t=500/1000 ≈ 45°)");
++    }
++
++    // ── F-E: zero duration degenerate (honest clamp) ─────────────────────
++    {
++        ViewAnimState s = probe(true);
++        s.duration_ms = 0;
++        float d = -1;
++        LAW(anim_exec_rotation(s, 0, d) && d == 90.0f, 14,
++            "0-duration jump = end value (no div-by-zero)");
++    }
++
++    std::printf("t9_anim_exec_test: %d/%d PASS\n", g_pass, g_pass + g_fail);
++    return g_fail == 0 ? 0 : 1;
++}
+-- 
+2.47.3
+

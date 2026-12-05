@@ -452,22 +452,26 @@ DalvikValue DalvikExecutionEngine::get_or_create_singleton(const std::string& cl
                                      // inflater DeviceMetrics authority)
         heap_.set_object_field(obj_id, "density", density);
         DalvikValue density_dpi;
+        // T9-M03 (#752): the same ONE screen authority as every other
+        // materialization path (was 420/2.625/1080/1920 hardcode).
+        const auto& t9_cfg = resources::device_config();
+        const float t9_den =
+            t9_cfg.density ? (float)t9_cfg.density / 160.0f : 2.625f;
         density_dpi.type = DalvikType::INT32;
-        density_dpi.int_val = 420;  // DENSITY_420 — matches 2.625 density
+        density_dpi.int_val = (int32_t)t9_cfg.density;
         heap_.set_object_field(obj_id, "densityDpi", density_dpi);
         DalvikValue scaled_d;
         scaled_d.type = DalvikType::FLOAT32;
-        scaled_d.float_val = 2.625f;  // fontScale 1.0 (F-023 default)
+        scaled_d.float_val = t9_den;  // fontScale 1.0 (F-023 default)
         heap_.set_object_field(obj_id, "scaledDensity", scaled_d);
         DalvikValue width_px;
         width_px.type = DalvikType::INT32;
-        width_px.int_val = 1080;
+        width_px.int_val = (int32_t)t9_cfg.screenWidth;
         heap_.set_object_field(obj_id, "widthPixels", width_px);
         DalvikValue height_px;
         height_px.type = DalvikType::INT32;
-        height_px.int_val = 1920;
+        height_px.int_val = (int32_t)t9_cfg.screenHeight;
         heap_.set_object_field(obj_id, "heightPixels", height_px);
-    } else if (class_desc == "Landroid/content/res/Configuration;") {
         DalvikValue screen_layout;
         screen_layout.type = DalvikType::INT32;
         screen_layout.int_val = 0x40;  // SCREENLAYOUT_SIZE_NORMAL

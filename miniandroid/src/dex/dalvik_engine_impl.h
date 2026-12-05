@@ -2547,6 +2547,9 @@ public:
     std::string apk_path_;  // path to the APK file
     // EXP-093/F011: Manifest-derived package identity (replaces hardcoded Telegram values)
     std::string package_name_;
+    // F-NEW-813: most recent PackageManager.getApplicationInfo want-pkg
+    // (stage-10 label identity source; see bridge_domain_app_runtime).
+    std::string f805_last_appinfo_pkg_;
     // S99 IDENTITY LAW (AOSP ContextImpl.getSharedPreferences): ONE
     // SharedPreferencesImpl instance PER FILE NAME per process — a second
     // getSharedPreferences(name, mode) returns THE SAME object so

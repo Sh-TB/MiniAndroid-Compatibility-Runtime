@@ -1,0 +1,282 @@
+From 88f7a6c9ee616acf15b70df5fc9ab6570f511a0b Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Fri, 4 Dec 2026 05:27:10 +0000
+Subject: [PATCH 2/7] =?UTF-8?q?F-NEW-815=20(S12=20recovery,=20self-impleme?=
+ =?UTF-8?q?nted)=20=E2=80=94=20List.add(int,E)=20STRING=5FREF=20gate=20FIX?=
+ =?UTF-8?q?ED:=20the=20indexed-add=20gate=20in=20the=20s24=5Flist=5Ffamily?=
+ =?UTF-8?q?=20add=20law=20required=20args[2]=3D=3DOBJECT=5FREF,=20so=20add?=
+ =?UTF-8?q?(0,=20"text")=20fell=20to=20the=202-arg=20append=20arm=20and=20?=
+ =?UTF-8?q?stored=20the=20INT=20INDEX=200=20as=20the=20element=20while=20d?=
+ =?UTF-8?q?ropping=20the=20String=20=E2=80=94=20poisoning=20every=20string?=
+ =?UTF-8?q?-list=20build=20site=20(menus,=20adapters,=20prefs).=20Fix:=20t?=
+ =?UTF-8?q?he=20form=20decision=20now=20goes=20through=20the=20pure=20clas?=
+ =?UTF-8?q?sifier=20src/dex/list=5Findexed=5Fadd=5Flaw.h=20(OBJECT=5FREF?=
+ =?UTF-8?q?=20incl.=20null=20AND=20STRING=5FREF=20accepted=20in=20the=20it?=
+ =?UTF-8?q?em=20slot;=20raw=20primitives=20excluded=20=E2=80=94=20a=20DEX?=
+ =?UTF-8?q?=20list=20never=20holds=20one;=20boxed=20arrive=20as=20OBJECT?=
+ =?UTF-8?q?=5FREF).=20New=20unit=20test=20t9=5Flist=5Findexed=5Fadd=5Ftest?=
+ =?UTF-8?q?=2014/14=20PASS=20(dispatch=20matrix=20incl.=20the=20defect=20r?=
+ =?UTF-8?q?ow=20/=20insert=20shift+clamp+order=20/=20two-add(0,String)=20p?=
+ =?UTF-8?q?oisoning=20scenario).=20Engine=20rebuild=20rc=3D0;=20shared-pri?=
+ =?UTF-8?q?mitive=20regressions=20byte-stable:=20DT=20b7d73a91x14,=20notep?=
+ =?UTF-8?q?ad=20894a69b0,=20lrc=2009a653c6+ea62ee67.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ miniandroid/Makefile                          |   2 +-
+ .../src/dex/dalvik_bridge_domain_jdk.cpp      |  26 ++++-
+ miniandroid/src/dex/list_indexed_add_law.h    |  65 +++++++++++
+ .../tests/t9_list_indexed_add_test.cpp        | 110 ++++++++++++++++++
+ 4 files changed, 200 insertions(+), 3 deletions(-)
+ create mode 100644 miniandroid/src/dex/list_indexed_add_law.h
+ create mode 100644 miniandroid/tests/t9_list_indexed_add_test.cpp
+
+diff --git a/miniandroid/Makefile b/miniandroid/Makefile
+index a19331add..06e4c7abb 100755
+--- a/miniandroid/Makefile
++++ b/miniandroid/Makefile
+@@ -534,7 +534,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
+ 	s18_gravity_direction_laws_test s18_linear_extras_laws_test \
+ 	s18_constraint_law_test s19_grid_scroll_laws_test s25_laws_test \
+ 	s27_audit_laws_test s255_viewgroup_remove_law_test \
+-	t9_anim_state_test t9_device_screen_test
++	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test
+ TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
+ 
+ # S225-M wave law test links pthread_shadow.o (the interposition object the
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+index 591137d76..9b38ca6cf 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
+ 
+ namespace miniandroid {
+ namespace dalvik {
+@@ -906,8 +907,29 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
+             }
+             if (s24_list_family && method == "add") {
+                 const int32_t n = s24_count();
+-                if (args.size() >= 2 && args[1].type == DalvikType::INT32 &&
+-                    args.size() >= 3 && args[2].type == DalvikType::OBJECT_REF) {
++                // F-NEW-815 (S12 recovery): the indexed-add form is decided
++                // by the pure classifier (list_indexed_add_law.h) — the old
++                // gate required OBJECT_REF for the item and REJECTED
++                // STRING_REF, so add(0, "text") fell to the 2-arg arm and
++                // stored the int index 0 as the element (String dropped).
++                // The item slot accepts OBJECT_REF (incl. null) AND
++                // STRING_REF; a DEX list never holds a raw primitive.
++                auto l815_kind = [](const DalvikValue& v) {
++                    if (v.type == DalvikType::INT32)
++                        return ListArgKind::INT32;
++                    if (v.type == DalvikType::OBJECT_REF)
++                        return ListArgKind::OBJECT_REF;
++                    if (v.type == DalvikType::STRING_REF)
++                        return ListArgKind::STRING_REF;
++                    return ListArgKind::OTHER;
++                };
++                ListArg l815_args[3] = {
++                    {l815_kind(args[0]), args[0].is_null},
++                    {l815_kind(args[1]), args[1].is_null},
++                    {l815_kind(args.size() > 2 ? args[2] : DalvikValue()),
++                     args.size() > 2 && args[2].is_null}};
++                if (args.size() >= 3 &&
++                    list_indexed_add_is_indexed_form(l815_args, 3)) {
+                     // add(int index, E element) — append when index >= n,
+                     // otherwise shift (rare; honest insert).
+                     int32_t idx = args[1].int_val;
+diff --git a/miniandroid/src/dex/list_indexed_add_law.h b/miniandroid/src/dex/list_indexed_add_law.h
+new file mode 100644
+index 000000000..af38264fe
+--- /dev/null
++++ b/miniandroid/src/dex/list_indexed_add_law.h
+@@ -0,0 +1,65 @@
++// ────────────────────────────────────────────────────────────────────────────
++// list_indexed_add_law.h — F-NEW-815 (S12 recovery, self-implemented): the
++// java.util.List.add(int index, E element) form-classification law.
++//
++// DEFECT (reproduced on main 680a58149): the indexed-add gate required the
++// ITEM argument to be OBJECT_REF — a String item (STRING_REF) fell through
++// to the 2-arg append arm, which stored the INDEX (an int) as the element
++// and dropped the actual String. add(0, "text") poisoned every string-list
++// build site (menus, adapters, preference key lists).
++//
++// AOSP java.util.List (ArrayList.add):
++//   add(E)          → boolean true   (args: receiver, item)
++//   add(int, E)     → void           (args: receiver, index:int32, item)
++// The ITEM slot accepts OBJECT_REF (incl. null) or STRING_REF — boxed
++// primitives arrive as OBJECT_REF (Integer etc.); a DEX list can never
++// hold a raw primitive, so INT32 in the item slot means the call is NOT
++// the indexed form (it is add(E) whose receiver slot shifted).
++// ────────────────────────────────────────────────────────────────────────────
++#pragma once
++#include <cstdint>
++#include <string>
++#include <vector>
++
++namespace miniandroid {
++namespace dalvik {
++
++// Minimal structural view of one dispatch argument (engine-agnostic so the
++// pure law test can drive it without a heap).
++enum class ListArgKind { INT32, OBJECT_REF, STRING_REF, OTHER };
++
++struct ListArg {
++    ListArgKind kind = ListArgKind::OTHER;
++    bool is_null = false;
++};
++
++// True iff the argument shape is add(int index, E element):
++// args[1] = INT32 index, args.size() >= 3, args[2] = a reference item
++// (OBJECT_REF or STRING_REF; null allowed — AOSP stores null).
++inline bool list_indexed_add_is_indexed_form(const ListArg* args, size_t n) {
++    if (n < 3) return false;
++    if (args[1].kind != ListArgKind::INT32) return false;
++    if (args[2].kind == ListArgKind::OBJECT_REF) return true;
++    if (args[2].kind == ListArgKind::STRING_REF) return true;  // F-NEW-815
++    return false;
++}
++
++// Pure indexed-insert over slot storage (mirrors the bridge's slot model):
++// inserts `item` at `idx` (clamped to [0, n]), shifting the tail right.
++// Returns the new element list — order and size are the test contract.
++inline std::vector<std::string> list_indexed_insert(
++        const std::vector<std::string>& slots, int32_t idx,
++        const std::string& item) {
++    const int32_t n = static_cast<int32_t>(slots.size());
++    if (idx < 0) idx = 0;
++    if (idx > n) idx = n;
++    std::vector<std::string> out;
++    out.reserve(static_cast<size_t>(n) + 1);
++    for (int32_t i = 0; i < idx; ++i) out.push_back(slots[i]);
++    out.push_back(item);
++    for (int32_t i = idx; i < n; ++i) out.push_back(slots[i]);
++    return out;
++}
++
++}  // namespace dalvik
++}  // namespace miniandroid
+diff --git a/miniandroid/tests/t9_list_indexed_add_test.cpp b/miniandroid/tests/t9_list_indexed_add_test.cpp
+new file mode 100644
+index 000000000..1b03213c5
+--- /dev/null
++++ b/miniandroid/tests/t9_list_indexed_add_test.cpp
+@@ -0,0 +1,110 @@
++// ────────────────────────────────────────────────────────────────────────────
++// t9_list_indexed_add_test.cpp — F-NEW-815 (S12 recovery, self-implemented).
++// Drives the PURE indexed-add classifier + insert math
++// (src/dex/list_indexed_add_law.h) through the dispatch matrix:
++//   * add(0, "text") — STRING_REF item MUST classify as the indexed form
++//     (the old gate rejected it and stored the int index as the element)
++//   * add(0, Object) — OBJECT_REF still classifies (no regression)
++//   * add(0, null)   — null OBJECT_REF classifies (AOSP stores null)
++//   * add("text")    — 2-arg append does NOT classify as indexed
++//   * add(0, 42)     — INT32 item does NOT classify (a DEX list never
++//                      holds a raw primitive; that shape is add(E) with a
++//                      receiver-dropped convention)
++//   * insert math: index shifts, clamping, size, element order
++// ────────────────────────────────────────────────────────────────────────────
++#include "dex/list_indexed_add_law.h"
++
++#include <cstdio>
++#include <string>
++#include <vector>
++
++static int g_pass = 0;
++static int g_fail = 0;
++
++#define LAW(cond, num, name)                                           \
++    do {                                                               \
++        if (cond) { ++g_pass; }                                        \
++        else { ++g_fail;                                               \
++            std::printf("  LAW %02d FAIL: %s\n", (num), (name)); }     \
++    } while (0)
++
++using namespace miniandroid::dalvik;
++
++static ListArg A(ListArgKind k, bool is_null = false) {
++    ListArg a; a.kind = k; a.is_null = is_null; return a;
++}
++
++int main() {
++    // ── F-A: dispatch classification matrix (the DEFECT row first) ───────
++    {
++        // The S12 defect signature: add(0, "text") — receiver, INT32, STRING.
++        ListArg r1[] = {A(ListArgKind::OBJECT_REF), A(ListArgKind::INT32),
++                        A(ListArgKind::STRING_REF)};
++        LAW(list_indexed_add_is_indexed_form(r1, 3), 1,
++            "add(0, \"text\") IS the indexed form (was rejected → int stored)");
++        ListArg r2[] = {A(ListArgKind::OBJECT_REF), A(ListArgKind::INT32),
++                        A(ListArgKind::OBJECT_REF)};
++        LAW(list_indexed_add_is_indexed_form(r2, 3), 2,
++            "add(0, Object) still indexed (no regression)");
++        ListArg r3[] = {A(ListArgKind::OBJECT_REF), A(ListArgKind::INT32),
++                        A(ListArgKind::OBJECT_REF, true)};
++        LAW(list_indexed_add_is_indexed_form(r3, 3), 3,
++            "add(0, null) indexed (AOSP stores null)");
++        // 2-arg append: receiver + item — NOT indexed.
++        ListArg r4[] = {A(ListArgKind::OBJECT_REF), A(ListArgKind::STRING_REF)};
++        LAW(!list_indexed_add_is_indexed_form(r4, 2), 4,
++            "add(\"text\") 2-arg form is NOT indexed");
++        ListArg r5[] = {A(ListArgKind::OBJECT_REF), A(ListArgKind::OBJECT_REF)};
++        LAW(!list_indexed_add_is_indexed_form(r5, 2), 5,
++            "add(Object) 2-arg form is NOT indexed");
++        // INT32 item at slot 2 = receiver-dropped add(E) shape, not indexed.
++        ListArg r6[] = {A(ListArgKind::OBJECT_REF), A(ListArgKind::INT32),
++                        A(ListArgKind::INT32)};
++        LAW(!list_indexed_add_is_indexed_form(r6, 3), 6,
++            "raw-primitive item slot does NOT classify (boxed = OBJECT_REF)");
++        // Truncated arg list guard.
++        ListArg r7[] = {A(ListArgKind::OBJECT_REF), A(ListArgKind::INT32)};
++        LAW(!list_indexed_add_is_indexed_form(r7, 2), 7,
++            "missing item argument does NOT classify");
++    }
++
++    // ── F-B: insert math — shifts, order, size ────────────────────────────
++    {
++        std::vector<std::string> s = {"a", "b", "c"};
++        auto out = list_indexed_insert(s, 0, "X");
++        LAW(out.size() == 4 && out[0] == "X" && out[1] == "a" &&
++            out[2] == "b" && out[3] == "c", 8,
++            "insert at head shifts tail right, order kept");
++        auto out2 = list_indexed_insert(s, 1, "X");
++        LAW(out2.size() == 4 && out2[1] == "X" && out2[2] == "b", 9,
++            "insert mid shifts only the tail");
++        auto out3 = list_indexed_insert(s, 3, "X");
++        LAW(out3.size() == 4 && out3[3] == "X" && out3[2] == "c", 10,
++            "insert at n appends (AOSP: index == size is legal)");
++        auto out4 = list_indexed_insert(s, 99, "X");
++        LAW(out4.size() == 4 && out4[3] == "X", 11,
++            "index clamped to n (AOSP IndexOutOfBounds honest-clamped)");
++        auto out5 = list_indexed_insert(s, -1, "X");
++        LAW(out5.size() == 4 && out5[0] == "X", 12,
++            "negative index clamped to 0");
++        auto out6 = list_indexed_insert({}, 0, "X");
++        LAW(out6.size() == 1 && out6[0] == "X", 13,
++            "empty list insert = single element");
++    }
++
++    // ── F-C: the poisoning scenario end-to-end (regression story) ────────
++    {
++        // Two add(0, String) calls on an empty list: the OLD behavior stored
++        // the ints (["0","0"]-style) and dropped the strings; the law must
++        // yield the strings in reverse order (each insert at head).
++        std::vector<std::string> slots;
++        slots = list_indexed_insert(slots, 0, "first");
++        slots = list_indexed_insert(slots, 0, "second");
++        LAW(slots.size() == 2 && slots[0] == "second" && slots[1] == "first",
++            14, "add(0,String) chain keeps real elements (no int poisoning)");
++    }
++
++    std::printf("t9_list_indexed_add_test: %d/%d PASS\n", g_pass,
++                g_pass + g_fail);
++    return g_fail == 0 ? 0 : 1;
++}
+-- 
+2.47.3
+

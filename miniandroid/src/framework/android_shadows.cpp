@@ -5819,6 +5819,33 @@ CallResult LooperShadow::dispatch(const CallContext& ctx) {
     // math collapsed (nowMs >= expiresMs immediately → alarm expired at
     // tick 1 → Vibration.start instead of the postDelayed countdown).
     // One clock, one authority: Looper scheduling and SystemClock agree.
+    // ── F-NEW-817 (ENG-002): android.system.Os.sysconf — bionic contract.
+    // DroidTop's sampler (Lb/W0;.c) calls Os.sysconf(OsConstants._SC_PAGESIZE)
+    // and Os.sysconf(OsConstants._SC_CLK_TCK) before every statm/rss×pagesize
+    // and cpu% computation. Without this law the call missed the dispatch →
+    // 0 → mem "0K" rows and Δticks/(elapsed×0) = inf → "inf?" chips.
+    // Values mirror the OsConstants synthesis in framework_static_int
+    // (engine.cpp F-NEW-817 block): PAGESIZE=39→4096, CLK_TCK=40→100,
+    // NPROCESSORS 96/97→4. Unknown name → -1 (bionic EINVAL semantics).
+    if (ctx.class_name == "Landroid/system/Os;" && m == "sysconf") {
+        int f817_name = ctx.args.empty()
+                            ? -1
+                            : ctx.arg_as_int(0, -1);  // _SC_* name code
+        int f817_val = -1;
+        switch (f817_name) {
+            case 39: f817_val = 4096; break;              // _SC_PAGESIZE
+            case 40: f817_val = 100; break;               // _SC_CLK_TCK
+            case 96: case 97: f817_val = 4; break;        // _SC_NPROCESSORS_*
+            default: break;                               // bionic: -1
+        }
+        {
+            static thread_local uint64_t f817_log = 0;
+            if (f817_log++ < 12)
+                std::cerr << "[F-NEW-817-SYSCONF] name=" << f817_name
+                          << " -> " << f817_val << std::endl;
+        }
+        return CallResult::handled_long(f817_val);
+    }
     if (ctx.class_name == "Landroid/os/SystemClock;") {
         int64_t now = 0;
         if (registry_) {

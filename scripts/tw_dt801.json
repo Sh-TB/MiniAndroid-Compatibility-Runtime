@@ -1,0 +1,66 @@
+{
+ "rc": 0,
+ "faces": [
+  [
+   "frame_000.png",
+   "744e6b62827340df"
+  ],
+  [
+   "frame_001.png",
+   "744e6b62827340df"
+  ],
+  [
+   "frame_002.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_003.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_004.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_005.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_006.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_007.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_008.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_009.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_010.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_011.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_012.png",
+   "5598108f974a6ed4"
+  ],
+  [
+   "frame_013.png",
+   "5598108f974a6ed4"
+  ]
+ ],
+ "adapter_receipts": 1,
+ "prefs_intercepts": 0,
+ "prefs_miss_after_patch": 0,
+ "row_string_receipts": 0,
+ "readlines": 2131
+}

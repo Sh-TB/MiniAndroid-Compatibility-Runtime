@@ -23,6 +23,17 @@
 #include "../storage/data_root.h"
 #include "../diagnostics/file_io_trace.h"
 #include <iostream>
+// F754-P1 (#754 audit): durable-commit support — write → fsync(file) →
+// rename → fsync(dir). POSIX on Linux; MSVC _commit on the Windows port.
+#if defined(_WIN32)
+#include <io.h>
+#include <windows.h>
+#define MA_FSYNC(fd) _commit(fd)
+#else
+#include <fcntl.h>
+#include <unistd.h>
+#define MA_FSYNC(fd) fsync(fd)
+#endif
 #include <algorithm>
 #include <cstring>
 #include <ctime>
@@ -684,35 +695,51 @@ bool SharedPreferences::saveToFile() {
     // Generate XML content
     std::string xml_content = generateXml();
     
-    // Write to temporary file first (atomic write pattern)
+    // Write to temporary file first (atomic write pattern), then make it
+    // DURABLE before the rename: F754-P1 (#754 audit) — the previous chain
+    // (ofstream close → rename) could lose the content on power loss
+    // because close() reaches the page cache, not the platter, and the
+    // rename may be journaled ahead of the data. AOSP AtomicFile law:
+    // write temp → fsync(temp fd) → close → rename → fsync(parent dir).
     fs::path temp_path = m_file_path.string() + ".tmp";
-    
+
     {
-        std::ofstream file(temp_path, std::ios::binary | std::ios::trunc);
+        const int fd = ::open(temp_path.c_str(),
+                              O_WRONLY | O_CREAT | O_TRUNC, 0644);
         miniandroid::diagnostics::FileIoTrace::instance().record(
-            "WRITE", m_file_path.string(), file.is_open(), "SharedPreferences.saveToFile",
-            m_package_name);
-        if (!file.is_open()) {
-            m_last_error = "Cannot open temp file for writing: " + temp_path.string();
+            "WRITE", m_file_path.string(), fd >= 0,
+            "SharedPreferences.saveToFile", m_package_name);
+        if (fd < 0) {
+            m_last_error = "Cannot open temp file for writing: " +
+                           temp_path.string();
             return false;
         }
-        
-        file.write(xml_content.c_str(), xml_content.size());
-        
-        if (file.fail()) {
+        const ssize_t wrc = ::write(fd, xml_content.data(),
+                                    static_cast<size_t>(xml_content.size()));
+        if (wrc < 0 ||
+            static_cast<size_t>(wrc) != xml_content.size()) {
             m_last_error = "Write failed to temp file: " + temp_path.string();
-            file.close();
+            ::close(fd);
             fs::remove(temp_path);
             return false;
         }
-        
-        file.close();
+        MA_FSYNC(fd);  // data durable BEFORE the rename publishes it
+        ::close(fd);
     }
-    
+
     // Atomic rename (works on most filesystems including Windows 10+)
     try {
         // On Windows, rename replaces existing file
         fs::rename(temp_path, m_file_path);
+        // F754-P1: make the rename itself durable (fsync the parent dir).
+        {
+            const fs::path parent = m_file_path.parent_path();
+            const int dfd = ::open(parent.c_str(), O_RDONLY);
+            if (dfd >= 0) {
+                MA_FSYNC(dfd);
+                ::close(dfd);
+            }
+        }
     } catch (const std::exception& e) {
         m_last_error = std::string("Rename failed: ") + e.what();
         // Try to clean up temp file

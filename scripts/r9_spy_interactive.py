@@ -8,9 +8,9 @@
 import hashlib, json, subprocess
 from pathlib import Path
 
-W = Path("/tmp/wt_spy/miniandroid")
+W = Path("/home/z/my-project/miniandroid")
 ENG = W / "build" / "miniandroid"
-APK = Path("/tmp/spy_recovery/cpuspy_20004.apk")
+APK = Path("/tmp/cpuspy_20004.apk")
 STORE = Path("/tmp/ma_store_spy9")
 LOGDIR = Path("/home/z/my-project/scripts")
 R = {"runs": []}

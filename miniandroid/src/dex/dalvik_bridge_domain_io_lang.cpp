@@ -9,12 +9,42 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
 
 namespace miniandroid {
 namespace dalvik {
 
 bool DalvikExecutionEngine::bridge_domain_io_lang(
     DalvikBridgeFrame& fr) {
+    // ── F-NEW-817 (ENG-002): android.system.Os.sysconf — bionic contract.
+    // DroidTop's sampler (Lb/W0;.c) calls Os.sysconf(OsConstants._SC_PAGESIZE)
+    // + Os.sysconf(OsConstants._SC_CLK_TCK); without a law the call reached
+    // the S186I stub → 0 → mem "0K" rows and cpu% "inf?" chips. Values are
+    // consistent with the OsConstants synthesis in framework_static_int
+    // (PAGESIZE=39, CLK_TCK=40, NPROCESSORS 96/97). Unknown name → -1
+    // (bionic EINVAL semantics, never fabricated).
+    if (fr.class_name == "Landroid/system/Os;" && fr.method == "sysconf") {
+        int f817_name = -1;
+        for (const auto& a : fr.args)
+            if (a.type == DalvikType::INT32) { f817_name = a.int_val; break; }
+        int f817_val = -1;
+        switch (f817_name) {
+            case 39: f817_val = 4096; break;         // _SC_PAGESIZE
+            case 40: f817_val = 100; break;          // _SC_CLK_TCK
+            case 96: case 97: f817_val = 4; break;   // _SC_NPROCESSORS_*
+            default: break;
+        }
+        {
+            static thread_local uint64_t f817_log = 0;
+            if (f817_log++ < 12)
+                std::cerr << "[F-NEW-817-SYSCONF] name=" << f817_name
+                          << " -> " << f817_val << std::endl;
+        }
+        fr.result = DalvikValue::make_long(f817_val);
+        fr.status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+
     const std::string& class_name = fr.class_name;
     const std::string& method = fr.method;
     const std::vector<DalvikValue>& args_raw = fr.args_raw;
@@ -3964,14 +3994,20 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                     f752_lines.emplace_back(tail);
                 } else if (f752_rest.find("/proc/meminfo") !=
                            std::string::npos) {
-                    unsigned long long free_k =
-                        1937432ULL - (f752_t % 64ULL) * 4096ULL;
+                    // F-NEW-814: values from the ONE meminfo authority
+                    // (dex/meminfo_law.h) — formula verbatim from this law's
+                    // original inline copy, now shared with the
+                    // ActivityManager.getMemoryInfo producer.
+                    const auto f814_m =
+                        miniandroid::dalvik::meminfo_law_values(f752_t);
+                    const long long f814_free =
+                        f814_m.avail_kb - 418220LL;
                     std::string f752_mem =
                         "MemTotal:        3987120 kB\n" +
                         std::string("MemFree:         ") +
-                        std::to_string(free_k) + " kB\n" +
+                        std::to_string(f814_free) + " kB\n" +
                         "MemAvailable:    " +
-                        std::to_string(free_k + 418220ULL) + " kB\n" +
+                        std::to_string(f814_m.avail_kb) + " kB\n" +
                         "Buffers:          118340 kB\n" +
                         "Cached:           902164 kB\n" +
                         "SwapTotal:             0 kB\n" +
@@ -4002,6 +4038,63 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                              86400ULL + f752_t, 12ULL,
                              86400ULL + f752_t, 34ULL);
                     f752_lines.emplace_back(row);
+                } else if (f752_rest.find("/proc/cpuinfo") !=
+                           std::string::npos) {
+                    // F-NEW-809 (readLine copy — dual-bridge law: every
+                    // /proc law lands in BOTH the command arm and this
+                    // BufferedReader line arm). 8 ARMv8 cores.
+                    for (int f809_c = 0; f809_c < 8; ++f809_c) {
+                        char f809_core[384];
+                        snprintf(f809_core, sizeof(f809_core),
+                                 "processor\t: %d\n"
+                                 "BogoMIPS\t: 38.40\n"
+                                 "Features\t: fp asimd aes pmull sha1 sha2"
+                                 " crc32\n"
+                                 "CPU implementer\t: 0x41\n"
+                                 "CPU architecture: 8\n"
+                                 "CPU variant\t: 0x2\n"
+                                 "CPU part\t: 0x%02x\n"
+                                 "CPU revision\t: 12",
+                                 f809_c, f809_c < 4 ? 0xd03 : 0xd05);
+                        std::string f809_cur;
+                        for (char f809_ch : f809_core) {
+                            if (f809_ch == '\n') {
+                                f752_lines.push_back(f809_cur);
+                                f809_cur.clear();
+                            } else
+                                f809_cur += f809_ch;
+                        }
+                        f752_lines.push_back(f809_cur);
+                        f752_lines.emplace_back("");
+                    }
+                    f752_lines.emplace_back(
+                        "Hardware\t: Qualcomm Technologies, Inc MSM8998");
+                } else if (f752_rest.find(
+                               "/sys/devices/system/cpu/") !=
+                           std::string::npos) {
+                    // F-NEW-809b (readLine copy): per-core cpufreq values in
+                    // kHz, deterministic per tick (300 MHz … 2.0 GHz).
+                    const unsigned long long f809_v =
+                        300000ULL +
+                        ((f752_t * 37ULL + (f752_t % 5ULL) * 411ULL) % 34ULL) *
+                            50000ULL;
+                    if (f752_rest.find("cpuinfo_min_freq") !=
+                            std::string::npos ||
+                        f752_rest.find("scaling_min_freq") !=
+                            std::string::npos)
+                        f752_lines.emplace_back("300000");
+                    else if (f752_rest.find("cpuinfo_max_freq") !=
+                                 std::string::npos ||
+                             f752_rest.find("scaling_max_freq") !=
+                                 std::string::npos)
+                        f752_lines.emplace_back("2000000");
+                    else if (f752_rest.find("scaling_cur_freq") !=
+                                 std::string::npos ||
+                             f752_rest.find("cpuinfo_cur_freq") !=
+                                 std::string::npos)
+                        f752_lines.emplace_back(std::to_string(f809_v));
+                    else
+                        f752_lines.emplace_back("0-7");
                 } else if (f752_rest.find("ps") != std::string::npos) {
                     f752_lines.emplace_back("USER PID PPID VSZ RSS WCHAN ADDR S NAME");
                     const char* rows[] = {
@@ -7939,7 +8032,7 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                     std::vector<std::string> anchor_dirs;
                     if (env_dir && *env_dir) anchor_dirs.push_back(env_dir);
                     char exebuf[4096];
-                    ssize_t rl = readlink("/proc/self/exe", exebuf,
+                    ssize_t rl = ma_readlink("/proc/self/exe", exebuf,
                                           sizeof(exebuf) - 1);
                     if (rl > 0) {
                         exebuf[rl] = '\0';
@@ -8019,7 +8112,7 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                         "libapp.so";
                     std::error_code ap_ec;
                     if (std::filesystem::exists(app_lib, ap_ec) && !ap_ec) {
-                        void* h = dlopen(app_lib.c_str(),
+                        void* h = dlopen(app_lib.string().c_str(),
                                          RTLD_NOW | RTLD_GLOBAL);
                         if (h) {
                             const char* syms[4] = {"_kDartVmSnapshotData",
@@ -10499,6 +10592,36 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
 // invoke-virtual reach) and the bridge readLine arm above (the
 // invoke-direct reach).
 // ────────────────────────────────────────────────────────────────────────────
+// F-NEW-818 (ENG-002 calibration): the ONE synthetic process table.
+// Kernel-plausible magnitudes so rss*pagesize renders honest ranges
+// (the 816-era table produced 889M apps and 400% chips):
+//   vsz  = virtual size in BYTES (Android apps: 1-6 GB is normal),
+//   rss  = resident pages (4 KB each) — 5M init … 120M system_server,
+//   cpu_m= ticks added per clk tick (≤4 → ≤11% per process with the
+//          /proc/stat total advancing 37/tick) — never >100%.
+struct F818Proc {
+    int pid;
+    const char* comm;
+    unsigned long long vsz;
+    unsigned long long rss;
+    int cpu_m;
+};
+static const F818Proc f818_procs[] = {
+    {1, "init", 10485760ULL, 1280ULL, 1},
+    {88, "kworker/0:2", 2097152ULL, 256ULL, 0},
+    {89, "zygote64", 4294967296ULL, 10240ULL, 1},
+    {101, "system_server", 5368709120ULL, 30720ULL, 3},
+    {253, "surfaceflinger", 1073741824ULL, 5120ULL, 1},
+    {277, "com.android.launcher3", 5368709120ULL, 12800ULL, 1},
+    {312, "com.android.systemui", 5368709120ULL, 15360ULL, 2},
+    {429, "io.github.xtratter.droidtop", 5368709120ULL, 11520ULL, 2},
+};
+static const F818Proc* f818_find(int pid) {
+    for (const auto& pr : f818_procs)
+        if (pr.pid == pid) return &pr;
+    return nullptr;
+}
+
 std::string DalvikExecutionEngine::virtual_proc_snapshot(
     const std::string& cmd, unsigned long long tick) {
     std::string f752_out;
@@ -10555,17 +10678,110 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot(
             f752_out += virtual_proc_snapshot_command(c, t);
             return;
         }
+        if (c.find("/proc/") != std::string::npos &&
+            c.find("statm") != std::string::npos) {
+            // F-NEW-815 (ENG-002 mem): /proc/[pid]/statm arm — DroidTop's
+            // rss source. Evidence: z0.k (=row mem long) = 0 while z0.j
+            // (vsize from stat field 23) parsed fine — the app reads rss
+            // from statm, whose previous reads fell INTO the stat glob
+            // below ("statm" contains "stat") and were served KERNEL-STAT
+            // lines; statm[1] then parsed as "(comm)" → 0 → "0K" rows.
+            // Kernel statm: size resident shared text lib data dt (pages).
+            // Values share the stat table's vsize/rss so the two files
+            // agree (the stat rss field is already in pages).
+            auto p815_row = [&](int pid, unsigned long long vsize_b,
+                                unsigned long long rss_pages) {
+                char row[128];
+                snprintf(row, sizeof(row), "%llu %llu 0 0 0 0 0\n",
+                         vsize_b / 4096ULL, rss_pages);
+                f752_out += row;
+            };
+            auto p815_serve = [&](int pid) {
+                if (const F818Proc* pr = f818_find(pid))
+                    p815_row(pid, pr->vsz, pr->rss);
+            };
+            // Single-pid cat ("cat /proc/89/statm") serves that pid only;
+            // the glob (".../[0-9]*/statm") serves the whole table in the
+            // SAME pid order as the stat glob so the app can zip rows.
+            {
+                size_t p815_p = c.find("/proc/");
+                int p815_want = -1;
+                if (p815_p != std::string::npos &&
+                    c.find("[0-9]", p815_p) == std::string::npos) {
+                    int p815_v = 0;
+                    bool p815_num = false;
+                    for (size_t q = p815_p + 6;
+                         q < c.size() && isdigit((unsigned char)c[q]);
+                         ++q) {
+                        p815_v = p815_v * 10 + (c[q] - '0');
+                        p815_num = true;
+                    }
+                    if (p815_num) p815_want = p815_v;
+                }
+                if (p815_want > 0) {
+                    p815_serve(p815_want);
+                } else {
+                    for (int p815_pid :
+                         {1, 88, 89, 101, 253, 277, 312, 429})
+                        p815_serve(p815_pid);
+                }
+            }
+            return;
+        }
+        if (c.find("/proc/[0-9]") != std::string::npos ||
+            (c.find("/proc/") != std::string::npos &&
+             c.find("stat") != std::string::npos)) {
+            // F-NEW-802 (TWOAPP-8 WAVE-2b): per-process /proc stat GLOB arm.
+            // Evidence: DroidTop's su script enumerates
+            // `/proc/[0-9]*/stat` (and `cat` of the same); the matcher above
+            // only recognized the LITERAL /proc/stat, so every glob line
+            // fell through to the honest-empty arm — the census showed
+            // exactly 77 empty lines interleaved with the 77 cpu-sample
+            // blocks, and the app built ZERO process rows. Kernel format:
+            //   pid (comm) state ppid pgrp session tty tpgid flags minflt
+            //   cminflt majflt cmajflt utime stime cutime cstime priority
+            //   nice num_threads itrealvalue starttime vsize rss ...
+            // DroidTop parses pid/comm/utime/stime and diffs consecutive
+            // samples, so utime+stime must grow per tick (deterministic).
+            for (const auto& pr : f818_procs) {
+                // F-NEW-818b: a process consumes AT MOST one clk tick per
+                // tick on ONE core — cpu_m is the quarter-core share, so
+                // Δproc/(Δelapsed_ms/1000×100) ≤ 100% (the app's chip was
+                // exactly cpu_m×100 at 400% before this division).
+                unsigned long long u = 120ULL + (t * pr.cpu_m) / 4;
+                unsigned long long sv = 40ULL + (t * pr.cpu_m) / 8;
+                char row[256];
+                snprintf(row, sizeof(row),
+                         "%d (%s) S %d %d 0 0 -1 4194560 800 0 0 0 "
+                         "%llu %llu 0 0 20 0 %d 0 900 %llu %llu 0 0 "
+                         "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+                         pr.pid, pr.comm, 100 + pr.pid % 40,
+                         100 + pr.pid % 40, u, sv, 4 + pr.pid % 5,
+                         pr.vsz, pr.rss);
+                f752_out += row;
+            }
+            return;
+        }
         if (c.find("id -u") != std::string::npos) {
-            f752_out += "10090\n";
+            // F-NEW-752e su-context law: this whole stdin channel IS the su
+            // process — every command here runs as root (uid 0), which is
+            // what su(1) means on AOSP (execs a shell with uid 0). Serving
+            // the app's own uid made root-gated apps (DroidTop) conclude
+            // "not rooted" and render zero adapter rows.
+            f752_out += "0\n";
             return;
         }
         if (c == "id" || c.rfind("id ", 0) == 0) {
-            f752_out += "uid=10090(u0_a90) gid=10090(u0_a90) groups=10090("
-                        "u0_a90),3003(inet)\n";
+            f752_out += "uid=0(root) gid=0(root) groups=0(root)"
+                        " context=u:r:su:s0\n";
             return;
         }
         if (c.rfind("which ", 0) == 0) {
-            f752_out += "/system/bin/sh\n";
+            if (c.rfind("which su", 0) == 0) {
+                f752_out += "/system/bin/su\n";
+            } else {
+                f752_out += "/system/bin/sh\n";
+            }
             return;
         }
         if (c.rfind("echo ", 0) == 0) {
@@ -10601,6 +10817,22 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot(
 std::string DalvikExecutionEngine::virtual_proc_snapshot_command(
     const std::string& cmd, unsigned long long tick) {
     std::string f752_out;
+    // F-NEW-803 (TWOAPP-8 WAVE-2c): grep -H file-prefix law. DroidTop's su
+    // script = `grep -svH '^intr ' /proc/stat /proc/meminfo /proc/loadavg
+    // /proc/uptime /proc/[0-9]*/stat` — grep -H ALWAYS prefixes every line
+    // with "<file>:", and V0.run's parser routes each line by that prefix
+    // ("/proc/stat:", "/proc/<pid>/stat:" ...). Serving unprefixed lines
+    // made the parser drop EVERY line (the /proc/ prefix test failed), so
+    // the monitor set stayed empty and rows never rendered. Detect the
+    // grep form and serve prefixed lines + the per-process glob block.
+    const bool f803_grep =
+        cmd.find("grep") != std::string::npos ||
+        cmd.find("/proc/[0-9]") != std::string::npos;
+    auto f803_prefix = [&](const char* file, const std::string& body) {
+        if (f803_grep)
+            return std::string(file) + ":" + body;
+        return body;
+    };
     auto f752_cpu = [&](const char* tag, unsigned long long mul) {
         unsigned long long b = 4703ULL * mul + tick * 37ULL;
         char row[160];
@@ -10608,8 +10840,58 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot_command(
                  "%s %llu %llu %llu %llu %llu %llu %llu %llu\n", tag, b,
                  b + 17ULL, b + 91ULL, b + 733ULL, b + 3ULL, b + 1ULL,
                  b + 5ULL, b + 11ULL);
-        f752_out += row;
+        f752_out += f803_prefix("/proc/stat", row);
     };
+    // F-NEW-803b: per-process stat rows for the /proc/[0-9]*/stat glob
+    // (grep -H prefixed). utime/stime grow deterministically per tick so
+    // the app's consecutive-sample diff is nonzero. Same pid set as the
+    // ps arm.
+    auto p803_proc_rows = [&]() {
+        for (const auto& pr : f818_procs) {
+            unsigned long long u = 120ULL + (tick * pr.cpu_m) / 4;
+            unsigned long long sv = 40ULL + (tick * pr.cpu_m) / 8;
+            char row[256];
+            snprintf(row, sizeof(row),
+                     "%d (%s) S %d %d 0 0 -1 4194560 800 0 0 0 "
+                     "%llu %llu 0 0 20 0 %d 0 900 %llu %llu 0 0 "
+                     "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+                     pr.pid, pr.comm, 100 + pr.pid % 40,
+                     100 + pr.pid % 40, u, sv, 4 + pr.pid % 5,
+                     pr.vsz, pr.rss);
+            char path[48];
+            snprintf(path, sizeof(path), "/proc/%d/stat", pr.pid);
+            f752_out += f803_prefix(path, row);
+        }
+    };
+    if (f803_grep) {
+        // grep multi-file form: stat + meminfo + loadavg + uptime + glob,
+        // each prefixed, intr line dropped by `grep -v '^intr '`.
+        f752_cpu("cpu", 10);
+        for (int c = 0; c < 4; ++c) {
+            std::string tag = "cpu" + std::to_string(c);
+            f752_cpu(tag.c_str(), 3 + c);
+        }
+        unsigned long long free_k = 1937432ULL - (tick % 64ULL) * 4096ULL;
+        f752_out += f803_prefix("/proc/meminfo",
+            "MemTotal:        3987120 kB\n");
+        f752_out += f803_prefix("/proc/meminfo",
+            "MemFree:         " + std::to_string(free_k) + " kB\n");
+        f752_out += f803_prefix("/proc/meminfo",
+            "MemAvailable:    " + std::to_string(free_k + 418220ULL) +
+                " kB\n");
+        char lrow[80];
+        snprintf(lrow, sizeof(lrow),
+                 "0.%02llu 0.%02llu 0.%02llu 2/518 %llu\n",
+                 31ULL + (tick % 17ULL), 18ULL + (tick % 11ULL),
+                 7ULL + (tick % 6ULL), 20120ULL + tick);
+        f752_out += f803_prefix("/proc/loadavg", lrow);
+        char urow[64];
+        snprintf(urow, sizeof(urow), "%llu.%02llu %llu.%02llu\n",
+                 86400ULL + tick, 12ULL, 86400ULL + tick, 34ULL);
+        f752_out += f803_prefix("/proc/uptime", urow);
+        p803_proc_rows();
+        return f752_out;
+    }
     if (cmd.find("/proc/stat") != std::string::npos) {
         f752_cpu("cpu", 10);
         for (int c = 0; c < 4; ++c) {
@@ -10643,6 +10925,53 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot_command(
         snprintf(row, sizeof(row), "%llu.%02llu %llu.%02llu\n",
                  86400ULL + tick, 12ULL, 86400ULL + tick, 34ULL);
         f752_out += row;
+    } else if (cmd.find("/proc/cpuinfo") != std::string::npos) {
+        // F-NEW-809 (TWOAPP-8 WAVE-2h): synthetic /proc/cpuinfo — 8 ARMv8
+        // cores. Evidence: CPU Stats' overview row renders an EMPTY rounded
+        // box + "0 MHz [Core 1: 0%] (0 MHz - 0 MHz)" (before-screenshot
+        // download/cpustats_firstrow_before_2026-12-03.png); the per-core
+        // rows only got data from the /proc/stat arms (Core1-5 rows show
+        // 300 MHz), while the overview row's frequency source — cpuinfo /
+        // cpufreq — was unserved → 0 MHz → zero-width bars → empty box.
+        for (int c = 0; c < 8; ++c) {
+            char core[384];
+            snprintf(core, sizeof(core),
+                     "processor\t: %d\n"
+                     "BogoMIPS\t: 38.40\n"
+                     "Features\t: fp asimd aes pmull sha1 sha2 crc32\n"
+                     "CPU implementer\t: 0x41\n"
+                     "CPU architecture: 8\n"
+                     "CPU variant\t: 0x2\n"
+                     "CPU part\t: 0x%02x\n"
+                     "CPU revision\t: 12\n\n",
+                     c, c < 4 ? 0xd03 : 0xd05);
+            f752_out += core;
+        }
+        f752_out += "Hardware\t: Qualcomm Technologies, Inc MSM8998\n";
+    } else if (cmd.find("/sys/devices/system/cpu/") != std::string::npos) {
+        // F-NEW-809b: per-core cpufreq arms. CPU Stats polls
+        //   /sys/devices/system/cpu/cpuN/cpufreq/{scaling_cur_freq,
+        //   cpuinfo_min_freq, cpuinfo_max_freq, scaling_min/max_freq}
+        // and formats kHz → MHz for the per-core and overview rows.
+        // Values are deterministic per tick so consecutive frames differ
+        // (the face animates) while runs stay byte-stable per frame index.
+        const unsigned long long f809_cur =
+            300000ULL + ((tick * 37ULL + (tick % 5ULL) * 411ULL) % 34ULL) *
+                            50000ULL;  // 300 MHz … 2.0 GHz, kHz units
+        if (cmd.find("cpuinfo_min_freq") != std::string::npos ||
+            cmd.find("scaling_min_freq") != std::string::npos)
+            f752_out += "300000\n";
+        else if (cmd.find("cpuinfo_max_freq") != std::string::npos ||
+                 cmd.find("scaling_max_freq") != std::string::npos)
+            f752_out += "2000000\n";
+        else if (cmd.find("scaling_cur_freq") != std::string::npos ||
+                 cmd.find("cpuinfo_cur_freq") != std::string::npos)
+            f752_out += std::to_string(f809_cur) + "\n";
+        else if (cmd.find("/online") != std::string::npos ||
+                 cmd.find("/present") != std::string::npos)
+            f752_out += "0-7\n";
+        else
+            f752_out += "0-7\n";  // unknown /sys cpu file — honest default
     } else if (cmd.find("ps") != std::string::npos) {
         f752_out +=
             "USER PID PPID VSZ RSS WCHAN ADDR S NAME\n"

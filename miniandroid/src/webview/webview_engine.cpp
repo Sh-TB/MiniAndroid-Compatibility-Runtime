@@ -14,7 +14,10 @@
 #include <sstream>
 
 extern "C" {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
 #include "../third_party/quickjs/quickjs.h"
+#pragma GCC diagnostic pop  // T9-M11: vendored quickjs.h inline fns warn 39x
 }
 
 #include "../../third_party/stb/stb_image.h"

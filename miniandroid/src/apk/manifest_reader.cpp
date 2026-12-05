@@ -62,7 +62,7 @@ static int parse_fgs_type_names(const std::string& spec) {
     return bits;
 }
 
-ManifestReader::ManifestReader() : verbose_(false), depth_(0) {
+ManifestReader::ManifestReader() : depth_(0), verbose_(false) {
 }
 
 ManifestReader::~ManifestReader() {
@@ -293,6 +293,7 @@ bool ManifestReader::parse_resource_ids(const uint8_t* chunk, size_t size) {
     }
     
     const AxmlResourceIdsHeader* res_header = reinterpret_cast<const AxmlResourceIdsHeader*>(chunk);
+    (void)res_header;  // T9-M11: layout-documenting cast, value unused
     
     size_t id_count = (size - sizeof(AxmlResourceIdsHeader)) / sizeof(uint32_t);
     resource_ids_.resize(id_count);

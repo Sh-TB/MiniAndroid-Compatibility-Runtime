@@ -2321,6 +2321,128 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                 ApiCallTrace::Status status = ApiCallTrace::Status::STUBBED;
 
                 bool recursively_invoked = false;
+
+                // ── F-NEW-801b (TWOAPP-8 WAVE-2): SharedPreferences getter
+                // intercept on the 3rc interface arm. The 35c twin lives in
+                // execute_invoke_interface (dalvik_opcodes_invoke.cpp, the
+                // linked definition). Evidence: DroidTop's default-selection
+                // load (Lb/w0;->b → SharedPreferences.getBoolean) reaches the
+                // engine through the interface dispatch and fell through as
+                // [REC-MISS], leaving the monitor set empty — the row gate
+                // `v10.isEmpty() || !contains(pid)` then skipped every row
+                // BY DESIGN (setAdapter count=0 despite the su channel fully
+                // serving /proc/stat). AOSP SharedPreferencesImpl law:
+                // getXxx(key, defValue) → stored value for key, else
+                // defValue; NULL-string default stays NULL (F-114). Entries
+                // live as heap fields keyed by name on the prefs object.
+                if ((instr & 0xFF) ==
+                        static_cast<uint8_t>(Opcode::INVOKE_INTERFACE_RANGE) &&
+                    class_name.find("SharedPreferences") != std::string::npos &&
+                    (method_name == "getBoolean" || method_name == "getInt" ||
+                     method_name == "getLong" || method_name == "getFloat" ||
+                     method_name == "getString")) {
+                    std::string p801_key;
+                    if (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+                        p801_key = args[1].string_val;
+                    bool p801_handled = false;
+                    if (args.size() > 1 && !p801_key.empty()) {
+                        uint32_t p801_recv =
+                            (args[0].type == DalvikType::OBJECT_REF)
+                                ? args[0].object_id : 0;
+                        if (p801_recv && heap_.has_object(p801_recv)) {
+                            auto p801_val =
+                                heap_.get_object_field(p801_recv, p801_key);
+                            if (p801_val.has_value()) {
+                                if (method_name == "getString" &&
+                                    p801_val->type == DalvikType::STRING_REF) {
+                                    return_val = DalvikValue::make_string(
+                                        p801_val->string_val, 1);
+                                    p801_handled = true;
+                                } else if (method_name == "getBoolean" &&
+                                           p801_val->type ==
+                                               DalvikType::BOOLEAN) {
+                                    return_val = DalvikValue::make_bool(
+                                        p801_val->bool_val);
+                                    p801_handled = true;
+                                } else if ((method_name == "getInt" ||
+                                            method_name == "getLong" ||
+                                            method_name == "getFloat") &&
+                                           p801_val->type ==
+                                               DalvikType::INT32) {
+                                    if (method_name == "getLong")
+                                        return_val = DalvikValue::make_long(
+                                            static_cast<int64_t>(
+                                                p801_val->int_val));
+                                    else if (method_name == "getFloat")
+                                        return_val = DalvikValue::make_float(
+                                            static_cast<float>(
+                                                p801_val->int_val));
+                                    else
+                                        return_val = DalvikValue::make_int(
+                                            p801_val->int_val);
+                                    p801_handled = true;
+                                } else if (method_name == "getBoolean" &&
+                                           p801_val->type ==
+                                               DalvikType::INT32) {
+                                    return_val = DalvikValue::make_bool(
+                                        p801_val->int_val != 0);
+                                    p801_handled = true;
+                                }
+                            }
+                        }
+                    }
+                    if (!p801_handled) {
+                        // Miss on the heap field → AOSP defValue contract.
+                        if (method_name == "getString") {
+                            const bool p801_null_def =
+                                (args.size() > 2) &&
+                                (args[2].is_null ||
+                                 args[2].type == DalvikType::NULL_REF);
+                            if (p801_null_def)
+                                return_val = DalvikValue::make_null();
+                            else if (args.size() > 2 &&
+                                     args[2].type == DalvikType::STRING_REF)
+                                return_val = DalvikValue::make_string(
+                                    args[2].string_val, 1);
+                            else
+                                return_val = DalvikValue::make_null();
+                        } else if (method_name == "getBoolean") {
+                            bool p801_def =
+                                (args.size() > 2 &&
+                                 args[2].type == DalvikType::BOOLEAN)
+                                    ? args[2].bool_val : false;
+                            return_val = DalvikValue::make_bool(p801_def);
+                        } else if (method_name == "getInt") {
+                            int p801_def =
+                                (args.size() > 2 &&
+                                 args[2].type == DalvikType::INT32)
+                                    ? args[2].int_val : 0;
+                            return_val = DalvikValue::make_int(p801_def);
+                        } else if (method_name == "getLong") {
+                            int64_t p801_def =
+                                (args.size() > 2 &&
+                                 args[2].type == DalvikType::INT64)
+                                    ? args[2].long_val : 0;
+                            return_val = DalvikValue::make_long(p801_def);
+                        } else {
+                            float p801_def =
+                                (args.size() > 2 &&
+                                 args[2].type == DalvikType::FLOAT32)
+                                    ? args[2].float_val : 0.0f;
+                            return_val = DalvikValue::make_float(p801_def);
+                        }
+                    }
+                    static thread_local uint64_t p801b_n = 0;
+                    if (p801b_n++ < 40)
+                        std::cerr << "[F-NEW-801-PREFS-R] " << method_name
+                                  << " key=" << p801_key
+                                  << " handled_heap=" << p801_handled
+                                  << std::endl;
+                    last_invoke_return_ = return_val;
+                    recursively_invoked = true;
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                }
+
                 if (config_.enable_api_bridge) {
                     // §19: runtime class first for virtual/interface dispatch
                     // F-102: pass the resolved range proto on BOTH attempts —

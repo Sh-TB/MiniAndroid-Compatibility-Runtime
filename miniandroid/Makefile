@@ -354,14 +354,6 @@ $(BUILDDIR)/dex/dalvik_engine.o: $(SRCDIR)/dex/dalvik_engine.cpp
 # ISSUE-612 WAVE-4/WAVE-5 + P0 SPLIT: the split part TUs inherit the same
 # CONT-37 contract (-O2 unchanged, debug sections dropped for these heavy
 # TUs only). P0 SPLIT adds the five bridge domain TUs to the same contract.
-$(BUILDDIR)/dex/dalvik_engine_core.o $(BUILDDIR)/dex/dalvik_engine_invoke.o \
-$(BUILDDIR)/dex/dalvik_interpreter.o $(BUILDDIR)/dex/dalvik_opcodes.o \
-$(BUILDDIR)/dex/dalvik_opcodes_invoke.o $(BUILDDIR)/dex/dalvik_engine_tail.o \
-$(BUILDDIR)/dex/dalvik_bridge.o $(BUILDDIR)/dex/dalvik_bridge_domain_jdk.o \
-$(BUILDDIR)/dex/dalvik_bridge_domain_android_core.o \
-$(BUILDDIR)/dex/dalvik_bridge_domain_ui_graphics.o \
-$(BUILDDIR)/dex/dalvik_bridge_domain_app_runtime.o \
-$(BUILDDIR)/dex/dalvik_bridge_domain_io_lang.o: \
 $(BUILDDIR)/dex/%.o: $(SRCDIR)/dex/%.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
@@ -541,7 +533,9 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s18_renderer_surface_laws_test \
 	s18_gravity_direction_laws_test s18_linear_extras_laws_test \
 	s18_constraint_law_test s19_grid_scroll_laws_test s25_laws_test \
-	s27_audit_laws_test s255_viewgroup_remove_law_test
+	s27_audit_laws_test s255_viewgroup_remove_law_test \
+	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test \
+	t9_meminfo_law_test t9_anim_exec_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
 # S225-M wave law test links pthread_shadow.o (the interposition object the
