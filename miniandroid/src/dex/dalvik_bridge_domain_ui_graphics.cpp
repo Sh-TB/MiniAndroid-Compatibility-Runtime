@@ -4826,6 +4826,89 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         // SplashActivity.onCreate (org.fossify.clock first divergence
         // after the R-NEW-464 EventBus fixes). Same failure contract as
         // getXml: NotFoundException when the id resolves to nothing.
+        // ── ENG-116 (MW-008): MenuInflater.inflate(resId, menu) — AOSP
+        // MenuInflater.parseMenu: resolve the menu AXML entry bytes, decode
+        // the element tree, and feed each <item> into the MenuShadow store
+        // (android:id → itemId, android:title → resolved string,
+        // android:icon → resid). The toolbar row materializer + the
+        // onOptionsItemSelected tap dispatch read the same store.
+        if (class_name.find("MenuInflater") != std::string::npos &&
+            method == "inflate" && args.size() >= 3 &&
+            args[1].type == DalvikType::INT32 &&
+            args[2].type == DalvikType::OBJECT_REF) {
+            uint32_t f_menu_resid = (uint32_t)args[1].int_val;
+            uint32_t f_menu_oid = args[2].object_id;
+            int f_items = 0;
+            do {
+                auto& rt = resources::ResourceRuntime::instance();
+                if (!rt.ensure_loaded(apk_path_)) break;
+                std::vector<std::string> apk_paths;
+                for (const auto& ze : rt.apk().list_entries_cached("res/"))
+                    apk_paths.push_back(ze.name);
+                auto sel = rt.arsc().select_file(f_menu_resid, apk_paths,
+                                                 resources::device_config());
+                std::string entry;
+                if (sel) entry = sel->path;
+                if (entry.empty()) {
+                    auto pth = rt.arsc().apk_path_for(f_menu_resid, apk_paths);
+                    if (pth) entry = *pth;
+                }
+                if (entry.empty()) break;
+                auto bytes = rt.apk().extract_entry(apk_path_, entry);
+                if (bytes.empty()) break;
+                resources::AxmlParser ap;
+                if (!ap.parse(bytes) || !ap.valid()) break;
+                auto* ms = shadow_registry_
+                               ? shadow_registry_->find_as<
+                                     framework::MenuShadow>()
+                               : nullptr;
+                if (ms == nullptr) break;
+                // the root <menu> element; nested <menu> (submenus) flatten
+                // into the same store (honest subset — no SubMenu object yet)
+                std::function<void(const resources::AxmlElement&)> f_walk =
+                    [&](const resources::AxmlElement& el) {
+                        if (el.name == "item") {
+                            int32_t item_id = 0;
+                            std::string title;
+                            int32_t icon_res = 0;
+                            if (const auto* a = el.attr("id"))
+                                if (a->value.is_reference())
+                                    item_id = (int32_t)a->value.ref_id;
+                            if (const auto* a = el.attr("title")) {
+                                if (a->value.is_string())
+                                    title = a->value.string_value;
+                                else if (a->value.is_reference()) {
+                                    auto sv = rt.arsc().resolve_string(
+                                        a->value.ref_id);
+                                    if (sv.has_value()) title = *sv;
+                                    if (f_items < 2)
+                                        std::cerr << "[ENG-116-DBG] title ref=0x"
+                                                  << std::hex << a->value.ref_id
+                                                  << std::dec << " resolved="
+                                                  << (sv.has_value() ? *sv : std::string("<none>"))
+                                                  << " raw=\"" << a->raw_value << "\""
+                                                  << std::endl;
+                                }
+                                if (title.empty() && !a->raw_value.empty())
+                                    title = a->raw_value;
+                            }
+                            if (const auto* a = el.attr("icon"))
+                                if (a->value.is_reference())
+                                    icon_res = (int32_t)a->value.ref_id;
+                            ms->add_item(f_menu_oid, item_id, title, icon_res);
+                            ++f_items;
+                        }
+                        for (const auto& c : el.children) f_walk(c);
+                    };
+                f_walk(ap.root());
+            } while (false);
+            std::cerr << "[ENG-116] MenuInflater.inflate resid=0x" << std::hex
+                      << f_menu_resid << std::dec << " menu=o" << f_menu_oid
+                      << " items=" << f_items << std::endl;
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
         if ((class_name.find("Resources") != std::string::npos) &&
             method == "getLayout" && args.size() >= 2 &&
             args[1].type == DalvikType::INT32) {
@@ -14428,6 +14511,22 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                   << ad_cls << ") rows=" << rows << std::endl;
                     }
                 }
+            }
+            // ── ENG-116 (MW-008): AOSP Activity.getMenuInflater — mints the
+            // MenuInflater object the app's onCreateOptionsMenu DEX calls
+            // .inflate(resId, menu) on. The inflate law (Resources block)
+            // parses the menu AXML into the MenuShadow store.
+            if (method == "getMenuInflater" && shadow_registry_ != nullptr) {
+                uint32_t mi = heap_.allocate(
+                    "Landroid/view/MenuInflater;", pc_,
+                    call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+                DalvikValue r;
+                r.type = DalvikType::OBJECT_REF;
+                r.object_id = mi;
+                r.class_desc = "Landroid/view/MenuInflater;";
+                result = r;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
             }
             // ── ADDITIONAL-AUDIT P1-11: WebView.evaluateJavascript
             // ValueCallback drain. The shadow routed the script through the

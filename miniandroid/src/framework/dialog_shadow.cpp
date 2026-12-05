@@ -983,4 +983,167 @@ std::vector<std::string> ArrayAdapterShadow::items_for(uint32_t adapter_obj_id) 
     return it != items_.end() ? it->second : std::vector<std::string>{};
 }
 
+// ── ENG-116 (MW-008): MenuShadow — the options-menu store ──────────────
+// Menu methods mint MenuItemImpl objects; MenuItem methods mutate their
+// entries. The engine laws (drain_options_menu / MenuInflater.inflate in
+// dalvik_engine_invoke.cpp + ui_graphics) fill the store through add_item;
+// the app's own menu.add(...) DEX calls land HERE through the bridge.
+CallResult MenuShadow::dispatch(const CallContext& ctx) {
+    const std::string& cls = ctx.class_name;
+    const std::string& m = ctx.method;
+    const uint32_t recv = ctx.receiver_id;
+    auto is_item_cls = cls.find("MenuItem") != std::string::npos;
+    CallResult r;
+    r.handled = true;
+
+    if (is_item_cls) {
+        if (m == "getItemId") {
+            if (auto* e = entry_for_item(recv)) {
+                r.ret_kind = CallResult::RetKind::INT;
+                r.int_val = e->item_id;
+            } else { r.ret_kind = CallResult::RetKind::INT; r.int_val = 0; }
+            return r;
+        }
+        if (m == "setTitle") {
+            if (auto own = item_owner_.find(recv); own != item_owner_.end()) {
+                for (auto& e : menus_[own->second])
+                    if (e.item_oid == recv)
+                        e.title = ctx.arg_as_string(0);
+            }
+            return r;
+        }
+        if (m == "setIcon") {
+            if (auto own = item_owner_.find(recv); own != item_owner_.end()) {
+                int32_t icon = 0;
+                if (!ctx.args.empty() &&
+                    ctx.args[0].kind == CallContext::Arg::Kind::INT)
+                    icon = ctx.args[0].int_val;
+                for (auto& e : menus_[own->second])
+                    if (e.item_oid == recv) e.icon_res = icon;
+            }
+            return r;
+        }
+        if (m == "setEnabled") {
+            if (auto own = item_owner_.find(recv); own != item_owner_.end()) {
+                bool en = ctx.arg_as_int(0, 1) != 0;
+                for (auto& e : menus_[own->second])
+                    if (e.item_oid == recv) e.enabled = en;
+            }
+            return r;
+        }
+        if (m == "setVisible" || m == "setShowAsAction" ||
+            m == "setOnMenuItemClickListener" || m == "setCheckable" ||
+            m == "setChecked" || m == "setAlphabeticShortcut") {
+            return r;  // accepted, stored state not rendered (honest subset)
+        }
+        return CallResult::not_handled();
+    }
+
+    // Menu / MenuBuilder / SubMenu faces
+    if (m == "add") {
+        // AOSP add(groupId, itemId, order, title) and the (title) /
+        // (titleRes) overloads. Title may be a CharSequence arg or a resid.
+        int32_t item_id = 0;
+        std::string title;
+        int32_t icon_res = 0;
+        if (ctx.args.size() >= 4) {
+            item_id = ctx.arg_as_int(1, 0);
+            title = ctx.arg_as_string(3);
+        } else if (!ctx.args.empty()) {
+            const auto& a = ctx.args[0];
+            if (a.kind == CallContext::Arg::Kind::INT) {
+                // titleRes → resolved by the inflate law path (store 0 here;
+                // the engine law resolves app-side titleRes via MenuShadow
+                // when it can — the corpus face carries CharSequence titles)
+                title = "";
+            } else {
+                title = ctx.arg_as_string(0);
+            }
+        }
+        uint32_t item = add_item(recv, item_id, title, icon_res);
+        r.ret_kind = CallResult::RetKind::OBJECT;
+        r.object_id = item;
+        r.object_class = "Landroidx/appcompat/view/menu/MenuItemImpl;";
+        return r;
+    }
+    if (m == "size") {
+        r.ret_kind = CallResult::RetKind::INT;
+        auto it = menus_.find(recv);
+        r.int_val = it != menus_.end() ? (int32_t)it->second.size() : 0;
+        return r;
+    }
+    if (m == "getItem") {
+        int32_t idx = ctx.arg_as_int(0, -1);
+        auto it = menus_.find(recv);
+        if (it != menus_.end() && idx >= 0 &&
+            idx < (int32_t)it->second.size()) {
+            r.ret_kind = CallResult::RetKind::OBJECT;
+            r.object_id = it->second[idx].item_oid;
+            r.object_class = "Landroidx/appcompat/view/menu/MenuItemImpl;";
+        } else {
+            r.ret_kind = CallResult::RetKind::NULL_REF;
+        }
+        return r;
+    }
+    if (m == "findItem") {
+        int32_t want = ctx.arg_as_int(0, 0);
+        auto it = menus_.find(recv);
+        if (it != menus_.end()) {
+            for (auto& e : it->second)
+                if (e.item_id == want) {
+                    r.ret_kind = CallResult::RetKind::OBJECT;
+                    r.object_id = e.item_oid;
+                    r.object_class =
+                        "Landroidx/appcompat/view/menu/MenuItemImpl;";
+                    return r;
+                }
+        }
+        r.ret_kind = CallResult::RetKind::NULL_REF;
+        return r;
+    }
+    if (m == "clear" || m == "removeGroup" || m == "removeItem" ||
+        m == "close" || m == "setGroupEnabled" || m == "setGroupVisible") {
+        if (m == "clear") menus_.erase(recv);
+        return r;
+    }
+    return CallResult::not_handled();
+}
+
+const std::vector<MenuShadow::MenuEntry>* MenuShadow::items_for(
+    uint32_t menu_oid) const {
+    auto it = menus_.find(menu_oid);
+    return it != menus_.end() ? &it->second : nullptr;
+}
+
+uint32_t MenuShadow::add_item(uint32_t menu_oid, int32_t item_id,
+                              const std::string& title, int32_t icon_res) {
+    MenuEntry e;
+    e.item_id = item_id;
+    e.title = title;
+    e.icon_res = icon_res;
+    if (heap_) {
+        e.item_oid = heap_->allocate(
+            "Landroidx/appcompat/view/menu/MenuItemImpl;");
+    }
+    menus_[menu_oid].push_back(e);
+    if (e.item_oid != 0) item_owner_[e.item_oid] = menu_oid;
+    return e.item_oid;
+}
+
+const MenuShadow::MenuEntry* MenuShadow::entry_for_item(
+    uint32_t item_oid) const {
+    auto own = item_owner_.find(item_oid);
+    if (own == item_owner_.end()) return nullptr;
+    auto it = menus_.find(own->second);
+    if (it == menus_.end()) return nullptr;
+    for (auto& e : it->second)
+        if (e.item_oid == item_oid) return &e;
+    return nullptr;
+}
+
+uint32_t MenuShadow::menu_for_item(uint32_t item_oid) const {
+    auto own = item_owner_.find(item_oid);
+    return own != item_owner_.end() ? own->second : 0;
+}
+
 }} // namespace miniandroid::framework

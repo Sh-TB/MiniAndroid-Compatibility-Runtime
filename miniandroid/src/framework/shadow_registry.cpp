@@ -352,6 +352,8 @@ void register_platform_shadows(ShadowRegistry& reg) {
     reg.register_shadow<SurfaceViewShadow>();
     reg.register_shadow<ViewShadow>();
     reg.register_shadow<DialogShadow>();
+    // ENG-116 (MW-008): options-menu store (Menu/MenuBuilder/MenuItem/MenuItemImpl)
+    reg.register_shadow<MenuShadow>();
     reg.register_shadow<ArrayAdapterShadow>();
     // S68 §12/§13: Bitmap/BitmapFactory pixel store — BEFORE CanvasShadow so
     // drawBitmap resolves pixels (Canvas itself never decodes).

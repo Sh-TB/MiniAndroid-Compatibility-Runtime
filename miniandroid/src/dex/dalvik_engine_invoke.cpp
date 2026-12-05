@@ -12689,5 +12689,153 @@ void DalvikExecutionEngine::vsync_keepalive_tick(uint64_t /*total_insns*/) {
     vsync_tick_active_ = false;
 }
 
+// ── ENG-116 (MW-008): the options-menu subsystem ────────────────────────
+// AOSP: the appcompat decor dispatches Activity.onCreateOptionsMenu(Menu)
+// once, on the first invalidateOptionsMenu after the toolbar exists; the
+// app fills the menu (menu.add / MenuInflater.inflate) and the toolbar
+// presents the action items. MiniAndroid had NO menu chain at all — the
+// toolbar strip rendered empty (frame-inspected 2026-12-04, ENG-116) and
+// every nav tap hit nothing. This drain fires once per activity beside the
+// dialog delivery drain (the established lazy-delivery precedent) and:
+//   1. mints the Menu object (MenuBuilder face),
+//   2. invokes the app's onCreateOptionsMenu DEX (real menu fill),
+//   3. materializes one action row per item on the Toolbar node
+//      (node->menu_item_oid set — the tap dispatch law reads it).
+// The MenuInflater.inflate law (ui_graphics domain) feeds the SAME store
+// when the app inflates a menu XML into the minted menu object.
+void DalvikExecutionEngine::drain_options_menu() {
+    if (shadow_registry_ == nullptr) return;
+    auto* act = shadow_registry_->find_as<framework::ActivityShadow>();
+    if (act == nullptr) return;
+    if (act->options_menu_drained()) return;
+    auto* vs = shadow_registry_->find_as<framework::ViewShadow>();
+    if (vs == nullptr) return;
+
+    const std::string act_cls = act->current_activity_class();
+    // find the FIRST appcompat Toolbar node in the tree (R8 builds inflate
+    // it under Landroidx/appcompat/widget/Toolbar;)
+    uint32_t tb_id = 0;
+    std::string tb_cls;
+    int tb_x = 0, tb_y = 0, tb_w = 0, tb_h = 0;
+    for (const auto& [nid, nptr] : vs->all_nodes()) {
+        if (!nptr) continue;
+        if (nptr->class_desc.find("Toolbar;") != std::string::npos &&
+            nptr->width > 0) {
+            tb_id = nid;
+            tb_cls = nptr->class_desc;
+            tb_x = nptr->x;
+            tb_y = nptr->y;
+            tb_w = nptr->width;
+            tb_h = nptr->height;
+            break;
+        }
+    }
+    if (tb_id == 0) return;  // toolbar not laid out yet (0x0 on the first
+                             // frames) — RETRY next frame; the flag must not
+                             // burn before the toolbar geometry exists
+    act->set_options_menu_drained();  // the honest once-flag, AFTER the
+                                      // toolbar geometry exists
+
+    auto& heap = get_heap();
+    uint32_t menu_oid =
+        heap.allocate("Landroidx/appcompat/view/menu/MenuBuilder;", pc_,
+                      call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+
+    // 1+2: dispatch the app's onCreateOptionsMenu(menu) — real DEX
+    std::vector<DalvikValue> args;
+    args.push_back(DalvikValue::make_object(
+        act->current_activity_id(), act_cls));
+    args.push_back(DalvikValue::make_object(
+        menu_oid, "Landroidx/appcompat/view/menu/MenuBuilder;"));
+    DalvikValue ret;
+    DalvikExecutionResult res;
+    bool invoked = false;
+    if (!act_cls.empty()) {
+        invoked = try_recursive_invoke(act_cls, "onCreateOptionsMenu", args,
+                                       ret, res);
+    }
+    auto* ms = shadow_registry_->find_as<framework::MenuShadow>();
+    const auto* items = ms ? ms->items_for(menu_oid) : nullptr;
+    const int item_count = items ? (int)items->size() : 0;
+    std::cerr << "[ENG-116] options-menu drain act=" << act_cls
+              << " menu=o" << menu_oid << " dex_invoked=" << (invoked ? 1 : 0)
+              << " items=" << item_count << std::endl;
+    if (items == nullptr || items->empty()) return;
+
+    // 3: materialize the action rows on the toolbar's right edge
+    // (AOSP ActionMenuView order: items sit right-aligned, action-first)
+    // idempotent rebuild: clear PRIOR action rows (children carrying a
+    // menu_item_oid) before adding the fresh set — repeated drains (flag
+    // races, activity re-creates) must not accumulate rows (the children=31
+    // inflation bug).
+    {
+        auto& kids = vs->all_nodes().at(tb_id)->children;
+        for (auto it = kids.begin(); it != kids.end();) {
+            const auto* cn = vs->find_node(*it);
+            if (cn && cn->menu_item_oid != 0)
+                it = kids.erase(it);
+            else
+                ++it;
+        }
+    }
+    int materialized = 0;
+    int btn_w = tb_h > 0 ? tb_h : 147;  // square-ish action buttons
+    int cx = tb_x + tb_w;               // right edge, walk leftwards
+    for (const auto& e : *items) {
+        cx -= btn_w;
+        if (cx < tb_x) break;  // toolbar overflow (no popup law yet — honest cap)
+        uint32_t row_oid =
+            heap.allocate("Landroid/widget/TextView;", pc_,
+                          call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+        auto* n = vs->get_or_create_node(row_oid, "Landroid/widget/TextView;");
+        if (n == nullptr) continue;
+        n->text = e.title;
+        n->x = cx;
+        n->y = tb_y;
+        n->width = btn_w;
+        n->height = tb_h > 0 ? tb_h : 147;
+        // the render walk's child queue (R-NEW-436 law) consumes the
+        // MEASURED rect — synthetic rows must carry it or they enqueue 0x0
+        // and never draw (the children=6-but-nothing-visible face).
+        n->measured_left = n->x;
+        n->measured_top = n->y;
+        n->measured_width = n->width;
+        n->measured_height = n->height;
+        n->menu_item_oid = e.item_oid;
+        vs->add_child(tb_id, row_oid);
+        materialized++;
+    }
+    std::cerr << "[ENG-116] toolbar action rows materialized="
+              << materialized << " on toolbar=o" << tb_id << std::endl;
+}
+
+// AOSP: MenuItem click → onOptionsItemSelected(MenuItem) on the activity.
+// The tap walk (R-NEW-433 site) routes toolbar action rows here.
+bool DalvikExecutionEngine::dispatch_options_menu_item(uint32_t item_oid) {
+    auto* ms = shadow_registry_ ? shadow_registry_->find_as<framework::MenuShadow>()
+                                : nullptr;
+    if (ms == nullptr) return false;
+    const auto* e = ms->entry_for_item(item_oid);
+    if (e == nullptr) return false;
+    auto* act = shadow_registry_->find_as<framework::ActivityShadow>();
+    if (act == nullptr) return false;
+    const std::string act_cls = act->current_activity_class();
+    if (act_cls.empty()) return false;
+    std::vector<DalvikValue> args;
+    args.push_back(DalvikValue::make_object(
+        act->current_activity_id(), act_cls));
+    args.push_back(DalvikValue::make_object(
+        item_oid, "Landroidx/appcompat/view/menu/MenuItemImpl;"));
+    DalvikValue ret;
+    DalvikExecutionResult res;
+    const bool ok = try_recursive_invoke(act_cls, "onOptionsItemSelected",
+                                         args, ret, res);
+    std::cerr << "[ENG-116] onOptionsItemSelected item=o" << item_oid
+              << " id=" << e->item_id << " title=\"" << e->title
+              << "\" dispatched=" << (ok ? 1 : 0) << std::endl;
+    return ok;
+}
+
+
 } // namespace dalvik
 } // namespace miniandroid

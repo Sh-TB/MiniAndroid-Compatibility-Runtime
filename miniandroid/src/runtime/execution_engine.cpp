@@ -1020,6 +1020,15 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                             while (cur != 0 && guard++ < 16) {
                                 const auto* n = vs->find_node(cur);
                                 if (!n) break;
+                                // ENG-116 (MW-008): a toolbar action row
+                                // routes to onOptionsItemSelected (AOSP
+                                // menu-item click law) before the adapter
+                                // item-click walk.
+                                if (n->menu_item_oid != 0 &&
+                                    dalvik_engine_.dispatch_options_menu_item(
+                                        n->menu_item_oid)) {
+                                    return true;
+                                }
                                 const bool is_adapter =
                                     n->class_desc.find("AdapterView;") != std::string::npos ||
                                     n->class_desc.find("ListView;") != std::string::npos ||
@@ -3530,6 +3539,10 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
     // shown late in onCreate must fire onShow before first paint, and a
     // cancel/dismiss that was the last framework call still delivers).
     dalvik_engine_.deliver_pending_dialog_callbacks();
+    // ENG-116 (MW-008): the options-menu drain — the AOSP first-frame
+    // invalidateOptionsMenu face, once per activity (see
+    // DalvikExecutionEngine::drain_options_menu).
+    dalvik_engine_.drain_options_menu();
     // ── CONT-65 F-NEW-355: vsync display-tick law. One vsync per RENDERED
     // frame when no Choreographer callbacks are pending (with pending
     // callbacks take_due_callbacks owns this vsync's tick — no double

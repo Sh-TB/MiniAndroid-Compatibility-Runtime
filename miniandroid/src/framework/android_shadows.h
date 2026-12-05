@@ -1116,6 +1116,11 @@ public:
     void set_current_activity(uint32_t id, const std::string& cls) {
         current_activity_id_ = id;
         current_activity_class_ = cls;
+        // ENG-116 (MW-008): AOSP onCreateOptionsMenu fires per ACTIVITY
+        // INSTANCE — a scene-switch launch (CPU Stats' config/about faces)
+        // must re-arm the drain, or only the first toolbar ever gets its
+        // action rows.
+        options_menu_drained_ = false;
         state_ = LifecycleState::CREATED;
     }
     // ── R-NEW-341 (S40): application identity law ──────────────────────
@@ -1135,6 +1140,9 @@ public:
     // post-launch probes (click-test android:onClick dispatch) can invoke
     // handlers with the REAL activity instance as `this`.
     void set_activity_heap_id(uint32_t id) { current_activity_id_ = id; }
+    // ENG-116 (MW-008): once-per-activity options-menu drain flag
+    bool options_menu_drained() const { return options_menu_drained_; }
+    void set_options_menu_drained() { options_menu_drained_ = true; }
     uint32_t current_activity_id() const { return current_activity_id_; }
     const std::string& current_activity_class() const { return current_activity_class_; }
     LifecycleState state() const { return state_; }
@@ -1429,6 +1437,7 @@ private:
     bool last_inflate_failed_ = false;
     uint32_t current_activity_id_ = 0;
     std::string current_activity_class_;
+    bool options_menu_drained_ = false;  // ENG-116
     // R-NEW-341: the process-wide Application identity (AOSP: exactly one
     // Application object per process, bound by ActivityThread).
     uint32_t application_heap_id_ = 0;
@@ -1926,6 +1935,10 @@ public:
         // getCount() delegates through it and the item-click dispatch
         // reads the same identity.
         uint32_t adapter_id = 0;                   // ListAdapter / SpinnerAdapter
+        // ENG-116 (MW-008): a toolbar action view backing one options-menu
+        // item — the tap dispatch routes to onOptionsItemSelected via
+        // dispatch_options_menu_item (dalvik_engine_invoke.cpp).
+        uint32_t menu_item_oid = 0;
         std::string adapter_class;
         // ── F-NEW-650 (S235-1, #588 Games-g1 lane): AOSP ListView(Context,
         // AttributeSet) android:entries ctor law — the widget builds its

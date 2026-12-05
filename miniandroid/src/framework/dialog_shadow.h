@@ -249,4 +249,49 @@ private:
     std::map<uint32_t, std::vector<std::string>> items_;
 };
 
+// ─────────────────────────────────────────────────────────────────────────
+// MenuShadow (ENG-116, MW-008) — the options-menu store: Menu /
+// MenuBuilder / MenuItem / MenuItemImpl. The ENGINE laws mint the Menu
+// object and dispatch the app's onCreateOptionsMenu; the app fills it via
+// menu.add(...) / MenuInflater.inflate; this shadow holds the entries so
+// the toolbar row materializer and the onOptionsItemSelected tap dispatch
+// read ONE store. Toolbar row synthesis + tap dispatch live in the engine
+// (drain_options_menu / dispatch_options_menu_item — dalvik_engine_invoke.cpp).
+// ─────────────────────────────────────────────────────────────────────────
+class MenuShadow : public Shadow {
+public:
+    std::string name() const override { return "MenuShadow"; }
+
+    bool handles_class(const std::string& cls) const override {
+        return cls.find("/Menu;") != std::string::npos ||
+               cls.find("MenuBuilder") != std::string::npos ||
+               cls.find("MenuItem") != std::string::npos ||
+               cls.find("/SubMenu;") != std::string::npos;
+    }
+
+    CallResult dispatch(const CallContext& ctx) override;
+
+    struct MenuEntry {
+        uint32_t item_oid = 0;   // the MenuItemImpl object
+        int32_t item_id = 0;     // android:id from the menu XML / add()
+        std::string title;       // resolved string
+        int32_t icon_res = 0;    // android:icon resid (0 = none)
+        bool enabled = true;
+    };
+
+    // engine-side accessors (the row materializer + tap dispatch)
+    const std::vector<MenuEntry>* items_for(uint32_t menu_oid) const;
+    // mint + register one item; returns the MenuItemImpl object id
+    uint32_t add_item(uint32_t menu_oid, int32_t item_id,
+                      const std::string& title, int32_t icon_res);
+    // resolve an item oid → its entry (nullptr when unknown)
+    const MenuEntry* entry_for_item(uint32_t item_oid) const;
+    // the menu a tap dispatch belongs to (0 when unknown)
+    uint32_t menu_for_item(uint32_t item_oid) const;
+
+private:
+    std::map<uint32_t, std::vector<MenuEntry>> menus_;
+    std::map<uint32_t, uint32_t> item_owner_;   // item oid → menu oid
+};
+
 }} // namespace miniandroid::framework

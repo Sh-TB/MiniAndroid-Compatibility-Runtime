@@ -344,6 +344,15 @@ public:
     // from any dispatch/frame point (defined in runtime/execution_engine.cpp
     // so it exists in both DALVIK_SPLIT=1 and =0 link sets).
     void deliver_pending_dialog_callbacks();
+    // ── ENG-116 (MW-008): the options-menu subsystem ──
+    // Once-per-activity drain: mint the Menu object, dispatch the
+    // app's onCreateOptionsMenu, then materialize the toolbar action
+    // rows (one node per item, node->menu_item_oid set). Fired from
+    // stage_render_frame_impl beside the dialog delivery drain.
+    void drain_options_menu();
+    // Tap dispatch: invoke the app's onOptionsItemSelected(MenuItem)
+    // for a toolbar action view's item (AOSP menu-item click law).
+    bool dispatch_options_menu_item(uint32_t item_oid);
 
     // EXP-088+ Phase 1.2 (secondary-DEX injection): Inject ALL classes from
     // ALL secondary DEX files (per_dex_raw_data_[1..N-1]) into the merged
