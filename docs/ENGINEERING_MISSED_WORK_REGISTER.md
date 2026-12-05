@@ -65,3 +65,17 @@ undercounted — #720 carries TWO publications. Write access verified
 end-to-end (metadata, issues-write, contents-write via FOUR real pushes:
 `ac5beb2cf..844a4795d`, `844a4795d..87c6c1238`, `87c6c1238..4ede14d11`,
 `4ede14d11..77c63b80f`; the earlier "two/three pushes" wording undercounted).
+
+
+## 2026-12-05b continuation-cycle outcomes (this section supersedes the Disposition column above where noted)
+
+- **MW-001 DONE** — F-GLZ-2b ported to main (commit 74fce07d3); GREEN 8/8 one-face b5dfa30625d1c60e byte-identical to the coder's pin; walls clean; #751 closed completed (comment 7443221658).
+- **MW-002 store-side DONE** — the post-ctor add → heap-sync fix (74fce07d3): defect-A closed at the store level; S261 battery 10/10; runtime receipts obj=84 match the issue's own log; walk-side row materialization still open; #706 stays OPEN (comments 7443226471 + 7442829979).
+- **MW-003 DONE-PARTIAL** — the #745 F-NEW-762 bundle RECOVERED (plain curl -L works on user-attachments; the Authorization header was the hidden 400) + header-rebuilt (scripts/rebuild_762_patch.py) + 3-of-4 files ported (commit 740e2148a); engine half's anchors superseded in current main (follow-up: anchor hunt); #745 comments 7443381777 + corrections 7443383791/7443385438 (a wrong SHA prefix was corrected).
+- **MW-004 STAYS BLOCKED** — the #754 issue-artifact URLs (14/15/16 + the 22-artifact set) return 404: GitHub issue-artifact storage is gone/unreachable; the F754 patches must be re-published by their author.
+- **MW-006 CLOSED** — ENG-010 (CHM.keySet) was ALREADY IMPLEMENTED on main (F-NEW-806/808/809 in dalvik_bridge_domain_jdk.cpp; [F-NEW-809] runtime receipt in the DT run). Register entry was stale. Gap noted: no dedicated law test (P4).
+- **MW-007 CLOSED** — G9 cpufreq first-row 0 MHz root cause = the unserved read path; the fix = the materialized virtual-sysfs model (data_root.cpp ensure_virtual_sysfs_model + F-NEW-809b arms), values are DETERMINISTIC and documented in-code as "CLEARLY VIRTUALIZED DATA — never labeled as host telemetry" (the honesty rule already enforced). Runtime receipt with jp.takke.cpustats PENDING the APK (not in canonical_apks).
+- **SEC-12** — post-split monolith-only commits: exactly TWO (a68370202 TWOAPP-5 F-NEW-752f; 0d6734f2b W21-P2 whose live half landed in app_runtime). F-NEW-752f (generic BaseAdapter-family notify → re-bind) was DEAD in split mode — ported to dalvik_bridge_domain_app_runtime.cpp today + the ArrayAdapterShadow notify faces now defer (the handled_void short-circuit pre-empted every re-bind). MW-012 verdicts: 752f claim CONFIRMED and FIXED; 762 "never pushed" CONFIRMED and RECOVERED; W21-P2 CONFIRMED live-half; F754 "convergent not diff-verified" UNRESOLVED (artifacts 404); gold-pin claims RE-VERIFIED against the current binary (np/lrc/r6/DT pins hold).
+- **MW-008 / MW-009 NOT EXECUTED this cycle** — ENG-116 (toolbar icons) and ENG-117 (Tetris frame scheduling) each need their own deep investigation + wall cycle; carrying them forward as the next batch unchanged (no false progress claimed).
+- **Issue population fact** — the per-issue audit (docs/ISSUE_AUDIT_LEDGER.json + ISSUE_AUDIT_SUMMARY.md) recorded **755 issues individually** (the repository grew from 422 during the cycle: 633 open / 122 closed at fetch time), not 422.
+- **Pushes this cycle**: f4c3c2ede (ledger), 74fce07d3 (F-GLZ-2b + MW-002), 740e2148a (762 port) — plus the session-closing register push.
