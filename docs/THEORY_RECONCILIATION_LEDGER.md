@@ -40,3 +40,17 @@ Every proposal carries exactly one explicit decision, a published Issue response
 | 18 | #701 num_lines measure-const | OpenHands/audit coder | #701 | **LIKELY FIXED on main (static)** — cap-guard present, no clobber site found | #701 7444786463 | layout_inflater.cpp:4317 | pixel A/B on main |
 | 19 | F754 decision on its OWN issue (was tracker-only) | Main Coder | #754 | **PARTIALLY ACCEPTED** (fixes verified landed; artifacts DEFERRED/BLOCKED author-side) | #754 7444778995 | publication status + the cross-cited verifications | reopen on artifact republication |
 | 20 | #718 landing-queue rollup (the family of 4) | Main Coder | #718 | **THE PATTERN: branch-verified fixes not landed on linear main** | #718 7444792124 | the 4-row table | CPU Coder lands F-NEW-646 + gate migration |
+
+## SECOND-WAVE AUDIT addendum (2026-12-06c) — rows 21-27
+
+**Mode:** GitHub API/push BLOCKED (the .git/config PAT → 401 Bad credentials; the 0600 token file lost in the recycle). All verdicts tree-verified locally; the publication payloads are staged verbatim in `download/publication_queue/` (INDEX + NEW_ISSUE_nitty_api_gaps.md + 756_second_wave_audit.md) for the next credentialed window. The first-wave comments (7444775098..7444792543) remain live.
+
+| # | Audit item | Method | Result | Disposition |
+|---|---|---|---|---|
+| 21 | the 38 closed-issue "verified current" law claims (CLOSED_BATCH_1 @ `9c3dc4d1`) | the 10 named laws × grep on `2c491e75e` | **ZERO drift** — F-NEW-233/165/168/169/160, F-012, F-050, F-074, R-NEW-302, R-NEW-345 all present (refs 3-48) | classifications STAND |
+| 22 | 5 NEW small-API gaps: `View.performClick` (app-facing), `EditText.setError`, `TextView.setPaintFlags`, `View.setClipChildren`, `setHintTextColor`/`setLinkTextColor` | the 18-contract probe × `if (m == …)` census × generic-arm fall-through check | all five: no dedicated arm, no generic claim → silent typed-default fall-through | staged as the NEW_ISSUE draft (CPU Coder, 1-3 lines each) |
+| 23 | the BASE-COMPLETION matrix (#375) | root_registry.json re-count | **STALE**: 675 roots/old vocabulary vs 797 roots/ROOT-CAUSED-FIXED-family vocabulary; + one MALFORMED compound state row | regeneration owed |
+| 24 | the #349/#352 registry-gap follow-up | literal-id search in the CURRENT registry | `S102-A`/`S102-D` **STILL ABSENT** from root_registry.json (2 audit rounds later) | re-recorded; 5-minute fix owed |
+| 25 | canonical-corpus artifact drift | the 7 FAIL(L0) APKs × ls | **4 absent**: raumballer, babydots, blackjack, klondike (+ ConnectFour/hotdeath/bobball per the CLAIMS doc) — canonical_apks = 18 | re-acquisition rows stand |
+| 26 | the FAIL(L0) reruns at `2c491e75e` | install+run 8 frames ×3 present titles | tictactoe GL **STILL FAIL** (RTE×23/NPE×7 — consistent); tri.peaks **STILL FAIL**, NEW signature (splash-stall, 0 API calls, 9 frames); bouncy rc=1 bare (the 8a6c24ac wall pin stays authoritative) | ledger refreshed |
+| 27 | rebuild-integrity + infra lessons | full -j1 rebuild + fences | -j4 OOM-killed on the F696 TU (the 112.8MB binary); **-j1 = the reproducible path**; post-rebuild: S261 11/11, S262 15/15, G06-G08 hostile 16/16, np `894a69b0`×6 + lrc `09a653c6` pins EXACT | rebuild verified faithful |

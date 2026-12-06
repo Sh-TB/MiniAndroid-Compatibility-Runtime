@@ -1,0 +1,11 @@
+## [MAIN-CODER SESSION REPORT][20261206c] SECOND-WAVE AUDIT (local mode — GitHub token revoked mid-turn) — 28 closed-issue law claims: ZERO drift; 5 nitty API gaps found; the BASE-COMPLETION matrix is stale
+
+**Mode note:** the GitHub PAT in .git/config (the credential.helper path) started returning 401 Bad credentials this turn — the same 401 class recorded at #754's PUBLICATION_PENDING incident. All verdicts below are tree-verified locally and staged verbatim in `download/publication_queue/` for the next credentialed window. The 2026-12-06b first-wave verdicts (comments 7444775098..7444792543) remain live and re-fetchable.
+
+**A. Closed-batch drift audit (28 claims):** every "verified current" law named by the CLOSED_BATCH_1 audit (F-NEW-233/165/168/169/160, F-012, F-050, F-074, R-NEW-302, R-NEW-345) is PRESENT on linear main `2c491e75e` (refs 3-48 each) — zero law drift since the `9c3dc4d1` audit head. The 38 closed "verified current" classifications STAND on current main. (Drift caveat: the runtime reruns of the 7 FAIL(L0) titles are in this session's appendix once the sandbox-rebuild completed — the build tree was wiped in the recycle and the -j4 rebuild OOM-killed; the -j1 baseline build is the standard path.)
+
+**B. Nitty sweep — five NEW small-API gaps (staged as the NEW_ISSUE draft):** performClick (app-facing), EditText.setError, TextView.setPaintFlags, View.setClipChildren, setHintTextColor/setLinkTextColor — each verified: no dedicated arm, no generic-law claim, silent typed-default fall-through. Full table in the draft.
+
+**C. Registry drift (the BASE-COMPLETION matrix #375):** STALE — the matrix's vocabulary (VERIFIED/PARTIAL/TESTED over 675 roots) no longer parses against the current root_registry.json (797 roots, the ROOT-CAUSED-FIXED/VERIFIED-CORRECT family). A regeneration is owed. ALSO: one root carries a MALFORMED compound state string ("ROOT-CAUSED-FIXED (manifestation 1) / SUPERSEDED (2) / BLOCKED (3)") — a data-hygiene defect in the registry itself.
+
+**D. Engine rebuild integrity note:** the recycled sandbox wiped `miniandroid/build/`; the -j4 rebuild OOM-killed on `dalvik_bridge_domain_android_core.o` (the F696 TU). The -j1 baseline (the K-2.4-era standard) is the reproducible path; recorded so future sessions don't re-learn it.
