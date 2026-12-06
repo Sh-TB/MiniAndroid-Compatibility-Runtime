@@ -71,3 +71,13 @@ Every proposal carries exactly one explicit decision, a published Issue response
 | 32 | Issue #757 (the nine small-API gaps) IMPLEMENTED: ViewNode fields + 8 shadow arms + the View.performClick engine-layer arm (752g seam) + the setAllCaps/setPaintFlags draw-time laws in ViewRenderer; s263_small_api_gaps_test 16/16 PASS in TEST_LAW; regression S261 11/11 + S262 15/15 + G06-G08 16/16 + the runtime wall byte-exact (np `894a69b0d4f16baa` + count=5; DroidTop 752G×24/H×81/I×1 + `5a37bb07e302a09e`) | commit `c1d1a20ec` pushed | IMPLEMENTED + TESTED + REGRESSION VERIFIED |
 
 Publication ledger this pass: 20 backlog comments (9 staged payloads + 11 wave-A) + 9 wave-B evidence comments + 2 implementation comments (#757/#705) + NEW issue #757 — ALL posted with ids, samples re-fetched live. Master registry: 753 issues fetched/state-classified (GAME-COMPAT 203 / RENDERING 194 / NETWORK 119 / STORAGE 40 / GOVERNANCE 34 / CRASH-CHAIN 20 / GL 18 / LAYOUT 17 / LIFECYCLE 17 / TEXT 14 ...).
+
+## MASTER-MISSION-2 PASS (2026-12-06f) — row 33
+
+| # | Work unit | Result | Label |
+|---|---|---|---|
+| 33 | #705 BOOLEAN-ARG law (dual payload + INT-kind remap, both dalvik_value_to_arg copies + 5 arm guards dropped) | commit 3870fe36e; s263 17/17, s646 15/15, S261/S262/G06G08 green, wall byte-exact | IMPLEMENTED + TESTED + REGRESSION VERIFIED |
+| 34 | #757 hint-color draw law (provenance-gated) + S102-A/D registry closure (797→799) | commit f2fcbea39 | IMPLEMENTED |
+| 35 | #475 GL root-cause map + Locale identity law + THROW759 Throwable-ctor law | the i18n fallback loop WORKS at runtime (root bundle loads; the chain advanced past i18n to the font asset); the ObjectMap aput layer = the recorded next frontier | PARTIALLY_IMPLEMENTED (runtime-advanced) |
+
+Publication this pass: #705 implementation comment + #475 root-cause comment + #757 follow-up + #349/#352 closures — all with live comment ids. Artifacts: docs/TECHNICAL_DEBT_MAP.md + docs/IMPLEMENTATION_QUEUE.md.
