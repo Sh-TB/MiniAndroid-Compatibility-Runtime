@@ -670,6 +670,24 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     mfp = method_resolve_entry(current_dex_index_,
                                                method_idx_hint).proto;
                 }
+                // M3c: when the call-site hint is invalid (method_idx_hint
+                // = -1 → the LANE-B sentinel proto "<unknown>"), fall back
+                // to SHAPE-BASED overload detection. Shape = the HEAP
+                // OBJECT'S REAL class descriptor (the S186i receiver-
+                // identity law — args[i].class_desc is not always populated
+                // for DEX-created objects; the heap object is the
+                // authority). The three shapes are unambiguous: (J first),
+                // ([B first), (ByteBuffer first).
+                const bool mfp_unknown = (mfp == "<unknown>" || mfp.empty());
+                auto f816_arg_class = [&](size_t i) -> std::string {
+                    if (i >= args.size() ||
+                        args[i].type != DalvikType::OBJECT_REF ||
+                        args[i].object_id == 0)
+                        return {};
+                    const auto* o = heap_.get(args[i].object_id);
+                    return o ? o->class_descriptor : std::string();
+                };
+                const std::string f816_a1 = f816_arg_class(1);
                 static thread_local const bool ft_mf_diag2 =
                     diag_env("MINIANDROID_F040_DIAG");
                 if (ft_mf_diag2) {
@@ -677,16 +695,11 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     if (ftov_n++ < 12)
                         std::cerr << "[GDX-FT-OV] newMemoryFace proto='"
                                   << mfp << "' argc=" << args.size()
+                                  << " a1cls='" << f816_a1
+                                  << "' a1t=" << static_cast<int>(args[1].type)
                                   << " caller=" << current_class_ << "."
                                   << current_method_ << std::endl;
                 }
-                // M3c: when the call-site hint is invalid (method_idx_hint
-                // = -1 → the LANE-B sentinel proto "<unknown>"), fall back
-                // to SHAPE-BASED overload detection: the runtime shapes are
-                // unambiguous — (J first), (byte[] first), (ByteBuffer
-                // first) — and this is the ONLY way the ([B,I,I)Face
-                // readBytes path can dispatch when the hint is lost.
-                const bool mfp_unknown = (mfp == "<unknown>" || mfp.empty());
                 if ((mfp.find("Ljava/nio/ByteBuffer; I I)J") != std::string::npos ||
                      (mfp_unknown && args.size() >= 5 &&
                       args[1].type == DalvikType::INT64)) &&
@@ -726,7 +739,7 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                 if ((mfp.find("[B I I)") != std::string::npos ||
                      (mfp_unknown && args.size() >= 4 &&
                       args[1].type == DalvikType::OBJECT_REF &&
-                      args[1].class_desc.find("[B") == 0)) &&
+                      f816_a1.compare(0, 2, "[B") == 0)) &&
                     args.size() >= 4 &&
                     args[1].type == DalvikType::OBJECT_REF) {
                     // (byte[] b, I offset, I size)Face — the readBytes path.
@@ -795,14 +808,35 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                 if ((mfp.find("Ljava/nio/ByteBuffer; I)") != std::string::npos ||
                      (mfp_unknown && args.size() >= 3 &&
                       args[1].type == DalvikType::OBJECT_REF &&
-                      args[1].class_desc == "Ljava/nio/ByteBuffer;")) &&
+                      f816_a1 == "Ljava/nio/ByteBuffer;")) &&
                     args.size() >= 3 &&
                     args[1].type == DalvikType::OBJECT_REF) {
                     // (ByteBuffer b, I faceIndex)Face — the direct-buffer path.
+                    // (ByteBuffer b, I offset, I size)Face — the gdx INSTANCE
+                    // overload (recv+3 = argc=4; the newFace→readBytes→
+                    // copyStream→newMemoryFace(bb,0,size) chain — the ttm27
+                    // a1cls receipt: a1='Ljava/nio/ByteBuffer;' argc=4).
+                    // M3c: both shapes served here — the 4-arg form reads
+                    // offset/size from args[2]/args[3]; the 3-arg form reads
+                    // the face index from args[2].
                     size_t cap = 0;
                     void* mem = ft_bb_mem(args[1].object_id, &cap);
-                    int32_t face_index = args[2].int_val;
-                    if (!mem || cap == 0) {
+                    int32_t face_index = 0;
+                    int32_t use_off = 0;
+                    int32_t use_len = static_cast<int32_t>(cap);
+                    if (args.size() >= 4 &&
+                        args[2].type == DalvikType::INT32 &&
+                        args[3].type == DalvikType::INT32) {
+                        use_off = args[2].int_val;
+                        use_len = args[3].int_val;
+                    } else if (args.size() >= 3 &&
+                               args[2].type == DalvikType::INT32) {
+                        face_index = args[2].int_val;
+                    }
+                    if (!mem || cap == 0 || use_off < 0 || use_len < 0 ||
+                        static_cast<size_t>(use_off) +
+                                static_cast<size_t>(use_len) >
+                            cap) {
                         long_ret = 0;
                         result = DalvikValue::make_long(0);
                         status = ApiCallTrace::Status::IMPLEMENTED;
@@ -811,8 +845,8 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     FT_Face face = nullptr;
                     FT_Error e = FT_New_Memory_Face(
                         reinterpret_cast<FT_Library>(handle),
-                        static_cast<const FT_Byte*>(mem), (int)cap, face_index,
-                        &face);
+                        static_cast<const FT_Byte*>(mem) + use_off, use_len,
+                        face_index, &face);
                     if (e != 0 || !face) {
                         long_ret = 0;
                         result = DalvikValue::make_long(0);
