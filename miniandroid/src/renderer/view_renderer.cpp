@@ -650,6 +650,14 @@ void ViewRenderer::draw_text_into(ViewShadow::ViewNode& n, FrameBuffer& fb,
                n.class_desc.find("ImageButton;") == std::string::npos) {
         col = RGBA{0xff, 0xff, 0xff, 0xff};  // button label default
     }
+    // ── #757 follow-up: AOSP TextView hint-color law (mHintTextColor on
+    // the hint runs): when the view is showing its HINT (no text set) and
+    // the app called setHintTextColor EXPLICITLY, the hint renders in that
+    // color. Provenance-gated (hint_text_color != 0 = an explicit runtime
+    // call), so apps that never call it keep the default — no drift.
+    if (n.text.empty() && !n.hint.empty() && n.hint_text_color) {
+        col = argb(n.hint_text_color);
+    }
     TextShaper::Options o;
     o.size_px = ts;
     o.bold = n.text_style_bold;

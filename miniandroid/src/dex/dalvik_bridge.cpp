@@ -392,6 +392,54 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
         // family miss → the general law chain below (honest stub tail)
     }
+    // ── #9/#10 ROOT-CAUSE LAW (issue #475 GL/AssetManager chain) — the
+    // Throwable-family <init> super-call, routed at the bridge TOP (the
+    // proven EGL-block pattern) so every domain-ordering variation
+    // reaches it. Measured chain (tictactoe run, FIELD-TRACE pass):
+    //   libgdx AssetManager.unload → throw new GdxRuntimeException(msg)
+    //   → GdxRuntimeException.<init> super-call
+    //     Ljava/lang/RuntimeException;.<init> — REC-MISS (framework
+    //     class, no DEX body) → the exception instance never gains its
+    //     message/cause → libgdx's map-remove path degenerated and the
+    //     null AssetLoadingTask surfaced as iget-null-recv
+    //     (AssetLoadingTask.assetDesc) NPE — UNCAUGHT at
+    //     AndroidLauncher.onCreate pc=37 → APP BOUNDARY unwind → rc=1.
+    // The io_lang Throwable-family arm (getMessage/toString/<init>) sits
+    // LAST in the domain chain; the super-ctor boundary never reached it.
+    // AOSP law (Throwable.java): <init>(String message, Throwable cause)
+    // stores BOTH on the instance — args[0]=this, args[1]=message,
+    // args[2]=cause. getType-tolerant: either position may be the string
+    // or the cause (overload variance).
+    if ((class_name.find("Exception;") != std::string::npos ||
+         class_name.find("Error;") != std::string::npos ||
+         class_name == "Ljava/lang/Throwable;") &&
+        method == "<init>" && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0) {
+        static thread_local uint64_t thr759_n = 0;
+        if (thr759_n < 8)
+            std::cerr << "[THROW759-CTOR] " << class_name << " obj="
+                      << args[0].object_id << " argc=" << args.size()
+                      << std::endl;
+        for (size_t ti = 1; ti < args.size() && ti <= 2; ++ti) {
+            if (args[ti].type == DalvikType::STRING_REF) {
+                heap_.set_object_field(
+                    args[0].object_id, "message",
+                    DalvikValue::make_string(args[ti].string_val, 0));
+            } else if (args[ti].type == DalvikType::OBJECT_REF) {
+                heap_.set_object_field(
+                    args[0].object_id, "cause",
+                    DalvikValue::make_object(args[ti].object_id,
+                                             args[ti].class_desc));
+            } else if (args[ti].type == DalvikType::NULL_REF) {
+                heap_.set_object_field(args[0].object_id,
+                                       ti == 2 ? "cause" : "message",
+                                       DalvikValue::make_null());
+            }
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     // ── F1b (#734): View.postInvalidate family + View.postOnAnimation
     // family — the LIVE split-mode dispatch. The monolith (dalvik_engine.cpp,
     // built only under DALVIK_SPLIT=0) carried these arms in bridge_to_api/

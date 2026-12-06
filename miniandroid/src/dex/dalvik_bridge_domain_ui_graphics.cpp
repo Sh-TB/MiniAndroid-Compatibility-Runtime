@@ -2136,6 +2136,87 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── #9/#10 ROOT-CAUSE LAW (issue #475, the Locale identity family) ──
+    // Measured chain (tictactoe FIELD-TRACE pass): libgdx
+    // I18NBundle.getBundle's locale-fallback loop builds its candidates
+    // with `new Locale("en","US")` / `new Locale("en")` and compares them
+    // with Locale.equals. The Locale.<init> family was S186I-STUB (no
+    // state stored) and equals answered a typed default — so the candidate
+    // list degenerated, the ROOT-bundle fallback never matched, the i18n
+    // load task failed (taskFailed → removed from the task map), and the
+    // app's cleanup unload hit the null AssetLoadingTask
+    // (AssetLoadingTask.assetDesc iget-null-recv) — UNCAUGHT at
+    // AndroidLauncher.onCreate → APP BOUNDARY unwind → rc=1.
+    // AOSP law (Locale.java): <init>(language[, country[, variant]])
+    // stores the normalized (lowercased) language/country; equals(Object)
+    // is TRUE for a Locale whose language AND country match
+    // case-insensitively; toString renders language[_country].
+    if (class_name == "Ljava/util/Locale;") {
+        auto locale_tag_of = [&](uint32_t oid) -> std::string {
+            if (oid == 0) return "";
+            auto v = heap_.get_object_field(oid, "__locale_tag__");
+            if (v.has_value() && v->type == DalvikType::STRING_REF)
+                return v->string_val;
+            auto lang = heap_.get_object_field(oid, "language");
+            auto ctry = heap_.get_object_field(oid, "country");
+            std::string l = lang.has_value() &&
+                                    lang->type == DalvikType::STRING_REF
+                                ? lang->string_val : "";
+            std::string c = ctry.has_value() &&
+                                    ctry->type == DalvikType::STRING_REF
+                                ? ctry->string_val : "";
+            return c.empty() ? l : l + "_" + c;
+        };
+        auto downcase = [](std::string s) {
+            for (auto& ch : s)
+                ch = static_cast<char>(
+                    std::tolower(static_cast<unsigned char>(ch)));
+            return s;
+        };
+        if (method == "<init>" && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            // args[1]=language, args[2]=country, args[3]=variant
+            std::string language =
+                (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+                    ? args[1].string_val : "";
+            std::string country =
+                (args.size() > 2 && args[2].type == DalvikType::STRING_REF)
+                    ? args[2].string_val : "";
+            std::string tag = downcase(language);
+            if (!country.empty()) tag += "_" + downcase(country);
+            heap_.set_object_field(args[0].object_id, "language",
+                                   DalvikValue::make_string(downcase(language),
+                                                            0));
+            heap_.set_object_field(args[0].object_id, "country",
+                                   DalvikValue::make_string(downcase(country),
+                                                            0));
+            heap_.set_object_field(args[0].object_id, "__locale_tag__",
+                                   DalvikValue::make_string(tag, 0));
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "equals" && args.size() >= 2) {
+            const auto& other = args[1];
+            bool eq = false;
+            if (other.type == DalvikType::OBJECT_REF &&
+                other.object_id != 0 &&
+                other.class_desc.find("Locale;") != std::string::npos)
+                eq = downcase(locale_tag_of(args[0].object_id)) ==
+                     downcase(locale_tag_of(other.object_id));
+            result = DalvikValue::make_bool(eq);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "toString") {
+            std::string tag =
+                locale_tag_of(args.empty() ? 0 : args[0].object_id);
+            result = DalvikValue::make_string(tag, 0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
     // F-NEW-391 (CONT-86) — java.lang.System.getenv() law (AOSP System.java):
     // getenv() answers the process environment as an UNMODIFIABLE, NEVER-NULL
     // String→String map (empty when no vars are exported to the sandbox).
