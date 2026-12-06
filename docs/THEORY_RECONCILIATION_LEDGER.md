@@ -81,3 +81,9 @@ Publication ledger this pass: 20 backlog comments (9 staged payloads + 11 wave-A
 | 35 | #475 GL root-cause map + Locale identity law + THROW759 Throwable-ctor law | the i18n fallback loop WORKS at runtime (root bundle loads; the chain advanced past i18n to the font asset); the ObjectMap aput layer = the recorded next frontier | PARTIALLY_IMPLEMENTED (runtime-advanced) |
 
 Publication this pass: #705 implementation comment + #475 root-cause comment + #757 follow-up + #349/#352 closures — all with live comment ids. Artifacts: docs/TECHNICAL_DEBT_MAP.md + docs/IMPLEMENTATION_QUEUE.md.
+
+## MASTER-MISSION-3 PASS (2026-12-06g) — row 36
+
+| # | Work unit | Result | Label |
+|---|---|---|---|
+| 36 | #475 root-cause RESOLUTION: ObjectMap exonerated (probe pass); the REAL chain = the gdx-freetype native layer. Laws: JNIBridge REAL initFreeTypeJni + the 68-native freetype shim + the BufferUtils direct-buffer arms + the EXP093/M3-AGET probes | commit 43697be3f; the natives throw GONE (SYNTH-EXC 4→3, bridge-satisfied load measured); all fences green; wall byte-exact; the remaining frontier = the AssetManager task state machine (the .ttf task's case-1 sync-load skip) | PARTIAL (natives layer FIXED + fence-verified; task-machine layer PENDING) |
