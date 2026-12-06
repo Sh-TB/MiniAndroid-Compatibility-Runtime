@@ -46,3 +46,10 @@ durable here.
 - LANE G (threads): the 2048-depth RECURSION-LIMIT drops near copyStream — queued.
 - Blockers: API rate/auth; the array blow-up.
 - Next prioritized: LANE B root-cause → fix → tictactoe font pipeline end-to-end → portfolio regression batch (opencalc, stopwatch, memory).
+
+## Session 2026-12-06j results (commit 2f83a71a2)
+- LANE B ROOT KILLED: the std::bad_alloc = method_resolve_entry's blind cache growth (the method_idx_hint = -1 → the 430GB resize). The LANE-B bound law (the live copy = dalvik_engine_core.cpp:2373; the WAVE-4 split-TU trap noted — the dalvik_engine.cpp = the dead monolith) = OOM 1→0, rc 134→1. The [LANE-B-OOB] rows = the durable evidence naming the exact caller.
+- F-818 stateful java.nio.Buffer law landed (the position-driven DEX copy loops can now terminate).
+- tictactoe: the framebuffer renders (2073600 non-white px, EXP092-COPY), rc=1; the remaining drop = the FT newMemoryFace arm sits behind the io_lang stub-tail in the bridge_to_api dispatch order — next high-value item.
+- Portfolio regression: opencalc 0 exceptions, stopwatch 0 OOM — the bound law = behavior-neutral.
+- Issue API: BLOCKED all session (rate 0 at every attempt; auth 401 for the comments). The payloads durable here.
