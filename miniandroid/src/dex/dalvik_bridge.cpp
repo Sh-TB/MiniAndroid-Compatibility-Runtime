@@ -663,16 +663,52 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                                            : 0, &cap);
                 int32_t size = args[3].int_val;
                 int32_t face_index = args[4].int_val;
+                // M3c diagnostic (#475): the face-load verdict — catches a
+                // silent 0 (no-direct-buffer / bad bytes / FT driver miss).
+                static thread_local const bool ft_mf_diag =
+                    diag_env("MINIANDROID_F040_DIAG");
+                FT_Face face = nullptr;
+                FT_Error e = 0;
                 if (!lib || !mem || size <= 0) {
+                    if (ft_mf_diag) {
+                        static thread_local uint64_t ftmf_n = 0;
+                        if (ftmf_n++ < 20)
+                            std::cerr << "[GDX-FT-MF] REJECT lib="
+                                      << (void*)lib << " mem=" << mem
+                                      << " cap=" << cap << " size=" << size
+                                      << " idx=" << face_index
+                                      << " buf_oid="
+                                      << (args[2].type == DalvikType::OBJECT_REF
+                                              ? args[2].object_id
+                                              : 0)
+                                      << " buf_cls=" << args[2].class_desc
+                                      << std::endl;
+                    }
                     long_ret = 0;
                     result = DalvikValue::make_long(0);
                     status = ApiCallTrace::Status::IMPLEMENTED;
                     return true;
                 }
-                FT_Face face = nullptr;
-                FT_Error e = FT_New_Memory_Face(
+                e = FT_New_Memory_Face(
                     lib, static_cast<const FT_Byte*>(mem), size, face_index,
                     &face);
+                if (ft_mf_diag) {
+                    static thread_local uint64_t ftmf_n = 0;
+                    if (ftmf_n++ < 20)
+                        std::cerr << "[GDX-FT-MF] FT_New_Memory_Face err="
+                                  << e << " face=" << (void*)face
+                                  << " size=" << size
+                                  << " first4=" << std::hex
+                                  << (size >= 4 ? (int)((unsigned char*)mem)[0]
+                                                : -1)
+                                  << (size >= 4 ? (int)((unsigned char*)mem)[1]
+                                                : -1)
+                                  << (size >= 4 ? (int)((unsigned char*)mem)[2]
+                                                : -1)
+                                  << (size >= 4 ? (int)((unsigned char*)mem)[3]
+                                                : -1)
+                                  << std::dec << std::endl;
+                }
                 long_ret = (e == 0 && face)
                                ? reinterpret_cast<int64_t>(face) : 0;
                 result = DalvikValue::make_long(long_ret);

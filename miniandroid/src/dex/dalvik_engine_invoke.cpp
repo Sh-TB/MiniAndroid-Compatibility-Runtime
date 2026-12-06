@@ -763,9 +763,26 @@ bool DalvikExecutionEngine::try_recursive_invoke(
          // deps callable runs, the .gen desc builds, inject runs, the load
          // never enters). Every manager.load/inject entry traced.
          (declaring_class == "Lcom/badlogic/gdx/assets/AssetManager;" &&
-          (method_name == "load" || method_name == "injectDependencies")) ||
+          (method_name == "load" || method_name == "injectDependencies" ||
+           method_name == "injectDependency" || method_name == "addTask" ||
+           method_name == "isLoaded" || method_name == "getLoader" ||
+           method_name == "update" || method_name == "updateTask")) ||
+         (declaring_class == "Lcom/badlogic/gdx/assets/AssetLoadingTask;" &&
+          (method_name == "update" || method_name == "handleSyncLoader" ||
+           method_name == "handleAsyncLoader")) ||
+         (declaring_class ==
+              "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeTypeFontGeneratorLoader;" &&
+          (method_name == "load" || method_name == "getDependencies" ||
+           method_name == "loadAsync" || method_name == "loadSync")) ||
          (declaring_class == "Lcom/badlogic/gdx/utils/Array;" &&
-          method_name == "next") ||
+          (method_name == "iterator" || method_name == "next")) ||
+         (declaring_class.find("ArrayIterator") != std::string::npos) ||
+         (declaring_class == "Lcom/badlogic/gdx/utils/ObjectSet;" &&
+          (method_name == "contains" || method_name == "add" ||
+           method_name == "clear")) ||
+         (declaring_class == "Ljava/util/Stack;" &&
+          (method_name == "push" || method_name == "peek" ||
+           method_name == "pop" || method_name == "isEmpty")) ||
          // S55 R-NEW-376 hop-trace: the self-recursive constructors that
          // climb to the depth cap in Dooz v18 Compose init.
          (declaring_class == "Lj/j0;" && method_name == "<init>") ||

@@ -1159,9 +1159,24 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     result = DalvikValue::make_null();
                     return true;
                 }
+                // ── M3c F-NEW-815 (#475): java.util.Stack = LIFO law.
+                // Stack extends Vector; peek()/pop() MUST answer the LAST
+                // pushed element (slot n-1). The S24 list model served
+                // slot(0) (the FIRST pushed = FIFO) — libGDX AssetManager's
+                // `tasks` Stack therefore peeked the FIRST .gen task forever
+                // and the .ttf generator dependency pushed on top was never
+                // pumped: "Asset not loaded: fonts/Roboto-Medium.ttf.gen"
+                // deadlock (tictactoe, /tmp/ttm8.log — after
+                // Stack.push(o586=ttf) the next peek returned o566=gen).
+                // AOSP java.util.Stack: peek/pop operate on the top = the
+                // end of the Vector backing store.
+                const bool s24_is_stack_lifo =
+                    (class_name == "Ljava/util/Stack;");
                 const int32_t idx =
-                    (method == "removeLast" || method == "pollLast") ? n - 1
-                                                                     : 0;
+                    (s24_is_stack_lifo || method == "removeLast" ||
+                     method == "pollLast")
+                        ? n - 1
+                        : 0;
                 auto old = heap_.get_object_field(s24_obj,
                                                   s24_slot_name(idx));
                 for (int32_t i = idx; i < n - 1; ++i) {
@@ -1199,7 +1214,12 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     return true;
                 }
                 const int32_t idx =
-                    (method == "getLast") ? n - 1 : 0;
+                    // M3c F-NEW-815: Stack.peek = the TOP (slot n-1), LIFO —
+                    // see the Stack law comment in the pop arm above.
+                    (class_name == "Ljava/util/Stack;" ||
+                     method == "getLast")
+                        ? n - 1
+                        : 0;
                 auto slot = heap_.get_object_field(s24_obj,
                                                    s24_slot_name(idx));
                 if (method == "poll" || method == "remove") {

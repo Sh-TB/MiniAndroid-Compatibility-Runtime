@@ -665,6 +665,31 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
             std::cerr << std::endl;
         }
     }
+    // M3c (#475): the SynchronousAssetLoader.load site — the .ttf generator
+    // task's direct load never reaches try_recursive_invoke. Trace the exact
+    // runtime-try gate inputs (runtime_type resolution, receiver shape) so
+    // the drop layer is visible before any dispatch attempt.
+    if (diag_env("MINIANDROID_F040_DIAG") &&
+        declaring_class == "Lcom/badlogic/gdx/assets/loaders/SynchronousAssetLoader;" &&
+        method_name_from_dex == "load") {
+        static thread_local uint64_t sal_iv = 0;
+        if (sal_iv < 24) {
+            ++sal_iv;
+            std::cerr << "[SAL-IV] SynchronousAssetLoader.load site pc=" << pc
+                      << " runtime_type=" << runtime_type
+                      << " static_type=" << static_type
+                      << " argc=" << args.size();
+            if (!args.empty())
+                std::cerr << " a0:t" << static_cast<int>(args[0].type)
+                          << "o" << args[0].object_id
+                          << " cls=" << args[0].class_desc;
+            std::cerr << " gate_rt_ok=" << (runtime_type != "<unknown>" ? 1 : 0)
+                      << " gate_ne_decl="
+                      << (runtime_type != declaring_class ? 1 : 0)
+                      << " caller=" << current_class_ << "." << current_method_
+                      << std::endl;
+        }
+    }
     // EXP-038 (BLOCKER-034): Try recursive DEX method invocation first.
     // If the target method exists in DEX with bytecode, execute it recursively
     // instead of bridging to the API stub layer. This enables real execution
@@ -2971,7 +2996,37 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
     // Declared-interface dispatch — executes default bodies on the
     // interface itself (F-023 semantics for non-overridden defaults) and
     // still catches the historical "interface methods with impls" cases.
-    if (try_recursive_invoke(class_name, method_name, args, return_val, result,
+    // ── M3c F-NEW-814 (part 1): HOST-interface declared-try suppression ───
+    // Compute the host-ness of the declared interface and whether the
+    // receiver's runtime class is a real DEX candidate. For a host
+    // interface (java.util.Iterator, java.io.Closeable, …) with a DEX
+    // receiver, the declared-interface try below must NOT run: the bridge
+    // layer serves the framework name with a stub and reports SUCCESS, the
+    // loop reads the stub (hasNext → false) and exits — the silent deadlock
+    // face. The runtime-name retry (part 2) is the authoritative dispatch.
+    bool f814_host_iface = false;
+    if (!class_name.empty() && dex_report_) {
+        f814_host_iface = true;
+        for (const auto& f814_cls : dex_report_->classes) {
+            if (f814_cls.name == class_name) {
+                f814_host_iface = false;
+                break;
+            }
+        }
+    }
+    bool f814_recv_is_dex = false;
+    if (heap_obj && !heap_obj->class_descriptor.empty() && dex_report_) {
+        for (const auto& f814_cls : dex_report_->classes) {
+            if (f814_cls.name == heap_obj->class_descriptor) {
+                f814_recv_is_dex = true;
+                break;
+            }
+        }
+    }
+    const bool f814_suppress_declared =
+        f814_host_iface && f814_recv_is_dex && !iface_proto.empty();
+    if (!f814_suppress_declared &&
+        try_recursive_invoke(class_name, method_name, args, return_val, result,
                              iface_proto)) { last_invoke_return_ = return_val;
         // S157-B: trace_cap==0 gate (never-read trace).
         if (config_.trace_cap > 0) {
@@ -2979,6 +3034,54 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
         }
         pc_ = pc + 3;
         return true;
+    }
+    // ── M3c F-NEW-814 (part 2): HOST-interface runtime-name retry (#475) ───
+    // For a HOST interface (the declared interface is not DEX-defined —
+    // Ljava/util/Iterator;, Ljava/lang/Comparable;, …) the F-91b descriptor
+    // walk below is correctly disabled ("the name IS the contract") — but
+    // the runtime-class-first arm above only fires when the F-281c exact
+    // (name, proto) walk SUCCEEDED. When that walk misses a REAL (name,
+    // proto) match on the receiver's runtime class, NO arm dispatches and
+    // the call silently answers void. Live face (tictactoe, /tmp/ttm6.log):
+    // AssetManager.injectDependencies' for-loop called
+    // Ljava/util/Iterator;->hasNext()Z on a gdx Array$ArrayIterator — the
+    // F-281c walk missed the inner-class def, the runtime-first arm was
+    // skipped, the declared-interface try missed (Iterator = host), the
+    // F-91b walk was host-disabled → the loop ran ZERO iterations →
+    // injectDependency/addTask never ran → the .ttf generator task was
+    // never created → the pump spun on the .gen tasks whose loadAsync
+    // manager.get threw "Asset not loaded" → app deadlock.
+    // Law: for host interfaces, retry the receiver's runtime class BY NAME
+    // with the EXACT call-site proto. The F-023 exact-(name, descriptor)
+    // overload law inside try_recursive_invoke rejects same-name
+    // wrong-shape candidates, so this cannot resurrect the F-281c
+    // wrong-shape bug (whose trigger was the legacy name-only lenient
+    // path — not used here). A host interface's name is the contract.
+    if (heap_obj && !heap_obj->class_descriptor.empty() &&
+        !iface_proto.empty() && f814_host_iface && f814_recv_is_dex) {
+        static thread_local const bool f814_diag =
+            diag_env("MINIANDROID_F040_DIAG");
+        DalvikValue f814_ret = DalvikValue::make_void();
+        if (try_recursive_invoke(heap_obj->class_descriptor, method_name,
+                                 args, f814_ret, result, iface_proto)) {
+            if (f814_diag) {
+                static thread_local uint64_t f814_n = 0;
+                if (f814_n++ < 60)
+                    std::cerr << "[F814-HOST-RETRY] " << class_name << "."
+                              << method_name << iface_proto << " → "
+                              << heap_obj->class_descriptor << "."
+                              << method_name << " caller=" << current_class_
+                              << "." << current_method_ << std::endl;
+            }
+            return_val = f814_ret;
+            last_invoke_return_ = return_val;
+            if (config_.trace_cap > 0) {
+                trace.invoked_method = heap_obj->class_descriptor + "." +
+                                       method_name;
+            }
+            pc_ = pc + 3;
+            return true;
+        }
     }
     if (heap_obj) {
         // ────────────────────────────────────────────────────────────────
