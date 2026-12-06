@@ -1051,8 +1051,24 @@ struct HeapObject {
             if (ai >= 0) {
                 if (ai >= array_length) {
                     array_length = ai + 1;
-                    if ((int32_t)array_store.size() < array_length)
+                    if ((int32_t)array_store.size() < array_length) {
+                        // M3c LANE-B probe (#475): the std::bad_alloc death
+                        // during the 171,656-byte font read cannot come from
+                        // the per-element DalvikValue cost (~50B × 171K ≈
+                        // 8MB) — a runaway INDEX resizing the dense store to
+                        // gigabytes CAN. Print the first few runaway resizes
+                        // with the object identity before the allocator
+                        // throws, so the corrupt-index source is visible.
+                        if (array_length > (1 << 22)) {
+                            static thread_local uint64_t laneb_n = 0;
+                            if (laneb_n++ < 8)
+                                std::cerr << "[LANE-B-BOOM] array_store resize to "
+                                          << array_length << " oid=" << object_id
+                                          << " desc=" << class_descriptor
+                                          << " caller-probe=header" << std::endl;
+                        }
                         array_store.resize(array_length);
+                    }
                 }
                 array_store[ai] = value;
             }

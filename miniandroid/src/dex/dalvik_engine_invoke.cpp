@@ -783,6 +783,12 @@ bool DalvikExecutionEngine::try_recursive_invoke(
          (declaring_class == "Ljava/util/Stack;" &&
           (method_name == "push" || method_name == "peek" ||
            method_name == "pop" || method_name == "isEmpty")) ||
+         (declaring_class == "Lcom/badlogic/gdx/utils/BufferUtils;" &&
+          (method_name == "copy" || method_name == "bytesToElements" ||
+           method_name == "positionInBytes" ||
+           method_name == "newDisposableByteBuffer" ||
+           method_name == "getBufferAddress" ||
+           method_name == "newUnsafeByteBuffer")) ||
          // S55 R-NEW-376 hop-trace: the self-recursive constructors that
          // climb to the depth cap in Dooz v18 Compose init.
          (declaring_class == "Lj/j0;" && method_name == "<init>") ||

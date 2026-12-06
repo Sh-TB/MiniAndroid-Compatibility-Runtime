@@ -6,6 +6,7 @@
  */
 
 #include <iostream>
+#include <new>
 #include <string>
 #include <vector>
 #include <fstream>
@@ -1232,6 +1233,22 @@ int main(int argc, char* argv[]) {
     // block (signal, fault addr, last DEX ops, native frames) — never a
     // silent mystery. Installed before any runtime work.
     CrashForensics::install();
+    // ── M3c LANE-B (#475): the std::bad_alloc throw-site catcher. The
+    // terminate→abort chain unwinds the thrower before the S100 handler
+    // runs, so the crash block shows only glibc frames. A new-handler runs
+    // INSIDE the throwing allocation: log the marker and abort so the S100
+    // backtrace captures the REAL allocation site's call chain.
+    std::set_new_handler([] {
+        std::cerr << "[LANE-B-NEW] operator new OUT OF MEMORY — full "
+                     "backtrace below (raw addresses, symbolize offline):"
+                  << std::endl;
+        void* nb_frames[128];
+        int nb_nf = backtrace(nb_frames, 128);
+        for (int nb_i = 0; nb_i < nb_nf; ++nb_i)
+            std::cerr << "  [NB] #" << nb_i << " " << nb_frames[nb_i]
+                      << std::endl;
+        abort();
+    });
     if (argc < 2) {
         print_usage(argv[0]);
         return 1;

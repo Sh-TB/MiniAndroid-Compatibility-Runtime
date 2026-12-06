@@ -2542,6 +2542,127 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                       << " argc=" << args.size()
                       << " caller=" << current_class_ << "."
                       << current_method_ << std::endl;
+        // ── M3c F-NEW-818 (#475, LANE-B/C): STATEFUL java.nio.Buffer law.
+        // The gdx StreamUtils.copyStream(InputStream, ByteBuffer) runs a
+        // DEX loop that fills the buffer via BufferUtils.copy (→ copyJni
+        // into the F-NEW-582 __bb_direct__ store) and advances the write
+        // position via ByteBuffer.position(I). The position/limit family
+        // was a VOID STUB: the position never advanced, hasRemaining()
+        // stayed true forever, and the copy loop never terminated
+        // (ttm13.log LAST-OPS = the copy triple repeated endlessly until
+        // the heap growth threw std::bad_alloc → SIGABRT, killing the run
+        // AFTER the complete 42-chunk font read). AOSP law:
+        // java.nio.Buffer carries position/limit state and every mutating
+        // member answers the SELF reference (the fluent API).
+        // State lives in the heap object's __bb_pos__/__bb_lim__/__bb_cap__
+        // fields — the same convention the F-NEW-582 direct-buffer factory
+        // arms already initialize.
+        if (class_name == "Ljava/nio/ByteBuffer;" && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const uint32_t bb = args[0].object_id;
+            auto bb_i32 = [&](const char* f) -> int32_t {
+                auto v = heap_.get_object_field(bb, f);
+                return (v.has_value() && v->type == DalvikType::INT32)
+                           ? v->int_val : 0;
+            };
+            auto bb_set_i32 = [&](const char* f, int32_t n) {
+                heap_.set_object_field(bb, f, DalvikValue::make_int(n));
+            };
+            int32_t bb_pos = bb_i32("__bb_pos__");
+            int32_t bb_lim = bb_i32("__bb_lim__");
+            int32_t bb_cap = bb_i32("__bb_cap__");
+            auto bb_self = [&]() -> DalvikValue {
+                return DalvikValue::make_object(
+                    bb, "Ljava/nio/ByteBuffer;");
+            };
+            if (method == "position" && args.size() >= 2 &&
+                args[1].type == DalvikType::INT32) {
+                bb_set_i32("__bb_pos__", args[1].int_val);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = bb_self();
+                return true;
+            }
+            if (method == "position" && args.size() == 1) {
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_int(bb_pos);
+                return true;
+            }
+            if (method == "limit" && args.size() >= 2 &&
+                args[1].type == DalvikType::INT32) {
+                bb_set_i32("__bb_lim__", args[1].int_val);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = bb_self();
+                return true;
+            }
+            if (method == "limit" && args.size() == 1) {
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_int(bb_lim);
+                return true;
+            }
+            if (method == "capacity" && args.size() == 1) {
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_int(bb_cap);
+                return true;
+            }
+            if (method == "remaining" && args.size() == 1) {
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_int(bb_lim - bb_pos);
+                return true;
+            }
+            if (method == "hasRemaining" && args.size() == 1) {
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_bool(bb_pos < bb_lim);
+                return true;
+            }
+            if (method == "clear" && args.size() == 1) {
+                bb_set_i32("__bb_pos__", 0);
+                bb_set_i32("__bb_lim__", bb_cap);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = bb_self();
+                return true;
+            }
+            if (method == "flip" && args.size() == 1) {
+                bb_set_i32("__bb_lim__", bb_pos);
+                bb_set_i32("__bb_pos__", 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = bb_self();
+                return true;
+            }
+            if (method == "put" && args.size() >= 4 &&
+                args[1].type == DalvikType::OBJECT_REF) {
+                // put(byte[] src, int off, int len) — write THROUGH to the
+                // direct store, advance the position, answer the self.
+                size_t bcap = 0;
+                void* mem = nullptr;
+                auto dv = heap_.get_object_field(bb, "__bb_direct__");
+                if (dv.has_value() && dv->type == DalvikType::INT64)
+                    mem = reinterpret_cast<void*>(dv->long_val);
+                auto dc = heap_.get_object_field(bb, "__bb_direct_cap__");
+                if (dc.has_value() && dc->type == DalvikType::INT32)
+                    bcap = (size_t)dc->int_val;
+                int32_t off = (args[2].type == DalvikType::INT32)
+                                  ? args[2].int_val : 0;
+                int32_t len = (args[3].type == DalvikType::INT32)
+                                  ? args[3].int_val : 0;
+                if (mem && bcap > 0 && len > 0 &&
+                    (size_t)bb_pos + (size_t)len <= bcap) {
+                    for (int32_t k = 0; k < len; ++k) {
+                        auto el = heap_.get_object_field(
+                            args[1].object_id,
+                            "array[" + std::to_string(off + k) + "]");
+                        ((unsigned char*)mem)[bb_pos + k] =
+                            el.has_value()
+                                ? (unsigned char)(el->int_val & 0xFF)
+                                : 0;
+                    }
+                    bb_set_i32("__bb_pos__", bb_pos + len);
+                }
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = bb_self();
+                return true;
+            }
+        }
     }
     // ── CONT-4 PHASE 1 (bounded, env-gated): poison-source forensics —
     // every ArrayList.set(int, REF) whose REF argument is the EMPTY

@@ -2376,11 +2376,77 @@ DalvikExecutionEngine::method_resolve_entry(uint32_t dex_index,
     // Single-writer law: DEX execution runs on the interpreter thread; the
     // DEX tables are immutable after set_per_dex_raw_data_, so a filled
     // entry can never change. Entries fill once on first use.
-    if (dex_index >= method_resolve_cache_.size())
+    //
+    // ── M3c LANE-B bound law (#475) ──────────────────────────────────────
+    // The cache indexes the REAL DEX tables. The *_uncached bodies bound
+    // every read with method_idx < hdr.method_ids_size, but this cache
+    // grew blind: `per.resize(method_idx + 1)` on a garbage method_idx or
+    // `method_resolve_cache_.resize(dex_index + 1)` on a garbage dex_index
+    // allocated gigabytes and threw std::bad_alloc → SIGABRT mid-run.
+    // Live face (tictactoe, the ttm17 [NB] new-handler backtrace): the
+    // BufferUtils.copy font chain → bridge_to_api → method_resolve_entry →
+    // vector::_M_default_append(HUGE). Law: the per-dex cache capacity =
+    // the DEX header's method_ids_size; out-of-range = the static unknown
+    // sentinel, diagnosed, never grown into.
+    static thread_local uint64_t laneb_oob_n = 0;
+    if (dex_index >= method_resolve_cache_.size()) {
+        const uint32_t dex_cap =
+            static_cast<uint32_t>(per_dex_raw_data_.size());
+        // The sentinel fires whenever the dex_index is out of range for
+        // the LOADED dex tables — including dex_cap == 0 (no dex loaded →
+        // no resolve possible), which previously fell through to
+        // resize(dex_index + 1) on a garbage index.
+        if (dex_index >= dex_cap) {
+            if (laneb_oob_n++ < 20)
+                std::cerr << "[LANE-B-OOB] method_resolve dex_index="
+                          << dex_index << " >= dex_count=" << dex_cap
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << std::endl;
+            static MethodResolveCacheEntry laneb_unknown_dex;
+            if (!laneb_unknown_dex.filled) {
+                laneb_unknown_dex.name = "<unknown>";
+                laneb_unknown_dex.cls = "<unknown>";
+                laneb_unknown_dex.proto = "<unknown>";
+                laneb_unknown_dex.filled = true;
+            }
+            return laneb_unknown_dex;
+        }
         method_resolve_cache_.resize(dex_index + 1);
+    }
     auto& per = method_resolve_cache_[dex_index];
-    if (method_idx >= per.size())
-        per.resize(static_cast<size_t>(method_idx) + 1);
+    if (method_idx >= per.size()) {
+        uint32_t mid_cap = 0;
+        if (dex_index < per_dex_raw_data_.size()) {
+            const auto& mraw = per_dex_raw_data_[dex_index];
+            if (mraw.size() >= sizeof(dex::DexHeader)) {
+                dex::DexHeader mhdr;
+                std::memcpy(&mhdr, mraw.data(), sizeof(dex::DexHeader));
+                mid_cap = mhdr.method_ids_size;
+            }
+        }
+        if (mid_cap == 0 || method_idx >= mid_cap) {
+            if (laneb_oob_n++ < 20)
+                std::cerr << "[LANE-B-OOB] method_resolve method_idx="
+                          << method_idx << " >= method_ids_size=" << mid_cap
+                          << " (dex=" << dex_index << ") caller="
+                          << current_class_ << "." << current_method_
+                          << std::endl;
+            static MethodResolveCacheEntry laneb_unknown_mid;
+            if (!laneb_unknown_mid.filled) {
+                laneb_unknown_mid.name = "<unknown>";
+                laneb_unknown_mid.cls = "<unknown>";
+                laneb_unknown_mid.proto = "<unknown>";
+                laneb_unknown_mid.filled = true;
+            }
+            return laneb_unknown_mid;
+        }
+        // One steady-state resize to the full table (≈ method_ids_size
+        // entries ≈ low MBs) — never past it. A garbage header would make
+        // even this resize huge; the sentinel above covers it via the
+        // method_idx >= mid_cap check when mid_cap is sane, and an insane
+        // mid_cap itself (corrupt header) cannot exceed the honest table.
+        per.resize(mid_cap);
+    }
     auto& e = per[method_idx];
     if (e.filled) return e;
     e.name = resolve_method_name_uncached(method_idx, dex_index);

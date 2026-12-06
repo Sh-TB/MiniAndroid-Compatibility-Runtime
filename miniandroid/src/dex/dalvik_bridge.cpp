@@ -680,7 +680,16 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                   << " caller=" << current_class_ << "."
                                   << current_method_ << std::endl;
                 }
-                if (mfp.find("Ljava/nio/ByteBuffer; I I)J") != std::string::npos &&
+                // M3c: when the call-site hint is invalid (method_idx_hint
+                // = -1 → the LANE-B sentinel proto "<unknown>"), fall back
+                // to SHAPE-BASED overload detection: the runtime shapes are
+                // unambiguous — (J first), (byte[] first), (ByteBuffer
+                // first) — and this is the ONLY way the ([B,I,I)Face
+                // readBytes path can dispatch when the hint is lost.
+                const bool mfp_unknown = (mfp == "<unknown>" || mfp.empty());
+                if ((mfp.find("Ljava/nio/ByteBuffer; I I)J") != std::string::npos ||
+                     (mfp_unknown && args.size() >= 5 &&
+                      args[1].type == DalvikType::INT64)) &&
                     args.size() >= 5) {
                     // the raw (J, ByteBuffer, I, I)J native — the original arm.
                     FT_Library lib = reinterpret_cast<FT_Library>(
@@ -714,7 +723,10 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     status = ApiCallTrace::Status::IMPLEMENTED;
                     return true;
                 }
-                if (mfp.find("[B I I)") != std::string::npos &&
+                if ((mfp.find("[B I I)") != std::string::npos ||
+                     (mfp_unknown && args.size() >= 4 &&
+                      args[1].type == DalvikType::OBJECT_REF &&
+                      args[1].class_desc.find("[B") == 0)) &&
                     args.size() >= 4 &&
                     args[1].type == DalvikType::OBJECT_REF) {
                     // (byte[] b, I offset, I size)Face — the readBytes path.
@@ -780,7 +792,10 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     status = ApiCallTrace::Status::IMPLEMENTED;
                     return true;
                 }
-                if (mfp.find("Ljava/nio/ByteBuffer; I)") != std::string::npos &&
+                if ((mfp.find("Ljava/nio/ByteBuffer; I)") != std::string::npos ||
+                     (mfp_unknown && args.size() >= 3 &&
+                      args[1].type == DalvikType::OBJECT_REF &&
+                      args[1].class_desc == "Ljava/nio/ByteBuffer;")) &&
                     args.size() >= 3 &&
                     args[1].type == DalvikType::OBJECT_REF) {
                     // (ByteBuffer b, I faceIndex)Face — the direct-buffer path.
