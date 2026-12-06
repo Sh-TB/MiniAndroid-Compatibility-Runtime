@@ -201,9 +201,12 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     static thread_local const bool w18ft_e_on =
         std::getenv("MINIANDROID_W18_FT_TRACE") != nullptr;
     if (w18ft_e_on &&
-        declaring_class.find("freetype/FreeType") != std::string::npos) {
+        (declaring_class.find("freetype/FreeType") != std::string::npos ||
+         declaring_class.find("AssetLoadingTask") != std::string::npos ||
+         declaring_class.find("AsyncExecutor") != std::string::npos ||
+         declaring_class.find("AssetManager") != std::string::npos)) {
         static thread_local uint64_t w18ft_e_n = 0;
-        if (w18ft_e_n++ < 60)
+        if (w18ft_e_n++ < 500)
             std::cerr << "[W18-FT-RI] entry " << declaring_class << "."
                       << method_name
                       << " desc=" << (method_descriptor.empty()
