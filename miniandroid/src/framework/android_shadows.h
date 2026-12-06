@@ -1834,6 +1834,21 @@ public:
         bool selected = false;           // View.setSelected
         bool activated = false;          // W20-K (S237-WS9): View.setActivated
         bool hovered = false;            // W20-K (S237-WS9): View.setHovered
+        // ── Issue #757 small-API gap family (wave-2/3 nitty sweep) ────────
+        // Each field backs one setter that previously fell through to the
+        // stub tail (REC-MISS silent no-op). Defaults follow AOSP:
+        // setSaveEnabled(true) / setClipChildren(true) are the AOSP
+        // constructor defaults; alignment/ime_options stay unset until set.
+        bool all_caps = false;           // TextView.setAllCaps (draw-time law)
+        bool save_enabled = true;        // View.setSaveEnabled (AOSP default)
+        bool clip_children = true;       // ViewGroup.setClipChildren (default)
+        int32_t text_alignment = -1;     // View.setTextAlignment (-1 = unset)
+        int32_t ime_options = 0;         // EditText.setImeOptions (IME_NULL=0)
+        int32_t paint_flags = 0;         // TextView.setPaintFlags (Paint.flags)
+        uint32_t hint_text_color = 0;    // TextView.setHintTextColor (0=unset)
+        uint32_t link_text_color = 0;    // TextView.setLinkTextColor (0=unset)
+        std::string error_text;          // EditText.setError (state store)
+        bool error_set = false;          // setError(null) clears → false
         // ── G06 §5: state-list background (StateListDrawable law) ────────
         // When the android:background drawable resolves to a <selector>
         // XML, the items are parsed once and the winning item is re-picked

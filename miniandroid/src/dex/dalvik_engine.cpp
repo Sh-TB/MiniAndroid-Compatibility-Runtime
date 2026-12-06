@@ -41492,6 +41492,31 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
     }
     // ────────────────────────────────────────────────────────────────────────
+    // Issue #757 (wave-3 gap family) — View.performClick(): the APP-FACING
+    // programmatic click. The G02-GESTURE pipeline only dispatches its OWN
+    // synthetic taps (execution_engine gesture walk); an app calling
+    // view.performClick() (tests, settings shortcuts, accessibility
+    // actions) fell through to the stub tail — silent void/false. AOSP law
+    // (View.java performClick): "Call this view's OnClickListener, if it is
+    // defined. Returns whether the OnClickListener was invoked." The
+    // listener invoke needs the DEX dispatch, so the arm lives HERE at the
+    // engine invoke layer (the F-NEW-752g seam), reusing the SAME
+    // dispatch_click channel the gesture walk uses.
+    if (method == "performClick" &&
+        (class_name == "Landroid/app/View;" ||
+         is_subclass_of(class_name, "Landroid/app/View;"))) {
+        uint32_t pc757_id =
+            (!args_raw.empty() && args_raw[0].type == DalvikType::OBJECT_REF)
+                ? args_raw[0].object_id : 0;
+        if (pc757_id) {
+            bool pc757_dispatched = dispatch_click(pc757_id, -1, -1);
+            result = call_result_to_dalvik(
+                framework::CallResult::handled_bool(pc757_dispatched));
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ────────────────────────────────────────────────────────────────────────
     // F-NEW-655 (#588 Games-g2) — Activity.managedQuery is a verbatim
     // forward to ContentResolver.query (AOSP Activity.java: managedQuery
     // (Uri, String[], String, String[], String) ==

@@ -622,6 +622,15 @@ void ViewRenderer::preload_bitmaps(uint32_t root_id, apk::ApkParser& apk) {
 void ViewRenderer::draw_text_into(ViewShadow::ViewNode& n, FrameBuffer& fb,
                                   int left, int top, int w, int h) {
     std::string t = !n.text.empty() ? n.text : n.hint;
+    // ── Issue #757: TextView.setAllCaps draw-time law (TextView.java
+    // mAllCaps + TransformationMethod): the STORED text stays original
+    // (getText() must return what was set); the UPPERCASE applies at DRAW
+    // time only — same shape as AOSP's AllCapsTransformationMethod.
+    if (n.all_caps && !t.empty()) {
+        for (auto& ch : t)
+            ch = static_cast<char>(
+                std::toupper(static_cast<unsigned char>(ch)));
+    }
     if (t.empty()) return;
     // S81: opt-in text-draw trace (visual root-cause workflow §43 LOCATE step)
     static const bool s_text_trace = std::getenv("MINIANDROID_TEXT_TRACE") != nullptr;
@@ -806,6 +815,35 @@ void ViewRenderer::draw_text_into(ViewShadow::ViewNode& n, FrameBuffer& fb,
     else
         pen_y0 = top + n.padding_t + above;
 
+    // ── Issue #757: TextView.setPaintFlags draw-time law — STRIKE_THRU_
+    // TEXT_FLAG (0x10) / UNDERLINE_TEXT_FLAG (0x8) run decorations
+    // (Paint.drawText). Strike bar ≈ half the ascent above the baseline;
+    // underline sits just below it. Same child-bounds clip as the glyph
+    // ink (F-NEW-421 L1). Bar thickness follows the pixel text size.
+    auto draw_flag_lines = [&](int x0, int x1, int base_y) {
+        if (!(n.paint_flags & 0x10) && !(n.paint_flags & 0x8)) return;
+        x0 = std::max(x0, left);
+        x1 = std::min(x1, left + w);
+        if (x1 <= x0) return;
+        const int thick = std::max(1, int(ts / 14.0f));
+        if (n.paint_flags & 0x10) {
+            const int sy = base_y - std::max(1, above / 2);
+            for (int ty = 0; ty < thick; ++ty) {
+                if (sy + ty < top || sy + ty >= top + h) break;
+                for (int x = x0; x < x1; ++x)
+                    fb.set_pixel(x, sy + ty, col);
+            }
+        }
+        if (n.paint_flags & 0x8) {
+            const int uy = base_y + 2;
+            for (int ty = 0; ty < thick; ++ty) {
+                if (uy + ty < top || uy + ty >= top + h) break;
+                for (int x = x0; x < x1; ++x)
+                    fb.set_pixel(x, uy + ty, col);
+            }
+        }
+    };
+
     for (int li = 0; li < nlines; ++li) {
         const std::string& L = lines[li];
         if (L.empty()) continue;
@@ -819,6 +857,7 @@ void ViewRenderer::draw_text_into(ViewShadow::ViewNode& n, FrameBuffer& fb,
             stats_.texts_bitmap_fallback++;
             SoftwareCanvas cv(&fb);
             cv.draw_text(L, float(pen_x), float(pen_y), col, nullptr);
+            draw_flag_lines(pen_x, pen_x + (int)lw, pen_y);
             continue;
         }
         stats_.texts_shaped++;
@@ -843,6 +882,7 @@ void ViewRenderer::draw_text_into(ViewShadow::ViewNode& n, FrameBuffer& fb,
             }
             pen += gr.x_advance;
         }
+        draw_flag_lines(pen_x, (int)std::lround(pen), pen_y);
     }
 }
 

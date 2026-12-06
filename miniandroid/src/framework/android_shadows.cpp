@@ -11063,6 +11063,101 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
         return CallResult::handled_bool(n->hovered);
     }
+    // ── Issue #757 small-API gap family (wave-2/3 nitty sweep): nine
+    // setters that previously fell through to the stub tail (REC-MISS
+    // silent no-op — the S186I-STUB failure mode). Corpus demand: login
+    // forms (setError), strikethrough/underline price text (setPaintFlags),
+    // uppercase button labels (setAllCaps), IME action hints
+    // (setImeOptions), themed hint/link colors, programmatic alignment,
+    // state-restore gating (setSaveEnabled), overflow layouts
+    // (setClipChildren). AOSP View.performClick is the engine-layer arm
+    // (dalvik_engine.cpp — the listener invoke needs the DEX dispatch).
+    if (m == "setAllCaps") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        n->all_caps = ctx.arg_as_bool(0, false);
+        return CallResult::handled_void();
+    }
+    if (m == "setError") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
+            ctx.args[0].object_id == 0) {
+            // AOSP: setError(null) clears the error affordance.
+            n->error_text.clear();
+            n->error_set = false;
+        } else {
+            n->error_text = ctx.arg_as_string(0);
+            n->error_set = !n->error_text.empty();
+        }
+        return CallResult::handled_void();
+    }
+    if (m == "getError") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        return CallResult::handled_string(n->error_text);
+    }
+    if (m == "setPaintFlags") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT) {
+            // Paint.flags: STRIKE_THRU_TEXT_FLAG=0x10, UNDERLINE_TEXT_FLAG=0x8
+            // (the draw-time law applies them per glyph run in
+            // ViewRenderer::draw_text_into).
+            n->paint_flags = (int32_t)ctx.args[0].int_val;
+        }
+        return CallResult::handled_void();
+    }
+    if (m == "getPaintFlags") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        return CallResult::handled_int(n->paint_flags);
+    }
+    if (m == "setHintTextColor") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
+            n->hint_text_color = (uint32_t)ctx.args[0].int_val;
+        return CallResult::handled_void();
+    }
+    if (m == "setLinkTextColor") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
+            n->link_text_color = (uint32_t)ctx.args[0].int_val;
+        return CallResult::handled_void();
+    }
+    if (m == "setImeOptions") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
+            n->ime_options = (int32_t)ctx.args[0].int_val;
+        return CallResult::handled_void();
+    }
+    if (m == "getImeOptions") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        return CallResult::handled_int(n->ime_options);
+    }
+    if (m == "setTextAlignment") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
+            n->text_alignment = (int32_t)ctx.args[0].int_val;
+        return CallResult::handled_void();
+    }
+    if (m == "getTextAlignment") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        return CallResult::handled_int(n->text_alignment);
+    }
+    if (m == "setSaveEnabled") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        n->save_enabled = ctx.arg_as_bool(0, true);
+        return CallResult::handled_void();
+    }
+    if (m == "getSaveEnabled") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        return CallResult::handled_bool(n->save_enabled);
+    }
+    if (m == "setClipChildren") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        n->clip_children = ctx.arg_as_bool(0, true);
+        return CallResult::handled_void();
+    }
+    if (m == "getClipChildren") {
+        auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        return CallResult::handled_bool(n->clip_children);
+    }
     if (m == "setLongClickable") {
         // AOSP: setLongClickable(true) is implicit when an
         // OnLongClickListener is attached; the stored listener wins.
