@@ -757,6 +757,15 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     if (diag_env("MINIANDROID_F040_DIAG") &&
         ((declaring_class == "Ln/a;" && method_name == "r") ||
          (declaring_class == "Ljava/util/Arrays;" && method_name == "fill") ||
+         // M3c (#475): the AssetManager dependency-chain dispatch map —
+         // does the load(ttf-generator) call from inside injectDependencies'
+         // Array iteration ever REACH try_recursive_invoke? (measured: the
+         // deps callable runs, the .gen desc builds, inject runs, the load
+         // never enters). Every manager.load/inject entry traced.
+         (declaring_class == "Lcom/badlogic/gdx/assets/AssetManager;" &&
+          (method_name == "load" || method_name == "injectDependencies")) ||
+         (declaring_class == "Lcom/badlogic/gdx/utils/Array;" &&
+          method_name == "next") ||
          // S55 R-NEW-376 hop-trace: the self-recursive constructors that
          // climb to the depth cap in Dooz v18 Compose init.
          (declaring_class == "Lj/j0;" && method_name == "<init>") ||

@@ -87,3 +87,18 @@ Publication this pass: #705 implementation comment + #475 root-cause comment + #
 | # | Work unit | Result | Label |
 |---|---|---|---|
 | 36 | #475 root-cause RESOLUTION: ObjectMap exonerated (probe pass); the REAL chain = the gdx-freetype native layer. Laws: JNIBridge REAL initFreeTypeJni + the 68-native freetype shim + the BufferUtils direct-buffer arms + the EXP093/M3-AGET probes | commit 43697be3f; the natives throw GONE (SYNTH-EXC 4→3, bridge-satisfied load measured); all fences green; wall byte-exact; the remaining frontier = the AssetManager task state machine (the .ttf task's case-1 sync-load skip) | PARTIAL (natives layer FIXED + fence-verified; task-machine layer PENDING) |
+
+## M3c verification round (2026-12-06h) — 10 laws re-verified against the live tree
+| Law | Verdict | Fresh evidence |
+|---|---|---|
+| S188-W3 submit→future | CONFIRMED | 3 fresh [EXECUTOR]/[FUTURE] rows (ttri4) |
+| GATEA bridge-satisfied | CONFIRMED | "2 REAL native implementations" row (ttri4) |
+| THROW759 family | CONFIRMED | 3 fresh THROW759-CTOR rows |
+| F-NEW-582 direct buffers | CONFIRMED | 8 __bb_direct__ sites; consumed by the FT shim |
+| Locale fallback chain | CONFIRMED | the i18n en→en_US rows (ttri4) |
+| gdx-freetype shim arms | CONFIRMED | FT_Init_FreeType/FT_New_Memory_Face live in dalvik_bridge.cpp |
+| BufferUtils direct-buffer arms | CONFIRMED | newDisposableByteBuffer + copyJni |
+| M3-19 stashSize JVM-default fallback | OBSERVED (prior session logs expired; documented in 7459758584) |
+| M3-AGET probe | OBSERVED (prior logs expired) |
+| #757 hint-color law | CONFIRMED | view_renderer.cpp:653 (mHintTextColor law) |
+Verdicts: 8 CONFIRMED + 2 OBSERVED + 0 REFUTED. Comment posting deferred (auth blocker); payloads archived.

@@ -33,3 +33,13 @@ The queue above + docs/API_NEED_LEDGER.md's PARTIAL/FAIL titles (the ledger's 6c
 - FIXED + fence-verified: the gdx-freetype natives layer (the JNIBridge REAL initFreeTypeJni + the 68-native shim + the BufferUtils direct-buffer arms). Measured: the bridge-satisfied load; SYNTH-EXC 4→3.
 - NEXT (A.1, precise): the FreetypeFontLoader.getDependencies → injectDependencies path NEVER runs (0 arraycopy rows) — the .ttf generator dependency never enters the queue. Probe: dump FreetypeFontLoader.getDependencies from the APK, trace its return, verify the injectDependencies branch; then handleSyncLoader's `dependenciesLoaded` boolean-state law.
 - The ObjectiveMap/hash layer = exonerated (the probe evidence in the #475 comment 7459758584).
+
+## M3c update (2026-12-06h) — the #475 chain map (fresh probe evidence, fa7ca99e9)
+- MEASURED (W18-FT-RI extended, the LIVE split-TU site): AsyncExecutor$2.call → AssetLoadingTask.call → the deps callable = ALL reach try_recursive_invoke; the .gen dependency DESCRIPTOR = CONSTRUCTED (the deps loop RAN); injectDependencies = RAN. The remaining drop = the load(ttf-generator) dispatch INSIDE injectDependencies' Array iteration — not even ATTEMPTED at try_recursive_invoke. Shape = the F-040 dropped-dispatch family. NEXT: the TRI-F040-style trace on injectDependencies/Array.next (one probe), then the law.
+- TRAP DOCUMENTED: the WAVE-4 split-TU — dalvik_engine.cpp = the DEAD monolith (NOT compiled); the live TUs = dalvik_engine_core/invoke/tail + dalvik_opcodes_invoke + dalvik_bridge. All edits must target the split parts.
+- Environment blockers: the GitHub API = rate-saturated (the shared IP, the rolling 48-min window — anonymous reads unavailable); the PAT = expired (401) — the pushes and the issue comments = deferred; all payloads = archived durably.
+
+## M3c probe result (2026-12-06h, final this turn) — the chain map advanced one layer
+- MEASURED (TRI-F040 on the AssetManager family): the app's 4 loads (depth-2) + **2 RECURSIVE loads at depth-3 from inside AssetManager.load = DISPATCHED** + injectDependencies (depth=11, from AssetLoadingTask.call) = DISPATCHED. The dependency queue-adds = WORKING.
+- THE PRECISE REMAINING DROP: the .ttf task's handleSyncLoader direct-load (pc 19-30: `loader.load(...)` = invoke-virtual with the INTERFACE-TYPED receiver `SynchronousAssetLoader;->load`) never reaches try_recursive_invoke (the W18-FT-RI probe = zero entries for it). The next probe = the TRI gate on the SynchronousAssetLoader.load call sites inside dalvik_opcodes_invoke.cpp (the LIVE TU), then the law.
+- The freetype shim + the BufferUtils arms = in place and waiting: the moment the .ttf task's sync-load dispatches, the REAL FT_Init_FreeType/FT_New_Memory_Face chain completes the generator ctor.
