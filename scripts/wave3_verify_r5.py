@@ -19,10 +19,9 @@ APKS = {
 }
 
 def resolve_tetris():
-    d = Path("/home/z/my-project/upload/canonical_apks")
-    for p in sorted(d.glob("*.apk")):
-        n = p.name.lower()
-        if "tetris" in n:
+    for d, pat in ((Path("/home/z/my-project/upload/canonical_apks"), "*tetris*"),
+                   (Path("/home/z/my-project/upload/s80_games/build_tetris"), "tetris_v*.apk")):
+        for p in sorted(d.glob(pat)):
             return p
     return None
 
@@ -37,7 +36,8 @@ def install_and_run(tag, apk, frames=6, package=None):
     if r.returncode != 0:
         return {"tag": tag, "install_rc": 1, "ilog": ilog[-200:]}
     import re as _re
-    m = _re.search(r'package[=:\s]+([a-zA-Z0-9._]+)', ilog)
+    m = _re.search(r'"package":\s*"([a-zA-Z0-9._]+)"', ilog) or \
+        _re.search(r'package[=:]\s*([a-zA-Z0-9._]+\.[a-zA-Z0-9._]+)', ilog)
     if m:
         package = m.group(1)
     cmd = [str(ENG), "run", "--execution-mode", "real-dalvik",
@@ -84,9 +84,9 @@ def main():
             if not apk:
                 results[tag] = {"apk": "NOT-IN-CORPUS"}
                 continue
-            pkg = "tetris"  # engine resolves; honest rc only
+            pkg = None  # resolved from install log
         else:
-            apk = APKS[tag if not tag.endswith("2") else tag[:-2]]
+            apk = APKS[tag if not tag.endswith("2") else tag[:-1]]
         res = install_and_run(tag, apk, frames, pkg)
         results[tag] = res
         print(tag, json.dumps(res)[:220])
