@@ -37166,7 +37166,17 @@ static framework::CallContext::Arg dalvik_value_to_arg(const DalvikValue& v) {
             a.double_val = v.double_val;
             break;
         case DalvikType::BOOLEAN:
-            a.kind = CallContext::Arg::Kind::BOOL;
+            // ── #705 BOOLEAN-ARG law (dual payload + INT-kind remap) ─────
+            // The DalvikValue payload is a UNION: arms reading int_val on a
+            // BOOLEAN arg read garbage, and the 574 INT32-only arms that
+            // guard-check Kind::INT silently no-op on BOOLEAN args (the
+            // issue's census). Remap to Kind::INT with BOTH payloads
+            // populated (int_val=0/1, bool_val kept): arg_as_bool still
+            // coerces (INT != 0), arg_as_int reads 0/1, the guard population
+            // now fires, and the reverse path emits the DEX-legal int
+            // encoding of Z (0/1 in an int register — DEX booleans ARE ints).
+            a.kind = CallContext::Arg::Kind::INT;
+            a.int_val = v.bool_val ? 1 : 0;
             a.bool_val = v.bool_val;
             break;
         case DalvikType::STRING_REF:

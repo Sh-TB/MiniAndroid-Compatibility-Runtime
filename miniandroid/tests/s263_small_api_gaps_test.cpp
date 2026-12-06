@@ -159,6 +159,21 @@ int main() {
                !r.handled);
     }
 
+    // ── #705 BOOLEAN-ARG law at the arm reader: a BOOLEAN-kind arg must
+    // NOT no-op an INT-style setter — arg_as_int coerces (DalvikValue's
+    // payload is a union; pre-law arms read garbage or no-op'd). ─────────
+    {
+        CallContext c = make_ctx(9009, "setPaintFlags");
+        CallContext::Arg a;
+        a.kind = CallContext::Arg::Kind::BOOL;
+        a.bool_val = true;
+        c.args.push_back(a);
+        vs.dispatch(c);
+        const auto* n = vs.find_node(9009);
+        record("boolean arg → paint flags 1 (no silent no-op)",
+               n && n->paint_flags == 1);
+    }
+
     std::cout << "── RESULT: " << g_pass << " passed, " << g_fail
               << " failed ──\n";
     return g_fail == 0 ? 0 : 1;

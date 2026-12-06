@@ -11096,11 +11096,13 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
     }
     if (m == "setPaintFlags") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
-        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT) {
+        // #705 arm-side law: NO kind guard — arg_as_int coerces
+        // BOOL/LONG/FLOAT/DOUBLE per the DEX value-bag widening rules.
+        if (!ctx.args.empty()) {
             // Paint.flags: STRIKE_THRU_TEXT_FLAG=0x10, UNDERLINE_TEXT_FLAG=0x8
             // (the draw-time law applies them per glyph run in
             // ViewRenderer::draw_text_into).
-            n->paint_flags = (int32_t)ctx.args[0].int_val;
+            n->paint_flags = ctx.arg_as_int(0, 0);
         }
         return CallResult::handled_void();
     }
@@ -11110,20 +11112,20 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
     }
     if (m == "setHintTextColor") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
-        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
-            n->hint_text_color = (uint32_t)ctx.args[0].int_val;
+        if (!ctx.args.empty())
+            n->hint_text_color = (uint32_t)ctx.arg_as_int(0, 0);
         return CallResult::handled_void();
     }
     if (m == "setLinkTextColor") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
-        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
-            n->link_text_color = (uint32_t)ctx.args[0].int_val;
+        if (!ctx.args.empty())
+            n->link_text_color = (uint32_t)ctx.arg_as_int(0, 0);
         return CallResult::handled_void();
     }
     if (m == "setImeOptions") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
-        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
-            n->ime_options = (int32_t)ctx.args[0].int_val;
+        if (!ctx.args.empty())
+            n->ime_options = ctx.arg_as_int(0, 0);
         return CallResult::handled_void();
     }
     if (m == "getImeOptions") {
@@ -11132,8 +11134,8 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
     }
     if (m == "setTextAlignment") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
-        if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::INT)
-            n->text_alignment = (int32_t)ctx.args[0].int_val;
+        if (!ctx.args.empty())
+            n->text_alignment = ctx.arg_as_int(0, -1);
         return CallResult::handled_void();
     }
     if (m == "getTextAlignment") {

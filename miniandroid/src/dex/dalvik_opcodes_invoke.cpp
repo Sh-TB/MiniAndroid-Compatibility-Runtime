@@ -5428,7 +5428,13 @@ framework::CallContext::Arg dalvik_value_to_arg(const DalvikValue& v) {
             a.double_val = v.double_val;
             break;
         case DalvikType::BOOLEAN:
-            a.kind = CallContext::Arg::Kind::BOOL;
+            // ── #705 BOOLEAN-ARG law (dual payload + INT-kind remap) ─────
+            // Same law as dalvik_engine.cpp's dalvik_value_to_arg: remap
+            // Kind::BOOL → Kind::INT with BOTH payloads populated so the
+            // 574 INT32-only guard arms fire and direct int_val readers
+            // see 0/1 instead of union garbage. arg_as_bool still coerces.
+            a.kind = CallContext::Arg::Kind::INT;
+            a.int_val = v.bool_val ? 1 : 0;
             a.bool_val = v.bool_val;
             break;
         case DalvikType::STRING_REF:
