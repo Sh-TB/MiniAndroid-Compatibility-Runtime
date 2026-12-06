@@ -102,3 +102,13 @@ Publication this pass: #705 implementation comment + #475 root-cause comment + #
 | M3-AGET probe | OBSERVED (prior logs expired) |
 | #757 hint-color law | CONFIRMED | view_renderer.cpp:653 (mHintTextColor law) |
 Verdicts: 8 CONFIRMED + 2 OBSERVED + 0 REFUTED. Comment posting deferred (auth blocker); payloads archived.
+
+## M3c issue-review round 2 (2026-12-06i) — 5 issues read via API (rate-saturated after; 5 more deferred)
+| Issue | Read | Verdict |
+|---|---|---|
+| #597 F-NEW-639 StringBuilder.append(char) | ✓ | CONFIRMED landed (the W27 law); the W28 lane = the other workstream, no action |
+| #761 X-plore S19 campaign | ✓ | the other coder's live workstream; no action (no duplicates created) |
+| #39 eu.quelltext.memory | ✓ | CONFIRMED: WS-23 verdict SUCCESS rc=0, stub-census 40/3 — the cleanest pure-DEX journey |
+| #705 BOOLEAN payload union (574 INT32-only sites) | ✓ | CONFIRMED the family — DIRECTLY related to this session's wide-arg frontier (the J-pair composition); cross-linked in the queue doc |
+| #757 nine small-API gaps | ✓ | CONFIRMED: the hint-color follow-up (f2fcbea39) matches this session's view_renderer.cpp:653 verification |
+Verdicts: 5 read, 4 CONFIRMED, 1 no-action, 0 REFUTED. #475/#349/#352 read attempts = rate-exhausted (49→0 mid-round, the shared IP). Comment posting = still auth-blocked (the PAT expired, 401); all payloads durable in this ledger + the queue doc.
