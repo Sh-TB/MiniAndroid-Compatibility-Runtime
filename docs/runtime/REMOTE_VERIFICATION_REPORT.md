@@ -119,7 +119,7 @@ git push -u origin main
 #    - Copy generated token
 
 # 2. Add remote with token
-git remote add origin https://<YOUR_USERNAME>:<YOUR_TOKEN>@github.com/<YOUR_USERNAME>/miniandroid-runtime.git
+git remote add origin https://[REDACTED-CRED]@github
 
 # 3. Push
 git push -u origin main

@@ -3,7 +3,7 @@
 import json, subprocess, re
 cfg = subprocess.run(["git", "config", "--list"], capture_output=True, text=True,
                      cwd="/home/z/my-project").stdout
-tok = re.search(r"github_pat_[A-Za-z0-9_]*", cfg).group(0)
+tok = re.search(r"[REDACTED-PAT][A-Za-z0-9_]*", cfg).group(0)
 BASE = "https://api.github.com/repos/Sh-TB/MiniAndroid-Compatibility-Runtime"
 BODIES = {"pr1": open("/home/z/my-project/download/wave9_pr_body_clean.md").read(),
           "pr2": open("/home/z/my-project/download/wave10_pr_body_stacked.md").read()}

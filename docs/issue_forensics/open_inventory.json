@@ -1,0 +1,5681 @@
+[
+ {
+  "n": 9,
+  "title": "MASTER-ROADMAP v3 \u2014 MiniAndroid Compatibility Runtime \u2014 100% Base Execution Closure System (living document)",
+  "state": "open",
+  "labels": "documentation,campaign",
+  "comments": 13,
+  "updated": "2026-11-10T19:58:51Z",
+  "len_body": 60282
+ },
+ {
+  "n": 11,
+  "title": "[EXEC] TicTacToe \u2014 APK Execution & Gameplay Proof",
+  "state": "open",
+  "labels": "evidence,execution,apk,screenshot,gameplay",
+  "comments": 7,
+  "updated": "2026-11-24T16:00:36Z",
+  "len_body": 1735
+ },
+ {
+  "n": 12,
+  "title": "[EXEC] ConnectFour \u2014 APK Execution & Gameplay Proof",
+  "state": "open",
+  "labels": "evidence,execution,apk,state-change,gameplay",
+  "comments": 4,
+  "updated": "2026-11-06T11:49:15Z",
+  "len_body": 1714
+ },
+ {
+  "n": 14,
+  "title": "[EXEC] Dooz \u2014 Runtime/UI Completion",
+  "state": "open",
+  "labels": "evidence,execution,runtime,rendering,blocked,p1",
+  "comments": 5,
+  "updated": "2026-10-15T06:12:35Z",
+  "len_body": 2609
+ },
+ {
+  "n": 16,
+  "title": "[EXEC] Telegram \u2014 Runtime Compatibility",
+  "state": "open",
+  "labels": "evidence,execution,runtime",
+  "comments": 5,
+  "updated": "2026-11-02T19:29:29Z",
+  "len_body": 2292
+ },
+ {
+  "n": 19,
+  "title": "[EXEC] FishRings \u2014 APK Execution & Gameplay Proof",
+  "state": "open",
+  "labels": "evidence,execution,gameplay",
+  "comments": 4,
+  "updated": "2026-09-21T22:06:49Z",
+  "len_body": 1781
+ },
+ {
+  "n": 20,
+  "title": "[EXEC] TriPeaks \u2014 APK Execution & Visual Proof",
+  "state": "open",
+  "labels": "evidence,execution,rendering,blocked",
+  "comments": 5,
+  "updated": "2026-12-06T14:06:28Z",
+  "len_body": 2126
+ },
+ {
+  "n": 21,
+  "title": "[EXEC] Bouncy \u2014 APK Execution & Visual Proof",
+  "state": "open",
+  "labels": "evidence,execution,gameplay",
+  "comments": 6,
+  "updated": "2026-11-02T20:31:55Z",
+  "len_body": 1571
+ },
+ {
+  "n": 22,
+  "title": "[EXEC] Stopwatch \u2014 Service-Launch Family",
+  "state": "open",
+  "labels": "evidence,execution,blocked",
+  "comments": 4,
+  "updated": "2026-09-21T22:06:52Z",
+  "len_body": 1533
+ },
+ {
+  "n": 23,
+  "title": "[EXEC] OPMT \u2014 APK Execution & Visual Proof",
+  "state": "open",
+  "labels": "evidence,execution,gameplay",
+  "comments": 5,
+  "updated": "2026-11-12T08:23:15Z",
+  "len_body": 1867
+ },
+ {
+  "n": 24,
+  "title": "S81 \u2014 REAL APP VISUAL COMPATIBILITY: audit ladder, VF fixes, 200-item F-Droid corpus + BATCH-01",
+  "state": "open",
+  "labels": "wave-report,visual-compatibility",
+  "comments": 3,
+  "updated": "2026-11-24T16:01:22Z",
+  "len_body": 36018
+ },
+ {
+  "n": 25,
+  "title": "[GAME-001] com.qwde.ccm \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 4,
+  "updated": "2026-11-19T14:38:41Z",
+  "len_body": 3373
+ },
+ {
+  "n": 26,
+  "title": "[GAME-002] com.astroloop.game \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,common-runtime,graphics",
+  "comments": 4,
+  "updated": "2026-11-29T14:58:02Z",
+  "len_body": 3413
+ },
+ {
+  "n": 27,
+  "title": "[GAME-003] app.halma \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 2,
+  "updated": "2026-11-29T15:20:23Z",
+  "len_body": 3274
+ },
+ {
+  "n": 28,
+  "title": "[GAME-004] com.jeffliu.balancetheball \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-graphics-nontrivial,executed,graphics,state-graphically-nontrivial,fail-measure",
+  "comments": 2,
+  "updated": "2026-09-22T17:57:36Z",
+  "len_body": 3242
+ },
+ {
+  "n": 29,
+  "title": "[GAME-005] crypto.o0o0o0o0o.games.blackjack \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-11-26T05:38:58Z",
+  "len_body": 3042
+ },
+ {
+  "n": 30,
+  "title": "[GAME-006] eu.veldsoft.no.thanks \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 4,
+  "updated": "2026-11-26T05:39:01Z",
+  "len_body": 3020
+ },
+ {
+  "n": 31,
+  "title": "[GAME-007] com.simondalvai.ball2box \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-anr,common-runtime,graphics",
+  "comments": 2,
+  "updated": "2026-09-22T17:57:37Z",
+  "len_body": 3468
+ },
+ {
+  "n": 32,
+  "title": "[GAME-008] si.palcka.tarok \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-palette,fail-unknown,graphics",
+  "comments": 2,
+  "updated": "2026-11-06T19:11:41Z",
+  "len_body": 2816
+ },
+ {
+  "n": 33,
+  "title": "[GAME-009] cos.premy.mines \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 1,
+  "updated": "2026-09-22T17:57:30Z",
+  "len_body": 3395
+ },
+ {
+  "n": 34,
+  "title": "[GAME-010] com.sidhant.puzzle \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-19T14:38:44Z",
+  "len_body": 2317
+ },
+ {
+  "n": 35,
+  "title": "[GAME-011] com.ivylopez.authsrng \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 14,
+  "updated": "2026-11-26T05:27:32Z",
+  "len_body": 2330
+ },
+ {
+  "n": 36,
+  "title": "[GAME-012] io.github.hathibelagal.mykanji \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 8,
+  "updated": "2026-11-24T15:59:17Z",
+  "len_body": 3479
+ },
+ {
+  "n": 37,
+  "title": "[GAME-013] io.github.ebraminio.bouncy \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-19T04:38:00Z",
+  "len_body": 2349
+ },
+ {
+  "n": 38,
+  "title": "[GAME-014] de.tobiasbielefeld.solitaire \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-11-26T05:39:00Z",
+  "len_body": 3059
+ },
+ {
+  "n": 39,
+  "title": "[GAME-015] eu.quelltext.memory \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-palette,fail-unknown,graphics",
+  "comments": 28,
+  "updated": "2026-12-06T17:40:35Z",
+  "len_body": 3232
+ },
+ {
+  "n": 40,
+  "title": "[GAME-016] com.sidhant.queens \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-palette,fail-unknown,graphics",
+  "comments": 6,
+  "updated": "2026-11-29T14:58:13Z",
+  "len_body": 3270
+ },
+ {
+  "n": 41,
+  "title": "[GAME-017] page.codeberg.lanticy.guandan \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 1,
+  "updated": "2026-09-22T17:57:41Z",
+  "len_body": 3482
+ },
+ {
+  "n": 42,
+  "title": "[GAME-018] xyz.deepdaikon.quinb \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-palette,fail-unknown,graphics",
+  "comments": 2,
+  "updated": "2026-11-06T19:11:46Z",
+  "len_body": 3287
+ },
+ {
+  "n": 43,
+  "title": "[GAME-019] com.vayunmathur.games.solitaire \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime",
+  "comments": 2,
+  "updated": "2026-11-06T19:11:55Z",
+  "len_body": 3466
+ },
+ {
+  "n": 44,
+  "title": "[GAME-020] bim.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 4,
+  "updated": "2026-11-19T14:38:50Z",
+  "len_body": 3364
+ },
+ {
+  "n": 45,
+  "title": "[GAME-021] de.schwarz.boardgamepal \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested,graphics",
+  "comments": 3,
+  "updated": "2026-11-25T20:26:05Z",
+  "len_body": 2364
+ },
+ {
+  "n": 46,
+  "title": "[GAME-022] com.dash1971.maia_chess \u2014 compatibility report",
+  "state": "open",
+  "labels": "blocked,compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T05:58:08Z",
+  "len_body": 2378
+ },
+ {
+  "n": 47,
+  "title": "[GAME-023] org.secuso.privacyfriendlybattleship \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-11-26T05:39:02Z",
+  "len_body": 3522
+ },
+ {
+  "n": 48,
+  "title": "[GAME-024] com.kingalex.kingpong \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 9,
+  "updated": "2026-11-24T15:59:13Z",
+  "len_body": 2329
+ },
+ {
+  "n": 49,
+  "title": "[GAME-025] com.vovagorodok.blichess \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 1,
+  "updated": "2026-11-06T19:12:00Z",
+  "len_body": 3468
+ },
+ {
+  "n": 50,
+  "title": "[GAME-026] io.itch.pirate_solitaire \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-25T19:51:35Z",
+  "len_body": 2341
+ },
+ {
+  "n": 51,
+  "title": "[GAME-027] com.dozingcatsoftware.dodge \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-rendered,state-graphics-nontrivial,state-interactive,state-state-changed",
+  "comments": 11,
+  "updated": "2026-11-24T15:59:16Z",
+  "len_body": 2353
+ },
+ {
+  "n": 52,
+  "title": "[GAME-028] com.helddertierwelt.mentalmath \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-19T14:38:53Z",
+  "len_body": 2366
+ },
+ {
+  "n": 53,
+  "title": "[GAME-029] com.sidhant.bubbleshooter \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-29T15:20:25Z",
+  "len_body": 2345
+ },
+ {
+  "n": 54,
+  "title": "[GAME-030] net.tigr.navyfleetbattle \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-11-29T15:23:03Z",
+  "len_body": 2341
+ },
+ {
+  "n": 55,
+  "title": "[GAME-031] com.hazelhope.dubster.hamtest \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-19T14:38:56Z",
+  "len_body": 2361
+ },
+ {
+  "n": 56,
+  "title": "[GAME-032] ca.rmen.nounours \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-19T04:38:01Z",
+  "len_body": 2202
+ },
+ {
+  "n": 57,
+  "title": "[GAME-033] com.nima.triviaapp \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-19T14:38:59Z",
+  "len_body": 2317
+ },
+ {
+  "n": 58,
+  "title": "[GAME-034] ru.wohlsoft.thextech.fdroid \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 0,
+  "updated": "2026-09-22T05:58:27Z",
+  "len_body": 3510
+ },
+ {
+  "n": 59,
+  "title": "[GAME-035] com.willie.mancala \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 13,
+  "updated": "2026-12-03T14:29:16Z",
+  "len_body": 2319
+ },
+ {
+  "n": 60,
+  "title": "[GAME-036] org.lichess.mobileV2 \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T05:58:30Z",
+  "len_body": 2325
+ },
+ {
+  "n": 61,
+  "title": "[GAME-037] de.georgsieber.ballbreak \u2014 compatibility report",
+  "state": "open",
+  "labels": "gameplay,compatibility,game,open-source,fdroid,state-rendered,state-graphics-nontrivial,state-interactive,state-state-changed",
+  "comments": 7,
+  "updated": "2026-12-02T16:23:29Z",
+  "len_body": 2840
+ },
+ {
+  "n": 62,
+  "title": "[GAME-038] com.quietgrid.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-19T14:39:02Z",
+  "len_body": 2314
+ },
+ {
+  "n": 63,
+  "title": "[GAME-039] com.octbit.rutmath \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-19T14:39:06Z",
+  "len_body": 2317
+ },
+ {
+  "n": 64,
+  "title": "[GAME-040] com.galaxyrio.sudokusolver \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:04Z",
+  "len_body": 2349
+ },
+ {
+  "n": 65,
+  "title": "[GAME-041] org.lufebe16.pysolfc \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:06Z",
+  "len_body": 2325
+ },
+ {
+  "n": 66,
+  "title": "[GAME-042] com.kaeruct.raumballer \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-12-06T14:06:32Z",
+  "len_body": 2333
+ },
+ {
+  "n": 67,
+  "title": "[GAME-043] com.sanskritbasics.memory \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 5,
+  "updated": "2026-12-03T15:37:16Z",
+  "len_body": 2351
+ },
+ {
+  "n": 69,
+  "title": "[GAME-045] com.serwylo.retrowars \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:08Z",
+  "len_body": 2338
+ },
+ {
+  "n": 70,
+  "title": "[GAME-046] org.opensurge2d.surgeengine \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 4,
+  "updated": "2026-11-06T19:11:50Z",
+  "len_body": 3504
+ },
+ {
+  "n": 71,
+  "title": "[GAME-047] com.eightsines.firestrike.opensource \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:11Z",
+  "len_body": 3532
+ },
+ {
+  "n": 72,
+  "title": "[GAME-048] com.clavierhaus.gnubg \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-11-06T19:11:47Z",
+  "len_body": 3484
+ },
+ {
+  "n": 73,
+  "title": "[GAME-049] com.sidhant.arrowescape \u2014 compatibility report",
+  "state": "open",
+  "labels": "blocked,compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:12Z",
+  "len_body": 2378
+ },
+ {
+  "n": 74,
+  "title": "[GAME-050] com.vovagorodok.blidraughts \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-11-06T19:12:01Z",
+  "len_body": 3494
+ },
+ {
+  "n": 75,
+  "title": "[GAME-051] com.yepgoryo.EggReturnsHome \u2014 compatibility report",
+  "state": "open",
+  "labels": "blocked,compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:13Z",
+  "len_body": 2394
+ },
+ {
+  "n": 76,
+  "title": "[GAME-052] com.rocket9labs.boxcars \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-rendered,executed,fail-npe,fail-oncreate,common-runtime,graphics,fail-measure",
+  "comments": 4,
+  "updated": "2026-11-06T19:11:48Z",
+  "len_body": 3457
+ },
+ {
+  "n": 77,
+  "title": "[GAME-053] io.github.johnathan.minesweeper \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-27T14:23:55Z",
+  "len_body": 2370
+ },
+ {
+  "n": 78,
+  "title": "[GAME-054] org.piepmeyer.gauguin \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 5,
+  "updated": "2026-12-06T14:23:45Z",
+  "len_body": 2335
+ },
+ {
+  "n": 79,
+  "title": "[GAME-055] jwtc.android.chess \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:14Z",
+  "len_body": 2208
+ },
+ {
+  "n": 80,
+  "title": "[GAME-056] org.pipoypipagames.cowsrevenge \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:15Z",
+  "len_body": 2363
+ },
+ {
+  "n": 82,
+  "title": "[GAME-058] com.vayunmathur.games.alchemist \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:24:01Z",
+  "len_body": 2369
+ },
+ {
+  "n": 83,
+  "title": "[GAME-059] ru.hyst329.openfool \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:16Z",
+  "len_body": 2211
+ },
+ {
+  "n": 84,
+  "title": "[GAME-060] org.codeberg.scovillo.bubble \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:24:04Z",
+  "len_body": 2238
+ },
+ {
+  "n": 85,
+  "title": "[GAME-061] com.towerillusion.abdal \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:18Z",
+  "len_body": 2223
+ },
+ {
+  "n": 86,
+  "title": "[GAME-062] com.sidhant.blockblast \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:19Z",
+  "len_body": 2333
+ },
+ {
+  "n": 87,
+  "title": "[GAME-063] org.quentin_bettoum.librememorygame \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-29T15:02:10Z",
+  "len_body": 2397
+ },
+ {
+  "n": 88,
+  "title": "[GAME-064] com.fairytrick.fairymahjong \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:21Z",
+  "len_body": 2363
+ },
+ {
+  "n": 89,
+  "title": "[GAME-065] com.tacticmaster \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:22Z",
+  "len_body": 2309
+ },
+ {
+  "n": 90,
+  "title": "[GAME-066] com.joeld.minesweeper \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-27T14:24:17Z",
+  "len_body": 2217
+ },
+ {
+  "n": 91,
+  "title": "[GAME-067] com.adilhanney.ricochlime \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:23Z",
+  "len_body": 2350
+ },
+ {
+  "n": 92,
+  "title": "[GAME-068] com.dozingcatsoftware.cardswithcats \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-29T15:23:22Z",
+  "len_body": 2385
+ },
+ {
+  "n": 93,
+  "title": "[GAME-069] eu.veldsoft.scribe4 \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-loaded,state-nonblank,state-rendered,state-graphics-nontrivial,state-interactive,state-state-changed",
+  "comments": 2,
+  "updated": "2026-11-25T19:09:56Z",
+  "len_body": 4582
+ },
+ {
+  "n": 94,
+  "title": "[GAME-070] me.lecaro.breakout \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-12-03T14:29:14Z",
+  "len_body": 2317
+ },
+ {
+  "n": 95,
+  "title": "[GAME-071] cube.run \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-29T15:23:27Z",
+  "len_body": 2277
+ },
+ {
+  "n": 96,
+  "title": "[GAME-072] fr.arnaudguyon.spacevertex \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:25Z",
+  "len_body": 2232
+ },
+ {
+  "n": 97,
+  "title": "[GAME-073] de.saschahlusiak.freebloks \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:24:23Z",
+  "len_body": 2355
+ },
+ {
+  "n": 98,
+  "title": "[GAME-074] org.secuso.privacyfriendlymemory \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 8,
+  "updated": "2026-11-02T15:22:58Z",
+  "len_body": 2373
+ },
+ {
+  "n": 99,
+  "title": "[GAME-075] paper.loop \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:27Z",
+  "len_body": 2285
+ },
+ {
+  "n": 100,
+  "title": "[GAME-076] dev.serwin.AnarchRE \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:28Z",
+  "len_body": 2330
+ },
+ {
+  "n": 101,
+  "title": "[GAME-077] com.dozingcatsoftware.mouse_pounce \u2014 compatibility report",
+  "state": "open",
+  "labels": "blocked,compatibility,game,open-source,fdroid,state-loaded,fail-crash",
+  "comments": 5,
+  "updated": "2026-11-20T17:39:24Z",
+  "len_body": 3383
+ },
+ {
+  "n": 102,
+  "title": "[GAME-078] com.sidhant.shikaku \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:30Z",
+  "len_body": 2321
+ },
+ {
+  "n": 103,
+  "title": "[GAME-079] eve.game.tracker \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:24:34Z",
+  "len_body": 2309
+ },
+ {
+  "n": 104,
+  "title": "[GAME-080] com.sanskritbasics \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:31Z",
+  "len_body": 2323
+ },
+ {
+  "n": 105,
+  "title": "[GAME-081] eu.veldsoft.vitosha.blackjack \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-12-06T14:06:29Z",
+  "len_body": 2241
+ },
+ {
+  "n": 106,
+  "title": "[GAME-082] com.mostafa.brickblast \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:33Z",
+  "len_body": 2333
+ },
+ {
+  "n": 107,
+  "title": "[GAME-083] com.fr.laboussole.track \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:34Z",
+  "len_body": 2337
+ },
+ {
+  "n": 108,
+  "title": "[GAME-084] eu.mokrzycki.learndigits \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:24:43Z",
+  "len_body": 2341
+ },
+ {
+  "n": 109,
+  "title": "[GAME-085] com.game.asteroids_revenge \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:35Z",
+  "len_body": 2349
+ },
+ {
+  "n": 110,
+  "title": "[GAME-086] paper.loop2 \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-29T15:23:23Z",
+  "len_body": 2289
+ },
+ {
+  "n": 111,
+  "title": "[GAME-087] org.pgnapps.pk2 \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:36Z",
+  "len_body": 2305
+ },
+ {
+  "n": 112,
+  "title": "[GAME-088] org.secuso.privacyfriendlydame \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-19T16:19:26Z",
+  "len_body": 2365
+ },
+ {
+  "n": 113,
+  "title": "[GAME-089] com.itsfrz.tictactoe \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:38Z",
+  "len_body": 2325
+ },
+ {
+  "n": 114,
+  "title": "[GAME-090] nodomain.playmaker \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:39Z",
+  "len_body": 2317
+ },
+ {
+  "n": 115,
+  "title": "[GAME-091] com.chenyifaer.fafarunner \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:40Z",
+  "len_body": 2345
+ },
+ {
+  "n": 116,
+  "title": "[GAME-092] org.secuso.privacyfriendlysolitaire \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:42Z",
+  "len_body": 2385
+ },
+ {
+  "n": 117,
+  "title": "[GAME-093] com.movietrivia.filmfacts \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:24:58Z",
+  "len_body": 2345
+ },
+ {
+  "n": 118,
+  "title": "[GAME-094] com.attenomy.janken \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:24:59Z",
+  "len_body": 2321
+ },
+ {
+  "n": 119,
+  "title": "[GAME-095] com.sidhant.nonogram \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:43Z",
+  "len_body": 2325
+ },
+ {
+  "n": 120,
+  "title": "[GAME-096] garden.lina.oblique_strategies \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:44Z",
+  "len_body": 2365
+ },
+ {
+  "n": 122,
+  "title": "[GAME-098] com.sidhant.triplematch \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:45Z",
+  "len_body": 2337
+ },
+ {
+  "n": 123,
+  "title": "[GAME-099] net.sourceforge.solitaire_cg \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:25:07Z",
+  "len_body": 2378
+ },
+ {
+  "n": 124,
+  "title": "[GAME-100] eu.veldsoft.tuty.fruty.slot \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,game,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:25:09Z",
+  "len_body": 2363
+ },
+ {
+  "n": 125,
+  "title": "[APP-001] com.hfut.schedule \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:14Z",
+  "len_body": 3019
+ },
+ {
+  "n": 126,
+  "title": "[APP-002] foehnix.widget \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 2,
+  "updated": "2026-11-06T19:11:57Z",
+  "len_body": 2992
+ },
+ {
+  "n": 127,
+  "title": "[APP-003] de.seemoo.at_tracking_detection \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:17Z",
+  "len_body": 3534
+ },
+ {
+  "n": 128,
+  "title": "[APP-004] org.nitri.opentopo \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 2,
+  "updated": "2026-11-29T14:57:57Z",
+  "len_body": 3425
+ },
+ {
+  "n": 129,
+  "title": "[APP-005] com.newsblur \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-11-29T14:57:59Z",
+  "len_body": 3417
+ },
+ {
+  "n": 130,
+  "title": "[APP-006] de.taz.android.app.free \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 1,
+  "updated": "2026-11-06T19:11:53Z",
+  "len_body": 3502
+ },
+ {
+  "n": 131,
+  "title": "[APP-007] com.bupkis.tirailleur \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-palette,fail-unknown,graphics",
+  "comments": 1,
+  "updated": "2026-09-22T17:57:43Z",
+  "len_body": 3297
+ },
+ {
+  "n": 132,
+  "title": "[APP-008] io.github.aoc_normal \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 1,
+  "updated": "2026-11-06T19:11:58Z",
+  "len_body": 3415
+ },
+ {
+  "n": 133,
+  "title": "[APP-009] fr.shiningcat.binclockwidget \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:26Z",
+  "len_body": 2369
+ },
+ {
+  "n": 134,
+  "title": "[APP-010] net.diffengine.romandigitalclock \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:28Z",
+  "len_body": 2371
+ },
+ {
+  "n": 135,
+  "title": "[APP-011] eu.weblibre.gecko \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:29Z",
+  "len_body": 2202
+ },
+ {
+  "n": 136,
+  "title": "[APP-012] com.jherkenhoff.qalculate \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-11-29T15:20:19Z",
+  "len_body": 2342
+ },
+ {
+  "n": 137,
+  "title": "[APP-013] site.leos.apps.lespas \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:32Z",
+  "len_body": 3483
+ },
+ {
+  "n": 138,
+  "title": "[APP-014] me.river.nightbell \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 1,
+  "updated": "2026-11-06T19:11:54Z",
+  "len_body": 3450
+ },
+ {
+  "n": 139,
+  "title": "[APP-015] com.madlonkay.orgro \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:36Z",
+  "len_body": 2318
+ },
+ {
+  "n": 140,
+  "title": "[APP-016] org.forkgram.classic \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 1,
+  "updated": "2026-09-26T18:32:54Z",
+  "len_body": 2348
+ },
+ {
+  "n": 141,
+  "title": "[APP-017] com.kompact \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-27T14:21:19Z",
+  "len_body": 2297
+ },
+ {
+  "n": 142,
+  "title": "[APP-018] com.ma.tehro \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-27T14:21:20Z",
+  "len_body": 2297
+ },
+ {
+  "n": 143,
+  "title": "[APP-019] net.bible.android.activity \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:46Z",
+  "len_body": 2353
+ },
+ {
+  "n": 144,
+  "title": "[APP-020] net.osmand.plus \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:00:44Z",
+  "len_body": 2303
+ },
+ {
+  "n": 145,
+  "title": "[APP-021] com.tutpro.baresip.plus \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 5,
+  "updated": "2026-09-28T06:30:47Z",
+  "len_body": 2338
+ },
+ {
+  "n": 146,
+  "title": "[APP-022] it.fast4x.riplay \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-27T14:21:26Z",
+  "len_body": 2306
+ },
+ {
+  "n": 147,
+  "title": "[APP-023] org.stingle.photos \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-27T14:21:27Z",
+  "len_body": 2314
+ },
+ {
+  "n": 148,
+  "title": "[APP-024] com.forrestguice.suntimeswidget \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:49Z",
+  "len_body": 2366
+ },
+ {
+  "n": 149,
+  "title": "[APP-025] com.vayunmathur.clock \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-27T14:21:31Z",
+  "len_body": 2326
+ },
+ {
+  "n": 150,
+  "title": "[APP-026] com.luc4n3x.levyra \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:50Z",
+  "len_body": 2205
+ },
+ {
+  "n": 151,
+  "title": "[APP-027] com.firebirdberlin.nightdream.noGms \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:51Z",
+  "len_body": 2388
+ },
+ {
+  "n": 152,
+  "title": "[APP-028] com.vagujhelyigergely.calculatorm3 \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-27T14:21:36Z",
+  "len_body": 2378
+ },
+ {
+  "n": 153,
+  "title": "[APP-029] com.hegocre.nextcloudpasswords \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 4,
+  "updated": "2026-09-28T06:30:52Z",
+  "len_body": 3528
+ },
+ {
+  "n": 154,
+  "title": "[APP-030] com.chmouel.liseur \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:21:40Z",
+  "len_body": 2314
+ },
+ {
+  "n": 155,
+  "title": "[APP-031] protectedwp.safespace \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:53Z",
+  "len_body": 2326
+ },
+ {
+  "n": 156,
+  "title": "[APP-032] dev.gpxit.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:02Z",
+  "len_body": 2294
+ },
+ {
+  "n": 157,
+  "title": "[APP-033] com.srkovnar.legacyphotoframe \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:03Z",
+  "len_body": 2358
+ },
+ {
+  "n": 158,
+  "title": "[APP-034] com.nfcarchiver.nfc_archiver \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:05Z",
+  "len_body": 2354
+ },
+ {
+  "n": 159,
+  "title": "[APP-035] org.ojrandom.paiesque \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:54Z",
+  "len_body": 2327
+ },
+ {
+  "n": 160,
+  "title": "[APP-036] com.greenart7c3.nostrsigner \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:21:45Z",
+  "len_body": 2354
+ },
+ {
+  "n": 161,
+  "title": "[APP-037] com.divinelink.scenepeek \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:56Z",
+  "len_body": 2344
+ },
+ {
+  "n": 162,
+  "title": "[APP-038] app.fedilab.castlab \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:57Z",
+  "len_body": 2318
+ },
+ {
+  "n": 163,
+  "title": "[APP-039] de.schliweb.makeacopy \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:21:51Z",
+  "len_body": 2332
+ },
+ {
+  "n": 164,
+  "title": "[APP-040] fr.corenting.convertisseureurofranc \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-11-29T15:20:21Z",
+  "len_body": 2382
+ },
+ {
+  "n": 165,
+  "title": "[APP-041] io.paperterm.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:30:59Z",
+  "len_body": 2306
+ },
+ {
+  "n": 167,
+  "title": "[APP-043] com.kolakek.pimiwidget \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:00Z",
+  "len_body": 2336
+ },
+ {
+  "n": 168,
+  "title": "[APP-044] is.xyz.mpv \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:21:58Z",
+  "len_body": 2282
+ },
+ {
+  "n": 169,
+  "title": "[APP-045] orinasa.njarasoa.maripanatokana \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:00Z",
+  "len_body": 2366
+ },
+ {
+  "n": 170,
+  "title": "[APP-046] tibarj.tranquilstopwatch \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics,fail-measure",
+  "comments": 7,
+  "updated": "2026-11-29T14:52:41Z",
+  "len_body": 3505
+ },
+ {
+  "n": 171,
+  "title": "[APP-047] com.davidtakac.bura \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:04Z",
+  "len_body": 2318
+ },
+ {
+  "n": 172,
+  "title": "[APP-048] m.co.rh.id.a_news_provider \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:27Z",
+  "len_body": 2346
+ },
+ {
+  "n": 173,
+  "title": "[APP-049] de.quaddyservices.dynamicnightlight \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:29Z",
+  "len_body": 2256
+ },
+ {
+  "n": 174,
+  "title": "[APP-050] com.ominous.quickweather \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:31Z",
+  "len_body": 2338
+ },
+ {
+  "n": 175,
+  "title": "[APP-051] cn.rbc.termuc \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:32Z",
+  "len_body": 2294
+ },
+ {
+  "n": 176,
+  "title": "[APP-052] com.kaii.photos \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:34Z",
+  "len_body": 2307
+ },
+ {
+  "n": 177,
+  "title": "[APP-053] com.co3 \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:02Z",
+  "len_body": 2270
+ },
+ {
+  "n": 178,
+  "title": "[APP-054] com.crome.forecastpoint \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:07Z",
+  "len_body": 2335
+ },
+ {
+  "n": 179,
+  "title": "[APP-055] com.metromusic \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:09Z",
+  "len_body": 2304
+ },
+ {
+  "n": 180,
+  "title": "[APP-056] com.bbzone.isitprime \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:11Z",
+  "len_body": 2322
+ },
+ {
+  "n": 181,
+  "title": "[APP-057] com.vsmartcard.acardemulator \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:13Z",
+  "len_body": 2235
+ },
+ {
+  "n": 182,
+  "title": "[APP-058] com.iris.gallery \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:15Z",
+  "len_body": 2322
+ },
+ {
+  "n": 183,
+  "title": "[APP-059] com.adeeteya.digital_calculator \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:03Z",
+  "len_body": 2372
+ },
+ {
+  "n": 184,
+  "title": "[APP-060] lab.rreedd.oriens \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:19Z",
+  "len_body": 2202
+ },
+ {
+  "n": 185,
+  "title": "[APP-061] org.godotengine.editor.v4 \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:04Z",
+  "len_body": 2226
+ },
+ {
+  "n": 186,
+  "title": "[APP-062] foss.cnugteren.nlweer \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:06Z",
+  "len_body": 2333
+ },
+ {
+  "n": 187,
+  "title": "[APP-063] com.axiel7.anihyou \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:07Z",
+  "len_body": 2320
+ },
+ {
+  "n": 188,
+  "title": "[APP-064] joshuatee.wx \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:01:52Z",
+  "len_body": 2187
+ },
+ {
+  "n": 189,
+  "title": "[APP-065] net.aliasvault.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:08Z",
+  "len_body": 2314
+ },
+ {
+  "n": 190,
+  "title": "[APP-066] uk.org.boddie.android.weatherforecast \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:28Z",
+  "len_body": 2390
+ },
+ {
+  "n": 191,
+  "title": "[APP-067] de.phasenrauscher.bicyweather \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:09Z",
+  "len_body": 2383
+ },
+ {
+  "n": 192,
+  "title": "[APP-068] com.fixupxer \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:10Z",
+  "len_body": 2294
+ },
+ {
+  "n": 193,
+  "title": "[APP-069] com.github.vauvenal5.yaga \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:11Z",
+  "len_body": 2342
+ },
+ {
+  "n": 194,
+  "title": "[APP-070] fr.ign.geoportail \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:37Z",
+  "len_body": 2202
+ },
+ {
+  "n": 195,
+  "title": "[APP-071] com.kylecorry.trail_sense \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:13Z",
+  "len_body": 2342
+ },
+ {
+  "n": 196,
+  "title": "[APP-072] de.kaffeemitkoffein.tinyweatherforecastgermany \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:14Z",
+  "len_body": 2426
+ },
+ {
+  "n": 197,
+  "title": "[APP-073] dudeofx.eval \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:42Z",
+  "len_body": 2290
+ },
+ {
+  "n": 198,
+  "title": "[APP-074] it.rignanese.leo.slimfacebook \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:15Z",
+  "len_body": 2358
+ },
+ {
+  "n": 199,
+  "title": "[APP-075] org.fossify.gallery \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:16Z",
+  "len_body": 2324
+ },
+ {
+  "n": 200,
+  "title": "[APP-076] deckers.thibault.aves.libre \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:48Z",
+  "len_body": 2350
+ },
+ {
+  "n": 201,
+  "title": "[APP-077] io.github.lordofpolls.shellwave \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:22:49Z",
+  "len_body": 2376
+ },
+ {
+  "n": 202,
+  "title": "[APP-078] org.fossify.clock \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:18Z",
+  "len_body": 2316
+ },
+ {
+  "n": 203,
+  "title": "[APP-079] com.justdeax.composeStopwatch \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-11-19T15:47:51Z",
+  "len_body": 3533
+ },
+ {
+  "n": 204,
+  "title": "[APP-080] yetzio.yetcalc \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:19Z",
+  "len_body": 2298
+ },
+ {
+  "n": 205,
+  "title": "[APP-081] trailence.org \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-27T14:22:57Z",
+  "len_body": 2294
+ },
+ {
+  "n": 206,
+  "title": "[APP-082] com.barghest.mesh \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 4,
+  "updated": "2026-09-29T15:02:40Z",
+  "len_body": 2310
+ },
+ {
+  "n": 207,
+  "title": "[APP-083] dev.otaj.zelp \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:21Z",
+  "len_body": 2295
+ },
+ {
+  "n": 208,
+  "title": "[APP-084] takagi.ru.monica.fdroid \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:23:02Z",
+  "len_body": 2348
+ },
+ {
+  "n": 209,
+  "title": "[APP-085] org.fossify.math \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 0,
+  "updated": "2026-09-22T06:02:27Z",
+  "len_body": 2312
+ },
+ {
+  "n": 210,
+  "title": "[APP-086] com.vicolo.chrono \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:22Z",
+  "len_body": 2310
+ },
+ {
+  "n": 211,
+  "title": "[APP-087] com.freetime.geoweather \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:23:06Z",
+  "len_body": 2334
+ },
+ {
+  "n": 212,
+  "title": "[APP-088] com.foxdebug.acode \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:24Z",
+  "len_body": 2314
+ },
+ {
+  "n": 213,
+  "title": "[APP-089] me.timeto.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 2,
+  "updated": "2026-09-27T14:23:10Z",
+  "len_body": 3360
+ },
+ {
+  "n": 214,
+  "title": "[APP-090] org.sherpr.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:25Z",
+  "len_body": 2298
+ },
+ {
+  "n": 215,
+  "title": "[APP-091] org.y20k.transistor \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:26Z",
+  "len_body": 2346
+ },
+ {
+  "n": 216,
+  "title": "[APP-092] org.asafonov.weather \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:27Z",
+  "len_body": 2323
+ },
+ {
+  "n": 217,
+  "title": "[APP-093] com.agatamessina.webinspector \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:23:17Z",
+  "len_body": 2358
+ },
+ {
+  "n": 218,
+  "title": "[APP-094] com.fpf.smartscan \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:28Z",
+  "len_body": 2310
+ },
+ {
+  "n": 219,
+  "title": "[APP-095] org.billthefarmer.buses \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:29Z",
+  "len_body": 2332
+ },
+ {
+  "n": 220,
+  "title": "[APP-096] dev.cipher.notes \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:23:22Z",
+  "len_body": 2331
+ },
+ {
+  "n": 221,
+  "title": "[APP-097] io.github.x0b.rcx \u2014 compatibility report",
+  "state": "open",
+  "labels": "blocked,compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 2,
+  "updated": "2026-09-27T14:23:24Z",
+  "len_body": 2350
+ },
+ {
+  "n": 222,
+  "title": "[APP-098] com.google.android.stardroid \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:30Z",
+  "len_body": 2361
+ },
+ {
+  "n": 223,
+  "title": "[APP-099] duress.ultimate \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:31Z",
+  "len_body": 2302
+ },
+ {
+  "n": 224,
+  "title": "[APP-100] com.artifex.mupdf.viewer.app \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,state-not-loaded,not-tested",
+  "comments": 3,
+  "updated": "2026-09-28T06:31:33Z",
+  "len_body": 2235
+ },
+ {
+  "n": 225,
+  "title": "[MAND-001] se.tube42.p9.android \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,mandatory,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-09-22T17:57:45Z",
+  "len_body": 3823
+ },
+ {
+  "n": 226,
+  "title": "[MAND-002] io.timelimit.android.aosp.direct \u2014 compatibility report",
+  "state": "open",
+  "labels": "compatibility,mandatory,open-source,fdroid,state-nonblank,executed,fail-npe,fail-oncreate,fail-resource,fail-lifecycle,common-runtime,graphics",
+  "comments": 3,
+  "updated": "2026-09-22T17:57:47Z",
+  "len_body": 3811
+ },
+ {
+  "n": 227,
+  "title": "[F-NEW-156] onCreate APP-BOUNDARY-UNWIND family \u2014 root cause (common runtime)",
+  "state": "open",
+  "labels": "regression,compatibility,fail-oncreate,root-cause,common-runtime",
+  "comments": 5,
+  "updated": "2026-11-02T15:30:41Z",
+  "len_body": 1488
+ },
+ {
+  "n": 228,
+  "title": "[F-NEW-157] libGDX AndroidGraphics.createGLSurfaceView NPE (EGL/GLSurfaceView frontier) \u2014 root cause (common runtime)",
+  "state": "open",
+  "labels": "compatibility,fail-oncreate,root-cause,common-runtime,graphics",
+  "comments": 1,
+  "updated": "2026-10-22T20:22:26Z",
+  "len_body": 1280
+ },
+ {
+  "n": 229,
+  "title": "[VF-NEW-003] IMAGE_DECODED_VS_RENDERED_GAP chain \u2014 root cause (common runtime, visual)",
+  "state": "open",
+  "labels": "compatibility,root-cause,common-runtime,image-decoded-vs-rendered-gap,graphics",
+  "comments": 1,
+  "updated": "2026-09-22T07:22:54Z",
+  "len_body": 1232
+ },
+ {
+  "n": 230,
+  "title": "[F-NEW-161] Compose UI runtime internals \u2014 deferred-exception family (S84 NEW-50 fan-out, ~24 titles)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T15:26:35Z",
+  "len_body": 2809
+ },
+ {
+  "n": 231,
+  "title": "[F-NEW-162] androidx savedstate generated-adapter family \u2014 deferred CNFE unwind (S84, 12-title fan-out)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-22T20:22:33Z",
+  "len_body": 969
+ },
+ {
+  "n": 232,
+  "title": "[S84] Canonical achievements + 50 NEW titles + README landing page \u2014 wave report",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-22T19:44:59Z",
+  "len_body": 1929
+ },
+ {
+  "n": 233,
+  "title": "[S97/S98] MICRO-GAP SWEEP master wave \u2014 100 probable-bug tickets + games/demo wave (issue-per-problem law)",
+  "state": "open",
+  "labels": "s97,s98,wave,micro-gap",
+  "comments": 5,
+  "updated": "2026-09-25T13:30:02Z",
+  "len_body": 1016
+ },
+ {
+  "n": 271,
+  "title": "[MG-058] Typeface inheritance \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:21Z",
+  "len_body": 757
+ },
+ {
+  "n": 272,
+  "title": "[MG-060] letterSpacing \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 1,
+  "updated": "2026-11-20T08:34:53Z",
+  "len_body": 744
+ },
+ {
+  "n": 278,
+  "title": "[MG-072] tab handling \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:28Z",
+  "len_body": 743
+ },
+ {
+  "n": 281,
+  "title": "[MG-076] textColor alpha \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:31Z",
+  "len_body": 746
+ },
+ {
+  "n": 282,
+  "title": "[MG-077] Spannable basic spans \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:32Z",
+  "len_body": 771
+ },
+ {
+  "n": 283,
+  "title": "[MG-078] foreground color span \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:33Z",
+  "len_body": 771
+ },
+ {
+  "n": 284,
+  "title": "[MG-079] style span \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:34Z",
+  "len_body": 760
+ },
+ {
+  "n": 288,
+  "title": "[MG-116] invalidate propagation \u2014 layout/geometry (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:39Z",
+  "len_body": 749
+ },
+ {
+  "n": 290,
+  "title": "[MG-001] Drawable XML parsing edge cases \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:41Z",
+  "len_body": 876
+ },
+ {
+  "n": 295,
+  "title": "[MG-006] Vector path strokeLineCap \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 1,
+  "updated": "2026-11-20T09:35:27Z",
+  "len_body": 884
+ },
+ {
+  "n": 296,
+  "title": "[MG-007] Vector path strokeLineJoin \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 1,
+  "updated": "2026-11-20T09:35:13Z",
+  "len_body": 885
+ },
+ {
+  "n": 297,
+  "title": "[MG-008] Vector path trimPath \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 1,
+  "updated": "2026-11-20T09:35:45Z",
+  "len_body": 879
+ },
+ {
+  "n": 304,
+  "title": "[MG-015] Drawable alpha inheritance \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:14:55Z",
+  "len_body": 895
+ },
+ {
+  "n": 311,
+  "title": "[MG-024] NinePatch basic padding \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:02Z",
+  "len_body": 940
+ },
+ {
+  "n": 312,
+  "title": "[MG-025] NinePatch stretch region \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:03Z",
+  "len_body": 941
+ },
+ {
+  "n": 320,
+  "title": "[MG-147] multiple pointer IDs \u2014 input (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:12Z",
+  "len_body": 719
+ },
+ {
+  "n": 322,
+  "title": "[MG-150] translated view hit testing \u2014 input (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:14Z",
+  "len_body": 764
+ },
+ {
+  "n": 324,
+  "title": "[MG-228] wrong-order frame detection \u2014 animation (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 1,
+  "updated": "2026-12-06T14:06:35Z",
+  "len_body": 713
+ },
+ {
+  "n": 325,
+  "title": "[MG-229] disappearing-object detection \u2014 animation (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:17Z",
+  "len_body": 715
+ },
+ {
+  "n": 326,
+  "title": "[MG-298] timezone \u2014 system/edge (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:18Z",
+  "len_body": 682
+ },
+ {
+  "n": 327,
+  "title": "[MG-299] locale \u2014 system/edge (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:19Z",
+  "len_body": 689
+ },
+ {
+  "n": 328,
+  "title": "[MG-310] class initialization ordering \u2014 system/edge (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:20Z",
+  "len_body": 693
+ },
+ {
+  "n": 329,
+  "title": "[MG-169] saved instance state \u2014 lifecycle (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 0,
+  "updated": "2026-09-24T23:15:22Z",
+  "len_body": 709
+ },
+ {
+  "n": 330,
+  "title": "[MG-170] Bundle persistence \u2014 lifecycle (PARTIAL)",
+  "state": "open",
+  "labels": "bug,s97,micro-gap",
+  "comments": 1,
+  "updated": "2026-12-06T14:06:36Z",
+  "len_body": 689
+ },
+ {
+  "n": 339,
+  "title": "[GAMES-6] Autonomous Mini Tetris play",
+  "state": "open",
+  "labels": "s98,games",
+  "comments": 1,
+  "updated": "2026-09-25T01:01:34Z",
+  "len_body": 44
+ },
+ {
+  "n": 343,
+  "title": "[F-NEW-166] androidx ConstraintLayout core interpreter frontier \u2014 ConstraintWidgetContainer solve never populates core widgets (no.thanks onLayout NPE family)",
+  "state": "open",
+  "labels": "bug,compatibility,root-cause,common-runtime,graphics,s99",
+  "comments": 1,
+  "updated": "2026-10-22T20:22:35Z",
+  "len_body": 1057
+ },
+ {
+  "n": 344,
+  "title": "[F-NEW-167] blank-render L0 family \u2014 rc=0 games that never draw (klondike/tripeaks/memory/blackjack/counting/accelerace/kingpong/bouncy)",
+  "state": "open",
+  "labels": "bug,compatibility,common-runtime,graphics,s99",
+  "comments": 2,
+  "updated": "2026-11-02T15:26:37Z",
+  "len_body": 1479
+ },
+ {
+  "n": 346,
+  "title": "[F-NEW-169] SpeedDialView (leinardi) library frontier \u2014 babydots cascade: FAB inflate + FabWithLabelView.init setFocusable NPE",
+  "state": "open",
+  "labels": "bug,compatibility,common-runtime,s99",
+  "comments": 2,
+  "updated": "2026-12-06T14:06:33Z",
+  "len_body": 981
+ },
+ {
+  "n": 348,
+  "title": "[F-NEW-170] appcompat decor-toolbar construction family (mykanji, post theme-gate fix)",
+  "state": "open",
+  "labels": "",
+  "comments": 11,
+  "updated": "2026-12-06T14:05:11Z",
+  "len_body": 1268
+ },
+ {
+  "n": 351,
+  "title": "[S102-C] mentalmath: Hilt DI 'ApplicationContextModule must be set' ISE in DaggerMentalMath_HiltComponents_SingletonC$Builder.build",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-25T13:30:00Z",
+  "len_body": 1299
+ },
+ {
+  "n": 353,
+  "title": "[HTML5-APPS] WebView: white screen \u2192 REAL JS execution \u2014 Breakout 71 runs its game loop (#94)",
+  "state": "open",
+  "labels": "evidence,rendering,compatibility,game,root-cause",
+  "comments": 14,
+  "updated": "2026-09-30T20:54:34Z",
+  "len_body": 8532
+ },
+ {
+  "n": 354,
+  "title": "[GAMES] Native game family \u2014 gameplay GIFs, 5 engine-bug laws, verified 3-run titles + the honest 124-reopen audit",
+  "state": "open",
+  "labels": "evidence,gameplay,autonomous-gameplay,root-cause,games",
+  "comments": 37,
+  "updated": "2026-11-02T15:22:56Z",
+  "len_body": 5935
+ },
+ {
+  "n": 355,
+  "title": "[TELEGRAM] Forkgram 12.10.8.0 \u2014 errors 32 \u2192 0, first fully clean run (rc=0, 0 uncaught), real login UI tree; pixels = the frontier",
+  "state": "open",
+  "labels": "evidence,p1,compatibility,app,root-cause",
+  "comments": 5,
+  "updated": "2026-09-29T18:11:34Z",
+  "len_body": 6937
+ },
+ {
+  "n": 356,
+  "title": "[TELEGRAM] Official Telegram S117\u2192S119 \u2014 the complete first-person journey changelog: first-ever run (5 errors) \u2192 rc=0 \u2192 first login pixels \u2192 first Dialogs-page render",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-09-29T18:15:01Z",
+  "len_body": 34113
+ },
+ {
+  "n": 357,
+  "title": "[TELEGRAM] Knowledge transfer 1/7 \u2014 master index: every claim, the honest white-screen status, and how to verify",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-30T03:11:22Z",
+  "len_body": 25836
+ },
+ {
+  "n": 358,
+  "title": "[TELEGRAM] Knowledge transfer 2/7 \u2014 wave 1: official Telegram from first-ever run (5 errors) to rc=0 \u2014 four root causes, forensics, code anchors",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-30T03:11:25Z",
+  "len_body": 9437
+ },
+ {
+  "n": 359,
+  "title": "[TELEGRAM] Knowledge transfer 3/7 \u2014 wave 2: the G21 autopsy and seven AOSP measure laws \u2014 the login tree comes on-screen",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-30T03:11:27Z",
+  "len_body": 10409
+ },
+ {
+  "n": 360,
+  "title": "[TELEGRAM] Knowledge transfer 4/7 \u2014 the wave-3 record with attribution + the fresh-run proof on the current build",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-30T03:11:30Z",
+  "len_body": 39812
+ },
+ {
+  "n": 361,
+  "title": "[TELEGRAM] Knowledge transfer 5/7 \u2014 the tools: full source of all six reproduction scripts + the forensic probe kit",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-30T03:11:33Z",
+  "len_body": 41916
+ },
+ {
+  "n": 362,
+  "title": "[TELEGRAM] Knowledge transfer 6/7 \u2014 the complete engine diff of the session (every law change, unified)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-30T03:11:36Z",
+  "len_body": 53350
+ },
+ {
+  "n": 363,
+  "title": "[TELEGRAM] Knowledge transfer 7/7 \u2014 the 190-goal roadmap, the regression-gate method, and the honest frontier",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-09-30T03:11:39Z",
+  "len_body": 25802
+ },
+ {
+  "n": 364,
+  "title": "MASTER EXECUTION REQUEST \u2014 Upstream Reuse + Complete Compatibility Campaign",
+  "state": "open",
+  "labels": "enhancement",
+  "comments": 107,
+  "updated": "2026-11-24T16:07:45Z",
+  "len_body": 5546
+ },
+ {
+  "n": 365,
+  "title": "MASTER FORENSIC VERIFICATION \u2014 ALL PRIOR REQUESTS / CLAIMED COMPLETIONS / MISSING EVIDENCE",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-10-03T06:20:56Z",
+  "len_body": 23283
+ },
+ {
+  "n": 366,
+  "title": "DIFFERENTIAL EXECUTION \u2014 Why 4 apps work and 5 installed apps stay white",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-10-03T06:20:55Z",
+  "len_body": 8990
+ },
+ {
+  "n": 367,
+  "title": "CLOSED ISSUE FORENSIC PROGRAM \u2014 BATCH 1/3 \u2014 50 HIGH/HARD CASES",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-03T08:20:27Z",
+  "len_body": 2751
+ },
+ {
+  "n": 368,
+  "title": "CLOSED ISSUE FORENSIC PROGRAM \u2014 BATCH 2/3 \u2014 50 MEDIUM CASES",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-03T08:20:29Z",
+  "len_body": 2748
+ },
+ {
+  "n": 369,
+  "title": "CLOSED ISSUE FORENSIC PROGRAM \u2014 BATCH 3/3 \u2014 8 FINAL CASES",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-03T08:20:30Z",
+  "len_body": 2380
+ },
+ {
+  "n": 370,
+  "title": "INSTALL-ENVIRONMENT CAPABILITY GATE \u2014 Complete post-install Android inspection surface for agents",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-10-03T12:46:46Z",
+  "len_body": 11517
+ },
+ {
+  "n": 371,
+  "title": "MASTER CONTINUATION \u2014 Independent verification #364\u2013#369 + full execution #370",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-10-04T05:31:47Z",
+  "len_body": 11509
+ },
+ {
+  "n": 372,
+  "title": "SUPPLEMENTARY DEEP ROOT-CAUSE CLOSEOUT \u2014 330-point black/white/partial/load audit",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-04T05:32:07Z",
+  "len_body": 33704
+ },
+ {
+  "n": 373,
+  "title": "ENV-PREREQUISITES \u2014 Android API / CPU / ABI / hardware / software compatibility matrix",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-10-04T05:32:31Z",
+  "len_body": 12240
+ },
+ {
+  "n": 374,
+  "title": "BASE-ANDROID \u2014 Complete Android Platform Contract Foundation Audit",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-04T19:02:45Z",
+  "len_body": 50926
+ },
+ {
+  "n": 375,
+  "title": "BASE + CAMPAIGN COMPLETION \u2014 Execute all prior/next missing foundation work and close every evidenced gap",
+  "state": "open",
+  "labels": "",
+  "comments": 23,
+  "updated": "2026-10-15T17:21:30Z",
+  "len_body": 12504
+ },
+ {
+  "n": 376,
+  "title": "EXTERNAL ROOT CENSUS \u2014 Deep multilingual root discovery and MiniAndroid cross-match",
+  "state": "open",
+  "labels": "",
+  "comments": 20,
+  "updated": "2026-11-20T19:06:29Z",
+  "len_body": 11451
+ },
+ {
+  "n": 377,
+  "title": "CONT-6 \u2014 External Root KB Forensic Audit + Runtime Fan-out Validation",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-10-05T18:00:45Z",
+  "len_body": 7839
+ },
+ {
+  "n": 378,
+  "title": "CONT-7 \u2014 CURRENT-HEAD RECONCILIATION + x86/x86_64 APK EXPANSION + COMPOSE/R8 CLASS-IDENTITY",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-05T20:48:35Z",
+  "len_body": 10957
+ },
+ {
+  "n": 379,
+  "title": "CONT-9 / WAVE 5 \u2014 Compose Continuation Root + External KB Runtime Fan-out",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-10-07T03:05:33Z",
+  "len_body": 9300
+ },
+ {
+  "n": 380,
+  "title": "CONT-11 / WAVE 7 \u2014 Kotlin stdlib semantic backend investigation + Compose draw frontier",
+  "state": "open",
+  "labels": "",
+  "comments": 8,
+  "updated": "2026-11-02T15:30:42Z",
+  "len_body": 11662
+ },
+ {
+  "n": 381,
+  "title": "Unverified Claims \u2014 Complete Runtime Evidence Audit",
+  "state": "open",
+  "labels": "investigation",
+  "comments": 0,
+  "updated": "2026-10-08T04:57:09Z",
+  "len_body": 21159
+ },
+ {
+  "n": 382,
+  "title": "A1\u2013A104 Knowledge Transfer \u2014 Primary Coder Audit, Exact Fix Locations, and Minimal Tests",
+  "state": "open",
+  "labels": "investigation",
+  "comments": 3,
+  "updated": "2026-10-08T13:06:56Z",
+  "len_body": 51774
+ },
+ {
+  "n": 383,
+  "title": "BASE-FIRST: Establish a Generic Graphical Runtime Baseline",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-10-08T14:19:53Z",
+  "len_body": 8319
+ },
+ {
+  "n": 384,
+  "title": "ARCH-001: Execution Family Matrix for Generic App/Game Compatibility",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-10-08T22:23:13Z",
+  "len_body": 6372
+ },
+ {
+  "n": 385,
+  "title": "[CONT-24 EXPERIMENT \u2014 measurement only] Skeleton-Light: one 490-line generic skeleton painter vs ~10.6K lines of graphics machinery \u2014 measured impact",
+  "state": "open",
+  "labels": "experiment,measurement-only",
+  "comments": 0,
+  "updated": "2026-10-08T21:14:45Z",
+  "len_body": 6891
+ },
+ {
+  "n": 386,
+  "title": "REPO-HYGIENE \u2014 Evidence-Driven Repository Cleanup, Artifact Governance, and Canonical Structure",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-13T22:18:30Z",
+  "len_body": 28809
+ },
+ {
+  "n": 387,
+  "title": "CONT-11 RECURRING TASK: cross-app loading-screen blockers \u2014 register, root-cause, fix, re-census",
+  "state": "open",
+  "labels": "",
+  "comments": 10,
+  "updated": "2026-11-02T15:06:50Z",
+  "len_body": 5407
+ },
+ {
+  "n": 388,
+  "title": "HEAD-SMOKE RECURRING + NEW ROOT: libGDX SharedLibraryLoadRuntimeException (tower3d native-load family) \u2014 separate work task",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T15:06:40Z",
+  "len_body": 1830
+ },
+ {
+  "n": 389,
+  "title": "F-NEW-562 dooz board frame-clock starvation \u2014 chrome renders (231K px), 3x3 board absent (T14 live probe)",
+  "state": "open",
+  "labels": "",
+  "comments": 10,
+  "updated": "2026-11-06T10:56:56Z",
+  "len_body": 993
+ },
+ {
+  "n": 390,
+  "title": "Coder 5 | Full campaign report \u2014 open-source game execution campaign on MiniAndroid",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T15:06:21Z",
+  "len_body": 9652
+ },
+ {
+  "n": 391,
+  "title": "2048",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:28Z",
+  "len_body": 1970
+ },
+ {
+  "n": 392,
+  "title": "Anuto TD",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:29Z",
+  "len_body": 1841
+ },
+ {
+  "n": 393,
+  "title": "Balance the Ball",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:31Z",
+  "len_body": 1779
+ },
+ {
+  "n": 394,
+  "title": "Fish Rings",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:32Z",
+  "len_body": 2332
+ },
+ {
+  "n": 395,
+  "title": "FreeKlondike",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-06T14:06:30Z",
+  "len_body": 2244
+ },
+ {
+  "n": 396,
+  "title": "Mines (premy)",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-29T14:52:38Z",
+  "len_body": 1743
+ },
+ {
+  "n": 397,
+  "title": "Mini Tetris",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:36Z",
+  "len_body": 1951
+ },
+ {
+  "n": 398,
+  "title": "MiniCraft (House Builder)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:37Z",
+  "len_body": 2009
+ },
+ {
+  "n": 399,
+  "title": "OPMT (One More Time\u2026)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:38Z",
+  "len_body": 1873
+ },
+ {
+  "n": 400,
+  "title": "OpenSudoku",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:40Z",
+  "len_body": 1794
+ },
+ {
+  "n": 401,
+  "title": "Snake Deluxe",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:41Z",
+  "len_body": 2258
+ },
+ {
+  "n": 402,
+  "title": "TicTacToe Deluxe",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-12-06T18:45:52Z",
+  "len_body": 1889
+ },
+ {
+  "n": 403,
+  "title": "Vector Pinball (bouncy)",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-12-02T20:56:36Z",
+  "len_body": 2353
+ },
+ {
+  "n": 404,
+  "title": "ca.rmen.nounours",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T15:07:05Z",
+  "len_body": 1879
+ },
+ {
+  "n": 405,
+  "title": "com.dozingcatsoftware.dodge",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-11-20T19:01:14Z",
+  "len_body": 1950
+ },
+ {
+  "n": 406,
+  "title": "com.smorgasbork.hotdeath",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T15:07:02Z",
+  "len_body": 1897
+ },
+ {
+  "n": 407,
+  "title": "com.trianguloy.adnihilation",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:48Z",
+  "len_body": 1793
+ },
+ {
+  "n": 408,
+  "title": "de.georgsieber.ballbreak",
+  "state": "open",
+  "labels": "",
+  "comments": 10,
+  "updated": "2026-12-02T19:53:02Z",
+  "len_body": 1876
+ },
+ {
+  "n": 409,
+  "title": "org.bobstuff.bobball",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T15:07:03Z",
+  "len_body": 1873
+ },
+ {
+  "n": 410,
+  "title": "x653.all_in_gold",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:52Z",
+  "len_body": 1753
+ },
+ {
+  "n": 411,
+  "title": "FlappyCow",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:53Z",
+  "len_body": 1955
+ },
+ {
+  "n": 412,
+  "title": "GameMasterDice",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:55Z",
+  "len_body": 1891
+ },
+ {
+  "n": 413,
+  "title": "Snake Neon",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:56Z",
+  "len_body": 1887
+ },
+ {
+  "n": 414,
+  "title": "TicTacToe Classic",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:25:57Z",
+  "len_body": 2114
+ },
+ {
+  "n": 415,
+  "title": "Coder 3 | Mission & Achievement Board \u2014 Full Execution of 20+ Legacy Open-Source Apps on MiniAndroid (Master Tracking)",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-02T23:33:10Z",
+  "len_body": 10236
+ },
+ {
+  "n": 416,
+  "title": "Coder 3 | Achievement 2 \u2014 Fresh environment: full runtime build from source + complete deterministic Snake Deluxe run (3/3)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:29:51Z",
+  "len_body": 4895
+ },
+ {
+  "n": 417,
+  "title": "Coder 3 | Achievement 3 \u2014 Wave 2: 2048 + Mini Tetris + TicTacToe Deluxe on the fresh build, each 3\u00d7 deterministic (rc=0, byte-identical frames)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:29:53Z",
+  "len_body": 4045
+ },
+ {
+  "n": 418,
+  "title": "Coder 3 | Achievement 4 \u2014 Wave 3: MiniCraft + Snake Neon driven by each app's own ViewTree buttons \u2014 real block placement + snake steering, 3\u00d7 deterministic",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:29:54Z",
+  "len_body": 3722
+ },
+ {
+  "n": 419,
+  "title": "Coder 3 | Achievement 5 \u2014 Full self-play of Snake Deluxe on the fresh build: SCORE 2 / BEST 2 (canonical S80 driver, vision-based, 77 frames, 2 foods)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T13:29:56Z",
+  "len_body": 2980
+ },
+ {
+  "n": 420,
+  "title": "Coder 3 | Achievement 6 \u2014 Third execution environment: fresh source build + Snake Deluxe canonical reproduction (77fr / captures=2) + bouncy interactive wave (real doStartGame tap) + APK SHA256 registrations",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-06T14:06:34Z",
+  "len_body": 5271
+ },
+ {
+  "n": 428,
+  "title": "Coder 3 | Achievement 7 \u2014 FULL LOAD wave: F-NEW-162 subclass law + honest-surface law + Dodge/BobBall/Hot Death interactive full loads",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T15:06:55Z",
+  "len_body": 6331
+ },
+ {
+  "n": 429,
+  "title": "Coder 3 | \ud83d\udcca MASTER DASHBOARD \u2014 all issues + per-app progress % (one-glance status)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:32:36Z",
+  "len_body": 4648
+ },
+ {
+  "n": 430,
+  "title": "[4APP-EPIC][Coder-4] Four-title full-compatibility program: Thunderbird \u00b7 Nextcloud \u00b7 Tusky \u00b7 ConnectBot",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-06T06:19:23Z",
+  "len_body": 13261
+ },
+ {
+  "n": 431,
+  "title": "[APP-020][Coder-4] Thunderbird (net.thunderbird.android) \u2014 full-interactive ladder TB-M0..M9",
+  "state": "open",
+  "labels": "",
+  "comments": 11,
+  "updated": "2026-11-25T19:12:50Z",
+  "len_body": 1024
+ },
+ {
+  "n": 432,
+  "title": "[APP-021][Coder-4] Nextcloud (com.nextcloud.client) \u2014 full-interactive ladder NC-M0..M9",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-11-18T17:40:32Z",
+  "len_body": 979
+ },
+ {
+  "n": 433,
+  "title": "[APP-022][Coder-4] Tusky (com.keylesspalace.tusky) \u2014 full-interactive ladder TK-M0..M9",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-11-18T17:40:33Z",
+  "len_body": 903
+ },
+ {
+  "n": 434,
+  "title": "[APP-023][Coder-4] ConnectBot (org.connectbot) \u2014 full-interactive ladder CB-M0..M9",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-11-18T17:40:35Z",
+  "len_body": 905
+ },
+ {
+  "n": 435,
+  "title": "[4APP-SHARED][Coder-4] Shared-layer campaign C1\u2013C8 \u2014 fix once, benefit all four titles",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-02T16:25:26Z",
+  "len_body": 5983
+ },
+ {
+  "n": 436,
+  "title": "[CONT-4APP4 RECURRING][Coder-4] Wave log \u2014 census \u2192 roots \u2192 fixes \u2192 battery \u2192 evidence",
+  "state": "open",
+  "labels": "",
+  "comments": 13,
+  "updated": "2026-11-07T14:50:33Z",
+  "len_body": 2014
+ },
+ {
+  "n": 437,
+  "title": "Coder 6 | Mission & Achievement Board \u2014 Full Execution of the 4 Hardest (VLC \u00b7 Termux \u00b7 Organic Maps \u00b7 Mindustry) \u2014 Master Tracking",
+  "state": "open",
+  "labels": "",
+  "comments": 20,
+  "updated": "2026-12-03T09:08:24Z",
+  "len_body": 6009
+ },
+ {
+  "n": 438,
+  "title": "Coder 6 | Case File \u2014 VLC for Android (org.videolan.vlc) \u00b7 ladder V0\u2013V6",
+  "state": "open",
+  "labels": "",
+  "comments": 19,
+  "updated": "2026-11-08T20:32:37Z",
+  "len_body": 2728
+ },
+ {
+  "n": 439,
+  "title": "Coder 6 | Case File \u2014 Termux (com.termux) \u00b7 ladder T0\u2013T5",
+  "state": "open",
+  "labels": "",
+  "comments": 27,
+  "updated": "2026-11-08T20:32:36Z",
+  "len_body": 2739
+ },
+ {
+  "n": 440,
+  "title": "Coder 6 | Case File \u2014 Organic Maps (app.organicmaps) \u00b7 ladder O0\u2013O6",
+  "state": "open",
+  "labels": "",
+  "comments": 9,
+  "updated": "2026-11-08T19:09:21Z",
+  "len_body": 2629
+ },
+ {
+  "n": 441,
+  "title": "Coder 6 | Case File \u2014 Mindustry (io.anuke.mindustry) \u00b7 ladder M0\u2013M6",
+  "state": "open",
+  "labels": "",
+  "comments": 34,
+  "updated": "2026-12-04T09:51:28Z",
+  "len_body": 2755
+ },
+ {
+  "n": 442,
+  "title": "Coder 6 | Achievement 1 \u2014 Wave 1: 2 GENERIC roots fixed (live divergence movement \u00d72) + 2 frontiers root-pinned (C6-R1..R7)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T19:20:49Z",
+  "len_body": 5117
+ },
+ {
+  "n": 443,
+  "title": "Coder 3 | Achievement 8 \u2014 S136 GLES-constant translation + C-shader registration + JSON chain (3 laws): first GL content presentation + Dodge full-session 170/170 animated",
+  "state": "open",
+  "labels": "coder-3,achievement",
+  "comments": 1,
+  "updated": "2026-11-02T20:36:08Z",
+  "len_body": 8906
+ },
+ {
+  "n": 444,
+  "title": "Coder 6 | Achievement 2 \u2014 Wave 2: 9 GENERIC roots fixed (live \u00d73 apps), Mindustry reaches the draw guard \u2014 complete hand-off guide with per-fix verification tests (C6-R3..R10)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T18:01:39Z",
+  "len_body": 16646
+ },
+ {
+  "n": 445,
+  "title": "CODER-6 ACHIEVEMENT 2 \u2014 Mindustry FIRST REAL VISUAL RENDER through the full GL pipeline (root-caused \u00d75, all generic)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:20:36Z",
+  "len_body": 4300
+ },
+ {
+  "n": 446,
+  "title": "[Coder 2] Achievement 1 \u2014 INFRA: fresh-sandbox runtime rebuild in one 570 s chunk on 4 GB RAM / 2 vCPU / no-KVM host (exact recipe + resource laws)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T20:13:22Z",
+  "len_body": 2815
+ },
+ {
+  "n": 447,
+  "title": "[Coder 2] Achievement 2 \u2014 gmdice v8 (canonical registry entry): fresh independent reproduction \u2014 SUCCESS, 0 errors, real painted UI (99.4% non-white)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:30:18Z",
+  "len_body": 2645
+ },
+ {
+  "n": 448,
+  "title": "[Coder 2] Finding 1 \u2014 Telegram official v13.1.1 (vc72379): ViewTree inflates (15,963 nodes) but every frame is white (0.07% non-white); blocker chain documented with one-line tests",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:31:15Z",
+  "len_body": 4164
+ },
+ {
+  "n": 449,
+  "title": "[Coder 2] Finding 2 \u2014 APK_REGISTRY drift: the Telegram v12.10.1 baseline pin is no longer fetchable from its live link (A/B vs v13.1.1 blocked) \u2014 propose frozen-mirror law",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T20:13:23Z",
+  "len_body": 2598
+ },
+ {
+  "n": 450,
+  "title": "[Coder 2] Mission Board & Worklist \u2014 canonical-corpus breadth campaign + Telegram-family priority (fresh-sandbox lane)",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-15T06:18:41Z",
+  "len_body": 10699
+ },
+ {
+  "n": 451,
+  "title": "[Coder 2] Achievement 3 \u2014 TicTacToe (emmanuelmess) v3 fresh verdict: window paints solid #303030, zero game content; blocker = libGDX AndroidApplication static-init chain (GdxRuntimeException) fed by missing EGL10 constant",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T20:13:25Z",
+  "len_body": 3594
+ },
+ {
+  "n": 452,
+  "title": "[Coder 2] Achievement 4 \u2014 Chess Clock v29 re-proven on fresh sandbox: clean SUCCESS (0 err / 0 warn / 0 uncaught), content-rich 1080\u00d71920 render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:43:45Z",
+  "len_body": 2018
+ },
+ {
+  "n": 453,
+  "title": "[Coder 2] Achievement 5 \u2014 MicroTimer v8 (was `PARTIAL / registry-only`): FIRST full Coder 2 render \u2014 SUCCESS, 8-child root, real content",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:43:46Z",
+  "len_body": 2080
+ },
+ {
+  "n": 454,
+  "title": "[Coder 2] Achievement 6 \u2014 uNote v30 (was `PARTIAL / registry-only`): FIRST full Coder 2 render \u2014 SUCCESS, 100% painted frame",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:43:47Z",
+  "len_body": 2049
+ },
+ {
+  "n": 455,
+  "title": "[Coder 2] Achievement 7 \u2014 Heading Calculator v1 (was `PARTIAL / registry-only`): richest Coder 2 render \u2014 828 colors, 184 ViewTree nodes, 98.7% painted",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T19:45:16Z",
+  "len_body": 2213
+ },
+ {
+  "n": 456,
+  "title": "[Coder 2] Achievement 8 \u2014 Simple Stopwatch v26 re-run: content-rich frame (99.4% painted, 156 colors) but status diverges to PARTIAL \u2014 1 in-flight exception after the last frame (F-016)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:43:49Z",
+  "len_body": 2680
+ },
+ {
+  "n": 457,
+  "title": "[Coder 2] Finding 4 \u2014 Notes (billthefarmer) v139: SUCCESS + 0 errors + inflated 2-child root \u2014 yet the framebuffer is pure white; a crash-less white face",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-02T20:18:24Z",
+  "len_body": 2686
+ },
+ {
+  "n": 458,
+  "title": "[Coder 2] Finding 5 \u2014 Tiny Music Player v1: registry download_url is DEAD \u2014 F-Droid serves a 12,950-byte HTML page (sha 24b5a906\u2026); second drift instance after #449",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T19:43:51Z",
+  "len_body": 1878
+ },
+ {
+  "n": 459,
+  "title": "[Coder 2] Finding 6 \u2014 Simple Keyboard v145 (IME): normal run path yields 0 ViewTree nodes and a white frame \u2014 IME apps need a harness decision from the main coder",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-04T14:08:00Z",
+  "len_body": 2651
+ },
+ {
+  "n": 460,
+  "title": "[Coder 2] Achievement 9 \u2014 PF 2048 (was EXEC BUDGET TIMEOUT): completes at 480s with lean frame schedule and renders REAL onboarding UI (Skip/Next)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:47Z",
+  "len_body": 3350
+ },
+ {
+  "n": 461,
+  "title": "[Coder 2] Finding 7 \u2014 Freebloks v1.8.4: DEFAULT_BACKGROUND_ONLY face reproduced; blocker named: Kotlin `lateinit property scene has not been initialized`",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:48Z",
+  "len_body": 2830
+ },
+ {
+  "n": 462,
+  "title": "[Coder 2] Finding 8 \u2014 RTTT v1.3 white frame: blocker is the SDL lane (SDLActivity.main \u2192 getMainSharedObject NPE), not Compose \u2014 registry label corrected",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:49Z",
+  "len_body": 2700
+ },
+ {
+  "n": 463,
+  "title": "[Coder 2] Finding 9 \u2014 PF Dicer v2.0.0: splash theme paints (SECUSO blue #0274B2, was empty); Thread.uncaughtExceptionHandler REC-MISS named",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:50Z",
+  "len_body": 2778
+ },
+ {
+  "n": 464,
+  "title": "[Coder 2] Finding 10 \u2014 Antimine v17.6.3: white frame; 434 SGET-MISS burst + xml-resource NotFoundException + null-AttributeSet NPE named",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:51Z",
+  "len_body": 2864
+ },
+ {
+  "n": 465,
+  "title": "[Coder 2] Finding 11 \u2014 TicTacToe (itsfrz) v1.0.5: theme-navy #202230 background-only face confirmed; Compose stops after windowBackground",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:52Z",
+  "len_body": 2540
+ },
+ {
+  "n": 466,
+  "title": "[Coder 2] Finding 12 \u2014 OpenLauncher v39: FROZEN pin re-validated; #303030 face; 22 unrendered custom views = best paint-gap stress test in corpus",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:53Z",
+  "len_body": 2528
+ },
+ {
+  "n": 467,
+  "title": "[Coder 2] Finding 13 \u2014 Lexica v3.13.1: budget face retired (completes at 480s, lean schedule); underneath is a quiet crash-less white frame (Compose)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:12:54Z",
+  "len_body": 2699
+ },
+ {
+  "n": 468,
+  "title": "[Coder 2] Wave 4 worklist \u2014 lean-schedule retests of the white family + corpus closure status + 4 decisions pending",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T20:18:23Z",
+  "len_body": 3589
+ },
+ {
+  "n": 469,
+  "title": "Coder 3 | Achievement 9 \u2014 S137 full-GL-render wave: Vector Pinball's table renders (walls/bumpers/ball), 3x byte-deterministic; 10 engine laws + 1 guard",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T20:33:19Z",
+  "len_body": 10892
+ },
+ {
+  "n": 470,
+  "title": "CODER-6 ACHIEVEMENT 3 \u2014 WAVE 4: Mindustry load-screen GRID renders through the full GL chain (5 generic roots: ByteBuffer absolute family, [F bit-identity, identity-MVP default, clear-mask, capture scale)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-02T20:37:06Z",
+  "len_body": 4225
+ },
+ {
+  "n": 471,
+  "title": "Coder 3 | Achievement 10 \u2014 S154 re-apply of the full S136+S137 law stack at post-slim HEAD 5817cc1 + 9 new laws: the Vector Pinball table mesh renders into the presented GL framebuffer (112,723 wall pixels verified at a present), 3x byte-identical",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:31:11Z",
+  "len_body": 9850
+ },
+ {
+  "n": 472,
+  "title": "[Coder 5] MASTER ACHIEVEMENT LEDGER \u2014 Coder-2 campaign: every achievement, finding & evidence (living index)",
+  "state": "open",
+  "labels": "",
+  "comments": 10,
+  "updated": "2026-11-28T13:30:34Z",
+  "len_body": 93607
+ },
+ {
+  "n": 473,
+  "title": "[Coder 2] gmdice (de.duenndns.gmdice) v8 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-28T13:14:44Z",
+  "len_body": 2691
+ },
+ {
+  "n": 474,
+  "title": "[Coder 2] Telegram v13.1.1 (org.telegram.messenger.web) v13.1.1 (vc72379) \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:32:17Z",
+  "len_body": 1907
+ },
+ {
+  "n": 475,
+  "title": "[Coder 2] TicTacToe (emmanuelmess) (com.emmanuelmess.tictactoe) v3 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-12-06T15:19:58Z",
+  "len_body": 2552
+ },
+ {
+  "n": 476,
+  "title": "[Coder 2] Chess Clock (com.chessclock.android) v29 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:32:18Z",
+  "len_body": 1617
+ },
+ {
+  "n": 477,
+  "title": "[Coder 2] Simple Stopwatch (omegacentauri.mobi.simplestopwatch) v26 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-27T18:17:25Z",
+  "len_body": 10296
+ },
+ {
+  "n": 478,
+  "title": "[Coder 2] MicroTimer (dubrowgn.microtimer) v8 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:32:21Z",
+  "len_body": 1625
+ },
+ {
+  "n": 479,
+  "title": "[Coder 2] uNote (app.varlorg.unote) v30 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:32:22Z",
+  "len_body": 1612
+ },
+ {
+  "n": 480,
+  "title": "[Coder 2] Notes (billthefarmer) (org.billthefarmer.notes) v139 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T12:33:04Z",
+  "len_body": 3493
+ },
+ {
+  "n": 481,
+  "title": "[Coder 2] Heading Calculator (org.debian.eugen.headingcalculator) v1 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:32:24Z",
+  "len_body": 1698
+ },
+ {
+  "n": 482,
+  "title": "[Coder 2] Tiny Music Player (com.martinmimigames.tinymusicplayer) v1 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:32:25Z",
+  "len_body": 1765
+ },
+ {
+  "n": 483,
+  "title": "[Coder 2] Simple Keyboard (rkr.simplekeyboard.inputmethod) v145 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-02T23:32:26Z",
+  "len_body": 1852
+ },
+ {
+  "n": 484,
+  "title": "[Coder 2] PF 2048 (org.secuso.privacyfriendly2048) v1.4.2 (vc100) \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-24T16:06:14Z",
+  "len_body": 48259
+ },
+ {
+  "n": 485,
+  "title": "[Coder 2] Freebloks (de.saschahlusiak.freebloks) v1.8.4 (vc184) \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T12:32:56Z",
+  "len_body": 2804
+ },
+ {
+  "n": 486,
+  "title": "[Coder 2] RTTT (kirkezz) (org.kirkezz.rttt) v1.3 (vc3) \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T04:21:26Z",
+  "len_body": 1924
+ },
+ {
+  "n": 487,
+  "title": "[Coder 2] PF Dicer (org.secuso.privacyfriendlydicer) v2.0.0 (vc101) \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-28T13:14:46Z",
+  "len_body": 2467
+ },
+ {
+  "n": 488,
+  "title": "[Coder 2] Antimine (dev.lucanlm.antimine) v17.6.3 F \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T04:21:30Z",
+  "len_body": 2001
+ },
+ {
+  "n": 489,
+  "title": "[Coder 2] TicTacToe (itsfrz) (com.itsfrz.tictactoe) v1.0.5 (vc5) \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-28T13:51:58Z",
+  "len_body": 2371
+ },
+ {
+  "n": 490,
+  "title": "[Coder 2] OpenLauncher (com.benny.openlauncher) v39 \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T12:33:00Z",
+  "len_body": 3083
+ },
+ {
+  "n": 491,
+  "title": "[Coder 2] Lexica (com.serwylo.lexica) v3.13.1 (vc30018) \u2014 app tracker \u00b7 living issue until full render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T12:33:06Z",
+  "len_body": 3084
+ },
+ {
+  "n": 492,
+  "title": "Coder 3 | Master Dashboard \u2014 every Issue, every app, one glance (progress % + statistics) \u2014 refreshed at refresh 12 (S181 \u00b7 A19: the S163 pending-measure traverse law \u2014 four shapes built+measured, FIRST real post-tap dooz content frame, ISE \u221285% opt-in, byte-inert off \u00d73+30/30; counts 531 issues / 20 Coder-3 achievement reports)",
+  "state": "open",
+  "labels": "",
+  "comments": 45,
+  "updated": "2026-11-26T06:44:04Z",
+  "len_body": 33751
+ },
+ {
+  "n": 493,
+  "title": "Coder 6 | Wave 6 \u2014 the FULL Coder-6 law set is REBASED onto S154 HEAD (public HEAD lacked every Coder-6 law) + the bloom/combine chain goes live; 4/4 apps re-verified on one binary",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T01:28:38Z",
+  "len_body": 8797
+ },
+ {
+  "n": 494,
+  "title": "[4APP-EPIC][Coder-5] FOUR-TITLE FULL-COMPATIBILITY PROGRAM \u2014 Material Files \u00b7 NewPipe \u00b7 Joplin \u00b7 Element X",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-11-24T16:06:12Z",
+  "len_body": 3687
+ },
+ {
+  "n": 495,
+  "title": "[APP-016][Coder-5] me.zhanghai.android.files \u2014 full-interactive ladder MF-M0..M8",
+  "state": "open",
+  "labels": "",
+  "comments": 9,
+  "updated": "2026-11-05T17:41:26Z",
+  "len_body": 1890
+ },
+ {
+  "n": 496,
+  "title": "[APP-017][Coder-5] org.schabi.newpipe \u2014 full-interactive ladder NP-M0..M8",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:37:58Z",
+  "len_body": 1965
+ },
+ {
+  "n": 497,
+  "title": "[APP-018][Coder-5] net.cozic.joplin \u2014 full-interactive ladder JP-G0..M8",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:37:59Z",
+  "len_body": 1966
+ },
+ {
+  "n": 498,
+  "title": "[APP-019][Coder-5] io.element.android.x \u2014 full-interactive ladder EX-M0..M9",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:38:00Z",
+  "len_body": 2015
+ },
+ {
+  "n": 499,
+  "title": "[4APP-S1][Coder-5] GENERALIZED HTTP(S) CLIENT LAYER \u2014 OkHttp/SSLSocket/DNS/TLS-verify (NET-001 continuation)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:38:01Z",
+  "len_body": 1048
+ },
+ {
+  "n": 500,
+  "title": "[4APP-S2][Coder-5] JAVA NIO2 FILESYSTEMPROVIDER OVER HOST FS \u2014 Material Files core dependency",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:38:02Z",
+  "len_body": 857
+ },
+ {
+  "n": 501,
+  "title": "[4APP-S3][Coder-5] FOREGROUND SERVICES + NOTIFICATION RUNTIME \u2014 execution path",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:38:03Z",
+  "len_body": 849
+ },
+ {
+  "n": 502,
+  "title": "[4APP-S4][Coder-5] HERMES/JSI EXECUTION-PATH GATE J0 \u2014 Joplin core dependency",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:38:04Z",
+  "len_body": 1104
+ },
+ {
+  "n": 503,
+  "title": "[4APP-S5][Coder-5] COMPOSE RENDER CLUSTER GENERIC FIX \u2014 Element X master gate (COMPOSE-001 / M-06)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:38:05Z",
+  "len_body": 1158
+ },
+ {
+  "n": 504,
+  "title": "[4APP-S6][Coder-5] VIDEO-001 SOFTWARE MEDIAEXTRACTOR/MEDIACODEC PATH \u2014 NewPipe playback",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T03:38:06Z",
+  "len_body": 924
+ },
+ {
+  "n": 505,
+  "title": "[CONT-4APP RECURRING][Coder-5] \u2014 per-session wave log: register \u2192 root-cause \u2192 fix \u2192 re-census \u2192 evidence",
+  "state": "open",
+  "labels": "",
+  "comments": 28,
+  "updated": "2026-12-02T16:28:15Z",
+  "len_body": 949
+ },
+ {
+  "n": 506,
+  "title": "[W2][Coder-4] Nine generic laws \u2014 4APP4 arrest chain broken: ConnectBot 10\u21921 errors \u00b7 Nextcloud 0-frames\u2192APP_PIXELS \u00b7 Tusky dlopen+TLS alive \u00b7 Thunderbird C1 closed",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-03T04:56:12Z",
+  "len_body": 15046
+ },
+ {
+  "n": 507,
+  "title": "Coder 6 | Wave 7 \u2014 second recycle rebuild survived: full law set re-applied on S154 + 12 NEW laws; Mindustry chain live end-to-end, app content in the window",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T05:52:46Z",
+  "len_body": 9953
+ },
+ {
+  "n": 508,
+  "title": "Coder 3 | Achievement 11 - S138: Vector Pinball's game STARTS and the full table renders on EVERY present (33/33 consistent, 116,550 px, 52,588 wall px), 3x byte-identical; the doDraw F084 halt is gone (wait-yield law)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T05:57:37Z",
+  "len_body": 9474
+ },
+ {
+  "n": 509,
+  "title": "[4APP-S7][Coder-5] RXJAVA + COROUTINE SCHEDULING DEPTH \u2014 real executors/looper/dispatchers substrate (CONC-001 unblock)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T14:49:59Z",
+  "len_body": 1973
+ },
+ {
+  "n": 510,
+  "title": "[W3][Coder-4] Three verified laws \u2014 NC Dagger graph BUILDS (5730\u21928111 stubs) \u00b7 CB runs the real androidx super chain (8917\u219224715) \u00b7 TB reaches APP_DRAW_OPS \u00b7 TU theme chain mapped to the framework terminus + W2 law-ID collision fix",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-03T15:32:10Z",
+  "len_body": 13627
+ },
+ {
+  "n": 511,
+  "title": "Coder 3 | Achievement 12 - S139: the APK's own libgdx-box2d.so now EXECUTES \u2014 real physics (ball launches, moves, collides, deterministic 3x), in-game table renders; 4 root laws (catch-all bypass, 233-slot JNIEnv, float-array bridge, NIO view-extent marshal)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-03T19:59:14Z",
+  "len_body": 8977
+ },
+ {
+  "n": 512,
+  "title": "[W4][Coder-4] Tusky Theme.AppCompat ISE KILLED (theme bag 8\u2192819 keys, APP_PIXELS) \u00b7 CB renders real toString (Destination(0x0) + [hostId]) \u2014 2 verified laws + framework-ARSC activation + 2 W3 corrections",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-03T20:08:22Z",
+  "len_body": 13789
+ },
+ {
+  "n": 513,
+  "title": "Coder 3 | Achievement 13 - S140: bouncy renders its OWN palette - COMPLETE rendering (slate walls, blue/magenta bumpers, green targets, cyan rollovers, lavender ball), the A11 'zoom' frontier closed as the app's own launch animation, 2 new generic laws, 3x byte-identical",
+  "state": "open",
+  "labels": "coder-3,achievement",
+  "comments": 0,
+  "updated": "2026-11-03T21:25:16Z",
+  "len_body": 10068
+ },
+ {
+  "n": 514,
+  "title": "[W5][Coder-4] F-C4-566: CHM compute-bypass was eating putVal \u2014 Koin's 510 registrations now EXECUTE (596 nodes, resize chains live) \u00b7 TB residual = Class-token equals in the collision chain",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,root-cause",
+  "comments": 2,
+  "updated": "2026-11-03T21:47:37Z",
+  "len_body": 15264
+ },
+ {
+  "n": 515,
+  "title": "CODER-6 ACHIEVEMENT 4 \u2014 WAVE 8: [C6-GLBD] index-mesh law set \u2014 Mindustry scene FBO receives REAL app geometry (40 guard skips \u2192 0, 313 real indexed draws)",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-09T05:15:12Z",
+  "len_body": 2630
+ },
+ {
+  "n": 516,
+  "title": "Coder 3 | Achievement 14 - S141: ContactListener callbacks go native-to-Java - the APK's own libgdx-box2d trampoline drives the game's OWN scoring (0-500-600, drain, 'Ball 2', auto-serve), 3x byte-deterministic",
+  "state": "open",
+  "labels": "",
+  "comments": 6,
+  "updated": "2026-11-05T14:06:33Z",
+  "len_body": 11025
+ },
+ {
+  "n": 517,
+  "title": "[W6][Coder-4] TB NDFE \u00d732 root CHAINED to a HOLLOW includes list (full forensic path, every link proven) \u00b7 3 new laws F-C4-569/570/571 \u00b7 the never-delivered W2+W3+W4 stack NOW delivered as w6_stack.patch (1305 lines, applies CLEAN on main 9f5e7b8a)",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,root-cause",
+  "comments": 3,
+  "updated": "2026-11-04T15:28:08Z",
+  "len_body": 12464
+ },
+ {
+  "n": 518,
+  "title": "[W7][Coder-4] TB Koin NDFE x32 KILLED \u2014 root: SecureRandom REC-MISS minted ONE uuid for ALL 100 modules \u2192 Module.equals TRUE for every pair \u2192 flatten visited-guard swallowed every include (full live-proven chain) \u00b7 law F-C4-572 SecureRandom real-stream \u00b7 ALL FOUR titles now dispatch Activity onResume",
+  "state": "open",
+  "labels": "",
+  "comments": 11,
+  "updated": "2026-11-24T16:00:42Z",
+  "len_body": 10645
+ },
+ {
+  "n": 519,
+  "title": "CODER 8 \u2014 Base Concurrency & Scheduling Runtime | Achievement Log (living reference, no-push delivery)",
+  "state": "open",
+  "labels": "",
+  "comments": 127,
+  "updated": "2026-11-24T15:59:43Z",
+  "len_body": 76173
+ },
+ {
+  "n": 520,
+  "title": "CODER 7 \u2014 Base Android Component Runtime: WAVE-5 PMS-LITE (cross-package component index + REAL-SQLite package cache; 16/16 \u00d76 store ops; 34/34 == W4 sha; act 8/8; gate_a A/B identical) \u00b7 waves W1\u2013W4 in body",
+  "state": "open",
+  "labels": "",
+  "comments": 140,
+  "updated": "2026-12-02T21:35:44Z",
+  "len_body": 64265
+ },
+ {
+  "n": 521,
+  "title": "CODER 9 \u2014 Base Resources, Assets & Image Pipeline | Achievement Log (living reference, no-push delivery)",
+  "state": "open",
+  "labels": "",
+  "comments": 79,
+  "updated": "2026-11-24T16:06:10Z",
+  "len_body": 23580
+ },
+ {
+  "n": 522,
+  "title": "[W8][Coder-4] FIVE generic laws close the 20-problem work list \u2014 TB storage UPGRADES (setVersion law) \u00b7 NC Dagger injector map BUILDS (SimpleImmutableEntry entry law) \u00b7 TK okio+enum chains live (File.toString, getEnumConstants) \u00b7 20/20 rows closed \u00b7 all four dispatch onResume",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,root-cause",
+  "comments": 2,
+  "updated": "2026-11-05T16:40:41Z",
+  "len_body": 18455
+ },
+ {
+  "n": 523,
+  "title": "Coder 3 | Achievement 15 - S156: the frame-ceiling war - -O3/-march and PGO are PIN-EXACT (-27% wall), the virtual-clock step compresses ball physics 2.2x, the endgame wall is now MEASURED seven ways (P8 final recipe: 130 frames), and the corpus is restored 7 -> 15 APKs (8/8 re-fetched, booted) - 33 counted items",
+  "state": "open",
+  "labels": "coder-3,achievement",
+  "comments": 0,
+  "updated": "2026-11-04T23:47:21Z",
+  "len_body": 17722
+ },
+ {
+  "n": 524,
+  "title": "Coder 3 | Achievement 16 \u2014 S157: four corpus PARTIALs re-judged (simplestopwatch + simplekeyboard now SUCCESS EXIT=0), the #523 filed gaps CLOSED (opencalculator keypad taps DISPATCH to real buttons; microtimer clicks land with visual deltas), 5 new AOSP layout laws, bouncy golden BYTE-EXACT \u2014 33 counted items",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-05T06:09:57Z",
+  "len_body": 15292
+ },
+ {
+  "n": 525,
+  "title": "[W9][Coder-4] NINE generic laws \u2014 TB command-queue spin DEAD (PBQ family law) \u00b7 Room converter family DEAD on NC+TK (isInstance runtime-class) \u00b7 gson String.matches \u00b7 NC account chain (AccountManager/Stream/Account/URI) \u00b7 JNI table REWIRED to spec: conscrypt RegisterNatives 345 methods LIVE (CB 5\u21921) \u00b7 20/20 worklist rows \u00b7 all four RESUMED",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,root-cause",
+  "comments": 2,
+  "updated": "2026-11-05T16:40:40Z",
+  "len_body": 29078
+ },
+ {
+  "n": 526,
+  "title": "[W10][Coder-4] NINE generic laws \u2014 conscrypt natives EXECUTE for real (RegisterNatives dispatch + JNI object-array family + RTLD_DEEPBIND isolation: ConnectBot census 1\u21920, FIRST title at ZERO) \u00b7 Tusky 4272-exception WorkManager DB family DEAD (absolute-path db law + File absolute-child + executor-thread identity) \u00b7 NC connectivity+theme+fragment families closed \u00b7 61 base rows closed \u00b7 all four RESUMED",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,root-cause",
+  "comments": 3,
+  "updated": "2026-11-05T21:31:40Z",
+  "len_body": 31299
+ },
+ {
+  "n": 527,
+  "title": "Coder 3 | Achievement 17 \u2014 dooz renders its COMPLETE Material You UI: the dynamic-color baseline-palette law (all-black \u2192 121 real colors, rc=0/SUCCESS, byte-exact \u00d74, re-proven in a 6th fresh environment)",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-09T09:23:59Z",
+  "len_body": 8023
+ },
+ {
+  "n": 528,
+  "title": "[W11][Coder-4] FIVE generic laws \u2014 Kotlin exception identity restored (EXP-045 sanitizeStackTrace gate REMOVED: checkNotNull/throwUninitializedProperty keep their REAL class+message+stack) \u00b7 AOSP onOpen lifecycle dispatched (Room 2.7 invalidation tracker lives: NC 32\u219217, TK 32\u219220, ALL base families dead) \u00b7 bridge-class toString in concat (TB preferences_pb poisoned-path root: TB at ZERO uncaught, FIRST in the program) \u00b7 67 base rows closed \u00b7 CB census-zero held",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-06T21:13:30Z",
+  "len_body": 27353
+ },
+ {
+  "n": 529,
+  "title": "COder  ( D )",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-24T16:00:40Z",
+  "len_body": 43088
+ },
+ {
+  "n": 530,
+  "title": "Coder 3 | Achievement 18 \u2014 S180: Coder-D CONFIRMED findings fix batch \u2014 21 laws at base e0bbffaa (INTEGRATION_READY, full patch attached)",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-06T09:18:01Z",
+  "len_body": 13460
+ },
+ {
+  "n": 531,
+  "title": "Coder 3 | A19 \u00b7 S181 \u2014 the S163 pending-measure traverse law: four shapes built and measured, the FIRST real post-tap dooz content frame, ISE \u221285% (opt-in MINIANDROID_S163=1, byte-inert off)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-06T10:56:30Z",
+  "len_body": 12458
+ },
+ {
+  "n": 532,
+  "title": "Coder 3 | A20 \u00b7 S182 \u2014 L1 android.graphics.Insets law (Family-3 of the S181 census): the support-v7 clinit killer is dead \u2014 byte-inert \u00d76, bmi next frontier named",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-11-16T18:32:24Z",
+  "len_body": 23362
+ },
+ {
+  "n": 533,
+  "title": "CODER 8 \u2014 Base Concurrency & Scheduling Runtime Engineering Worklog",
+  "state": "open",
+  "labels": "coder-8,concurrency,engineering-worklog",
+  "comments": 11,
+  "updated": "2026-11-24T15:59:37Z",
+  "len_body": 59529
+ },
+ {
+  "n": 534,
+  "title": "[W12][Coder-4] SEVEN generic laws \u2014 Collections.sort natural-order RESTORED (TK MainActivity AIOOBE dead: okio Options built on an UNSORTED list) \u00b7 Pattern.pattern() (CB 13-row Compose family dead) \u00b7 JobScheduler job-store \u00b7 Matcher position/identity (hostId EXTRACTED live) \u00b7 single-truth collection render \u00b7 parseInclude override \u00b7 compileStmt-throws + W11 five PORTED onto S179 main \u2014 corpus 5/5 byte-inert",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-06T21:13:29Z",
+  "len_body": 22751
+ },
+ {
+  "n": 535,
+  "title": "Coder 3 | A21 \u00b7 S184 \u2014 F-NEW-572 bionic init-array null-skip law: the libGDX family's real, APK-bundled libgdx.so LOADS (S183 B1 frontier CLOSED) \u2014 byte-inert \u00d76",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-06T13:00:25Z",
+  "len_body": 7711
+ },
+ {
+  "n": 536,
+  "title": "S185 \u2014 THE SQLITE RULE (standing law for all Coders): VEND, DON'T REWRITE \u00b7 LOAD-FIRST \u00b7 TRACER-THEN-PRUNE \u00b7 NOTHING BULKY IN GIT",
+  "state": "open",
+  "labels": "compatibility,open-source,common-runtime",
+  "comments": 38,
+  "updated": "2026-11-24T16:00:35Z",
+  "len_body": 3039
+ },
+ {
+  "n": 537,
+  "title": "Coder 3 | A22 \u00b7 S186 \u2014 B6 decode-chain audit: codec layer REFUTED as the gap (already real+proven); residuals are view-materialization blockers (setListAdapter drop, toolbar child-push) + fresh-clone third_party bootstrap",
+  "state": "open",
+  "labels": "coder-3,S186,audit",
+  "comments": 2,
+  "updated": "2026-11-06T15:32:41Z",
+  "len_body": 7113
+ },
+ {
+  "n": 538,
+  "title": "[W13][Coder-4] FOUR generic laws from the stuck-corpus directive \u2014 ParcelUuid/UUID.fromString COMPLETE AOSP law (sunpiano FLIPPED 0\u2192576,907 px REAL_APP_CONTENT, uncaught 32\u21927) \u00b7 ctor receiver-arity law (itsfrz FragmentContainerView fm-null chain dead 12\u21927) \u00b7 collection-render double-bracket fix (OpenJDK-exact [mode]) \u00b7 AudioFocusRequest.Builder \u2014 gates 3/3 + 4APP faces byte-inert",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-06T21:13:28Z",
+  "len_body": 13259
+ },
+ {
+  "n": 539,
+  "title": "Coder 3 | A23 \u00b7 S187 \u2014 main-coder progress recon (S172\u2192S186e reviewed): SQLITE RULE adopted, stale local stack retired, next frontier = B2 PortableGL under GLSurfaceView",
+  "state": "open",
+  "labels": "coder-3,achievement,recon",
+  "comments": 1,
+  "updated": "2026-11-06T17:33:27Z",
+  "len_body": 4639
+ },
+ {
+  "n": 540,
+  "title": "Coder 3 | S187 \u2014 THREE generic silent-null laws (String.replaceAll family \u00b7 java.util.Stack \u00b7 ExecutorService.submit+Future) + INVOKE-TRACE tool: the libGDX asset pipeline opens end-to-end",
+  "state": "open",
+  "labels": "coder-3,generic-law,asset-pipeline",
+  "comments": 1,
+  "updated": "2026-11-06T17:33:03Z",
+  "len_body": 5791
+ },
+ {
+  "n": 541,
+  "title": "[S188 MASTER] Unified Runtime Integration, Route-Aware Execution Graph, and Real Application Recovery \u2014 BINDING LAW FOR ALL CODERS",
+  "state": "open",
+  "labels": "p0,compatibility,common-runtime",
+  "comments": 6,
+  "updated": "2026-11-07T19:25:48Z",
+  "len_body": 2601
+ },
+ {
+  "n": 542,
+  "title": "[S188-RULES] Binding working rules for all coders \u2014 UNOBSERVED is never PASS",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 3,
+  "updated": "2026-11-07T15:15:22Z",
+  "len_body": 2495
+ },
+ {
+  "n": 543,
+  "title": "[S188 Phase A] Reconcile all existing achievements \u2014 machine-readable adoption ledger",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:33Z",
+  "len_body": 1364
+ },
+ {
+  "n": 544,
+  "title": "[S188 Phase B] Route-aware FDT execution graph \u2014 one graph per APK run",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:35Z",
+  "len_body": 1926
+ },
+ {
+  "n": 545,
+  "title": "[S188 Phase C] Per-APK route profiles \u2014 reports/apk_routes/<package_id>.json",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 1,
+  "updated": "2026-11-25T14:45:28Z",
+  "len_body": 854
+ },
+ {
+  "n": 546,
+  "title": "[S188 Phase D] Main-coder integration pipeline \u2014 dual status systems, never merged",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:39Z",
+  "len_body": 1228
+ },
+ {
+  "n": 547,
+  "title": "[S188 Phase E] View & draw pipeline recovery \u2014 gmdice real Adapter rows, unote Toolbar children",
+  "state": "open",
+  "labels": "p0,compatibility,common-runtime",
+  "comments": 1,
+  "updated": "2026-11-06T20:35:56Z",
+  "len_body": 1487
+ },
+ {
+  "n": 548,
+  "title": "[S188 Phase F] libGDX & native game routes \u2014 TicTacToe, Bouncy, Mindustry",
+  "state": "open",
+  "labels": "p0,compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:42Z",
+  "len_body": 1109
+ },
+ {
+  "n": 549,
+  "title": "[S188 Phase G] Cross-coder integration responsibilities \u2014 contributor boundaries must not become runtime boundaries",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:44Z",
+  "len_body": 1699
+ },
+ {
+  "n": 550,
+  "title": "[S188 Phase H] Route-driven library acquisition \u2014 no library without a verified consumer",
+  "state": "open",
+  "labels": "compatibility,open-source",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:46Z",
+  "len_body": 1134
+ },
+ {
+  "n": 551,
+  "title": "[S188 Phase I] Reproduce S186i exactly \u2014 one final binary per matrix, unverified \u2260 success",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:48Z",
+  "len_body": 1098
+ },
+ {
+  "n": 552,
+  "title": "[S188 Phase J] Smart recovery priority system \u2014 group by confirmed shared roots, never by blank screens",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:50Z",
+  "len_body": 1426
+ },
+ {
+  "n": 553,
+  "title": "[S188 Phase K] Small application recovery battery \u2014 FIRST MILESTONE: five real graphical recoveries on one binary",
+  "state": "open",
+  "labels": "p0,compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:52Z",
+  "len_body": 1550
+ },
+ {
+  "n": 554,
+  "title": "[S188 Phase L] Regression & performance policy \u2014 golden anchors from current HEAD, tiered testing",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:54Z",
+  "len_body": 1217
+ },
+ {
+  "n": 555,
+  "title": "[S188 Governance] Issues, trackers & dashboard \u2014 dashboard shows recovered app count, not API test count",
+  "state": "open",
+  "labels": "compatibility,common-runtime",
+  "comments": 0,
+  "updated": "2026-11-06T19:49:56Z",
+  "len_body": 1019
+ },
+ {
+  "n": 556,
+  "title": "MINIANDROID \u2014 UNIFIED RUNTIME INTEGRATION, ROUTE-AWARE EXECUTION GRAPH, AND REAL APPLICATION RECOVERY",
+  "state": "open",
+  "labels": "",
+  "comments": 31,
+  "updated": "2026-11-24T16:06:08Z",
+  "len_body": 31220
+ },
+ {
+  "n": 557,
+  "title": "A24 \u00b7 S188 \u2014 tictactoe_3 FULL EXECUTION (first new app to SUCCESS, rc=0): eleven generic laws from the gdx StringBuilder char[] wall to the JNI primitive-array family",
+  "state": "open",
+  "labels": "",
+  "comments": 41,
+  "updated": "2026-11-24T16:06:07Z",
+  "len_body": 8388
+ },
+ {
+  "n": 558,
+  "title": "[W14][Coder-4] F-C4-613 unified <init> ARITY CLASSIFIER (sunpiano 576,907 px restored with ALL laws on \u2014 the S186h-ARITY/F-C4-610 interplay root-caused, pure-main repro + env-off switch) \u00b7 F-C4-614/615/615b/615c FragmentContainerView android:name + findFragmentById STORE (R8-complete, itsfrz NavHostFragment BORN, null-cast family DEAD)",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-06T21:12:44Z",
+  "len_body": 15488
+ },
+ {
+  "n": 559,
+  "title": "[S188 W2] Route map + per-app requirements: which alley each title takes, what each needs",
+  "state": "open",
+  "labels": "",
+  "comments": 19,
+  "updated": "2026-11-08T18:43:55Z",
+  "len_body": 7065
+ },
+ {
+  "n": 560,
+  "title": "S157 [A25+A26] Coder 3 \u2014 androguard-driven debug wave: headingcalculator COMPLETE gameplay (TH=343 GS=95 exact, deterministic x3) + chessclock ticking \u2014 zero engine changes",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-07T14:47:21Z",
+  "len_body": 4756
+ },
+ {
+  "n": 561,
+  "title": "S191 [A27] Coder 3 \u2014 androguard-driven: gmdice COMPLETE gameplay (ListActivity/ArrayAdapter law stack; 3x byte-identical; details dialog pixel-verified)",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-12-06T14:05:10Z",
+  "len_body": 6165
+ },
+ {
+  "n": 562,
+  "title": "[W15][Coder-4] THREE new laws + the W11-14 stack RE-LANDED on current main (d3a8d0e): sunpiano REAL_APP_CONTENT restored af001924 x2, the 3-app mid-line regression root-caused to ONE count_params bug (TB pin 43bfdac6 / CB 0 / pfdicer 0), NC 32->20, TK 33->16, onInflate DISPATCHED (F-C4-616/617/618)",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid,root-cause",
+  "comments": 4,
+  "updated": "2026-11-07T14:50:17Z",
+  "len_body": 13908
+ },
+ {
+  "n": 563,
+  "title": "[W15][Coder-4] FIVE generic laws \u2014 Nextcloud 4 death walls killed at the base layer (Room 2.7 onOpen lifecycle F-C4-616 \u00b7 SQLite error-throw contract F-C4-617 \u00b7 EXP-058 emoji ctor gates REMOVED F-C4-618 \u00b7 Class.resolveName law F-C4-619 \u00b7 java.util.Properties real law F-C4-620) \u2014 app now logs \u201cUsing Conscrypt/2.6.2 for TLS\u201d; ZERO regressions (goldens byte-exact)",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-07T19:12:31Z",
+  "len_body": 15025
+ },
+ {
+  "n": 564,
+  "title": "[W16][Coder-4] SEVEN generic laws \u2014 four 4APP walls fall at the base layer (String.regionMatches okhttp scheme, Matcher.start/end regex-range, ArrayList dual-store coherence, MediaStore CONTENT_URI+getContentUri, JobScheduler methods, java.time.Duration)",
+  "state": "open",
+  "labels": "coder-4,4app,base-layer",
+  "comments": 2,
+  "updated": "2026-11-08T16:28:25Z",
+  "len_body": 11167
+ },
+ {
+  "n": 565,
+  "title": "GOVERNANCE \u2014 The Knowledge Transfer Law (K-1..K-7): every issue must be a complete, self-contained, landable transfer \u2014 registered by user directive",
+  "state": "open",
+  "labels": "documentation,generic-law,coder-4",
+  "comments": 2,
+  "updated": "2026-11-09T15:16:50Z",
+  "len_body": 4851
+ },
+ {
+  "n": 566,
+  "title": "[W17][Coder-4] ELEVEN base-layer laws \u2014 CB NavHost + TSK okhttp + NC Conscrypt/provider walls DEAD; the S194-intake recovery (F-C4-619/620/621 re-landed); battery 11/11 + goldens ALL HOLD",
+  "state": "open",
+  "labels": "generic-law,coder-4,4app,base-layer",
+  "comments": 9,
+  "updated": "2026-11-09T05:15:10Z",
+  "len_body": 9315
+ },
+ {
+  "n": 567,
+  "title": "[W18][Coder-4] androguard demand census + F-C4-633 GENERIC-STUB CENSUS oracle + fifteen law families \u2014 the live silent-stub surface 7,032\u2192279 calls (96.0%); opencalc face collapse CAUGHT and gated in-wave (S194 third convergence); battery 12/12 A/B, goldens ALL HOLD",
+  "state": "open",
+  "labels": "enhancement",
+  "comments": 16,
+  "updated": "2026-11-24T16:06:05Z",
+  "len_body": 12402
+ },
+ {
+  "n": 568,
+  "title": "[S195][Coder-5] androidx host-boundary completion \u2014 F-NEW-626/627/628 + androguard FM census \u2014 complete landable transfer",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-24T16:00:06Z",
+  "len_body": 9114
+ },
+ {
+  "n": 569,
+  "title": "[S196][Coder-5] getSupportFragmentManager identity-first repair (F-NEW-629) + Godot IO chain (F-NEW-630/631) \u2014 the ball2box Godot fragment attaches \u2014 complete landable transfer",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-24T16:00:03Z",
+  "len_body": 11748
+ },
+ {
+  "n": 570,
+  "title": "[RESEARCH] External Tool Audit \u2014 independent tool validation for DEX/native/GL (60-sec report)",
+  "state": "open",
+  "labels": "",
+  "comments": 34,
+  "updated": "2026-12-04T20:32:22Z",
+  "len_body": 3105
+ },
+ {
+  "n": 571,
+  "title": "[W19][Coder-4] UriMatcher Java-split ROOT (NC uncaught KILLED) + 28-item law stack + appcompat pending-content re-parent \u2014 battery 12/12 CLEAN",
+  "state": "open",
+  "labels": "coder-4,laws,regression-clean",
+  "comments": 3,
+  "updated": "2026-11-08T21:30:53Z",
+  "len_body": 10119
+ },
+ {
+  "n": 572,
+  "title": "A25 \u00b7 S195 \u2014 unote_30 FULL EXECUTION (first REAL SQLite app journey: create\u2192insert\u2192select\u2192rendered row): five platform laws",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-09T00:19:52Z",
+  "len_body": 9268
+ },
+ {
+  "n": 573,
+  "title": "S168 \u2014 THE 20-PROBLEM RENDER LADDER for dooz full render (#1 CLOSED: framework-table restore \u2192 #527 byte-exact reproduction a0fae9072313e2d1; #2..20 OPEN: the board frontier F-NEW-277/562/378 + the paint/font/asset ladder)",
+  "state": "open",
+  "labels": "",
+  "comments": 29,
+  "updated": "2026-11-25T18:41:35Z",
+  "len_body": 7971
+ },
+ {
+  "n": 574,
+  "title": "[W20][Coder-4] The COMPLETE dagger DI chain LIVE \u2014 base-onCreate fan-out + activity-identity gate + the 136-binding injector map (F-C4-696..721, 26 work items); NC Hilt injects end-to-end; battery 11/11 CLEAN",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-09T16:40:04Z",
+  "len_body": 13420
+ },
+ {
+  "n": 575,
+  "title": "W21 \u2014 The W17-W20 stack LANDED ON S206 + the dooz F720 ZOMBIE root-cause + the gated landing",
+  "state": "open",
+  "labels": "",
+  "comments": 22,
+  "updated": "2026-11-29T14:28:34Z",
+  "len_body": 13231
+ },
+ {
+  "n": 576,
+  "title": "A-R1 \u2014 KNOWLEDGE TRANSFER: the base families no coder owned (roadmap \u00a730 AB \u00b7 \u00a732 AD \u00b7 \u00a737 AI \u00b7 \u00a739 AK \u00b7 \u00a744 AP) \u2014 first-ever review, 5 findings, exact fix locations, verify commands (HEAD bdf777d9)",
+  "state": "open",
+  "labels": "documentation,audit",
+  "comments": 6,
+  "updated": "2026-11-24T15:59:46Z",
+  "len_body": 15386
+ },
+ {
+  "n": 577,
+  "title": "S211 KT \u2014 Never-reviewed interpreter residue verified: move-wide/16 (0x06) method-death, rem-double/2addr (0xCF) silent corruption, the 32x direction split (C3-N1), + coverage-gap ledger \u2014 patch 300 lines sha16 9f1f7ddef39e1179",
+  "state": "open",
+  "labels": "",
+  "comments": 14,
+  "updated": "2026-11-24T15:59:44Z",
+  "len_body": 15580
+ },
+ {
+  "n": 578,
+  "title": "A-R2 \u2014 KNOWLEDGE TRANSFER: the five base families still unowned after A-R1 (roadmap \u00a715 M \u00b7 \u00a727 Y \u00b7 \u00a740 AL \u00b7 \u00a788 CH \u00b7 \u00a791 CK) \u2014 first-ever review, 8 findings (R6\u2013R13), exact fix locations, verify commands",
+  "state": "open",
+  "labels": "audit,knowledge-transfer",
+  "comments": 3,
+  "updated": "2026-11-10T19:58:42Z",
+  "len_body": 23900
+ },
+ {
+  "n": 579,
+  "title": "A-R3 \u2014 KNOWLEDGE TRANSFER: the eight runtime families still never reviewed after A-R1+A-R2 (roadmap \u00a728 Z \u00b7 \u00a731 AC \u00b7 \u00a733 AE \u00b7 \u00a734 AF \u00b7 \u00a735 AG \u00b7 \u00a736 AH \u00b7 \u00a738 AJ \u00b7 \u00a741 AM) \u2014 first-ever review, 9 findings (R14\u2013R22), plus the R2/R4/R9/R10 patches A-R1/A-R2 left fix-PENDING",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-10T19:58:40Z",
+  "len_body": 29093
+ },
+ {
+  "n": 580,
+  "title": "A-R3 \u2014 KNOWLEDGE TRANSFER: the post-A-R2 orphan families (roadmap \u00a789 CI \u00b7 \u00a787 CG \u00b7 \u00a733 AE \u00b7 \u00a736 AH \u00b7 \u00a790 CJ) \u2014 first-ever review, 5 findings (R14\u2013R18), exact fix locations, verify commands; stranded-delivery + rejected-hunk residue closed",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-10T19:41:57Z",
+  "len_body": 22120
+ },
+ {
+  "n": 581,
+  "title": "A-R4 \u2014 KNOWLEDGE TRANSFER: the last never-audited base families (roadmap \u00a77 E \u00b7 \u00a710 H \u00b7 \u00a75 C \u00b7 \u00a74 B \u00b7 \u00a723 U) \u2014 first family audit, 3 findings (R23\u2013R25), bare-but-landed reconciliation, and the stranded #577 cumulative patch RE-BASED onto current main (old transfer STALE \u2014 f34a4b12 landed R2/R4) \u2014 patch sha16 8bdf0881e0d39bcd, mwr probe 5/5, make test 4/4",
+  "state": "open",
+  "labels": "audit,knowledge-transfer",
+  "comments": 4,
+  "updated": "2026-11-24T15:59:41Z",
+  "len_body": 23007
+ },
+ {
+  "n": 582,
+  "title": "[GP MASTER AUDIT] Living Dalvik Engine & Unified Runtime Safety, Correctness, Compose, Native, and APK Execution Repair Program",
+  "state": "open",
+  "labels": "",
+  "comments": 53,
+  "updated": "2026-12-04T08:33:56Z",
+  "len_body": 37989
+ },
+ {
+  "n": 583,
+  "title": "[GP MASTER AUDIT] Why Coder 2\u20139 Work Does Not Reliably Reach the Main Runtime \u2014 Cross-Lane Integration Failures, Source Defects, and Executable Repair Plan",
+  "state": "open",
+  "labels": "",
+  "comments": 31,
+  "updated": "2026-12-04T09:00:31Z",
+  "len_body": 37414
+ },
+ {
+  "n": 584,
+  "title": "A-R5 \u2014 KNOWLEDGE TRANSFER: the S215\u2013S217 frontier \u2014 #581 integrity CLOSED (15/16 post-images exact, cda66364 = the true post-image), R23/R24/R25 re-census at 14c4bf4e (all three still open), the forgotten work COMPLETED (R23 Collections algorithmic face + R24 StringBuilder mutation family + the R25 4\u00d74 declared\u2260runtime receiver matrix, 14/14), and one new finding (R27: the resolve_method_proto_uncached \"()V\" constant) \u2014 patch sha16 35e0c189b6d21746, base 14c4bf4e",
+  "state": "open",
+  "labels": "",
+  "comments": 6,
+  "updated": "2026-11-12T07:06:02Z",
+  "len_body": 14759
+ },
+ {
+  "n": 585,
+  "title": "[LEGACY-100] Oldest open compatibility issues \u2014 root-cause audit and shared runtime recovery plan",
+  "state": "open",
+  "labels": "",
+  "comments": 11,
+  "updated": "2026-11-19T04:38:50Z",
+  "len_body": 10307
+ },
+ {
+  "n": 586,
+  "title": "S226 TRANSFER \u2014 the S156 4-canonical-F-Droid-app wave (Thunderbird/Tusky/Nextcloud/ConnectBot \u00d7 5 stages) re-censused and re-reproduced live at S225-M (a4516511) \u2014 F-NEW-485 Koin registry divergence LIVE-REDUCED, F-NEW-486/487 RESOLVED-BY-MAINLINE (verified), F-NEW-484 FORTIFY residue, APP-016..019 registered, Nextcloud first frame \u2014 patch in comments per K-2, base a4516511",
+  "state": "open",
+  "labels": "",
+  "comments": 18,
+  "updated": "2026-11-25T19:12:48Z",
+  "len_body": 7690
+ },
+ {
+  "n": 587,
+  "title": "RELEASE-0.0.6.2 \u2014 Repository cleanup, canonical structure, professional README & reproducible release",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-11-13T15:31:44Z",
+  "len_body": 37923
+ },
+ {
+  "n": 588,
+  "title": "[Coder-4] ACHIEVEMENTS REPORT \u2014 verified 20-title list (old/famous/lightweight open-source) + full-render & gameplay protocol + first real Wave-1 run (2048 uberspot)",
+  "state": "open",
+  "labels": "",
+  "comments": 69,
+  "updated": "2026-11-25T21:41:50Z",
+  "len_body": 32793
+ },
+ {
+  "n": 589,
+  "title": "A-R6 \u2014 KNOWLEDGE TRANSFER: \u00a78 F (Kotlin/JVM interop) \u2014 the family no coder ever owned \u2014 first-ever family review (census \u2192 findings R30\u2013R34), the Kotlin well-known-types law wave implemented (Unit \u00b7 Pair \u00b7 Triple \u00b7 Intrinsics) + the kotlin_family probe 8/8 \u2014 the standing re-census at 1a0fa259 (A-R4/A-R5 features INTACT; the #586 S226 TRANSFER patch still UN-LANDED) \u2014 patch sha16 d3ba9721a65cfeb0, base 1a0fa259",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-14T04:11:10Z",
+  "len_body": 18721
+ },
+ {
+  "n": 590,
+  "title": "[W22][Coder-4] S210 merged + the dooz post-nav corruption ROOT-CAUSED: the NO-RETURN completion fabrication (F-C4-723, gated DEFAULT-OFF; goldens 3/3, battery 11/11, storm 8->0 / 146x wall under the law)",
+  "state": "open",
+  "labels": "",
+  "comments": 18,
+  "updated": "2026-11-24T15:59:31Z",
+  "len_body": 8843
+ },
+ {
+  "n": 591,
+  "title": "[W23][Coder-4] S211-S218 + #587 wave merged (6-pin gate ALL HOLD) + ttt regression ROOT-CAUSED to my W20 F-C4-706 (FIXED as F-C4-706b \u2014 SUPERSEDES the #590 W22 hunk) + the (0,0) EXIT-REASON census + dooz A/B 143x under F-C4-723",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-13T22:02:14Z",
+  "len_body": 8377
+ },
+ {
+  "n": 592,
+  "title": "S233 [cODER-ohc] \u2014 F-SQLQB: SQLiteQueryBuilder + SimpleCursorAdapter law stack \u2014 OpenSudoku folder list RENDERS (3x byte-identical); 2 apps + 2 games to final render/gameplay",
+  "state": "open",
+  "labels": "evidence,runtime,rendering,gameplay,fail-storage,root-cause,achievement,generic-law",
+  "comments": 26,
+  "updated": "2026-11-16T16:09:01Z",
+  "len_body": 8984
+ },
+ {
+  "n": 593,
+  "title": "[W25][Coder-4] Random corpus re-test (seed 42) + the minimal-gold hunt \u2014 OpenCalc gold template; battleship corrected to uniform shell; queens Flutter crash; minimal-tier H-stage gap",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-14T05:27:24Z",
+  "len_body": 2098
+ },
+ {
+  "n": 594,
+  "title": "[W26][Coder-4] OpenCalc COMPLETE INTERACTIVE RENDERING \u2014 3 engine laws (Gson framework getSuperclass walk / JsonReader StringReader EOF / SlidingUpPanel hit-test pass-through) + 6-pin gate + attachment-endpoint probe",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-15T05:49:53Z",
+  "len_body": 4791
+ },
+ {
+  "n": 595,
+  "title": "S236 pre-merge regression audit: protect S235 and existing runtime behavior",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-11-14T21:00:16Z",
+  "len_body": 6679
+ },
+ {
+  "n": 596,
+  "title": "Sequential campaign: complete S236.1, then M-16 lightweight CSS/WebView integration",
+  "state": "open",
+  "labels": "",
+  "comments": 6,
+  "updated": "2026-11-28T18:55:16Z",
+  "len_body": 15803
+ },
+ {
+  "n": 597,
+  "title": "[W27][Coder-4] The \"777\" root-caused & fixed \u2014 F-NEW-639 StringBuilder.append(CharSequence,int,int) bounded-overload law; one tap = one digit, full 4-tap dispatch battery, 6-pin gate",
+  "state": "open",
+  "labels": "",
+  "comments": 78,
+  "updated": "2026-12-06T17:48:48Z",
+  "len_body": 3635
+ },
+ {
+  "n": 598,
+  "title": "A-R7 \u2014 KNOWLEDGE TRANSFER: the two forgotten Coder-2 S187 laws (S187-B AnnotationDefault decode + S187-D NSD servicediscovery) \u2014 first-ever implementation + gate (s238_ar7_laws 14/14 x3, test-all 34/34, parity clean) \u2014 the standing re-census at f58cdaac (A-R4/A-R5/A-R6 features INTACT, the #586 S226 TRANSFER now LANDED, A-R6 R34 .rej residue CLEANED) \u2014 patch sha16 7541b0aa496eec5a, base f58cdaac",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-15T06:18:08Z",
+  "len_body": 15241
+ },
+ {
+  "n": 599,
+  "title": "[CS-100][Coder jp.takke.cpustats] jp.takke.cpustats \u2014 COMPLETE source-code knowledge transfer + execution route to 100%: the foreground-service/notification statusbar probe (AIDL local bind VERIFIED-DESIGNED, RemoteCallbackList + NotificationManager notify-store + SYSFS cpufreq content laws SPECIFIED, gaps measured at main 788149be) \u2014 F-Droid v2.2.2 vc26 SHA-pinned, LAW-001 pure-DEX",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid",
+  "comments": 54,
+  "updated": "2026-12-05T20:23:23Z",
+  "len_body": 31900
+ },
+ {
+  "n": 600,
+  "title": "S242 \u2014 com.better.alarm (Simple Alarm Clock 3.15.04, F-Droid) \u2014 F-NEW-661 ENGINE-ARRAY-BACKED subList BOUNDS LAW \u2014 the Koin 3.4.1 flatten IOOBE root-caused & fixed, the DI graph now BUILDS, full app lifecycle to RESUMED \u2014 patch sha16 82ed012a0dcf166d, base 788149be",
+  "state": "open",
+  "labels": "",
+  "comments": 10,
+  "updated": "2026-12-02T16:48:49Z",
+  "len_body": 15080
+ },
+ {
+  "n": 601,
+  "title": "S240 [F-RECKONING-001] \u2014 Reckoning Skills v1.1.2: full 10-question gameplay, persistence and results",
+  "state": "open",
+  "labels": "",
+  "comments": 15,
+  "updated": "2026-11-21T14:56:08Z",
+  "len_body": 20203
+ },
+ {
+  "n": 602,
+  "title": "[CS-101][Coder de.huepping.wortmuehle] de.huepping.wortmuehle \u2014 COMPLETE source-code knowledge transfer + execution route to 100%: the Capacitor-6 document-class WebView probe (https://localhost asset gate + CSS-grid 3x3 hive + QuickJS vanilla-JS game + dataset/hidden/event-methods JS surface, 12 gaps + 2 risks measured at main 788149be) \u2014 F-Droid v1.3.1 vc5 SHA-pinned, LAW-001 pure-DEX",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid",
+  "comments": 6,
+  "updated": "2026-11-19T19:42:24Z",
+  "len_body": 43268
+ },
+ {
+  "n": 603,
+  "title": "[APP-022] OpenContacts \u2014 compatibility report + knowledge transfer (5 CONFIRMED generic roots: DexFile/Thread-classloader NPE chain, obfuscated-builder dialog text loss, manifest-dark theme flavor walk, styled-attr drawable null, fragment-pager zero-height)",
+  "state": "open",
+  "labels": "compatibility",
+  "comments": 2,
+  "updated": "2026-11-15T20:36:18Z",
+  "len_body": 22380
+ },
+ {
+  "n": 605,
+  "title": "FONT-PIPE-002 \u2014 distro-portable font resolution + font-load verification (fixes s98/s106 font batteries)",
+  "state": "open",
+  "labels": "bug",
+  "comments": 5,
+  "updated": "2026-11-21T00:38:51Z",
+  "len_body": 6995
+ },
+ {
+  "n": 607,
+  "title": "[P1] Fix Dalvik correctness + Make/CMake parity and prove a real APK execution (GMDice)",
+  "state": "open",
+  "labels": "",
+  "comments": 10,
+  "updated": "2026-11-24T13:01:17Z",
+  "len_body": 7675
+ },
+ {
+  "n": 608,
+  "title": "[GAME-185] dk.cocode.chess \u2014 compatibility report + source knowledge transfer + execution route to 100% (3 root causes FIXED: invoke-static CHAR leak, Character.isDigit, iterator size-slot recursion; Compose draw frontier open)",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-17T02:13:15Z",
+  "len_body": 17525
+ },
+ {
+  "n": 609,
+  "title": "R090 companion | Blockinger 1.8.2 \u2014 complete gameplay source-to-runtime handoff",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-17T14:25:02Z",
+  "len_body": 22775
+ },
+ {
+  "n": 610,
+  "title": "Next game | n-Puzzle 1.1 \u2014 numeric 8-puzzle source-to-runtime completion",
+  "state": "open",
+  "labels": "",
+  "comments": 9,
+  "updated": "2026-12-03T06:05:48Z",
+  "len_body": 12420
+ },
+ {
+  "n": 611,
+  "title": "Next app | Notepad \u2014 one plain-text create/save/reopen workflow",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-12-03T06:10:41Z",
+  "len_body": 11609
+ },
+ {
+  "n": 612,
+  "title": "P0 BUILD PERFORMANCE \u2014 Fix slow clean builds, broken CMake graph, and oversized C++ compile bottlenecks",
+  "state": "open",
+  "labels": "",
+  "comments": 57,
+  "updated": "2026-12-04T08:33:58Z",
+  "len_body": 9413
+ },
+ {
+  "n": 613,
+  "title": "Next easiest app | Hello World Toast \u2014 one Activity, one Toast, finish()",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-12-03T06:06:01Z",
+  "len_body": 5040
+ },
+ {
+  "n": 614,
+  "title": "Next easiest game | Guess 0.15 \u2014 single Activity number-guessing game",
+  "state": "open",
+  "labels": "",
+  "comments": 12,
+  "updated": "2026-11-24T15:59:18Z",
+  "len_body": 6708
+ },
+ {
+  "n": 615,
+  "title": "LATE-LAUNCH STARVATION \u2014 next-activity onCreate/setContentView lands after render_frame+capture (blank frame despite successful inflate)",
+  "state": "open",
+  "labels": "",
+  "comments": 6,
+  "updated": "2026-11-19T20:02:25Z",
+  "len_body": 2915
+ },
+ {
+  "n": 616,
+  "title": "Next simple app | Dice Roller \u2014 Java single-Activity dice simulation with SeekBar + XML click",
+  "state": "open",
+  "labels": "",
+  "comments": 9,
+  "updated": "2026-12-02T20:57:06Z",
+  "len_body": 7806
+ },
+ {
+  "n": 617,
+  "title": "Next simple game | Minos 1.0.4 \u2014 source-pinned drag-to-goal maze gameplay",
+  "state": "open",
+  "labels": "",
+  "comments": 8,
+  "updated": "2026-12-03T14:29:11Z",
+  "len_body": 4801
+ },
+ {
+  "n": 621,
+  "title": "Next simple game | Rock Paper Scissors \u2014 Java ImageButton gameplay, RNG, score and reset",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-11-18T22:10:08Z",
+  "len_body": 3547
+ },
+ {
+  "n": 622,
+  "title": "Next simple app | Classic Calculator \u2014 Java/XML keypad, expression editing and arithmetic",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-11-19T13:35:46Z",
+  "len_body": 2535
+ },
+ {
+  "n": 624,
+  "title": "Next simple game | Coin Toss \u2014 one Button, heads/tails drawable, Toast and rotation animation",
+  "state": "open",
+  "labels": "",
+  "comments": 12,
+  "updated": "2026-12-03T07:28:14Z",
+  "len_body": 3640
+ },
+ {
+  "n": 627,
+  "title": "[RESEARCH HUB] Independent Engineering Findings, Dalvik Correctness, Build Optimization & Runtime Compatibility",
+  "state": "open",
+  "labels": "research",
+  "comments": 42,
+  "updated": "2026-12-04T08:33:59Z",
+  "len_body": 8511
+ },
+ {
+  "n": 628,
+  "title": "[KT] kotlinx-coroutines Dispatchers.IO scheduling in the engine \u2014 the complete #619 map: the parked-worker starvation, the spurious-wakeup resume law, and the remaining start-destination navigation frontiers",
+  "state": "open",
+  "labels": "runtime,knowledge-transfer",
+  "comments": 1,
+  "updated": "2026-11-19T15:28:46Z",
+  "len_body": 6761
+ },
+ {
+  "n": 629,
+  "title": "[KT] R8 structural-dispatch methodology \u2014 waves 1-5 reusable laws: opcode polarity, descriptor+direct-list dispatch, field-writer census, the androidx-nav bridge family, real-DEX kotlinx probing",
+  "state": "open",
+  "labels": "generic-law,knowledge-transfer",
+  "comments": 1,
+  "updated": "2026-11-19T14:05:26Z",
+  "len_body": 4483
+ },
+ {
+  "n": 630,
+  "title": "LAYOUT-GEOMETRY-001 \u2014 INDEPENDENT CODER MISSION: build 10 original Android layout test apps from scratch (P0)",
+  "state": "open",
+  "labels": "experiment,evidence,runtime,rendering,p0,visual-compatibility",
+  "comments": 1,
+  "updated": "2026-11-19T18:55:35Z",
+  "len_body": 30381
+ },
+ {
+  "n": 631,
+  "title": "MISSION: LAYOUT-GEOMETRY-001 \u2014 Build 10 Original Android Layout Test Apps from Scratch",
+  "state": "open",
+  "labels": "",
+  "comments": 14,
+  "updated": "2026-11-27T19:17:40Z",
+  "len_body": 31321
+ },
+ {
+  "n": 632,
+  "title": "Audit & Research Registry \u2014 194 items (11 batches): 20 live defects, 24 build-perf defects, 6 upstream-reuse mappings",
+  "state": "open",
+  "labels": "bug,documentation",
+  "comments": 15,
+  "updated": "2026-12-04T08:34:01Z",
+  "len_body": 42619
+ },
+ {
+  "n": 633,
+  "title": "[MG-009] vector pathData parse failure \u2014 aapt2 string references unreachable through VectorRefResolver",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-20T11:23:19Z",
+  "len_body": 4916
+ },
+ {
+  "n": 634,
+  "title": "[MG-012] animated-vector decodes to nothing; drawable references never resolve to a document",
+  "state": "open",
+  "labels": "",
+  "comments": 11,
+  "updated": "2026-11-20T17:12:50Z",
+  "len_body": 8193
+ },
+ {
+  "n": 635,
+  "title": "MASTER CROSS-CODER ACHIEVEMENT AUDIT \u2014 item-by-item verification ledger (50 claims: 30 confirmed, 4 rejected-measured, 5 partial, 4 blocked, 3 pending)",
+  "state": "open",
+  "labels": "",
+  "comments": 24,
+  "updated": "2026-12-02T20:02:09Z",
+  "len_body": 9232
+ },
+ {
+  "n": 636,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Build 10 original Android layout test apps from scratch (independent coder mission)",
+  "state": "open",
+  "labels": "bug",
+  "comments": 34,
+  "updated": "2026-11-29T14:28:37Z",
+  "len_body": 28661
+ },
+ {
+  "n": 637,
+  "title": "Next simple app | Simple Keyboard 5.4.9 \u2014 Kotlin IME picker + clipboard manager, ViewBinding/XML (pre-Compose tag)",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-11-29T14:52:43Z",
+  "len_body": 3246
+ },
+ {
+  "n": 638,
+  "title": "Next simple game | Snake Game (codepath) \u2014 custom-View 2D snake on a game loop, zero permissions",
+  "state": "open",
+  "labels": "",
+  "comments": 14,
+  "updated": "2026-12-03T14:29:12Z",
+  "len_body": 2588
+ },
+ {
+  "n": 639,
+  "title": "Next simple game | Minesweeper (orangemako) \u2014 classic grid minesweeper with custom BeveledTile views",
+  "state": "open",
+  "labels": "",
+  "comments": 9,
+  "updated": "2026-12-03T06:25:17Z",
+  "len_body": 2403
+ },
+ {
+  "n": 640,
+  "title": "Next simple app | Fossify Notes (Fork of Simple Notes) \u2014 notes app: ViewPager fragments, checklist, widget, backup",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-29T16:09:22Z",
+  "len_body": 2512
+ },
+ {
+  "n": 641,
+  "title": "Next simple game | Sudoku (Yanndroid) 3.0.2 \u2014 OneUI-styled sudoku generator/solver with drawer + recycler game list",
+  "state": "open",
+  "labels": "",
+  "comments": 4,
+  "updated": "2026-12-03T06:06:05Z",
+  "len_body": 2221
+ },
+ {
+  "n": 642,
+  "title": "Next simple game | Tetris (DonggeunJung) \u2014 plain-Activity Tetris with RelativeLayout canvas + button controls",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-12-03T06:25:07Z",
+  "len_body": 2118
+ },
+ {
+  "n": 643,
+  "title": "Next simple game | Flappy Cow 3.4.0 \u2014 SurfaceView flappy game: Game view loop, toast login prompts, BaseGameActivity",
+  "state": "open",
+  "labels": "",
+  "comments": 21,
+  "updated": "2026-11-30T20:26:33Z",
+  "len_body": 2405
+ },
+ {
+  "n": 644,
+  "title": "Next simple game | Pixel Dungeon (watabou) \u2014 classic roguelike: single Activity, custom views, bitmap dungeon render",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:04Z",
+  "len_body": 2264
+ },
+ {
+  "n": 645,
+  "title": "Next simple app | Survival Manual 5.0.0 \u2014 Kotlin offline survival guide: WebView content, RecyclerView search, FAB",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-03T06:10:44Z",
+  "len_body": 2283
+ },
+ {
+  "n": 646,
+  "title": "Next simple app | Unit Converter Ultimate 5.7.3 \u2014 drawer + fragments unit converter, preference-driven",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-03T06:10:49Z",
+  "len_body": 2348
+ },
+ {
+  "n": 647,
+  "title": "Next simple app | Omni-Notes \u2014 full-featured notes: MVP + fragments, attachments, intents intake, AlarmManager reminders",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:10Z",
+  "len_body": 2347
+ },
+ {
+  "n": 648,
+  "title": "Next simple app | Materialistic 3.3 \u2014 Hacker News reader: LauncherActivity -> ListActivity, sync adapters, services",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-03T06:10:52Z",
+  "len_body": 2236
+ },
+ {
+  "n": 649,
+  "title": "Next simple app | Wikipedia (official) @master \u2014 SingleFragmentActivity main, onboarding hop, drawer feed, PageActivity",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:17Z",
+  "len_body": 2192
+ },
+ {
+  "n": 650,
+  "title": "Next simple app | Timber 1.8 \u2014 music player: drawer + SlidingUpPanel + MusicPlayer service family",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-03T06:27:29Z",
+  "len_body": 2258
+ },
+ {
+  "n": 651,
+  "title": "Next simple app | Vanilla Music @master \u2014 lean music player: LibraryActivity, playback service, widgets",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:20Z",
+  "len_body": 2189
+ },
+ {
+  "n": 652,
+  "title": "Next simple app | KISS Launcher 3.28.1 \u2014 search launcher: list + kissbar, providers for apps/contacts/settings",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-03T06:10:56Z",
+  "len_body": 2296
+ },
+ {
+  "n": 653,
+  "title": "Next simple app | Amaze File Manager 3.11.3 \u2014 dual-pane file manager: tabs, FTP/cloud services, permissions flow",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-03T06:11:00Z",
+  "len_body": 2161
+ },
+ {
+  "n": 654,
+  "title": "Next simple app | RedReader @master \u2014 Reddit client: version/first-run handling, listings, dual-pane",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:26Z",
+  "len_body": 2253
+ },
+ {
+  "n": 655,
+  "title": "Next simple app | Markor @master \u2014 markdown/text editor: file browser fragment, bottom nav, quick-note/todo",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:28Z",
+  "len_body": 2177
+ },
+ {
+  "n": 656,
+  "title": "Next simple app | Retro Music 7.0.3 \u2014 Material You music player: AbsCastActivity, playback intents, widgets",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:34Z",
+  "len_body": 2168
+ },
+ {
+  "n": 657,
+  "title": "Next simple app | Gadgetbridge 0.83.0 \u2014 wearable companion: ControlCenterv2, BT device manager, 5 services",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:36Z",
+  "len_body": 2313
+ },
+ {
+  "n": 658,
+  "title": "Next simple app | LibreTorrent 4.1.1 \u2014 torrent client: ThemeActivity + nav fragment, torrent service stack",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:37Z",
+  "len_body": 2217
+ },
+ {
+  "n": 659,
+  "title": "Next simple app | NetGuard 2.337 \u2014 no-root firewall: ActivityMain rules UI, VpnService core",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:39Z",
+  "len_body": 2222
+ },
+ {
+  "n": 660,
+  "title": "Next simple app | AntennaPod 3.13.0 \u2014 podcast manager: bottom nav + fragments + bottom-sheet player",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:40Z",
+  "len_body": 2222
+ },
+ {
+  "n": 661,
+  "title": "Next simple app | Bitcoin Wallet @main \u2014 standalone SPV wallet: wallet module, deterministic crypto UI",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:42Z",
+  "len_body": 2237
+ },
+ {
+  "n": 662,
+  "title": "Next simple app | KDE Connect @master \u2014 device pairing client: MainActivity drawer, 9 background services",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:43Z",
+  "len_body": 2174
+ },
+ {
+  "n": 663,
+  "title": "Next simple app | AnkiDroid @main \u2014 flashcards: IntentHandler -> DeckPicker, sync stack, 2 providers",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:51Z",
+  "len_body": 2070
+ },
+ {
+  "n": 664,
+  "title": "Next simple app | AnySoftKeyboard @main \u2014 open IME: setup wizard + settings surfaces (IME service separate)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:53Z",
+  "len_body": 2285
+ },
+ {
+  "n": 665,
+  "title": "Next simple app | FairEmail @master \u2014 open-source email client: ActivityMain accounts list, 8 services",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:54Z",
+  "len_body": 2219
+ },
+ {
+  "n": 666,
+  "title": "Next simple app | c:geo @master \u2014 geocaching client: AbstractNavigationBarActivity, connectors, location stack",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:56Z",
+  "len_body": 2194
+ },
+ {
+  "n": 667,
+  "title": "Next simple app | ZXing Scanner (Barcode Scanner) \u2014 camera barcode scanner: CaptureActivity + decode thread",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:57Z",
+  "len_body": 2289
+ },
+ {
+  "n": 668,
+  "title": "Next simple app | OsmAnd @master \u2014 offline maps: MapActivity + native render stack (GL/raster)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:07:59Z",
+  "len_body": 2170
+ },
+ {
+  "n": 669,
+  "title": "Next simple app | Open Food Facts 3.9.0 \u2014 product scanner client: MaterialDrawer + ViewBinding, product pages",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:08:00Z",
+  "len_body": 2288
+ },
+ {
+  "n": 670,
+  "title": "Next simple app | Delta Chat @main \u2014 email-based messenger: RoutingActivity -> ConversationList, Rust core via JNI",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:08:07Z",
+  "len_body": 2121
+ },
+ {
+  "n": 671,
+  "title": "Next simple game | Shattered Pixel Dungeon @master \u2014 libGDX roguelike: AndroidLauncher + GameAction scene stack",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:08:09Z",
+  "len_body": 2164
+ },
+ {
+  "n": 672,
+  "title": "Next simple game | Unciv @master \u2014 libGDX Civ V remake: android module, Gdx launcher",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:08:10Z",
+  "len_body": 2069
+ },
+ {
+  "n": 673,
+  "title": "Next simple app | DuckDuckGo Private Browser @develop \u2014 privacy browser: Launcher alias activities, WebView engine, trackers stack",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:08:11Z",
+  "len_body": 2211
+ },
+ {
+  "n": 674,
+  "title": "Next simple app | Loop Habit Tracker 1.8.9 (XML-era tag) \u2014 habit tracker pre-Compose tag: list widgets + DB",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T14:08:13Z",
+  "len_body": 2098
+ },
+ {
+  "n": 676,
+  "title": "[S83-CONTENT-CHILD] findViewById(android.R.id.content).getChildAt(0) returns null \u2014 inflated root linked under the content parent instead of above it (NPE kills onCreate)",
+  "state": "open",
+  "labels": "",
+  "comments": 10,
+  "updated": "2026-11-24T15:30:57Z",
+  "len_body": 7854
+ },
+ {
+  "n": 677,
+  "title": "[WS-18][JNI] F-JNI-1 regression ladder execution on current main \u2014 close the S228 fix claim with runtime proof",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-20T20:35:40Z",
+  "len_body": 1450
+ },
+ {
+  "n": 678,
+  "title": "[WS-19][SUPPLY] F-SC-1: canonical merryhime/dynarmic deleted from GitHub \u2014 pin the yuzu-mirror or vendor the tree (owner decision)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:26:42Z",
+  "len_body": 1355
+ },
+ {
+  "n": 679,
+  "title": "[WS-20][JNI] Godot 3.x x86_64-lane gap \u2014 static Java_org_godotengine_* registration datum + arm-only artifact reality",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:26:40Z",
+  "len_body": 1362
+ },
+ {
+  "n": 680,
+  "title": "[WS-21][JNI] Promote scripts/jni_index_audit.py to a standing JNIEnv-table gate (233 spec slots)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:25:27Z",
+  "len_body": 1310
+ },
+ {
+  "n": 681,
+  "title": "[WS-22][JNI] DYNAMIC-model loader queue \u2014 the 16 DYNAMIC libs need functional RegisterNatives/GetEnv per lib",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:26:44Z",
+  "len_body": 1277
+ },
+ {
+  "n": 682,
+  "title": "[WS-23][CORPUS] Pure-DEX batch \u2014 the 9/17 no-native corpus APKs as the full-journey verification queue",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:38:54Z",
+  "len_body": 1297
+ },
+ {
+  "n": 683,
+  "title": "[WS-24][GHIDRA] Per-lib decompile law-extraction program \u2014 continue past libflutter + gdx-box2d",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-26T05:31:13Z",
+  "len_body": 1346
+ },
+ {
+  "n": 684,
+  "title": "[WS-27][GFX] RC-2 rebase: K-3 graphics corpus (canvas_shadow + canvas2d) onto current main",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:31:15Z",
+  "len_body": 1264
+ },
+ {
+  "n": 685,
+  "title": "[WS-30][PORT] D-01..D-04 portability barriers + H-01..H-03 prepared patches \u2014 g++ 8.3 / glibc 2.28 / make 4.2.1 lane",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:22:02Z",
+  "len_body": 1263
+ },
+ {
+  "n": 686,
+  "title": "[WS-31][BUILD] UBSan profile in the Makefile \u2014 close #635's PENDING sanitizer item",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-26T05:38:55Z",
+  "len_body": 1229
+ },
+ {
+  "n": 687,
+  "title": "[WS-32][CI] -Werror gate + minimal CI hardening for the audit's last-mile item",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-11-26T06:02:17Z",
+  "len_body": 1191
+ },
+ {
+  "n": 688,
+  "title": "[WS-33][AUDIT] RC-12 ScaleType pixel-exact oracle \u2014 recover the 4 absent commits (46ca6258/73dcadb6/1439627a/d77edba6)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:22:00Z",
+  "len_body": 1354
+ },
+ {
+  "n": 689,
+  "title": "[WS-34][CORPUS] APK acquisition & pinning program for the audit-blocked re-verifications",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:26:45Z",
+  "len_body": 1305
+ },
+ {
+  "n": 690,
+  "title": "[WS-38][INTEGRATION] Wave-3 local commits (756293a + 1530147) \u2014 F-BLANK-1 + F-CSW laws + probe, diffs live on #376 only",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-26T06:24:07Z",
+  "len_body": 1351
+ },
+ {
+  "n": 691,
+  "title": "[WS-39][EVIDENCE] evidence/audit/ restoration to main \u2014 audit claims commit 9b953ce1 delivered 8 files; the main tree does not contain them",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-26T05:20:55Z",
+  "len_body": 1529
+ },
+ {
+  "n": 692,
+  "title": "[WS-40][CORPUS] SHA-256 pin registry for the 17 upload/ corpus APKs (canonical + stuck)",
+  "state": "open",
+  "labels": "",
+  "comments": 26,
+  "updated": "2026-12-04T20:32:21Z",
+  "len_body": 1247
+ },
+ {
+  "n": 693,
+  "title": "[WS-41][KT] #570 mission final 60-sec summary (A-F format) \u2014 the plan's promised closing deliverable",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-20T19:01:04Z",
+  "len_body": 1284
+ },
+ {
+  "n": 694,
+  "title": "[WS-42][ROUTE] Per-APK route profiles (reports/apk_routes/<package_id>.json) for the 13 stuck APKs",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-25T14:44:48Z",
+  "len_body": 1258
+ },
+ {
+  "n": 695,
+  "title": "[WS-43][EXEC] Next-simple series execution program \u2014 the 50 registered targets (#610-#674) need their runtime pass",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-12-03T06:29:44Z",
+  "len_body": 1297
+ },
+ {
+  "n": 696,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Programmatic View trees ignore layout_gravity (LinearLayout / GridLayout) \u2014 R-NEW-462",
+  "state": "open",
+  "labels": "bug,runtime,rendering,p0",
+  "comments": 11,
+  "updated": "2026-11-27T16:50:05Z",
+  "len_body": 7321
+ },
+ {
+  "n": 697,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Programmatic RelativeLayout drops layout rules (ALIGN_TOP/BOTTOM/LEFT/RIGHT + rules 16-21) \u2014 R-NEW-463",
+  "state": "open",
+  "labels": "",
+  "comments": 18,
+  "updated": "2026-11-27T17:50:18Z",
+  "len_body": 9551
+ },
+ {
+  "n": 698,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 GridLayout ignores layout_gravity and applies the RTL direction law twice",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-11-27T16:50:06Z",
+  "len_body": 10849
+ },
+ {
+  "n": 699,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Independent coder mission: build 10 original Android layout test apps from scratch",
+  "state": "open",
+  "labels": "p0",
+  "comments": 14,
+  "updated": "2026-12-06T14:54:04Z",
+  "len_body": 22029
+ },
+ {
+  "n": 700,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 android:ellipsize silently discarded on BOTH paths: aapt2 enum typing breaks XML, a dead-TU field breaks setEllipsize()",
+  "state": "open",
+  "labels": "p0,fail-text,fail-layout,root-cause,layout",
+  "comments": 2,
+  "updated": "2026-11-27T16:49:51Z",
+  "len_body": 11717
+ },
+ {
+  "n": 701,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 TextView measure is not const: the measure pass overwrites the stored maxLines cap, so setText() after a first measure paints a truncated block",
+  "state": "open",
+  "labels": "p0,fail-text,fail-layout,root-cause,layout",
+  "comments": 4,
+  "updated": "2026-12-05T20:24:13Z",
+  "len_body": 4121
+ },
+ {
+  "n": 702,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 View.setAlpha is stored and reported by getAlpha, but the draw walk never reads it: setAlpha(0.5f) paints pure opaque colour",
+  "state": "open",
+  "labels": "p0,root-cause,layout,fail-render",
+  "comments": 5,
+  "updated": "2026-12-05T20:23:56Z",
+  "len_body": 5498
+ },
+ {
+  "n": 703,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 android:textStyle and TextView.setTypeface are both discarded: bold and italic text render as normal",
+  "state": "open",
+  "labels": "p0,fail-text,root-cause,layout",
+  "comments": 5,
+  "updated": "2026-12-05T20:23:42Z",
+  "len_body": 5934
+ },
+ {
+  "n": 704,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 View.setRotation() never reaches the framebuffer: rotated views paint as unrotated rects",
+  "state": "open",
+  "labels": "p0,root-cause,layout,fail-render",
+  "comments": 3,
+  "updated": "2026-11-26T19:00:41Z",
+  "len_body": 5226
+ },
+ {
+  "n": 705,
+  "title": "[P0] A DEX boolean argument is silently dropped by 574 INT32-only bridge tests \u2014 setAllCaps and setTypeface are dead as a result",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-12-06T14:24:12Z",
+  "len_body": 3682
+ },
+ {
+  "n": 707,
+  "title": "[P0][KNOWLEDGE-AUDIT] Repository-wide source, knowledge, evidence and stale-state reconciliation \u2014 recover forgotten work and transfer actionable findings to Main Coder",
+  "state": "open",
+  "labels": "",
+  "comments": 24,
+  "updated": "2026-11-28T15:39:15Z",
+  "len_body": 17147
+ },
+ {
+  "n": 708,
+  "title": "[POLICY][P0] MANDATORY PERMANENT RULE \u2014 MiniAndroid GitHub Evidence & Knowledge Upload Policy",
+  "state": "open",
+  "labels": "documentation",
+  "comments": 1,
+  "updated": "2026-11-28T19:29:27Z",
+  "len_body": 11237
+ },
+ {
+  "n": 709,
+  "title": "[KYK-LEGACY-001] QUAL-COMPOSE-001 evidence record \u2014 dooz Compose blank first frame: two shared-runtime root causes (F-NEW-714a MeasureSpec in-place law + absent-CompositionLocal read-level handoff), fixed on local branch qual-compose-001",
+  "state": "open",
+  "labels": "",
+  "comments": 6,
+  "updated": "2026-11-28T18:49:56Z",
+  "len_body": 6408
+ },
+ {
+  "n": 710,
+  "title": "[KYK-LEGACY-003] Qualification tooling findings \u2014 f714 law test pinned wrong values citing AOSP (rewritten 14/14), Python disassembler off-by-one opcode table (fixed), monolith-TU drift, 8-vs-9 patch-count resolution",
+  "state": "open",
+  "labels": "",
+  "comments": 3,
+  "updated": "2026-11-29T05:20:59Z",
+  "len_body": 3366
+ },
+ {
+  "n": 711,
+  "title": "[KYK-LEGACY] Koder-Yar-e-Komaki independent achievement index \u2014 Phase-1 retrospective (2026-11-27)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-11-27T17:45:16Z",
+  "len_body": 6569
+ },
+ {
+  "n": 712,
+  "title": "[KYK-001][P0] Independently verify View.draw \u2192 onDraw \u2192 framebuffer dispatch on current main",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-11-27T18:21:19Z",
+  "len_body": 5286
+ },
+ {
+  "n": 713,
+  "title": "[P0] LAYOUT-GEOMETRY-002 \u2014 TableLayout never implements the column law: ragged columns + layout_span never parsed",
+  "state": "open",
+  "labels": "bug",
+  "comments": 2,
+  "updated": "2026-11-27T19:17:30Z",
+  "len_body": 11618
+ },
+ {
+  "n": 714,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Independent coder mission: build 10 original Android layout test apps from scratch (execution round)",
+  "state": "open",
+  "labels": "",
+  "comments": 16,
+  "updated": "2026-12-06T14:54:02Z",
+  "len_body": 10764
+ },
+ {
+  "n": 715,
+  "title": "[T279] MiniAndroid Showcase \u2014 the permanent public gallery (179 titles, two-run evidence, offline zip)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-28T04:43:52Z",
+  "len_body": 3446
+ },
+ {
+  "n": 717,
+  "title": "[YAR-E-KOMAKI] Permanent autonomous queue \u2014 cross-coder recovery, mainline convergence & runtime research",
+  "state": "open",
+  "labels": "",
+  "comments": 16,
+  "updated": "2026-12-03T17:31:36Z",
+  "len_body": 6965
+ },
+ {
+  "n": 718,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Build 10 original Android layout test apps from scratch (consolidated mission issue)",
+  "state": "open",
+  "labels": "bug",
+  "comments": 7,
+  "updated": "2026-12-06T14:54:00Z",
+  "len_body": 27871
+ },
+ {
+  "n": 719,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Mission tracker with buildable convergence: 84/84 law battery green (supersedes evidence gap in #718/#714/#699)",
+  "state": "open",
+  "labels": "bug,documentation,evidence,layout",
+  "comments": 9,
+  "updated": "2026-12-06T14:53:58Z",
+  "len_body": 13691
+ },
+ {
+  "n": 720,
+  "title": "[CPU-CODER][TRANSFER] CPU Spy \u2014 reuse CPU Stats laws on closest monitor app; source-first, APK-pinned, cross-app regression campaign",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid",
+  "comments": 21,
+  "updated": "2026-12-06T13:57:42Z",
+  "len_body": 8629
+ },
+ {
+  "n": 721,
+  "title": "[CODER-A][TITLE-OWNERSHIP] Tetris #642 \u2014 finish integration of the verified Canvas-bounds fix and prove gameplay on main",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid",
+  "comments": 0,
+  "updated": "2026-11-29T14:28:35Z",
+  "len_body": 7157
+ },
+ {
+  "n": 722,
+  "title": "[CODER-B][TITLE-OWNERSHIP] Memory Game #39 \u2014 preserve full gameplay, recover source provenance, and verify shared WebView laws",
+  "state": "open",
+  "labels": "compatibility,app,open-source",
+  "comments": 5,
+  "updated": "2026-11-30T20:26:27Z",
+  "len_body": 7348
+ },
+ {
+  "n": 723,
+  "title": "[CODER-C][TITLE-OWNERSHIP] OpenCalc #597 \u2014 finish operator/precedence path and prove calculator behavior on integrated runtime",
+  "state": "open",
+  "labels": "compatibility,app,open-source,fdroid",
+  "comments": 0,
+  "updated": "2026-11-29T14:28:40Z",
+  "len_body": 7569
+ },
+ {
+  "n": 724,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Build 10 original Android layout test apps from scratch (execution round; TableLayout weight-cell width collapse measured on main)",
+  "state": "open",
+  "labels": "bug,evidence,layout",
+  "comments": 10,
+  "updated": "2026-12-06T14:53:56Z",
+  "len_body": 23442
+ },
+ {
+  "n": 725,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 TableLayout weighted cells collapse to x=0 on origin/main; t283 cannot see it",
+  "state": "open",
+  "labels": "bug",
+  "comments": 5,
+  "updated": "2026-11-29T20:26:18Z",
+  "len_body": 8821
+ },
+ {
+  "n": 726,
+  "title": "CPU Stats Evidence Vault \u2014 binary archive envelopes for Issue #599 (base64 text artifacts)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-11-29T19:29:24Z",
+  "len_body": 1260
+ },
+ {
+  "n": 727,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Mission status board: 10 original apps measured against a real framebuffer",
+  "state": "open",
+  "labels": "",
+  "comments": 16,
+  "updated": "2026-12-06T14:53:54Z",
+  "len_body": 8239
+ },
+ {
+  "n": 728,
+  "title": "[POLICY][KT-001] Canonical Coder Knowledge Transfer & Artifact Handoff Standard",
+  "state": "open",
+  "labels": "documentation",
+  "comments": 20,
+  "updated": "2026-12-03T08:16:39Z",
+  "len_body": 13451
+ },
+ {
+  "n": 729,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Independent coder mission: 10 original layout test apps (authoritative tracker + duplicate inventory)",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-12-06T14:53:52Z",
+  "len_body": 15496
+ },
+ {
+  "n": 730,
+  "title": "CODER-06 preservation publication (bundle v2 + report)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T05:15:25Z",
+  "len_body": 474
+ },
+ {
+  "n": 731,
+  "title": "CODER-06 preservation publication \u2014 FULL INDEX (bundle v2 + report + verification)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T05:16:51Z",
+  "len_body": 12879
+ },
+ {
+  "n": 732,
+  "title": "CODER-06 preservation \u2014 essential recovery documentation (4 docs)",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T05:20:26Z",
+  "len_body": 1440
+ },
+ {
+  "n": 733,
+  "title": "__probe__",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T06:11:42Z",
+  "len_body": 5
+ },
+ {
+  "n": 735,
+  "title": "[F1b] Addendum \u2014 commit a1900b23, verification matrix, and removal request for stray issue 733",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T06:13:05Z",
+  "len_body": 4816
+ },
+ {
+  "n": 736,
+  "title": "TEMP permission probe",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T06:30:01Z",
+  "len_body": 5
+ },
+ {
+  "n": 738,
+  "title": "F614 (authoritative) \u2014 Guess 0.15: full render, complete gameplay, and the --type patch",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T06:40:06Z",
+  "len_body": 27356
+ },
+ {
+  "n": 739,
+  "title": "[coder-04] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-12-02T16:37:21Z",
+  "len_body": 3923
+ },
+ {
+  "n": 740,
+  "title": "[coder-03] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-12-02T16:49:09Z",
+  "len_body": 4444
+ },
+ {
+  "n": 742,
+  "title": "[CODER-05] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-02T16:28:13Z",
+  "len_body": 2297
+ },
+ {
+  "n": 743,
+  "title": "[coder-20261202-160224] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "",
+  "comments": 11,
+  "updated": "2026-12-02T20:45:11Z",
+  "len_body": 6746
+ },
+ {
+  "n": 744,
+  "title": "[CODER-06] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-02T16:34:07Z",
+  "len_body": 6290
+ },
+ {
+  "n": 745,
+  "title": "[CODER-06] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "",
+  "comments": 7,
+  "updated": "2026-12-06T13:57:48Z",
+  "len_body": 6685
+ },
+ {
+  "n": 746,
+  "title": "CODER-06 preservation publication \u2014 FULL INDEX (bundle v3 + session-5 report + verification)",
+  "state": "open",
+  "labels": "",
+  "comments": 1,
+  "updated": "2026-12-02T16:44:45Z",
+  "len_body": 5986
+ },
+ {
+  "n": 747,
+  "title": "[CODER-02] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "knowledge-transfer,coder-02",
+  "comments": 2,
+  "updated": "2026-12-04T18:23:21Z",
+  "len_body": 23267
+ },
+ {
+  "n": 748,
+  "title": "[TWOAPP][Coder] DroidTop + ProcessLens \u2014 adapter-binding chain fixed (F-NEW-752f/g/i/h), shell-exec channel, corpus recovery \u2014 reports r2\u2013r5",
+  "state": "open",
+  "labels": "",
+  "comments": 5,
+  "updated": "2026-12-06T14:05:07Z",
+  "len_body": 4052
+ },
+ {
+  "n": 749,
+  "title": "[CODER-KT001] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "knowledge-transfer,CODER-KT001",
+  "comments": 9,
+  "updated": "2026-12-04T20:32:19Z",
+  "len_body": 10612
+ },
+ {
+  "n": 750,
+  "title": "[CODER-001] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "labels": "",
+  "comments": 21,
+  "updated": "2026-12-03T07:37:11Z",
+  "len_body": 9550
+ },
+ {
+  "n": 754,
+  "title": "[CODER-AUDIT][20261203] Self-assigned source audit + build-time campaign \u2014 dead code, wrong calls, AOSP mappings, build optimization (owner request)",
+  "state": "open",
+  "labels": "",
+  "comments": 8,
+  "updated": "2026-12-06T13:57:43Z",
+  "len_body": 3867
+ },
+ {
+  "n": 755,
+  "title": "[P1][RUNTIME] F10 \u2014 legacy android.R.color block never resolves: explicit framework colours silently dropped",
+  "state": "open",
+  "labels": "",
+  "comments": 13,
+  "updated": "2026-12-06T13:57:44Z",
+  "len_body": 4694
+ },
+ {
+  "n": 756,
+  "title": "[MASTER-PLAN][20261204] Very-large work plan \u2014 12-phase full-problem campaign (F7/F6/F10/GL/DroidTop/CPUStats/50-targets) \u2014 owner directive 2026-12-04",
+  "state": "open",
+  "labels": "",
+  "comments": 17,
+  "updated": "2026-12-06T13:57:45Z",
+  "len_body": 2256
+ },
+ {
+  "n": 757,
+  "title": "[P1] Nine small-API silent-no-op gaps \u2014 tree-verified fall-through evidence (performClick app-facing, setError, setPaintFlags, setClipChildren, hint/link colors, setAllCaps, setImeOptions, setTextAlignment, setSaveEnabled)",
+  "state": "open",
+  "labels": "",
+  "comments": 2,
+  "updated": "2026-12-06T14:40:28Z",
+  "len_body": 2252
+ },
+ {
+  "n": 758,
+  "title": "[APP-100%][ANOTHERMONITOR] Full Application Compatibility and Execution Ownership",
+  "state": "open",
+  "labels": "compatibility",
+  "comments": 0,
+  "updated": "2026-12-06T14:38:34Z",
+  "len_body": 3068
+ },
+ {
+  "n": 759,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 MISSION CHARTER: build 10 original Android layout test apps from scratch",
+  "state": "open",
+  "labels": "evidence,rendering,p0,fail-layout,layout,fail-render",
+  "comments": 0,
+  "updated": "2026-12-06T14:53:38Z",
+  "len_body": 24605
+ },
+ {
+  "n": 760,
+  "title": "[CODER-06] ACHIEVEMENTS INDEX \u2014 full session ledger S1-S19: preservation bundles, engine laws (641/642/689/696/752/807/808/813/830), XP1-XP10 X-plore campaign, live-channel closure, 18/18 battery",
+  "state": "open",
+  "labels": "",
+  "comments": 0,
+  "updated": "2026-12-06T16:28:42Z",
+  "len_body": 8088
+ },
+ {
+  "n": 761,
+  "title": "X-plore 4.53.08 (com.lonelycatgames.Xplore) real-world compatibility campaign \u2014 10 AOSP laws shipped, launch NO_ROOT -> DEFAULT_BACKGROUND_ONLY, S19-XP Recomposer investigation IN PROGRESS",
+  "state": "open",
+  "labels": "",
+  "comments": 6,
+  "updated": "2026-12-06T17:38:00Z",
+  "len_body": 4137
+ }
+]

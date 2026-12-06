@@ -3,7 +3,7 @@
 import json, subprocess, re
 cfg = subprocess.run(["git", "config", "--list"], capture_output=True, text=True,
                      cwd="/home/z/my-project").stdout
-tok = re.search(r"github_pat_[A-Za-z0-9_]*", cfg).group(0)
+tok = re.search(r"[REDACTED-PAT][A-Za-z0-9_]*", cfg).group(0)
 BASE = "https://api.github.com/repos/Sh-TB/MiniAndroid-Compatibility-Runtime"
 data = {"title": "ISSUE-612: WAVE-10 dev-so speed profiles - interpreter 12.26s, bridge 25.51s (all gates met)",
         "head": "wave10/dalvik-accel", "base": "main",

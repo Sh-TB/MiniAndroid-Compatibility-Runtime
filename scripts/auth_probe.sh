@@ -50,7 +50,7 @@ if [ -n "$XEXP" ]; then echo "TOKEN_EXPIRATION_HEADER: $XEXP"; fi
 
 # 5. Git push auth probe (dry-run to a scratch ref — creates nothing)
 cd /home/z/my-project
-GOUT=$(timeout 40 git push --dry-run origin main:refs/heads/_auth_probe_scratch 2>&1 | sed 's/github_pat_[A-Za-z0-9_]*\|[A-Za-z0-9_-]\{40,\}/***REDACTED***/g')
+GOUT=$(timeout 40 git push --dry-run origin main:refs/heads/_auth_probe_scratch 2>&1 | sed 's/[REDACTED-PAT][A-Za-z0-9_]*\|[A-Za-z0-9_-]\{40,\}/***REDACTED***/g')
 GCODE=$?
 echo "GIT PUSH DRY-RUN (scratch ref, no mutation): exit=$GCODE"
 printf '%s\n' "$GOUT" | head -4

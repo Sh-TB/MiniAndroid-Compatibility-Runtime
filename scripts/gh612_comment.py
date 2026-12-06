@@ -6,7 +6,7 @@ path = sys.argv[1]
 body = open(path).read()
 cfg = subprocess.run(["git", "config", "--list"], capture_output=True, text=True,
                      cwd="/home/z/my-project").stdout
-tok = re.search(r"github_pat_[A-Za-z0-9_]*", cfg).group(0)
+tok = re.search(r"[REDACTED-PAT][A-Za-z0-9_]*", cfg).group(0)
 url = "https://api.github.com/repos/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/612/comments"
 out = subprocess.run(
     ["curl", "-s", "-X", "POST", "-H", f"Authorization: Bearer {tok}",

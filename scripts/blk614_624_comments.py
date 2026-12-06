@@ -6,7 +6,7 @@ TOKEN = subprocess.run(
     ["git", "config", "--list"], capture_output=True, text=True,
     cwd="/home/z/my-project").stdout
 import re
-m = re.search(r"github_pat_[A-Za-z0-9_]*", TOKEN)
+m = re.search(r"[REDACTED-PAT][A-Za-z0-9_]*", TOKEN)
 tok = m.group(0) if m else ""
 assert tok, "no token"
 

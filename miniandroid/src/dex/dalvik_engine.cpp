@@ -2746,7 +2746,16 @@ DalvikExecutionEngine::method_resolve_entry(uint32_t dex_index,
             if (mraw.size() >= sizeof(dex::DexHeader)) {
                 dex::DexHeader mhdr;
                 std::memcpy(&mhdr, mraw.data(), sizeof(dex::DexHeader));
-                mid_cap = mhdr.method_ids_size;
+                // LANE-B hardening: capacity = the table that FITS the raw
+                // bytes (mirror of the live core.cpp law) — a corrupt
+                // header with a 2^31 method_ids_size degrades to the
+                // sentinel path instead of resizing hundreds of GB.
+                const uint64_t need =
+                    static_cast<uint64_t>(mhdr.method_ids_off) +
+                    static_cast<uint64_t>(mhdr.method_ids_size) *
+                        sizeof(dex::DexMethodId);
+                if (mhdr.method_ids_off > 0 && need <= mraw.size())
+                    mid_cap = mhdr.method_ids_size;
             }
         }
         if (mid_cap == 0 || method_idx >= mid_cap) {

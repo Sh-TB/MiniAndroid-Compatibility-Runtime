@@ -2421,7 +2421,18 @@ DalvikExecutionEngine::method_resolve_entry(uint32_t dex_index,
             if (mraw.size() >= sizeof(dex::DexHeader)) {
                 dex::DexHeader mhdr;
                 std::memcpy(&mhdr, mraw.data(), sizeof(dex::DexHeader));
-                mid_cap = mhdr.method_ids_size;
+                // LANE-B hardening (PHASE 2 hostile-input law): the honest
+                // capacity = the largest method-id table that FITS the raw
+                // bytes — the same bound the *_uncached resolvers apply to
+                // every read. A corrupt header claiming method_ids_size =
+                // 2^31 with a 100-byte raw must NOT resize the cache into
+                // hundreds of GB; it degrades to the sentinel path.
+                const uint64_t need =
+                    static_cast<uint64_t>(mhdr.method_ids_off) +
+                    static_cast<uint64_t>(mhdr.method_ids_size) *
+                        sizeof(dex::DexMethodId);
+                if (mhdr.method_ids_off > 0 && need <= mraw.size())
+                    mid_cap = mhdr.method_ids_size;
             }
         }
         if (mid_cap == 0 || method_idx >= mid_cap) {

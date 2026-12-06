@@ -3,7 +3,7 @@
 import json, subprocess, re
 cfg = subprocess.run(["git", "config", "--list"], capture_output=True, text=True,
                      cwd="/home/z/my-project").stdout
-tok = re.search(r"github_pat_[A-Za-z0-9_]*", cfg).group(0)
+tok = re.search(r"[REDACTED-PAT][A-Za-z0-9_]*", cfg).group(0)
 url = "https://api.github.com/repos/Sh-TB/MiniAndroid-Compatibility-Runtime/pulls"
 body = open("/home/z/my-project/download/wave9_pr_body_clean.md").read()
 data = {"title": "WAVE-9 (clean): opt-in shared-library dev path on top of remote main - minimal 2-commit patch, full re-verification",

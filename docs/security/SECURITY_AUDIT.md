@@ -25,7 +25,7 @@
 
 ### 1.2 Detection patterns
 
-GitHub fine-grained PAT (`github_pat_…`), GitHub classic tokens (`ghp_/gho_/ghu_/ghs_/ghr_…`),
+GitHub fine-grained PAT (`[REDACTED-PAT]…`), GitHub classic tokens (`ghp_/gho_/ghu_/ghs_/ghr_…`),
 AWS access/temp keys (`AKIA…`/`ASIA…`), PEM private key blocks, URL-embedded credentials
 (`scheme://user:pass@host`), Authorization headers, OpenAI-style keys (`sk-…`), Google API keys
 (`AIza…`), GitLab PATs (`glpat-…`), npm tokens, and generic token assignment forms

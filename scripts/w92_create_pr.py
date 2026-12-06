@@ -5,7 +5,7 @@ import json, subprocess, re, sys
 
 cfg = subprocess.run(["git", "config", "--list"], capture_output=True, text=True,
                      cwd="/home/z/my-project").stdout
-tok = re.search(r"github_pat_[A-Za-z0-9_]*", cfg).group(0)
+tok = re.search(r"[REDACTED-PAT][A-Za-z0-9_]*", cfg).group(0)
 BASE = "https://api.github.com/repos/Sh-TB/MiniAndroid-Compatibility-Runtime"
 TITLE = "ISSUE-612: Add opt-in shared Dalvik .so development build path"
 body = open("/home/z/my-project/download/wave9_pr_body_clean.md").read()

@@ -4,7 +4,7 @@ import json, subprocess, re
 
 cfg = subprocess.run(["git", "config", "--list"], capture_output=True, text=True,
                      cwd="/home/z/my-project").stdout
-tok = re.search(r"github_pat_[A-Za-z0-9_]*", cfg).group(0)
+tok = re.search(r"[REDACTED-PAT][A-Za-z0-9_]*", cfg).group(0)
 BASE = "https://api.github.com/repos/Sh-TB/MiniAndroid-Compatibility-Runtime"
 H = ["-H", f"Authorization: Bearer {tok}"]
 
