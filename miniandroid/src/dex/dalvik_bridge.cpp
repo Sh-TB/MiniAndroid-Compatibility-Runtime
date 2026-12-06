@@ -653,67 +653,172 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         // ── FreeType$Library ──
         if (class_name ==
             "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Library;") {
-            if (method == "newMemoryFace" && args.size() >= 4) {
-                // (J library, ByteBuffer buffer, I size, I faceIndex)
-                FT_Library lib = reinterpret_cast<FT_Library>(
-                    args[1].type == DalvikType::INT64 ? args[1].long_val : 0);
-                size_t cap = 0;
-                void* mem = ft_bb_mem(
-                    args[2].type == DalvikType::OBJECT_REF ? args[2].object_id
-                                                           : 0, &cap);
-                int32_t size = args[3].int_val;
-                int32_t face_index = args[4].int_val;
-                // M3c diagnostic (#475): the face-load verdict — catches a
-                // silent 0 (no-direct-buffer / bad bytes / FT driver miss).
-                static thread_local const bool ft_mf_diag =
+            if (method == "newMemoryFace") {
+                // ── M3c F-NEW-816 (#475): descriptor-precise overload
+                // resolution. The Library declares THREE newMemoryFace
+                // shapes: (J Ljava/nio/ByteBuffer; I I)J (the raw native),
+                // (Ljava/nio/ByteBuffer; I)L...Face; and ([B I I)L...Face;.
+                // The old arm gated on the name + args.size()>=4 and read
+                // the (J,ByteBuffer,I,I) layout from WHATEVER shape arrived:
+                // the byte[] variant (the gdx newFace readBytes path — the
+                // ONLY path for compressed assets, live: 42 STREAM-READ rows
+                // for Roboto-Medium.ttf) arrived as [recv, array, off, size]
+                // and was answered lib=0/mem=0 with the OOB args[4] UB read
+                // (idx=213 garbage) → "Couldn't load font" → app death.
+                std::string mfp;
+                if (method_idx_hint && dex_report_) {
+                    mfp = method_resolve_entry(current_dex_index_,
+                                               method_idx_hint).proto;
+                }
+                static thread_local const bool ft_mf_diag2 =
                     diag_env("MINIANDROID_F040_DIAG");
-                FT_Face face = nullptr;
-                FT_Error e = 0;
-                if (!lib || !mem || size <= 0) {
-                    if (ft_mf_diag) {
+                if (ft_mf_diag2) {
+                    static thread_local uint64_t ftov_n = 0;
+                    if (ftov_n++ < 12)
+                        std::cerr << "[GDX-FT-OV] newMemoryFace proto='"
+                                  << mfp << "' argc=" << args.size()
+                                  << " caller=" << current_class_ << "."
+                                  << current_method_ << std::endl;
+                }
+                if (mfp.find("Ljava/nio/ByteBuffer; I I)J") != std::string::npos &&
+                    args.size() >= 5) {
+                    // the raw (J, ByteBuffer, I, I)J native — the original arm.
+                    FT_Library lib = reinterpret_cast<FT_Library>(
+                        args[1].type == DalvikType::INT64 ? args[1].long_val
+                                                          : 0);
+                    size_t cap = 0;
+                    void* mem = ft_bb_mem(
+                        args[2].type == DalvikType::OBJECT_REF
+                            ? args[2].object_id : 0, &cap);
+                    int32_t size = args[3].int_val;
+                    int32_t face_index = args[4].int_val;
+                    if (!lib || !mem || size <= 0) {
+                        long_ret = 0;
+                        result = DalvikValue::make_long(0);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                    FT_Face face = nullptr;
+                    FT_Error e = FT_New_Memory_Face(
+                        lib, static_cast<const FT_Byte*>(mem), size,
+                        face_index, &face);
+                    if (ft_mf_diag2) {
                         static thread_local uint64_t ftmf_n = 0;
                         if (ftmf_n++ < 20)
-                            std::cerr << "[GDX-FT-MF] REJECT lib="
-                                      << (void*)lib << " mem=" << mem
-                                      << " cap=" << cap << " size=" << size
-                                      << " idx=" << face_index
-                                      << " buf_oid="
-                                      << (args[2].type == DalvikType::OBJECT_REF
-                                              ? args[2].object_id
-                                              : 0)
-                                      << " buf_cls=" << args[2].class_desc
-                                      << std::endl;
+                            std::cerr << "[GDX-FT-MF] J-variant err=" << e
+                                      << " face=" << (void*)face << std::endl;
                     }
-                    long_ret = 0;
-                    result = DalvikValue::make_long(0);
+                    long_ret = (e == 0 && face)
+                                   ? reinterpret_cast<int64_t>(face) : 0;
+                    result = DalvikValue::make_long(long_ret);
                     status = ApiCallTrace::Status::IMPLEMENTED;
                     return true;
                 }
-                e = FT_New_Memory_Face(
-                    lib, static_cast<const FT_Byte*>(mem), size, face_index,
-                    &face);
-                if (ft_mf_diag) {
-                    static thread_local uint64_t ftmf_n = 0;
-                    if (ftmf_n++ < 20)
-                        std::cerr << "[GDX-FT-MF] FT_New_Memory_Face err="
-                                  << e << " face=" << (void*)face
-                                  << " size=" << size
-                                  << " first4=" << std::hex
-                                  << (size >= 4 ? (int)((unsigned char*)mem)[0]
-                                                : -1)
-                                  << (size >= 4 ? (int)((unsigned char*)mem)[1]
-                                                : -1)
-                                  << (size >= 4 ? (int)((unsigned char*)mem)[2]
-                                                : -1)
-                                  << (size >= 4 ? (int)((unsigned char*)mem)[3]
-                                                : -1)
-                                  << std::dec << std::endl;
+                if (mfp.find("[B I I)") != std::string::npos &&
+                    args.size() >= 4 &&
+                    args[1].type == DalvikType::OBJECT_REF) {
+                    // (byte[] b, I offset, I size)Face — the readBytes path.
+                    uint32_t arr_oid = args[1].object_id;
+                    int32_t off = args[2].int_val;
+                    int32_t size = args[3].int_val;
+                    auto* arr = heap_.get(arr_oid);
+                    if (!arr || size <= 0) {
+                        long_ret = 0;
+                        result = DalvikValue::make_long(0);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                    std::vector<unsigned char> bytes((size_t)size);
+                    bool arr_ok = true;
+                    for (int32_t bi = 0; bi < size; ++bi) {
+                        auto el = heap_.get_object_field(
+                            arr_oid,
+                            "array[" + std::to_string(off + bi) + "]");
+                        if (!el.has_value()) { arr_ok = false; break; }
+                        bytes[(size_t)bi] = (unsigned char)(
+                            el->type == DalvikType::INT32
+                                ? (el->int_val & 0xFF)
+                                : (el->int_val & 0xFF));
+                    }
+                    if (ft_mf_diag2) {
+                        static thread_local uint64_t ftba_n = 0;
+                        if (ftba_n++ < 12)
+                            std::cerr << "[GDX-FT-MF] B-variant size=" << size
+                                      << " off=" << off
+                                      << " arr_ok=" << (arr_ok ? 1 : 0)
+                                      << " magic=" << std::hex
+                                      << (int)bytes[0] << (int)bytes[1]
+                                      << (int)bytes[2] << (int)bytes[3]
+                                      << std::dec << std::endl;
+                    }
+                    if (!arr_ok) {
+                        long_ret = 0;
+                        result = DalvikValue::make_long(0);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                    FT_Face face = nullptr;
+                    FT_Error e = FT_New_Memory_Face(
+                        reinterpret_cast<FT_Library>(handle), bytes.data(),
+                        size, 0, &face);
+                    if (e != 0 || !face) {
+                        long_ret = 0;
+                        result = DalvikValue::make_long(0);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                    uint32_t fid = heap_.allocate(
+                        "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Face;",
+                        0, 0);
+                    DalvikValue fa;
+                    fa.type = DalvikType::INT64;
+                    fa.long_val = reinterpret_cast<int64_t>(face);
+                    heap_.set_object_field(fid, "address", fa);
+                    result = DalvikValue::make_object(
+                        fid,
+                        "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Face;");
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
                 }
-                long_ret = (e == 0 && face)
-                               ? reinterpret_cast<int64_t>(face) : 0;
-                result = DalvikValue::make_long(long_ret);
-                status = ApiCallTrace::Status::IMPLEMENTED;
-                return true;
+                if (mfp.find("Ljava/nio/ByteBuffer; I)") != std::string::npos &&
+                    args.size() >= 3 &&
+                    args[1].type == DalvikType::OBJECT_REF) {
+                    // (ByteBuffer b, I faceIndex)Face — the direct-buffer path.
+                    size_t cap = 0;
+                    void* mem = ft_bb_mem(args[1].object_id, &cap);
+                    int32_t face_index = args[2].int_val;
+                    if (!mem || cap == 0) {
+                        long_ret = 0;
+                        result = DalvikValue::make_long(0);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                    FT_Face face = nullptr;
+                    FT_Error e = FT_New_Memory_Face(
+                        reinterpret_cast<FT_Library>(handle),
+                        static_cast<const FT_Byte*>(mem), (int)cap, face_index,
+                        &face);
+                    if (e != 0 || !face) {
+                        long_ret = 0;
+                        result = DalvikValue::make_long(0);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                    uint32_t fid = heap_.allocate(
+                        "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Face;",
+                        0, 0);
+                    DalvikValue fa;
+                    fa.type = DalvikType::INT64;
+                    fa.long_val = reinterpret_cast<int64_t>(face);
+                    heap_.set_object_field(fid, "address", fa);
+                    result = DalvikValue::make_object(
+                        fid,
+                        "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Face;");
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                // the unknown shape: fall through to the generic tail (the
+                // legacy behavior) — visible via the W18-FT-BRIDGE diag.
             }
             if (method == "doneFreeType" && handle) {
                 FT_Done_FreeType(reinterpret_cast<FT_Library>(handle));
@@ -729,6 +834,97 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                 else
                     long_ret = 0;
                 result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "newFace" && args.size() >= 3 &&
+                args[1].type == DalvikType::OBJECT_REF) {
+                // ── M3c F-NEW-817 (#475): the Library.newFace(FileHandle, I)
+                // direct serve. The gdx path = font.map() → null (the
+                // compressed asset) → font.readBytes() →
+                // StreamUtils.copyStreamToByteArray → a 171,656-element DEX
+                // byte[]. The engine's name-keyed "array[i]" field model
+                // stores ONE heap entry per element, so a font-sized array
+                // blows the heap: std::bad_alloc → SIGABRT (tictactoe,
+                // /tmp/ttm11.log — the run died AFTER the complete 42-chunk
+                // asset read, before the FT parse could run). AOSP/libgdx
+                // law: the font bytes are opaque data consumed by
+                // FT_New_Memory_Face once; materializing 171K single-byte
+                // heap fields for one native call serves no DEX-visible
+                // value. This arm serves the SAME contract at the boundary:
+                // read the asset through the in-process ZIP parser (the A62
+                // one-byte-source law — the installed APK, no host tools),
+                // parse with the REAL FreeType, return the Face wrapper
+                // with the address field. The DEX never sees the
+                // intermediate array.
+                auto* fh = heap_.get(args[1].object_id);
+                std::string font_path;
+                if (fh) {
+                    auto pv = fh->fields.find("path");
+                    if (pv != fh->fields.end() &&
+                        pv->second.type == DalvikType::STRING_REF)
+                        font_path = pv->second.string_val;
+                }
+                int32_t face_index =
+                    (args[2].type == DalvikType::INT32) ? args[2].int_val : 0;
+                static thread_local const bool ft_nf_diag =
+                    diag_env("MINIANDROID_F040_DIAG");
+                if (font_path.empty() || !handle) {
+                    if (ft_nf_diag)
+                        std::cerr << "[GDX-FT-NF] reject path='" << font_path
+                                  << "' lib=" << (void*)handle << std::endl;
+                    result = DalvikValue::make_null();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                auto font_bytes = asset_entry_bytes("assets/" + font_path);
+                if (ft_nf_diag) {
+                    static thread_local uint64_t ft_nf_n = 0;
+                    if (ft_nf_n++ < 12)
+                        std::cerr << "[GDX-FT-NF] path=" << font_path
+                                  << " bytes=" << font_bytes.size()
+                                  << " magic=" << std::hex
+                                  << (font_bytes.size() >= 4
+                                          ? (int)font_bytes[0] : -1)
+                                  << (font_bytes.size() >= 4
+                                          ? (int)font_bytes[1] : -1)
+                                  << (font_bytes.size() >= 4
+                                          ? (int)font_bytes[2] : -1)
+                                  << (font_bytes.size() >= 4
+                                          ? (int)font_bytes[3] : -1)
+                                  << std::dec << std::endl;
+                }
+                if (font_bytes.empty()) {
+                    result = DalvikValue::make_null();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                FT_Face face = nullptr;
+                FT_Error e = FT_New_Memory_Face(
+                    reinterpret_cast<FT_Library>(handle),
+                    static_cast<const FT_Byte*>(font_bytes.data()),
+                    (int)font_bytes.size(), face_index, &face);
+                if (ft_nf_diag) {
+                    static thread_local uint64_t ft_nf2_n = 0;
+                    if (ft_nf2_n++ < 12)
+                        std::cerr << "[GDX-FT-NF] FT_New_Memory_Face err=" << e
+                                  << " face=" << (void*)face << std::endl;
+                }
+                if (e != 0 || !face) {
+                    result = DalvikValue::make_null();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                uint32_t fid = heap_.allocate(
+                    "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Face;",
+                    0, 0);
+                DalvikValue fa;
+                fa.type = DalvikType::INT64;
+                fa.long_val = reinterpret_cast<int64_t>(face);
+                heap_.set_object_field(fid, "address", fa);
+                result = DalvikValue::make_object(
+                    fid,
+                    "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Face;");
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
             }
