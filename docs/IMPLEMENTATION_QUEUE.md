@@ -28,3 +28,8 @@ Ordered issue-first queue (P = priority; status = evidence label).
 
 ## The ≥50 actionable backlog rule
 The queue above + docs/API_NEED_LEDGER.md's PARTIAL/FAIL titles (the ledger's 6c0d8f5f-era census) + the MG family (#234-333) + the closed-batch registry hygiene rows = >50 actionable items; queue-A items 1-4 = the highest fan-out (libgdx apps: tictactoe/klooni/halma + all natives-dependent titles).
+
+## MISSION-3 update (2026-12-06g) — the #475 frontier moves to the task machine
+- FIXED + fence-verified: the gdx-freetype natives layer (the JNIBridge REAL initFreeTypeJni + the 68-native shim + the BufferUtils direct-buffer arms). Measured: the bridge-satisfied load; SYNTH-EXC 4→3.
+- NEXT (A.1, precise): the FreetypeFontLoader.getDependencies → injectDependencies path NEVER runs (0 arraycopy rows) — the .ttf generator dependency never enters the queue. Probe: dump FreetypeFontLoader.getDependencies from the APK, trace its return, verify the injectDependencies branch; then handleSyncLoader's `dependenciesLoaded` boolean-state law.
+- The ObjectiveMap/hash layer = exonerated (the probe evidence in the #475 comment 7459758584).
