@@ -22,6 +22,9 @@
 #include <iostream>
 #include <chrono>
 #include <cstdint>
+// M3 (mission-3): the gdx-freetype REAL native shim needs the FT API.
+#include <ft2build.h>
+#include FT_FREETYPE_H
 
 namespace miniandroid {
 namespace jni {
@@ -238,6 +241,39 @@ public:
     }
 
     void register_default_stubs() {
+        // ── M3 (mission-3, #475/#9/#10): the gdx-freetype REAL native
+        // registrations. The engine links libfreetype; these two natives
+        // answer with REAL FreeType state (no heap needed at the JNI layer):
+        // initFreeTypeJni returns a LIVE FT_Library pointer (the DEX
+        // FreeType.initFreeType wraps it in FreeType$Library and throws
+        // "Couldn't initialize FreeType library, FreeType error code: N"
+        // on a 0 answer — a stub 0 would fake a failure).
+        // The heap-dependent members (newMemoryFace's ByteBuffer source,
+        // Bitmap.getBuffer's wrap allocation) dispatch through the
+        // F-NEW-504 engine-side bridge_to_api consult FIRST (heap-side
+        // arms in dalvik_bridge.cpp) — these JNI registrations exist so
+        // the bridge-satisfied SharedLibraryLoader load law
+        // (count_natives_for_class_prefix("Lcom/badlogic/gdx/") > 0)
+        // admits the gdx native family honestly.
+        register_native("Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType;",
+                        "initFreeTypeJni", "()J",
+            [](const NativeCallContext&, int32_t&, int64_t& lr, float&,
+               double&, std::string&, uint32_t&, bool&) {
+                FT_Library lib = nullptr;
+                if (FT_Init_FreeType(&lib) == 0)
+                    lr = reinterpret_cast<int64_t>(lib);
+                else
+                    lr = 0;  // the DEX contract: 0 → GdxRuntimeException
+            }, NativeImplType::REAL_NATIVE_LIBRARY,
+            "REAL FT_Init_FreeType — the gdx-freetype software shim");
+        register_native("Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType;",
+                        "getLastErrorCode", "()I",
+            [](const NativeCallContext&, int32_t& ir, int64_t&, float&,
+               double&, std::string&, uint32_t&, bool&) {
+                ir = 0;  // the last FT error is consumed at the call sites
+            }, NativeImplType::REAL_NATIVE_LIBRARY,
+            "REAL FreeType error-code surface (0 = none outstanding)");
+
         // ConnectionsManager.native_getCurrentTime(I)I
         register_native("Lorg/telegram/tgnet/ConnectionsManager;", "native_getCurrentTime", "(I)I",
             [](const NativeCallContext&, int32_t& ir, int64_t&, float&, double&, std::string&, uint32_t&, bool&) {

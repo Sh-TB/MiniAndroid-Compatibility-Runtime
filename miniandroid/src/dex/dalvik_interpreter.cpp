@@ -1376,6 +1376,22 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     DalvikValue idx_val = get_register(vCC); \
                     int32_t idx = dalvik_int_value(idx_val); \
                     trace.opcode_name = op_name; \
+                    /* M3 (mission-3) aget-object probe: env-gated, bounded — \
+                     * mirrors the EXP093 aput trace so ObjectMap-put/get \
+                     * index correlation is visible (the #475 font-asset \
+                     * task miss is suspected INSIDE the table array ops). */ \
+                    static thread_local const bool m3_aget_trace = \
+                        std::getenv("MINIANDROID_EXP093_APUT_TRACE") != nullptr; \
+                    static thread_local uint64_t m3_aget_n = 0; \
+                    if (m3_aget_trace && \
+                        strcmp(op_name, "aget-object") == 0 && \
+                        m3_aget_n++ < 4000) { \
+                        std::cerr << "[M3-AGET] " << op_name \
+                                  << " arr_obj=" << arr_val.object_id \
+                                  << " idx=" << idx \
+                                  << " caller=" << current_class_ << "." << current_method_ \
+                                  << std::endl; \
+                    } \
                     /* F-NEW-268a (CONT-18g): AOSP HandleAGet null-array law — \
                      * aget on a NULL array reference throws NPE at the access. \
                      * aput has carried the mirror arm since EXP-038 \
@@ -1700,15 +1716,33 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                      * budget. Bounds-check + store semantics are UNCHANGED. */ \
                     static thread_local const bool exp093_aput_trace = \
                         std::getenv("MINIANDROID_EXP093_APUT_TRACE") != nullptr; \
+                    static thread_local uint64_t exp093_aput_n = 0; \
                     if (exp093_aput_trace && \
-                        strcmp(op_name, "aput-object") == 0) { \
+                        strcmp(op_name, "aput-object") == 0 && \
+                        exp093_aput_n++ < 4000) { \
+                        std::string m3_src_str; \
+                        if (src_val.type == DalvikType::STRING_REF) { \
+                            m3_src_str = src_val.string_val.substr(0, 48); \
+                        } else if (src_val.type == DalvikType::OBJECT_REF && \
+                                   src_val.class_desc.find("String") != \
+                                       std::string::npos && \
+                                   src_val.object_id != 0) { \
+                            auto sv = heap_.get_object_field( \
+                                src_val.object_id, "__string_value__"); \
+                            if (sv.has_value() && \
+                                sv->type == DalvikType::STRING_REF) \
+                                m3_src_str = sv->string_val.substr(0, 48); \
+                        } \
                         std::cerr << "[EXP093-APUT] " << op_name \
                                   << " v" << (int)vAA << "→arr[v" << (int)vBB \
                                   << "] idx_v" << (int)vCC \
                                   << " arr_type=" << (int)arr_val.type \
                                   << " arr_obj=" << arr_val.object_id \
                                   << " src_type=" << (int)src_val.type \
-                                  << " idx=" << idx << std::endl; \
+                                  << " idx=" << idx \
+                                  << " src_str=\"" << m3_src_str << "\"" \
+                                  << " caller=" << current_class_ << "." << current_method_ \
+                                  << std::endl; \
                     } \
                     /* AOSP HandleAPut: null array → NPE, no store. */ \
                     if (arr_val.type == DalvikType::NULL_REF || arr_val.is_null) { \

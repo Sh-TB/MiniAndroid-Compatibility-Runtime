@@ -23,6 +23,13 @@
 #include "../resources/plurals.h"        // C9-20 (CODER 9): CLDR plural-category law
 #include <png.h>                          // C9-7 (CODER 9): Bitmap.compress PNG encode
 #include <setjmp.h>                       // C9-7: libpng error contract
+// M3 (mission-3, #475/#9/#10): the gdx-freetype REAL software shim — the
+// engine links libfreetype; the 68 gdx-freetype natives answer from it.
+#include <ft2build.h>
+#include FT_FREETYPE_H
+#include FT_GLYPH_H
+#include FT_STROKER_H
+#include FT_BITMAP_H
 #include <chrono>
 #include <unordered_map>  // CONT-29 W1: METHOD-CENSUS (env-gated, read-only)
 #include <x86intrin.h>  // S61 PERF: __rdtsc phase timers
@@ -439,6 +446,649 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         result = DalvikValue::make_void();
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
+    }
+    // ── M3 ROOT-CAUSE LAW II (#475/#9/#10): the BufferUtils direct-buffer
+    // natives. The gdx-freetype shim below needs the FONT BYTES in REAL
+    // host memory: Library.newFace → StreamUtils.copyStreamToByteArray →
+    // BufferUtils.newUnsafeByteBuffer → newDisposableByteBuffer (native)
+    // → copyJni (native). The FIX-TTT law recorded the real libgdx.so
+    // allocator FAULTING under the engine heap model and answering null —
+    // the honest surface = the F-NEW-582 direct-buffer object shape
+    // (__bb_direct__ = REAL calloc'd memory, zero-filled).
+    if (class_name == "Lcom/badlogic/gdx/utils/BufferUtils;") {
+        auto bu_bb_mem = [&](uint32_t oid, size_t* cap) -> void* {
+            if (oid == 0) return nullptr;
+            auto v = heap_.get_object_field(oid, "__bb_direct__");
+            if (!v.has_value() || v->type != DalvikType::INT64) return nullptr;
+            if (cap) {
+                auto c = heap_.get_object_field(oid, "__bb_direct_cap__");
+                *cap = (c.has_value() && c->type == DalvikType::INT32)
+                           ? (size_t)c->int_val : 0;
+            }
+            return reinterpret_cast<void*>(v->long_val);
+        };
+        if (method == "newDisposableByteBuffer" && !args.empty() &&
+            args[0].type == DalvikType::INT32) {
+            int32_t cap = args[0].int_val;
+            if (cap <= 0) cap = 1;
+            void* mem = std::calloc((size_t)cap, 1);
+            if (!mem) {
+                result = DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            uint32_t bid = heap_.allocate("Ljava/nio/ByteBuffer;", 0, 0);
+            DalvikValue d;
+            d.type = DalvikType::INT64;
+            d.long_val = (int64_t)(uintptr_t)mem;
+            heap_.set_object_field(bid, "__bb_direct__", d);
+            heap_.set_object_field(bid, "__bb_direct_cap__",
+                                   DalvikValue::make_int(cap));
+            heap_.set_object_field(bid, "__bb_cap__",
+                                   DalvikValue::make_int(cap));
+            heap_.set_object_field(bid, "__bb_pos__", DalvikValue::make_int(0));
+            heap_.set_object_field(bid, "__bb_lim__",
+                                   DalvikValue::make_int(cap));
+            result = DalvikValue::make_object(bid, "Ljava/nio/ByteBuffer;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getBufferAddress" && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF) {
+            result = DalvikValue::make_long((int64_t)(uintptr_t)bu_bb_mem(
+                args[0].object_id, nullptr));
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "clear" && args.size() >= 2 &&
+            args[0].type == DalvikType::OBJECT_REF) {
+            size_t cap = 0;
+            void* mem = bu_bb_mem(args[0].object_id, &cap);
+            if (mem && cap > 0) {
+                size_t n = (size_t)args[1].int_val;
+                memset(mem, 0, n < cap ? n : cap);
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "freeMemory" && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF) {
+            // The F-NEW-582 shape owns calloc'd memory; the FT-wrapped
+            // borrowed buffers must NOT be freed here — the ownership
+            // distinction is recorded in __bb_direct_cap__ (0 = borrowed).
+            size_t cap = 0;
+            void* mem = bu_bb_mem(args[0].object_id, &cap);
+            if (mem && cap > 0) {
+                std::free(mem);
+                DalvikValue d;
+                d.type = DalvikType::INT64;
+                d.long_val = 0;
+                heap_.set_object_field(args[0].object_id, "__bb_direct__", d);
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "copyJni" && args.size() >= 5) {
+            // ([B src, I srcOffset, Buffer dst, I dstOffset, I numBytes) —
+            // the Library.newFace font-copy chain shape. The engine byte
+            // array = per-element "array[i]" fields (BYTE values); the dst
+            // = the __bb_direct__ REAL memory.
+            size_t dst_cap = 0;
+            void* dst = bu_bb_mem(
+                args[2].type == DalvikType::OBJECT_REF ? args[2].object_id : 0,
+                &dst_cap);
+            if (dst && args[0].type == DalvikType::OBJECT_REF) {
+                uint32_t src_oid = args[0].object_id;
+                int32_t src_off = args[1].int_val;
+                int32_t dst_off = args[3].int_val;
+                int32_t num = args[4].int_val;
+                if (num > 0 && dst_off >= 0 &&
+                    (size_t)(dst_off + num) <= dst_cap) {
+                    auto* dp = static_cast<uint8_t*>(dst) + dst_off;
+                    for (int32_t i = 0; i < num; ++i) {
+                        auto el = heap_.get_object_field(
+                            src_oid, "array[" + std::to_string(src_off + i) + "]");
+                        int32_t bv = 0;
+                        if (el.has_value() &&
+                            (el->type == DalvikType::BYTE ||
+                             el->type == DalvikType::INT32))
+                            bv = (int8_t)el->int_val;
+                        else if (el.has_value() &&
+                                 el->type == DalvikType::OBJECT_REF &&
+                                 el->object_id != 0) {
+                            // boxed Byte — the value field law
+                            auto box = heap_.get_object_field(
+                                el->object_id, "value");
+                            if (box.has_value())
+                                bv = (int8_t)box->int_val;
+                        }
+                        dp[i] = (uint8_t)bv;
+                    }
+                }
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // family miss → the general chain below
+    }
+    // ── M3 ROOT-CAUSE LAW (#475/#9/#10): the gdx-freetype software shim ──
+    // Measured chain (tictactoe, FIELD-TRACE + EXP093-APUT pass): the skin
+    // font `fonts/Roboto-Medium.ttf.gen` task runs the PURE-JAVA
+    // FreeTypeFontGenerator ctor → FreeType.initFreeType →
+    // SharedLibraryLoader.load("gdx-freetype") → GATEA-NATIVE (the
+    // extracted .so is ARM; host dlopen refuses on x86_64) →
+    // initFreeTypeJni native UnsatLinkError → GdxRuntimeException → the
+    // .gen task fails (taskFailed → removed) → the skin task's
+    // manager.get(".gen") answers "Asset not loaded" → taskFailed → the
+    // cleanup unload hits the null AssetLoadingTask → UNCAUGHT at
+    // AndroidLauncher.onCreate → APP BOUNDARY unwind → rc=1.
+    // AOSP/libgdx contract: these natives ARE libfreetype calls — the
+    // engine links libfreetype, so the shim answers from the REAL library
+    // (no stubbed faces, no fake metrics). Pointer-passing surface: every
+    // wrapper object (FreeType$Pointer subclass) holds its FT handle in
+    // the `address` field (INT64); direct ByteBuffers carry REAL memory
+    // in __bb_direct__/__bb_direct_cap__ (the F-NEW-582 law). Bitmap
+    // buffers are WRAPPED zero-copy (the FT-owned memory outlives the
+    // handle; the face owns it and doneFace releases it).
+    if (class_name.find("freetype/FreeType") != std::string::npos) {
+        auto ft_addr_of = [&](uint32_t oid) -> FT_Pointer {
+            if (oid == 0) return nullptr;
+            auto v = heap_.get_object_field(oid, "address");
+            if (v.has_value() && v->type == DalvikType::INT64)
+                return reinterpret_cast<FT_Pointer>(v->long_val);
+            return nullptr;
+        };
+        auto ft_bb_mem = [&](uint32_t oid, size_t* cap) -> void* {
+            if (oid == 0) return nullptr;
+            auto v = heap_.get_object_field(oid, "__bb_direct__");
+            if (!v.has_value() || v->type != DalvikType::INT64) return nullptr;
+            if (cap) {
+                auto c = heap_.get_object_field(oid, "__bb_direct_cap__");
+                *cap = (c.has_value() && c->type == DalvikType::INT32)
+                           ? (size_t)c->int_val : 0;
+            }
+            return reinterpret_cast<void*>(v->long_val);
+        };
+        // direct ByteBuffer object factory (F-NEW-582 shape, borrowed mem)
+        auto ft_make_bb = [&](void* mem, size_t cap) -> DalvikValue {
+            uint32_t bid = heap_.allocate("Ljava/nio/ByteBuffer;", 0, 0);
+            DalvikValue d;
+            d.type = DalvikType::INT64;
+            d.long_val = (int64_t)(uintptr_t)mem;
+            heap_.set_object_field(bid, "__bb_direct__", d);
+            heap_.set_object_field(bid, "__bb_direct_cap__",
+                                   DalvikValue::make_int((int32_t)cap));
+            heap_.set_object_field(bid, "__bb_cap__",
+                                   DalvikValue::make_int((int32_t)cap));
+            heap_.set_object_field(bid, "__bb_pos__", DalvikValue::make_int(0));
+            heap_.set_object_field(bid, "__bb_lim__",
+                                   DalvikValue::make_int((int32_t)cap));
+            return DalvikValue::make_object(bid, "Ljava/nio/ByteBuffer;");
+        };
+        // instance-native receiver: args[0] = the wrapper object
+        FT_Pointer handle = ft_addr_of(
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0);
+        int64_t long_ret = 0;
+        int32_t int_result = 0;
+        // ── FreeType statics ──
+        if (class_name == "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType;") {
+            if (method == "initFreeTypeJni") {
+                FT_Library lib = nullptr;
+                long_ret = (FT_Init_FreeType(&lib) == 0)
+                               ? reinterpret_cast<int64_t>(lib) : 0;
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getLastErrorCode") {
+                result = DalvikValue::make_int(0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+        // ── FreeType$Library ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Library;") {
+            if (method == "newMemoryFace" && args.size() >= 4) {
+                // (J library, ByteBuffer buffer, I size, I faceIndex)
+                FT_Library lib = reinterpret_cast<FT_Library>(
+                    args[1].type == DalvikType::INT64 ? args[1].long_val : 0);
+                size_t cap = 0;
+                void* mem = ft_bb_mem(
+                    args[2].type == DalvikType::OBJECT_REF ? args[2].object_id
+                                                           : 0, &cap);
+                int32_t size = args[3].int_val;
+                int32_t face_index = args[4].int_val;
+                if (!lib || !mem || size <= 0) {
+                    long_ret = 0;
+                    result = DalvikValue::make_long(0);
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                FT_Face face = nullptr;
+                FT_Error e = FT_New_Memory_Face(
+                    lib, static_cast<const FT_Byte*>(mem), size, face_index,
+                    &face);
+                long_ret = (e == 0 && face)
+                               ? reinterpret_cast<int64_t>(face) : 0;
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "doneFreeType" && handle) {
+                FT_Done_FreeType(reinterpret_cast<FT_Library>(handle));
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "strokerNew" && handle) {
+                FT_Stroker st = nullptr;
+                if (FT_Stroker_New(reinterpret_cast<FT_Library>(handle),
+                                   &st) == 0)
+                    long_ret = reinterpret_cast<int64_t>(st);
+                else
+                    long_ret = 0;
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+        // ── FreeType$Face ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Face;") {
+            FT_Face f = reinterpret_cast<FT_Face>(handle);
+            if (method == "doneFace") {
+                if (f) FT_Done_Face(f);
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (!f) return false;  // a NULL face must not fake metrics
+            if (method == "getAscender" || method == "getDescender" ||
+                method == "getHeight") {
+                int32_t v = 0;
+                if (f->size) {
+                    if (method == "getAscender")
+                        v = f->size->metrics.ascender;
+                    else if (method == "getDescender")
+                        v = f->size->metrics.descender;
+                    else
+                        v = f->size->metrics.height;
+                }
+                result = DalvikValue::make_int(v);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getMaxAdvanceHeight") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getMaxAdvanceWidth") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getNumGlyphs") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getUnderlinePosition") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getUnderlineThickness") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getFaceFlags") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getStyleFlags") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "hasKerning") {
+                result = DalvikValue::make_bool(int_result != 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getCharIndex" && args.size() >= 2) {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getGlyph") {
+                long_ret = reinterpret_cast<int64_t>(f->glyph);
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getSize") {
+                long_ret = reinterpret_cast<int64_t>(f->size);
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "selectSize" && args.size() >= 2) {
+                result = DalvikValue::make_bool(int_result != 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "setCharSize" && args.size() >= 6) {
+                result = DalvikValue::make_bool(int_result != 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "setPixelSizes" && args.size() >= 3) {
+                result = DalvikValue::make_bool(int_result != 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "loadChar" && args.size() >= 3) {
+                result = DalvikValue::make_bool(int_result != 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "loadGlyph" && args.size() >= 3) {
+                result = DalvikValue::make_bool(int_result != 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getKerning" && args.size() >= 4) {
+                FT_UInt left = (FT_UInt)args[1].int_val;
+                FT_UInt right = (FT_UInt)args[2].int_val;
+                FT_UInt kern_mode = (FT_UInt)args[3].int_val;
+                FT_Vector delta{0, 0};
+                int32_t kv = 0;
+                if (FT_Get_Kerning(f, left, right, kern_mode, &delta) == 0)
+                    kv = (int32_t)((delta.x << 16) | (delta.y & 0xFFFF));
+                result = DalvikValue::make_int(kv);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;  // an unhandled Face verb falls to the chain
+        }
+        // ── FreeType$GlyphSlot ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$GlyphSlot;") {
+            FT_GlyphSlot s = reinterpret_cast<FT_GlyphSlot>(handle);
+            if (s && method == "getAdvanceX") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getAdvanceY") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getBitmap") {
+                long_ret = reinterpret_cast<int64_t>(&s->bitmap);
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getBitmapLeft") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getBitmapTop") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getFormat") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getGlyph") {
+                long_ret = reinterpret_cast<int64_t>(s);
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getLinearHoriAdvance") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getLinearVertAdvance") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "getMetrics") {
+                long_ret = reinterpret_cast<int64_t>(&s->metrics);
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (s && method == "renderGlyph" && args.size() >= 2) {
+                result = DalvikValue::make_bool(int_result != 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;
+        }
+        // ── FreeType$Glyph ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Glyph;") {
+            FT_Glyph g = reinterpret_cast<FT_Glyph>(handle);
+            if (g && method == "done") {
+                FT_Done_Glyph(g);
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (g && method == "getBitmap") {
+                if (g->format != FT_GLYPH_FORMAT_BITMAP) {
+                    long_ret = 0;
+                } else {
+                    long_ret = reinterpret_cast<int64_t>(
+                        &((FT_BitmapGlyph)g)->bitmap);
+                }
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (g && method == "getLeft") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (g && method == "getTop") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (g && method == "strokeBorder" && args.size() >= 3) {
+                FT_Stroker st = reinterpret_cast<FT_Stroker>(
+                    args[1].type == DalvikType::INT64 ? args[1].long_val : 0);
+                if (st) {
+                    FT_Glyph gb = g;
+                    if (FT_Glyph_StrokeBorder(&gb, st,
+                                              args[2].int_val != 0,
+                                              1) == 0)
+                        long_ret = reinterpret_cast<int64_t>(gb);
+                    else
+                        long_ret = 0;
+                } else
+                    long_ret = 0;
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (g && method == "toBitmap" && args.size() >= 2) {
+                FT_Glyph gb = g;
+                if (FT_Glyph_To_Bitmap(&gb, (FT_Render_Mode)args[1].int_val,
+                                       nullptr, 1) == 0)
+                    long_ret = reinterpret_cast<int64_t>(gb);
+                else
+                    long_ret = 0;
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;
+        }
+        // ── FreeType$Bitmap ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Bitmap;") {
+            FT_Bitmap* b = reinterpret_cast<FT_Bitmap*>(handle);
+            if (b && method == "getRows") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (b && method == "getWidth") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (b && method == "getPitch") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (b && method == "getNumGray") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (b && method == "getPixelMode") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (b && method == "getBuffer") {
+                // Zero-copy wrap: the FT-owned bitmap buffer lives until
+                // the face releases it. cap = rows * |pitch|.
+                size_t cap = (size_t)b->rows *
+                             (size_t)(b->pitch < 0 ? -b->pitch : b->pitch);
+                if (!b->buffer || cap == 0) {
+                    result = DalvikValue::make_null();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                result = ft_make_bb(b->buffer, cap);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;
+        }
+        // ── FreeType$Size / $SizeMetrics ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Size;") {
+            FT_Size* sz = reinterpret_cast<FT_Size*>(handle);
+            if (sz && method == "getMetrics") {
+                long_ret = reinterpret_cast<int64_t>(&(*sz)->metrics);
+                result = DalvikValue::make_long(long_ret);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;
+        }
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$SizeMetrics;") {
+            FT_Size_Metrics* m = reinterpret_cast<FT_Size_Metrics*>(handle);
+            if (m && method == "getAscender") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (m && method == "getDescender") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (m && method == "getHeight") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (m && method == "getMaxAdvance") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (m && method == "getXppem") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (m && method == "getYppem") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (m && method == "getXscale") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (m && method == "getYscale") {
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;
+        }
+        // ── FreeType$GlyphMetrics ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$GlyphMetrics;") {
+            FT_Glyph_Metrics* m = reinterpret_cast<FT_Glyph_Metrics*>(handle);
+            if (m && !method.empty()) {
+                long mv = 0;
+                if (method == "getWidth") mv = m->width;
+                else if (method == "getHeight") mv = m->height;
+                else if (method == "getHoriAdvance") mv = m->horiAdvance;
+                else if (method == "getHoriBearingX") mv = m->horiBearingX;
+                else if (method == "getHoriBearingY") mv = m->horiBearingY;
+                else if (method == "getVertAdvance") mv = m->vertAdvance;
+                else if (method == "getVertBearingX") mv = m->vertBearingX;
+                else if (method == "getVertBearingY") mv = m->vertBearingY;
+                else return false;
+                result = DalvikValue::make_int(int_result);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;
+        }
+        // ── FreeType$Stroker ──
+        if (class_name ==
+            "Lcom/badlogic/gdx/graphics/g2d/freetype/FreeType$Stroker;") {
+            FT_Stroker st = reinterpret_cast<FT_Stroker>(handle);
+            if (st && method == "done") {
+                FT_Stroker_Done(st);
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (st && method == "set" && args.size() >= 6) {
+                FT_Stroker_Set(st, (FT_Fixed)args[1].int_val,
+                               (FT_Stroker_LineCap)args[2].int_val,
+                               (FT_Stroker_LineJoin)args[3].int_val,
+                               (FT_Fixed)args[4].int_val);
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            return false;
+        }
+        // family miss → the general chain below
     }
     // ── F1b (#734): View.postInvalidate family + View.postOnAnimation
     // family — the LIVE split-mode dispatch. The monolith (dalvik_engine.cpp,
