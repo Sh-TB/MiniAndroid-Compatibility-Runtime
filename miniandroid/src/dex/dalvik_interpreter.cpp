@@ -23,7 +23,8 @@
 #include "../audio/audio_engine.h"  // CONT-65 F-NEW-356: real-decode media law
 #include <filesystem>
 #include <cstring>  // F-109c: strcmp arith dispatch (S62)
-#include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B frame correlation
+// S12 de-fan (reconstructed): gfx_trace.h include removed — direct-but-unused (zero GfxTrace refs).
+// The genuine emitters keep their direct includes.
 #include "../diagnostics/mem_probe.h"
 #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
 #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
