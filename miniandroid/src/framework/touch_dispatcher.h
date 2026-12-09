@@ -40,7 +40,8 @@
 #ifndef MINIANDROID_TOUCH_DISPATCHER_H
 #define MINIANDROID_TOUCH_DISPATCHER_H
 
-#include "android_shadows.h"
+#include "shadow_view.h"
+#include "shadow_threading.h"
 #include "../third_party/nlohmann_json/include/nlohmann/json.hpp"
 
 #include <functional>

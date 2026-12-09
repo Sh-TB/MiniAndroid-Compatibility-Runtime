@@ -59,7 +59,7 @@
 #define MINIANDROID_FRAMEWORK_PENDING_INTENT_SHADOW_H
 
 #include "shadow_types.h"
-#include "android_shadows.h"  // CODER7 W8-L2: IntentShadow (the fill-in merge)
+#include "shadow_activity.h"
 
 #include <functional>
 #include <map>

@@ -30,7 +30,7 @@
 #define MINIANDROID_FRAMEWORK_TASK_STACK_BUILDER_SHADOW_H
 
 #include "shadow_types.h"
-#include "../framework/android_shadows.h"  // IntentShadow record access
+#include "shadow_activity.h"
 
 #include <cstdint>
 #include <functional>

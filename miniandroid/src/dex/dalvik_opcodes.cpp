@@ -39,7 +39,7 @@
 // EXP-051: Shadow registry integration.
 // S13 split: shadow_registry.h include removed (zero shadow symbols in this TU).
 #include <functional>
-#include "../framework/android_shadows.h"
+#include "shadow_view.h"
 #include "../webview/webview_engine.h"
 #include "../framework/choreographer_shadow.h"  // R-NEW-345 park-drain: vsync during park
 #include "../framework/dialog_shadow.h"

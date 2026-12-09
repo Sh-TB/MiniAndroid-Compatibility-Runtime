@@ -12,7 +12,7 @@
 #ifndef MINIANDROID_VIEW_RENDERER_H
 #define MINIANDROID_VIEW_RENDERER_H
 
-#include "../framework/android_shadows.h"
+#include "shadow_view.h"
 #include "software_renderer.h"
 #include "../third_party/nlohmann_json/include/nlohmann/json.hpp"
 #include <string>

@@ -18,6 +18,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <map>
+// S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+#include "shadow_view.h"
 
 namespace miniandroid {
 namespace resources {

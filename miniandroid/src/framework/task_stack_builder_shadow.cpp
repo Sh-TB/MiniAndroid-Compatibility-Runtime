@@ -9,6 +9,8 @@
 #include "../dex/dalvik_engine_types.h"  // DalvikValue/DalvikType (the array-element law)
 
 #include <iostream>
+// S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+#include "shadow_activity.h"
 
 namespace miniandroid {
 namespace framework {

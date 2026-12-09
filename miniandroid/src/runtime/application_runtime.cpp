@@ -26,7 +26,10 @@
 #include "dex/dalvik_engine_impl.h"
 // EXP-051: Android framework shadow registry.
 #include "framework/shadow_registry.h"
-#include "framework/android_shadows.h"
+#include "shadow_threading.h"
+#include "shadow_activity.h"
+#include "shadow_view.h"
+#include "shadow_app.h"
 #include "framework/pending_intent_shadow.h"
 #include "framework/dialog_shadow.h"
 #include "framework/clipboard_shadow.h"

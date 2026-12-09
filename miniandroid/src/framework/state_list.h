@@ -22,7 +22,7 @@
 #ifndef MINIANDROID_FRAMEWORK_STATE_LIST_H
 #define MINIANDROID_FRAMEWORK_STATE_LIST_H
 
-#include "android_shadows.h"
+#include "shadow_view.h"
 
 #include <cstdint>
 #include <functional>

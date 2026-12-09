@@ -111,7 +111,10 @@ struct SampleProfiler {
 // sideload path again.
 #include <openssl/evp.h>
 // EXP-086 Phase 7 (B4 FIX): ShadowRegistry + HandlerShadow for Runnable queue
-#include "framework/android_shadows.h"
+#include "shadow_threading.h"
+#include "shadow_activity.h"
+#include "shadow_view.h"
+#include "shadow_app.h"
 #include "framework/dialog_shadow.h"
 // GATE A (issue #370): installed-environment inspection surface.
 #include "diagnostics/install_inspection.h"

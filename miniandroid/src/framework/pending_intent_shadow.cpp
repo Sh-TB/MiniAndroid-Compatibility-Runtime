@@ -8,6 +8,8 @@
 #include "../diagnostics/file_io_trace.h"
 
 #include <iostream>
+// S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+#include "shadow_activity.h"
 
 namespace miniandroid { namespace framework {
 

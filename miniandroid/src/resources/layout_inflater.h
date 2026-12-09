@@ -26,7 +26,7 @@
 #include "axml_parser.h"
 #include "attribute_set_store.h"  // F-C4-617: XmlAttrRecord for the onInflate hook
 #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: framework ancestry law
-#include "../framework/android_shadows.h"
+#include "shadow_view.h"
 #include "../apk/apk_parser.h"
 
 namespace miniandroid {

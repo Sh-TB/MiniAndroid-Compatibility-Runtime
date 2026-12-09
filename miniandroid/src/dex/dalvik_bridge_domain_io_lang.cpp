@@ -11,6 +11,11 @@
 #include "dex/dalvik_bridge_frame.h"
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
+// S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+#include "shadow_threading.h"
+#include "shadow_activity.h"
+#include "shadow_view.h"
+#include "shadow_app.h"
 
 namespace miniandroid {
 namespace dalvik {

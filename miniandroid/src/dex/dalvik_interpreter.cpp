@@ -40,7 +40,10 @@
 // EXP-051: Shadow registry integration.
 #include "../framework/shadow_registry.h"
 #include <functional>
-#include "../framework/android_shadows.h"
+#include "shadow_activity.h"
+#include "shadow_view.h"
+#include "shadow_app.h"
+#include "shadow_threading.h"  // S14 G4 (IWYU): g_f642_sc_park_wake (threading globals)
 #include "../webview/webview_engine.h"
 #include "../framework/choreographer_shadow.h"  // R-NEW-345 park-drain: vsync during park
 #include "../framework/dialog_shadow.h"

@@ -8,6 +8,9 @@
 #include <cstdlib>
 #include <functional>
 #include <iostream>
+// S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+#include "shadow_threading.h"
+#include "shadow_view.h"
 
 namespace miniandroid {
 namespace framework {

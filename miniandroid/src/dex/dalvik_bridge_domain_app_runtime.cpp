@@ -11,7 +11,9 @@
 #include "dex/dalvik_bridge_frame.h"
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
-#include "framework/android_shadows.h"  // F-NEW-689: ThreadShadow full type
+#include "shadow_threading.h"
+#include "shadow_activity.h"
+#include "shadow_view.h"
 #include "framework/vector_raster.h"  // S27-W1: the vector rasterization law
 #include <limits>  // W20-K (S237-WS6): INVALID_ROW_ID
 

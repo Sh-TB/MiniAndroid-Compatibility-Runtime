@@ -24,7 +24,9 @@
 #include "../resources/res_id.h"  // S67 A2: canonical complexToDimensionPixelSize law
 #include "../resources/res_config.h"  // G04 §4: device_config() density law
 // EXP-086 Phase 7 (B4 FIX): HandlerShadow for Runnable queue drain
-#include "../framework/android_shadows.h"
+#include "shadow_threading.h"
+#include "shadow_activity.h"
+#include "shadow_view.h"
 #include "../framework/scroller_shadow.h"  // S130 R-NEW-427
 #include "../framework/gesture_detector_shadow.h"  // S130 R-NEW-429
 #include "../webview/webview_engine.h"

@@ -14,7 +14,9 @@
 
 
 #include "../framework/heap_adapter.h"
-#include "../framework/android_shadows.h"   // F1b (#734): HandlerShadow queue
+#include "shadow_threading.h"
+#include "shadow_activity.h"
+#include "shadow_view.h"
 #include "../framework/choreographer_shadow.h"  // F1b (#734): delay observer
 #include "../framework/bitmap_shadow.h"  // S109 ROOT-033: getDrawable raster decode
 #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: AOSP framework ancestry law

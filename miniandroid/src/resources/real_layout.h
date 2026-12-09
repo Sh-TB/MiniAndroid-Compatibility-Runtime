@@ -16,7 +16,7 @@
 #include "arsc_parser.h"
 #include "axml_parser.h"
 #include "../apk/apk_parser.h"
-#include "../framework/android_shadows.h"
+#include "shadow_view.h"
 #include <string>
 #include <vector>
 #include <memory>

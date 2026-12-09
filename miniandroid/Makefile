@@ -299,6 +299,72 @@ TEST_EXECUTABLE = $(BUILDDIR)/miniandroid_test
 JSON_DIR = third_party/nlohmann_json
 JSON_INCLUDE = -I$(JSON_DIR)/include
 
+# ===== S14 G3: build-configuration fingerprint stamps (#612, #754) =====
+# DEFECT (S13 matrix scenario 10, PENDING): make tracks mtimes, not command
+# lines - editing CXXFLAGS left stale -O2 objects in the tree (silent
+# mixed-profile binaries) unless `make clean` was forced. An environment
+# override is equally ineffective (plain `=` assignments in this file win).
+# LAW: an object is valid iff (a) its source/header closure is unchanged
+# (the .d graph) AND (b) the compile configuration that produced it is
+# unchanged. Mechanism (the DALVIK_MODE_STAMP pattern): the effective
+# config - compiler identity+version, expanded flags, include contract -
+# is hashed into a stamp FILENAME; a config change materializes a NEW
+# stamp (newest mtime) which invalidates exactly the objects compiled
+# under that config family, nothing else. C, C++, quickjs and link
+# configurations are fingerprinted SEPARATELY. Stamps are content-bearing
+# (cat one to see what built the tree) and written atomically (tmp+mv).
+# Per-rule literal suffixes (CONT-37 -g0, WAVE-7 params, tier -O1) are
+# frozen contracts layered on the variable config; they cannot change
+# through variables, so the base-config fingerprint covers them.
+CXX_VERSION := $(shell $(CXX) -dumpfullversion 2>/dev/null || $(CXX) -dumpversion 2>/dev/null)
+CC_VERSION := $(shell gcc -dumpfullversion 2>/dev/null || gcc -dumpversion 2>/dev/null)
+CXX_CONF_HASH := $(shell printf '%s' "cxx=$(CXX)|v=$(CXX_VERSION)|flags=$(CXXFLAGS)|inc=$(INCLUDES)|$(JSON_INCLUDE)" | sha256sum | cut -c1-16)
+CC_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC" | sha256sum | cut -c1-16)
+QJS_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=$(QUICKJS_CFLAGS)" | sha256sum | cut -c1-16)
+LINK_CONF_HASH := $(shell printf '%s' "ld=$(CXX)|v=$(CXX_VERSION)|$(CXXFLAGS)|-rdynamic|libs=$(LIBS) $(FONTS_LIBS)" | sha256sum | cut -c1-16)
+CONF_DIR = $(BUILDDIR)/.config
+CXX_CONF_STAMP = $(CONF_DIR)/cxx_$(CXX_CONF_HASH).stamp
+CC_CONF_STAMP = $(CONF_DIR)/c_$(CC_CONF_HASH).stamp
+QJS_CONF_STAMP = $(CONF_DIR)/qjs_$(QJS_CONF_HASH).stamp
+LINK_CONF_STAMP = $(CONF_DIR)/link_$(LINK_CONF_HASH).stamp
+
+$(CXX_CONF_STAMP):
+	@mkdir -p $(CONF_DIR)
+	@rm -f $(CONF_DIR)/cxx_*.stamp
+	@printf 'cxx=%s\nversion=%s\nflags=%s\nincludes=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(INCLUDES)' '$(JSON_INCLUDE)' > $@.tmp
+	@mv $@.tmp $@
+$(CC_CONF_STAMP):
+	@mkdir -p $(CONF_DIR)
+	@rm -f $(CONF_DIR)/c_*.stamp
+	@printf 'cc=gcc\nversion=%s\nflags=-O2 -fPIC\n' '$(CC_VERSION)' > $@.tmp
+	@mv $@.tmp $@
+$(QJS_CONF_STAMP):
+	@mkdir -p $(CONF_DIR)
+	@rm -f $(CONF_DIR)/qjs_*.stamp
+	@printf 'cc=gcc\nversion=%s\nflags=%s\n' '$(CC_VERSION)' '$(QUICKJS_CFLAGS)' > $@.tmp
+	@mv $@.tmp $@
+$(LINK_CONF_STAMP):
+	@mkdir -p $(CONF_DIR)
+	@rm -f $(CONF_DIR)/link_*.stamp
+	@printf 'ld=%s\nversion=%s\nflags=%s\nlibs=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(LIBS)' '$(FONTS_LIBS)' > $@.tmp
+	@mv $@.tmp $@
+
+# Wire every command that embeds a config to that config's stamp. Core,
+# main and test objects carry the C++ stamp; the two C shims and quickjs
+# carry the C stamp; the executable carries the link stamp (a LIBS-only
+# change relinks WITHOUT recompiling). Test executables need no wiring:
+# they depend on CORE_OBJECTS, which rebuild under any C++ config change,
+# and their own one-command compile+link reruns then.
+$(CORE_OBJECTS): $(CXX_CONF_STAMP)
+$(MAIN_OBJECT): $(CXX_CONF_STAMP)
+$(TEST_OBJECT): $(CXX_CONF_STAMP)
+$(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o: $(CC_CONF_STAMP)
+$(QUICKJS_OBJECTS): $(QJS_CONF_STAMP)
+$(EXECUTABLE): | $(LINK_CONF_STAMP)
+# (S16 reconstruction note: order-only — the link recipe uses $^, so a normal
+# prerequisite would pass the stamp FILE to ld; order-only still re-links
+# when the stamp is recreated, matching the verified G3 test-6 semantics.)
+
 # F-NEW-387 anchor set (CONT-113): the Android-soname ELF anchors
 # (libm.so/liblog.so/libc.so/libdl.so/libstdc++.so under build/anchor_libs)
 # are a REQUIRED build artifact of the native loader, not an optional
@@ -701,6 +767,8 @@ version: $(EXECUTABLE)
 MEGABATCH_SOURCE = $(SRCDIR)/exp007_012_megabatch_main.cpp
 MEGABATCH_OBJECT = $(BUILDDIR)/exp007_012_megabatch_main.o
 MEGABATCH_EXECUTABLE = $(BUILDDIR)/miniandroid_megabatch
+# S14 G3: the megabatch object compiles under the C++ config - stamp it.
+$(MEGABATCH_OBJECT): $(CXX_CONF_STAMP)
 
 megabatch: $(MEGABATCH_EXECUTABLE)
 	@echo "MEGA BATCH build complete: $(MEGABATCH_EXECUTABLE)"
