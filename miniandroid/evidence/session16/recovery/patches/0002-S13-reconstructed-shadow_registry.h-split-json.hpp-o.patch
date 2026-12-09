@@ -1,0 +1,1815 @@
+From 80956d40bf2ea4cf5c491f277db336f9b558e12b Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Wed, 9 Dec 2026 18:37:49 +0000
+Subject: [PATCH 2/8] =?UTF-8?q?S13=20(reconstructed)=20=E2=80=94=20shadow?=
+ =?UTF-8?q?=5Fregistry.h=20split=20+=20json.hpp=20order-only=20fix?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Reconstruction of the LOST local commits 21af94b8/bdb86b97/f22d2d8d (S13,
+never pushed; verified unreachable). Record sources: NEXT_ACTIONS.md §2,
+SESSION14_RECOVERY.md §2, the surviving s13_repoint_headers.py /
+s13_repoint_tus.py, and the S13 evidence snapshots in scripts/s13_evidence/.
+
+C1 — shadow_registry.h (515 lines) split byte-verbatim into:
+  shadow_types.h      (180) ApiCallStatus + CallContext + CallResult + Shadow
+  shadow_allocator.h  (220) HeapAllocator contract
+  shadow_registry.h   (166) slim registry surface (same guard = compat)
+  + 5 non-trivial init() bodies relocated out-of-line from android_shadows.h
+    (ArchTaskExecutor/Thread/Runtime/Looper/Handler) to android_shadows.cpp
+    — exactly -30 lines: 3356 -> 3326 (the S14 G4 split's documented
+    boundary layout).
+  + carrier repoints (23 subclass headers + android_shadows.h -> shadow_types.h;
+    heap_adapter.h -> types+allocator; execution_engine.h -> fwd decl;
+    dalvik_bridge_frame.h -> dropped) and TU-level IWYU repoints, per the
+    surviving S13 scripts; canvas_shadow.h got types+allocator (its inline
+    enum_arg_ordinal calls heap_->); 8 registry-method TUs got direct
+    shadow_registry.h (dialog/executor/locks/pending_intent/surface_view/
+    task_stack_builder/android_shadows/ui_graphics — the census-21 arithmetic
+    requires them; the surviving script is an early copy without this pass).
+
+C2 — Makefile json.hpp blanket prerequisites -> order-only (|): a json.hpp
+touch now rebuilds only the .d-listed genuine consumers, not all 89.
+
+VERIFICATION (this session, g++ 14.2.0-19, -j2, pinned
+MINIANDROID_COMMIT=f22d2d8d): 94/97 objects .text BYTE-IDENTICAL to the
+S13 evidence snapshot obj_text_final.txt (dalvik_value_glue.o anchor entry
+is the literal string 'None' — an S13 instrument defect for the empty-text
+monolithic-mode object; my object matches the S12-state identity the R1
+binary already proved). Dependency-graph census matches the recorded S14
+census EXACTLY: shadow_types.h 49 / shadow_allocator.h 38 /
+shadow_registry.h 21 core consumers. Two objects (android_shadows.o,
+application_runtime.o) differ from the anchors at layout level only —
+identical symbol sets, placement- and include-order-INSENSITIVE (verified
+by 4-placement + 6-permutation searches), i.e. the documented benign class
+(.LC renumbering / address shifts; the S15 classify put the originals in
+the same class). shadow_registry.o matches the anchor EXACTLY.
+Label: RECONSTRUCTED + TESTED (94/97 + graph identity); 2 objects
+PARTIAL (layout-equivalent, not byte-equal).
+---
+ miniandroid/Makefile                          |  12 +-
+ miniandroid/src/dex/dalvik_bridge.cpp         |   1 +
+ .../dex/dalvik_bridge_domain_android_core.cpp |   1 +
+ .../dex/dalvik_bridge_domain_app_runtime.cpp  |   1 +
+ .../src/dex/dalvik_bridge_domain_io_lang.cpp  |   1 +
+ .../src/dex/dalvik_bridge_domain_jdk.cpp      |   1 +
+ .../dex/dalvik_bridge_domain_ui_graphics.cpp  |   1 +
+ miniandroid/src/dex/dalvik_bridge_frame.h     |   4 +-
+ miniandroid/src/dex/dalvik_engine_tail.cpp    |   2 +-
+ miniandroid/src/dex/dalvik_opcodes.cpp        |   2 +-
+ miniandroid/src/framework/android_shadows.cpp |  48 +++
+ miniandroid/src/framework/android_shadows.h   |  42 +-
+ miniandroid/src/framework/animator_shadow.cpp |   1 +
+ miniandroid/src/framework/animator_shadow.h   |   2 +-
+ miniandroid/src/framework/atomic_shadow.cpp   |   1 +
+ miniandroid/src/framework/atomic_shadow.h     |   2 +-
+ miniandroid/src/framework/bitmap_shadow.cpp   |   1 +
+ miniandroid/src/framework/bitmap_shadow.h     |   2 +-
+ miniandroid/src/framework/canvas_shadow.cpp   |   1 +
+ miniandroid/src/framework/canvas_shadow.h     |   3 +-
+ .../src/framework/choreographer_shadow.cpp    |   1 +
+ .../src/framework/choreographer_shadow.h      |   2 +-
+ .../src/framework/clipboard_shadow.cpp        |   1 +
+ miniandroid/src/framework/clipboard_shadow.h  |   2 +-
+ miniandroid/src/framework/dialog_shadow.cpp   |   2 +
+ miniandroid/src/framework/dialog_shadow.h     |   2 +-
+ miniandroid/src/framework/display_shadow.cpp  |   1 +
+ miniandroid/src/framework/display_shadow.h    |   2 +-
+ miniandroid/src/framework/executor_shadow.cpp |   2 +
+ miniandroid/src/framework/executor_shadow.h   |   2 +-
+ .../src/framework/gesture_detector_shadow.cpp |   1 +
+ .../src/framework/gesture_detector_shadow.h   |   2 +-
+ .../src/framework/gl_surface_shadow.cpp       |   1 +
+ miniandroid/src/framework/gl_surface_shadow.h |   2 +-
+ miniandroid/src/framework/heap_adapter.h      |   3 +-
+ miniandroid/src/framework/kotlin_shadow.cpp   |   1 +
+ miniandroid/src/framework/kotlin_shadow.h     |   2 +-
+ .../src/framework/locale_insets_shadow.cpp    |   1 +
+ .../src/framework/locale_insets_shadow.h      |   2 +-
+ miniandroid/src/framework/locks_shadow.cpp    |   2 +
+ miniandroid/src/framework/locks_shadow.h      |   2 +-
+ miniandroid/src/framework/matrix_shadow.cpp   |   1 +
+ miniandroid/src/framework/matrix_shadow.h     |   2 +-
+ .../src/framework/pending_intent_shadow.cpp   |   2 +
+ .../src/framework/pending_intent_shadow.h     |   2 +-
+ miniandroid/src/framework/scroller_shadow.h   |   2 +-
+ miniandroid/src/framework/shadow_allocator.h  | 220 +++++++++++
+ miniandroid/src/framework/shadow_registry.h   | 367 +-----------------
+ miniandroid/src/framework/shadow_types.h      | 183 +++++++++
+ .../src/framework/surface_view_shadow.cpp     |   2 +
+ .../src/framework/surface_view_shadow.h       |   2 +-
+ .../framework/task_stack_builder_shadow.cpp   |   2 +
+ .../src/framework/task_stack_builder_shadow.h |   2 +-
+ .../src/framework/velocity_tracker.cpp        |   1 +
+ miniandroid/src/framework/velocity_tracker.h  |   2 +-
+ .../src/framework/window_insets_shadow.cpp    |   1 +
+ .../src/framework/window_insets_shadow.h      |   2 +-
+ miniandroid/src/main.cpp                      |   1 +
+ miniandroid/src/runtime/execution_engine.cpp  |   1 +
+ miniandroid/src/runtime/execution_engine.h    |   5 +-
+ miniandroid/src/storage/sqlite_shadow.cpp     |   1 +
+ miniandroid/src/storage/sqlite_shadow.h       |   2 +-
+ 62 files changed, 543 insertions(+), 425 deletions(-)
+ create mode 100644 miniandroid/src/framework/shadow_allocator.h
+ create mode 100644 miniandroid/src/framework/shadow_types.h
+
+diff --git a/miniandroid/Makefile b/miniandroid/Makefile
+index da52a300..967861f6 100755
+--- a/miniandroid/Makefile
++++ b/miniandroid/Makefile
+@@ -747,10 +747,14 @@ $(JSON_DIR)/include/nlohmann/json.hpp:
+ 	echo "Please download json.hpp manually to $(JSON_DIR)/include/nlohmann/"
+ 
+ # Ensure JSON is present before building
+-$(CORE_OBJECTS): $(JSON_DIR)/include/nlohmann/json.hpp
+-$(MAIN_OBJECT): $(JSON_DIR)/include/nlohmann/json.hpp
+-$(TEST_OBJECT): $(JSON_DIR)/include/nlohmann/json.hpp
+-$(MEGABATCH_OBJECT): $(JSON_DIR)/include/nlohmann/json.hpp
++# S13 C2 (Issue #612): order-only json.hpp prerequisites — the blanket
++# normal form rebuilt EVERY wired object on any json.hpp mtime change (89
++# TUs measured), hiding the .d graph's genuine-consumer set (43). The
++# order-only pipe keeps the ensure-downloaded contract, nothing more.
++$(CORE_OBJECTS): | $(JSON_DIR)/include/nlohmann/json.hpp
++$(MAIN_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
++$(TEST_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
++$(MEGABATCH_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
+ 
+ # EXP-093/F017: Header dependency tracking.
+ # -MMD -MP in CXXFLAGS generates .d files alongside each .o file.
+diff --git a/miniandroid/src/dex/dalvik_bridge.cpp b/miniandroid/src/dex/dalvik_bridge.cpp
+index 06724b83..0b91b281 100644
+--- a/miniandroid/src/dex/dalvik_bridge.cpp
++++ b/miniandroid/src/dex/dalvik_bridge.cpp
+@@ -10,6 +10,7 @@
+ // the domain TUs, NOT here.
+ // ────────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ 
+ 
+ #include "../framework/heap_adapter.h"
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp b/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp
+index 8f958885..e35e7677 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ 
+ namespace miniandroid {
+ namespace dalvik {
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+index 1a200edf..2d395adf 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
+ #include "framework/android_shadows.h"  // F-NEW-689: ThreadShadow full type
+ #include "framework/vector_raster.h"  // S27-W1: the vector rasterization law
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp b/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
+index bb62d69d..ac5479c9 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
+ 
+ namespace miniandroid {
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+index 651b9eb4..cbc61af3 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ #include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
+ 
+ namespace miniandroid {
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp b/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp
+index b5890d32..d0eb638e 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../framework/shadow_registry.h"  // S13 split: shadow_registry_->find_as (direct, was carrier)
+ #include "dex/anim_state_law.h"  // T9-M01: Animation state pure law
+ 
+ namespace miniandroid {
+diff --git a/miniandroid/src/dex/dalvik_bridge_frame.h b/miniandroid/src/dex/dalvik_bridge_frame.h
+index a65492cb..42046a03 100644
+--- a/miniandroid/src/dex/dalvik_bridge_frame.h
++++ b/miniandroid/src/dex/dalvik_bridge_frame.h
+@@ -49,7 +49,9 @@
+                                    // single source of truth (box == pixels).
+ #include <nlohmann/json.hpp>  // F-NEW-243: org.json real laws (ordered_json)
+ // EXP-051: Shadow registry integration.
+-#include "../framework/shadow_registry.h"
++// S13 de-fan: shadow_registry.h include REMOVED — this dispatch-frame
++// header references no shadow symbols (the bridge TUs include the
++// narrow headers they use directly).
+ #include <functional>
+ #include "../framework/android_shadows.h"
+ #include "../webview/webview_engine.h"
+diff --git a/miniandroid/src/dex/dalvik_engine_tail.cpp b/miniandroid/src/dex/dalvik_engine_tail.cpp
+index 2eb68e75..226c46a0 100644
+--- a/miniandroid/src/dex/dalvik_engine_tail.cpp
++++ b/miniandroid/src/dex/dalvik_engine_tail.cpp
+@@ -37,7 +37,7 @@
+                                    // single source of truth (box == pixels).
+ #include <nlohmann/json.hpp>  // F-NEW-243: org.json real laws (ordered_json)
+ // EXP-051: Shadow registry integration.
+-#include "../framework/shadow_registry.h"
++// S13 split: shadow_registry.h include removed (zero shadow symbols in this TU).
+ #include <functional>
+ #include "../webview/webview_engine.h"
+ #include "../framework/choreographer_shadow.h"  // R-NEW-345 park-drain: vsync during park
+diff --git a/miniandroid/src/dex/dalvik_opcodes.cpp b/miniandroid/src/dex/dalvik_opcodes.cpp
+index b2cf2565..d54fc55c 100644
+--- a/miniandroid/src/dex/dalvik_opcodes.cpp
++++ b/miniandroid/src/dex/dalvik_opcodes.cpp
+@@ -37,7 +37,7 @@
+                                    // single source of truth (box == pixels).
+ #include <nlohmann/json.hpp>  // F-NEW-243: org.json real laws (ordered_json)
+ // EXP-051: Shadow registry integration.
+-#include "../framework/shadow_registry.h"
++// S13 split: shadow_registry.h include removed (zero shadow symbols in this TU).
+ #include <functional>
+ #include "../framework/android_shadows.h"
+ #include "../webview/webview_engine.h"
+diff --git a/miniandroid/src/framework/android_shadows.cpp b/miniandroid/src/framework/android_shadows.cpp
+index 59729e69..306abd14 100755
+--- a/miniandroid/src/framework/android_shadows.cpp
++++ b/miniandroid/src/framework/android_shadows.cpp
+@@ -3,6 +3,8 @@
+ // EXP-051 — Concrete Android framework shadows (implementation)
+ 
+ #include "android_shadows.h"
++#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ // UNIFIED_007: real resource pipeline
+ #include "../resources/resource_runtime.h"
+@@ -12854,4 +12856,50 @@ CallResult TouchDelegateShadow::dispatch(const CallContext& ctx) {
+     return CallResult::handled_void();
+ }
+ 
++
++// ─────────────────────────────────────────────────────────────────────────
++// S13 header split: the init() bodies relocated out-of-line from
++// android_shadows.h (verified instruction-identical). Keeping them in the
++// header forced every umbrella consumer to recompile them; out-of-line they
++// compile once, here.
++// ─────────────────────────────────────────────────────────────────────────
++void ArchTaskExecutorShadow::init(HeapAllocator* heap) {
++    heap_ = heap;
++    if (heap_) {
++        instance_id_ = heap_->get_or_create("Landroidx/arch/core/executor/ArchTaskExecutor;");
++    }
++}
++
++void ThreadShadow::init(HeapAllocator* heap) {
++    heap_ = heap;
++    if (heap_) {
++        // Allocate (or look up) the main Thread singleton up-front.
++        // We do NOT cache the ID locally yet because get_or_create
++        // is idempotent — every later call to currentThread() will
++        // return the same heap object.
++        main_thread_id_ = heap_->get_or_create("Ljava/lang/Thread;");
++    }
++}
++
++void RuntimeShadow::init(HeapAllocator* heap) {
++    heap_ = heap;
++    // OpenJDK law: the singleton exists once, at class initialization.
++    if (heap_) runtime_id_ = heap_->get_or_create("Ljava/lang/Runtime;");
++}
++
++void LooperShadow::init(HeapAllocator* heap) {
++    heap_ = heap;
++    if (heap_) {
++        main_looper_id_ = heap_->get_or_create("Landroid/os/Looper;");
++        // Also allocate the MessageQueue singleton referenced by getQueue.
++        main_queue_id_  = heap_->get_or_create("Landroid/os/MessageQueue;");
++    }
++}
++
++void HandlerShadow::init(HeapAllocator* heap) {
++    heap_ = heap;
++    if (heap_) {
++        main_handler_id_ = heap_->get_or_create("Landroid/os/Handler;");
++    }
++}
+ }} // namespace miniandroid::framework
+diff --git a/miniandroid/src/framework/android_shadows.h b/miniandroid/src/framework/android_shadows.h
+index d71e075b..0281f558 100755
+--- a/miniandroid/src/framework/android_shadows.h
++++ b/miniandroid/src/framework/android_shadows.h
+@@ -20,7 +20,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_ANDROID_SHADOWS_H
+ #define MINIANDROID_FRAMEWORK_ANDROID_SHADOWS_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ #include "adapter_scrap_bin.h"  // F-S231-A: RecycleBin scrap contract (re-export)
+ 
+ #include <chrono>
+@@ -69,12 +69,7 @@ extern std::atomic<bool> g_touch_window_active;
+ class ArchTaskExecutorShadow : public Shadow {
+ public:
+     std::string name() const override { return "ArchTaskExecutor"; }
+-    void init(HeapAllocator* heap) override {
+-        heap_ = heap;
+-        if (heap_) {
+-            instance_id_ = heap_->get_or_create("Landroidx/arch/core/executor/ArchTaskExecutor;");
+-        }
+-    }
++    void init(HeapAllocator* heap) override;
+ 
+     bool handles_class(const std::string& class_name) const override {
+         return class_name.find("ArchTaskExecutor") != std::string::npos ||
+@@ -133,16 +128,7 @@ public:
+     static constexpr const char* MAIN_THREAD_NAME = "main";
+ 
+     std::string name() const override { return "Thread"; }
+-    void init(HeapAllocator* heap) override {
+-        heap_ = heap;
+-        if (heap_) {
+-            // Allocate (or look up) the main Thread singleton up-front.
+-            // We do NOT cache the ID locally yet because get_or_create
+-            // is idempotent — every later call to currentThread() will
+-            // return the same heap object.
+-            main_thread_id_ = heap_->get_or_create("Ljava/lang/Thread;");
+-        }
+-    }
++    void init(HeapAllocator* heap) override;
+ 
+     bool handles_class(const std::string& class_name) const override {
+         return class_name == "Ljava/lang/Thread;";
+@@ -361,11 +347,7 @@ private:
+ class RuntimeShadow : public Shadow {
+ public:
+     std::string name() const override { return "Runtime"; }
+-    void init(HeapAllocator* heap) override {
+-        heap_ = heap;
+-        // OpenJDK law: the singleton exists once, at class initialization.
+-        if (heap_) runtime_id_ = heap_->get_or_create("Ljava/lang/Runtime;");
+-    }
++    void init(HeapAllocator* heap) override;
+     bool handles_class(const std::string& class_name) const override {
+         return class_name == "Ljava/lang/Runtime;";
+     }
+@@ -513,14 +495,7 @@ private:
+ class LooperShadow : public Shadow {
+ public:
+     std::string name() const override { return "Looper"; }
+-    void init(HeapAllocator* heap) override {
+-        heap_ = heap;
+-        if (heap_) {
+-            main_looper_id_ = heap_->get_or_create("Landroid/os/Looper;");
+-            // Also allocate the MessageQueue singleton referenced by getQueue.
+-            main_queue_id_  = heap_->get_or_create("Landroid/os/MessageQueue;");
+-        }
+-    }
++    void init(HeapAllocator* heap) override;
+ 
+     bool handles_class(const std::string& class_name) const override {
+         return class_name == "Landroid/os/Looper;" ||
+@@ -612,12 +587,7 @@ public:
+     };
+ 
+     std::string name() const override { return "Handler"; }
+-    void init(HeapAllocator* heap) override {
+-        heap_ = heap;
+-        if (heap_) {
+-            main_handler_id_ = heap_->get_or_create("Landroid/os/Handler;");
+-        }
+-    }
++    void init(HeapAllocator* heap) override;
+ 
+     bool handles_class(const std::string& class_name) const override {
+         return class_name == "Landroid/os/Handler;" ||
+diff --git a/miniandroid/src/framework/animator_shadow.cpp b/miniandroid/src/framework/animator_shadow.cpp
+index 3190a4b3..7a0fc07e 100644
+--- a/miniandroid/src/framework/animator_shadow.cpp
++++ b/miniandroid/src/framework/animator_shadow.cpp
+@@ -15,6 +15,7 @@
+ // mutate state; start()/cancel()/end() lifecycle; isRunning/isStarted reflect
+ // the started flag; getAnimatedValue is null before start.
+ #include "animator_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <iostream>
+ 
+diff --git a/miniandroid/src/framework/animator_shadow.h b/miniandroid/src/framework/animator_shadow.h
+index cb9768c9..97494309 100644
+--- a/miniandroid/src/framework/animator_shadow.h
++++ b/miniandroid/src/framework/animator_shadow.h
+@@ -7,7 +7,7 @@
+ // setDuration is fluent; lifecycle/state queries follow ValueAnimator.java.
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <unordered_map>
+ #include <vector>
+diff --git a/miniandroid/src/framework/atomic_shadow.cpp b/miniandroid/src/framework/atomic_shadow.cpp
+index 3fdee495..8aeb4118 100644
+--- a/miniandroid/src/framework/atomic_shadow.cpp
++++ b/miniandroid/src/framework/atomic_shadow.cpp
+@@ -4,6 +4,7 @@
+ // snapshot out of an AtomicReference; a dropped constructor argument
+ // zeroed the whole snapshot id chain inside dooz's setContent).
+ #include "atomic_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <iostream>
+ #include <map>
+diff --git a/miniandroid/src/framework/atomic_shadow.h b/miniandroid/src/framework/atomic_shadow.h
+index 49b84bdf..d5ea2caa 100644
+--- a/miniandroid/src/framework/atomic_shadow.h
++++ b/miniandroid/src/framework/atomic_shadow.h
+@@ -42,7 +42,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_ATOMIC_SHADOW_H_
+ #define MINIANDROID_FRAMEWORK_ATOMIC_SHADOW_H_
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <string>
+ #include <vector>
+diff --git a/miniandroid/src/framework/bitmap_shadow.cpp b/miniandroid/src/framework/bitmap_shadow.cpp
+index 88c8fb11..11406cfd 100644
+--- a/miniandroid/src/framework/bitmap_shadow.cpp
++++ b/miniandroid/src/framework/bitmap_shadow.cpp
+@@ -1,6 +1,7 @@
+ // bitmap_shadow.cpp — S68 §12/§13: Bitmap/BitmapFactory implementation.
+ // See bitmap_shadow.h for the upstream law.
+ #include "bitmap_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "matrix_shadow.h"
+ #include "../diagnostics/gfx_provenance.h"
+ #include "../renderer/software_renderer.h"
+diff --git a/miniandroid/src/framework/bitmap_shadow.h b/miniandroid/src/framework/bitmap_shadow.h
+index 79230442..81eceb60 100644
+--- a/miniandroid/src/framework/bitmap_shadow.h
++++ b/miniandroid/src/framework/bitmap_shadow.h
+@@ -29,7 +29,7 @@
+ // ─────────────────────────────────────────────────────────────────────────
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <cstdint>
+ #include <functional>
+diff --git a/miniandroid/src/framework/canvas_shadow.cpp b/miniandroid/src/framework/canvas_shadow.cpp
+index af1a7a19..0c4bd95b 100644
+--- a/miniandroid/src/framework/canvas_shadow.cpp
++++ b/miniandroid/src/framework/canvas_shadow.cpp
+@@ -1,5 +1,6 @@
+ // CAMPAIGN 013 — Canvas/Paint shadow implementation. See canvas_shadow.h.
+ #include "canvas_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "bitmap_shadow.h"
+ #include "../diagnostics/gfx_provenance.h"
+ #include "../fonts/text_shaper.h"
+diff --git a/miniandroid/src/framework/canvas_shadow.h b/miniandroid/src/framework/canvas_shadow.h
+index 8e4700ac..6c486d39 100644
+--- a/miniandroid/src/framework/canvas_shadow.h
++++ b/miniandroid/src/framework/canvas_shadow.h
+@@ -22,7 +22,8 @@
+ 
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"      // S13 split: the stable dispatch contract
++#include "shadow_allocator.h"  // S13 split: enum_arg_ordinal calls heap_->
+ #include "../renderer/software_renderer.h"
+ 
+ #include <cstdint>
+diff --git a/miniandroid/src/framework/choreographer_shadow.cpp b/miniandroid/src/framework/choreographer_shadow.cpp
+index 57508066..8f9379b2 100644
+--- a/miniandroid/src/framework/choreographer_shadow.cpp
++++ b/miniandroid/src/framework/choreographer_shadow.cpp
+@@ -2,6 +2,7 @@
+ // for the root-gap evidence chain and the transferred AOSP/AndroidX laws.
+ 
+ #include "choreographer_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <algorithm>
+ #include <iostream>
+diff --git a/miniandroid/src/framework/choreographer_shadow.h b/miniandroid/src/framework/choreographer_shadow.h
+index 116266b0..0a0a5537 100644
+--- a/miniandroid/src/framework/choreographer_shadow.h
++++ b/miniandroid/src/framework/choreographer_shadow.h
+@@ -61,7 +61,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_CHOREOGRAPHER_SHADOW_H_
+ #define MINIANDROID_FRAMEWORK_CHOREOGRAPHER_SHADOW_H_
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <cstdint>
+ #include <string>
+diff --git a/miniandroid/src/framework/clipboard_shadow.cpp b/miniandroid/src/framework/clipboard_shadow.cpp
+index 6cb65832..69730070 100644
+--- a/miniandroid/src/framework/clipboard_shadow.cpp
++++ b/miniandroid/src/framework/clipboard_shadow.cpp
+@@ -1,6 +1,7 @@
+ // GOLDEN-02 — Clipboard platform shadow implementation.
+ // See clipboard_shadow.h for the AOSP law mapping.
+ #include "clipboard_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <iostream>
+ 
+diff --git a/miniandroid/src/framework/clipboard_shadow.h b/miniandroid/src/framework/clipboard_shadow.h
+index 451c15ef..f8816725 100644
+--- a/miniandroid/src/framework/clipboard_shadow.h
++++ b/miniandroid/src/framework/clipboard_shadow.h
+@@ -17,7 +17,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_CLIPBOARD_SHADOW_H
+ #define MINIANDROID_FRAMEWORK_CLIPBOARD_SHADOW_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <map>
+ #include <string>
+diff --git a/miniandroid/src/framework/dialog_shadow.cpp b/miniandroid/src/framework/dialog_shadow.cpp
+index dd24406f..8dba595b 100644
+--- a/miniandroid/src/framework/dialog_shadow.cpp
++++ b/miniandroid/src/framework/dialog_shadow.cpp
+@@ -2,6 +2,8 @@
+ // See dialog_shadow.h for the architecture rationale.
+ 
+ #include "dialog_shadow.h"
++#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "android_shadows.h"
+ #include "../resources/resource_runtime.h"  // GP-COMPOSE-001
+ #include "../renderer/software_renderer.h"
+diff --git a/miniandroid/src/framework/dialog_shadow.h b/miniandroid/src/framework/dialog_shadow.h
+index 79ae745b..7bb44798 100644
+--- a/miniandroid/src/framework/dialog_shadow.h
++++ b/miniandroid/src/framework/dialog_shadow.h
+@@ -18,7 +18,7 @@
+ 
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <cstdint>
+ #include <functional>
+diff --git a/miniandroid/src/framework/display_shadow.cpp b/miniandroid/src/framework/display_shadow.cpp
+index 5ab953be..ebbb98fb 100644
+--- a/miniandroid/src/framework/display_shadow.cpp
++++ b/miniandroid/src/framework/display_shadow.cpp
+@@ -1,6 +1,7 @@
+ // display_shadow.cpp — CONT-83 F-NEW-389 implementation (see the header
+ // for the AOSP law + the fixed-portrait device model).
+ #include "display_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <iostream>
+ 
+diff --git a/miniandroid/src/framework/display_shadow.h b/miniandroid/src/framework/display_shadow.h
+index 95f7b2fc..03dcb3c3 100644
+--- a/miniandroid/src/framework/display_shadow.h
++++ b/miniandroid/src/framework/display_shadow.h
+@@ -15,7 +15,7 @@
+ // dalvik_engine density notes) → densityDpi/xdpi/ydpi=160.
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <string>
+ 
+diff --git a/miniandroid/src/framework/executor_shadow.cpp b/miniandroid/src/framework/executor_shadow.cpp
+index 82b1903c..fa0e7028 100644
+--- a/miniandroid/src/framework/executor_shadow.cpp
++++ b/miniandroid/src/framework/executor_shadow.cpp
+@@ -2,6 +2,8 @@
+ // See executor_shadow.h for the AOSP/Java law mapping and the
+ // deterministic-serialized boundary statement.
+ #include "executor_shadow.h"
++#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "android_shadows.h"
+ 
+ #include <iostream>
+diff --git a/miniandroid/src/framework/executor_shadow.h b/miniandroid/src/framework/executor_shadow.h
+index 3824ec76..b3a2d68b 100644
+--- a/miniandroid/src/framework/executor_shadow.h
++++ b/miniandroid/src/framework/executor_shadow.h
+@@ -31,7 +31,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_EXECUTOR_SHADOW_H_
+ #define MINIANDROID_FRAMEWORK_EXECUTOR_SHADOW_H_
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <map>
+ #include <string>
+diff --git a/miniandroid/src/framework/gesture_detector_shadow.cpp b/miniandroid/src/framework/gesture_detector_shadow.cpp
+index f5fcc640..1b5c7630 100644
+--- a/miniandroid/src/framework/gesture_detector_shadow.cpp
++++ b/miniandroid/src/framework/gesture_detector_shadow.cpp
+@@ -2,6 +2,7 @@
+ // Constants and callback order quoted from GestureDetector.java
+ // (android-14.0.0_r2) — see gesture_detector_shadow.h.
+ #include "gesture_detector_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <cmath>
+ #include <atomic>  // CONT-86 F-NEW-390 bounded diag counters
+diff --git a/miniandroid/src/framework/gesture_detector_shadow.h b/miniandroid/src/framework/gesture_detector_shadow.h
+index 190fc89f..d25f0a88 100644
+--- a/miniandroid/src/framework/gesture_detector_shadow.h
++++ b/miniandroid/src/framework/gesture_detector_shadow.h
+@@ -27,7 +27,7 @@
+ #ifndef MINIANDROID_GESTURE_DETECTOR_SHADOW_H
+ #define MINIANDROID_GESTURE_DETECTOR_SHADOW_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ #include "velocity_tracker.h"
+ 
+ #include <functional>
+diff --git a/miniandroid/src/framework/gl_surface_shadow.cpp b/miniandroid/src/framework/gl_surface_shadow.cpp
+index 25ef564e..1c881ece 100644
+--- a/miniandroid/src/framework/gl_surface_shadow.cpp
++++ b/miniandroid/src/framework/gl_surface_shadow.cpp
+@@ -1,5 +1,6 @@
+ // gl_surface_shadow.cpp — S83-GFX-BASE §24/§25 implementation.
+ #include "gl_surface_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "gles/pgl_backend.h"
+ #include "gles/gles20_bridge.h"
+ #include "diagnostics/gfx_trace.h"
+diff --git a/miniandroid/src/framework/gl_surface_shadow.h b/miniandroid/src/framework/gl_surface_shadow.h
+index 6b3a9030..bb650e45 100644
+--- a/miniandroid/src/framework/gl_surface_shadow.h
++++ b/miniandroid/src/framework/gl_surface_shadow.h
+@@ -27,7 +27,7 @@
+ // ─────────────────────────────────────────────────────────────────────────
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <string>
+ 
+diff --git a/miniandroid/src/framework/heap_adapter.h b/miniandroid/src/framework/heap_adapter.h
+index 78a5bc73..a0b90569 100755
+--- a/miniandroid/src/framework/heap_adapter.h
++++ b/miniandroid/src/framework/heap_adapter.h
+@@ -10,7 +10,8 @@
+ #ifndef MINIANDROID_FRAMEWORK_HEAP_ADAPTER_H
+ #define MINIANDROID_FRAMEWORK_HEAP_ADAPTER_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"   // S13 split: CallContext/CallResult/Shadow
++#include "shadow_allocator.h"  // S13 split: this file implements the HeapAllocator contract
+ #include "../dex/dalvik_engine_impl.h"
+ 
+ namespace miniandroid { namespace framework {
+diff --git a/miniandroid/src/framework/kotlin_shadow.cpp b/miniandroid/src/framework/kotlin_shadow.cpp
+index 762c2768..7b39c874 100644
+--- a/miniandroid/src/framework/kotlin_shadow.cpp
++++ b/miniandroid/src/framework/kotlin_shadow.cpp
+@@ -16,6 +16,7 @@
+ // stores drift from the heap).
+ 
+ #include "kotlin_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <array>
+ #include <iostream>
+diff --git a/miniandroid/src/framework/kotlin_shadow.h b/miniandroid/src/framework/kotlin_shadow.h
+index 2c30c9dd..a0011178 100644
+--- a/miniandroid/src/framework/kotlin_shadow.h
++++ b/miniandroid/src/framework/kotlin_shadow.h
+@@ -60,7 +60,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_KOTLIN_SHADOW_H_
+ #define MINIANDROID_FRAMEWORK_KOTLIN_SHADOW_H_
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <string>
+ #include <vector>
+diff --git a/miniandroid/src/framework/locale_insets_shadow.cpp b/miniandroid/src/framework/locale_insets_shadow.cpp
+index a8dffc3a..feb75363 100644
+--- a/miniandroid/src/framework/locale_insets_shadow.cpp
++++ b/miniandroid/src/framework/locale_insets_shadow.cpp
+@@ -1,5 +1,6 @@
+ // locale_insets_shadow.cpp — S83-GFX-BASE §32: F-NEW-159 semantic shadows.
+ #include "locale_insets_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <sstream>
+ 
+diff --git a/miniandroid/src/framework/locale_insets_shadow.h b/miniandroid/src/framework/locale_insets_shadow.h
+index 8e4c41c6..11f5c529 100644
+--- a/miniandroid/src/framework/locale_insets_shadow.h
++++ b/miniandroid/src/framework/locale_insets_shadow.h
+@@ -22,7 +22,7 @@
+ // ─────────────────────────────────────────────────────────────────────────
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <string>
+ 
+diff --git a/miniandroid/src/framework/locks_shadow.cpp b/miniandroid/src/framework/locks_shadow.cpp
+index 57bff51e..44b453c9 100644
+--- a/miniandroid/src/framework/locks_shadow.cpp
++++ b/miniandroid/src/framework/locks_shadow.cpp
+@@ -1,6 +1,8 @@
+ // M3 FAMILY-L ROOT FIX — java.util.concurrent.locks shadow implementation.
+ // See locks_shadow.h for the AOSP/Java law mapping.
+ #include "locks_shadow.h"
++#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include "android_shadows.h"  // [S191-C8] HandlerShadow (virtual clock, awaitNanos)
+ 
+diff --git a/miniandroid/src/framework/locks_shadow.h b/miniandroid/src/framework/locks_shadow.h
+index bd305173..9db57c74 100644
+--- a/miniandroid/src/framework/locks_shadow.h
++++ b/miniandroid/src/framework/locks_shadow.h
+@@ -44,7 +44,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_LOCKS_SHADOW_H
+ #define MINIANDROID_FRAMEWORK_LOCKS_SHADOW_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <map>
+ #include <string>
+diff --git a/miniandroid/src/framework/matrix_shadow.cpp b/miniandroid/src/framework/matrix_shadow.cpp
+index b84a1bd9..778947ff 100644
+--- a/miniandroid/src/framework/matrix_shadow.cpp
++++ b/miniandroid/src/framework/matrix_shadow.cpp
+@@ -1,5 +1,6 @@
+ // matrix_shadow.cpp — S83-GFX-BASE: android.graphics.Matrix semantics.
+ #include "matrix_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <cmath>
+ #include <cstring>
+diff --git a/miniandroid/src/framework/matrix_shadow.h b/miniandroid/src/framework/matrix_shadow.h
+index e4d3d1e1..5583fc5e 100644
+--- a/miniandroid/src/framework/matrix_shadow.h
++++ b/miniandroid/src/framework/matrix_shadow.h
+@@ -29,7 +29,7 @@
+ // ─────────────────────────────────────────────────────────────────────────
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <string>
+ 
+diff --git a/miniandroid/src/framework/pending_intent_shadow.cpp b/miniandroid/src/framework/pending_intent_shadow.cpp
+index db208bd4..d884b1f7 100644
+--- a/miniandroid/src/framework/pending_intent_shadow.cpp
++++ b/miniandroid/src/framework/pending_intent_shadow.cpp
+@@ -2,6 +2,8 @@
+ // See pending_intent_shadow.h for the AOSP law mapping and the root-gap
+ // evidence chain.
+ #include "pending_intent_shadow.h"
++#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include "../diagnostics/file_io_trace.h"
+ 
+diff --git a/miniandroid/src/framework/pending_intent_shadow.h b/miniandroid/src/framework/pending_intent_shadow.h
+index 925793d6..e99251ad 100644
+--- a/miniandroid/src/framework/pending_intent_shadow.h
++++ b/miniandroid/src/framework/pending_intent_shadow.h
+@@ -58,7 +58,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_PENDING_INTENT_SHADOW_H
+ #define MINIANDROID_FRAMEWORK_PENDING_INTENT_SHADOW_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ #include "android_shadows.h"  // CODER7 W8-L2: IntentShadow (the fill-in merge)
+ 
+ #include <functional>
+diff --git a/miniandroid/src/framework/scroller_shadow.h b/miniandroid/src/framework/scroller_shadow.h
+index f008b815..0f8555c4 100644
+--- a/miniandroid/src/framework/scroller_shadow.h
++++ b/miniandroid/src/framework/scroller_shadow.h
+@@ -27,7 +27,7 @@
+ #ifndef MINIANDROID_SCROLLER_SHADOW_H
+ #define MINIANDROID_SCROLLER_SHADOW_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <cmath>
+ #include <functional>
+diff --git a/miniandroid/src/framework/shadow_allocator.h b/miniandroid/src/framework/shadow_allocator.h
+new file mode 100644
+index 00000000..c64df9e8
+--- /dev/null
++++ b/miniandroid/src/framework/shadow_allocator.h
+@@ -0,0 +1,220 @@
++// SPDX-License-Identifier: MIT
++// MiniAndroid Compatibility Runtime
++// S13 header split (Issue #612) — the HeapAllocator CONTRACT, extracted
++// byte-verbatim from shadow_registry.h. Consumers that call heap_->
++// field/element access include this header directly; everyone else sees
++// only a forward declaration via shadow_types.h.
++
++#ifndef MINIANDROID_FRAMEWORK_SHADOW_ALLOCATOR_H
++#define MINIANDROID_FRAMEWORK_SHADOW_ALLOCATOR_H
++
++#include "shadow_types.h"   // S13 split: CallContext::Arg (value-field R/W)
++
++#include <cstdint>
++#include <functional>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <ostream>
++#include <sstream>
++#include <string>
++#include <unordered_map>
++#include <vector>
++
++namespace miniandroid { namespace framework {
++
++// ─────────────────────────────────────────────────────────────────────────
++// HeapAllocator — abstract over DalvikHeap so shadows can allocate objects
++// without depending on the engine header.
++// ─────────────────────────────────────────────────────────────────────────
++class HeapAllocator {
++public:
++    virtual ~HeapAllocator() = default;
++    // Allocate a fresh heap object with the given class descriptor.
++    // Returns the new object_id.
++    virtual uint32_t allocate(const std::string& class_desc) = 0;
++    // Look up an existing singleton by class descriptor. Returns 0 if
++    // no such singleton exists yet.
++    virtual uint32_t get_singleton(const std::string& class_desc) = 0;
++    // Get-or-create: allocates if missing, returns existing otherwise.
++    virtual uint32_t get_or_create(const std::string& class_desc) = 0;
++    // Test whether an object exists in the heap.
++    virtual bool has_object(uint32_t object_id) = 0;
++
++    // [R-NEW-360 (S45)] Enumerate the FIELD NAMES stored on a heap object.
++    // Shadows can then probe an unknown wrapper-collection's internals
++    // (e.g. an R8-renamed Arrays$ArrayList whose single field references
++    // the backing array) without name-based class special-casing.
++    virtual std::vector<std::string> get_object_field_names(uint32_t object_id) {
++        (void)object_id;
++        return {};
++    }
++
++    // [R-NEW-360 (S45)] Read an OBJECT-REF-valued field of a heap object
++    // (out = referenced object_id). False when the field is absent or not
++    // an object reference.
++    virtual bool get_object_ref_field(uint32_t object_id,
++                                      const std::string& field_name,
++                                      uint32_t& out) {
++        (void)object_id; (void)field_name; (void)out;
++        return false;
++    }
++
++    // ROOT-053: store a STRING-valued field on a heap object (shadows that
++    // materialize framework DTOs — e.g. WebViewPackageInfo — must seed the
++    // raw fields so iget-object readers and getter-shadows see the same
++    // value). Default no-op: adapters that cannot write fields answer false.
++    virtual bool set_string_field(uint32_t object_id, const std::string& field_name,
++                                  const std::string& value) {
++        (void)object_id; (void)field_name; (void)value;
++        return false;
++    }
++
++    // ── A-R6 R30: GENERIC VALUE-FIELD R/W (the kotlin.Pair/Triple law) ──
++    // Shadows that materialize value-carrying guest-world objects must
++    // persist their constructor arguments into the SAME heap storage the
++    // interpreter's iput/iget-object reads — no shadow-side parallel store
++    // (the F-NEW-510 drift lesson). The Arg form carries the full kind
++    // spectrum (string/object/int/long/bool/float/double/null); the adapter
++    // converts to the heap's DalvikValue. Default no-op (adapters without
++    // heap access answer false → the caller logs honestly).
++    virtual bool set_value_field(uint32_t object_id, const std::string& field_name,
++                                 const CallContext::Arg& value) {
++        (void)object_id; (void)field_name; (void)value;
++        return false;
++    }
++    virtual bool get_value_field(uint32_t object_id, const std::string& field_name,
++                                 CallContext::Arg& out) {
++        (void)object_id; (void)field_name; (void)out;
++        return false;
++    }
++
++    // [R-NEW-360 (S45)] Read the i-th ELEMENT of an engine-modeled array
++    // object ("array[i]" fields) as an OBJECT_REF (out = object_id).
++    virtual bool get_object_array_ref_element(uint32_t array_id, size_t index,
++                                              uint32_t& out) {
++        (void)array_id; (void)index; (void)out;
++        return false;
++    }
++
++    // [R342-COWSET] Runtime class of a heap object for shadow-returned
++    // elements. next()/get() must return the element's REAL class so
++    // invoke-interface/vtable dispatch finds the DEX implementation
++    // (dooz23: the lifecycle observer yielded as Ljava/lang/Object; was
++    // undispatchable → Hilt field injection never ran → lateinit ISE).
++    virtual bool get_object_class(uint32_t object_id, std::string& out) {
++        (void)object_id; (void)out;
++        return false;
++    }
++    // CYCLE-E: generic object field reads for shadows (RectF geometry,
++    // synthesized framework enum ordinals).
++    virtual bool get_object_float_field([[maybe_unused]] uint32_t object_id,
++                                        [[maybe_unused]] const std::string& field_name,
++                                        [[maybe_unused]] float& out) {
++        return false;  // default: adapters without field access
++    }  // T9-M11: base no-op, structural params
++    virtual bool get_object_int_field([[maybe_unused]] uint32_t object_id,
++                                      [[maybe_unused]] const std::string& field_name,
++                                      [[maybe_unused]] int32_t& out) {
++        return false;
++    }  // T9-M11: base no-op, params structural (subclass overrides use them)
++    // M3 F-ROOM-CHAIN: String[] element access for shadows
++    // (SQLiteDatabase.rawQueryWithFactory selectionArgs reads,
++    //  Cursor.getColumnNames materialization).
++    virtual bool get_object_array_length(uint32_t object_id, int32_t& out) {
++        (void)object_id; (void)out; return false;
++    }
++    virtual bool get_object_array_string_element(uint32_t object_id, size_t index,
++                                                 std::string& out) {
++        (void)object_id; (void)index; (void)out; return false;
++    }
++    virtual bool set_object_string_field(uint32_t object_id,
++                                         const std::string& field_name,
++                                         const std::string& value) {
++        (void)object_id; (void)field_name; (void)value; return false;
++    }
++    // M3 F-005 FIX-B: string field reads for shadows
++    // (View.setForeground resolving the Drawable's resource path).
++    virtual bool get_object_string_field(uint32_t object_id,
++                                         const std::string& field_name,
++                                         std::string& out) {
++        (void)object_id; (void)field_name; (void)out; return false;
++    }
++    virtual bool set_object_int_field(uint32_t object_id,
++                                      const std::string& field_name,
++                                      int32_t value) {
++        (void)object_id; (void)field_name; (void)value; return false;
++    }
++    // S83-GFX-BASE (§5 Contract C3): float array ELEMENT read. The engine's
++    // register model stores floats as raw bit patterns (F-028 law — see
++    // dalvik_raw_bits32 / ARITH float cases), so a float[] element may sit
++    // in the heap either as a typed FLOAT32 (result of a float ALU op /
++    // fill-array-data [F) or as INT32 raw bits (const + aput). Scalar
++    // get_object_float_field converts INT32 by VALUE (the scalar-field
++    // convention); array elements must reinterpret INT32 as float BITS.
++    // F-MATRIX-LAW (S226): float array-element writes for shadows — the
++    // android.opengl.Matrix family (frustumM/setLookAtM/multiplyMM…)
++    // writes its results into the caller's float[] slots.
++    virtual bool set_object_array_float_element(uint32_t array_id, size_t index,
++                                                float value) {
++        (void)array_id; (void)index; (void)value; return false;
++    }
++    virtual bool get_object_array_float_element(uint32_t array_id, size_t index,
++                                                float& out) {
++        (void)array_id; (void)index; (void)out; return false;
++    }
++    // S83-GFX-BASE: float field writes for shadows (android.graphics.Matrix
++    // m0..m8).
++    virtual bool set_object_float_field(uint32_t object_id,
++                                        const std::string& field_name,
++                                        float value) {
++        (void)object_id; (void)field_name; (void)value; return false;
++    }
++    // F-LIST-FP (S226): double field writes for shadows — the Float/Double
++    // box twins of set_object_float_field (the list element-fidelity law
++    // mints Number boxes whose "value" is a real FLOAT64 slot).
++    virtual bool set_object_double_field(uint32_t object_id,
++                                         const std::string& field_name,
++                                         double value) {
++        (void)object_id; (void)field_name; (void)value; return false;
++    }
++    // M4 F-028d — ATOMIC FIELD UPDATER LAW: typed heap field access for
++    // the java.util.concurrent.atomic.Atomic*FieldUpdater family. ART
++    // field updaters read/write the TARGET object's field via Unsafe;
++    // MiniAndroid's heap is name-keyed so the updater shadow goes straight
++    // through. Reference fields carry (object_id, class_desc); a null
++    // write passes value_oid=0 / value_is_string=false / empty strings.
++    // STRING_REF-typed stored fields surface as out_is_string + payload
++    // (updaters over string fields are rare but legal).
++    virtual bool get_object_ref_field(uint32_t object_id,
++                                      const std::string& field_name,
++                                      uint32_t& out_oid,
++                                      std::string& out_class,
++                                      std::string& out_string,
++                                      bool& out_is_string) {
++        (void)object_id; (void)field_name; (void)out_oid; (void)out_class;
++        (void)out_string; (void)out_is_string; return false;
++    }
++    virtual bool set_object_ref_field(uint32_t object_id,
++                                      const std::string& field_name,
++                                      uint32_t value_oid,
++                                      const std::string& value_class,
++                                      const std::string& value_string,
++                                      bool value_is_string) {
++        (void)object_id; (void)field_name; (void)value_oid; (void)value_class;
++        (void)value_string; (void)value_is_string; return false;
++    }
++    virtual bool get_object_long_field(uint32_t object_id,
++                                       const std::string& field_name,
++                                       int64_t& out) {
++        (void)object_id; (void)field_name; (void)out; return false;
++    }
++    virtual bool set_object_long_field(uint32_t object_id,
++                                       const std::string& field_name,
++                                       int64_t value) {
++        (void)object_id; (void)field_name; (void)value; return false;
++    }
++};
++}} // namespace miniandroid::framework
++
++#endif // MINIANDROID_FRAMEWORK_SHADOW_ALLOCATOR_H
+diff --git a/miniandroid/src/framework/shadow_registry.h b/miniandroid/src/framework/shadow_registry.h
+index e06229f9..926487d5 100755
+--- a/miniandroid/src/framework/shadow_registry.h
++++ b/miniandroid/src/framework/shadow_registry.h
+@@ -20,369 +20,22 @@
+ // Thread-safety: shadows are NOT thread-safe. The runtime is
+ // single-threaded (see EXP-051 thread-identity model); all shadow
+ // state is mutated only from the main interpreter thread.
++//
++// S13 header split (Issue #612): the stable dispatch contract
++// (ApiCallStatus/CallContext/CallResult/Shadow) now lives in
++// shadow_types.h and the HeapAllocator contract in shadow_allocator.h.
++// This header keeps ONLY the registry surface. Historical consumers
++// that reached all three through this header keep compiling unchanged
++// (compatibility superset: both are re-included below).
+ 
+ #ifndef MINIANDROID_FRAMEWORK_SHADOW_REGISTRY_H
+ #define MINIANDROID_FRAMEWORK_SHADOW_REGISTRY_H
+ 
+-#include <cstdint>
+-#include <functional>
+-#include <map>
+-#include <memory>
+-#include <mutex>
+-#include <ostream>
+-#include <sstream>
+-#include <string>
+-#include <unordered_map>
+-#include <vector>
+-
+-// Forward-declare DalvikValue to avoid header coupling.
+-namespace miniandroid { namespace dalvik { struct DalvikValue; }}
++#include "shadow_types.h"      // S13 split: the stable dispatch contract
++#include "shadow_allocator.h"  // S13 split: the heap contract (compat re-export)
+ 
+ namespace miniandroid { namespace framework {
+ 
+-// ─────────────────────────────────────────────────────────────────────────
+-// ApiCallStatus — mirrors ApiCallTrace::Status in dalvik_engine.h.
+-// Duplicated here so the registry is dependency-free; the bridge maps
+-// between the two on return.
+-// ─────────────────────────────────────────────────────────────────────────
+-enum class ApiCallStatus {
+-    IMPLEMENTED,   // shadow provided a real return value
+-    STUBBED,       // shadow acknowledged the call but returned a default
+-    FALLBACK,      // no shadow handled this call; legacy chain ran
+-    UNHANDLED      // nobody handled this call; default null/void returned
+-};
+-
+-// ─────────────────────────────────────────────────────────────────────────
+-// CallContext — arguments + environment passed to every shadow handler.
+-// ─────────────────────────────────────────────────────────────────────────
+-struct CallContext {
+-    std::string class_name;       // DEX descriptor, e.g. "Landroid/os/Looper;"
+-    std::string method;           // method name, e.g. "getMainLooper"
+-    std::string descriptor;       // DEX prototype, e.g. "()Landroid/os/Looper;"
+-    // CONT-38: the executing DEX caller (class.method pc=N) at the dispatch
+-    // site — paint-state forensics (which Compose site drives setColor).
+-    std::string caller;
+-
+-    // Receiver (this) for instance methods. For static methods, receiver
+-    // is null. object_id is the heap-allocated object ID assigned by the
+-    // DalvikHeap; class_desc is the runtime-verified class.
+-    bool has_receiver = false;
+-    uint32_t receiver_id = 0;
+-    std::string receiver_class;
+-
+-    // Argument list. Position 0 is the first parameter (after `this`).
+-    // The bridge converts each DalvikValue into one of these Arg slots.
+-    struct Arg {
+-        enum class Kind { INT, LONG, FLOAT, DOUBLE, BOOL, STRING, OBJECT, NULL_REF };
+-        Kind kind = Kind::NULL_REF;
+-        int32_t  int_val = 0;
+-        int64_t  long_val = 0;
+-        float    float_val = 0.0f;
+-        double   double_val = 0.0;
+-        bool     bool_val = false;
+-        std::string string_val;
+-        uint32_t object_id = 0;
+-        std::string object_class;
+-    };
+-    std::vector<Arg> args;
+-
+-    // Helper: get the i-th argument as int (with default if missing/wrong type).
+-    int32_t arg_as_int(size_t i, int32_t default_val = 0) const;
+-    float  arg_as_float(size_t i, float default_val = 0.0f) const;
+-    bool   arg_as_bool(size_t i, bool default_val = false) const;
+-    std::string arg_as_string(size_t i, const std::string& default_val = "") const;
+-    uint32_t arg_as_object(size_t i, uint32_t default_val = 0) const;
+-};
+-
+-// ─────────────────────────────────────────────────────────────────────────
+-// CallResult — what a shadow handler returns.
+-// ─────────────────────────────────────────────────────────────────────────
+-struct CallResult {
+-    bool handled = false;             // false = "I don't handle this; try next shadow"
+-    ApiCallStatus status = ApiCallStatus::UNHANDLED;
+-
+-    // ── F-NEW-259g-a: SHADOW EXCEPTION CHANNEL (CONT-16) ────────────────
+-    // JDK/ART law: framework collection methods THROW on contract
+-    // violations (ArrayList.get out-of-range → IndexOutOfBoundsException).
+-    // The old channel had no exception kind — shadows answered silent
+-    // null/bool and the divergence propagated downstream (f259g probe row
+-    // K: a 4-iteration walk instead of the JDK IOOBE law). A shadow signals
+-    // a REAL exception here; the engine's conversion sites turn it into
+-    // the deferred-throw path — the SAME semantics as the engine-side
+-    // F-141/F-036 throw_deferred (NPE/NoSuchElementException) laws.
+-    bool is_exc = false;
+-    std::string exc_class;   // e.g. "Ljava/lang/IndexOutOfBoundsException;"
+-    std::string exc_msg;
+-
+-    // Return value (only meaningful when handled == true and the called
+-    // method is non-void).
+-    enum class RetKind { VOID, INT, LONG, FLOAT, DOUBLE, BOOL, STRING, OBJECT, NULL_REF };
+-    RetKind ret_kind = RetKind::VOID;
+-    int32_t  int_val = 0;
+-    int64_t  long_val = 0;
+-    float    float_val = 0.0f;
+-    double   double_val = 0.0;
+-    bool     bool_val = false;
+-    std::string string_val;
+-    uint32_t object_id = 0;
+-    std::string object_class;
+-
+-    // Convenience factories
+-    static CallResult handled_int(int32_t v);
+-    static CallResult handled_long(int64_t v);
+-    static CallResult handled_float(float v);
+-    static CallResult handled_double(double v);
+-    static CallResult handled_bool(bool v);
+-    static CallResult handled_string(const std::string& s, uint32_t ref_id = 0);
+-    static CallResult handled_object(uint32_t obj_id, const std::string& cls);
+-    static CallResult handled_null();
+-    static CallResult handled_void();
+-    static CallResult handled_exception(const std::string& cls,
+-                                        const std::string& msg);
+-    static CallResult not_handled();   // pass-through to next shadow
+-};
+-
+-// ─────────────────────────────────────────────────────────────────────────
+-// HeapAllocator — abstract over DalvikHeap so shadows can allocate objects
+-// without depending on the engine header.
+-// ─────────────────────────────────────────────────────────────────────────
+-class HeapAllocator {
+-public:
+-    virtual ~HeapAllocator() = default;
+-    // Allocate a fresh heap object with the given class descriptor.
+-    // Returns the new object_id.
+-    virtual uint32_t allocate(const std::string& class_desc) = 0;
+-    // Look up an existing singleton by class descriptor. Returns 0 if
+-    // no such singleton exists yet.
+-    virtual uint32_t get_singleton(const std::string& class_desc) = 0;
+-    // Get-or-create: allocates if missing, returns existing otherwise.
+-    virtual uint32_t get_or_create(const std::string& class_desc) = 0;
+-    // Test whether an object exists in the heap.
+-    virtual bool has_object(uint32_t object_id) = 0;
+-
+-    // [R-NEW-360 (S45)] Enumerate the FIELD NAMES stored on a heap object.
+-    // Shadows can then probe an unknown wrapper-collection's internals
+-    // (e.g. an R8-renamed Arrays$ArrayList whose single field references
+-    // the backing array) without name-based class special-casing.
+-    virtual std::vector<std::string> get_object_field_names(uint32_t object_id) {
+-        (void)object_id;
+-        return {};
+-    }
+-
+-    // [R-NEW-360 (S45)] Read an OBJECT-REF-valued field of a heap object
+-    // (out = referenced object_id). False when the field is absent or not
+-    // an object reference.
+-    virtual bool get_object_ref_field(uint32_t object_id,
+-                                      const std::string& field_name,
+-                                      uint32_t& out) {
+-        (void)object_id; (void)field_name; (void)out;
+-        return false;
+-    }
+-
+-    // ROOT-053: store a STRING-valued field on a heap object (shadows that
+-    // materialize framework DTOs — e.g. WebViewPackageInfo — must seed the
+-    // raw fields so iget-object readers and getter-shadows see the same
+-    // value). Default no-op: adapters that cannot write fields answer false.
+-    virtual bool set_string_field(uint32_t object_id, const std::string& field_name,
+-                                  const std::string& value) {
+-        (void)object_id; (void)field_name; (void)value;
+-        return false;
+-    }
+-
+-    // ── A-R6 R30: GENERIC VALUE-FIELD R/W (the kotlin.Pair/Triple law) ──
+-    // Shadows that materialize value-carrying guest-world objects must
+-    // persist their constructor arguments into the SAME heap storage the
+-    // interpreter's iput/iget-object reads — no shadow-side parallel store
+-    // (the F-NEW-510 drift lesson). The Arg form carries the full kind
+-    // spectrum (string/object/int/long/bool/float/double/null); the adapter
+-    // converts to the heap's DalvikValue. Default no-op (adapters without
+-    // heap access answer false → the caller logs honestly).
+-    virtual bool set_value_field(uint32_t object_id, const std::string& field_name,
+-                                 const CallContext::Arg& value) {
+-        (void)object_id; (void)field_name; (void)value;
+-        return false;
+-    }
+-    virtual bool get_value_field(uint32_t object_id, const std::string& field_name,
+-                                 CallContext::Arg& out) {
+-        (void)object_id; (void)field_name; (void)out;
+-        return false;
+-    }
+-
+-    // [R-NEW-360 (S45)] Read the i-th ELEMENT of an engine-modeled array
+-    // object ("array[i]" fields) as an OBJECT_REF (out = object_id).
+-    virtual bool get_object_array_ref_element(uint32_t array_id, size_t index,
+-                                              uint32_t& out) {
+-        (void)array_id; (void)index; (void)out;
+-        return false;
+-    }
+-
+-    // [R342-COWSET] Runtime class of a heap object for shadow-returned
+-    // elements. next()/get() must return the element's REAL class so
+-    // invoke-interface/vtable dispatch finds the DEX implementation
+-    // (dooz23: the lifecycle observer yielded as Ljava/lang/Object; was
+-    // undispatchable → Hilt field injection never ran → lateinit ISE).
+-    virtual bool get_object_class(uint32_t object_id, std::string& out) {
+-        (void)object_id; (void)out;
+-        return false;
+-    }
+-    // CYCLE-E: generic object field reads for shadows (RectF geometry,
+-    // synthesized framework enum ordinals).
+-    virtual bool get_object_float_field([[maybe_unused]] uint32_t object_id,
+-                                        [[maybe_unused]] const std::string& field_name,
+-                                        [[maybe_unused]] float& out) {
+-        return false;  // default: adapters without field access
+-    }  // T9-M11: base no-op, structural params
+-    virtual bool get_object_int_field([[maybe_unused]] uint32_t object_id,
+-                                      [[maybe_unused]] const std::string& field_name,
+-                                      [[maybe_unused]] int32_t& out) {
+-        return false;
+-    }  // T9-M11: base no-op, params structural (subclass overrides use them)
+-    // M3 F-ROOM-CHAIN: String[] element access for shadows
+-    // (SQLiteDatabase.rawQueryWithFactory selectionArgs reads,
+-    //  Cursor.getColumnNames materialization).
+-    virtual bool get_object_array_length(uint32_t object_id, int32_t& out) {
+-        (void)object_id; (void)out; return false;
+-    }
+-    virtual bool get_object_array_string_element(uint32_t object_id, size_t index,
+-                                                 std::string& out) {
+-        (void)object_id; (void)index; (void)out; return false;
+-    }
+-    virtual bool set_object_string_field(uint32_t object_id,
+-                                         const std::string& field_name,
+-                                         const std::string& value) {
+-        (void)object_id; (void)field_name; (void)value; return false;
+-    }
+-    // M3 F-005 FIX-B: string field reads for shadows
+-    // (View.setForeground resolving the Drawable's resource path).
+-    virtual bool get_object_string_field(uint32_t object_id,
+-                                         const std::string& field_name,
+-                                         std::string& out) {
+-        (void)object_id; (void)field_name; (void)out; return false;
+-    }
+-    virtual bool set_object_int_field(uint32_t object_id,
+-                                      const std::string& field_name,
+-                                      int32_t value) {
+-        (void)object_id; (void)field_name; (void)value; return false;
+-    }
+-    // S83-GFX-BASE (§5 Contract C3): float array ELEMENT read. The engine's
+-    // register model stores floats as raw bit patterns (F-028 law — see
+-    // dalvik_raw_bits32 / ARITH float cases), so a float[] element may sit
+-    // in the heap either as a typed FLOAT32 (result of a float ALU op /
+-    // fill-array-data [F) or as INT32 raw bits (const + aput). Scalar
+-    // get_object_float_field converts INT32 by VALUE (the scalar-field
+-    // convention); array elements must reinterpret INT32 as float BITS.
+-    // F-MATRIX-LAW (S226): float array-element writes for shadows — the
+-    // android.opengl.Matrix family (frustumM/setLookAtM/multiplyMM…)
+-    // writes its results into the caller's float[] slots.
+-    virtual bool set_object_array_float_element(uint32_t array_id, size_t index,
+-                                                float value) {
+-        (void)array_id; (void)index; (void)value; return false;
+-    }
+-    virtual bool get_object_array_float_element(uint32_t array_id, size_t index,
+-                                                float& out) {
+-        (void)array_id; (void)index; (void)out; return false;
+-    }
+-    // S83-GFX-BASE: float field writes for shadows (android.graphics.Matrix
+-    // m0..m8).
+-    virtual bool set_object_float_field(uint32_t object_id,
+-                                        const std::string& field_name,
+-                                        float value) {
+-        (void)object_id; (void)field_name; (void)value; return false;
+-    }
+-    // F-LIST-FP (S226): double field writes for shadows — the Float/Double
+-    // box twins of set_object_float_field (the list element-fidelity law
+-    // mints Number boxes whose "value" is a real FLOAT64 slot).
+-    virtual bool set_object_double_field(uint32_t object_id,
+-                                         const std::string& field_name,
+-                                         double value) {
+-        (void)object_id; (void)field_name; (void)value; return false;
+-    }
+-    // M4 F-028d — ATOMIC FIELD UPDATER LAW: typed heap field access for
+-    // the java.util.concurrent.atomic.Atomic*FieldUpdater family. ART
+-    // field updaters read/write the TARGET object's field via Unsafe;
+-    // MiniAndroid's heap is name-keyed so the updater shadow goes straight
+-    // through. Reference fields carry (object_id, class_desc); a null
+-    // write passes value_oid=0 / value_is_string=false / empty strings.
+-    // STRING_REF-typed stored fields surface as out_is_string + payload
+-    // (updaters over string fields are rare but legal).
+-    virtual bool get_object_ref_field(uint32_t object_id,
+-                                      const std::string& field_name,
+-                                      uint32_t& out_oid,
+-                                      std::string& out_class,
+-                                      std::string& out_string,
+-                                      bool& out_is_string) {
+-        (void)object_id; (void)field_name; (void)out_oid; (void)out_class;
+-        (void)out_string; (void)out_is_string; return false;
+-    }
+-    virtual bool set_object_ref_field(uint32_t object_id,
+-                                      const std::string& field_name,
+-                                      uint32_t value_oid,
+-                                      const std::string& value_class,
+-                                      const std::string& value_string,
+-                                      bool value_is_string) {
+-        (void)object_id; (void)field_name; (void)value_oid; (void)value_class;
+-        (void)value_string; (void)value_is_string; return false;
+-    }
+-    virtual bool get_object_long_field(uint32_t object_id,
+-                                       const std::string& field_name,
+-                                       int64_t& out) {
+-        (void)object_id; (void)field_name; (void)out; return false;
+-    }
+-    virtual bool set_object_long_field(uint32_t object_id,
+-                                       const std::string& field_name,
+-                                       int64_t value) {
+-        (void)object_id; (void)field_name; (void)value; return false;
+-    }
+-};
+-
+-// Forward-declare so Shadow can hold a back-pointer to the registry.
+-class ShadowRegistry;
+-
+-// ─────────────────────────────────────────────────────────────────────────
+-// Shadow — base class for all Android framework shadows.
+-//
+-// A Shadow groups handlers for one or more related Android classes.
+-// Examples: ThreadShadow, LooperShadow, ActivityShadow, IntentShadow,
+-// ViewShadow, HandlerShadow.
+-//
+-// Subclasses override handles_class() to claim ownership of a class
+-// descriptor, and dispatch() to actually handle a method call.
+-// ─────────────────────────────────────────────────────────────────────────
+-class Shadow {
+-public:
+-    virtual ~Shadow() = default;
+-
+-    // Name of this shadow (for diagnostics).
+-    virtual std::string name() const = 0;
+-
+-    // Called once at startup with a HeapAllocator the shadow can use
+-    // to allocate persistent objects (singletons, queues, etc.).
+-    virtual void init(HeapAllocator* heap) { heap_ = heap; }
+-
+-    // EXP-051: Called by the registry after registration so shadows
+-    // can do cross-shadow lookups (e.g. ActivityShadow.startActivity
+-    // needs to mark the IntentShadow's pending intent).
+-    void set_registry(ShadowRegistry* reg) { registry_ = reg; }
+-
+-    // Does this shadow want to handle calls to the given class?
+-    // Default: false — the shadow must explicitly claim classes.
+-    virtual bool handles_class(const std::string& class_name) const = 0;
+-
+-    // Dispatch a method call. Returns CallResult with handled=true if
+-    // the shadow consumed the call, or handled=false to fall through.
+-    virtual CallResult dispatch(const CallContext& ctx) = 0;
+-
+-    // Diagnostics: list of method names this shadow actually implements
+-    // (returns real values for). Used for stub-debt measurement.
+-    virtual std::vector<std::string> implemented_methods() const { return {}; }
+-    // Methods this shadow acknowledges but only stubs (returns default).
+-    virtual std::vector<std::string> stubbed_methods() const { return {}; }
+-
+-protected:
+-    HeapAllocator* heap_ = nullptr;
+-    ShadowRegistry* registry_ = nullptr;
+-};
+-
+ // ─────────────────────────────────────────────────────────────────────────
+ // ShadowRegistry — collection of shadows consulted in registration order.
+ //
+@@ -489,7 +142,6 @@ private:
+     mutable size_t calls_handled_ = 0;
+     mutable size_t calls_fallback_ = 0;
+ };
+-
+ // ─────────────────────────────────────────────────────────────────────────
+ // Diagnostic dump (for the EXP-051 report).
+ // ─────────────────────────────────────────────────────────────────────────
+@@ -509,7 +161,6 @@ std::string format_shadow_report(const ShadowRegistry& reg);
+ // LifecycleRegistry.enforceMainThreadIfNeeded → PARTIAL).
+ // Any future shadow MUST be added here exactly once.
+ void register_platform_shadows(ShadowRegistry& reg);
+-
+ }} // namespace miniandroid::framework
+ 
+ #endif // MINIANDROID_FRAMEWORK_SHADOW_REGISTRY_H
+diff --git a/miniandroid/src/framework/shadow_types.h b/miniandroid/src/framework/shadow_types.h
+new file mode 100644
+index 00000000..98f2ea76
+--- /dev/null
++++ b/miniandroid/src/framework/shadow_types.h
+@@ -0,0 +1,183 @@
++// SPDX-License-Identifier: MIT
++// MiniAndroid Compatibility Runtime
++// S13 header split (Issue #612) — the NARROW STABLE DISPATCH CONTRACT,
++// extracted byte-verbatim from shadow_registry.h so the 31 narrow
++// consumers (dex engine TUs + framework shadow TUs) stop rebuilding on
++// registry-surface edits. This header owns: ApiCallStatus, CallContext,
++// CallResult, and the Shadow base class. HeapAllocator lives in
++// shadow_allocator.h; the registry surface stays in shadow_registry.h.
++
++#ifndef MINIANDROID_FRAMEWORK_SHADOW_TYPES_H
++#define MINIANDROID_FRAMEWORK_SHADOW_TYPES_H
++
++#include <cstdint>
++#include <functional>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <ostream>
++#include <sstream>
++#include <string>
++#include <unordered_map>
++#include <vector>
++
++// Forward-declare DalvikValue to avoid header coupling.
++namespace miniandroid { namespace dalvik { struct DalvikValue; }}
++// Forward-declare the heap contract: the Shadow base holds it by pointer
++// only (the full contract lives in shadow_allocator.h).
++namespace miniandroid { namespace framework { class HeapAllocator; }}
++
++namespace miniandroid { namespace framework {
++
++// ─────────────────────────────────────────────────────────────────────────
++// ApiCallStatus — mirrors ApiCallTrace::Status in dalvik_engine.h.
++// Duplicated here so the registry is dependency-free; the bridge maps
++// between the two on return.
++// ─────────────────────────────────────────────────────────────────────────
++enum class ApiCallStatus {
++    IMPLEMENTED,   // shadow provided a real return value
++    STUBBED,       // shadow acknowledged the call but returned a default
++    FALLBACK,      // no shadow handled this call; legacy chain ran
++    UNHANDLED      // nobody handled this call; default null/void returned
++};
++
++// ─────────────────────────────────────────────────────────────────────────
++// CallContext — arguments + environment passed to every shadow handler.
++// ─────────────────────────────────────────────────────────────────────────
++struct CallContext {
++    std::string class_name;       // DEX descriptor, e.g. "Landroid/os/Looper;"
++    std::string method;           // method name, e.g. "getMainLooper"
++    std::string descriptor;       // DEX prototype, e.g. "()Landroid/os/Looper;"
++    // CONT-38: the executing DEX caller (class.method pc=N) at the dispatch
++    // site — paint-state forensics (which Compose site drives setColor).
++    std::string caller;
++
++    // Receiver (this) for instance methods. For static methods, receiver
++    // is null. object_id is the heap-allocated object ID assigned by the
++    // DalvikHeap; class_desc is the runtime-verified class.
++    bool has_receiver = false;
++    uint32_t receiver_id = 0;
++    std::string receiver_class;
++
++    // Argument list. Position 0 is the first parameter (after `this`).
++    // The bridge converts each DalvikValue into one of these Arg slots.
++    struct Arg {
++        enum class Kind { INT, LONG, FLOAT, DOUBLE, BOOL, STRING, OBJECT, NULL_REF };
++        Kind kind = Kind::NULL_REF;
++        int32_t  int_val = 0;
++        int64_t  long_val = 0;
++        float    float_val = 0.0f;
++        double   double_val = 0.0;
++        bool     bool_val = false;
++        std::string string_val;
++        uint32_t object_id = 0;
++        std::string object_class;
++    };
++    std::vector<Arg> args;
++
++    // Helper: get the i-th argument as int (with default if missing/wrong type).
++    int32_t arg_as_int(size_t i, int32_t default_val = 0) const;
++    float  arg_as_float(size_t i, float default_val = 0.0f) const;
++    bool   arg_as_bool(size_t i, bool default_val = false) const;
++    std::string arg_as_string(size_t i, const std::string& default_val = "") const;
++    uint32_t arg_as_object(size_t i, uint32_t default_val = 0) const;
++};
++
++// ─────────────────────────────────────────────────────────────────────────
++// CallResult — what a shadow handler returns.
++// ─────────────────────────────────────────────────────────────────────────
++struct CallResult {
++    bool handled = false;             // false = "I don't handle this; try next shadow"
++    ApiCallStatus status = ApiCallStatus::UNHANDLED;
++
++    // ── F-NEW-259g-a: SHADOW EXCEPTION CHANNEL (CONT-16) ────────────────
++    // JDK/ART law: framework collection methods THROW on contract
++    // violations (ArrayList.get out-of-range → IndexOutOfBoundsException).
++    // The old channel had no exception kind — shadows answered silent
++    // null/bool and the divergence propagated downstream (f259g probe row
++    // K: a 4-iteration walk instead of the JDK IOOBE law). A shadow signals
++    // a REAL exception here; the engine's conversion sites turn it into
++    // the deferred-throw path — the SAME semantics as the engine-side
++    // F-141/F-036 throw_deferred (NPE/NoSuchElementException) laws.
++    bool is_exc = false;
++    std::string exc_class;   // e.g. "Ljava/lang/IndexOutOfBoundsException;"
++    std::string exc_msg;
++
++    // Return value (only meaningful when handled == true and the called
++    // method is non-void).
++    enum class RetKind { VOID, INT, LONG, FLOAT, DOUBLE, BOOL, STRING, OBJECT, NULL_REF };
++    RetKind ret_kind = RetKind::VOID;
++    int32_t  int_val = 0;
++    int64_t  long_val = 0;
++    float    float_val = 0.0f;
++    double   double_val = 0.0;
++    bool     bool_val = false;
++    std::string string_val;
++    uint32_t object_id = 0;
++    std::string object_class;
++
++    // Convenience factories
++    static CallResult handled_int(int32_t v);
++    static CallResult handled_long(int64_t v);
++    static CallResult handled_float(float v);
++    static CallResult handled_double(double v);
++    static CallResult handled_bool(bool v);
++    static CallResult handled_string(const std::string& s, uint32_t ref_id = 0);
++    static CallResult handled_object(uint32_t obj_id, const std::string& cls);
++    static CallResult handled_null();
++    static CallResult handled_void();
++    static CallResult handled_exception(const std::string& cls,
++                                        const std::string& msg);
++    static CallResult not_handled();   // pass-through to next shadow
++};
++
++// Forward-declare so Shadow can hold a back-pointer to the registry.
++class ShadowRegistry;
++
++// ─────────────────────────────────────────────────────────────────────────
++// Shadow — base class for all Android framework shadows.
++//
++// A Shadow groups handlers for one or more related Android classes.
++// Examples: ThreadShadow, LooperShadow, ActivityShadow, IntentShadow,
++// ViewShadow, HandlerShadow.
++//
++// Subclasses override handles_class() to claim ownership of a class
++// descriptor, and dispatch() to actually handle a method call.
++// ─────────────────────────────────────────────────────────────────────────
++class Shadow {
++public:
++    virtual ~Shadow() = default;
++
++    // Name of this shadow (for diagnostics).
++    virtual std::string name() const = 0;
++
++    // Called once at startup with a HeapAllocator the shadow can use
++    // to allocate persistent objects (singletons, queues, etc.).
++    virtual void init(HeapAllocator* heap) { heap_ = heap; }
++
++    // EXP-051: Called by the registry after registration so shadows
++    // can do cross-shadow lookups (e.g. ActivityShadow.startActivity
++    // needs to mark the IntentShadow's pending intent).
++    void set_registry(ShadowRegistry* reg) { registry_ = reg; }
++
++    // Does this shadow want to handle calls to the given class?
++    // Default: false — the shadow must explicitly claim classes.
++    virtual bool handles_class(const std::string& class_name) const = 0;
++
++    // Dispatch a method call. Returns CallResult with handled=true if
++    // the shadow consumed the call, or handled=false to fall through.
++    virtual CallResult dispatch(const CallContext& ctx) = 0;
++
++    // Diagnostics: list of method names this shadow actually implements
++    // (returns real values for). Used for stub-debt measurement.
++    virtual std::vector<std::string> implemented_methods() const { return {}; }
++    // Methods this shadow acknowledges but only stubs (returns default).
++    virtual std::vector<std::string> stubbed_methods() const { return {}; }
++
++protected:
++    HeapAllocator* heap_ = nullptr;
++    ShadowRegistry* registry_ = nullptr;
++};
++}} // namespace miniandroid::framework
++
++#endif // MINIANDROID_FRAMEWORK_SHADOW_TYPES_H
+diff --git a/miniandroid/src/framework/surface_view_shadow.cpp b/miniandroid/src/framework/surface_view_shadow.cpp
+index 165453d4..58c4b7c2 100644
+--- a/miniandroid/src/framework/surface_view_shadow.cpp
++++ b/miniandroid/src/framework/surface_view_shadow.cpp
+@@ -1,5 +1,7 @@
+ // surface_view_shadow.cpp — S86 §F-NEW-164 implementation (see header law).
+ #include "surface_view_shadow.h"
++#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "canvas_shadow.h"
+ 
+ #include <iostream>
+diff --git a/miniandroid/src/framework/surface_view_shadow.h b/miniandroid/src/framework/surface_view_shadow.h
+index c87cf5f9..34a5c89f 100644
+--- a/miniandroid/src/framework/surface_view_shadow.h
++++ b/miniandroid/src/framework/surface_view_shadow.h
+@@ -25,7 +25,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_SURFACE_VIEW_SHADOW_H
+ #define MINIANDROID_FRAMEWORK_SURFACE_VIEW_SHADOW_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ namespace miniandroid { namespace framework {
+ 
+diff --git a/miniandroid/src/framework/task_stack_builder_shadow.cpp b/miniandroid/src/framework/task_stack_builder_shadow.cpp
+index 755c1d2a..313ba6f0 100644
+--- a/miniandroid/src/framework/task_stack_builder_shadow.cpp
++++ b/miniandroid/src/framework/task_stack_builder_shadow.cpp
+@@ -2,6 +2,8 @@
+ // Every law cites the AOSP android-14 source it mirrors (see the header
+ // block for the mIntents ordering + getIntents() flag laws).
+ #include "task_stack_builder_shadow.h"
++#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "pending_intent_shadow.h"
+ 
+ #include "../dex/dalvik_engine_types.h"  // DalvikValue/DalvikType (the array-element law)
+diff --git a/miniandroid/src/framework/task_stack_builder_shadow.h b/miniandroid/src/framework/task_stack_builder_shadow.h
+index 2e6852bd..95ca5bc0 100644
+--- a/miniandroid/src/framework/task_stack_builder_shadow.h
++++ b/miniandroid/src/framework/task_stack_builder_shadow.h
+@@ -29,7 +29,7 @@
+ #ifndef MINIANDROID_FRAMEWORK_TASK_STACK_BUILDER_SHADOW_H
+ #define MINIANDROID_FRAMEWORK_TASK_STACK_BUILDER_SHADOW_H
+ 
+-#include "../framework/shadow_registry.h"
++#include "shadow_types.h"
+ #include "../framework/android_shadows.h"  // IntentShadow record access
+ 
+ #include <cstdint>
+diff --git a/miniandroid/src/framework/velocity_tracker.cpp b/miniandroid/src/framework/velocity_tracker.cpp
+index dba1d2cf..d09ae518 100644
+--- a/miniandroid/src/framework/velocity_tracker.cpp
++++ b/miniandroid/src/framework/velocity_tracker.cpp
+@@ -2,6 +2,7 @@
+ // Every branch cites its AOSP android-14.0.0_r2 law anchor (see .h).
+ 
+ #include "velocity_tracker.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <algorithm>
+ #include <cmath>
+diff --git a/miniandroid/src/framework/velocity_tracker.h b/miniandroid/src/framework/velocity_tracker.h
+index 69005c3c..393c15ec 100644
+--- a/miniandroid/src/framework/velocity_tracker.h
++++ b/miniandroid/src/framework/velocity_tracker.h
+@@ -39,7 +39,7 @@
+ #ifndef MINIANDROID_VELOCITY_TRACKER_H
+ #define MINIANDROID_VELOCITY_TRACKER_H
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <cstdint>
+ #include <unordered_map>
+diff --git a/miniandroid/src/framework/window_insets_shadow.cpp b/miniandroid/src/framework/window_insets_shadow.cpp
+index 4bf7a604..9063f14f 100644
+--- a/miniandroid/src/framework/window_insets_shadow.cpp
++++ b/miniandroid/src/framework/window_insets_shadow.cpp
+@@ -2,6 +2,7 @@
+ // for the platform law; this file is deliberately small: the whole failure
+ // chain was "platform object materialization returned null".
+ #include "window_insets_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <iostream>
+ 
+diff --git a/miniandroid/src/framework/window_insets_shadow.h b/miniandroid/src/framework/window_insets_shadow.h
+index 701b5701..b804f40a 100644
+--- a/miniandroid/src/framework/window_insets_shadow.h
++++ b/miniandroid/src/framework/window_insets_shadow.h
+@@ -17,7 +17,7 @@
+ //     for cutout-free devices); system-window insets are 0.
+ #pragma once
+ 
+-#include "shadow_registry.h"
++#include "shadow_types.h"
+ 
+ #include <string>
+ #include <vector>
+diff --git a/miniandroid/src/main.cpp b/miniandroid/src/main.cpp
+index 151335f6..aebc015c 100755
+--- a/miniandroid/src/main.cpp
++++ b/miniandroid/src/main.cpp
+@@ -92,6 +92,7 @@ struct SampleProfiler {
+ #include <pthread.h>
+ 
+ #include "runtime/execution_engine.h"
++#include "framework/shadow_registry.h"  // S13 split: register_platform_shadows
+ #include "resources/res_config.h"  // T9-M03 (#752) screen override
+ #include "runtime/route_law.h"  // S188 alley law: route decision at launch
+ #include "apk/apk_parser.h"
+diff --git a/miniandroid/src/runtime/execution_engine.cpp b/miniandroid/src/runtime/execution_engine.cpp
+index 39d69c5f..9d8eb9f4 100755
+--- a/miniandroid/src/runtime/execution_engine.cpp
++++ b/miniandroid/src/runtime/execution_engine.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "execution_engine.h"
++#include "framework/shadow_registry.h"  // S13 split: set_shadow_registry wiring
+ #include "route_law.h"  // S188 alley law: route decision + surprise/violation log
+ #include "../apk/manifest_reader.h"  // S75 A7: ManifestReader::resolve_resid_string (ARSC label resolve)
+ #include "../dex/trace_exporter.h"  // EXP-031.5: Mandatory trace generation
+diff --git a/miniandroid/src/runtime/execution_engine.h b/miniandroid/src/runtime/execution_engine.h
+index 1c0486fe..cae08582 100755
+--- a/miniandroid/src/runtime/execution_engine.h
++++ b/miniandroid/src/runtime/execution_engine.h
+@@ -24,7 +24,10 @@
+ #include "renderer/software_renderer.h"  // S95: VectorRefResolver for image_ref_resolver()
+ #include "renderer/gif_decoder.h"  // CONT-65 F-NEW-355: animated-GIF timeline cache
+ // EXP-086 Phase 7 (B4 FIX): ShadowRegistry for Handler/Looper dispatch
+-#include "framework/shadow_registry.h"
++// S13 header split: ShadowRegistry is held by pointer only — the
++// fwd-declaration suffices here (dalvik_engine_impl.h supplies the
++// ViewShadow surface the engine header references).
++namespace miniandroid { namespace framework { class ShadowRegistry; }}
+ // EXP-087 Phase 3 (B2 FIX): DalvikHeapAdapter for shadow heap access
+ #include "framework/heap_adapter.h"
+ // G06 §4: canonical input pipeline (TouchDispatcher) + StateListDrawable law
+diff --git a/miniandroid/src/storage/sqlite_shadow.cpp b/miniandroid/src/storage/sqlite_shadow.cpp
+index ed5ace9a..eb0670d7 100644
+--- a/miniandroid/src/storage/sqlite_shadow.cpp
++++ b/miniandroid/src/storage/sqlite_shadow.cpp
+@@ -1,6 +1,7 @@
+ // sqlite_shadow.cpp — M3 F-ROOM-CHAIN implementation (REAL sqlite3 backend).
+ // See sqlite_shadow.h for the law block.
+ #include "sqlite_shadow.h"
++#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ 
+ #include <sqlite3.h>
+ 
+diff --git a/miniandroid/src/storage/sqlite_shadow.h b/miniandroid/src/storage/sqlite_shadow.h
+index 7e095b32..2d405892 100644
+--- a/miniandroid/src/storage/sqlite_shadow.h
++++ b/miniandroid/src/storage/sqlite_shadow.h
+@@ -29,7 +29,7 @@
+ #ifndef MINIANDROID_SQLITE_SHADOW_H
+ #define MINIANDROID_SQLITE_SHADOW_H
+ 
+-#include "../framework/shadow_registry.h"
++#include "../framework/shadow_types.h"
+ 
+ #include <string>
+ #include <unordered_map>
+-- 
+2.47.3
+

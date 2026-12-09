@@ -1,0 +1,28 @@
+S16 RECOVERY COMMIT MAP (generated 2026-12-10, branch s16 @ c875592f)
+=====================================================================
+origin/main: 698546ee5eec4d82e4fb03e77c3867f6cfb6b740 (M5 FT bridge)
+s16 HEAD:    c875592f2ed38dfdce545b7a71b2b1f6e4634399
+Ahead of origin/main: 8 commits (full chain, verified reachable):
+
+c875592f S16 G3 follow-up: link stamp back to a NORMAL prerequisite
+21639be8 S16 GATES 4+5 — resource coverage matrix + the first correlated request lifecycle (XML/image pipeline)
+2c858545 S16 GATE 3 — Build Intelligence: the build system explains itself
+c4778a3a #768 INVESTIGATED — shadow_view.h types-split REFUTED by evidence (negative result)
+00b44c8e #767 IMPLEMENTED — res_config resource-cluster fan-out decomposition
+71ade772 S14 (reconstructed) — G3 build-config fingerprint stamps + G4 android_shadows.h decomposition
+80956d40 S13 (reconstructed) — shadow_registry.h split + json.hpp order-only fix
+97383a2c S12 (reconstructed) — gfx_trace.h de-fan: 16→5 TU rebuild fan-out
+
+Full SHAs (verified 2026-12-10):
+c875592f2ed38dfdce545b7a71b2b1f6e4634399  c875592f
+21639be8d1dbf05e7ddc5de48171a0561a518598  21639be8
+2c85854506bf2e4e206dbb23be638b24b5ac41b2  2c858545
+c4778a3ae2504569551c710b128fbaf6a9df65fe  c4778a3a
+00b44c8ef9a63cd6184e616ce520d05523df5a2e  00b44c8e
+71ade772651ec9b0322577e2a783e275f6e82bc1  71ade772
+80956d40bf2ea4cf5c491f277db336f9b558e12b  80956d40
+97383a2c6e909a84232ffb3a2418a5e673bb8ee6  97383a2c
+
+Bundle: recovery/s16-recovery.bundle
+SHA-256: c0e0a7f3f54bab0e1e2bc8ac3e233cd3532500350bd77aa3053f49286c231c35
+Bundle verify: "okay"; ref c875592f refs/heads/s16; requires 698546ee

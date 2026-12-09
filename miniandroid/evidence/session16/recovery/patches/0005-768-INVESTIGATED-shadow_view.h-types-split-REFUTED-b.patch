@@ -1,0 +1,622 @@
+From c4778a3ae2504569551c710b128fbaf6a9df65fe Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Wed, 9 Dec 2026 21:05:08 +0000
+Subject: [PATCH 5/8] =?UTF-8?q?#768=20INVESTIGATED=20=E2=80=94=20shadow=5F?=
+ =?UTF-8?q?view.h=20types-split=20REFUTED=20by=20evidence=20(negative=20re?=
+ =?UTF-8?q?sult)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The queued technique (shadow_view_types.h carrying ViewNode) was implemented
+and measured; the build fails on genuine by-value dependencies inside
+ViewShadow itself: the private member layer_children_
+(map<uint32_t, vector<ViewNode::CodeLayer>>), the inline
+lookup_layer_children() signature, and an inline ViewNode::BgLayer use.
+Any escape either (a) re-includes the types header in place (zero fan-out
+gain) or (b) breaks the preservation contract (PIMPL/layout change, or a
+nested-type-to-namespace-scope API rename across TUs).
+
+Fresh census: 20 of the 25 shadow_view.h consumers genuinely reference
+ViewNode — the fan-out is real dependency, not gratuitous (the S14 cluster
+repointing already removed the victims: 29 -> 25). The #767-style carrier
+surgery does not apply here.
+
+The split was reverted; the clean rebuild verified. Full analysis:
+evidence/s16/issue768_types_split_investigation.md (+ the #767 census doc
+and the S16 fan-out JSON, promoted per the evidence doctrine).
+
+Honest costs that stand: view-surface edit = 25 TUs / ~270 s / ~1.49 GB
+(genuine). The nested-alias technique (using ViewNode = ... inside
+ViewShadow) is validated as API-preserving and reusable where by-value
+blockers are absent.
+
+Label: OBSERVED + TESTED (implementation attempted, refuted, reverted);
+acceptance items NOT met — #768 should be closed as evidence-backed
+wontfix or re-scoped by the owner.
+---
+ miniandroid/evidence/s16/g2_fanout_s16.json   | 357 ++++++++++++++++++
+ .../s16/issue767_census_and_design.md         | 107 ++++++
+ .../s16/issue768_types_split_investigation.md |  91 +++++
+ 3 files changed, 555 insertions(+)
+ create mode 100644 miniandroid/evidence/s16/g2_fanout_s16.json
+ create mode 100644 miniandroid/evidence/s16/issue767_census_and_design.md
+ create mode 100644 miniandroid/evidence/s16/issue768_types_split_investigation.md
+
+diff --git a/miniandroid/evidence/s16/g2_fanout_s16.json b/miniandroid/evidence/s16/g2_fanout_s16.json
+new file mode 100644
+index 00000000..23588c51
+--- /dev/null
++++ b/miniandroid/evidence/s16/g2_fanout_s16.json
+@@ -0,0 +1,357 @@
++{
++ "miniandroid/src/diagnostics/gfx_trace.h": {
++  "core_tus": 5,
++  "core_list": [
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/framework/gl_surface_shadow.cpp",
++   "miniandroid/src/jni/dlopen_exec.cpp",
++   "miniandroid/src/jni/native_dep.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 5
++ },
++ "miniandroid/src/framework/shadow_registry.h": {
++  "core_tus": 21,
++  "core_list": [
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/dialog_shadow.cpp",
++   "miniandroid/src/framework/executor_shadow.cpp",
++   "miniandroid/src/framework/locks_shadow.cpp",
++   "miniandroid/src/framework/pending_intent_shadow.cpp",
++   "miniandroid/src/framework/shadow_registry.cpp",
++   "miniandroid/src/framework/surface_view_shadow.cpp",
++   "miniandroid/src/framework/task_stack_builder_shadow.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 21
++ },
++ "miniandroid/src/framework/shadow_types.h": {
++  "core_tus": 49,
++  "core_list": [
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_engine_tail.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/dex/trace_exporter.cpp",
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/animator_shadow.cpp",
++   "miniandroid/src/framework/atomic_shadow.cpp",
++   "miniandroid/src/framework/bitmap_shadow.cpp",
++   "miniandroid/src/framework/canvas_shadow.cpp",
++   "miniandroid/src/framework/choreographer_shadow.cpp",
++   "miniandroid/src/framework/clipboard_shadow.cpp",
++   "miniandroid/src/framework/dialog_shadow.cpp",
++   "miniandroid/src/framework/display_shadow.cpp",
++   "miniandroid/src/framework/executor_shadow.cpp",
++   "miniandroid/src/framework/gesture_detector_shadow.cpp",
++   "miniandroid/src/framework/gl_surface_shadow.cpp",
++   "miniandroid/src/framework/kotlin_shadow.cpp",
++   "miniandroid/src/framework/locale_insets_shadow.cpp",
++   "miniandroid/src/framework/locks_shadow.cpp",
++   "miniandroid/src/framework/matrix_shadow.cpp",
++   "miniandroid/src/framework/pending_intent_shadow.cpp",
++   "miniandroid/src/framework/scroller_shadow.cpp",
++   "miniandroid/src/framework/shadow_registry.cpp",
++   "miniandroid/src/framework/state_list.cpp",
++   "miniandroid/src/framework/surface_view_shadow.cpp",
++   "miniandroid/src/framework/task_stack_builder_shadow.cpp",
++   "miniandroid/src/framework/touch_dispatcher.cpp",
++   "miniandroid/src/framework/velocity_tracker.cpp",
++   "miniandroid/src/framework/window_insets_shadow.cpp",
++   "miniandroid/src/jni/ma_native_bridge.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/resources/layout_inflater.cpp",
++   "miniandroid/src/resources/resource_runtime.cpp",
++   "miniandroid/src/resources/s132_svg_reader.cpp",
++   "miniandroid/src/resources/vector_inflater.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp",
++   "miniandroid/src/storage/data_root.cpp",
++   "miniandroid/src/storage/sqlite_shadow.cpp",
++   "miniandroid/src/webview/webview_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 49
++ },
++ "miniandroid/src/framework/shadow_allocator.h": {
++  "core_tus": 38,
++  "core_list": [
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_engine_tail.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/animator_shadow.cpp",
++   "miniandroid/src/framework/atomic_shadow.cpp",
++   "miniandroid/src/framework/bitmap_shadow.cpp",
++   "miniandroid/src/framework/canvas_shadow.cpp",
++   "miniandroid/src/framework/choreographer_shadow.cpp",
++   "miniandroid/src/framework/clipboard_shadow.cpp",
++   "miniandroid/src/framework/dialog_shadow.cpp",
++   "miniandroid/src/framework/display_shadow.cpp",
++   "miniandroid/src/framework/executor_shadow.cpp",
++   "miniandroid/src/framework/gesture_detector_shadow.cpp",
++   "miniandroid/src/framework/gl_surface_shadow.cpp",
++   "miniandroid/src/framework/kotlin_shadow.cpp",
++   "miniandroid/src/framework/locale_insets_shadow.cpp",
++   "miniandroid/src/framework/locks_shadow.cpp",
++   "miniandroid/src/framework/matrix_shadow.cpp",
++   "miniandroid/src/framework/pending_intent_shadow.cpp",
++   "miniandroid/src/framework/shadow_registry.cpp",
++   "miniandroid/src/framework/surface_view_shadow.cpp",
++   "miniandroid/src/framework/task_stack_builder_shadow.cpp",
++   "miniandroid/src/framework/velocity_tracker.cpp",
++   "miniandroid/src/framework/window_insets_shadow.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp",
++   "miniandroid/src/storage/sqlite_shadow.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 38
++ },
++ "miniandroid/src/framework/android_shadows.h": {
++  "core_tus": 2,
++  "core_list": [
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/shadow_registry.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 2
++ },
++ "miniandroid/third_party/nlohmann_json/include/nlohmann/json.hpp": {
++  "core_tus": 43,
++  "core_list": [
++   "miniandroid/src/dex/c7_package_index.cpp",
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_engine_tail.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/dex/dex_interpreter_batch.cpp",
++   "miniandroid/src/dex/trace_exporter.cpp",
++   "miniandroid/src/diagnostics/trace_engine.cpp",
++   "miniandroid/src/diagnostics/trace_overlay.cpp",
++   "miniandroid/src/fonts/text_shaper.cpp",
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/bitmap_shadow.cpp",
++   "miniandroid/src/framework/canvas_shadow.cpp",
++   "miniandroid/src/framework/dialog_shadow.cpp",
++   "miniandroid/src/framework/gl_surface_shadow.cpp",
++   "miniandroid/src/framework/lifecycle_controller.cpp",
++   "miniandroid/src/framework/shadow_registry.cpp",
++   "miniandroid/src/framework/surface_view_shadow.cpp",
++   "miniandroid/src/framework/task_stack_builder_shadow.cpp",
++   "miniandroid/src/framework/touch_dispatcher.cpp",
++   "miniandroid/src/jni/dlopen_exec.cpp",
++   "miniandroid/src/jni/native_dep.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/renderer/gif_decoder.cpp",
++   "miniandroid/src/renderer/software_renderer.cpp",
++   "miniandroid/src/renderer/vector_decode.cpp",
++   "miniandroid/src/resources/layout_inflater.cpp",
++   "miniandroid/src/resources/resource_parser.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp",
++   "miniandroid/src/runtime/route_law.cpp",
++   "miniandroid/src/storage/sqlite_shadow.cpp",
++   "miniandroid/src/webview/canvas2d.cpp",
++   "miniandroid/src/webview/html_dom.cpp",
++   "miniandroid/src/webview/webview_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 43
++ },
++ "miniandroid/src/framework/heap_adapter.h": {
++  "core_tus": 15,
++  "core_list": [
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_engine_tail.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 15
++ },
++ "miniandroid/src/resources/res_config.h": {
++  "core_tus": 35,
++  "core_list": [
++   "miniandroid/src/apk/manifest_reader.cpp",
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_engine_tail.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/dex/trace_exporter.cpp",
++   "miniandroid/src/diagnostics/install_inspection.cpp",
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/bitmap_shadow.cpp",
++   "miniandroid/src/framework/dialog_shadow.cpp",
++   "miniandroid/src/framework/state_list.cpp",
++   "miniandroid/src/framework/task_stack_builder_shadow.cpp",
++   "miniandroid/src/framework/vector_raster.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/renderer/vector_decode.cpp",
++   "miniandroid/src/resources/arsc_parser.cpp",
++   "miniandroid/src/resources/axml_parser.cpp",
++   "miniandroid/src/resources/font_family.cpp",
++   "miniandroid/src/resources/layout_inflater.cpp",
++   "miniandroid/src/resources/res_config.cpp",
++   "miniandroid/src/resources/resource_runtime.cpp",
++   "miniandroid/src/resources/s132_svg_reader.cpp",
++   "miniandroid/src/resources/vector_inflater.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp",
++   "miniandroid/src/storage/sqlite_shadow.cpp",
++   "miniandroid/src/webview/webview_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 35
++ },
++ "miniandroid/src/resources/res_id.h": {
++  "core_tus": 34,
++  "core_list": [
++   "miniandroid/src/apk/manifest_reader.cpp",
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_engine_tail.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/dex/trace_exporter.cpp",
++   "miniandroid/src/diagnostics/install_inspection.cpp",
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/dialog_shadow.cpp",
++   "miniandroid/src/framework/state_list.cpp",
++   "miniandroid/src/framework/task_stack_builder_shadow.cpp",
++   "miniandroid/src/framework/vector_raster.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/renderer/vector_decode.cpp",
++   "miniandroid/src/resources/arsc_parser.cpp",
++   "miniandroid/src/resources/axml_parser.cpp",
++   "miniandroid/src/resources/font_family.cpp",
++   "miniandroid/src/resources/layout_inflater.cpp",
++   "miniandroid/src/resources/res_id.cpp",
++   "miniandroid/src/resources/resource_runtime.cpp",
++   "miniandroid/src/resources/s132_svg_reader.cpp",
++   "miniandroid/src/resources/vector_inflater.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp",
++   "miniandroid/src/storage/sqlite_shadow.cpp",
++   "miniandroid/src/webview/webview_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 34
++ },
++ "miniandroid/src/resources/arsc_parser.h": {
++  "core_tus": 33,
++  "core_list": [
++   "miniandroid/src/apk/manifest_reader.cpp",
++   "miniandroid/src/dex/dalvik_bridge.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp",
++   "miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp",
++   "miniandroid/src/dex/dalvik_engine_core.cpp",
++   "miniandroid/src/dex/dalvik_engine_invoke.cpp",
++   "miniandroid/src/dex/dalvik_engine_tail.cpp",
++   "miniandroid/src/dex/dalvik_interpreter.cpp",
++   "miniandroid/src/dex/dalvik_opcodes.cpp",
++   "miniandroid/src/dex/dalvik_opcodes_invoke.cpp",
++   "miniandroid/src/dex/trace_exporter.cpp",
++   "miniandroid/src/diagnostics/install_inspection.cpp",
++   "miniandroid/src/framework/android_shadows.cpp",
++   "miniandroid/src/framework/dialog_shadow.cpp",
++   "miniandroid/src/framework/state_list.cpp",
++   "miniandroid/src/framework/task_stack_builder_shadow.cpp",
++   "miniandroid/src/framework/vector_raster.cpp",
++   "miniandroid/src/main.cpp",
++   "miniandroid/src/renderer/vector_decode.cpp",
++   "miniandroid/src/resources/arsc_parser.cpp",
++   "miniandroid/src/resources/axml_parser.cpp",
++   "miniandroid/src/resources/font_family.cpp",
++   "miniandroid/src/resources/layout_inflater.cpp",
++   "miniandroid/src/resources/resource_runtime.cpp",
++   "miniandroid/src/resources/s132_svg_reader.cpp",
++   "miniandroid/src/resources/vector_inflater.cpp",
++   "miniandroid/src/runtime/application_runtime.cpp",
++   "miniandroid/src/runtime/execution_engine.cpp",
++   "miniandroid/src/storage/sqlite_shadow.cpp",
++   "miniandroid/src/webview/webview_engine.cpp"
++  ],
++  "test_tus": 0,
++  "test_list": [],
++  "all": 33
++ }
++}
+\ No newline at end of file
+diff --git a/miniandroid/evidence/s16/issue767_census_and_design.md b/miniandroid/evidence/s16/issue767_census_and_design.md
+new file mode 100644
+index 00000000..8a11641c
+--- /dev/null
++++ b/miniandroid/evidence/s16/issue767_census_and_design.md
+@@ -0,0 +1,107 @@
++# S16 Gate 1 / #767 — res_config resource-cluster fan-out: census, carrier map, and the decomposition design
++
++Date: 2026-12-10 · Graph commit: s16 @ 71ade772 (the reconstructed validated
++architecture). Instrument: `s14_g2_fanout.py` (canonicalized .d census) +
++per-TU symbol-text census (comment-stripped). Labels per evidence discipline.
++
++## 1. The recorded numbers, verified — TESTED
++
++The S14 census recorded res_config.h 35 / res_id.h 34 / arsc_parser.h 33
++core TUs. Re-measured on the reconstructed tree: **EXACT MATCH (35/34/33)**
++(raw: `evidence/s16/g2_fanout_s16.json`). The three numbers are NOT three
++independent problems — the TU sets are nearly identical (the same
++resource-consumer closure) because the three headers chain:
++`arsc_parser.h → {res_config.h, res_id.h}`, and `dex/dalvik_engine_types.h`
++(the engine-wide types header) includes arsc_parser.h.
++
++## 2. The fan-out structure — OBSERVED
++
++```
++dalvik_engine_types.h ──include──> arsc_parser.h ──include──> res_config.h
++        │                                   └──include──> res_id.h
++        │ (reaches EVERY dex/engine TU: 20+ victims)
++        ├── theme_engine.h ──────────> arsc_parser.h (L1+L2+L3+L4 user)
++        ├── axml_parser.h ───────────> arsc_parser.h (L1 only)
++        ├── font_family.h ───────────> arsc_parser.h (ZERO refs — pure carrier)
++        ├── attribute_set_store.h ───> arsc_parser.h (L1 only)
++        ├── real_layout.h ───────────> arsc_parser.h (L4: ArscParser&)
++        ├── resource_runtime.h ──────> arsc_parser.h (L1+L4)
++        └── layout_inflater.h ───────> arsc_parser.h (L1+L4+L5)
++```
++
++`dalvik_engine_types.h` itself references ZERO arsc-family symbols — its
++include is a pure transitive carrier (comment: "GOLDEN-03: canonical
++resolver hook"). Zero dex/*.cpp references ResId at all.
++
++## 3. Per-level usage census (comment-stripped symbol text, 104 TUs) — OBSERVED
++
++| Level | Content (arsc_parser.h lines) | Genuine TUs |
++|---|---|---|
++| **L1 value model** | chunk constants, DataType, DimUnit, ResValue, complex_to_float (44–112, 447) | ~14: manifest_reader, app_runtime/jdk/ui_graphics bridges, dalvik_engine_core, android_shadows, state_list, vector_raster, vector_decode, arsc_parser, font_family, layout_inflater, resource_runtime, vector_inflater, execution_engine, dalvik_engine (dormant) |
++| **L2 config** | ResTableConfig + device_config() + override_device_screen() (res_config.h) | ~15: app_runtime/jdk/ui_graphics bridges, engine_core/tail, interpreter, opcodes, opcodes_invoke, bitmap_shadow, main, real_layout, res_config.cpp, resource_runtime, layout_inflater, execution_engine, arsc_parser.cpp |
++| **L3 resolution results** | ArscEntry, ResolutionStep/Error, kMaxReferenceDepth, ResolutionResult, ResolvedResource (114–208) | 6: app_runtime + ui_graphics bridges, dalvik_engine (dormant), arsc_parser.cpp, layout_inflater, resource_runtime |
++| **L4 parser** | class ArscParser (210–441) | ~10: manifest_reader, ui_graphics bridge, dalvik_engine, interpreter, install_inspection, arsc_parser.cpp, layout_inflater, real_layout, resource_runtime, (execution_engine: comment-only) |
++| **L5 id model** | ResId, DensityContext (res_id.h) | ~8: android_core/app_runtime/ui_graphics bridges, android_shadows, arsc_parser.cpp, layout_inflater, res_id.cpp, execution_engine |
++
++**Pure victims (zero arsc-family symbols): 20 of the 35 res_config.h
++consumers** — apk/manifest_reader is L1+L4 (NOT a victim); the victims are:
++dalvik_bridge, android_core bridge (L5 only), io_lang bridge, engine_invoke,
++trace_exporter, install_inspection (L4 only), android_shadows (L1+L5),
++dialog_shadow, state_list (L1), task_stack_builder_shadow, axml_parser (none
++directly), s132_svg_reader, vector_inflater, application_runtime,
++sqlite_shadow, webview_engine, vector_raster (L1), vector_decode (L1),
++font_family (L1) — i.e. the engine-wide carrier pulls the whole family into
++TUs that use at most the value model.
++
++Cross-references forcing the chain (verified by reading the structs):
++`ArscEntry.config` and `ResolutionStep.selected_config` embed ResTableConfig
++BY VALUE; `ResolutionResult.decomposed` embeds ResId BY VALUE;
++`ResolvedResource.configs` is a vector<ArscEntry>; the parser's TypeChunk
++embeds ResTableConfig. L3 therefore genuinely depends on L2+L5; nothing
++forces L1 to depend on L2/L5.
++
++## 4. The decomposition design (the validated S13/S14 method)
++
++**Split 1 — extract `res_value.h` (L1) from arsc_parser.h, BYTE-VERBATIM:**
++chunk constants + DataType + DimUnit + ResValue + complex_to_float decl.
++Self-contained (std includes only — no res_config/res_id dependency).
++arsc_parser.h keeps L3+L4, includes res_value.h, res_config.h, res_id.h —
++its historical re-export set is preserved (compat law: every existing
++direct consumer compiles unchanged).
++
++**Split 2 — carrier surgery (the S13 carrier law):**
++- `dalvik_engine_types.h`: DROP the arsc_parser.h include (zero refs).
++- `axml_parser.h`, `attribute_set_store.h`: repoint → res_value.h (L1).
++- `font_family.h`: DROP (zero refs).
++- `real_layout.h`, `resource_runtime.h`, `layout_inflater.h`, `theme_engine.h`:
++  keep arsc_parser.h (genuine L4 users — the narrowest header covering their
++  use).
++
++**Split 3 — TU-level IWYU repoints:** every TU that reached the family
++through the dropped carriers gains the direct include for exactly the
++levels it uses (L2-only TUs → res_config.h; L1-only → res_value.h; parser
++users → arsc_parser.h). The hidden-transitive set is discovered empirically
++by the rebuild (compile errors name every victim precisely).
++
++**Expected result (to be verified by probe):**
++- res_config.h edit: 35 → ~19 (the genuine L2 set ∪ the L3/L4 chain users
++  whose structs embed ResTableConfig by value — an honest transitive cost)
++- arsc_parser.h edit: 33 → ~12 (parser users only)
++- res_id.h edit: 34 → ~12
++- res_value.h (new): ~30 (but edits are rare AOSP-port events)
++- The 20 pure victims compile NO arsc-family content at all.
++
++**Preservation contract:** public symbols unchanged; class layouts/ABI
++unchanged (byte-verbatim relocations only); arsc_parser.h re-exports its
++full historical surface; registration/parse/lookup behavior unchanged;
++`.text` identity law (byte-identical or instruction-verified only).
++
++## 5. Verification plan (the standing laws)
++
++1. Census == measured touch probe, exactly (probe = touch + `make -j2`,
++   object sets from actual `-o` command lines).
++2. `.text` identity: all 97 objects byte-identical (or instruction-verified
++   benign classes only).
++3. Battery 72/76 preserved (the four #769 failures unchanged).
++4. DroidTop smoke: screenshot + fingerprints byte-identical.
++5. `make check-source-parity` PASS.
+diff --git a/miniandroid/evidence/s16/issue768_types_split_investigation.md b/miniandroid/evidence/s16/issue768_types_split_investigation.md
+new file mode 100644
+index 00000000..1480de85
+--- /dev/null
++++ b/miniandroid/evidence/s16/issue768_types_split_investigation.md
+@@ -0,0 +1,91 @@
++# S16 Gate 2 / #768 — shadow_view.h types-split: INVESTIGATION REPORT (negative result, evidence-backed)
++
++Date: 2026-12-10 · Graph commit: s16 @ 00b44c8e. Labels per evidence discipline.
++
++## 1. The queued premise — OBSERVED + verified
++
++- `shadow_view.h` = 1,514 lines: TouchDelegateShadow (~12) + ViewShadow
++  (~761) + the nested `ViewShadow::ViewNode` data model (**741 lines,
++  49% of the file**).
++- Touch probe (S15, reproduced on this tree): 25 TUs / ~270 s / ~1.49 GB.
++- The S14 handoff item 4 / #768 queued "a narrow shadow_view_types.h
++  carrying ViewNode + plain data structs only" with the S13 out-of-line
++  technique as the enabler.
++
++## 2. The fresh census — OBSERVED
++
++- 25 shadow_view.h consumers (canonicalized .d census, matches the S14
++  record).
++- **20 of 25 reference ViewNode** (comment-stripped symbol census) — the
++  genuine-user set is nearly the whole consumer set; there is NO gratuitous
++  victim population to cut (unlike #767, where 20 of 35 were zero-symbol
++  victims).
++- ViewNode's body is self-contained (zero ViewShadow/Shadow references —
++  verified by text census) → extraction is mechanically possible.
++- The only inline couplings in ViewShadow: `all_nodes()` / `node_count()`
++  (trivial accessors) — the S14-era "inline bodies reference ViewNode
++  internals" concern is confined to the constructor side, which already
++  lives out-of-line in android_shadows.cpp.
++
++## 3. The refutation — TESTED (implementation attempted and measured)
++
++The split was IMPLEMENTED (shadow_view_types.h with ViewNode verbatim,
++de-nested; `using ViewNode = ::miniandroid::framework::ViewNode;` alias in
++ViewShadow preserving the historical `ViewShadow::ViewNode` name; the
++dtor declared out-of-line — the S13 technique). The build FAILS with
++hard incomplete-type errors at two genuine by-value dependencies:
++
++| shadow_view.h line | Dependency | Why it blocks the split |
++|---|---|---|
++| 781 | `std::map<uint32_t, std::vector<ViewNode::CodeLayer>> layer_children_;` | a private DATA MEMBER embedding ViewNode's nested type by value — the member declaration itself instantiates the container → requires the COMPLETE ViewNode in this header |
++| 647 | inline `lookup_layer_children()` returns `const std::vector<ViewNode::CodeLayer>*` | the signature names the nested type |
++| 667 | inline body: `ViewNode::BgLayer L;` | by-value use of a second nested type in an inline method |
++
++The only ways around these:
++
++1. `shadow_view.h` includes `shadow_view_types.h` → all 25 consumers
++   compile ViewNode anyway → **zero fan-out gain, zero compile gain** (the
++   split becomes a no-op).
++2. Move `layer_children_` behind a pointer/PIMPL or out-of-line →
++   **class-layout/ABI change** — forbidden by #768's own preservation
++   contract ("Preserve class layout, ABI expectations, ownership,
++   initialization").
++3. Hoist `ViewNode::CodeLayer` + `ViewNode::BgLayer` to namespace scope →
++   a mechanical but real **public-API rename** (every `ViewNode::CodeLayer`
++   reference across TUs changes — ui_graphics bridge, dalvik_engine,
++   shadow_view.h itself), i.e., not a byte-verbatim relocation. Even after
++   paying that: the expected fan-out reduction is only **25 → ~20 ViewNode
++   consumers** (−20%), because 20 of 25 consumers genuinely use ViewNode.
++
++The implementation was REVERTED (verified: clean rebuild).
++
++## 4. Verdict — the honest engineering answer
++
++**The #768 premise does not hold on the measured graph.** The view
++cluster's fan-out is genuine: the S14 decomposition already removed the
++gratuitous victims (29 → 25 with cluster repointing); what remains is real
++dependency, anchored by by-value container members of ViewNode's nested
++types inside ViewShadow itself. A types-split either changes nothing
++(include in place) or breaks the preservation contract (layout/renames).
++
++Ranked alternatives for the same engineering goal (cheaper + safer
++edit-cycle wins for view-surface work):
++
++1. **ViewNode field additions** (the most common real edit): already cost
++   only a rebuild of the 25 — the header is the edit surface; the
++   compile-cost per consumer is the true cost (~10 s/TU).
++2. If a future census shows new gratuitous victims appearing (new
++   carriers including shadow_view.h without use), apply the #767 carrier
++   law to them individually.
++3. Revisit ONLY if ViewShadow's data members are ever restructured for
++   independent reasons (at which point PIMPL-ing `layer_children_` etc.
++   becomes a rider on an already-approved ABI change).
++
++## 5. What was learned (feeds the backlog)
++
++- The nested-alias technique (`using ViewNode = ...` inside ViewShadow)
++  DOES preserve the `ViewShadow::ViewNode` API through a namespace-scope
++  extraction — reusable when the by-value blockers are absent.
++- shadow_view.h's genuine edit cost is its 25 consumers × ~10.5 s/TU ≈
++  270 s (the S15 measurement stands as the honest cost of view-surface
++  work; it is real dependency, not waste).
+-- 
+2.47.3
+

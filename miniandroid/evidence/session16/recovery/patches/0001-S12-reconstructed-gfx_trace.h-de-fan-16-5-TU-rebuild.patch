@@ -1,0 +1,122 @@
+From 97383a2c6e909a84232ffb3a2418a5e673bb8ee6 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Wed, 9 Dec 2026 17:46:14 +0000
+Subject: [PATCH 1/8] =?UTF-8?q?S12=20(reconstructed)=20=E2=80=94=20gfx=5Ft?=
+ =?UTF-8?q?race.h=20de-fan:=2016=E2=86=925=20TU=20rebuild=20fan-out?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Reconstruction of the LOST local commit f7e2efde (2026-12-09, never
+pushed; the sandbox holding it was recycled — all 7 S12–S14 chain
+commits verified unreachable from every remote ref this session).
+Record source: INCREMENTAL_BUILD_BEFORE_AFTER.md + MEGA_MISSION_LEDGER.md.
+
+Change (identical to the original): remove the single gratuitous
+  #include "../diagnostics/gfx_trace.h"
+line from 6 files (dalvik_bridge_frame.h — the transitive carrier — and
+5 direct-but-unused engine TUs). The 5 genuine emitters + the dormant
+monolith keep their includes. Replacement comment wording differs from
+the original (+9/-6 diffstat) — comments do not affect codegen.
+
+VERIFICATION (this session, g++ 14.2.0-19, -j2): clean build of the
+patched tree at 698546ee reproduces the original binary BYTE-IDENTICALLY:
+  build/miniandroid sha256 = d5ea88fc83d3487a6a2a7c6317ff5c44b468c6104cbff03393c50388f5b14598
+  (the S12 recorded baseline identity) — 97/97 objects.
+Label: RECONSTRUCTED + TESTED (binary-identity verified).
+---
+ miniandroid/src/dex/dalvik_bridge_frame.h     | 3 ++-
+ miniandroid/src/dex/dalvik_engine_core.cpp    | 3 ++-
+ miniandroid/src/dex/dalvik_engine_tail.cpp    | 3 ++-
+ miniandroid/src/dex/dalvik_interpreter.cpp    | 3 ++-
+ miniandroid/src/dex/dalvik_opcodes.cpp        | 3 ++-
+ miniandroid/src/dex/dalvik_opcodes_invoke.cpp | 3 ++-
+ 6 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/miniandroid/src/dex/dalvik_bridge_frame.h b/miniandroid/src/dex/dalvik_bridge_frame.h
+index a375dbda..a65492cb 100644
+--- a/miniandroid/src/dex/dalvik_bridge_frame.h
++++ b/miniandroid/src/dex/dalvik_bridge_frame.h
+@@ -34,7 +34,8 @@
+ #include "../audio/audio_engine.h"  // CONT-65 F-NEW-356: real-decode media law
+ #include <filesystem>
+ #include <cstring>  // F-109c: strcmp arith dispatch (S62)
+-#include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B frame correlation
++// S12 de-fan (reconstructed): gfx_trace.h include removed — the transitive carrier — 6 bridge TUs + main.cpp reached gfx_trace.h through it; zero GfxTrace references here.
++// The genuine emitters keep their direct includes.
+ #include "../diagnostics/mem_probe.h"
+ #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
+ #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
+diff --git a/miniandroid/src/dex/dalvik_engine_core.cpp b/miniandroid/src/dex/dalvik_engine_core.cpp
+index bad6eed7..09e979d3 100644
+--- a/miniandroid/src/dex/dalvik_engine_core.cpp
++++ b/miniandroid/src/dex/dalvik_engine_core.cpp
+@@ -22,7 +22,8 @@
+ #include "../audio/audio_engine.h"  // CONT-65 F-NEW-356: real-decode media law
+ #include <filesystem>
+ #include <cstring>  // F-109c: strcmp arith dispatch (S62)
+-#include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B frame correlation
++// S12 de-fan (reconstructed): gfx_trace.h include removed — direct-but-unused (zero GfxTrace refs).
++// The genuine emitters keep their direct includes.
+ #include "../diagnostics/mem_probe.h"
+ #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
+ #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
+diff --git a/miniandroid/src/dex/dalvik_engine_tail.cpp b/miniandroid/src/dex/dalvik_engine_tail.cpp
+index 57a1229f..2eb68e75 100644
+--- a/miniandroid/src/dex/dalvik_engine_tail.cpp
++++ b/miniandroid/src/dex/dalvik_engine_tail.cpp
+@@ -22,7 +22,8 @@
+ #include "../audio/audio_engine.h"  // CONT-65 F-NEW-356: real-decode media law
+ #include <filesystem>
+ #include <cstring>  // F-109c: strcmp arith dispatch (S62)
+-#include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B frame correlation
++// S12 de-fan (reconstructed): gfx_trace.h include removed — direct-but-unused (zero GfxTrace refs).
++// The genuine emitters keep their direct includes.
+ #include "../diagnostics/mem_probe.h"
+ #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
+ #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
+diff --git a/miniandroid/src/dex/dalvik_interpreter.cpp b/miniandroid/src/dex/dalvik_interpreter.cpp
+index 4f40577c..5356378f 100644
+--- a/miniandroid/src/dex/dalvik_interpreter.cpp
++++ b/miniandroid/src/dex/dalvik_interpreter.cpp
+@@ -23,7 +23,8 @@
+ #include "../audio/audio_engine.h"  // CONT-65 F-NEW-356: real-decode media law
+ #include <filesystem>
+ #include <cstring>  // F-109c: strcmp arith dispatch (S62)
+-#include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B frame correlation
++// S12 de-fan (reconstructed): gfx_trace.h include removed — direct-but-unused (zero GfxTrace refs).
++// The genuine emitters keep their direct includes.
+ #include "../diagnostics/mem_probe.h"
+ #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
+ #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
+diff --git a/miniandroid/src/dex/dalvik_opcodes.cpp b/miniandroid/src/dex/dalvik_opcodes.cpp
+index 8e487873..b2cf2565 100644
+--- a/miniandroid/src/dex/dalvik_opcodes.cpp
++++ b/miniandroid/src/dex/dalvik_opcodes.cpp
+@@ -22,7 +22,8 @@
+ #include "../audio/audio_engine.h"  // CONT-65 F-NEW-356: real-decode media law
+ #include <filesystem>
+ #include <cstring>  // F-109c: strcmp arith dispatch (S62)
+-#include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B frame correlation
++// S12 de-fan (reconstructed): gfx_trace.h include removed — direct-but-unused (zero GfxTrace refs).
++// The genuine emitters keep their direct includes.
+ #include "../diagnostics/mem_probe.h"
+ #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
+ #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
+diff --git a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+index d34601b5..7586fb7a 100644
+--- a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
++++ b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+@@ -22,7 +22,8 @@
+ #include "../audio/audio_engine.h"  // CONT-65 F-NEW-356: real-decode media law
+ #include <filesystem>
+ #include <cstring>  // F-109c: strcmp arith dispatch (S62)
+-#include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B frame correlation
++// S12 de-fan (reconstructed): gfx_trace.h include removed — direct-but-unused (zero GfxTrace refs).
++// The genuine emitters keep their direct includes.
+ #include "../diagnostics/mem_probe.h"
+ #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
+ #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
+-- 
+2.47.3
+
