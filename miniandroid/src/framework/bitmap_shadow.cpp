@@ -1,6 +1,7 @@
 // bitmap_shadow.cpp — S68 §12/§13: Bitmap/BitmapFactory implementation.
 // See bitmap_shadow.h for the upstream law.
 #include "bitmap_shadow.h"
+#include "../diagnostics/resource_trace.h"  // S16 §4.4
 #include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 #include "matrix_shadow.h"
 #include "../diagnostics/gfx_provenance.h"
@@ -102,10 +103,18 @@ uint32_t BitmapShadow::decode_and_register(const std::vector<uint8_t>& bytes,
                                            HeapAllocator* heap) {
     if (!heap) return 0;
     renderer::DecodedImage decoded;
+    // S16 §4.4: the app-level image decode, correlated (id = this bitmap).
+    auto& rtr = miniandroid::diagnostics::ResourceTrace::instance();
+    const uint64_t rt_id = rtr.next_request();
+    rtr.stage(rt_id, "REQUEST", "BitmapFactory decode: " + desc, true);
+    rtr.stage(rt_id, "DECODE_START", "decode_image_bytes entered", true, "", desc);
     if (!renderer::decode_image_bytes(bytes, &decoded, resources::device_config().density) || decoded.width <= 0 ||
         decoded.height <= 0 || decoded.rgba.empty()) {
         // AOSP: failed decode → null. The failure is ALREADY reported by
         // decode_image_bytes (format named) — never silent.
+        rtr.stage(rt_id, "DECODE_FAIL",
+                  decoded.error.empty() ? "empty output" : decoded.error,
+                  false, "", desc);
         std::cerr << "[BITMAP-FACTORY] decode FAILED (" << desc << "): "
                   << decoded.error << std::endl;
         if (diagnostics::GfxProvenance::instance().enabled())
@@ -117,6 +126,13 @@ uint32_t BitmapShadow::decode_and_register(const std::vector<uint8_t>& bytes,
     const uint32_t obj = heap->allocate("Landroid/graphics/Bitmap;");
     BitmapStore::instance().store(obj, decoded.width, decoded.height,
                                   std::move(decoded.rgba), desc);
+    rtr.stage(rt_id, "DECODE_OK",
+              std::to_string(decoded.width) + "x" + std::to_string(decoded.height) +
+                  " " + decoded.color_type_name + " -> heap obj=" + std::to_string(obj),
+              true, "", desc);
+    rtr.stage(rt_id, "CONSUMER",
+              "Bitmap heap object allocated (ready for ImageView/Drawable)",
+              true, "", desc);
     std::cerr << "[BITMAP-FACTORY] decoded " << desc << " -> Bitmap obj=" << obj
               << " (" << decoded.width << "x" << decoded.height << ", "
               << decoded.color_type_name << ")" << std::endl;
@@ -305,15 +321,30 @@ static uint32_t f240_decode_with_options(const std::vector<uint8_t>& bytes,
         }
     }
     renderer::DecodedImage decoded;
+    // S16 §4.4: the second decode site (the decodeResource/decodeFile
+    // family) — same correlated lifecycle.
+    const uint64_t rt_id2 =
+        miniandroid::diagnostics::ResourceTrace::instance().next_request();
+    miniandroid::diagnostics::ResourceTrace::instance().stage(
+        rt_id2, "REQUEST", "BitmapFactory decode (resource/file): " + desc, true, "", desc);
+    miniandroid::diagnostics::ResourceTrace::instance().stage(
+        rt_id2, "DECODE_START", "decode_image_bytes entered", true, "", desc);
     if (!renderer::decode_image_bytes(bytes, &decoded,
                                       resources::device_config().density) ||
         decoded.width <= 0 || decoded.height <= 0 || decoded.rgba.empty()) {
+        miniandroid::diagnostics::ResourceTrace::instance().stage(
+            rt_id2, "DECODE_FAIL",
+            decoded.error.empty() ? "empty output" : decoded.error, false, "", desc);
         std::cerr << "[BITMAP-FACTORY] decode FAILED (" << desc << "): "
                   << decoded.error << std::endl;
         // AOSP still records best-effort out* (0) on failure — nothing to
         // write here; the caller answers null.
         return 0;
     }
+    miniandroid::diagnostics::ResourceTrace::instance().stage(
+        rt_id2, "DECODE_OK",
+        std::to_string(decoded.width) + "x" + std::to_string(decoded.height) +
+            " " + decoded.color_type_name, true, "", desc);
     const std::string mime = f240_mime_of(bytes);
     // (The inJustDecodeBounds pass now lives ABOVE the decode — GP583-IMG-004
     // V2: the bounds request never reaches this line, zero pixels allocated.)

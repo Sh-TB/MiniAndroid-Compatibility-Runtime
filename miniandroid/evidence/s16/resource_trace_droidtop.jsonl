@@ -1,0 +1,7 @@
+{"seq":1,"id":1,"stage":"REQUEST","resid":"0x7f060000","path":"","ok":true,"detail":"application icon identity chain"}
+{"seq":2,"id":1,"stage":"RESOLVE","resid":"0x7f060000","path":"res/E4.xml","ok":true,"detail":"ARSC file selection: res/E4.xml"}
+{"seq":3,"id":1,"stage":"ENTRY","resid":"","path":"res/E4.xml","ok":true,"detail":"APK entry extracted: 548 bytes"}
+{"seq":4,"id":1,"stage":"READ","resid":"","path":"res/E4.xml","ok":true,"detail":"bytes read into the decoder"}
+{"seq":5,"id":1,"stage":"DECODE_START","resid":"","path":"res/E4.xml","ok":true,"detail":"decode_image_bytes entered"}
+{"seq":6,"id":1,"stage":"DECODE_FAIL","resid":"","path":"res/E4.xml","ok":false,"detail":"adaptive-icon: layers reference app resources but no resolver was provided"}
+{"summary":{"stages":{"DECODE_FAIL":1,"DECODE_START":1,"ENTRY":1,"READ":1,"REQUEST":1,"RESOLVE":1},"events":6,"dropped":0,"requests":1}}

@@ -12,7 +12,8 @@
 #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
 #include "../diagnostics/gfx_provenance.h"  // S82-GFX §6: evidence-bit pixel chain
 #include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B: op-level graphics trace
-#include "../diagnostics/file_io_trace.h"   // IAPK: file-IO provenance (F-NEW-234 wave)
+#include "../diagnostics/file_io_trace.h"
+#include "../diagnostics/resource_trace.h"  // S16 §4.4   // IAPK: file-IO provenance (F-NEW-234 wave)
 #include <cstdlib>                           // CODER7 WAVE-5: MINIANDROID_PKG_STORE
 #include "../storage/data_root.h"           // F-NEW-234: per-package context law
 #include "../diagnostics/trace_overlay.h"   // S135: visual runtime boot/trace logger
@@ -199,6 +200,8 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     // work runs — app code writes files from onCreate onward (the render-stage
     // begin() missed every pre-capture write; empty-trace bug fixed).
     diagnostics::FileIoTrace::instance().begin();
+    // S16 §4.4: the correlated resource-request lifecycle trace.
+    diagnostics::ResourceTrace::instance().begin();
     // S135: canonical runtime event backbone — ONE backbone, many sinks
     // (JSONL / ring buffer / stage machine / visual overlay / evidence).
     trace_engine_.boot_trace_begin(config.output_directory, path);
@@ -1291,14 +1294,37 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                     // icons — those are separate semantic steps.
                     const uint32_t icon_resid =
                         result.apk_info.application_icon_resid;
+                    // S16 §4.4: the request lifecycle, correlated by id.
+                    auto& rtrace = diagnostics::ResourceTrace::instance();
+                    const uint64_t rt_id = rtrace.next_request();
+                    {
+                        char buf[32];
+                        std::snprintf(buf, sizeof buf, "0x%x", icon_resid);
+                        rtrace.stage(rt_id, "REQUEST",
+                                     "application icon identity chain", true, buf);
+                    }
                     std::vector<std::string> entries;
                     for (const auto& e : rt.apk().list_entries_cached())
                         entries.push_back(e.name);
                     auto sel = arsc.select_file(
                         icon_resid, entries, resources::device_config());
                     if (sel.has_value()) {
+                        {
+                            char buf[32];
+                            std::snprintf(buf, sizeof buf, "0x%x", icon_resid);
+                            rtrace.stage(rt_id, "RESOLVE",
+                                         "ARSC file selection: " + sel->path,
+                                         true, buf, sel->path);
+                        }
                         auto bytes =
                             rt.apk().extract_entry_cached(sel->path);
+                        rtrace.stage(rt_id, "ENTRY",
+                                     "APK entry extracted: " + std::to_string(bytes.size()) + " bytes",
+                                     true, "", sel->path);
+                        rtrace.stage(rt_id, "READ",
+                                     "bytes read into the decoder", true, "", sel->path);
+                        rtrace.stage(rt_id, "DECODE_START",
+                                     "decode_image_bytes entered", true, "", sel->path);
                         renderer::DecodedImage img;
                         if (renderer::decode_image_bytes(bytes, &img, resources::device_config().density) &&
                             img.ok) {
@@ -1307,6 +1333,10 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                                 fnv ^= b;
                                 fnv *= 1099511628211ULL;
                             }
+                            rtrace.stage(rt_id, "DECODE_OK",
+                                         std::to_string(img.width) + "x" +
+                                             std::to_string(img.height) + " " +
+                                             img.color_type_name, true, "", sel->path);
                             std::cerr << "[A7b] icon @0x" << std::hex
                                       << icon_resid << std::dec << " -> "
                                       << sel->path << " (" << bytes.size()
@@ -1317,6 +1347,10 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                                       << " fnv1a=0x" << std::hex << fnv
                                       << std::dec << std::endl;
                         } else {
+                            rtrace.stage(rt_id, "DECODE_FAIL",
+                                         (img.error.empty() ? "unsupported format"
+                                                            : img.error),
+                                         false, "", sel->path);
                             std::cerr << "[A7b] icon @0x" << std::hex
                                       << icon_resid << std::dec << " -> "
                                       << sel->path << " DECODE FAILED ("
@@ -1325,6 +1359,9 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                                       << ") — honest miss" << std::endl;
                         }
                     } else {
+                        rtrace.stage(rt_id, "RESOLVE",
+                                     "NO ARSC file selection (adaptive/XML drawable?)",
+                                     false);
                         std::cerr << "[A7b] icon resid @0x" << std::hex
                                   << icon_resid << std::dec
                                   << " has NO ARSC file selection (honest"
@@ -7468,6 +7505,12 @@ bool ExecutionEngine::stage_capture_output( ExecutionResult& result, const Execu
         if (diagnostics::FileIoTrace::instance().enabled()) {
             diagnostics::FileIoTrace::instance().finalize(
                 Storage::context_package());
+        }
+        // S16 §4.4: the correlated resource-request lifecycle JSONL.
+        if (diagnostics::ResourceTrace::instance().enabled()) {
+            diagnostics::ResourceTrace::instance().set_output(
+                config.output_directory + "/resource_trace.jsonl");
+            diagnostics::ResourceTrace::instance().flush();
         }
     } catch (const std::exception& e) {
         trace_engine_.record_error("PNG_WRITE_ERROR", e.what(),

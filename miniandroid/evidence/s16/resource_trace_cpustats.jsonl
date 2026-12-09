@@ -1,0 +1,11 @@
+{"seq":1,"id":1,"stage":"REQUEST","resid":"0x7f0800cd","path":"","ok":true,"detail":"application icon identity chain"}
+{"seq":2,"id":1,"stage":"RESOLVE","resid":"0x7f0800cd","path":"res/M2.png","ok":true,"detail":"ARSC file selection: res/M2.png"}
+{"seq":3,"id":1,"stage":"ENTRY","resid":"","path":"res/M2.png","ok":true,"detail":"APK entry extracted: 3896 bytes"}
+{"seq":4,"id":1,"stage":"READ","resid":"","path":"res/M2.png","ok":true,"detail":"bytes read into the decoder"}
+{"seq":5,"id":1,"stage":"DECODE_START","resid":"","path":"res/M2.png","ok":true,"detail":"decode_image_bytes entered"}
+{"seq":6,"id":1,"stage":"DECODE_OK","resid":"","path":"res/M2.png","ok":true,"detail":"96x96 rgba"}
+{"seq":7,"id":2,"stage":"REQUEST","resid":"","path":"","ok":true,"detail":"BitmapFactory decode: res/B2.png"}
+{"seq":8,"id":2,"stage":"DECODE_START","resid":"","path":"res/B2.png","ok":true,"detail":"decode_image_bytes entered"}
+{"seq":9,"id":2,"stage":"DECODE_OK","resid":"","path":"res/B2.png","ok":true,"detail":"90x96 palette→rgba -> heap obj=636"}
+{"seq":10,"id":2,"stage":"CONSUMER","resid":"","path":"res/B2.png","ok":true,"detail":"Bitmap heap object allocated (ready for ImageView/Drawable)"}
+{"summary":{"stages":{"CONSUMER":1,"DECODE_OK":2,"DECODE_START":2,"ENTRY":1,"READ":1,"REQUEST":2,"RESOLVE":1},"events":10,"dropped":0,"requests":2}}
