@@ -360,10 +360,11 @@ $(MAIN_OBJECT): $(CXX_CONF_STAMP)
 $(TEST_OBJECT): $(CXX_CONF_STAMP)
 $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o: $(CC_CONF_STAMP)
 $(QUICKJS_OBJECTS): $(QJS_CONF_STAMP)
-$(EXECUTABLE): | $(LINK_CONF_STAMP)
-# (S16 reconstruction note: order-only — the link recipe uses $^, so a normal
-# prerequisite would pass the stamp FILE to ld; order-only still re-links
-# when the stamp is recreated, matching the verified G3 test-6 semantics.)
+$(EXECUTABLE): $(LINK_CONF_STAMP)
+# (S16 G3: NORMAL prerequisite — a LIBS-only change materializes a NEW stamp
+# with the newest mtime, which re-links the executable without recompiling.
+# The recipe names its inputs explicitly (never $^) so the stamp file can
+# never leak into the linker command line.)
 
 # F-NEW-387 anchor set (CONT-113): the Android-soname ELF anchors
 # (libm.so/liblog.so/libc.so/libdl.so/libstdc++.so under build/anchor_libs)
@@ -386,7 +387,7 @@ all: $(EXECUTABLE) anchors
 
 $(EXECUTABLE): $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o
 	@mkdir -p $(BUILDDIR)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ $^ $(LIBS) $(FONTS_LIBS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o $(LIBS) $(FONTS_LIBS)
 	@echo "Build complete: $(EXECUTABLE)"
 
 $(THUNK_OBJECT): $(SRCDIR)/jni/native_thunk.S
