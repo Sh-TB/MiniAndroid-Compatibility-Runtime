@@ -42,7 +42,7 @@
 #ifndef MINIANDROID_FRAMEWORK_ATOMIC_SHADOW_H_
 #define MINIANDROID_FRAMEWORK_ATOMIC_SHADOW_H_
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <string>
 #include <vector>

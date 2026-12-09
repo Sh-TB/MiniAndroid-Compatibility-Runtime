@@ -29,7 +29,7 @@
 #ifndef MINIANDROID_SQLITE_SHADOW_H
 #define MINIANDROID_SQLITE_SHADOW_H
 
-#include "../framework/shadow_registry.h"
+#include "../framework/shadow_types.h"
 
 #include <string>
 #include <unordered_map>

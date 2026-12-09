@@ -1,5 +1,7 @@
 // surface_view_shadow.cpp — S86 §F-NEW-164 implementation (see header law).
 #include "surface_view_shadow.h"
+#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 #include "canvas_shadow.h"
 
 #include <iostream>

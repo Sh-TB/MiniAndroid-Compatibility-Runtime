@@ -39,7 +39,7 @@
 #ifndef MINIANDROID_VELOCITY_TRACKER_H
 #define MINIANDROID_VELOCITY_TRACKER_H
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <cstdint>
 #include <unordered_map>

@@ -24,7 +24,10 @@
 #include "renderer/software_renderer.h"  // S95: VectorRefResolver for image_ref_resolver()
 #include "renderer/gif_decoder.h"  // CONT-65 F-NEW-355: animated-GIF timeline cache
 // EXP-086 Phase 7 (B4 FIX): ShadowRegistry for Handler/Looper dispatch
-#include "framework/shadow_registry.h"
+// S13 header split: ShadowRegistry is held by pointer only — the
+// fwd-declaration suffices here (dalvik_engine_impl.h supplies the
+// ViewShadow surface the engine header references).
+namespace miniandroid { namespace framework { class ShadowRegistry; }}
 // EXP-087 Phase 3 (B2 FIX): DalvikHeapAdapter for shadow heap access
 #include "framework/heap_adapter.h"
 // G06 §4: canonical input pipeline (TouchDispatcher) + StateListDrawable law

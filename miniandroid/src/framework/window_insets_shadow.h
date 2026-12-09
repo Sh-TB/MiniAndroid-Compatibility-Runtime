@@ -17,7 +17,7 @@
 //     for cutout-free devices); system-window insets are 0.
 #pragma once
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <string>
 #include <vector>

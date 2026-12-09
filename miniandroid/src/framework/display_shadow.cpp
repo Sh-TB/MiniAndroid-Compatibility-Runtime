@@ -1,6 +1,7 @@
 // display_shadow.cpp — CONT-83 F-NEW-389 implementation (see the header
 // for the AOSP law + the fixed-portrait device model).
 #include "display_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <iostream>
 

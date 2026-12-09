@@ -7,7 +7,7 @@
 // setDuration is fluent; lifecycle/state queries follow ValueAnimator.java.
 #pragma once
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <unordered_map>
 #include <vector>

@@ -2,6 +2,8 @@
 // Every law cites the AOSP android-14 source it mirrors (see the header
 // block for the mIntents ordering + getIntents() flag laws).
 #include "task_stack_builder_shadow.h"
+#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 #include "pending_intent_shadow.h"
 
 #include "../dex/dalvik_engine_types.h"  // DalvikValue/DalvikType (the array-element law)

@@ -2,6 +2,8 @@
 // See pending_intent_shadow.h for the AOSP law mapping and the root-gap
 // evidence chain.
 #include "pending_intent_shadow.h"
+#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include "../diagnostics/file_io_trace.h"
 

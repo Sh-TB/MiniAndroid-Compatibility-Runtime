@@ -16,6 +16,7 @@
 // stores drift from the heap).
 
 #include "kotlin_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <array>
 #include <iostream>

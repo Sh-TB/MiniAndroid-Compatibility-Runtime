@@ -4,6 +4,7 @@
 // snapshot out of an AtomicReference; a dropped constructor argument
 // zeroed the whole snapshot id chain inside dooz's setContent).
 #include "atomic_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <iostream>
 #include <map>

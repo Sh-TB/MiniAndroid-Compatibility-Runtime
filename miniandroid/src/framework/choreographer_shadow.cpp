@@ -2,6 +2,7 @@
 // for the root-gap evidence chain and the transferred AOSP/AndroidX laws.
 
 #include "choreographer_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <algorithm>
 #include <iostream>

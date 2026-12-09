@@ -1,6 +1,7 @@
 // bitmap_shadow.cpp — S68 §12/§13: Bitmap/BitmapFactory implementation.
 // See bitmap_shadow.h for the upstream law.
 #include "bitmap_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 #include "matrix_shadow.h"
 #include "../diagnostics/gfx_provenance.h"
 #include "../renderer/software_renderer.h"

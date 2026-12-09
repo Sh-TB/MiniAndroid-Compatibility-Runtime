@@ -27,7 +27,7 @@
 #ifndef MINIANDROID_SCROLLER_SHADOW_H
 #define MINIANDROID_SCROLLER_SHADOW_H
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <cmath>
 #include <functional>

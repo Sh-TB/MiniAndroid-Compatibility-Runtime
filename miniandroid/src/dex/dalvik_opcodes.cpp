@@ -37,7 +37,7 @@
                                    // single source of truth (box == pixels).
 #include <nlohmann/json.hpp>  // F-NEW-243: org.json real laws (ordered_json)
 // EXP-051: Shadow registry integration.
-#include "../framework/shadow_registry.h"
+// S13 split: shadow_registry.h include removed (zero shadow symbols in this TU).
 #include <functional>
 #include "../framework/android_shadows.h"
 #include "../webview/webview_engine.h"

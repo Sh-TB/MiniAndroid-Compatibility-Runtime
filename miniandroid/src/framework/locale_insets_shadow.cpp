@@ -1,5 +1,6 @@
 // locale_insets_shadow.cpp — S83-GFX-BASE §32: F-NEW-159 semantic shadows.
 #include "locale_insets_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <sstream>
 

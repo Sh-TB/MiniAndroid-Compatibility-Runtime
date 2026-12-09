@@ -10,6 +10,7 @@
 // the domain TUs, NOT here.
 // ────────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 
 
 #include "../framework/heap_adapter.h"

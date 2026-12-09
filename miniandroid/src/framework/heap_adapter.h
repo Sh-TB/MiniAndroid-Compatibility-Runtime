@@ -10,7 +10,8 @@
 #ifndef MINIANDROID_FRAMEWORK_HEAP_ADAPTER_H
 #define MINIANDROID_FRAMEWORK_HEAP_ADAPTER_H
 
-#include "shadow_registry.h"
+#include "shadow_types.h"   // S13 split: CallContext/CallResult/Shadow
+#include "shadow_allocator.h"  // S13 split: this file implements the HeapAllocator contract
 #include "../dex/dalvik_engine_impl.h"
 
 namespace miniandroid { namespace framework {

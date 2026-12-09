@@ -25,7 +25,7 @@
 #ifndef MINIANDROID_FRAMEWORK_SURFACE_VIEW_SHADOW_H
 #define MINIANDROID_FRAMEWORK_SURFACE_VIEW_SHADOW_H
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 namespace miniandroid { namespace framework {
 

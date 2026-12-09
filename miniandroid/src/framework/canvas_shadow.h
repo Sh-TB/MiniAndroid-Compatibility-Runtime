@@ -22,7 +22,8 @@
 
 #pragma once
 
-#include "shadow_registry.h"
+#include "shadow_types.h"      // S13 split: the stable dispatch contract
+#include "shadow_allocator.h"  // S13 split: enum_arg_ordinal calls heap_->
 #include "../renderer/software_renderer.h"
 
 #include <cstdint>

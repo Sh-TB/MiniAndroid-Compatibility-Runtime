@@ -49,7 +49,9 @@
                                    // single source of truth (box == pixels).
 #include <nlohmann/json.hpp>  // F-NEW-243: org.json real laws (ordered_json)
 // EXP-051: Shadow registry integration.
-#include "../framework/shadow_registry.h"
+// S13 de-fan: shadow_registry.h include REMOVED — this dispatch-frame
+// header references no shadow symbols (the bridge TUs include the
+// narrow headers they use directly).
 #include <functional>
 #include "../framework/android_shadows.h"
 #include "../webview/webview_engine.h"

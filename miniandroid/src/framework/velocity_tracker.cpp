@@ -2,6 +2,7 @@
 // Every branch cites its AOSP android-14.0.0_r2 law anchor (see .h).
 
 #include "velocity_tracker.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <algorithm>
 #include <cmath>

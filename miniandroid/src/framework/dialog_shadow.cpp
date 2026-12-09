@@ -2,6 +2,8 @@
 // See dialog_shadow.h for the architecture rationale.
 
 #include "dialog_shadow.h"
+#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 #include "android_shadows.h"
 #include "../resources/resource_runtime.h"  // GP-COMPOSE-001
 #include "../renderer/software_renderer.h"

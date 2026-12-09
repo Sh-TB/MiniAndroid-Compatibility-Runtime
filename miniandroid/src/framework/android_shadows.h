@@ -20,7 +20,7 @@
 #ifndef MINIANDROID_FRAMEWORK_ANDROID_SHADOWS_H
 #define MINIANDROID_FRAMEWORK_ANDROID_SHADOWS_H
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 #include "adapter_scrap_bin.h"  // F-S231-A: RecycleBin scrap contract (re-export)
 
 #include <chrono>
@@ -69,12 +69,7 @@ extern std::atomic<bool> g_touch_window_active;
 class ArchTaskExecutorShadow : public Shadow {
 public:
     std::string name() const override { return "ArchTaskExecutor"; }
-    void init(HeapAllocator* heap) override {
-        heap_ = heap;
-        if (heap_) {
-            instance_id_ = heap_->get_or_create("Landroidx/arch/core/executor/ArchTaskExecutor;");
-        }
-    }
+    void init(HeapAllocator* heap) override;
 
     bool handles_class(const std::string& class_name) const override {
         return class_name.find("ArchTaskExecutor") != std::string::npos ||
@@ -133,16 +128,7 @@ public:
     static constexpr const char* MAIN_THREAD_NAME = "main";
 
     std::string name() const override { return "Thread"; }
-    void init(HeapAllocator* heap) override {
-        heap_ = heap;
-        if (heap_) {
-            // Allocate (or look up) the main Thread singleton up-front.
-            // We do NOT cache the ID locally yet because get_or_create
-            // is idempotent — every later call to currentThread() will
-            // return the same heap object.
-            main_thread_id_ = heap_->get_or_create("Ljava/lang/Thread;");
-        }
-    }
+    void init(HeapAllocator* heap) override;
 
     bool handles_class(const std::string& class_name) const override {
         return class_name == "Ljava/lang/Thread;";
@@ -361,11 +347,7 @@ private:
 class RuntimeShadow : public Shadow {
 public:
     std::string name() const override { return "Runtime"; }
-    void init(HeapAllocator* heap) override {
-        heap_ = heap;
-        // OpenJDK law: the singleton exists once, at class initialization.
-        if (heap_) runtime_id_ = heap_->get_or_create("Ljava/lang/Runtime;");
-    }
+    void init(HeapAllocator* heap) override;
     bool handles_class(const std::string& class_name) const override {
         return class_name == "Ljava/lang/Runtime;";
     }
@@ -513,14 +495,7 @@ private:
 class LooperShadow : public Shadow {
 public:
     std::string name() const override { return "Looper"; }
-    void init(HeapAllocator* heap) override {
-        heap_ = heap;
-        if (heap_) {
-            main_looper_id_ = heap_->get_or_create("Landroid/os/Looper;");
-            // Also allocate the MessageQueue singleton referenced by getQueue.
-            main_queue_id_  = heap_->get_or_create("Landroid/os/MessageQueue;");
-        }
-    }
+    void init(HeapAllocator* heap) override;
 
     bool handles_class(const std::string& class_name) const override {
         return class_name == "Landroid/os/Looper;" ||
@@ -612,12 +587,7 @@ public:
     };
 
     std::string name() const override { return "Handler"; }
-    void init(HeapAllocator* heap) override {
-        heap_ = heap;
-        if (heap_) {
-            main_handler_id_ = heap_->get_or_create("Landroid/os/Handler;");
-        }
-    }
+    void init(HeapAllocator* heap) override;
 
     bool handles_class(const std::string& class_name) const override {
         return class_name == "Landroid/os/Handler;" ||

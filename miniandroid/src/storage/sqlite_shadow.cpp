@@ -1,6 +1,7 @@
 // sqlite_shadow.cpp — M3 F-ROOM-CHAIN implementation (REAL sqlite3 backend).
 // See sqlite_shadow.h for the law block.
 #include "sqlite_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <sqlite3.h>
 

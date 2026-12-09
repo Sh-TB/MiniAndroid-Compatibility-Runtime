@@ -2,6 +2,7 @@
 // Constants and callback order quoted from GestureDetector.java
 // (android-14.0.0_r2) — see gesture_detector_shadow.h.
 #include "gesture_detector_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <cmath>
 #include <atomic>  // CONT-86 F-NEW-390 bounded diag counters

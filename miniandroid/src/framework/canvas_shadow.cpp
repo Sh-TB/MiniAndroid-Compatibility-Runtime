@@ -1,5 +1,6 @@
 // CAMPAIGN 013 — Canvas/Paint shadow implementation. See canvas_shadow.h.
 #include "canvas_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 #include "bitmap_shadow.h"
 #include "../diagnostics/gfx_provenance.h"
 #include "../fonts/text_shaper.h"

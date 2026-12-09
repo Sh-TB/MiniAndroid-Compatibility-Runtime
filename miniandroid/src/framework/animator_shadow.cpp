@@ -15,6 +15,7 @@
 // mutate state; start()/cancel()/end() lifecycle; isRunning/isStarted reflect
 // the started flag; getAnimatedValue is null before start.
 #include "animator_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <iostream>
 

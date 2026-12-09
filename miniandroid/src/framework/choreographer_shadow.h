@@ -61,7 +61,7 @@
 #ifndef MINIANDROID_FRAMEWORK_CHOREOGRAPHER_SHADOW_H_
 #define MINIANDROID_FRAMEWORK_CHOREOGRAPHER_SHADOW_H_
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <cstdint>
 #include <string>

@@ -92,6 +92,7 @@ struct SampleProfiler {
 #include <pthread.h>
 
 #include "runtime/execution_engine.h"
+#include "framework/shadow_registry.h"  // S13 split: register_platform_shadows
 #include "resources/res_config.h"  // T9-M03 (#752) screen override
 #include "runtime/route_law.h"  // S188 alley law: route decision at launch
 #include "apk/apk_parser.h"

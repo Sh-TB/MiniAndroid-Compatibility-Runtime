@@ -1,5 +1,6 @@
 // matrix_shadow.cpp — S83-GFX-BASE: android.graphics.Matrix semantics.
 #include "matrix_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <cmath>
 #include <cstring>

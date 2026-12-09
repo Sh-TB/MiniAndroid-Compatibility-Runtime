@@ -3,6 +3,8 @@
 // EXP-051 — Concrete Android framework shadows (implementation)
 
 #include "android_shadows.h"
+#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 // UNIFIED_007: real resource pipeline
 #include "../resources/resource_runtime.h"
@@ -12854,4 +12856,50 @@ CallResult TouchDelegateShadow::dispatch(const CallContext& ctx) {
     return CallResult::handled_void();
 }
 
+
+// ─────────────────────────────────────────────────────────────────────────
+// S13 header split: the init() bodies relocated out-of-line from
+// android_shadows.h (verified instruction-identical). Keeping them in the
+// header forced every umbrella consumer to recompile them; out-of-line they
+// compile once, here.
+// ─────────────────────────────────────────────────────────────────────────
+void ArchTaskExecutorShadow::init(HeapAllocator* heap) {
+    heap_ = heap;
+    if (heap_) {
+        instance_id_ = heap_->get_or_create("Landroidx/arch/core/executor/ArchTaskExecutor;");
+    }
+}
+
+void ThreadShadow::init(HeapAllocator* heap) {
+    heap_ = heap;
+    if (heap_) {
+        // Allocate (or look up) the main Thread singleton up-front.
+        // We do NOT cache the ID locally yet because get_or_create
+        // is idempotent — every later call to currentThread() will
+        // return the same heap object.
+        main_thread_id_ = heap_->get_or_create("Ljava/lang/Thread;");
+    }
+}
+
+void RuntimeShadow::init(HeapAllocator* heap) {
+    heap_ = heap;
+    // OpenJDK law: the singleton exists once, at class initialization.
+    if (heap_) runtime_id_ = heap_->get_or_create("Ljava/lang/Runtime;");
+}
+
+void LooperShadow::init(HeapAllocator* heap) {
+    heap_ = heap;
+    if (heap_) {
+        main_looper_id_ = heap_->get_or_create("Landroid/os/Looper;");
+        // Also allocate the MessageQueue singleton referenced by getQueue.
+        main_queue_id_  = heap_->get_or_create("Landroid/os/MessageQueue;");
+    }
+}
+
+void HandlerShadow::init(HeapAllocator* heap) {
+    heap_ = heap;
+    if (heap_) {
+        main_handler_id_ = heap_->get_or_create("Landroid/os/Handler;");
+    }
+}
 }} // namespace miniandroid::framework

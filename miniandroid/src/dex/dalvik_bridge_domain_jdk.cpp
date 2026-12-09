@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 #include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
 
 namespace miniandroid {

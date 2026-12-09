@@ -27,7 +27,7 @@
 #ifndef MINIANDROID_GESTURE_DETECTOR_SHADOW_H
 #define MINIANDROID_GESTURE_DETECTOR_SHADOW_H
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 #include "velocity_tracker.h"
 
 #include <functional>

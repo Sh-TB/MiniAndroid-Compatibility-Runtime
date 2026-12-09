@@ -1,6 +1,8 @@
 // M3 FAMILY-L ROOT FIX — java.util.concurrent.locks shadow implementation.
 // See locks_shadow.h for the AOSP/Java law mapping.
 #include "locks_shadow.h"
+#include "shadow_registry.h"  // S13 split: registry_->find_as (direct, was carrier)
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include "android_shadows.h"  // [S191-C8] HandlerShadow (virtual clock, awaitNanos)
 

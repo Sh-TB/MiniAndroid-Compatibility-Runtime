@@ -1,6 +1,7 @@
 // GOLDEN-02 — Clipboard platform shadow implementation.
 // See clipboard_shadow.h for the AOSP law mapping.
 #include "clipboard_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <iostream>
 

@@ -5,6 +5,7 @@
  */
 
 #include "execution_engine.h"
+#include "framework/shadow_registry.h"  // S13 split: set_shadow_registry wiring
 #include "route_law.h"  // S188 alley law: route decision + surprise/violation log
 #include "../apk/manifest_reader.h"  // S75 A7: ManifestReader::resolve_resid_string (ARSC label resolve)
 #include "../dex/trace_exporter.h"  // EXP-031.5: Mandatory trace generation

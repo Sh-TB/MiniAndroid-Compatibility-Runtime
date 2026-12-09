@@ -17,7 +17,7 @@
 #ifndef MINIANDROID_FRAMEWORK_CLIPBOARD_SHADOW_H
 #define MINIANDROID_FRAMEWORK_CLIPBOARD_SHADOW_H
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <map>
 #include <string>

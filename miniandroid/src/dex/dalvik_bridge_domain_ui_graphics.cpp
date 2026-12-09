@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "../framework/shadow_registry.h"  // S13 split: shadow_registry_->find_as (direct, was carrier)
 #include "dex/anim_state_law.h"  // T9-M01: Animation state pure law
 
 namespace miniandroid {

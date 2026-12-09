@@ -747,10 +747,14 @@ $(JSON_DIR)/include/nlohmann/json.hpp:
 	echo "Please download json.hpp manually to $(JSON_DIR)/include/nlohmann/"
 
 # Ensure JSON is present before building
-$(CORE_OBJECTS): $(JSON_DIR)/include/nlohmann/json.hpp
-$(MAIN_OBJECT): $(JSON_DIR)/include/nlohmann/json.hpp
-$(TEST_OBJECT): $(JSON_DIR)/include/nlohmann/json.hpp
-$(MEGABATCH_OBJECT): $(JSON_DIR)/include/nlohmann/json.hpp
+# S13 C2 (Issue #612): order-only json.hpp prerequisites — the blanket
+# normal form rebuilt EVERY wired object on any json.hpp mtime change (89
+# TUs measured), hiding the .d graph's genuine-consumer set (43). The
+# order-only pipe keeps the ensure-downloaded contract, nothing more.
+$(CORE_OBJECTS): | $(JSON_DIR)/include/nlohmann/json.hpp
+$(MAIN_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
+$(TEST_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
+$(MEGABATCH_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
 
 # EXP-093/F017: Header dependency tracking.
 # -MMD -MP in CXXFLAGS generates .d files alongside each .o file.

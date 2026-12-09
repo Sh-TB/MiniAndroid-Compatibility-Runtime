@@ -31,7 +31,7 @@
 #ifndef MINIANDROID_FRAMEWORK_EXECUTOR_SHADOW_H_
 #define MINIANDROID_FRAMEWORK_EXECUTOR_SHADOW_H_
 
-#include "shadow_registry.h"
+#include "shadow_types.h"
 
 #include <map>
 #include <string>

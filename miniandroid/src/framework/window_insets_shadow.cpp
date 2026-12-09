@@ -2,6 +2,7 @@
 // for the platform law; this file is deliberately small: the whole failure
 // chain was "platform object materialization returned null".
 #include "window_insets_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include <iostream>
 

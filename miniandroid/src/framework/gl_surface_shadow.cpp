@@ -1,5 +1,6 @@
 // gl_surface_shadow.cpp — S83-GFX-BASE §24/§25 implementation.
 #include "gl_surface_shadow.h"
+#include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 #include "gles/pgl_backend.h"
 #include "gles/gles20_bridge.h"
 #include "diagnostics/gfx_trace.h"
