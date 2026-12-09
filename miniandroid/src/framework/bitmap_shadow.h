@@ -153,6 +153,26 @@ public:
     static void set_stream_bytes_resolver(StreamBytesResolver fn);
     static const StreamBytesResolver& stream_bytes_resolver();
 
+    // S16-F GATE 2: the renderer's app-resource reference resolver for
+    // VECTOR/ADAPTIVE-ICON XML containers (L-S95-ADAPTIVE-1 — the engine
+    // registers its image_ref_resolver() here). Without it, a
+    // BitmapFactory decode of an adaptive-icon XML fails honestly with
+    // "no resolver was provided" (layers reference app resources).
+    // Opaque signature (uint32_t resid → bool + out fields) avoids a
+    // renderer/ include in this header; the engine-side lambda matches
+    // renderer::VectorRefResolver exactly.
+    struct VectorRefOut {
+        bool resolved = false;
+        bool is_color = false;
+        uint32_t argb = 0;
+        std::string path;
+        std::vector<uint8_t> bytes;
+    };
+    using VectorRefResolverFn =
+        std::function<bool(uint32_t resid, VectorRefOut& out)>;
+    static void set_vector_ref_resolver(VectorRefResolverFn fn);
+    static const VectorRefResolverFn& vector_ref_resolver();
+
     // Shared decode-and-register helper (used by every decode* entry):
     // returns the new Bitmap object id, or 0 on failed decode (AOSP null).
     static uint32_t decode_and_register(const std::vector<uint8_t>& bytes,

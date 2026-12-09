@@ -840,6 +840,12 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             entries.insert(entries.end(), res_entries.begin(), res_entries.end());
             int reg = 0, scanned = 0;
             std::string first_path;
+            // S16-F GATE 4B: the font-resource lifecycle, correlated by id
+            // (family=font). Covers asset-based AND resource-based fonts;
+            // missing (extract_empty) and malformed (FT parse failure) are
+            // NAMED failures — a failed optional font must never silently
+            // break unrelated UI (the system chain stays the fallback).
+            auto& ftrace = diagnostics::ResourceTrace::instance();
             for (const auto& e : entries) {
                 if (e.is_directory) continue;
                 std::string lower;
@@ -849,21 +855,50 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                 if (!ttf && !otf) continue;
                 scanned++;
                 if (first_path.empty()) first_path = e.name;
+                const char* family_kind =
+                    e.name.rfind("assets/", 0) == 0 ? "asset" : "resource";
+                const uint64_t fid =
+                    ftrace.request("font", std::string(family_kind) +
+                                               "-based font face", "", e.name);
+                ftrace.stage(fid, "ENTRY", "APK entry: " + e.name, true, "",
+                             e.name);
                 auto bytes = apk_parser_.extract_entry_cached(e.name);
                 if (bytes.empty()) {
+                    ftrace.stage(fid, "READ", "APK entry EMPTY (missing font)",
+                                false, "", e.name);
+                    ftrace.stage(fid, "FONT_PARSE_FAIL",
+                                 "missing font: extract_empty", false, "", e.name);
                     std::fprintf(stderr,
                                  "FONT_LOAD_FAILED path=%s reason=extract_empty\n",
                                  e.name.c_str());
                     continue;
                 }
+                ftrace.stage(fid, "READ",
+                             std::to_string(bytes.size()) + " bytes read", true,
+                             "", e.name);
                 bool bold = lower.find("bold") != std::string::npos;
-                if (fonts::TextShaper::instance()
-                        .register_app_font_memory(bytes, e.name, bold) >= 0)
+                const int face_idx =
+                    fonts::TextShaper::instance().register_app_font_memory(
+                        bytes, e.name, bold);
+                if (face_idx >= 0) {
                     reg++;
-                else
+                    ftrace.stage(fid, "FONT_PARSE_OK",
+                                 "FT_New_Memory_Face parsed", true, "", e.name);
+                    ftrace.stage(fid, "OBJECT_CREATED",
+                                 "Typeface face idx=" + std::to_string(face_idx) +
+                                     (bold ? " (bold)" : " (regular)"),
+                                 true, "", e.name);
+                } else {
+                    // malformed/corrupt font — NAMED failure, the app
+                    // keeps running on the system font chain (AOSP
+                    // fallback law; behavior-neutral for unrelated UI).
+                    ftrace.stage(fid, "FONT_PARSE_FAIL",
+                                 "FT_New_Memory_Face rejected (malformed/corrupt font)",
+                                 false, "", e.name);
                     std::fprintf(stderr,
                                  "FONT_LOAD_FAILED path=%s reason=FT_New_Memory_Face\n",
                                  e.name.c_str());
+                }
             }
             // §7 structured diagnostics: the font-source decision is always
             // observable (NO_FONT_DIRECTORY is a VALID outcome, not an error).
@@ -1285,24 +1320,49 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                 if (result.apk_info.application_icon_resid != 0) {
                     // ── S76 A7b (Lead-4, DRAWABLE-LAW family capability
                     // probe): the icon IDENTITY CHAIN — resid → ARSC-
-                    // selected file → APK entry → PNG decode → pixel
-                    // stats. Honest scope: this proves the decode
-                    // CAPABILITY (the icon is real, decodable, and its
-                    // pixels are deterministic inputs for any future
-                    // Bitmap/Drawable object law); it does NOT create
-                    // Bitmap/Drawable heap objects or paint launcher
-                    // icons — those are separate semantic steps.
+                    // selected file → APK entry → decode → pixel stats.
+                    // Honest scope: this proves the decode CAPABILITY (the
+                    // icon is real, decodable, and its pixels are
+                    // deterministic inputs for any future Bitmap/Drawable
+                    // object law); it does NOT create Bitmap/Drawable heap
+                    // objects or paint launcher icons — those are separate
+                    // semantic steps (the runtime has no launcher).
                     const uint32_t icon_resid =
                         result.apk_info.application_icon_resid;
                     // S16 §4.4: the request lifecycle, correlated by id.
                     auto& rtrace = diagnostics::ResourceTrace::instance();
-                    const uint64_t rt_id = rtrace.next_request();
-                    {
-                        char buf[32];
-                        std::snprintf(buf, sizeof buf, "0x%x", icon_resid);
-                        rtrace.stage(rt_id, "REQUEST",
-                                     "application icon identity chain", true, buf);
-                    }
+                    const uint64_t rt_id =
+                        rtrace.request("icon", "application icon identity chain",
+                                       "", "");
+                    // S16-F GATE 2 (the adaptive-icon fix): the decode now
+                    // carries the engine-owned app-resource resolver
+                    // (L-S95-ADAPTIVE-1 — the SAME resolver law the render
+                    // pass uses), so <adaptive-icon> layer references
+                    // (@0x7f01xxxx) resolve against the app's own ARSC
+                    // instead of failing with "no resolver was provided".
+                    // The wrapped resolver emits a LAYER_RESOLVE event per
+                    // referenced layer ON THE SAME request id — the layer
+                    // walk (incl. nested refs) stays observable. Honest
+                    // semantics preserved: an unresolvable layer is a NAMED
+                    // failure (decode_adaptive_icon refuses to fake success).
+                    renderer::VectorRefResolver icon_layers_resolver =
+                        [base = image_ref_resolver(), &rtrace, rt_id](
+                            uint32_t resid,
+                            renderer::VectorImageRef* out) -> bool {
+                            const bool ok = base(resid, out);
+                            char buf[32];
+                            std::snprintf(buf, sizeof buf, "0x%x", resid);
+                            rtrace.stage(
+                                rt_id, "LAYER_RESOLVE",
+                                std::string("layer @") + buf + " -> " +
+                                    (ok ? (out && out->is_color
+                                               ? std::string("app color")
+                                               : (out ? out->path
+                                                      : std::string("?")))
+                                        : std::string("UNRESOLVED")),
+                                ok, buf);
+                            return ok;
+                        };
                     std::vector<std::string> entries;
                     for (const auto& e : rt.apk().list_entries_cached())
                         entries.push_back(e.name);
@@ -1324,9 +1384,11 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                         rtrace.stage(rt_id, "READ",
                                      "bytes read into the decoder", true, "", sel->path);
                         rtrace.stage(rt_id, "DECODE_START",
-                                     "decode_image_bytes entered", true, "", sel->path);
+                                     "decode_image_bytes entered (resolver wired)", true, "", sel->path);
                         renderer::DecodedImage img;
-                        if (renderer::decode_image_bytes(bytes, &img, resources::device_config().density) &&
+                        if (renderer::decode_image_bytes(
+                                bytes, &img, resources::device_config().density,
+                                &icon_layers_resolver) &&
                             img.ok) {
                             uint64_t fnv = 1469598103934665603ULL;
                             for (uint8_t b : img.rgba) {
@@ -1437,6 +1499,24 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             std::string apk_path_copy = result.apk_info.apk_path;
             std::cerr << "[BMF-RESOLVER] registering resolver EARLY (entries="
                       << entry_names_shared->size() << ")" << std::endl;
+            // S16-F GATE 2: the vector-reference resolver (adaptive-icon
+            // layer / app-color references inside XML containers decoded
+            // through BitmapFactory) — the SAME engine-owned resolution
+            // law the render pass uses (image_ref_resolver,
+            // L-S95-ADAPTIVE-1), adapted to the BitmapShadow slot.
+            framework::BitmapShadow::set_vector_ref_resolver(
+                [resolver = image_ref_resolver()](
+                    uint32_t resid,
+                    framework::BitmapShadow::VectorRefOut& out) -> bool {
+                    renderer::VectorImageRef ref;
+                    if (!resolver(resid, &ref) || !ref.resolved) return false;
+                    out.resolved = true;
+                    out.is_color = ref.is_color;
+                    out.argb = ref.argb;
+                    out.path = ref.path;
+                    out.bytes = std::move(ref.bytes);
+                    return true;
+                });
             framework::BitmapShadow::set_drawable_bytes_resolver(
                 [this, apk_path_copy, entry_names_shared](
                         uint32_t resid, std::vector<uint8_t>& bytes,
@@ -5414,6 +5494,13 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     ".xml") != 0) {
                                 auto bg_probe = apk_parser_.extract_entry_cached(node->bg_drawable_path);
                                 std::string bfmt = renderer::image_format_name(bg_probe);
+                                // S16-F GATE 3: the view-background consumer
+                                // chain, correlated (family=drawable).
+                                auto& bg_rt = diagnostics::ResourceTrace::instance();
+                                const uint64_t bg_id =
+                                    bg_rt.request("drawable",
+                                                  "view background bitmap draw",
+                                                  "", node->bg_drawable_path);
                                 renderer::DecodedImage bg_dec;
                                 const bool bg_attempted = renderer::decode_image_bytes(
                                     bg_probe, &bg_dec, resources::device_config().density,
@@ -5427,6 +5514,32 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     canvas.draw_image(bg_dec.rgba.data(),
                                                       bg_dec.width, bg_dec.height,
                                                       left, top, w, h);
+                                }
+                                if (bg_drew) {
+                                    bg_rt.stage(bg_id, "DECODE_OK",
+                                                std::to_string(bg_dec.width) + "x" +
+                                                    std::to_string(bg_dec.height) + " " +
+                                                    bg_dec.color_type_name,
+                                                true, "", node->bg_drawable_path);
+                                    bg_rt.stage(bg_id, "CONSUMER_ASSIGNED",
+                                                "view background (node=" +
+                                                    std::to_string(node->view_id) + " " +
+                                                    node->class_desc + " " +
+                                                    std::to_string(w) + "x" + std::to_string(h) +
+                                                    " @" + std::to_string(left) + "," +
+                                                    std::to_string(top) + ")",
+                                                true, "", node->bg_drawable_path);
+                                    bg_rt.stage(bg_id, "DRAW_REACHED",
+                                                "draw_image painted the view bounds",
+                                                true, "", node->bg_drawable_path);
+                                    bg_rt.note_drawn(bg_id);
+                                } else {
+                                    bg_rt.stage(bg_id, "DECODE_FAIL",
+                                                bg_dec.error.empty()
+                                                    ? (bg_attempted ? "decode refused"
+                                                                    : "extract empty")
+                                                    : bg_dec.error,
+                                                false, "", node->bg_drawable_path);
                                 }
                                 if (diagnostics::GfxProvenance::instance().enabled()) {
                                     diagnostics::GfxProvenance::instance().record_image(
@@ -5450,6 +5563,12 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 // failure, never a silent drop.
                                 auto png_data = apk_parser_.extract_entry_cached(node->image_drawable_path);
                                 renderer::DecodedImage decoded;
+                                // S16-F GATE 3: the ImageView content consumer
+                                // chain, correlated (family=image).
+                                auto& iv_rt = diagnostics::ResourceTrace::instance();
+                                const uint64_t iv_id =
+                                    iv_rt.request("image", "ImageView content draw",
+                                                  "", node->image_drawable_path);
                                 {
                                     renderer::decode_image_bytes(png_data, &decoded, resources::device_config().density, &img_resolver);
                                     std::string fmt = renderer::image_format_name(png_data);
@@ -5458,6 +5577,11 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                   << node->image_drawable_path << "': "
                                                   << decoded.error << std::endl;
                                 }
+                                if (!decoded.ok)
+                                    iv_rt.stage(iv_id, "DECODE_FAIL",
+                                                decoded.error.empty() ? "decode refused"
+                                                                      : decoded.error,
+                                                false, "", node->image_drawable_path);
                                 // S82-GFX §6: ASSET_FOUND/DECODED/DRAW_CALLED chain bit
                                 if (diagnostics::GfxProvenance::instance().enabled())
                                     diagnostics::GfxProvenance::instance().record_image(
@@ -5492,6 +5616,29 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                           decoded.width, decoded.height,
                                                           fr.x, fr.y, fr.w, fr.h);
                                         frame_census_.app_draw_ops++;
+                                        // S16-F GATE 3: the image content reached
+                                        // its REAL consumer (the ImageView node)
+                                        // and painted; the frame correlation is
+                                        // armed for the presentation boundary.
+                                        iv_rt.stage(iv_id, "DECODE_OK",
+                                                    std::to_string(decoded.width) + "x" +
+                                                        std::to_string(decoded.height) + " " +
+                                                        decoded.color_type_name,
+                                                    true, "", node->image_drawable_path);
+                                        iv_rt.stage(iv_id, "CONSUMER_ASSIGNED",
+                                                    "ImageView content (node=" +
+                                                        std::to_string(node->view_id) + " " +
+                                                        node->class_desc + " fit " +
+                                                        std::to_string(fr.w) + "x" +
+                                                        std::to_string(fr.h) + " @" +
+                                                        std::to_string(fr.x) + "," +
+                                                        std::to_string(fr.y) + ")",
+                                                    true, "", node->image_drawable_path);
+                                        iv_rt.stage(iv_id, "DRAW_REACHED",
+                                                    "draw_image painted (scaleType=" +
+                                                        std::to_string(node->scale_type) + ")",
+                                                    true, "", node->image_drawable_path);
+                                        iv_rt.note_drawn(iv_id);
                                         if (diagnostics::GfxProvenance::instance().enabled())
                                             diagnostics::GfxProvenance::instance().record_image(
                                                 "imageview-direct", node->image_resource_id,
@@ -5744,9 +5891,26 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     auto img_data = apk_parser_.extract_entry_cached(resolved_img_path);
                                     // S68 §13 (A3 fix): shared decoder (dedup law) —
                                     // format named on failure, never silent.
+                                    // S16-F GATE 3: the setImageResource
+                                    // consumer chain, correlated by resid.
+                                    auto& rr_rt = diagnostics::ResourceTrace::instance();
+                                    char rr_buf[32] = {0};
+                                    if (node->image_resource_id != 0)
+                                        std::snprintf(rr_buf, sizeof rr_buf, "0x%x",
+                                                      (uint32_t)node->image_resource_id);
+                                    const uint64_t rr_id =
+                                        rr_rt.request("image",
+                                                      "ImageView resid content draw",
+                                                      rr_buf, resolved_img_path);
                                     renderer::DecodedImage decoded;
                                     const bool attempted =
                                         renderer::decode_image_bytes(img_data, &decoded, resources::device_config().density, &img_resolver);
+                                    if (!attempted || !decoded.ok)
+                                        rr_rt.stage(rr_id, "DECODE_FAIL",
+                                                    decoded.error.empty()
+                                                        ? "decode refused"
+                                                        : decoded.error,
+                                                    false, rr_buf, resolved_img_path);
                                     // S82-GFX §6: resid-resolution chain bit
                                     if (diagnostics::GfxProvenance::instance().enabled())
                                         diagnostics::GfxProvenance::instance().record_image(
@@ -5793,6 +5957,26 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                           decoded.width, decoded.height,
                                                           fr.x, fr.y, fr.w, fr.h);
                                         frame_census_.app_draw_ops++;
+                                        // S16-F GATE 3: the resid-referenced image
+                                        // reached its consumer and painted.
+                                        rr_rt.stage(rr_id, "DECODE_OK",
+                                                    std::to_string(decoded.width) + "x" +
+                                                        std::to_string(decoded.height) + " " +
+                                                        decoded.color_type_name,
+                                                    true, rr_buf, resolved_img_path);
+                                        rr_rt.stage(rr_id, "CONSUMER_ASSIGNED",
+                                                    "ImageView node=" +
+                                                        std::to_string(node->view_id) + " " +
+                                                        node->class_desc,
+                                                    true, rr_buf, resolved_img_path);
+                                        rr_rt.stage(rr_id, "DRAW_REACHED",
+                                                    "draw_image painted fit " +
+                                                        std::to_string(fr.w) + "x" +
+                                                        std::to_string(fr.h) + " @" +
+                                                        std::to_string(fr.x) + "," +
+                                                        std::to_string(fr.y),
+                                                    true, rr_buf, resolved_img_path);
+                                        rr_rt.note_drawn(rr_id);
                                         if (diagnostics::GfxProvenance::instance().enabled())
                                             diagnostics::GfxProvenance::instance().record_image(
                                                 "imageview-resid", node->image_resource_id,
@@ -6570,6 +6754,14 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             }
                         }
                         std::cerr << "[EXP092-COPY] framebuffer_ has " << fb_non_white << " non-white pixels" << std::endl;
+                        // S16-F GATE 4A: the presentation boundary — every
+                        // resource request that reached DRAW_REACHED in THIS
+                        // frame is now closed with FRAME_PRESENTED (exact
+                        // correlation, first 32 per frame; the renderer has
+                        // no per-surface swap ids — the architectural limit
+                        // is documented in the S16-F report, §frame).
+                        diagnostics::ResourceTrace::instance().frame_presented(
+                            fb_non_white, (long)(framebuffer_.size() / 4), "walk");
                         }
                         }
                         // S135 §3: DRAW/MEASURE/LAYOUT confirmation — the

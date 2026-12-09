@@ -98,6 +98,45 @@ const BitmapShadow::StreamBytesResolver& BitmapShadow::stream_bytes_resolver() {
     return stream_resolver_slot();
 }
 
+// ── S16-F GATE 2: the app-resource reference resolver slot (adaptive
+// icons / vector XMLs decoded through BitmapFactory). ──────────────────
+static BitmapShadow::VectorRefResolverFn& vector_resolver_slot() {
+    static BitmapShadow::VectorRefResolverFn fn;
+    return fn;
+}
+void BitmapShadow::set_vector_ref_resolver(VectorRefResolverFn fn) {
+    vector_resolver_slot() = std::move(fn);
+}
+const BitmapShadow::VectorRefResolverFn& BitmapShadow::vector_ref_resolver() {
+    return vector_resolver_slot();
+}
+
+// S16-F GATE 2: adapter — the renderer's VectorRefResolver served through
+// the engine-registered slot (the call sites construct it inline; this
+// helper exists for callers preferring pointer form).
+static bool bmf_vector_ref_adapter(uint32_t resid,
+                                   renderer::VectorImageRef* out) {
+    if (!out) return false;
+    const BitmapShadow::VectorRefResolverFn& fn =
+        BitmapShadow::vector_ref_resolver();
+    if (!fn) return false;
+    BitmapShadow::VectorRefOut o;
+    if (!fn(resid, o) || !o.resolved) return false;
+    out->resolved = true;
+    out->is_color = o.is_color;
+    out->argb = o.argb;
+    out->path = o.path;
+    out->bytes = std::move(o.bytes);
+    return true;
+}
+
+// S16-F GATE 2: is this buffer a binary-AXML container (the only family
+// whose decode needs reference resolution)? Cheap sniff, mirrors the
+// format detector's AXML branch.
+static bool bmf_is_axml(const std::vector<uint8_t>& bytes) {
+    return bytes.size() >= 4 && bytes[0] == 0x03 && bytes[1] == 0x00;
+}
+
 uint32_t BitmapShadow::decode_and_register(const std::vector<uint8_t>& bytes,
                                            const std::string& desc,
                                            HeapAllocator* heap) {
@@ -106,9 +145,34 @@ uint32_t BitmapShadow::decode_and_register(const std::vector<uint8_t>& bytes,
     // S16 §4.4: the app-level image decode, correlated (id = this bitmap).
     auto& rtr = miniandroid::diagnostics::ResourceTrace::instance();
     const uint64_t rt_id = rtr.next_request();
-    rtr.stage(rt_id, "REQUEST", "BitmapFactory decode: " + desc, true);
+    rtr.stage(rt_id, "REQUEST", "BitmapFactory decode: " + desc, true,
+              "", "", "image");
     rtr.stage(rt_id, "DECODE_START", "decode_image_bytes entered", true, "", desc);
-    if (!renderer::decode_image_bytes(bytes, &decoded, resources::device_config().density) || decoded.width <= 0 ||
+    // S16-F GATE 2: adaptive-icon/vector XML containers resolve their
+    // app-resource layer references through the engine-registered
+    // resolver (same law as the render pass); non-AXML bytes pass none.
+    renderer::VectorRefResolver bmf_vres;
+    const renderer::VectorRefResolver* bmf_vres_ptr = nullptr;
+    if (bmf_is_axml(bytes) && BitmapShadow::vector_ref_resolver()) {
+        const BitmapShadow::VectorRefResolverFn& vfn =
+            BitmapShadow::vector_ref_resolver();
+        bmf_vres = [&vfn](uint32_t resid,
+                          renderer::VectorImageRef* out) -> bool {
+            if (!out) return false;
+            BitmapShadow::VectorRefOut o;
+            if (!vfn(resid, o) || !o.resolved) return false;
+            out->resolved = true;
+            out->is_color = o.is_color;
+            out->argb = o.argb;
+            out->path = o.path;
+            out->bytes = std::move(o.bytes);
+            return true;
+        };
+        bmf_vres_ptr = &bmf_vres;
+    }
+    if (!renderer::decode_image_bytes(bytes, &decoded,
+                                      resources::device_config().density,
+                                      bmf_vres_ptr) || decoded.width <= 0 ||
         decoded.height <= 0 || decoded.rgba.empty()) {
         // AOSP: failed decode → null. The failure is ALREADY reported by
         // decode_image_bytes (format named) — never silent.
@@ -128,10 +192,15 @@ uint32_t BitmapShadow::decode_and_register(const std::vector<uint8_t>& bytes,
                                   std::move(decoded.rgba), desc);
     rtr.stage(rt_id, "DECODE_OK",
               std::to_string(decoded.width) + "x" + std::to_string(decoded.height) +
-                  " " + decoded.color_type_name + " -> heap obj=" + std::to_string(obj),
+                  " " + decoded.color_type_name,
               true, "", desc);
-    rtr.stage(rt_id, "CONSUMER",
-              "Bitmap heap object allocated (ready for ImageView/Drawable)",
+    // S16-F GATE 3: OBJECT_CREATED — the heap object exists. This is NOT
+    // a consumer event; CONSUMER_ASSIGNED fires only when a View/Drawable
+    // actually receives the bitmap (setImageBitmap / the render pass).
+    rtr.stage(rt_id, "OBJECT_CREATED",
+              "Bitmap heap obj=" + std::to_string(obj) +
+                  " allocated (NOT yet consumed — consumer assignment is a "
+                  "separate observable stage)",
               true, "", desc);
     std::cerr << "[BITMAP-FACTORY] decoded " << desc << " -> Bitmap obj=" << obj
               << " (" << decoded.width << "x" << decoded.height << ", "
@@ -322,15 +391,38 @@ static uint32_t f240_decode_with_options(const std::vector<uint8_t>& bytes,
     }
     renderer::DecodedImage decoded;
     // S16 §4.4: the second decode site (the decodeResource/decodeFile
-    // family) — same correlated lifecycle.
+    // family) — same correlated lifecycle. S16-F GATE 2: AXML
+    // containers (adaptive icons / vectors) resolve layer references
+    // through the engine-registered vector resolver.
     const uint64_t rt_id2 =
         miniandroid::diagnostics::ResourceTrace::instance().next_request();
     miniandroid::diagnostics::ResourceTrace::instance().stage(
-        rt_id2, "REQUEST", "BitmapFactory decode (resource/file): " + desc, true, "", desc);
+        rt_id2, "REQUEST", "BitmapFactory decode (resource/file): " + desc,
+        true, "", "", "image");
     miniandroid::diagnostics::ResourceTrace::instance().stage(
         rt_id2, "DECODE_START", "decode_image_bytes entered", true, "", desc);
+    renderer::VectorRefResolver bmf_vres2;
+    const renderer::VectorRefResolver* bmf_vres2_ptr = nullptr;
+    if (bmf_is_axml(bytes) && BitmapShadow::vector_ref_resolver()) {
+        const BitmapShadow::VectorRefResolverFn& vfn =
+            BitmapShadow::vector_ref_resolver();
+        bmf_vres2 = [&vfn](uint32_t resid,
+                           renderer::VectorImageRef* out) -> bool {
+            if (!out) return false;
+            BitmapShadow::VectorRefOut o;
+            if (!vfn(resid, o) || !o.resolved) return false;
+            out->resolved = true;
+            out->is_color = o.is_color;
+            out->argb = o.argb;
+            out->path = o.path;
+            out->bytes = std::move(o.bytes);
+            return true;
+        };
+        bmf_vres2_ptr = &bmf_vres2;
+    }
     if (!renderer::decode_image_bytes(bytes, &decoded,
-                                      resources::device_config().density) ||
+                                      resources::device_config().density,
+                                      bmf_vres2_ptr) ||
         decoded.width <= 0 || decoded.height <= 0 || decoded.rgba.empty()) {
         miniandroid::diagnostics::ResourceTrace::instance().stage(
             rt_id2, "DECODE_FAIL",

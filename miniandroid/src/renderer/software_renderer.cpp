@@ -1291,7 +1291,8 @@ std::string image_format_name(const std::vector<uint8_t>& bytes) {
 }
 
 bool decode_image_bytes(const std::vector<uint8_t>& bytes, DecodedImage* out,
-                        int density_dpi, const VectorRefResolver* resolver) {
+                        int density_dpi, const VectorRefResolver* resolver,
+                        int depth) {
     if (!out) return false;
     *out = DecodedImage{};
     if (bytes.empty()) {
@@ -1323,8 +1324,9 @@ bool decode_image_bytes(const std::vector<uint8_t>& bytes, DecodedImage* out,
     if (fmt == "axml") {
         // S95 L-S95-VECTOR-1 / L-S95-ADAPTIVE-1: binary-AXML VectorDrawable
         // + adaptive-icon rasterization. Unsupported vector features are
-        // NAMED errors (see vector_decode.cpp).
-        return decode_vector_drawable(bytes, density_dpi, out, resolver);
+        // NAMED errors (see vector_decode.cpp). S16-F: depth threaded —
+        // the cycle bound must survive container transitions.
+        return decode_vector_drawable(bytes, density_dpi, out, resolver, depth);
     }
     out->error = "not a bitmap format (" + fmt + ")";
     return false;

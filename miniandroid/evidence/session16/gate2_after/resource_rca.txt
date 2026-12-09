@@ -1,0 +1,16 @@
+RESOURCE-REQUEST ROOT-CAUSE REPORT
+==============================================================================
+trace: /home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/evidence/session16/gate2_after/resource_trace.jsonl
+summary counters: {"CONSUMER_ASSIGNED": 8, "DECODE_OK": 5, "DECODE_START": 1, "DRAW_REACHED": 4, "ENTRY": 1, "FRAME_PRESENTED": 4, "LAYER_RESOLVE": 2, "READ": 1, "REQUEST": 5, "RESOLVE": 1}
+requests=5 events=32 dropped=0 frame_seq=1 frame_uncorrelated=0
+requests: 5 total, 5 succeeded, 0 FAILED
+
+──────────────────────────────────────────────────────────────────────────────
+OK request id=1 family=icon res/E4.xml — stages: REQUEST → RESOLVE → ENTRY → READ → DECODE_START → LAYER_RESOLVE → DECODE_OK
+OK request id=2 family=image res/W8.xml — stages: REQUEST → DECODE_OK → CONSUMER_ASSIGNED → DRAW_REACHED → FRAME_PRESENTED
+OK request id=3 family=image res/-c.xml — stages: REQUEST → DECODE_OK → CONSUMER_ASSIGNED → DRAW_REACHED → FRAME_PRESENTED
+OK request id=4 family=image res/sc.xml — stages: REQUEST → DECODE_OK → CONSUMER_ASSIGNED → DRAW_REACHED → FRAME_PRESENTED
+OK request id=5 family=image res/2w.xml — stages: REQUEST → DECODE_OK → CONSUMER_ASSIGNED → DRAW_REACHED → FRAME_PRESENTED
+
+Law: a CONFIRMED_ROOT_CAUSE requires the exact failure event naming the mechanism;
+everything else is a ranked hypothesis. Correlation is never causation.

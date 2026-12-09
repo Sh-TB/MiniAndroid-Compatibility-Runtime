@@ -20,6 +20,7 @@
 // CODER7 WAVE-7: the ACT-XPKG-RESOLVE / ACT-START launch-gate evidence rows
 // (the same FileIoTrace channel the engine dispatch sites record through).
 #include "../diagnostics/file_io_trace.h"
+#include "../diagnostics/resource_trace.h"  // S16-F GATE 3: consumer assignment events
 
 #include <atomic>
 #include <algorithm>
@@ -11333,6 +11334,20 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         std::cerr << "[EXP067-SETIMAGE] view_id=" << ctx.receiver_id
                   << " resid=0x" << std::hex << n->image_resource_id << std::dec
                   << std::endl;
+        // S16-F GATE 3: CONSUMER_ASSIGNED — the view node really receives
+        // the resource id (the draw pass resolves + paints it later;
+        // DRAW_REACHED/FRAME_PRESENTED close the chain at render time).
+        if (n->image_resource_id != 0) {
+            char rb[32];
+            std::snprintf(rb, sizeof rb, "0x%x", (uint32_t)n->image_resource_id);
+            miniandroid::diagnostics::ResourceTrace::instance().stage(
+                0, "CONSUMER_ASSIGNED",
+                "ImageView.setImageResource node=" +
+                    std::to_string(ctx.receiver_id) + " " +
+                    (ctx.receiver_class.empty() ? ctx.class_name
+                                                : ctx.receiver_class),
+                true, rb);
+        }
         return CallResult::handled_void();
     }
     // EXP-071: View.getContext() → returns the Context (Activity) that created this View.

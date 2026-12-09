@@ -1,0 +1,22 @@
+RESOURCE-REQUEST ROOT-CAUSE REPORT
+==============================================================================
+trace: /home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/evidence/session16/gate2_before/resource_trace.jsonl
+summary counters: {"DECODE_FAIL": 1, "DECODE_START": 1, "ENTRY": 1, "READ": 1, "REQUEST": 1, "RESOLVE": 1}
+requests=1 events=6 dropped=0 frame_seq=None frame_uncorrelated=None
+requests: 1 total, 0 succeeded, 1 FAILED
+
+──────────────────────────────────────────────────────────────────────────────
+FAILED request id=1 family=icon resource=0x7f060000 path=res/E4.xml
+  last confirmed SUCCESS : DECODE_START (seq 5) decode_image_bytes entered
+  first confirmed FAILURE: DECODE_FAIL (seq 6) — adaptive-icon: layers reference app resources but no resolver was provided
+  stage lattice: REQUEST=OBSERVED_SUCCESS, RESOLVE=OBSERVED_SUCCESS, LAYER_RESOLVE=NOT_REACHED, ENTRY=OBSERVED_SUCCESS, READ=OBSERVED_SUCCESS, DECODE_START=OBSERVED_SUCCESS, DECODE_OK=NOT_REACHED
+  gap: NOT_APPLICABLE for this family: CONSUMER_ASSIGNED, LAYOUT_REACHED, DRAW_REACHED, FRAME_PRESENTED (no launcher/icon consumer exists in this runtime — the A7b chain is a decode capability probe)
+  candidate #1 [CONFIRMED_ROOT_CAUSE, HIGH]: the decode call site passed no VectorRefResolver — adaptive-icon layer references cannot resolve against the app ARSC (the S16-F Gate-2 finding: the A7b icon identity chain and the BitmapFactory sites called decode_image_bytes without the resolver)
+    + the failing stage is DECODE with the exact resolver-contract message (decode_adaptive_icon refuses to fabricate a success)
+    + REQUEST/RESOLVE/ENTRY/READ all OBSERVED_SUCCESS — the resource identity chain itself is healthy
+    - if any LAYER_RESOLVE event exists for the request, the resolver WAS wired at least partially — see the layer events instead
+
+──────────────────────────────────────────────────────────────────────────────
+
+Law: a CONFIRMED_ROOT_CAUSE requires the exact failure event naming the mechanism;
+everything else is a ranked hypothesis. Correlation is never causation.

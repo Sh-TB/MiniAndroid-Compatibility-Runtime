@@ -1,0 +1,9 @@
+binary_sha256=09f0fcccb5ffec82d93486c940f50cff9d28cffb05c2debb2220c38a69f6dd0c
+apk_sha256=b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1
+apk=../corpus/droidtop-v1.12.apk
+git_head=12a78bf1c8c5094b47940848e0e7699e2273aba6
+command=./build/miniandroid run --trace-live -o /tmp/g2_before_out ../corpus/droidtop-v1.12.apk
+g++ --version | head -1: g++ (Debian 14.2.0-19) 14.2.0
+nproc=2
+--- env: MINIANDROID_RESOURCE_TRACE=1 (set by --trace-live), MINIANDROID_BOOT_TRACE=1, MINIANDROID_GFX_TRACE=1, MINIANDROID_GFX_PROVENANCE=1, MINIANDROID_FILE_IO=1
+rc=0

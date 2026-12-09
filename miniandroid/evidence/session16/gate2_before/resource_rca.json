@@ -1,0 +1,79 @@
+{
+ "trace_file": "/home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/evidence/session16/gate2_before/resource_trace.jsonl",
+ "generator": "scripts/resource_rca.py (S16-F Gate 5)",
+ "summary": {
+  "stages": {
+   "DECODE_FAIL": 1,
+   "DECODE_START": 1,
+   "ENTRY": 1,
+   "READ": 1,
+   "REQUEST": 1,
+   "RESOLVE": 1
+  },
+  "events": 6,
+  "dropped": 0,
+  "requests": 1
+ },
+ "counts": {
+  "requests": 1,
+  "succeeded": 0,
+  "failed": 1
+ },
+ "failed_requests": [
+  {
+   "request_id": 1,
+   "family": "icon",
+   "resource": "0x7f060000",
+   "path": "res/E4.xml",
+   "stages_observed": [
+    "REQUEST",
+    "RESOLVE",
+    "ENTRY",
+    "READ",
+    "DECODE_START",
+    "DECODE_FAIL"
+   ],
+   "stage_lattice": {
+    "REQUEST": "OBSERVED_SUCCESS",
+    "RESOLVE": "OBSERVED_SUCCESS",
+    "LAYER_RESOLVE": "NOT_REACHED",
+    "ENTRY": "OBSERVED_SUCCESS",
+    "READ": "OBSERVED_SUCCESS",
+    "DECODE_START": "OBSERVED_SUCCESS",
+    "DECODE_OK": "NOT_REACHED"
+   },
+   "last_confirmed_success": {
+    "stage": "DECODE_START",
+    "seq": 5,
+    "detail": "decode_image_bytes entered",
+    "path": "res/E4.xml"
+   },
+   "first_confirmed_failure": {
+    "stage": "DECODE_FAIL",
+    "seq": 6,
+    "detail": "adaptive-icon: layers reference app resources but no resolver was provided",
+    "path": "res/E4.xml",
+    "resid": ""
+   },
+   "instrumentation_gaps": [
+    "NOT_APPLICABLE for this family: CONSUMER_ASSIGNED, LAYOUT_REACHED, DRAW_REACHED, FRAME_PRESENTED (no launcher/icon consumer exists in this runtime — the A7b chain is a decode capability probe)"
+   ],
+   "candidates": [
+    {
+     "rank": 1,
+     "candidate": "the decode call site passed no VectorRefResolver — adaptive-icon layer references cannot resolve against the app ARSC (the S16-F Gate-2 finding: the A7b icon identity chain and the BitmapFactory sites called decode_image_bytes without the resolver)",
+     "supporting": [
+      "the failing stage is DECODE with the exact resolver-contract message (decode_adaptive_icon refuses to fabricate a success)",
+      "REQUEST/RESOLVE/ENTRY/READ all OBSERVED_SUCCESS — the resource identity chain itself is healthy"
+     ],
+     "contradicting": [
+      "if any LAYER_RESOLVE event exists for the request, the resolver WAS wired at least partially — see the layer events instead"
+     ],
+     "confidence": "HIGH",
+     "status": "CONFIRMED_ROOT_CAUSE"
+    }
+   ]
+  }
+ ],
+ "succeeded_requests": []
+}

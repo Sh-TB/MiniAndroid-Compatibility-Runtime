@@ -607,10 +607,17 @@ FitRect scale_image_rect(int scale_type, int src_w, int src_h,
 //       dpi/160); 0 = viewport × clamped 4× fallback.
 // resolver: optional app-resource resolver (L-S95-ADAPTIVE-1) — required
 //       for <adaptive-icon> layers and app-color fillColor references.
+// depth: reference-nesting depth for XML container recursion (adaptive
+//       icon layers / state-list items that resolve to further XML
+//       containers). The cycle bound (depth > 3) lives in the vector
+//       decoder; callers pass depth+1 when a resolver answer recurses
+//       into another container (S16-F: the depth MUST survive the
+//       container transition or a reference cycle recurses unboundedly).
 // Returns true iff out->ok (decoded pixels available).
 bool decode_image_bytes(const std::vector<uint8_t>& bytes, DecodedImage* out,
                         int density_dpi = 0,
-                        const VectorRefResolver* resolver = nullptr);
+                        const VectorRefResolver* resolver = nullptr,
+                        int depth = 0);
 // Format label for traces: "png" | "jpeg" | "webp" | "gif" | "axml" | "xml" | "unknown".
 std::string image_format_name(const std::vector<uint8_t>& bytes);
 

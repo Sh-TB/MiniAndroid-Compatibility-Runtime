@@ -545,6 +545,9 @@ bool decode_adaptive_icon(const resources::AxmlElement& root,
         out->error = "adaptive-icon: reference depth exceeded (cycle?)";
         return false;
     }
+    // S16-F: the first NESTED failure reason survives to the caller (the
+    // outer layers must not swallow the inner decode's diagnosis).
+    std::string inner_error;  // first nested failure reason (S16-F)
     auto layer_ref = [&](const char* name, VectorImageRef* ref) {
         // <adaptive-icon><background android:drawable="@ref"/></adaptive-icon>
         // — the layer is a CHILD ELEMENT carrying one android:drawable attr.
@@ -578,7 +581,19 @@ bool decode_adaptive_icon(const resources::AxmlElement& root,
             return true;
         }
         *solid = false;
-        return decode_image_bytes(ref.bytes, img, density_dpi, resolver);
+        // S16-F: depth+1 — the layer recursion enters a new container; the
+        // cycle bound must survive the transition (was: reset to 0 → an
+        // adaptive-icon reference cycle recursed unboundedly → stack
+        // overflow; proven by the s16f AI4 law).
+        if (decode_image_bytes(ref.bytes, img, density_dpi, resolver,
+                               depth + 1))
+            return true;
+        // S16-F: preserve the nested failure reason (the depth bound /
+        // the inner decode error is MORE informative than the generic
+        // "no resolvable layers" summary).
+        if (!img->error.empty() && inner_error.empty())
+            inner_error = img->error;
+        return false;
     };
     DecodedImage bg, fg;
     uint32_t bg_c = 0, fg_c = 0;
@@ -586,7 +601,9 @@ bool decode_adaptive_icon(const resources::AxmlElement& root,
     const bool has_bg = layer_image("background", &bg, &bg_c, &bg_solid);
     const bool has_fg = layer_image("foreground", &fg, &fg_c, &fg_solid);
     if (!has_bg && !has_fg) {
-        out->error = "adaptive-icon: no resolvable background/foreground";
+        out->error = inner_error.empty()
+                         ? "adaptive-icon: no resolvable background/foreground"
+                         : inner_error;
         return false;
     }
     // Intrinsic law: max child intrinsic × 2/3 (DEFAULT_VIEW_PORT_SCALE).
@@ -704,7 +721,7 @@ bool decode_vector_drawable(const std::vector<uint8_t>& axml_bytes,
                     return true;
                 }
                 if (decode_image_bytes(ref.bytes, out, density_dpi,
-                                       resolver)) {
+                                       resolver, depth + 1)) {
                     out->color_type_name = "state-list->" +
                                            out->color_type_name;
                     return true;
