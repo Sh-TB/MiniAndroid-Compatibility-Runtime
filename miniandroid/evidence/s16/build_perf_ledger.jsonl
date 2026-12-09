@@ -1,0 +1,19 @@
+{"session": "S15", "workflow": "clean_build", "graph": "698546ee", "tus": 97, "wall_s_median": 410.6, "peak_rss_kb_median": 1469476, "n_reps": 3, "method": "make clean; make -j2 all; isolated RUSAGE per invocation"}
+{"session": "S15", "workflow": "clean_build", "graph": "35deb279", "tus": 97, "wall_s_median": 397.9, "peak_rss_kb_median": 1489324, "n_reps": 3, "method": "same"}
+{"session": "S15", "workflow": "noop_build", "graph": "698546ee", "tus": 0, "wall_s_median": 1.04, "peak_rss_kb_median": 34652, "n_reps": 3, "method": "make -j2 all after up-to-date state"}
+{"session": "S15", "workflow": "noop_build", "graph": "35deb279", "tus": 0, "wall_s_median": 1.04, "peak_rss_kb_median": 34408, "n_reps": 3, "method": "same"}
+{"session": "S15", "workflow": "shared_header_edit(android_shadows.h)", "graph": "698546ee", "tus": 29, "wall_s_median": 284.4, "peak_rss_kb_median": 1468672, "n_reps": 3, "method": "touch + make -j2; objects from -o lines"}
+{"session": "S15", "workflow": "shared_header_edit(android_shadows.h)", "graph": "35deb279", "tus": 2, "wall_s_median": 19.8, "peak_rss_kb_median": 666700, "n_reps": 3, "method": "same"}
+{"session": "S15", "workflow": "json.hpp_touch", "graph": "698546ee", "tus": 89, "wall_s_median": 389.4, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2"}
+{"session": "S15", "workflow": "json.hpp_touch", "graph": "35deb279", "tus": 43, "wall_s_median": 337.3, "peak_rss_kb_median": null, "n_reps": 1, "method": "same"}
+{"session": "S15", "workflow": "flag_change(O2->O1)", "graph": "35deb279", "tus": 89, "wall_s_median": 270.3, "peak_rss_kb_median": null, "n_reps": 1, "method": "Makefile edit + make -j2 (G3 stamp invalidation)"}
+{"session": "S15", "workflow": "libs_only_change", "graph": "35deb279", "tus": 0, "wall_s_median": 1.34, "peak_rss_kb_median": null, "n_reps": 1, "method": "LIBS += -lrt; 0 compiles + 1 relink"}
+{"session": "S16", "workflow": "noop_build", "graph": "s16@00b44c8e", "tus": 0, "wall_s_median": 1.09, "peak_rss_kb_median": null, "n_reps": 1, "method": "make -j2 all"}
+{"session": "S16", "workflow": "shared_header_edit(android_shadows.h)", "graph": "s16@71ade772", "tus": 2, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2 (2 objects: android_shadows+shadow_registry \u2014 reproduced)"}
+{"session": "S16", "workflow": "header_edit(res_config.h)", "graph": "s16@pre-767(71ade772)", "tus": 35, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2"}
+{"session": "S16", "workflow": "header_edit(res_config.h)", "graph": "s16@00b44c8e", "tus": 22, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2 (after #767)"}
+{"session": "S16", "workflow": "header_edit(arsc_parser.h)", "graph": "s16@pre-767(71ade772)", "tus": 33, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2"}
+{"session": "S16", "workflow": "header_edit(arsc_parser.h)", "graph": "s16@00b44c8e", "tus": 19, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2 (after #767)"}
+{"session": "S16", "workflow": "header_edit(res_id.h)", "graph": "s16@pre-767(71ade772)", "tus": 34, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2"}
+{"session": "S16", "workflow": "header_edit(res_id.h)", "graph": "s16@00b44c8e", "tus": 23, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2 (after #767)"}
+{"session": "S16", "workflow": "header_edit(res_value.h)", "graph": "s16@00b44c8e", "tus": 33, "wall_s_median": null, "peak_rss_kb_median": null, "n_reps": 1, "method": "touch + make -j2 (NEW header after #767)"}
