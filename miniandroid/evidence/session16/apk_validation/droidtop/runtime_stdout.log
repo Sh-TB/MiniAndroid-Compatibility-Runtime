@@ -1,0 +1,23 @@
+[*] TRACE-LIVE enabled (bounded default preset: boot+gfx+provenance+file-io, failure-first)
+[*] Running APK: ../corpus/droidtop-v1.12.apk
+[*] Output directory: /tmp/s16f_droidtop_out
+[ROUTE] NO_PROFILE for stem=droidtop-v1 — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset io.github.xtratter.droidtop (removed 8 entries)
+[DATA-ROOT] context package = io.github.xtratter.droidtop (data dir runtime/data/data/data/io.github.xtratter.droidtop)
+LOG/d/ShizukuProvider: Initialize Sui: false
+
+=== Execution Result ===
+
+Status: SUCCESS ✅
+
+Message: Execution completed successfully [F-NEW-200 stub-census: 17352 IMPLEMENTED, 366 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 2
+Execution Time: 0ms
+Errors: 0
+Warnings: 0
+
+Screenshot: /tmp/s16f_droidtop_out/screenshot.png
+Report: /tmp/s16f_droidtop_out/report.md

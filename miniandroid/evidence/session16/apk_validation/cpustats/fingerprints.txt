@@ -1,0 +1,8 @@
+--- rc interpretation ---
+process_started: rc recorded (0)
+non_white_pixels: fb has 2066633 non-white
+boot_completed: 1
+exceptions: 12
+OOM: 0
+a7b: [A7b] icon @0x7f0800cd -> res/M2.png (3896 bytes) DECODED 96x96 rgba rgba_bytes=36864 fnv1a=0xf2fcfa59cfe8b6e4
+frame_presented_trace: 3

@@ -1,0 +1,26 @@
+[*] FRAME-SEQUENCE enabled (20 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] frame delay: 100ms virtual
+[*] TRACE-LIVE enabled (bounded default preset: boot+gfx+provenance+file-io, failure-first)
+[*] Running APK: /home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk
+[*] Output directory: /tmp/s16f_mc_out
+[ROUTE] NO_PROFILE for stem=com — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset com.willie.mancala (removed 7 entries)
+[DATA-ROOT] context package = com.willie.mancala (data dir runtime/data/data/data/com.willie.mancala)
+LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Execution completed successfully [F-016 exception-honesty: 1 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 9736 IMPLEMENTED, 909 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 21
+Execution Time: 0ms
+Errors: 0
+Warnings: 1
+
+Screenshot: /tmp/s16f_mc_out/screenshot.png
+Report: /tmp/s16f_mc_out/report.md

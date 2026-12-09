@@ -1,0 +1,36 @@
+[*] TRACE-LIVE enabled (bounded default preset: boot+gfx+provenance+file-io, failure-first)
+[*] Running APK: /home/z/my-project/download/s15_validation_apks/jp.takke.cpustats_26.apk
+[*] Output directory: /tmp/s16f_cpustats_out
+[ROUTE] NO_PROFILE for stem=jp — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset jp.takke.cpustats (removed 7 entries)
+[DATA-ROOT] context package = jp.takke.cpustats (data dir runtime/data/data/data/jp.takke.cpustats)
+LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+LOG/i/CpuStats: UsageUpdateService.onCreate
+LOG/i/CpuStats: load settings
+LOG/i/CpuStats:  interval[5000ms]
+LOG/i/CpuStats: fallback[35]
+LOG/i/CpuStats: UsageUpdateService.GatherThread: start
+LOG/i/CpuStats: UsageUpdateService.startThread: thread start
+LOG/i/CpuStats: UsageUpdateService.onStartCommand[false]
+LOG/i/CpuStats: UsageUpdateService.onBind
+LOG/i/CpuStats: UsageUpdateService.startThread: already running
+LOG/i/CpuStats: PreviewActivity.onServiceConnected
+LOG/i/CpuStats: load settings
+LOG/i/CpuStats:  interval[5000ms]
+
+=== Execution Result ===
+
+Status: SUCCESS ✅
+
+Message: Execution completed successfully [F-NEW-200 stub-census: 5988 IMPLEMENTED, 244 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 2
+Execution Time: 0ms
+Errors: 0
+Warnings: 0
+
+Screenshot: /tmp/s16f_cpustats_out/screenshot.png
+Report: /tmp/s16f_cpustats_out/report.md

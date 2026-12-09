@@ -1,0 +1,7 @@
+apk=../corpus/droidtop-v1.12.apk
+apk_sha256=b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1
+binary_sha256=4130619b1a356f6c55627d66f83f13a56894e9dd49f5e754fbee9a0105580ba4
+git_head=d26ed4335a893dffc90ec55faa9ce728b04af7e9
+command=./build/miniandroid run --trace-live -o /tmp/s16f_droidtop_out ../corpus/droidtop-v1.12.apk
+toolchain=g++ (Debian 14.2.0-19) 14.2.0, nproc=2
+rc=0

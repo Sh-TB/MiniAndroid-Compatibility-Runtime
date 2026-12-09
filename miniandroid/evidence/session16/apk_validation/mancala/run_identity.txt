@@ -1,0 +1,8 @@
+apk=/home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk
+apk_sha256=827e9850e1eaf784e4b4dd4a3df7f11dfb323c61ada944cde96395bca56b4b41
+binary_sha256=4130619b1a356f6c55627d66f83f13a56894e9dd49f5e754fbee9a0105580ba4
+git_head=d26ed4335a893dffc90ec55faa9ce728b04af7e9
+command=./build/miniandroid run --trace-live -o /tmp/s16f_mancala_out /home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk
+toolchain=g++ (Debian 14.2.0-19) 14.2.0, nproc=2
+rc=1
+rc=1

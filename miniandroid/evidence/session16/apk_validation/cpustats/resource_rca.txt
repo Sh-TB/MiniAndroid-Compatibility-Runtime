@@ -1,0 +1,15 @@
+RESOURCE-REQUEST ROOT-CAUSE REPORT
+==============================================================================
+trace: /home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/evidence/session16/apk_validation/cpustats/resource_trace.jsonl
+summary counters: {"CONSUMER_ASSIGNED": 4, "DECODE_OK": 4, "DECODE_START": 2, "DRAW_REACHED": 2, "ENTRY": 1, "FRAME_PRESENTED": 2, "OBJECT_CREATED": 1, "READ": 1, "REQUEST": 4, "RESOLVE": 1}
+requests=4 events=22 dropped=0 frame_seq=1 frame_uncorrelated=0
+requests: 4 total, 4 succeeded, 0 FAILED
+
+──────────────────────────────────────────────────────────────────────────────
+OK request id=1 family=icon res/M2.png — stages: REQUEST → RESOLVE → ENTRY → READ → DECODE_START → DECODE_OK
+OK request id=2 family=image res/B2.png — stages: REQUEST → DECODE_START → DECODE_OK → OBJECT_CREATED
+OK request id=3 family=image res/hJ.xml — stages: REQUEST → DECODE_OK → CONSUMER_ASSIGNED → DRAW_REACHED → FRAME_PRESENTED
+OK request id=4 family=image res/B2.png — stages: REQUEST → DECODE_OK → CONSUMER_ASSIGNED → DRAW_REACHED → FRAME_PRESENTED
+
+Law: a CONFIRMED_ROOT_CAUSE requires the exact failure event naming the mechanism;
+everything else is a ranked hypothesis. Correlation is never causation.

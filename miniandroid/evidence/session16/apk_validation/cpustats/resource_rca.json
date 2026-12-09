@@ -1,0 +1,137 @@
+{
+ "trace_file": "/home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/evidence/session16/apk_validation/cpustats/resource_trace.jsonl",
+ "generator": "scripts/resource_rca.py (S16-F Gate 5)",
+ "summary": {
+  "stages": {
+   "CONSUMER_ASSIGNED": 4,
+   "DECODE_OK": 4,
+   "DECODE_START": 2,
+   "DRAW_REACHED": 2,
+   "ENTRY": 1,
+   "FRAME_PRESENTED": 2,
+   "OBJECT_CREATED": 1,
+   "READ": 1,
+   "REQUEST": 4,
+   "RESOLVE": 1
+  },
+  "events": 22,
+  "dropped": 0,
+  "requests": 4,
+  "frame_seq": 1,
+  "frame_uncorrelated": 0
+ },
+ "counts": {
+  "requests": 4,
+  "succeeded": 4,
+  "failed": 0
+ },
+ "failed_requests": [],
+ "succeeded_requests": [
+  {
+   "request_id": 1,
+   "family": "icon",
+   "resource": "",
+   "path": "res/M2.png",
+   "stages_observed": [
+    "REQUEST",
+    "RESOLVE",
+    "ENTRY",
+    "READ",
+    "DECODE_START",
+    "DECODE_OK"
+   ],
+   "stage_lattice": {
+    "REQUEST": "OBSERVED_SUCCESS",
+    "RESOLVE": "OBSERVED_SUCCESS",
+    "LAYER_RESOLVE": "NOT_REACHED",
+    "ENTRY": "OBSERVED_SUCCESS",
+    "READ": "OBSERVED_SUCCESS",
+    "DECODE_START": "OBSERVED_SUCCESS",
+    "DECODE_OK": "OBSERVED_SUCCESS"
+   },
+   "instrumentation_gaps": [
+    "NOT_APPLICABLE for this family: CONSUMER_ASSIGNED, LAYOUT_REACHED, DRAW_REACHED, FRAME_PRESENTED (no launcher/icon consumer exists in this runtime — the A7b chain is a decode capability probe)"
+   ]
+  },
+  {
+   "request_id": 2,
+   "family": "image",
+   "resource": "",
+   "path": "res/B2.png",
+   "stages_observed": [
+    "REQUEST",
+    "DECODE_START",
+    "DECODE_OK",
+    "OBJECT_CREATED"
+   ],
+   "stage_lattice": {
+    "REQUEST": "OBSERVED_SUCCESS",
+    "RESOLVE": "NOT_REACHED",
+    "ENTRY": "NOT_REACHED",
+    "READ": "NOT_REACHED",
+    "DECODE_START": "OBSERVED_SUCCESS",
+    "DECODE_OK": "OBSERVED_SUCCESS",
+    "OBJECT_CREATED": "OBSERVED_SUCCESS",
+    "CONSUMER_ASSIGNED": "NOT_REACHED",
+    "LAYOUT_REACHED": "NOT_REACHED",
+    "DRAW_REACHED": "NOT_REACHED",
+    "FRAME_PRESENTED": "NOT_REACHED"
+   },
+   "instrumentation_gaps": []
+  },
+  {
+   "request_id": 3,
+   "family": "image",
+   "resource": "0x7f080093",
+   "path": "res/hJ.xml",
+   "stages_observed": [
+    "REQUEST",
+    "DECODE_OK",
+    "CONSUMER_ASSIGNED",
+    "DRAW_REACHED",
+    "FRAME_PRESENTED"
+   ],
+   "stage_lattice": {
+    "REQUEST": "OBSERVED_SUCCESS",
+    "RESOLVE": "NOT_REACHED",
+    "ENTRY": "NOT_REACHED",
+    "READ": "NOT_REACHED",
+    "DECODE_START": "NOT_REACHED",
+    "DECODE_OK": "OBSERVED_SUCCESS",
+    "OBJECT_CREATED": "NOT_REACHED",
+    "CONSUMER_ASSIGNED": "OBSERVED_SUCCESS",
+    "LAYOUT_REACHED": "NOT_REACHED",
+    "DRAW_REACHED": "OBSERVED_SUCCESS",
+    "FRAME_PRESENTED": "OBSERVED_SUCCESS"
+   },
+   "instrumentation_gaps": []
+  },
+  {
+   "request_id": 4,
+   "family": "image",
+   "resource": "0x7f080058",
+   "path": "res/B2.png",
+   "stages_observed": [
+    "REQUEST",
+    "DECODE_OK",
+    "CONSUMER_ASSIGNED",
+    "DRAW_REACHED",
+    "FRAME_PRESENTED"
+   ],
+   "stage_lattice": {
+    "REQUEST": "OBSERVED_SUCCESS",
+    "RESOLVE": "NOT_REACHED",
+    "ENTRY": "NOT_REACHED",
+    "READ": "NOT_REACHED",
+    "DECODE_START": "NOT_REACHED",
+    "DECODE_OK": "OBSERVED_SUCCESS",
+    "OBJECT_CREATED": "NOT_REACHED",
+    "CONSUMER_ASSIGNED": "OBSERVED_SUCCESS",
+    "LAYOUT_REACHED": "NOT_REACHED",
+    "DRAW_REACHED": "OBSERVED_SUCCESS",
+    "FRAME_PRESENTED": "OBSERVED_SUCCESS"
+   },
+   "instrumentation_gaps": []
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+--- rc interpretation ---
+process_started: rc recorded (0)
+non_white_pixels: fb has 1690880 non-white
+boot_completed: 1
+exceptions: 33
+OOM: 0
+a7b: [A7b] icon @0x7f060000 -> res/E4.xml (548 bytes) DECODED 189x189 adaptive-icon->rgba rgba_bytes=142884 fnv1a=0x377f4f24b307621a
+frame_presented_trace: 5

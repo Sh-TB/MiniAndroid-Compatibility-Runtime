@@ -1,0 +1,9 @@
+--- rc interpretation ---
+process_started: rc recorded (1)
+non_white_pixels: fb has 2073600 non-white
+boot_completed: 1
+exceptions: 8
+OOM: 0
+a7b: [A7b] icon @0x7f0d0000 -> res/BW.xml (448 bytes) DECODED 216x216 adaptive-icon->rgba rgba_bytes=186624 fnv1a=0x54b343f495113687
+frame_presented_trace: 0
+0

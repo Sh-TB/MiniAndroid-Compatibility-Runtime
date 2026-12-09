@@ -1,0 +1,12 @@
+RESOURCE-REQUEST ROOT-CAUSE REPORT
+==============================================================================
+trace: /home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/evidence/session16/apk_validation/mancala/resource_trace.jsonl
+summary counters: {"DECODE_OK": 1, "DECODE_START": 1, "ENTRY": 1, "LAYER_RESOLVE": 2, "READ": 1, "REQUEST": 1, "RESOLVE": 1}
+requests=1 events=8 dropped=0 frame_seq=1 frame_uncorrelated=0
+requests: 1 total, 1 succeeded, 0 FAILED
+
+──────────────────────────────────────────────────────────────────────────────
+OK request id=1 family=icon res/BW.xml — stages: REQUEST → RESOLVE → ENTRY → READ → DECODE_START → LAYER_RESOLVE → DECODE_OK
+
+Law: a CONFIRMED_ROOT_CAUSE requires the exact failure event naming the mechanism;
+everything else is a ranked hypothesis. Correlation is never causation.
