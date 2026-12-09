@@ -89,6 +89,9 @@ Batch-wise runner (the disk law — NEVER one-shot `make test-all`):
 `bash scripts/s13_battery.sh` (76 tests, ~110 MB per exe, one at a time).
 Baseline: **72/76 PASS** with exactly the four known #769 engine-gap
 failures (r25_dispatch_matrix / s234_w26 / s235 / s236 — unchanged
-signatures). Plus the S16-F fence: `build/tests/s16f_adaptive_icon_law_test`
-(15 laws, run from `miniandroid/` — default fixture
-`../corpus/droidtop-v1.12.apk`).
+signatures). Plus the S16-F fences:
+- `make build/tests/s16f_adaptive_icon_law_test && ./build/tests/s16f_adaptive_icon_law_test`
+  (15 laws, run from `miniandroid/` — default fixture
+  `../corpus/droidtop-v1.12.apk`).
+- `g++ -std=c++17 -O2 -Isrc tests/s16f_resource_trace_reliability_test.cpp -o build/tests/s16f_resource_trace_reliability_test -pthread && ./build/tests/s16f_resource_trace_reliability_test`
+  (15 reliability laws, header-only — no core closure needed).
