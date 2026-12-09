@@ -11,6 +11,10 @@
 #define MINIANDROID_DALVIK_ENGINE_INTERNAL_H
 
 #include "dex/dalvik_engine_impl.h"
+// S16 #767 de-fan: the resource-using helper bodies moved out-of-line
+// to dalvik_engine_core.cpp — this header holds only their declarations
+// (ResValue appears by reference only).
+namespace miniandroid { namespace resources { struct ResValue; }}
 
 namespace miniandroid {
 namespace dalvik {
@@ -361,23 +365,10 @@ inline uint32_t dalvik_raw_bits32(const DalvikValue& v) {
 
 // ── verbatim helper block 8858-8877 (anon wrapper dropped) ──
 // F-NEW-304 helper: resolve a preference-XML attribute value to text.
-// String literals answer as-is; resource refs resolve through the ARSC
-// string pool (AOSP Resources.getString). Returns "" when unresolvable —
-// the caller records the honest gap instead of inventing text.
-inline std::string fnew304_resolve_pref_text(const resources::ResValue& val) {
-    if (val.is_string()) return val.string_value;
-    if (val.type == resources::DataType::STRING &&
-        !val.string_value.empty()) {
-        return val.string_value;
-    }
-    if (val.ref_id != 0) {
-        auto& rt = resources::ResourceRuntime::instance();
-        if (rt.arsc().resolve_string(val.ref_id)) {
-            return *rt.arsc().resolve_string(val.ref_id);
-        }
-    }
-    return std::string();
-}
+// S16 #767 out-of-line (see dalvik_engine_core.cpp): the body resolves
+// resource refs through the runtime ARSC — kept out of this header so
+// the engine include chain stops carrying the resource stack.
+std::string fnew304_resolve_pref_text(const resources::ResValue& val);
 
 // ── verbatim helper block 21553-21586 (anon wrapper dropped) ──
 inline int32_t conv_f2i(double d) {
@@ -522,37 +513,12 @@ inline bool c9_png_encode_rgba(int w, int h,
 // ── C9-10 (CODER 9) — DisplayMetrics device-profile law ────────────────
 // ONE density authority: resources::device_config() — the SAME
 // ResTableConfig the bucket selection (AssetManager2 match) and the C9-1
-// BitmapFactory inTargetDensity use. The previous constants
-// (2.625/420/1080x1920 hardcoded) diverged from the runtime device the
-// moment MINIANDROID_DENSITY selected another bucket (the registered §2
-// gap: densityDpi answered 420 while the bucket law served 160/240-
-// selected resources). density = dpi/160 (AOSP DisplayMetrics law);
+// BitmapFactory inTargetDensity use. density = dpi/160 (AOSP law);
 // scaledDensity = density (fontScale 1.0); xdpi/ydpi = densityDpi.
-inline void c9_fill_display_metrics(DalvikHeap& heap,
-                                    uint32_t dm_id) {
-    if (dm_id == 0 || !heap.has_object(dm_id)) return;
-    const auto& cfg = resources::device_config();
-    const float density = (float)cfg.density / 160.0f;
-    auto set_f = [&](const char* f, float v) {
-        heap.set_object_field(dm_id, f, DalvikValue::make_float(v));
-    };
-    auto set_i = [&](const char* f, int32_t v) {
-        heap.set_object_field(dm_id, f, DalvikValue::make_int(v));
-    };
-    set_f("density", density);
-    set_i("densityDpi", (int32_t)cfg.density);
-    set_f("scaledDensity", density);
-    set_i("widthPixels", (int32_t)cfg.screenWidth);
-    set_i("heightPixels", (int32_t)cfg.screenHeight);
-    set_f("xdpi", (float)cfg.density);
-    set_f("ydpi", (float)cfg.density);
-    static thread_local uint64_t c9_dm_log = 0;
-    if (c9_dm_log++ < 8)
-        std::cerr << "[C9-10] DisplayMetrics <- device_config(): density="
-                  << density << " dpi=" << cfg.density << " "
-                  << cfg.screenWidth << "x" << cfg.screenHeight
-                  << std::endl;
-}
+// S16 #767 out-of-line (see dalvik_engine_core.cpp): reads device_config()
+// fields — kept out of this header so the engine include chain stops
+// carrying res_config.h.
+void c9_fill_display_metrics(DalvikHeap& heap, uint32_t dm_id);
 // ── cross-TU stateful helper declarations ──
 std::map<uint32_t, std::vector<CvFlat>>& g_content_values_mirror_ref();
 std::vector<CvFlat> content_values_flat_snapshot(uint32_t oid);

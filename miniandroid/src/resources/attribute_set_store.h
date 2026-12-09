@@ -22,7 +22,7 @@
 #include <unordered_map>
 #include <vector>
 
-#include "arsc_parser.h"   // DataType
+#include "res_value.h"  // S16 #767: the value model only (census-verified)   // DataType
 
 namespace miniandroid {
 namespace resources {

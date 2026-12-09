@@ -24,6 +24,7 @@
 #include <cstdio>
 #include <string>
 #include <vector>
+#include "../src/framework/shadow_allocator.h"  // S16 (S13-split IWYU): HeapShim subclasses HeapAllocator
 
 using namespace miniandroid;
 using dalvik::DalvikExecutionEngine;

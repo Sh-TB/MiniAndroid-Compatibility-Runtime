@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "../resources/res_id.h"  // S16 #767 (IWYU): DensityContext + complex-dimension laws
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
 #include "shadow_threading.h"

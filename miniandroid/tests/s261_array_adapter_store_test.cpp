@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "../src/dex/dalvik_engine_impl.h"
+#include "../src/framework/shadow_registry.h"  // S16 (S13-split IWYU): instantiates ShadowRegistry
 
 using namespace miniandroid;
 using dalvik::DalvikExecutionEngine;

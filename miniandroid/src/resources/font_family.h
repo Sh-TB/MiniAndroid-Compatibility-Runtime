@@ -19,7 +19,9 @@
 #ifndef MINIANDROID_RESOURCES_FONT_FAMILY_H
 #define MINIANDROID_RESOURCES_FONT_FAMILY_H
 
-#include "arsc_parser.h"
+// S16 #767 de-fan: arsc_parser.h include REMOVED — zero arsc-family
+// references in this header (pure carrier; consumers include the
+// narrow resource headers they use directly).
 
 #include <cstdint>
 #include <string>

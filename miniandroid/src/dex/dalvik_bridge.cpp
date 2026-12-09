@@ -21,7 +21,8 @@
 #include "../framework/bitmap_shadow.h"  // S109 ROOT-033: getDrawable raster decode
 #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: AOSP framework ancestry law
 #include "../storage/sqlite_shadow.h"    // M3 F-ROOM-CHAIN: SQLite family shadow
-#include "../resources/resource_runtime.h"  // G10 FIX-G10-002: early classifier wiring
+// S16 #767 de-fan: resource_runtime.h include REMOVED (zero resource symbols
+// in this TU — census-verified pure carrier).
 #include "../resources/font_family.h"    // C9-16/C9-17 (CODER 9): font-family + weight law
 #include "../resources/plurals.h"        // C9-20 (CODER 9): CLDR plural-category law
 #include <png.h>                          // C9-7 (CODER 9): Bitmap.compress PNG encode

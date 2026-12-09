@@ -35,9 +35,13 @@ extern std::set<uint32_t> g_s221_bridged;
 #include "../runtime/runtime_metadata.h"
 #include "../runtime/vtable_dispatch.h"
 #include "../api/android_stubs.h"
-#include "../resources/arsc_parser.h"   // GOLDEN-03: canonical resolver hook
+// S16 #767 de-fan: arsc_parser.h include REMOVED — this engine types
+// header references zero arsc-family symbols (verified by census; the
+// TUs that use the resource models include them directly now).
 #include "../resources/attribute_set_store.h"  // F-NEW-197: XML AttributeSet law
-#include "../resources/res_config.h"    // G04 §4: device_config() (inTargetDensity)
+// S16 #767 de-fan: res_config.h include REMOVED — zero res_config symbols
+// in this header (census-verified carrier; the device_config() callers
+// among the engine TUs include res_config.h directly).
 #include "../storage/sqlite_shadow.h"   // M3 F-ROOM-CHAIN: databases dir wiring
 #include "../storage/data_root.h"       // M3 FINDING-012: app-data root law
 #include "../framework/adapter_scrap_bin.h"  // F-S231-A: RecycleBin scrap contract

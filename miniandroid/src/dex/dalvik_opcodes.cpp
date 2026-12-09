@@ -183,6 +183,7 @@ static bool diag_env(const char* name) {
 }
 
 #include "dex/dalvik_engine_internal.h"
+#include "../resources/res_config.h"  // S16 #767 (IWYU): direct narrow resource include
 namespace miniandroid {
 namespace dalvik {
 bool DalvikExecutionEngine::execute_new_instance(uint32_t pc, InstructionTrace& trace) {

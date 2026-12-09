@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 #include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers

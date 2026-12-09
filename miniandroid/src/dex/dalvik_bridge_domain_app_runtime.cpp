@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
 #include "shadow_threading.h"

@@ -185,8 +185,71 @@ static bool diag_env(const char* name) {
 }
 
 #include "dex/dalvik_engine_internal.h"
+#include "../resources/resource_runtime.h"  // S16 #767: bodies of the relocated helpers
+
 namespace miniandroid {
 namespace dalvik {
+// ─────────────────────────────────────────────────────────────────────────
+// S16 #767 out-of-line relocations from dalvik_engine_internal.h (verbatim
+// bodies; the header keeps only the declarations — the engine include
+// chain no longer carries the resource stack).
+// ─────────────────────────────────────────────────────────────────────────
+// ── verbatim helper block 8858-8877 (anon wrapper dropped) ──
+// F-NEW-304 helper: resolve a preference-XML attribute value to text.
+// String literals answer as-is; resource refs resolve through the ARSC
+// string pool (AOSP Resources.getString). Returns "" when unresolvable —
+// the caller records the honest gap instead of inventing text.
+std::string fnew304_resolve_pref_text(const resources::ResValue& val) {
+    if (val.is_string()) return val.string_value;
+    if (val.type == resources::DataType::STRING &&
+        !val.string_value.empty()) {
+        return val.string_value;
+    }
+    if (val.ref_id != 0) {
+        auto& rt = resources::ResourceRuntime::instance();
+        if (rt.arsc().resolve_string(val.ref_id)) {
+            return *rt.arsc().resolve_string(val.ref_id);
+        }
+    }
+    return std::string();
+}
+
+// ── C9-10 (CODER 9) — DisplayMetrics device-profile law ────────────────
+// ONE density authority: resources::device_config() — the SAME
+// ResTableConfig the bucket selection (AssetManager2 match) and the C9-1
+// BitmapFactory inTargetDensity use. The previous constants
+// (2.625/420/1080x1920 hardcoded) diverged from the runtime device the
+// moment MINIANDROID_DENSITY selected another bucket (the registered §2
+// gap: densityDpi answered 420 while the bucket law served 160/240-
+// selected resources). density = dpi/160 (AOSP DisplayMetrics law);
+// scaledDensity = density (fontScale 1.0); xdpi/ydpi = densityDpi.
+void c9_fill_display_metrics(DalvikHeap& heap,
+                                    uint32_t dm_id) {
+    if (dm_id == 0 || !heap.has_object(dm_id)) return;
+    const auto& cfg = resources::device_config();
+    const float density = (float)cfg.density / 160.0f;
+    auto set_f = [&](const char* f, float v) {
+        heap.set_object_field(dm_id, f, DalvikValue::make_float(v));
+    };
+    auto set_i = [&](const char* f, int32_t v) {
+        heap.set_object_field(dm_id, f, DalvikValue::make_int(v));
+    };
+    set_f("density", density);
+    set_i("densityDpi", (int32_t)cfg.density);
+    set_f("scaledDensity", density);
+    set_i("widthPixels", (int32_t)cfg.screenWidth);
+    set_i("heightPixels", (int32_t)cfg.screenHeight);
+    set_f("xdpi", (float)cfg.density);
+    set_f("ydpi", (float)cfg.density);
+    static thread_local uint64_t c9_dm_log = 0;
+    if (c9_dm_log++ < 8)
+        std::cerr << "[C9-10] DisplayMetrics <- device_config(): density="
+                  << density << " dpi=" << cfg.density << " "
+                  << cfg.screenWidth << "x" << cfg.screenHeight
+                  << std::endl;
+}
+
+
 std::map<uint32_t, std::vector<CvFlat>>& g_content_values_mirror_ref() {
     static std::map<uint32_t, std::vector<CvFlat>> m;
     return m;

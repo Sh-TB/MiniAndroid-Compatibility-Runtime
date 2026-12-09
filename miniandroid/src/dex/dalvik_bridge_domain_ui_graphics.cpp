@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include "../resources/resource_runtime.h"  // S16 #767 (IWYU): ResourceRuntime + the arsc chain (deep user)
 #include "../framework/shadow_registry.h"  // S13 split: shadow_registry_->find_as (direct, was carrier)
 #include "dex/anim_state_law.h"  // T9-M01: Animation state pure law
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers

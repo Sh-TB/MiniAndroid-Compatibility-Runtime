@@ -22,7 +22,10 @@
 #include <unordered_map>
 #include <climits>   // M3 FIX-M3-002: INT_MIN sentinels for style-bag layout params
 
-#include "arsc_parser.h"
+#include "res_value.h"  // S16 #767: the value model (ArscParser is held by
+                       // reference — forward-declared below)
+#include "res_id.h"     // S16 #767: DensityContext (L5 census miss —
+                       // apply_style_item's density context member)
 #include "axml_parser.h"
 #include "attribute_set_store.h"  // F-C4-617: XmlAttrRecord for the onInflate hook
 #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: framework ancestry law
@@ -31,6 +34,8 @@
 
 namespace miniandroid {
 namespace resources {
+
+class ArscParser;   // S16 #767 (fwd): reference member only
 
 // Virtual device metrics for dp→px (Pixel-1-like: 1080×1920 @ 420dpi)
 struct DeviceMetrics {

@@ -12,6 +12,7 @@
 #include <iostream>
 #include <limits>
 #include <vector>
+#include "../src/framework/shadow_registry.h"  // S16 (S13-split IWYU): instantiates ShadowRegistry
 
 using miniandroid::dalvik::DalvikExecutionEngine;
 using miniandroid::dalvik::DalvikType;

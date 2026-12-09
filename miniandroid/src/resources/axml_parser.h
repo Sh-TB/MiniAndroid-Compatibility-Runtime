@@ -19,7 +19,7 @@
 #include <optional>
 #include <sstream>
 
-#include "arsc_parser.h"  // DataType, ResValue reuse
+#include "res_value.h"  // S16 #767: the value model only (census-verified)  // DataType, ResValue reuse
 
 namespace miniandroid {
 namespace resources {
