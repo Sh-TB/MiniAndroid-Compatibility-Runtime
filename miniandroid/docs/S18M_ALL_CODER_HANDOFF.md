@@ -54,12 +54,22 @@ each PENDING the baseline acknowledgement. The master tracker is
 ## 5. Known defects & the current app-campaign state
 
 - `evidence/session18/appcampaign/S18M_APP_CAMPAIGN_WAVE1.md` +
-  `S18M_APP_CAMPAIGN_WAVE2.md` — the two waves: Mancala **playable
-  end-to-end** (full game + win + restart), CPU Stats real modeled data
-  with `MINIANDROID_SYSFS_MODEL=1`, AnotherMonitor 8→6 events, DroidTop
-  15→13 with the popup menu FIXED. Wave-3 queue: the /proc model family
-  (unblocks AnotherMonitor meminfo + CPU Stats usage%), the
-  service-callback timing, the DroidTop d.b throw chain.
+  `S18M_APP_CAMPAIGN_WAVE2.md` + `S18M_APP_CAMPAIGN_WAVE3.md` — the
+  three waves: Mancala **playable end-to-end** (full game + win +
+  restart), CPU Stats real modeled data with `MINIANDROID_SYSFS_MODEL=1`,
+  AnotherMonitor 8→6→**4 events** (full onCreate executes; meminfo
+  parsed via the F-W3-PROC /proc FILE channel; PopupWindow +
+  getProcessMemoryInfo + split-regex + service-timing laws), DroidTop
+  15→13 with the popup menu FIXED (stable; the app-owned d.b chain is
+  recorded). Wave-4 queue: the per-pid `/proc/<pid>/*` family,
+  AnotherMonitor pc=1778 view-field layer, CPU Stats' timed sampler,
+  the DroidTop d.b chain.
+- `evidence/session18/appcampaign/stress5/S18M_PHASE5_STRESS_REPORT.md`
+  — four more candidates pinned with first-run signatures: Loop
+  Habit Tracker #674 (24 ev, timestamps/Room chain), Markor #655
+  (14 ev, Material bottom-nav chain), Shattered Pixel Dungeon #671
+  (6 ev, libGDX launcher), Minos #617 (2 ev, ZERO drift vs baseline +
+  the refined S27-W5 copy-fallthrough root).
 - S18-FU1 dormant-monolith drift; S18-FU2 real multidex corpus APK;
   apktool + retrace missing (guidance emitted) — all non-blocking,
   recorded.
