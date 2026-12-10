@@ -19,6 +19,36 @@ BLOCKED / PENDING — implementation and validation are SEPARATE claims.
 
 ---
 
+## Release highlights — what developers gain in BANTAM
+
+v0.0.7.1 is a substantial step forward not only in runtime behavior, but also in the ability to **understand why an APK fails and turn that failure into a reusable fix**.
+
+### A more actionable debugger
+
+The structured execution-failure trace records the exception family, message, class, method, descriptor, DEX PC, handler outcome, DEX path, and a bounded call-stack snapshot. The external diagnostic workflow then correlates the failure with PC-anchored smali, available DEX debug-line/source information, and readable decompiled context. Resource Trace v2 follows resource identity through request, resolution, file read, decode, and consumer stages. Reports distinguish EXACT, RECONSTRUCTED, APPROXIMATE, and UNAVAILABLE evidence.
+
+This means a coder can often move from “the app crashed” to a concrete method/instruction and first confirmed failure, with the preceding successful operation and resource path visible. It reduces blind searching; it does not guarantee that every failure has source symbols or that every root cause is automatically fixed. Normal-mode failure tracing was measured at +0.18% in the recorded campaign (within noise); deep per-instruction tracing remains opt-in.
+
+### Clearer APK loading vs. execution failures
+
+The Release 2 tracker workflow brings APK-open and DEX-parse stage information into the unified failure-reporting path alongside class/method exceptions, resource RCA, external analysis, and source context. This helps separate an APK/DEX loading failure from an app that loaded successfully and later failed during execution. The report makes the earliest known failing stage and evidence availability easier to see; it is a diagnostic improvement, not a claim that all loader defects are solved.
+
+### A tracker that can improve with every coder
+
+The tracker is a shared engineering instrument. Every coder can help by updating the existing app/subsystem Issue with the unified report, JSONL traces, APK package/version/SHA-256, exact runtime commit and command, first failing stage, last successful step, and before/after evidence. Link a focused regression law and distinguish runtime defects from app-owned exceptions, unsupported ABI, missing tools, and environment limitations. Use the master tracker [#770](https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/770); read and update existing Issues instead of creating duplicates.
+
+The goal is to replace repeated, multi-hour guesswork with faster, evidence-led root-cause isolation. Time savings must be measured on real work; no fixed reduction is claimed.
+
+### Important release boundaries
+
+- Supported: Linux x86/x86_64, CPU-first software rendering; no GPU required.
+- ARM: not supported or validated in this release. Windows x86_64 remains blocked.
+- `make test-all` was not run at this release because of the documented disk constraint; the focused gates and pinned app matrix are reported below.
+- Mancala is tested playable; CPU Stats is tested with the documented modeled-data environment while usage% remains pending; AnotherMonitor and DroidTop remain partial. Launching or rendering a frame is not full compatibility.
+- Every coder must migrate by the public [v0.0.7.1 migration and tracker rule](CODER_V0_0_7_1_MIGRATION_AND_TRACKER_RULE.md) before further work.
+
+---
+
 ## A. Runtime architecture (since v0.0.6.2)
 
 ### A.1 Translation-unit organization (the reconstruction + decomposition line)
