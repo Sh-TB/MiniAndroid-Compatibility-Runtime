@@ -8,6 +8,25 @@
 
 > **Evidence-first project:** a successful launch, a meaningful rendered screen, and working interaction are three different claims. MiniAndroid records them separately. Historical evidence is never silently presented as a current reproduction.
 
+
+> <strong>🚀 Current baseline: v0.0.7.1 — BANTAM (2026-12-10)</strong><br>
+> All active and returning coders must migrate before continuing work. Read the <a href="miniandroid/docs/CODER_V0_0_7_1_MIGRATION_AND_TRACKER_RULE.md">mandatory coder migration, debugging & tracker rule</a>, then the <a href="miniandroid/docs/RELEASE_v0.0.7.1.md">complete release notes</a>. Preserve old work; do not blind-reset or create duplicate Issues.
+
+## What v0.0.7.1 brings
+
+MiniAndroid's newest release is more than a runtime update: it improves how developers **find, explain, reproduce, and fix compatibility failures**.
+
+- **Source-level debugging:** structured exception traces connect class, method, DEX PC, exception details, call stack, and available source-line context. External analysis tools are orchestrated with explicit accuracy labels.
+- **APK-loading diagnostics:** loading-stage evidence is brought together with execution and resource failures, helping distinguish an APK/DEX loading problem from an application runtime failure.
+- **A more useful execution tracker:** unified reports and resource traces give coders a clearer first-failure boundary, reproducible evidence, and a path from root cause to regression law. Help improve the tracker by updating existing Issues with exact APK identity, runtime commit, commands, traces, and before/after results.
+- **More shared runtime behavior:** the release records new generic Dalvik/framework bridge laws, service timing, virtualized system-data paths, UI interactions, and a playable Mancala campaign—while retaining honest partial statuses for apps that are not yet fully compatible.
+
+The diagnostic workflow is designed to reduce blind trial-and-error and repeated investigation. It does not promise that every defect is already fixed or that every report has exact source mapping; each result keeps its evidence status visible.
+
+**Platform scope:** Linux x86/x86_64, CPU-first software rendering, no GPU requirement. ARM is not supported/validated in this release; Windows x86_64 remains blocked.
+
+---
+
 ---
 
 ## At a glance
