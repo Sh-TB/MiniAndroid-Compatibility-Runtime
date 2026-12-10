@@ -1,0 +1,3435 @@
+{
+  "apk_name": "a2048.apk",
+  "main_class": "Lcom/uberspot/a2048/MainActivity;",
+  "main_method": "onCreate",
+  "methods": [
+    {
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "entry_point": true,
+      "method": "onCreate",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/app/Activity;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11",
+        "v12"
+      ],
+      "class": "Landroid/app/Activity;<super>",
+      "invocation_type": "virtual",
+      "method": "onCreate",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11",
+        "v6"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "requestWindowFeature",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getWindow",
+      "return_value": "Landroid/view/Window;#16",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v10",
+        "v10"
+      ],
+      "class": "Landroid/view/Window;",
+      "invocation_type": "virtual",
+      "method": "setFlags",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/preference/PreferenceManager;",
+      "invocation_type": "virtual",
+      "method": "getDefaultSharedPreferences",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "isFullScreen",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getWindow",
+      "return_value": "Landroid/view/Window;#16",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967294",
+        "p4294967295"
+      ],
+      "class": "Landroid/view/Window;",
+      "invocation_type": "virtual",
+      "method": "clearFlags",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "applyFullScreen",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getContentResolver",
+      "return_value": "Landroid/content/ContentResolver;#18",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/provider/Settings$System;",
+      "invocation_type": "virtual",
+      "method": "getInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getResources",
+      "return_value": "Landroid/content/res/Resources;#19",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getConfiguration",
+      "return_value": "Landroid/content/res/Configuration;#20",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11",
+        "v5"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "setContentView",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/preference/PreferenceManager;",
+      "invocation_type": "virtual",
+      "method": "getDefaultSharedPreferences",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getPackageManager",
+      "return_value": "Landroid/content/pm/PackageManager;#26",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getPackageName",
+      "return_value": "\"com.uberspot.a2048\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967292",
+        "p4294967293",
+        "v4"
+      ],
+      "class": "Landroid/content/pm/PackageManager;",
+      "invocation_type": "virtual",
+      "method": "getPackageInfo",
+      "return_value": "Landroid/content/pm/PackageInfo;#27",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967285"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "isFirstRun",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v1"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "isFirstRunEver",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/webkit/WebView;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getResources",
+      "return_value": "Landroid/content/res/Resources;#19",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"Version %s\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967295"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getResources",
+      "return_value": "Landroid/content/res/Resources;#19",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967295",
+        "v3"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getXml",
+      "return_value": "Lorg/xmlpull/v1/XmlPullParser;#31",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/Integer;",
+      "invocation_type": "virtual",
+      "method": "parseInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v12",
+        "v5",
+        "p4294967290"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "put",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "parseReleaseTag",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/Integer;",
+      "invocation_type": "virtual",
+      "method": "parseInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v12",
+        "v5",
+        "p4294967290"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "put",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "parseReleaseTag",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/Integer;",
+      "invocation_type": "virtual",
+      "method": "parseInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v12",
+        "v5",
+        "p4294967290"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "put",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "parseReleaseTag",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/Integer;",
+      "invocation_type": "virtual",
+      "method": "parseInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v12",
+        "v5",
+        "p4294967290"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "put",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "parseReleaseTag",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/Integer;",
+      "invocation_type": "virtual",
+      "method": "parseInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v12",
+        "v5",
+        "p4294967290"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "put",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "parseReleaseTag",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/Integer;",
+      "invocation_type": "virtual",
+      "method": "parseInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v12",
+        "v5",
+        "p4294967290"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "put",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "parseReleaseTag",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getAttributeValue",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/Integer;",
+      "invocation_type": "virtual",
+      "method": "parseInt",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "true",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v12",
+        "v5",
+        "p4294967290"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "put",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "parseReleaseTag",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p0",
+        "p4294967294",
+        "v4"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "readChangeLog",
+      "return_value": "Landroid/util/SparseArray;#32",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/res/XmlResourceParser;",
+      "invocation_type": "virtual",
+      "method": "close",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p0",
+        "p4294967295",
+        "v2"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "readChangeLogFromResource",
+      "return_value": "Landroid/util/SparseArray;#32",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8",
+        "v9"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "getMasterChangeLog",
+      "return_value": "Landroid/util/SparseArray;#32",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967295"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getResources",
+      "return_value": "Landroid/content/res/Resources;#19",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967295",
+        "v3"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getXml",
+      "return_value": "Lorg/xmlpull/v1/XmlPullParser;#47",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getEventType",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "getName",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "equals",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/xmlpull/v1/XmlPullParser;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p0",
+        "p4294967294",
+        "v4"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "readChangeLog",
+      "return_value": "Landroid/util/SparseArray;#48",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/res/XmlResourceParser;",
+      "invocation_type": "virtual",
+      "method": "close",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p0",
+        "p4294967295",
+        "v2"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "readChangeLogFromResource",
+      "return_value": "Landroid/util/SparseArray;#48",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8",
+        "v9"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "getLocalizedChangeLog",
+      "return_value": "Landroid/util/SparseArray;#48",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "size",
+      "return_value": "6",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "size",
+      "return_value": "6",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "p4294967289"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "keyAt",
+      "return_value": "18",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v2"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#46",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967288",
+        "v2",
+        "v7"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#46",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "p4294967289"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "keyAt",
+      "return_value": "19",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v2"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#42",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967288",
+        "v2",
+        "v7"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#42",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "p4294967289"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "keyAt",
+      "return_value": "20",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v2"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#40",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967288",
+        "v2",
+        "v7"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#40",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "p4294967289"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "keyAt",
+      "return_value": "21",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v2"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#38",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967288",
+        "v2",
+        "v7"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#38",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "p4294967289"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "keyAt",
+      "return_value": "22",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v2"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#36",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967288",
+        "v2",
+        "v7"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#36",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "p4294967289"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "keyAt",
+      "return_value": "23",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v2"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#34",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967288",
+        "v2",
+        "v7"
+      ],
+      "class": "Landroid/util/SparseArray;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$ReleaseItem;#34",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "add",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$3;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "getChangeLogComparator",
+      "return_value": "Lde/cketti/library/changelog/ChangeLog$3;#50",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Collections;",
+      "invocation_type": "virtual",
+      "method": "sort",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v10",
+        "v11"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "getChangeLog",
+      "return_value": "Ljava/util/ArrayList;#49",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "iterator",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/String;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "iterator",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967286"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/String;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "iterator",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967286"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/String;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "iterator",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967286"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/String;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "iterator",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967286"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/String;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "iterator",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967286"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/String;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/List;",
+      "invocation_type": "virtual",
+      "method": "iterator",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967286"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "next",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967286"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Iterator;",
+      "invocation_type": "virtual",
+      "method": "hasNext",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"<html><head><style type=\"text/css\">h1 { margin-left: 0px; font-size: 1.2em; }\nli { margin-left: 0px; }\nul { padding-left: 2em; }</style></head><body><h1>Version 1.91</h1><ul><li></li></ul><h1>Version 1.96</h1><ul><li></li></ul><h1>Version 2.0</h1><ul><li></li></ul><h1>Version 2.05</h1><ul><li></li></ul><h1>Version 2.06</h1><ul><li></li></ul><h1>Version 2.08</h1><ul><li></li><li></li></ul></body></html>\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "getLog",
+      "return_value": "\"<html><head><style type=\"text/css\">h1 { margin-left: 0px; font-size: 1.2em; }\nli { margin-left: 0px; }\nul { padding-left: 2em; }</style></head><body><h1>Version 1.91</h1><ul><li></li></ul><h1>Version 1.96</h1><ul><li></li></ul><h1>Version 2.0</h1><ul><li></li></ul><h1>Version 2.05</h1><ul><li></li></ul><h1>Version 2.06</h1><ul><li></li></ul><h1>Version 2.08</h1><ul><li></li><li></li></ul></body></html>\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "Landroid/webkit/WebView;#29",
+        "null",
+        "\"<html><head><style type=\"text/css\">h1 { margin-left: 0px; font-size: 1.2em; }\nli { margin-left: 0px; }\nul { padding-left: 2em; }</style></head><body><h1>Version 1.91</h1><ul><li></li></ul><h1>Version 1.96</h1><ul><li></li></ul><h1>Version 2.0</h1><ul><li></li></ul><h1>Version 2.05</h1><ul><li></li></ul><h1>Version 2.06</h1><ul><li></li></ul><h1>Version 2.08</h1><ul><li></li><li></li></ul></body></html>\"",
+        "\"text/html\"",
+        "\"UTF-8\"",
+        "null"
+      ],
+      "class": "Landroid/webkit/WebView;",
+      "invocation_type": "virtual",
+      "method": "loadDataWithBaseURL",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/app/AlertDialog$Builder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967290"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getResources",
+      "return_value": "Landroid/content/res/Resources;#19",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "p4294967290"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"Change Log\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v6",
+        "p4294967290"
+      ],
+      "class": "Landroid/app/AlertDialog$Builder;",
+      "invocation_type": "virtual",
+      "method": "setTitle",
+      "return_value": "Landroid/app/AlertDialog$Builder;#64",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967290",
+        "p4294967289"
+      ],
+      "class": "Landroid/app/AlertDialog$Builder;",
+      "invocation_type": "virtual",
+      "method": "setView",
+      "return_value": "Landroid/app/AlertDialog$Builder;#64",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967290",
+        "v2"
+      ],
+      "class": "Landroid/app/AlertDialog$Builder;",
+      "invocation_type": "virtual",
+      "method": "setCancelable",
+      "return_value": "Landroid/app/AlertDialog$Builder;#64",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getResources",
+      "return_value": "Landroid/content/res/Resources;#19",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v3"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"OK\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lde/cketti/library/changelog/ChangeLog$1;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967290",
+        "v2",
+        "v3"
+      ],
+      "class": "Landroid/app/AlertDialog$Builder;",
+      "invocation_type": "virtual",
+      "method": "setPositiveButton",
+      "return_value": "Landroid/app/AlertDialog$Builder;#64",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v6"
+      ],
+      "class": "Landroid/app/AlertDialog$Builder;",
+      "invocation_type": "virtual",
+      "method": "create",
+      "return_value": "Landroid/app/AlertDialog;#66",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v1",
+        "p4294967295"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "getDialog",
+      "return_value": "Landroid/app/AlertDialog;#66",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967285"
+      ],
+      "class": "Lde/cketti/library/changelog/ChangeLog;",
+      "invocation_type": "virtual",
+      "method": "getLogDialog",
+      "return_value": "Landroid/app/AlertDialog;#66",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Landroid/app/AlertDialog;",
+      "invocation_type": "virtual",
+      "method": "show",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11",
+        "v5"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/webkit/WebView;#23",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Landroid/webkit/WebView;",
+      "invocation_type": "virtual",
+      "method": "getSettings",
+      "return_value": "Landroid/webkit/WebSettings;#67",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v6"
+      ],
+      "class": "Landroid/webkit/WebSettings;",
+      "invocation_type": "virtual",
+      "method": "setJavaScriptEnabled",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v6"
+      ],
+      "class": "Landroid/webkit/WebSettings;",
+      "invocation_type": "virtual",
+      "method": "setDomStorageEnabled",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v6"
+      ],
+      "class": "Landroid/webkit/WebSettings;",
+      "invocation_type": "virtual",
+      "method": "setDatabaseEnabled",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v5"
+      ],
+      "class": "Landroid/webkit/WebSettings;",
+      "invocation_type": "virtual",
+      "method": "setRenderPriority",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getFilesDir",
+      "return_value": "Ljava/io/File;#69",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v6"
+      ],
+      "class": "Ljava/io/File;",
+      "invocation_type": "virtual",
+      "method": "getParentFile",
+      "return_value": "Ljava/io/File;#70",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v6"
+      ],
+      "class": "Ljava/io/File;",
+      "invocation_type": "virtual",
+      "method": "getPath",
+      "return_value": "\"/data/data/com.uberspot.a2048\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#68",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#68",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"/data/data/com.uberspot.a2048/databases\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v5"
+      ],
+      "class": "Landroid/webkit/WebSettings;",
+      "invocation_type": "virtual",
+      "method": "setDatabasePath",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Landroid/webkit/WebView;",
+      "invocation_type": "virtual",
+      "method": "loadUrl",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getApplication",
+      "return_value": "Landroid/app/Application;#14",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/widget/Toast;",
+      "invocation_type": "virtual",
+      "method": "makeText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Landroid/widget/Toast;",
+      "invocation_type": "virtual",
+      "method": "show",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lcom/uberspot/a2048/MainActivity$1;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Landroid/webkit/WebView;",
+      "invocation_type": "virtual",
+      "method": "setOnTouchListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v11"
+      ],
+      "class": "Lcom/uberspot/a2048/MainActivity;",
+      "invocation_type": "virtual",
+      "method": "getApplicationContext",
+      "return_value": "Landroid/content/Context;#14",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/widget/Toast;",
+      "invocation_type": "virtual",
+      "method": "makeText",
+      "source": "REAL_DALVIK_INTERPRETER"
+    }
+  ],
+  "timestamp": "2026-12-10T17:01:11Z",
+  "total_api_calls": 420
+}

@@ -1,0 +1,3205 @@
+[
+ {
+  "api": "Landroid/app/Activity;.<init>",
+  "arguments": [],
+  "class": "Landroid/app/Activity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 0,
+  "return_value": "",
+  "sequence": 0,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/text/DecimalFormat;.<init>",
+  "arguments": [],
+  "class": "Ljava/text/DecimalFormat;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 11,
+  "return_value": "",
+  "sequence": 1,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/text/DecimalFormat;.<init>",
+  "arguments": [],
+  "class": "Ljava/text/DecimalFormat;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 20,
+  "return_value": "",
+  "sequence": 2,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/text/DecimalFormat;.<init>",
+  "arguments": [],
+  "class": "Ljava/text/DecimalFormat;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 29,
+  "return_value": "",
+  "sequence": 3,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Landroid/os/Handler;.<init>",
+  "arguments": [],
+  "class": "Landroid/os/Handler;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 36,
+  "return_value": "",
+  "sequence": 4,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/os/Handler;.<init>",
+  "arguments": [],
+  "class": "Landroid/os/Handler;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 43,
+  "return_value": "",
+  "sequence": 5,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$1;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$1;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 50,
+  "return_value": "",
+  "sequence": 6,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$2;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$2;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 57,
+  "return_value": "",
+  "sequence": 7,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$3;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$3;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 64,
+  "return_value": "",
+  "sequence": 8,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/BroadcastReceiver;.<init>",
+  "arguments": [],
+  "class": "Landroid/content/BroadcastReceiver;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 2,
+  "return_value": "",
+  "sequence": 9,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$4;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$4;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 71,
+  "return_value": "",
+  "sequence": 10,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/BroadcastReceiver;.<init>",
+  "arguments": [],
+  "class": "Landroid/content/BroadcastReceiver;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 2,
+  "return_value": "",
+  "sequence": 11,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$5;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$5;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 78,
+  "return_value": "",
+  "sequence": 12,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/BroadcastReceiver;.<init>",
+  "arguments": [],
+  "class": "Landroid/content/BroadcastReceiver;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 2,
+  "return_value": "",
+  "sequence": 13,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$6;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$6;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 85,
+  "return_value": "",
+  "sequence": 14,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/app/Activity;.onCreate",
+  "arguments": [
+   "Lorg/anothermonitor/ActivityMain;#15",
+   "null"
+  ],
+  "class": "Landroid/app/Activity;",
+  "descriptor": "(Landroid/os/Bundle;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "onCreate",
+  "pc": 4,
+  "return_value": "void",
+  "sequence": 15,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/Intent;.<init>",
+  "arguments": [],
+  "class": "Landroid/content/Intent;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 11,
+  "return_value": "",
+  "sequence": 16,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.startService",
+  "arguments": [
+   "p4294967280",
+   "v2"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(Landroid/content/Intent;)Landroid/content/ComponentName;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "startService",
+  "pc": 14,
+  "return_value": "Landroid/content/ComponentName;#137",
+  "sequence": 451,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.setContentView",
+  "arguments": [
+   "p4294967280",
+   "v2"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setContentView",
+  "pc": 20,
+  "return_value": "void",
+  "sequence": 465,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 25,
+  "return_value": "",
+  "sequence": 466,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getString",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getString",
+  "pc": 31,
+  "return_value": "\"AnotherMonitor\"",
+  "sequence": 467,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v2",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 35,
+  "return_value": "Ljava/lang/StringBuilder;#222",
+  "sequence": 468,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v2",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 40,
+  "return_value": "Ljava/lang/StringBuilder;#222",
+  "sequence": 469,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"AnotherMonitorPrefs\"",
+  "sequence": 470,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getSharedPreferences",
+  "arguments": [
+   "p4294967280",
+   "v2",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(Ljava/lang/String;I)Landroid/content/SharedPreferences;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getSharedPreferences",
+  "pc": 48,
+  "return_value": "Landroid/content/SharedPreferences;#50",
+  "sequence": 471,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getResources",
+  "arguments": [
+   "Lorg/anothermonitor/ActivityMain;#15"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "()Landroid/content/res/Resources;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getResources",
+  "pc": 157,
+  "return_value": "Landroid/content/res/Resources;#86",
+  "sequence": 472,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/res/Resources;.getDisplayMetrics",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Landroid/content/res/Resources;",
+  "descriptor": "()Landroid/util/DisplayMetrics;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getDisplayMetrics",
+  "pc": 165,
+  "return_value": "Landroid/util/DisplayMetrics;#203",
+  "sequence": 473,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/res/Resources;.getDisplayMetrics",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Landroid/content/res/Resources;",
+  "descriptor": "()Landroid/util/DisplayMetrics;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getDisplayMetrics",
+  "pc": 175,
+  "return_value": "Landroid/util/DisplayMetrics;#203",
+  "sequence": 474,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/res/Resources;.getConfiguration",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Landroid/content/res/Resources;",
+  "descriptor": "()Landroid/content/res/Configuration;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getConfiguration",
+  "pc": 185,
+  "return_value": "Landroid/content/res/Configuration;#224",
+  "sequence": 475,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/res/Resources;.getIdentifier",
+  "arguments": [
+   "v2",
+   "v13",
+   "v14",
+   "v15"
+  ],
+  "class": "Landroid/content/res/Resources;",
+  "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getIdentifier",
+  "pc": 201,
+  "return_value": "0",
+  "sequence": 476,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/res/Resources;.getDimensionPixelSize",
+  "arguments": [
+   "v2",
+   "v13"
+  ],
+  "class": "Landroid/content/res/Resources;",
+  "descriptor": "(I)I",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getDimensionPixelSize",
+  "pc": 205,
+  "return_value": "24",
+  "sequence": 477,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v2"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 214,
+  "return_value": "Landroid/widget/SeekBar;#217",
+  "sequence": 478,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v13"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 243,
+  "return_value": "Lorg/anothermonitor/ViewGraphic;#200",
+  "sequence": 479,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ViewGraphic;.setGraphicMode",
+  "arguments": [
+   "v13",
+   "v14"
+  ],
+  "class": "Lorg/anothermonitor/ViewGraphic;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setGraphicMode",
+  "pc": 265,
+  "return_value": "0",
+  "sequence": 480,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v13"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 271,
+  "return_value": "Landroid/widget/ToggleButton;#171",
+  "sequence": 481,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$7;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$7;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 283,
+  "return_value": "",
+  "sequence": 482,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/ToggleButton;.setOnClickListener",
+  "arguments": [
+   "v13",
+   "v14"
+  ],
+  "class": "Landroid/widget/ToggleButton;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 286,
+  "return_value": "void",
+  "sequence": 483,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/ToggleButton;.setChecked",
+  "arguments": [
+   "v13",
+   "v14"
+  ],
+  "class": "Landroid/widget/ToggleButton;",
+  "descriptor": "(Z)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setChecked",
+  "pc": 298,
+  "return_value": "void",
+  "sequence": 484,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ViewGraphic;.setProcessesMode",
+  "arguments": [
+   "v13",
+   "v14"
+  ],
+  "class": "Lorg/anothermonitor/ViewGraphic;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setProcessesMode",
+  "pc": 315,
+  "return_value": "0",
+  "sequence": 485,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v13"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 321,
+  "return_value": "Landroid/widget/Button;#152",
+  "sequence": 486,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$8;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$8;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 333,
+  "return_value": "",
+  "sequence": 487,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/Button;.setOnClickListener",
+  "arguments": [
+   "v13",
+   "v14"
+  ],
+  "class": "Landroid/widget/Button;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 336,
+  "return_value": "void",
+  "sequence": 488,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getString",
+  "arguments": [
+   "p4294967280",
+   "v14"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getString",
+  "pc": 352,
+  "return_value": "\"Memory\"",
+  "sequence": 489,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/Button;.setText",
+  "arguments": [
+   "v13",
+   "v14"
+  ],
+  "class": "Landroid/widget/Button;",
+  "descriptor": "(Ljava/lang/CharSequence;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setText",
+  "pc": 356,
+  "return_value": "void",
+  "sequence": 490,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v13"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 362,
+  "return_value": "Landroid/widget/LinearLayout;#140",
+  "sequence": 491,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v13"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 373,
+  "return_value": "Landroid/widget/FrameLayout;#204",
+  "sequence": 492,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getWindow",
+  "arguments": [
+   "Lorg/anothermonitor/ActivityMain;#15"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "()Landroid/view/Window;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getWindow",
+  "pc": 387,
+  "return_value": "Landroid/view/Window;#229",
+  "sequence": 493,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/Window;.getDecorView",
+  "arguments": [
+   "v13"
+  ],
+  "class": "Landroid/view/Window;",
+  "descriptor": "()Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getDecorView",
+  "pc": 391,
+  "return_value": "Landroid/view/View;#230",
+  "sequence": 494,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/View;.setSystemUiVisibility",
+  "arguments": [
+   "v13",
+   "v15"
+  ],
+  "class": "Landroid/view/View;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setSystemUiVisibility",
+  "pc": 397,
+  "return_value": "void",
+  "sequence": 495,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Landroid/content/res/Resources;.getConfiguration",
+  "arguments": [
+   "v13"
+  ],
+  "class": "Landroid/content/res/Resources;",
+  "descriptor": "()Landroid/content/res/Configuration;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getConfiguration",
+  "pc": 402,
+  "return_value": "Landroid/content/res/Configuration;#224",
+  "sequence": 496,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/ViewConfiguration;.get",
+  "arguments": [
+   "Lorg/anothermonitor/ActivityMain;#15"
+  ],
+  "class": "Landroid/view/ViewConfiguration;",
+  "descriptor": "(Landroid/content/Context;)Landroid/view/ViewConfiguration;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "get",
+  "pc": 409,
+  "return_value": "Landroid/view/ViewConfiguration;#231",
+  "sequence": 497,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/ViewConfiguration;.hasPermanentMenuKey",
+  "arguments": [
+   "v15"
+  ],
+  "class": "Landroid/view/ViewConfiguration;",
+  "descriptor": "()Z",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "hasPermanentMenuKey",
+  "pc": 413,
+  "return_value": "0",
+  "sequence": 498,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/KeyCharacterMap;.deviceHasKey",
+  "arguments": [],
+  "class": "Landroid/view/KeyCharacterMap;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "deviceHasKey",
+  "pc": 420,
+  "return_value": "",
+  "sequence": 499,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/res/Resources;.getConfiguration",
+  "arguments": [
+   "v15"
+  ],
+  "class": "Landroid/content/res/Resources;",
+  "descriptor": "()Landroid/content/res/Configuration;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getConfiguration",
+  "pc": 428,
+  "return_value": "Landroid/content/res/Configuration;#224",
+  "sequence": 500,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.getPaddingTop",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getPaddingTop",
+  "pc": 558,
+  "return_value": "0",
+  "sequence": 501,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.getPaddingBottom",
+  "arguments": [
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getPaddingBottom",
+  "pc": 564,
+  "return_value": "5",
+  "sequence": 502,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.getPaddingLeft",
+  "arguments": [
+   "v13"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getPaddingLeft",
+  "pc": 570,
+  "return_value": "53",
+  "sequence": 503,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.getPaddingRight",
+  "arguments": [
+   "v14"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getPaddingRight",
+  "pc": 576,
+  "return_value": "0",
+  "sequence": 504,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setPadding",
+  "arguments": [
+   "v15",
+   "v13",
+   "v3",
+   "v14",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(IIII)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setPadding",
+  "pc": 585,
+  "return_value": "void",
+  "sequence": 505,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 591,
+  "return_value": "Landroid/widget/LinearLayout;#139",
+  "sequence": 506,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 602,
+  "return_value": "Landroid/widget/ImageView;#143",
+  "sequence": 507,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$9;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$9;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 614,
+  "return_value": "",
+  "sequence": 508,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/ImageView;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/ImageView;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 617,
+  "return_value": "void",
+  "sequence": 509,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 623,
+  "return_value": "Landroid/widget/ImageView;#142",
+  "sequence": 510,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$10;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$10;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 635,
+  "return_value": "",
+  "sequence": 511,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/ImageView;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/ImageView;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 638,
+  "return_value": "void",
+  "sequence": 512,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$11;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$11;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 645,
+  "return_value": "",
+  "sequence": 513,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/ImageView;.setOnLongClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/ImageView;",
+  "descriptor": "(Landroid/view/View$OnLongClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnLongClickListener",
+  "pc": 648,
+  "return_value": "void",
+  "sequence": 514,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getLayoutInflater",
+  "arguments": [
+   "Lorg/anothermonitor/ActivityMain;#15"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "()Landroid/view/LayoutInflater;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getLayoutInflater",
+  "pc": 651,
+  "return_value": "Landroid/view/LayoutInflater;#235",
+  "sequence": 515,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/LayoutInflater;.inflate",
+  "arguments": [
+   "v3",
+   "v4",
+   "v5"
+  ],
+  "class": "Landroid/view/LayoutInflater;",
+  "descriptor": "(ILandroid/view/ViewGroup;)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "inflate",
+  "pc": 659,
+  "return_value": "Landroid/view/View;#236",
+  "sequence": 516,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setFocusableInTouchMode",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Z)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setFocusableInTouchMode",
+  "pc": 670,
+  "return_value": "void",
+  "sequence": 517,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/PopupWindow;.<init>",
+  "arguments": [],
+  "class": "Landroid/widget/PopupWindow;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 685,
+  "return_value": "",
+  "sequence": 518,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/PopupWindow;.setAnimationStyle",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/PopupWindow;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setAnimationStyle",
+  "pc": 695,
+  "return_value": "void",
+  "sequence": 519,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/drawable/BitmapDrawable;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/drawable/BitmapDrawable;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 702,
+  "return_value": "",
+  "sequence": 520,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Landroid/widget/PopupWindow;.setBackgroundDrawable",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/PopupWindow;",
+  "descriptor": "(Landroid/graphics/drawable/Drawable;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setBackgroundDrawable",
+  "pc": 705,
+  "return_value": "void",
+  "sequence": 521,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/PopupWindow;.getContentView",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Landroid/widget/PopupWindow;",
+  "descriptor": "()Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getContentView",
+  "pc": 710,
+  "return_value": "Landroid/widget/LinearLayout;#236",
+  "sequence": 522,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$12;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$12;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 716,
+  "return_value": "",
+  "sequence": 523,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnKeyListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnKeyListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnKeyListener",
+  "pc": 719,
+  "return_value": "void",
+  "sequence": 524,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.findViewById",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 727,
+  "return_value": "Landroid/widget/LinearLayout;#237",
+  "sequence": 525,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$13;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$13;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 733,
+  "return_value": "",
+  "sequence": 526,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 736,
+  "return_value": "void",
+  "sequence": 527,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.findViewById",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 744,
+  "return_value": "Landroid/widget/LinearLayout;#240",
+  "sequence": 528,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$14;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$14;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 750,
+  "return_value": "",
+  "sequence": 529,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 753,
+  "return_value": "void",
+  "sequence": 530,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.findViewById",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 761,
+  "return_value": "Landroid/widget/LinearLayout;#243",
+  "sequence": 531,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$15;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$15;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 767,
+  "return_value": "",
+  "sequence": 532,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 770,
+  "return_value": "void",
+  "sequence": 533,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 776,
+  "return_value": "Landroid/widget/LinearLayout;#166",
+  "sequence": 534,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 787,
+  "return_value": "Landroid/widget/LinearLayout;#153",
+  "sequence": 535,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setTag",
+  "arguments": [
+   "v3",
+   "v6"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Ljava/lang/Object;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setTag",
+  "pc": 797,
+  "return_value": "void",
+  "sequence": 536,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$16;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$16;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 804,
+  "return_value": "",
+  "sequence": 537,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 807,
+  "return_value": "void",
+  "sequence": 538,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 813,
+  "return_value": "Landroid/widget/LinearLayout;#157",
+  "sequence": 539,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setTag",
+  "arguments": [
+   "v3",
+   "v7"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Ljava/lang/Object;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setTag",
+  "pc": 823,
+  "return_value": "void",
+  "sequence": 540,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$17;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$17;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 830,
+  "return_value": "",
+  "sequence": 541,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 833,
+  "return_value": "void",
+  "sequence": 542,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.getChildAt",
+  "arguments": [
+   "v3",
+   "v4"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getChildAt",
+  "pc": 839,
+  "return_value": "Landroid/widget/LinearLayout;#160",
+  "sequence": 543,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.getChildAt",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getChildAt",
+  "pc": 846,
+  "return_value": "Landroid/widget/TextView;#162",
+  "sequence": 544,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 854,
+  "return_value": "",
+  "sequence": 545,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v5",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 859,
+  "return_value": "Ljava/lang/StringBuilder;#254",
+  "sequence": 546,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/os/Process;.myPid",
+  "arguments": [],
+  "class": "Landroid/os/Process;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "myPid",
+  "pc": 862,
+  "return_value": "",
+  "sequence": 547,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v5",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 866,
+  "return_value": "Ljava/lang/StringBuilder;#254",
+  "sequence": 548,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v5"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "toString",
+  "pc": 869,
+  "return_value": "\"Pid: 1\"",
+  "sequence": 549,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/TextView;.setText",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/TextView;",
+  "descriptor": "(Ljava/lang/CharSequence;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setText",
+  "pc": 873,
+  "return_value": "void",
+  "sequence": 550,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 879,
+  "return_value": "Landroid/widget/LinearLayout;#172",
+  "sequence": 551,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setTag",
+  "arguments": [
+   "v3",
+   "v8"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Ljava/lang/Object;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setTag",
+  "pc": 889,
+  "return_value": "void",
+  "sequence": 552,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$18;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$18;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 896,
+  "return_value": "",
+  "sequence": 553,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 899,
+  "return_value": "void",
+  "sequence": 554,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 905,
+  "return_value": "Landroid/widget/LinearLayout;#177",
+  "sequence": 555,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setTag",
+  "arguments": [
+   "v3",
+   "v9"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Ljava/lang/Object;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setTag",
+  "pc": 915,
+  "return_value": "void",
+  "sequence": 556,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$19;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$19;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 922,
+  "return_value": "",
+  "sequence": 557,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 925,
+  "return_value": "void",
+  "sequence": 558,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 931,
+  "return_value": "Landroid/widget/LinearLayout;#182",
+  "sequence": 559,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setTag",
+  "arguments": [
+   "v3",
+   "v10"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Ljava/lang/Object;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setTag",
+  "pc": 941,
+  "return_value": "void",
+  "sequence": 560,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$20;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$20;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 948,
+  "return_value": "",
+  "sequence": 561,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 951,
+  "return_value": "void",
+  "sequence": 562,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 957,
+  "return_value": "Landroid/widget/LinearLayout;#187",
+  "sequence": 563,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setTag",
+  "arguments": [
+   "v3",
+   "v11"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Ljava/lang/Object;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setTag",
+  "pc": 967,
+  "return_value": "void",
+  "sequence": 564,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$21;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$21;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 974,
+  "return_value": "",
+  "sequence": 565,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 977,
+  "return_value": "void",
+  "sequence": 566,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 983,
+  "return_value": "Landroid/widget/LinearLayout;#192",
+  "sequence": 567,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setTag",
+  "arguments": [
+   "v3",
+   "v12"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Ljava/lang/Object;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setTag",
+  "pc": 993,
+  "return_value": "void",
+  "sequence": 568,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$22;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$22;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1000,
+  "return_value": "",
+  "sequence": 569,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/LinearLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/LinearLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 1003,
+  "return_value": "void",
+  "sequence": 570,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1009,
+  "return_value": "Landroid/widget/TextView;#156",
+  "sequence": 571,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1020,
+  "return_value": "Landroid/widget/TextView;#164",
+  "sequence": 572,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1031,
+  "return_value": "Landroid/widget/TextView;#165",
+  "sequence": 573,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1042,
+  "return_value": "Landroid/widget/TextView;#170",
+  "sequence": 574,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1053,
+  "return_value": "Landroid/widget/TextView;#175",
+  "sequence": 575,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1064,
+  "return_value": "Landroid/widget/TextView;#176",
+  "sequence": 576,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1075,
+  "return_value": "Landroid/widget/TextView;#180",
+  "sequence": 577,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1086,
+  "return_value": "Landroid/widget/TextView;#181",
+  "sequence": 578,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1097,
+  "return_value": "Landroid/widget/TextView;#185",
+  "sequence": 579,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1108,
+  "return_value": "Landroid/widget/TextView;#186",
+  "sequence": 580,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1119,
+  "return_value": "Landroid/widget/TextView;#190",
+  "sequence": 581,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1130,
+  "return_value": "Landroid/widget/TextView;#191",
+  "sequence": 582,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1141,
+  "return_value": "Landroid/widget/TextView;#195",
+  "sequence": 583,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1152,
+  "return_value": "Landroid/widget/TextView;#196",
+  "sequence": 584,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1163,
+  "return_value": "Landroid/widget/FrameLayout;#206",
+  "sequence": 585,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/FrameLayout;.getViewTreeObserver",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Landroid/widget/FrameLayout;",
+  "descriptor": "()Landroid/view/ViewTreeObserver;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getViewTreeObserver",
+  "pc": 1173,
+  "return_value": "Landroid/view/ViewTreeObserver;#800200",
+  "sequence": 586,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$23;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$23;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1179,
+  "return_value": "",
+  "sequence": 587,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/ViewTreeObserver;.addOnGlobalLayoutListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/view/ViewTreeObserver;",
+  "descriptor": "(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "addOnGlobalLayoutListener",
+  "pc": 1182,
+  "return_value": "void",
+  "sequence": 588,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$24;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$24;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1189,
+  "return_value": "",
+  "sequence": 589,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/FrameLayout;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/FrameLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 1192,
+  "return_value": "void",
+  "sequence": 590,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$25;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$25;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1199,
+  "return_value": "",
+  "sequence": 591,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/FrameLayout;.setOnLongClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/FrameLayout;",
+  "descriptor": "(Landroid/view/View$OnLongClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnLongClickListener",
+  "pc": 1202,
+  "return_value": "void",
+  "sequence": 592,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ViewGraphic;.setOpaque",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Lorg/anothermonitor/ViewGraphic;",
+  "descriptor": "(Z)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOpaque",
+  "pc": 1208,
+  "return_value": "void",
+  "sequence": 593,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$26;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$26;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1215,
+  "return_value": "",
+  "sequence": 594,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ViewGraphic;.setSurfaceTextureListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Lorg/anothermonitor/ViewGraphic;",
+  "descriptor": "(Landroid/view/TextureView$SurfaceTextureListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setSurfaceTextureListener",
+  "pc": 1218,
+  "return_value": "void",
+  "sequence": 595,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ViewGraphic;.getViewTreeObserver",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ViewGraphic;",
+  "descriptor": "()Landroid/view/ViewTreeObserver;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getViewTreeObserver",
+  "pc": 1223,
+  "return_value": "Landroid/view/ViewTreeObserver;#800200",
+  "sequence": 596,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$27;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$27;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1229,
+  "return_value": "",
+  "sequence": 597,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/ViewTreeObserver;.addOnGlobalLayoutListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/view/ViewTreeObserver;",
+  "descriptor": "(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "addOnGlobalLayoutListener",
+  "pc": 1232,
+  "return_value": "void",
+  "sequence": 598,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1238,
+  "return_value": "Landroid/widget/Button;#167",
+  "sequence": 599,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$28;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$28;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1250,
+  "return_value": "",
+  "sequence": 600,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/Button;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/Button;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 1253,
+  "return_value": "void",
+  "sequence": 601,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1259,
+  "return_value": "Landroid/widget/Button;#151",
+  "sequence": 602,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$29;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$29;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1271,
+  "return_value": "",
+  "sequence": 603,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/Button;.setOnClickListener",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/Button;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 1274,
+  "return_value": "void",
+  "sequence": 604,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1280,
+  "return_value": "Landroid/widget/TextView;#212",
+  "sequence": 605,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1288,
+  "return_value": "",
+  "sequence": 606,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getString",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getString",
+  "pc": 1294,
+  "return_value": "\"Read interval:\"",
+  "sequence": 607,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v5",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1298,
+  "return_value": "Ljava/lang/StringBuilder;#267",
+  "sequence": 608,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v5",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1303,
+  "return_value": "Ljava/lang/StringBuilder;#267",
+  "sequence": 609,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/text/DecimalFormat;.format",
+  "arguments": [
+   "v7",
+   "v8",
+   "v9"
+  ],
+  "class": "Ljava/text/DecimalFormat;",
+  "descriptor": "(D)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "format",
+  "pc": 1315,
+  "return_value": "null",
+  "sequence": 610,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v5",
+   "v7"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1319,
+  "return_value": "Ljava/lang/StringBuilder;#267",
+  "sequence": 611,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v5",
+   "v7"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1324,
+  "return_value": "Ljava/lang/StringBuilder;#267",
+  "sequence": 612,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v5"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "toString",
+  "pc": 1327,
+  "return_value": "\"Read interval: null s\"",
+  "sequence": 613,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/TextView;.setText",
+  "arguments": [
+   "v3",
+   "v5"
+  ],
+  "class": "Landroid/widget/TextView;",
+  "descriptor": "(Ljava/lang/CharSequence;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setText",
+  "pc": 1331,
+  "return_value": "void",
+  "sequence": 614,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v5"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1337,
+  "return_value": "Landroid/widget/TextView;#214",
+  "sequence": 615,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1345,
+  "return_value": "",
+  "sequence": 616,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getString",
+  "arguments": [
+   "p4294967280",
+   "v8"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getString",
+  "pc": 1351,
+  "return_value": "\"Update interval:\"",
+  "sequence": 617,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v7",
+   "v8"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1355,
+  "return_value": "Ljava/lang/StringBuilder;#269",
+  "sequence": 618,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v7",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1358,
+  "return_value": "Ljava/lang/StringBuilder;#269",
+  "sequence": 619,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/text/DecimalFormat;.format",
+  "arguments": [
+   "v8",
+   "v9",
+   "v10"
+  ],
+  "class": "Ljava/text/DecimalFormat;",
+  "descriptor": "(D)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "format",
+  "pc": 1370,
+  "return_value": "null",
+  "sequence": 620,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v7",
+   "v8"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1374,
+  "return_value": "Ljava/lang/StringBuilder;#269",
+  "sequence": 621,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v7",
+   "v8"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1379,
+  "return_value": "Ljava/lang/StringBuilder;#269",
+  "sequence": 622,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v7"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "toString",
+  "pc": 1382,
+  "return_value": "\"Update interval: null s\"",
+  "sequence": 623,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/TextView;.setText",
+  "arguments": [
+   "v5",
+   "v7"
+  ],
+  "class": "Landroid/widget/TextView;",
+  "descriptor": "(Ljava/lang/CharSequence;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setText",
+  "pc": 1386,
+  "return_value": "void",
+  "sequence": 624,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v7"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1392,
+  "return_value": "Landroid/widget/TextView;#216",
+  "sequence": 625,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1400,
+  "return_value": "",
+  "sequence": 626,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.getString",
+  "arguments": [
+   "p4294967280",
+   "v9"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getString",
+  "pc": 1406,
+  "return_value": "\"Graph interval width:\"",
+  "sequence": 627,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v8",
+   "v9"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1410,
+  "return_value": "Ljava/lang/StringBuilder;#271",
+  "sequence": 628,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v8",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1413,
+  "return_value": "Ljava/lang/StringBuilder;#271",
+  "sequence": 629,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v8",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1418,
+  "return_value": "Ljava/lang/StringBuilder;#271",
+  "sequence": 630,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v8",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 1423,
+  "return_value": "Ljava/lang/StringBuilder;#271",
+  "sequence": 631,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v8"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "toString",
+  "pc": 1426,
+  "return_value": "\"Graph interval width: 1 dp\"",
+  "sequence": 632,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/TextView;.setText",
+  "arguments": [
+   "v7",
+   "v6"
+  ],
+  "class": "Landroid/widget/TextView;",
+  "descriptor": "(Ljava/lang/CharSequence;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setText",
+  "pc": 1430,
+  "return_value": "void",
+  "sequence": 633,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1436,
+  "return_value": "Landroid/widget/SeekBar;#213",
+  "sequence": 634,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/SeekBar;.setProgress",
+  "arguments": [
+   "v9",
+   "v6"
+  ],
+  "class": "Landroid/widget/SeekBar;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setProgress",
+  "pc": 1471,
+  "return_value": "void",
+  "sequence": 635,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$30;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$30;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1478,
+  "return_value": "",
+  "sequence": 636,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/SeekBar;.setOnSeekBarChangeListener",
+  "arguments": [
+   "v6",
+   "v9"
+  ],
+  "class": "Landroid/widget/SeekBar;",
+  "descriptor": "(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnSeekBarChangeListener",
+  "pc": 1481,
+  "return_value": "void",
+  "sequence": 637,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v3"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1487,
+  "return_value": "Landroid/widget/SeekBar;#215",
+  "sequence": 638,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/SeekBar;.setProgress",
+  "arguments": [
+   "v3",
+   "v6"
+  ],
+  "class": "Landroid/widget/SeekBar;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setProgress",
+  "pc": 1520,
+  "return_value": "void",
+  "sequence": 639,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$31;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$31;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1525,
+  "return_value": "",
+  "sequence": 640,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/SeekBar;.setOnSeekBarChangeListener",
+  "arguments": [
+   "v3",
+   "v6"
+  ],
+  "class": "Landroid/widget/SeekBar;",
+  "descriptor": "(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnSeekBarChangeListener",
+  "pc": 1528,
+  "return_value": "void",
+  "sequence": 641,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Landroid/widget/SeekBar;.setProgress",
+  "arguments": [
+   "v2",
+   "v4"
+  ],
+  "class": "Landroid/widget/SeekBar;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setProgress",
+  "pc": 1550,
+  "return_value": "void",
+  "sequence": 642,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$32;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$32;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1555,
+  "return_value": "",
+  "sequence": 643,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/SeekBar;.setOnSeekBarChangeListener",
+  "arguments": [
+   "v2",
+   "v4"
+  ],
+  "class": "Landroid/widget/SeekBar;",
+  "descriptor": "(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnSeekBarChangeListener",
+  "pc": 1558,
+  "return_value": "void",
+  "sequence": 644,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "v4"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1564,
+  "return_value": "Landroid/widget/FrameLayout;#209",
+  "sequence": 645,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain$33;.<init>",
+  "arguments": [],
+  "class": "Lorg/anothermonitor/ActivityMain$33;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1576,
+  "return_value": "",
+  "sequence": 646,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/widget/FrameLayout;.setOnClickListener",
+  "arguments": [
+   "v4",
+   "v5"
+  ],
+  "class": "Landroid/widget/FrameLayout;",
+  "descriptor": "(Landroid/view/View$OnClickListener;)V",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "setOnClickListener",
+  "pc": 1579,
+  "return_value": "void",
+  "sequence": 647,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.checkSelfPermission",
+  "arguments": [
+   "p4294967280",
+   "v2"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(Ljava/lang/String;)I",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "checkSelfPermission",
+  "pc": 1590,
+  "return_value": "-1",
+  "sequence": 648,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.requestPermissions",
+  "arguments": [
+   "p0",
+   "v3",
+   "v4"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "([Ljava/lang/String;I)V",
+  "execution_us": 0.0,
+  "frame_id": 175,
+  "method": "requestPermissions",
+  "pc": 27,
+  "return_value": "void",
+  "sequence": 649,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroidx/core/app/ActivityCompat;.requestPermissions",
+  "arguments": [],
+  "class": "Landroidx/core/app/ActivityCompat;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "requestPermissions",
+  "pc": 1605,
+  "return_value": "",
+  "sequence": 650,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/SharedPreferences;.edit",
+  "arguments": [],
+  "class": "Landroid/content/SharedPreferences;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "edit",
+  "pc": 1722,
+  "return_value": "",
+  "sequence": 651,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/util/TimeZone;.getTimeZone",
+  "arguments": [],
+  "class": "Ljava/util/TimeZone;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "getTimeZone",
+  "pc": 1728,
+  "return_value": "",
+  "sequence": 652,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/util/Calendar;.getInstance",
+  "arguments": [],
+  "class": "Ljava/util/Calendar;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "getInstance",
+  "pc": 1732,
+  "return_value": "",
+  "sequence": 653,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/util/Calendar;.getTimeInMillis",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/util/Calendar;",
+  "descriptor": "()J",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "getTimeInMillis",
+  "pc": 1736,
+  "return_value": "1796922051879L",
+  "sequence": 654,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/SharedPreferences$Editor;.putLong",
+  "arguments": [],
+  "class": "Landroid/content/SharedPreferences$Editor;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "putLong",
+  "pc": 1740,
+  "return_value": "",
+  "sequence": 655,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/SharedPreferences$Editor;.apply",
+  "arguments": [],
+  "class": "Landroid/content/SharedPreferences$Editor;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "apply",
+  "pc": 1744,
+  "return_value": "",
+  "sequence": 656,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lorg/anothermonitor/ActivityMain;.findViewById",
+  "arguments": [
+   "p4294967280",
+   "p4294967281"
+  ],
+  "class": "Lorg/anothermonitor/ActivityMain;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "findViewById",
+  "pc": 1750,
+  "return_value": "Landroid/view/ViewStub;#218",
+  "sequence": 657,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/view/ViewStub;.inflate",
+  "arguments": [
+   "p4294967281"
+  ],
+  "class": "Landroid/view/ViewStub;",
+  "descriptor": "()Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "inflate",
+  "pc": 1758,
+  "return_value": "null",
+  "sequence": 658,
+  "status": "STUBBED"
+ }
+]

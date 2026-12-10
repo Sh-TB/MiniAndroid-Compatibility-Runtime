@@ -2409,6 +2409,15 @@ public:
     // R-NEW-345: drain depth of the most recent drain_park_queues_bounded
     // entry (0 = main-thread context, >= 1 = inside a drained worker run).
     int park_drain_last_depth_ = 0;
+    // F-NEW-868 (S35, #599): loop-shape discriminator — set by the invoke
+    // opcode handlers when the interpreter dispatches a REAL-DEX method
+    // (bridge-only prefixes never set it); reset at every run_thread_start_
+    // body drain and read at the body's FIRST park. A park with the flag
+    // clear = the body is SLEEP-FIRST (while(r){ sleep(T); work(); }) and
+    // its resumes need the elapsed-sleep skip channel
+    // (miniandroid::framework::g_f868_skip_sleep_once); work-first bodies
+    // keep the unmodified restart-resume cadence.
+    bool drain_body_app_invoke_seen_ = false;
     // M3 FINDING-016: exception-honesty state. uncaught_in_flight_count_
     // counts every handler-less frame unwind; uncaught_in_flight_log_ is a
     // bounded (32-entry) record; exc_strict_ enables the ART process-death

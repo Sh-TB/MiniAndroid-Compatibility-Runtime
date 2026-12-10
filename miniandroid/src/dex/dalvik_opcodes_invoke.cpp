@@ -821,6 +821,16 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
             std::cerr << std::endl;
         }
     }
+    // F-NEW-868 (S35, #599): loop-shape discriminator input — a real-DEX
+    // method invocation executed by the interpreter (bridge-only prefixes
+    // like Log.i + field gets + SystemClock.sleep never reach this). Set
+    // unconditionally; run_thread_start_body resets it at every body drain
+    // and reads it at the body's FIRST park: a park with NO real-DEX
+    // invocation since entry classifies the body sleep-first (the loop
+    // head sleeps before any work — cpustats GatherThread). Work-first
+    // bodies (anuto GameLoop: tick() runs before the sleep) park with the
+    // flag set and keep the unmodified restart-resume cadence.
+    if (recursively_invoked) drain_body_app_invoke_seen_ = true;
     if (!recursively_invoked && config_.enable_api_bridge) {
         // Use declaring_class (the static type from method_ids[]) if
         // runtime_type is unknown — this lets us route framework calls like
@@ -1217,6 +1227,10 @@ uint8_t arg_count = static_cast<uint8_t>((instr >> 12) & 0xF);
                       args, return_val, api_status, method_idx);
         last_invoke_return_ = return_val;
     }
+    // F-NEW-868 (S35, #599): same loop-shape discriminator input as the
+    // invoke-virtual arm above — a super-call that dispatched to a real
+    // DEX body counts as work executed by the running body.
+    if (recursively_invoked) drain_body_app_invoke_seen_ = true;
 
     // Record an API call trace entry so this call shows up in evidence
     ApiCallTrace api_trace;
@@ -6868,12 +6882,35 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
     // loop-visit cap halts it (anuto GameLoop.run).
     int saved_drain_depth = park_drain_last_depth_;
     park_drain_last_depth_ = (saved_drain_depth < 1) ? 1 : saved_drain_depth;
+    // F-NEW-868 (S35, #599): fresh discriminator leg — the loop-shape flag
+    // accumulates real-DEX invocations from THIS body drain only; the park
+    // branches below classify the body's loop shape from it (sticky, once).
+    drain_body_app_invoke_seen_ = false;
     bool ran = try_recursive_invoke(rcls, "run", run_args, run_ret, run_res,
                                     "()V");
     park_drain_last_depth_ = saved_drain_depth;
     if (ts_shadow) ts_shadow->set_active_drained_thread(saved_active_thread);
+    // F-NEW-868: sticky loop-shape classification at the park — a body
+    // that parked with a BRIDGE-ONLY prefix since entry (Log.i + field
+    // reads + the sleep; no real-DEX invocation) is SLEEP-FIRST: its
+    // restart-resume would re-enter the loop-head sleep before any work
+    // and never progress (cpustats GatherThread, run C: 3 resumes, 0
+    // samples). Classified ONCE (thread_loop_shape_known) — a skip-resume
+    // drain includes the work, so re-deriving would flip the shape and
+    // alternate the resume law half-speed.
     bool f642_sc_parked =
         miniandroid::framework::g_f642_sc_park_wake.load(std::memory_order_relaxed) != INT64_MIN;
+    if ((f642_sc_parked || park_yield_pending_) && ts_shadow &&
+        !ts_shadow->thread_loop_shape_known(thread_oid)) {
+        ts_shadow->classify_thread_loop_shape(thread_oid,
+                                              !drain_body_app_invoke_seen_);
+        std::cerr << "[F868-SHAPE] thread o" << thread_oid << " cls="
+                  << rcls << " classified "
+                  << (drain_body_app_invoke_seen_ ? "WORK-first"
+                                                  : "SLEEP-first")
+                  << " at first park (app_invoke_seen="
+                  << (drain_body_app_invoke_seen_ ? 1 : 0) << ")" << std::endl;
+    }
     if (f642_sc_parked) {
         // F-NEW-642 half-2: consume the SystemClock.sleep park channel —
         // the same mark_thread_yielded registration the Thread.sleep park

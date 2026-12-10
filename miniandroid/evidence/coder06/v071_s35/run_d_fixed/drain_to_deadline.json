@@ -1,0 +1,82 @@
+{
+  "deadline_ms": 45000,
+  "looper_virtual_ms_end": 45000,
+  "looper_virtual_ms_start": 0,
+  "parked_bodies_left": 1,
+  "parked_bodies_resumed": 9,
+  "queue_left": 0,
+  "runnables_fired": 2,
+  "stage": "F-NEW-866 plain-run drain-to-deadline",
+  "visible_texts": [
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "1.9 GHz  [Core 8: 95%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 557
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core1: 64%\n 1.4 GHz [64%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 560
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core2: 69%\n 1.4 GHz [69%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 563
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core3: 73%\n 1.5 GHz [73%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 566
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core4: 77%\n 1.6 GHz [77%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 569
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core5: 82%\n 1.7 GHz [82%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 572
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core6: 86%\n 1.7 GHz [86%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 575
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core7: 91%\n 1.8 GHz [91%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 578
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Core8: 95%\n 1.9 GHz [95%]\n (300 MHz - 2.0 GHz)",
+      "view_id": 581
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Settings",
+      "view_id": 2315
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Show Notification",
+      "view_id": 2316
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Hide Notification",
+      "view_id": 2317
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "About",
+      "view_id": 2318
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Exit",
+      "view_id": 2319
+    }
+  ]
+}

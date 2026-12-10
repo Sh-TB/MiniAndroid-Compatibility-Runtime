@@ -1,0 +1,466 @@
+[
+ {
+  "api": "Landroid/app/Application;.<init>",
+  "arguments": [],
+  "class": "Landroid/app/Application;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 0,
+  "return_value": "",
+  "sequence": 0,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/util/ArrayList;.<init>",
+  "arguments": [],
+  "class": "Ljava/util/ArrayList;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 5,
+  "return_value": "",
+  "sequence": 1,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/util/HashMap;.<init>",
+  "arguments": [],
+  "class": "Ljava/util/HashMap;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 12,
+  "return_value": "",
+  "sequence": 2,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init>",
+  "arguments": [],
+  "class": "Lcom/bvalosek/cpuspy/CpuStateMonitor;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 5,
+  "return_value": "",
+  "sequence": 3,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/app/Application;<super>.onCreate",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Landroid/app/Application;<super>",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "onCreate",
+  "pc": 2,
+  "return_value": "void",
+  "sequence": 4,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/CpuSpyApp;.getSharedPreferences",
+  "arguments": [
+   "v15",
+   "v1",
+   "v2"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/CpuSpyApp;",
+  "descriptor": "(Ljava/lang/String;I)Landroid/content/SharedPreferences;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "getSharedPreferences",
+  "pc": 5,
+  "return_value": "Landroid/content/SharedPreferences;#18",
+  "sequence": 5,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "<unknown>.length",
+  "arguments": [
+   "v1"
+  ],
+  "class": "<unknown>",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "length",
+  "pc": 19,
+  "return_value": "0",
+  "sequence": 6,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/CpuSpyApp;.loadOffsets",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/CpuSpyApp;",
+  "descriptor": "()V",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "loadOffsets",
+  "pc": 5,
+  "return_value": "0",
+  "sequence": 7,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/io/FileInputStream;.<init>",
+  "arguments": [],
+  "class": "Ljava/io/FileInputStream;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 8,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.e",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "e",
+  "pc": 37,
+  "return_value": "",
+  "sequence": 9,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/CpuSpyApp;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "updateKernelVersion",
+  "pc": 15,
+  "return_value": "\"\"",
+  "sequence": 10,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/app/Activity;.<init>",
+  "arguments": [],
+  "class": "Landroid/app/Activity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 0,
+  "return_value": "",
+  "sequence": 11,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/app/Activity;<super>.onCreate",
+  "arguments": [
+   "v4",
+   "v5"
+  ],
+  "class": "Landroid/app/Activity;<super>",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "onCreate",
+  "pc": 4,
+  "return_value": "void",
+  "sequence": 12,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.setContentView",
+  "arguments": [
+   "v4",
+   "v2"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)V",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "setContentView",
+  "pc": 9,
+  "return_value": "void",
+  "sequence": 13,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.getApplicationContext",
+  "arguments": [
+   "v4"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "()Landroid/content/Context;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "getApplicationContext",
+  "pc": 12,
+  "return_value": "Lcom/bvalosek/cpuspy/CpuSpyApp;#14",
+  "sequence": 14,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViewById",
+  "arguments": [
+   "v3",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "findViewById",
+  "pc": 2,
+  "return_value": "Landroid/widget/LinearLayout;#26",
+  "sequence": 15,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViewById",
+  "arguments": [
+   "v3",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "findViewById",
+  "pc": 12,
+  "return_value": "Landroid/widget/TextView;#33",
+  "sequence": 16,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViewById",
+  "arguments": [
+   "v3",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "findViewById",
+  "pc": 22,
+  "return_value": "Landroid/widget/TextView;#29",
+  "sequence": 17,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViewById",
+  "arguments": [
+   "v3",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "findViewById",
+  "pc": 32,
+  "return_value": "Landroid/widget/TextView;#28",
+  "sequence": 18,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViewById",
+  "arguments": [
+   "v3",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "findViewById",
+  "pc": 42,
+  "return_value": "Landroid/widget/TextView;#30",
+  "sequence": 19,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViewById",
+  "arguments": [
+   "v3",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "findViewById",
+  "pc": 52,
+  "return_value": "Landroid/widget/TextView;#27",
+  "sequence": 20,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViewById",
+  "arguments": [
+   "v3",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Landroid/view/View;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "findViewById",
+  "pc": 62,
+  "return_value": "Landroid/widget/TextView;#31",
+  "sequence": 21,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.findViews",
+  "arguments": [],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "findViews",
+  "pc": 20,
+  "return_value": "",
+  "sequence": 22,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 25,
+  "return_value": "",
+  "sequence": 23,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.getString",
+  "arguments": [
+   "v4",
+   "v3"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(I)Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "getString",
+  "pc": 30,
+  "return_value": "\"CPU Spy\"",
+  "sequence": 24,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v2",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 34,
+  "return_value": "Ljava/lang/StringBuilder;#34",
+  "sequence": 25,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v2",
+   "p4294967293"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 37,
+  "return_value": "Ljava/lang/StringBuilder;#34",
+  "sequence": 26,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "toString",
+  "pc": 40,
+  "return_value": "\"CPU Spy v2.0.4\"",
+  "sequence": 27,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.setTitle",
+  "arguments": [
+   "v4",
+   "p4294967293"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "(Ljava/lang/CharSequence;)V",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "setTitle",
+  "pc": 44,
+  "return_value": "void",
+  "sequence": 28,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Lcom/bvalosek/cpuspy/ui/HomeActivity;.getIntent",
+  "arguments": [
+   "v4"
+  ],
+  "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "descriptor": "()Landroid/content/Intent;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "getIntent",
+  "pc": 67,
+  "return_value": "Landroid/content/Intent;#36",
+  "sequence": 29,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/content/Intent;.getBooleanExtra",
+  "arguments": [
+   "v5",
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Landroid/content/Intent;",
+  "descriptor": "(Ljava/lang/String;Z)Z",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "getBooleanExtra",
+  "pc": 74,
+  "return_value": "false",
+  "sequence": 30,
+  "status": "IMPLEMENTED"
+ }
+]

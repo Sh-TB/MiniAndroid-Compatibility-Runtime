@@ -4343,6 +4343,43 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // suspension.
     if (is_thread_receiver(class_name) && method == "sleep" &&
         shadow_registry_ != nullptr) {
+        // F-NEW-868 (S35, #599): the SLEEP-FIRST RESUME SKIP — same law as
+        // the SystemClock.sleep arm (android_shadows.cpp): when the engine
+        // re-drains a body classified sleep-first (first park with a
+        // bridge-only prefix since entry), the FIRST Thread.sleep the
+        // resumed body executes is the ALREADY-ELAPSED loop-head sleep
+        // (wake <= now on the one virtual clock) — return immediately so
+        // the body proceeds to its work; the NEXT sleep parks fresh.
+        // Without it a while(r){ sleep(T); work(); } body re-parks before
+        // the work on EVERY resume and never progresses (run C: 3 resumes,
+        // 0 samples). Work-first bodies (anuto GameLoop) never set the
+        // channel — their restart-resume cadence is already correct.
+        if (miniandroid::framework::g_f868_skip_sleep_once.load(
+                std::memory_order_relaxed) != 0) {
+            // Identity law (same as the SystemClock.sleep arm): the skip
+            // belongs to ONE resumed body — the encoded oid must equal the
+            // active drained identity of THIS body.
+            const int f868_owner =
+                miniandroid::framework::g_f868_skip_sleep_once.load(
+                    std::memory_order_relaxed);
+            const uint32_t f868_active =
+                miniandroid::framework::g_f689_active_drained.load(
+                    std::memory_order_relaxed);
+            if (f868_owner == static_cast<int>(f868_active)) {
+                miniandroid::framework::g_f868_skip_sleep_once.store(
+                    0, std::memory_order_relaxed);
+                static thread_local uint64_t f868_ts_log = 0;
+                if (f868_ts_log++ < 12) {
+                    std::cerr << "[F868-SKIP] Thread.sleep("
+                              << (args.empty() ? 0 : args[0].long_val)
+                              << "ms) elapsed — resume skip (sleep-first body o"
+                              << f868_owner << ")" << std::endl;
+                }
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_void();
+                return true;
+            }
+        }
         // F-150: receiver class resolved through the superclass chain —
         // javac emits the SUBCLASS descriptor for unqualified Thread.sleep
         // inside Thread subclasses (snake GameMainThread ground truth).

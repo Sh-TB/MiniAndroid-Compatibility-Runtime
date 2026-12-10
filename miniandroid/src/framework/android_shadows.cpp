@@ -5805,6 +5805,12 @@ CallResult RuntimeShadow::dispatch(const CallContext& ctx) {
 // same value for the LooperShadow arm (single writer: the setter).
 std::atomic<uint32_t> g_f689_active_drained{0};
 std::atomic<int64_t> g_f642_sc_park_wake{INT64_MIN};
+// F-NEW-868 (S35, #599): the sleep-first resume-skip channel — definition
+// (declared in shadow_threading.h). 1 = the NEXT sleep executed by a
+// depth-1 drained body is ALREADY ELAPSED (set by run_thread_start_body
+// when re-draining a sleep-first-classified body; the sleep arms consume
+// it once and return immediately — no park, no clock advance).
+std::atomic<int> g_f868_skip_sleep_once{0};
 CallResult LooperShadow::dispatch(const CallContext& ctx) {
     const auto& m = ctx.method;
     // M3 FIX-M3-014 (§9 event loop / deterministic time law):
@@ -5905,6 +5911,43 @@ CallResult LooperShadow::dispatch(const CallContext& ctx) {
             // (bounded at 1 s so a rogue sleep can never freeze a run),
             // matching the real-device polling cadence. Goldens never
             // enable it; interactive/evidence runs may.
+            //
+            // ── F-NEW-868 (S35, #599): the SLEEP-FIRST RESUME SKIP. The
+            // park protocol re-drains a parked body's run() from pc=0; a
+            // sleep-first loop (while(r){ sleep(T); work(); }) would
+            // re-enter the loop-head sleep BEFORE the work on every
+            // resume and never sample (verified: run C, 3 resumes, 0
+            // /proc/stat reads). When the engine re-drains a body it
+            // classified sleep-first (first park with a bridge-only
+            // prefix), it sets g_f868_skip_sleep_once: THIS sleep already
+            // elapsed on the virtual clock (wake <= now), so return
+            // immediately — no park, no advance — and let the body run
+            // its work; the NEXT sleep parks fresh (the new iteration).
+            if (miniandroid::framework::g_f868_skip_sleep_once
+                    .load(std::memory_order_relaxed) != 0) {
+                // Identity law: the skip belongs to ONE resumed body — the
+                // oid encoded in the channel must equal THIS body's active
+                // drained identity (set by run_thread_start_body), so a
+                // nested worker started before the resumed body's own
+                // sleep can never steal the skip.
+                const int f868_owner =
+                    miniandroid::framework::g_f868_skip_sleep_once.load(
+                        std::memory_order_relaxed);
+                const uint32_t f868_active =
+                    miniandroid::framework::g_f689_active_drained.load(
+                        std::memory_order_relaxed);
+                if (f868_owner == static_cast<int>(f868_active)) {
+                    miniandroid::framework::g_f868_skip_sleep_once.store(
+                        0, std::memory_order_relaxed);
+                    static thread_local uint64_t f868_log = 0;
+                    if (f868_log++ < 12)
+                        std::cerr << "[F868-SKIP] SystemClock.sleep("
+                                  << (ctx.args.empty() ? 0 : ctx.args[0].long_val)
+                                  << "ms) elapsed — resume skip (sleep-first body o"
+                                  << f868_owner << ")" << std::endl;
+                    return CallResult::handled_void();
+                }
+            }
             static const bool wall_pace =
                 std::getenv("MINIANDROID_WALL_SLEEP") != nullptr;
             if (!ctx.args.empty()) {

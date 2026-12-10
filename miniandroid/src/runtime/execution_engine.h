@@ -279,6 +279,13 @@ private:
     bool stage_ime_submit(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_click_sequence(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_frame_sequence(ExecutionResult& result, const ExecutionConfig& config);
+    // F-NEW-866 (S35, #599): the plain-run drain-to-deadline — honors the
+    // --max-seconds app-life window on the one virtual clock when no
+    // --frames pass runs: bounded poll-timeout advance to the next gate
+    // (min of the Handler-queue head and the earliest parked-body wake),
+    // drain due runnables, resume due parked bodies (F-150 + the F-NEW-868
+    // sleep-first skip), one deterministic render of the drained state.
+    bool stage_drain_to_deadline(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_long_press(ExecutionResult& result, const ExecutionConfig& config);
     // G06 §4/§6: deterministic tap gesture through the canonical input
     // pipeline (DOWN → pressed frame → UP → queued PerformClick →

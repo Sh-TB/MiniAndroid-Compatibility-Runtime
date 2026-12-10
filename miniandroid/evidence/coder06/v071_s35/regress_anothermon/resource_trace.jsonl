@@ -1,0 +1,84 @@
+{"seq":1,"id":1,"stage":"REQUEST","family":"icon","resid":"","path":"","ok":true,"detail":"application icon identity chain"}
+{"seq":2,"id":1,"stage":"RESOLVE","family":"","resid":"0x7f07006d","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"ARSC file selection: res/drawable-xxhdpi-v4/icon.png"}
+{"seq":3,"id":1,"stage":"ENTRY","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"APK entry extracted: 8513 bytes"}
+{"seq":4,"id":1,"stage":"READ","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"bytes read into the decoder"}
+{"seq":5,"id":1,"stage":"DECODE_START","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"decode_image_bytes entered (resolver wired)"}
+{"seq":6,"id":1,"stage":"DECODE_OK","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"144x144 palette→rgba"}
+{"seq":7,"id":2,"stage":"REQUEST","family":"image","resid":"","path":"","ok":true,"detail":"BitmapFactory decode (resource/file): res/drawable-xxhdpi-v4/icon.png"}
+{"seq":8,"id":2,"stage":"DECODE_START","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"decode_image_bytes entered"}
+{"seq":9,"id":2,"stage":"DECODE_OK","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"144x144 palette→rgba"}
+{"seq":10,"id":3,"stage":"REQUEST","family":"image","resid":"","path":"","ok":true,"detail":"BitmapFactory decode (resource/file): res/drawable-xhdpi-v4/icon_recording.png"}
+{"seq":11,"id":3,"stage":"DECODE_START","family":"","resid":"","path":"res/drawable-xhdpi-v4/icon_recording.png","ok":true,"detail":"decode_image_bytes entered"}
+{"seq":12,"id":3,"stage":"DECODE_OK","family":"","resid":"","path":"res/drawable-xhdpi-v4/icon_recording.png","ok":true,"detail":"96x96 palette→rgba"}
+{"seq":13,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070065","path":"","ok":true,"detail":"ImageView.setImageResource node=142 Landroid/widget/ImageView;"}
+{"seq":14,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"","ok":true,"detail":"ImageView.setImageResource node=154 Landroid/widget/ImageView;"}
+{"seq":15,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"","ok":true,"detail":"ImageView.setImageResource node=158 Landroid/widget/ImageView;"}
+{"seq":16,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"","ok":true,"detail":"ImageView.setImageResource node=173 Landroid/widget/ImageView;"}
+{"seq":17,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"","ok":true,"detail":"ImageView.setImageResource node=178 Landroid/widget/ImageView;"}
+{"seq":18,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"","ok":true,"detail":"ImageView.setImageResource node=183 Landroid/widget/ImageView;"}
+{"seq":19,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"","ok":true,"detail":"ImageView.setImageResource node=188 Landroid/widget/ImageView;"}
+{"seq":20,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"","ok":true,"detail":"ImageView.setImageResource node=193 Landroid/widget/ImageView;"}
+{"seq":21,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"","ok":true,"detail":"ImageView.setImageResource node=193 Landroid/widget/ImageView;"}
+{"seq":22,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"","ok":true,"detail":"ImageView.setImageResource node=188 Landroid/widget/ImageView;"}
+{"seq":23,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"","ok":true,"detail":"ImageView.setImageResource node=183 Landroid/widget/ImageView;"}
+{"seq":24,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"","ok":true,"detail":"ImageView.setImageResource node=178 Landroid/widget/ImageView;"}
+{"seq":25,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"","ok":true,"detail":"ImageView.setImageResource node=173 Landroid/widget/ImageView;"}
+{"seq":26,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"","ok":true,"detail":"ImageView.setImageResource node=158 Landroid/widget/ImageView;"}
+{"seq":27,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"","ok":true,"detail":"ImageView.setImageResource node=154 Landroid/widget/ImageView;"}
+{"seq":28,"id":0,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070066","path":"","ok":true,"detail":"ImageView.setImageResource node=142 Landroid/widget/ImageView;"}
+{"seq":29,"id":4,"stage":"REQUEST","family":"image","resid":"0x7f070066","path":"res/drawable/button_stop_record.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":30,"id":4,"stage":"DECODE_OK","family":"","resid":"0x7f070066","path":"res/drawable/button_stop_record.xml","ok":true,"detail":"63x63 state-list->vector->rgba"}
+{"seq":31,"id":4,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070066","path":"res/drawable/button_stop_record.xml","ok":true,"detail":"ImageView node=142 Landroid/widget/ImageView;"}
+{"seq":32,"id":4,"stage":"DRAW_REACHED","family":"","resid":"0x7f070066","path":"res/drawable/button_stop_record.xml","ok":true,"detail":"draw_image painted fit 89x89 @841,58"}
+{"seq":33,"id":5,"stage":"REQUEST","family":"image","resid":"","path":"res/drawable/button_menu.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":34,"id":5,"stage":"DECODE_OK","family":"","resid":"","path":"res/drawable/button_menu.xml","ok":true,"detail":"63x63 state-list->vector->rgba"}
+{"seq":35,"id":5,"stage":"CONSUMER_ASSIGNED","family":"","resid":"","path":"res/drawable/button_menu.xml","ok":true,"detail":"ImageView node=143 Landroid/widget/ImageView;"}
+{"seq":36,"id":5,"stage":"DRAW_REACHED","family":"","resid":"","path":"res/drawable/button_menu.xml","ok":true,"detail":"draw_image painted fit 94x94 @954,55"}
+{"seq":37,"id":6,"stage":"REQUEST","family":"image","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":38,"id":6,"stage":"DECODE_OK","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":39,"id":6,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView node=154 Landroid/widget/ImageView;"}
+{"seq":40,"id":6,"stage":"DRAW_REACHED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"draw_image painted fit 39x39 @0,362"}
+{"seq":41,"id":7,"stage":"REQUEST","family":"image","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":42,"id":7,"stage":"DECODE_OK","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":43,"id":7,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView node=158 Landroid/widget/ImageView;"}
+{"seq":44,"id":7,"stage":"DRAW_REACHED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"draw_image painted fit 39x39 @0,411"}
+{"seq":45,"id":8,"stage":"REQUEST","family":"image","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"ImageView resid content draw"}
+{"seq":46,"id":8,"stage":"DECODE_OK","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"144x144 palette→rgba"}
+{"seq":47,"id":8,"stage":"CONSUMER_ASSIGNED","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"ImageView node=159 Landroid/widget/ImageView;"}
+{"seq":48,"id":8,"stage":"DRAW_REACHED","family":"","resid":"","path":"res/drawable-xxhdpi-v4/icon.png","ok":true,"detail":"draw_image painted fit 79x79 @65,411"}
+{"seq":49,"id":9,"stage":"REQUEST","family":"image","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":50,"id":9,"stage":"DECODE_OK","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":51,"id":9,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView node=173 Landroid/widget/ImageView;"}
+{"seq":52,"id":9,"stage":"DRAW_REACHED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"draw_image painted fit 39x39 @0,881"}
+{"seq":53,"id":10,"stage":"REQUEST","family":"image","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":54,"id":10,"stage":"DECODE_OK","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":55,"id":10,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView node=178 Landroid/widget/ImageView;"}
+{"seq":56,"id":10,"stage":"DRAW_REACHED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"draw_image painted fit 39x39 @0,930"}
+{"seq":57,"id":11,"stage":"REQUEST","family":"image","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":58,"id":11,"stage":"DECODE_OK","family":"","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":59,"id":11,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"ImageView node=183 Landroid/widget/ImageView;"}
+{"seq":60,"id":11,"stage":"DRAW_REACHED","family":"","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"draw_image painted fit 39x39 @0,979"}
+{"seq":61,"id":12,"stage":"REQUEST","family":"image","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":62,"id":12,"stage":"DECODE_OK","family":"","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":63,"id":12,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"ImageView node=188 Landroid/widget/ImageView;"}
+{"seq":64,"id":12,"stage":"DRAW_REACHED","family":"","resid":"0x7f070077","path":"res/drawable-anydpi-v21/icon_play.xml","ok":true,"detail":"draw_image painted fit 39x39 @0,1028"}
+{"seq":65,"id":13,"stage":"REQUEST","family":"image","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":66,"id":13,"stage":"DECODE_OK","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":67,"id":13,"stage":"CONSUMER_ASSIGNED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"ImageView node=193 Landroid/widget/ImageView;"}
+{"seq":68,"id":13,"stage":"DRAW_REACHED","family":"","resid":"0x7f070076","path":"res/drawable-anydpi-v21/icon_pause.xml","ok":true,"detail":"draw_image painted fit 39x39 @0,1077"}
+{"seq":69,"id":14,"stage":"REQUEST","family":"image","resid":"","path":"res/drawable-anydpi-v21/icon_angle_down.xml","ok":true,"detail":"ImageView resid content draw"}
+{"seq":70,"id":14,"stage":"DECODE_OK","family":"","resid":"","path":"res/drawable-anydpi-v21/icon_angle_down.xml","ok":true,"detail":"63x63 vector->rgba"}
+{"seq":71,"id":14,"stage":"CONSUMER_ASSIGNED","family":"","resid":"","path":"res/drawable-anydpi-v21/icon_angle_down.xml","ok":true,"detail":"ImageView node=210 Landroid/widget/ImageView;"}
+{"seq":72,"id":14,"stage":"DRAW_REACHED","family":"","resid":"","path":"res/drawable-anydpi-v21/icon_angle_down.xml","ok":true,"detail":"draw_image painted fit 131x131 @474,5"}
+{"seq":73,"id":4,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":74,"id":5,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":75,"id":6,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":76,"id":7,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":77,"id":8,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":78,"id":9,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":79,"id":10,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":80,"id":11,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":81,"id":12,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":82,"id":13,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"seq":83,"id":14,"stage":"FRAME_PRESENTED","family":"","resid":"","path":"","ok":true,"detail":"frame#1 walk non_white=2066599/2073600"}
+{"summary":{"stages":{"CONSUMER_ASSIGNED":27,"DECODE_OK":14,"DECODE_START":3,"DRAW_REACHED":11,"ENTRY":1,"FRAME_PRESENTED":11,"READ":1,"REQUEST":14,"RESOLVE":1},"events":83,"dropped":0,"requests":14,"frame_seq":1,"frame_uncorrelated":0}}

@@ -147,15 +147,22 @@ void TraceEngine::record_error(const std::string& type, const std::string& messa
 }
 
 void TraceEngine::log_screenshot(const std::string& path, int width, int height, size_t size) {
-    // S20 (CODER-06 S35 dedupe law): the SAME file re-captured by the
-    // F-NEW-198 end-of-window re-capture must UPDATE its record in place —
-    // never append a duplicate "### Output Frame" block for one file.
+    // F-NEW-869 (S35, #770 finding 1; absorbed by the S20 tracker wave as
+    // the CODER-06 S35 dedupe law): stage_capture_output runs twice per
+    // run (the initial pass + the F-NEW-198 final re-capture of the SAME
+    // file) — the previous unconditional push duplicated the record and
+    // the markdown report rendered TWO identical "Output Frame" sections
+    // per screenshot. AOSP screencap semantics: one file, one latest
+    // capture — UPDATE the record in place (the final pass owns the
+    // freshest width/height/size).
     for (auto& ss : screenshots_) {
         if (ss.file_path == path) {
             ss.width = width;
             ss.height = height;
             ss.file_size_bytes = size;
             ss.timestamp_ms = get_timestamp_ms();
+            info("TraceEngine", "log_screenshot",
+                 "Screenshot re-captured (record updated in place): " + path);
             return;
         }
     }
@@ -235,11 +242,13 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
     oss << "## Application\n\n";
     oss << "- **APK:** `" << apk_path << "`\n";
     oss << "- **Package:** `" << app_name << "`\n";
-    // S20 (CODER-05 T1): the report Status token MUST equal the runner's
-    // stdout token — SUCCESS / PARTIAL SUCCESS / FAILURE, never collapsed.
-    // A process-level verdict; the §D checklist below separates app-level
-    // claims from it.
-    oss << "- **Status:** " << status << "\n";
+    // S20 (CODER-05 T1) + F-NEW-869 (S35, #770 finding 2): the report Status
+    // token MUST equal the runner's stdout token — SUCCESS / PARTIAL SUCCESS /
+    // FAILURE, never collapsed (the lane's two-state variant would have
+    // collapsed PARTIAL SUCCESS into FAILURE — rejected in review). A
+    // process-level verdict; the §D checklist below separates app-level
+    // claims from it, and the line points the reader there.
+    oss << "- **Status:** " << status << " (process-level) — see the §D Verification Checklist below\n";
     oss << "\n";
 
     // ── S20 Reproducibility table (tracker rule §4) ─────────────────────
@@ -380,6 +389,14 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
     oss << "## Metrics\n\n";
     oss << "| Metric | Value |\n";
     oss << "|--------|-------|\n";
+    // F-NEW-869 (S35, #770 finding 3; absorbed by the S20 metric split):
+    // the old "| APIs Called |" row counted category=="API" traces — a
+    // counter NOTHING in the pipeline increments (always 0) — while the
+    // API Trace Summary table below listed hundreds of ENGINE-STAGE
+    // records. App-level dispatch and engine-stage tracing are different
+    // inventories: label the stage count here and point at api_calls.json
+    // (the ExecutionObservatory record) for the authoritative app-level
+    // API inventory.
     oss << "| Engine-stage trace records | " << traces_.size() << " |\n";
     oss << "| App-level API calls | see `api_calls.json` (authoritative inventory) |\n";
     oss << "| Frames Rendered | " << metrics_.frames_rendered << " |\n";
@@ -443,6 +460,11 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
             oss << "![Screenshot](" << ss.file_path << ")\n\n";
         }
     }
+    // NOTE (integration review): the lane's second §D Verification Checklist
+    // block that lived here was DROPPED in the merge — main's S20 tracker
+    // wave already carries the reviewed §D checklist earlier in this report
+    // (frame-analysis-based verdicts; the lane's trace-heuristic variant
+    // would have rendered a duplicate section).
 
     // Session info
     oss << "## Session Info\n\n";

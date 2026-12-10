@@ -529,6 +529,13 @@ struct VectorImageRef {
     bool resolved = false;
     bool is_color = false;
     uint32_t argb = 0;
+    // F-NEW-870 (S36): dimension-typed values surface through the same
+    // resolver channel (the decode-path edition of the F-NEW-360 law —
+    // @dimen references in layer-list items). is_color/is_dim are
+    // mutually exclusive; a file ref sets neither.
+    bool is_dim = false;
+    float dim_value = 0.f;
+    uint8_t dim_unit = 0;
     std::vector<uint8_t> bytes;
     std::string path;
     uint16_t density = 0;

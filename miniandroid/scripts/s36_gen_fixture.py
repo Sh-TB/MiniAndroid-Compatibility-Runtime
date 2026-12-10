@@ -1,0 +1,1 @@
+/home/z/my-project/scripts/s36_gen_fixture.py
