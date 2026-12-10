@@ -1,0 +1,30 @@
+== s38_image_pipeline_law (F-NEW-872 + F-NEW-873, #599) ==
+[EXP068] Built class→superclass map: 53 entries (3 from APK + 50 framework) — LinearLayout present: YES
+  PASS  a1_obfuscated_chain_is_image_view — Ll/x; → AppCompatImageButton → ImageButton → ImageView
+  PASS  a2_framework_edge_image_button — framework table edge ImageButton → ImageView
+  PASS  a3_negative_control_layout — Ll/y; → LinearLayout is NOT an image view
+  PASS  a4_self_identity — ImageView IS-A ImageView
+[EXP068] Built class→superclass map: 53 entries (3 from APK + 50 framework) — LinearLayout present: YES
+[BITMAP-FACTORY] decoded res/B2.png -> Bitmap obj=7 (10x10, rgba)
+  PASS  r0_fixture_bitmap_stored — bmp obj#7 src=res/B2.png
+[P1-2-IMAGE] setImageDrawable view=8 → real pipeline (bitmap provenance path: res/B2.png)
+  PASS  r1_bitmap_field_routes_real_pipeline — node image_bitmap_object=7 src_drawable_path=res/B2.png
+[P1-2-IMAGE] setImageDrawable view=8 → real pipeline (bitmap provenance path: res/B2.png)
+  PASS  r2_mbitmap_field_routes_real_pipeline — node image_bitmap_object=7
+[P1-2-IMAGE-BLOCKED] setImageDrawable view=8 : drawable object without a probeable bitmap field (wrapper class Landroid/graphics/drawable/Drawable;)
+  PASS  r3_no_probeable_field_stays_blocked — blocked_events 0 → 1 (honest frontier, no fake pass)
+[BITMAP-FACTORY] decoded res/B3.png -> Bitmap obj=12 (10x10, rgba)
+[P1-2-IMAGE] setImageDrawable view=8 → real pipeline (bitmap provenance path: res/B3.png)
+  PASS  r4_replace_law_last_writer_wins — src_drawable_path=res/B3.png
+  PASS  m0_image_state_present_for_measure — image_bitmap_object=12
+[TRY-ENTRY] Ll/x;.onMeasure dex_report=YES
+[R347-MEASURE] view=8 class=Ll/x; dex_onmeasure=NO wspec=0x80000438 hspec=0x80000438 -> 10x10
+  PASS  m1_atmost_caps_at_intrinsic — measured 10x10 (intrinsic 10x10, was 1080x1080 pre-law)
+[TRY-ENTRY] Ll/x;.onMeasure dex_report=YES
+[R347-MEASURE] view=8 class=Ll/x; dex_onmeasure=NO wspec=0x40000093 hspec=0x40000093 -> 147x147
+  PASS  m2_exactly_takes_spec_size — measured 147x147
+[TRY-ENTRY] Ll/x;.onMeasure dex_report=YES
+[R347-MEASURE] view=8 class=Ll/x; dex_onmeasure=NO wspec=0x40000093 hspec=0x800000c8 -> 147x10
+  PASS  m3_mixed_specs_per_axis — measured 147x10 (EXACTLY|147, min(10, AT_MOST|200))
+  PASS  m4_non_image_view_keeps_default — plain Ll/y; measured 1080 (getDefaultSize AT_MOST → specSize, unchanged law)
+ALL PASS (14/14)

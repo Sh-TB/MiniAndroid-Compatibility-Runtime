@@ -8100,6 +8100,29 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
                                                DalvikValue::make_int(iw));
                         heap_.set_object_field(dw, "__dr_height__",
                                                DalvikValue::make_int(ih));
+                        // ── F-NEW-872 (S38, #599) — RASTER-DRAWABLE
+                        // BITMAP-BINDING LAW. AOSP: Resources.getDrawable
+                        // on a raster file materializes a BitmapDrawable
+                        // that OWNS its decoded bitmap
+                        // (BitmapDrawable.mBitmapState.mBitmap — the W18
+                        // BitmapDrawable-owns-bitmap law, engine-created
+                        // side). The S109 branch stored the oid ONLY under
+                        // __dr_bitmap__, a name the R-NEW-360
+                        // setImageDrawable probe never scans
+                        // ("bitmap"/"mBitmap"/"bitmapState"/...), so every
+                        // setImageDrawable(Resources.getDrawable(raster))
+                        // chain died between decode and draw — DECODED but
+                        // never RENDERED. Evidence: CPU Stats #599
+                        // PreviewActivity's toolbar navigation icon (view
+                        // 728): res/B2.png decoded to Bitmap obj=726
+                        // (90x96), then setImageDrawable BLOCKED "drawable
+                        // object without a probeable bitmap field" — the
+                        // toolbar nav-icon area stayed empty. Bind the SAME
+                        // oid under the probe names (the S27-W1 vector
+                        // binding, raster side). __dr_bitmap__ stays: the
+                        // S232 Drawable.draw(canvas) path reads it.
+                        heap_.set_object_field(dw, "bitmap", bv);
+                        heap_.set_object_field(dw, "mBitmap", bv);
                     }
                 }
             }
@@ -8243,6 +8266,20 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
                                 int32_t ih = (int32_t)(bh * bratio + 0.5f);
                                 heap_.set_object_field(
                                     dw, "__dr_bitmap__",
+                                    DalvikValue::make_object(
+                                        bmp_oid, "Landroid/graphics/Bitmap;"));
+                                // F-NEW-872 (S38): same probe-name binding
+                                // as the raster branch — the <bitmap> XML
+                                // wrapper IS a BitmapDrawable (this branch
+                                // already labels it so); bind the oid under
+                                // the R-NEW-360 setImageDrawable probe names
+                                // or the wrapper stays "no probeable bitmap".
+                                heap_.set_object_field(
+                                    dw, "bitmap",
+                                    DalvikValue::make_object(
+                                        bmp_oid, "Landroid/graphics/Bitmap;"));
+                                heap_.set_object_field(
+                                    dw, "mBitmap",
                                     DalvikValue::make_object(
                                         bmp_oid, "Landroid/graphics/Bitmap;"));
                                 heap_.set_object_field(

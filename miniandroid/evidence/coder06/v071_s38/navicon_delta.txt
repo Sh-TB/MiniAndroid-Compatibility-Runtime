@@ -1,0 +1,24 @@
+--- run_h_dynamic (S38) vs the S37 baseline face
+  P1-2-IMAGE-BLOCKED view=728 (S37: every tick): 1
+  P1-2-IMAGE real-pipeline view=728 (NEW):   10
+  nav-button measure rows (R347, NEW 90x147): 6
+  real-pipeline evidence rows:
+          1 [P1-2-IMAGE] setImageDrawable view=728 → real pipeline (bitmap provenance path: res/-I.png)
+          1 [P1-2-IMAGE] setImageDrawable view=728 → real pipeline (bitmap provenance path: res/B2.png)
+          2 [P1-2-IMAGE] setImageDrawable view=728 → real pipeline (bitmap provenance path: res/Mt.png)
+          6 [P1-2-IMAGE] setImageDrawable view=728 → real pipeline (bitmap provenance path: res/Ub.png)
+  any remaining BLOCKED rows (the layer-list frontier, expected once):
+    [P1-2-IMAGE-BLOCKED] setImageDrawable view=728 : drawable object without a probeable bitmap field (wrapper class Landroid/graphics/drawable/LayerDrawable;)
+--- run_i_static (S38) vs the S37 baseline face
+  P1-2-IMAGE-BLOCKED view=728 (S37: every tick): 1
+  P1-2-IMAGE real-pipeline view=728 (NEW):   2
+  nav-button measure rows (R347, NEW 90x147): 6
+  real-pipeline evidence rows:
+          1 [P1-2-IMAGE] setImageDrawable view=728 → real pipeline (bitmap provenance path: res/7c.png)
+          1 [P1-2-IMAGE] setImageDrawable view=728 → real pipeline (bitmap provenance path: res/B2.png)
+  any remaining BLOCKED rows (the layer-list frontier, expected once):
+    [P1-2-IMAGE-BLOCKED] setImageDrawable view=728 : drawable object without a probeable bitmap field (wrapper class Landroid/graphics/drawable/LayerDrawable;)
+--- the F-NEW-871 dynamic profile must be UNCHANGED by S38 (run H):
+  SYSFS-MODEL-DYN receipts: 80 (S37 run G: 80)
+  S18M-TEXT setText receipts: 90 (S37 run G: 90)
+  [NOTIFY] id=10 deliveries:  9 (S37 run G raw receipt: 9)

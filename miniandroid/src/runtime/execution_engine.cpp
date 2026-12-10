@@ -5431,9 +5431,32 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 // Telegram's buttons/labels never painted.
                                 bool s109_text_leaf =
                                     !node->text.empty() && node->children.empty();
-                                if (((!framework_class || compose_view_class) && node->children.empty() &&
-                                    (!has_own_content || s109_text_leaf) &&
-                                    node->visibility == 0) || f099_owner_gate ||
+                                // ── F-NEW-873 (S38, #599) — IMAGE-VIEW
+                                // LEAF GATE. A fully R8-obfuscated
+                                // image view (CPU Stats #599: the toolbar
+                                // nav button Ll/x; = AppCompatImageButton)
+                                // is "non-framework" by name, so the C013
+                                // custom-view branch consumed it as a leaf
+                                // and terminated at "unrendered custom
+                                // view RECORDED (not painted)" — even with
+                                // the node's image state fully set (the
+                                // F-NEW-872 pipeline had routed the decoded
+                                // bitmap in). AOSP: an ImageView-family leaf
+                                // with image state draws its image (the
+                                // same law the is_image_view gate below
+                                // implements for name-matched views).
+                                // Exclude such leaves here so they FALL
+                                // THROUGH to the image gates.
+                                const bool f873_image_leaf =
+                                    dalvik_engine_.is_image_view_class(
+                                        node->class_desc) &&
+                                    (node->image_resource_id != 0 ||
+                                     !node->src_drawable_path.empty() ||
+                                     node->image_bitmap_object != 0);
+                                if (((!framework_class || compose_view_class) &&
+                                     !f873_image_leaf && node->children.empty() &&
+                                     (!has_own_content || s109_text_leaf) &&
+                                     node->visibility == 0) || f099_owner_gate ||
                                     (f108_dispatchdraw_contract && node->children.empty() &&
                                      (!has_own_content || s109_text_leaf) && node->visibility == 0)) {
                                     bool drew_real = false;
@@ -5810,7 +5833,35 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 return true;
                             };
                             bool is_image_view = node->class_desc.find("ImageView") != std::string::npos ||
-                                                 node->class_desc.find("ImageButton") != std::string::npos;
+                                                 node->class_desc.find("ImageButton") != std::string::npos ||
+                                                 // ── F-NEW-873 (S38, #599) —
+                                                 // IMAGE-VIEW ANCESTRY LAW.
+                                                 // AOSP draws an image for
+                                                 // EVERY View whose class
+                                                 // IS-A ImageView — but a
+                                                 // fully R8-obfuscated
+                                                 // subclass (CPU Stats
+                                                 // #599: the toolbar nav
+                                                 // button Ll/x; =
+                                                 // AppCompatImageButton →
+                                                 // ImageButton → ImageView)
+                                                 // carries none of the
+                                                 // ancestor names, so the
+                                                 // name-only test answered
+                                                 // "not an image view" and
+                                                 // the image-res-render
+                                                 // path below never fired
+                                                 // even with the node's
+                                                 // image state set (the
+                                                 // nav-icon area stayed
+                                                 // empty). The DEX
+                                                 // superclass walk (the
+                                                 // same is_subclass_of
+                                                 // machinery already used
+                                                 // for EditText at this
+                                                 // layer) is the AOSP
+                                                 // IS-A semantics.
+                                                 dalvik_engine_.is_image_view_class(node->class_desc);
                             // S82-GFX §6 divergence probe → S95 L-S95-BGBITMAP-1:
                             // the gap the probe proved (bg bitmap recorded with
                             // DRAW_CALLED=0 on real APKs — hotdeath's menu

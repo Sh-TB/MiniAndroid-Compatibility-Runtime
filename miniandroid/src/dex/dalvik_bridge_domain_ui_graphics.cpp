@@ -11998,8 +11998,35 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                     auto spec_mode = [](int32_t s) -> int32_t {
                         return (int32_t)(((uint32_t)s) >> 30);
                     };
-                    auto default_size = [&](int32_t s) -> int32_t {
+                    auto default_size = [&](int32_t s, bool width_axis) -> int32_t {
                         int32_t mm = spec_mode(s);
+                        // ── F-NEW-874 (S38, #599) — the ImageView
+                        // AT_MOST intrinsic-content measure law (the
+                        // direct-measure site; the S109 recursive site
+                        // above carries the same law). AOSP
+                        // ImageView.onMeasure: resolveSize(min(intrinsic,
+                        // specSize)) under AT_MOST — NOT getDefaultSize's
+                        // full specSize. Evidence: the CPU Stats #599
+                        // toolbar nav button (Ll/x; wrap_content) measured
+                        // 1080 under AT_MOST|1080 and the icon painted
+                        // centered at x=471 instead of its intrinsic
+                        // 138x147. Intrinsic = the SAME stored bitmap the
+                        // painter draws (image_bitmap_object).
+                        if (n->image_bitmap_object != 0 &&
+                            is_image_view_class(n->class_desc)) {
+                            if (const auto* ivb = framework::BitmapStore::
+                                    instance().get(n->image_bitmap_object)) {
+                                const int32_t intr =
+                                    width_axis ? (int32_t)ivb->width
+                                               : (int32_t)ivb->height;
+                                if (intr > 0) {
+                                    if (mm == 1) return spec_size(s);
+                                    if (mm == 2)
+                                        return std::min(intr, spec_size(s));
+                                    return intr;
+                                }
+                            }
+                        }
                         int32_t view_default =
                             (mm == 1 || mm == 2) ? spec_size(s) : 0;
                         // ROOT-064 (AOSP Space law — Space.java
@@ -12016,8 +12043,8 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                             return mm == 1 ? spec_size(s) : 0;
                         return view_default;
                     };
-                    n->dex_measured_w = default_size(args[1].int_val);
-                    n->dex_measured_h = default_size(args[2].int_val);
+                    n->dex_measured_w = default_size(args[1].int_val, true);
+                    n->dex_measured_h = default_size(args[2].int_val, false);
                     n->dex_measure_valid = true;
                     n->measured_width = n->dex_measured_w;
                     n->measured_height = n->dex_measured_h;
@@ -12104,6 +12131,59 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                          cn->class_desc.compare(
                                              cn->class_desc.size() - 7, 7,
                                              "/Space;") == 0);
+                                    // ── F-NEW-874 (S38, #599) — the
+                                    // ImageView AT_MOST intrinsic-content
+                                    // measure law. AOSP ImageView.onMeasure
+                                    // does NOT use View.getDefaultSize: it
+                                    // resolves the CONTENT size
+                                    // (mDrawable.getIntrinsicWidth/Height,
+                                    // density-scaled) and applies
+                                    // resolveSize(suggestedMin = intrinsic,
+                                    // spec): EXACTLY → specSize; AT_MOST →
+                                    // min(specSize, intrinsic). The generic
+                                    // fallback answered AT_MOST with the
+                                    // full specSize, so every wrap_content
+                                    // image view (CPU Stats #599: the
+                                    // toolbar nav button Ll/x;, lp -2x-2)
+                                    // measured the PARENT width (1080) and
+                                    // the painter centered the icon in that
+                                    // inflated rect (x=471 on a real device
+                                    // the button is its intrinsic 138x147
+                                    // at the left). Intrinsic source: the
+                                    // SAME stored bitmap the painter draws
+                                    // (image_bitmap_object → BitmapStore —
+                                    // consistent by construction).
+                                    int32_t iv_intr_w = -1, iv_intr_h = -1;
+                                    if (cn->image_bitmap_object != 0 &&
+                                        is_image_view_class(cn->class_desc)) {
+                                        if (const auto* ivb =
+                                                framework::BitmapStore::
+                                                    instance().get(
+                                                        cn->image_bitmap_object)) {
+                                            iv_intr_w = (int32_t)ivb->width;
+                                            iv_intr_h = (int32_t)ivb->height;
+                                        }
+                                    }
+                                    if (iv_intr_w > 0 && iv_intr_h > 0) {
+                                        cn->dex_measured_w =
+                                            (mmw == 1)
+                                                ? (cw & 0x3FFFFFFF)
+                                                : (mmw == 2)
+                                                      ? std::min(
+                                                            iv_intr_w,
+                                                            (cw &
+                                                             0x3FFFFFFF))
+                                                      : iv_intr_w;
+                                        cn->dex_measured_h =
+                                            (mmh == 1)
+                                                ? (ch & 0x3FFFFFFF)
+                                                : (mmh == 2)
+                                                      ? std::min(
+                                                            iv_intr_h,
+                                                            (ch &
+                                                             0x3FFFFFFF))
+                                                      : iv_intr_h;
+                                    } else {
                                     cn->dex_measured_w =
                                         (is_space && mmw != 1)
                                             ? 0
@@ -12116,6 +12196,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                             : ((mmh == 1 || mmh == 2)
                                                    ? (ch & 0x3FFFFFFF)
                                                    : 0);
+                                    }
                                     cn->dex_measure_valid = true;
                                     cn->measured_width = cn->dex_measured_w;
                                     cn->measured_height = cn->dex_measured_h;

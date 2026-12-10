@@ -1,0 +1,26 @@
+{
+ "schema": "miniandroid.stage_lifecycle.v1",
+ "package": "com.uberspot.a2048",
+ "apk_path": "/home/z/my-project/research/a2048.apk",
+ "stages": [
+  {"stage": "APK_DISCOVERY", "state": "PASSED", "detail": "", "settled_ms": 2},
+  {"stage": "ZIP_INSPECTION", "state": "PASSED", "detail": "", "settled_ms": 2},
+  {"stage": "MANIFEST_DECODE", "state": "PASSED", "detail": "com.uberspot.a2048", "settled_ms": 2},
+  {"stage": "RESOURCE_TABLE_DECODE", "state": "PASSED", "detail": "resources.arsc parsed (8488 bytes)", "settled_ms": 42},
+  {"stage": "DEX_PARSE", "state": "PASSED", "detail": "1 DEX file(s)", "settled_ms": 39},
+  {"stage": "CLASS_LOADING", "state": "PASSED", "detail": "", "settled_ms": 66},
+  {"stage": "APP_INSTANTIATION", "state": "PASSED", "detail": "application bound (R341-APP law; 1400 instructions executed)", "settled_ms": 110},
+  {"stage": "APP_INITIALIZATION", "state": "PASSED", "detail": "application <init>/attach/onCreate executed", "settled_ms": 110},
+  {"stage": "ACTIVITY_RESOLUTION", "state": "PASSED", "detail": "com.uberspot.a2048.MainActivity", "settled_ms": 66},
+  {"stage": "ACTIVITY_CONSTRUCTION", "state": "PASSED", "detail": "activity <init> + attachBaseContext (performLaunchActivity law)", "settled_ms": 110},
+  {"stage": "ACTIVITY_LIFECYCLE", "state": "PASSED", "detail": "onCreate/onStart/onResume executed as DEX bytecode (entry-time provenance)", "settled_ms": 110},
+  {"stage": "VIEW_CONSTRUCTION", "state": "PASSED", "detail": "content view tree built from DEX execution", "settled_ms": 110},
+  {"stage": "VIEW_MEASUREMENT", "state": "PASSED", "detail": "census: measure pass ran", "settled_ms": 190},
+  {"stage": "VIEW_LAYOUT", "state": "PASSED", "detail": "census: layout pass ran", "settled_ms": 190},
+  {"stage": "WINDOW_ATTACHMENT", "state": "PASSED", "detail": "census: authoritative window root resolved", "settled_ms": 190},
+  {"stage": "FIRST_RENDER", "state": "PASSED", "detail": "census: draw walk ran, app_draw_ops=0", "settled_ms": 190},
+  {"stage": "FIRST_VISIBLE_FRAME", "state": "PASSED", "detail": "frame analysis: REAL_APP_CONTENT", "settled_ms": 360},
+  {"stage": "INTERACTION", "state": "BLOCKED", "detail": "not requested (no --click-test/--tap/--frames/... flags)", "settled_ms": 360}
+ ],
+ "failure_frontier": { "state": "none (no stage failed)"}
+}

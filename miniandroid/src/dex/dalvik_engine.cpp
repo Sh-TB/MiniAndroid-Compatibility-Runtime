@@ -82692,6 +82692,17 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                                DalvikValue::make_int(iw));
                         heap_.set_object_field(dw, "__dr_height__",
                                                DalvikValue::make_int(ih));
+                        // ── F-NEW-872 (S38, #599) — RASTER-DRAWABLE
+                        // BITMAP-BINDING LAW (engine-file mirror of the
+                        // dalvik_bridge_domain_app_runtime.cpp site; see
+                        // the full law comment there). The decoded oid is
+                        // bound under the R-NEW-360 setImageDrawable probe
+                        // names so setImageDrawable(Resources.getDrawable(
+                        // raster)) reaches the image pipeline instead of
+                        // BLOCKING on "no probeable bitmap field" (CPU
+                        // Stats #599 toolbar navigation icon, view 728).
+                        heap_.set_object_field(dw, "bitmap", bv);
+                        heap_.set_object_field(dw, "mBitmap", bv);
                     }
                 }
             }
@@ -82785,6 +82796,20 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                 int32_t ih = (int32_t)(bh * bratio + 0.5f);
                                 heap_.set_object_field(
                                     dw, "__dr_bitmap__",
+                                    DalvikValue::make_object(
+                                        bmp_oid, "Landroid/graphics/Bitmap;"));
+                                // F-NEW-872 (S38): same probe-name binding
+                                // as the raster branch — the <bitmap> XML
+                                // wrapper IS a BitmapDrawable (this branch
+                                // already labels it so); bind the oid under
+                                // the R-NEW-360 setImageDrawable probe names
+                                // or the wrapper stays "no probeable bitmap".
+                                heap_.set_object_field(
+                                    dw, "bitmap",
+                                    DalvikValue::make_object(
+                                        bmp_oid, "Landroid/graphics/Bitmap;"));
+                                heap_.set_object_field(
+                                    dw, "mBitmap",
                                     DalvikValue::make_object(
                                         bmp_oid, "Landroid/graphics/Bitmap;"));
                                 heap_.set_object_field(
