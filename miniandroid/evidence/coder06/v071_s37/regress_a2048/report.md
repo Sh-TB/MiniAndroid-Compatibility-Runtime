@@ -12,7 +12,7 @@
 |----------|-------|
 | APK SHA-256 | `e7bf6cb62cda6830a7fe7e44f7dd1cfc9b2daa81e4d8a787521d37ffc32b9387` |
 | Runtime version | 0.0.7.1 |
-| Runtime commit | `48bd767b9e4139aa4ae96543768f64cb10b1faf5` |
+| Runtime commit | `b9f384c429685676d8037d7416bd13ceb4598c09` |
 | Command line | `/home/z/my-project/lane_int/miniandroid/build/miniandroid run --trace-live --dump-view-tree -o /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_a2048 --max-seconds 30 /home/z/my-project/research/a2048.apk` |
 | Evidence quality | process-level (see §D Verification Checklist) |
 
@@ -43,7 +43,7 @@
 
 | Item | Verdict | Basis |
 |------|---------|-------|
-| Process started | PROVEN | session `EXP-001-20261210-185145-9193` started (this report exists) |
+| Process started | PROVEN | session `EXP-001-20261210-190926-8250` started (this report exists) |
 | Reached expected screen | PROVEN | frame analysis: REAL_APP_CONTENT |
 | Interaction completed | NOT_PROVEN | no interaction stage requested/ran |
 | Expected visual produced | PROVEN | frame analysis: real app pixels painted |
@@ -56,8 +56,8 @@
 | Engine-stage trace records | 1214 |
 | App-level API calls | see `api_calls.json` (authoritative inventory) |
 | Frames Rendered | 2 |
-| Execution Time | 602ms |
-| Memory Peak | 98.80 MB |
+| Execution Time | 595ms |
+| Memory Peak | 99.06 MB |
 | Errors | 0 |
 | Warnings | 0 |
 
@@ -106,5 +106,5 @@
 
 ## Session Info
 
-- **Session ID:** `EXP-001-20261210-185145-9193`
-- **Generated:** 2026-12-10 18:51:46 UTC
+- **Session ID:** `EXP-001-20261210-190926-8250`
+- **Generated:** 2026-12-10 19:09:27 UTC

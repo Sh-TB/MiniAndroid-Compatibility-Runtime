@@ -1,7 +1,7 @@
 {
   "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
   "apk_package": "com.zoffcc.applications.cpuspy",
-  "duration_ms": 517,
+  "duration_ms": 536,
   "events_retained": 30,
   "events_total": 30,
   "first_divergence": null,
@@ -65,52 +65,52 @@
       "extra": {
         "boot_trace": true,
         "buffer_cap": 512,
-        "pid": 15654,
+        "pid": 17098,
         "trace_ui": false
       },
       "result": "PENDING",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 1,
       "sev": "PENDING",
       "state": "apk=/home/z/my-project/research/cpuspy_204.apk",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705002
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766426
     },
     {
       "component": "boot",
       "event": "APK_LOADED",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 2,
       "sev": "CONFIRMED",
       "state": "pkg=com.zoffcc.applications.cpuspy",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705002
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766426
     },
     {
       "component": "boot",
       "event": "MANIFEST_PARSED",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 3,
       "sev": "CONFIRMED",
       "state": "activity=com.bvalosek.cpuspy.ui.HomeActivity",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705002
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766426
     },
     {
       "component": "boot",
       "event": "DEX_PARSED",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 4,
       "sev": "CONFIRMED",
       "state": "classes=17 methods=136",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705002
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766427
     },
     {
       "component": "boot",
@@ -120,24 +120,24 @@
       },
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 5,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705023
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766447
     },
     {
       "component": "boot",
       "event": "CLASSES_LOADED",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 6,
       "sev": "CONFIRMED",
       "state": "classes=17",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705023
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766447
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -145,12 +145,12 @@
       "event": "ACTIVITY_RESOLVED",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 7,
       "sev": "CONFIRMED",
       "state": "com.bvalosek.cpuspy.ui.HomeActivity",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705023
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766448
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -158,12 +158,12 @@
       "event": "APPLICATION_CREATE",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "PENDING",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 8,
       "sev": "PENDING",
       "state": "dex interpreter",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705023
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766448
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -199,12 +199,12 @@
       },
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 9,
       "sev": "CONFIRMED",
       "state": "RESUMED",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705042
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766468
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -212,12 +212,12 @@
       "event": "RENDER_START",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "PENDING",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 10,
       "sev": "PENDING",
       "state": "measure/layout/draw pass",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705046
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766472
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -225,12 +225,12 @@
       "event": "VIEWTREE_CREATED",
       "package": "com.zoffcc.applications.cpuspy",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 11,
       "sev": "CONFIRMED",
       "state": "root_id=22",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705046
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766472
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -240,12 +240,12 @@
       "provenance": "stage_render_frame default walk",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 12,
       "sev": "RENDERER",
       "state": "CLASSIC_CANVAS",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705046
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766472
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -254,12 +254,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 13,
       "sev": "CONFIRMED",
       "state": "nonwhite=2051148 total=2073600 app_ops=13 diag_regions=0",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705091
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766531
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -268,12 +268,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 14,
       "sev": "CONFIRMED",
       "state": "visited=67",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705091
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766531
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -282,12 +282,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 15,
       "sev": "CONFIRMED",
       "state": "layout_src=inflater",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705091
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766531
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -296,12 +296,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 16,
       "sev": "CONFIRMED",
       "state": "app_ops=13",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705091
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766531
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -310,12 +310,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 17,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705102
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766542
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -328,12 +328,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 18,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705178
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766622
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -355,12 +355,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 19,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705209
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766653
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -409,12 +409,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "CENSUS",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 20,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705209
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766653
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -423,12 +423,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "PENDING",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 21,
       "sev": "PENDING",
       "state": "measure/layout/draw pass",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705285
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766729
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -437,12 +437,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 22,
       "sev": "CONFIRMED",
       "state": "root_id=22",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705285
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766729
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -451,12 +451,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 23,
       "sev": "CONFIRMED",
       "state": "nonwhite=2051148 total=2073600 app_ops=13 diag_regions=0",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705323
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766768
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -465,12 +465,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 24,
       "sev": "CONFIRMED",
       "state": "visited=67",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705324
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766768
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -479,12 +479,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 25,
       "sev": "CONFIRMED",
       "state": "layout_src=inflater",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705324
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766768
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -493,12 +493,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 26,
       "sev": "CONFIRMED",
       "state": "app_ops=13",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705324
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766768
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -507,12 +507,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 27,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705334
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766778
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -534,12 +534,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 28,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705440
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766884
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -588,12 +588,12 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "CENSUS",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 29,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705440
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766884
     },
     {
       "activity": "com.bvalosek.cpuspy.ui.HomeActivity",
@@ -605,20 +605,20 @@
       "package": "com.zoffcc.applications.cpuspy",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928705001-1",
+      "run_id": "1796929766426-1",
       "seq": 30,
       "sev": "CONFIRMED",
       "state": "Execution completed successfully [F-NEW-200 stub-census: 836 IMPLEMENTED, 11 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]",
-      "thread": "tid:139625354888896",
-      "ts_ms": 1796928705518
+      "thread": "tid:140498805003968",
+      "ts_ms": 1796929766962
     }
   ],
   "last_exception": null,
   "lifecycle": "RESUMED",
   "renderer_family": "CLASSIC_CANVAS",
-  "run_id": "1796928705001-1",
+  "run_id": "1796929766426-1",
   "schema": "miniandroid.boot_trace/1.0",
-  "session_id": "EXP-001-20261210-185145-0797",
+  "session_id": "EXP-001-20261210-190926-7129",
   "severity_census": {
     "CONFIRMED": 21,
     "INFO": 4,

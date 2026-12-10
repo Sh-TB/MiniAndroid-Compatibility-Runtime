@@ -7,7 +7,7 @@
 [TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
 [TRACE] 1 RUN_START state=apk=/home/z/my-project/research/cpuspy_204.apk result=PENDING
 [BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
-[BOOT-RSS] stage=load_apk rss_mb=11.4609
+[BOOT-RSS] stage=load_apk rss_mb=11.4648
 [EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$color; offset=0x42fd static_fields=1 with_defaults=0
 [EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$color; with_defaults=1/1
 [EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$drawable; offset=0x4303 static_fields=2 with_defaults=0
@@ -25,12 +25,12 @@
 [EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$style; offset=0x437c static_fields=1 with_defaults=0
 [EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$style; with_defaults=1/1
 [BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=0
-[BOOT-RSS] stage=parse_dex rss_mb=12.4375
+[BOOT-RSS] stage=parse_dex rss_mb=12.5
 [U007-RES] ResourceRuntime loaded: /home/z/my-project/research/cpuspy_204.apk named_ids=25 types=8
 [BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=21
-[BOOT-RSS] stage=initialize_runtime rss_mb=20.4883
+[BOOT-RSS] stage=initialize_runtime rss_mb=20.5508
 [BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=21
-[BOOT-RSS] stage=load_classes rss_mb=20.4883
+[BOOT-RSS] stage=load_classes rss_mb=20.5508
 [TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
 [DATA-ROOT] fresh-data-per-run: reset com.zoffcc.applications.cpuspy (removed 7 entries)
 [DATA-ROOT] fresh-data-per-run: reset com.zoffcc.applications.cpuspy (removed 7 entries)
@@ -56,7 +56,7 @@ FONT_SOURCE apk=/home/z/my-project/research/cpuspy_204.apk font_files=0 register
 [TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init> dex_report=YES
 [TRY-ENTRY] Ljava/util/ArrayList;.<init> dex_report=YES
 [TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
-[MEM] method_exit: Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init> insns=8 RSS=38.2539 MB
+[MEM] method_exit: Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init> insns=8 RSS=38.3086 MB
 [R341-APP] <init> OK
 [TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.attachBaseContext dex_report=YES
 [TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate dex_report=YES
@@ -110,8 +110,8 @@ LOG/e/CpuSpyApp: Problem reading kernel version file
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
 [EXP062-INIT] Lcom/bvalosek/cpuspy/ui/HomeActivity; static_fields=2 with_defaults=2
 [CLASS_INIT] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=<clinit> bytecode_size=1
-[MEM] method_exit: Lcom/bvalosek/cpuspy/ui/HomeActivity;.<clinit> insns=1 RSS=38.5117 MB
-[CLASS_INIT] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=<clinit> result=OK engine=0x7ffe1a6989a8 storage_size=44
+[MEM] method_exit: Lcom/bvalosek/cpuspy/ui/HomeActivity;.<clinit> insns=1 RSS=38.5664 MB
+[CLASS_INIT] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=<clinit> result=OK engine=0x7ffc028c9af8 storage_size=44
 [EXP062-INIT] Lcom/bvalosek/cpuspy/R$id; static_fields=15 with_defaults=15
 [SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=0 field=Lcom/bvalosek/cpuspy/R$id;.ui_states_view value=2130903052
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
@@ -272,9 +272,9 @@ LOG/e/CpuSpyApp: Problem reading kernel version file
 [REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
 [EXP071-READLINE] EOF asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
 [REC-MISS] Landroid/os/SystemClock;.elapsedRealtime caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
-[M3-CLOCK] SystemClock.elapsedRealtime -> 0ms virtual hs=0x7ffe1a697c10
+[M3-CLOCK] SystemClock.elapsedRealtime -> 0ms virtual hs=0x7ffc028c8d60
 [REC-MISS] Landroid/os/SystemClock;.uptimeMillis caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
-[M3-CLOCK] SystemClock.uptimeMillis -> 0ms virtual hs=0x7ffe1a697c10
+[M3-CLOCK] SystemClock.uptimeMillis -> 0ms virtual hs=0x7ffc028c8d60
 [M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=0
 [M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=0
 [REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
@@ -842,7 +842,7 @@ LOG/d/CpuSpy: finished data update
 [S18M-TEXT] setText view=o33 len=0 ""
 [F104-ATASK] Lcom/bvalosek/cpuspy/ui/HomeActivity$RefreshStateDataTask; execute → doInBackground + onPostExecute dispatched
 [G07-LIFECYCLE] Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume() dispatched via DEX engine (ok=1, instructions=21)
-[EXP088-PHASE-B] ViewShadow found: 0x563b83c790e0 clickables: 0
+[EXP088-PHASE-B] ViewShadow found: 0x55ff15c850e0 clickables: 0
 [EXP088-PHASE-B] No views with click listeners found
 [UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
 [UC009-ATTACH-DIAG] dex_report=SET classes_indexed=17 nodes=70 depth=0
@@ -850,8 +850,8 @@ LOG/d/CpuSpy: finished data update
 [UC009-ATTACH] attach dispatch complete ok=false
 [F100-STATE] pump entry: pending_cb=0 queue_size=0
 [F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
-[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=41
-[BOOT-RSS] stage=execute_application rss_mb=39.5195
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=43
+[BOOT-RSS] stage=execute_application rss_mb=39.5742
 [F384-ROOTINSETS] root=o22 cls=Landroid/widget/LinearLayout; insets=o240 dispatched=false
 [TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
 [CONT48-F1] eager R$ harvest: 8 classes, 25 resids
@@ -931,14 +931,14 @@ FONT_RESOLUTION source=SYSTEM bold=1 (app did not request an app face)
 [EXP092-COPY] fb has 2051148 non-white pixels out of 2073600 total
 [EXP092-COPY] framebuffer_ updated, checking...
 [EXP092-COPY] framebuffer_ has 2051148 non-white pixels
-[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=99
-[BOOT-RSS] stage=render_frame rss_mb=58.6289
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=115
+[BOOT-RSS] stage=render_frame rss_mb=58.707
 [EXP061] View tree dumped: 68 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_cpuspy/view_tree.json
 [F100-STATE] pump entry: pending_cb=0 queue_size=0
 [F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
 [TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
-[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=282
-[BOOT-RSS] stage=capture_output rss_mb=66.6758
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=302
+[BOOT-RSS] stage=capture_output rss_mb=66.7539
 [TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
 [CONT48-F1] eager R$ harvest: 8 classes, 25 resids
 [ARSC-VALUES] drawable paths resolved via canonical resolver: 0/25
@@ -1026,7 +1026,7 @@ Message: Execution completed successfully [F-NEW-200 stub-census: 836 IMPLEMENTE
 --- Metrics ---
 API Calls: 0
 Frames Rendered: 2
-Execution Time: 516ms
+Execution Time: 535ms
 Errors: 0
 Warnings: 0
 

@@ -1,0 +1,19 @@
+PASS S1a enabled after begin 
+PASS S1b output file exists 
+PASS S1c LOAD_STAGE_FAIL row carries the full schema 
+PASS S1d kind is LOAD_STAGE_FAIL 
+PASS S1e stage carried in origin_tag 
+PASS S1f honest empty Java identity (no fabricated class) 
+PASS S1g non-DEX stage keeps dex_path empty (APK is not a DEX) 
+PASS S1h DEX stage names the entry 
+PASS S2a summary counts the kind 
+PASS S2b ring keeps 2000, drops 102, both counted {"summary":{"kinds":{"LOAD_STAGE_FAIL":2102},"events":2000,"dropped":102}}
+PASS S2c summary is the last line 
+PASS D1a exact name-table entry 
+PASS D1b primary named slot 
+PASS D1c unnamed primary answers the AOSP law name 
+PASS D1d unnamed secondary answers dex_slot_N (no fabricated entry name) 
+PASS D1e unmapped class falls back to the DexReport path 
+PASS F1a ResourceTrace rebind accepts a real path 
+PASS F1b GfxProvenance rebind accepts a real path 
+s18_tracker_release2_laws_test: 18 pass, 0 fail

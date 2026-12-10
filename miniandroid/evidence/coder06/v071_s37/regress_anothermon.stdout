@@ -7,7 +7,7 @@
 [TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
 [TRACE] 1 RUN_START state=apk=/home/z/my-project/research/anothermonitor.apk result=PENDING
 [BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=2
-[BOOT-RSS] stage=load_apk rss_mb=14.1289
+[BOOT-RSS] stage=load_apk rss_mb=14.0938
 [EXP062-SV] parse_static_values for Landroidx/activity/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
 [EXP062-SV-DONE] Landroidx/activity/R$attr; with_defaults=12/12
 [EXP062-SV] parse_static_values for Landroidx/activity/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
@@ -262,14 +262,14 @@
 [EXP062-SV-DONE] Lorg/anothermonitor/R$style; with_defaults=368/368
 [EXP062-SV] parse_static_values for Lorg/anothermonitor/R$styleable; offset=0x1a9847 static_fields=467 with_defaults=0
 [EXP062-SV-DONE] Lorg/anothermonitor/R$styleable; with_defaults=467/467
-[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=55
-[BOOT-RSS] stage=parse_dex rss_mb=27.8711
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=54
+[BOOT-RSS] stage=parse_dex rss_mb=27.8281
 [U007-RES] ResourceRuntime loaded: /home/z/my-project/research/anothermonitor.apk named_ids=1694 types=13
 [S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
-[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=82
-[BOOT-RSS] stage=initialize_runtime rss_mb=42.7383
-[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=87
-[BOOT-RSS] stage=load_classes rss_mb=42.7383
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=81
+[BOOT-RSS] stage=initialize_runtime rss_mb=43.5195
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=86
+[BOOT-RSS] stage=load_classes rss_mb=43.5195
 [TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
 [DATA-ROOT] fresh-data-per-run: reset org.anothermonitor (removed 8 entries)
 [DATA-ROOT] fresh-data-per-run: reset org.anothermonitor (removed 8 entries)
@@ -308,7 +308,7 @@ FONT_SOURCE apk=/home/z/my-project/research/anothermonitor.apk font_files=0 regi
 [TRY-ENTRY] Landroid/os/Handler;.<init> dex_report=YES
 [REC-MISS] Landroid/os/Handler;.<init> caller=Lorg/anothermonitor/ActivityMain;.<init>
 [TRY-ENTRY] Lorg/anothermonitor/ActivityMain$1;.<init> dex_report=YES
-[MEM] method_exit: Lorg/anothermonitor/ActivityMain$1;.<init> insns=3 RSS=65.5742 MB
+[MEM] method_exit: Lorg/anothermonitor/ActivityMain$1;.<init> insns=3 RSS=66.0117 MB
 [TRY-ENTRY] Lorg/anothermonitor/ActivityMain$2;.<init> dex_report=YES
 [TRY-ENTRY] Lorg/anothermonitor/ActivityMain$3;.<init> dex_report=YES
 [TRY-ENTRY] Lorg/anothermonitor/ActivityMain$4;.<init> dex_report=YES
@@ -363,7 +363,7 @@ FONT_SOURCE apk=/home/z/my-project/research/anothermonitor.apk font_files=0 regi
 [BRIDGE-TID] Ljava/lang/Thread;.currentThread static=1 shadow=YES
 [THREAD-ID] currentThread -> obj=31 (class=Ljava/lang/Thread;, drained-body identity))
 [EXP062-INIT] Lorg/anothermonitor/ServiceReader; static_fields=1 with_defaults=1
-[MEM] method_exit: Lorg/anothermonitor/ServiceReader;.access$000 insns=2 RSS=65.5742 MB
+[MEM] method_exit: Lorg/anothermonitor/ServiceReader;.access$000 insns=2 RSS=66.0117 MB
 [REC-MISS] Ljava/io/FileReader;.<init> caller=Lorg/anothermonitor/ServiceReader;.read
 [F104-FIS] stream=o52 path="runtime/data/proc/meminfo.1" present=1 caller=Lorg/anothermonitor/ServiceReader;.read
 [EXP071-WRAP] Ljava/io/BufferedReader;.<init> propagated asset=file:runtime/data/proc/meminfo.1 from 52 to 51
@@ -456,7 +456,7 @@ FONT_SOURCE apk=/home/z/my-project/research/anothermonitor.apk font_files=0 regi
 [EXP062-INIT] Landroidx/core/app/NotificationCompat$Builder; static_fields=1 with_defaults=1
 [REC-MISS] Landroid/app/Notification;.<init> caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
 [REC-MISS] Ljava/lang/System;.currentTimeMillis caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
-[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.<init> value=1796928704364
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.<init> value=1796929765768
 [S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
 [S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
 [F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
@@ -626,7 +626,7 @@ FONT_SOURCE apk=/home/z/my-project/research/anothermonitor.apk font_files=0 regi
 [SGET] class=Landroidx/core/app/NotificationCompat; method=getExtras pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [REC-MISS] Landroid/app/Notification;.<init> caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
 [REC-MISS] Ljava/lang/System;.currentTimeMillis caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
-[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.<init> value=1796928704368
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.<init> value=1796929765772
 [S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
 [S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
 [F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
@@ -1185,9 +1185,9 @@ FONT_SOURCE apk=/home/z/my-project/research/anothermonitor.apk font_files=0 regi
 [EXP093-PERM] checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") → DENIED
 [EXP062-INIT] Landroidx/core/content/ContextCompat; static_fields=3 with_defaults=1
 [CLASS_INIT] class=Landroidx/core/content/ContextCompat; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Landroidx/core/content/ContextCompat; method=<clinit> result=OK engine=0x7fff58c68408 storage_size=130
+[CLASS_INIT] class=Landroidx/core/content/ContextCompat; method=<clinit> result=OK engine=0x7ffc92626628 storage_size=130
 [F817-LIVE-PROBE] class=Landroidx/core/app/ActivityCompat; field=sDelegate
-[SGET-MISS] key=Landroidx/core/app/ActivityCompat;.sDelegate storage_size=130 same_class_keys=0 engine=0x7fff58c68408
+[SGET-MISS] key=Landroidx/core/app/ActivityCompat;.sDelegate storage_size=130 same_class_keys=0 engine=0x7ffc92626628
 [SGET] class=Landroidx/core/app/ActivityCompat; method=requestPermissions pc=0 field=Landroidx/core/app/ActivityCompat;.sDelegate obj_id=0
 [SGET] class=Landroidx/core/app/ActivityCompat; method=requestPermissions pc=11 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [REC-MISS] Landroid/app/Activity;.requestPermissions caller=Landroidx/core/app/ActivityCompat;.requestPermissions
@@ -1287,7 +1287,7 @@ FONT_SOURCE apk=/home/z/my-project/research/anothermonitor.apk font_files=0 regi
 [QUEUE] Runnable id=21 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=8)
 [SGET] class=Lorg/anothermonitor/ActivityMain$3; method=onServiceConnected pc=305 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [F-W3-SVC] flushed 1 deferred service connection(s) at the looper drain
-[EXP088-PHASE-B] ViewShadow found: 0x558f97c950e0 clickables: 18
+[EXP088-PHASE-B] ViewShadow found: 0x55c5d75510e0 clickables: 18
 [EXP088-PHASE-B] clickable view_id=243 class=Landroid/widget/LinearLayout; listener_id=251
 [EXP088-PHASE-B] clickable view_id=240 class=Landroid/widget/LinearLayout; listener_id=250
 [EXP088-PHASE-B] clickable view_id=237 class=Landroid/widget/LinearLayout; listener_id=249
@@ -1643,8 +1643,8 @@ FONT_SOURCE apk=/home/z/my-project/research/anothermonitor.apk font_files=0 regi
 [UC009-ATTACH] attach dispatch complete ok=false
 [F100-STATE] pump entry: pending_cb=0 queue_size=1
 [F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=1 DEFERRED-UI-PENDING (earliest ready_at=500ms — launch frame is provisional; cross-check with --frames time-driven capture)
-[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=175
-[BOOT-RSS] stage=execute_application rss_mb=66.418
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=174
+[BOOT-RSS] stage=execute_application rss_mb=66.8789
 [F384-ROOTINSETS] root=o138 cls=Landroid/widget/FrameLayout; insets=o339 dispatched=false
 [TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
 [CONT48-F1] eager R$ harvest: 127 classes, 1694 resids
@@ -1745,14 +1745,14 @@ FONT_RESOLUTION source=SYSTEM bold=0 (app did not request an app face)
 [EXP092-COPY] fb has 2066599 non-white pixels out of 2073600 total
 [EXP092-COPY] framebuffer_ updated, checking...
 [EXP092-COPY] framebuffer_ has 2066599 non-white pixels
-[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=252
-[BOOT-RSS] stage=render_frame rss_mb=87.0508
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=257
+[BOOT-RSS] stage=render_frame rss_mb=87.5547
 [EXP061] View tree dumped: 81 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_anothermon/view_tree.json
 [F100-STATE] pump entry: pending_cb=0 queue_size=1
 [F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=1 DEFERRED-UI-PENDING (earliest ready_at=500ms — launch frame is provisional; cross-check with --frames time-driven capture)
 [TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
-[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=413
-[BOOT-RSS] stage=capture_output rss_mb=93.6172
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=419
+[BOOT-RSS] stage=capture_output rss_mb=94.1797
 [FRAGMENT-LIFECYCLE] method=onPause declared_in=Lorg/anothermonitor/ActivityMain; runtime_class=Lorg/anothermonitor/ActivityMain;
 [FRAGMENT-LIFECYCLE] method=onPause declared_in=Landroid/app/Activity; runtime_class=Lorg/anothermonitor/ActivityMain;
 [F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onPause method_id=110 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/anothermonitor/ActivityMain;.onPause
@@ -1900,7 +1900,7 @@ Message: Execution completed successfully [F-016 exception-honesty: 3 uncaught i
 --- Metrics ---
 API Calls: 0
 Frames Rendered: 3
-Execution Time: 708ms
+Execution Time: 725ms
 Errors: 0
 Warnings: 1
 

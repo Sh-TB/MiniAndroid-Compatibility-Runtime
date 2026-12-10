@@ -11852,6 +11852,15 @@ bool ExecutionEngine::stage_generate_reports( ExecutionResult& result, const Exe
     // rendered as the report's stages table + the frontier rows).
     trace_engine_.set_execution_stages(
         diagnostics::ExecutionLifecycle::instance().render_json());
+
+    // S20 tracker (CODER-06 S34-S37 recovery, #770 lesson): the resource
+    // pipeline summary — discovered/parsed/decoded/constructed/draw-called/
+    // pixels-made/frame-visible stated SEPARATELY; DECODED never implies
+    // RENDERED. Fed from the provenance instrument's own records (zero
+    // fabrication: absent instrument -> absent section).
+    if (diagnostics::GfxProvenance::instance().has_records())
+        trace_engine_.set_resource_provenance(
+            diagnostics::GfxProvenance::instance().summary_json());
     
     // Write all report files
     bool written = trace_engine_.write_reports(

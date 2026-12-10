@@ -78,6 +78,11 @@ public:
 
     bool enabled() const { return enabled_; }
 
+    // S20 tracker integration: records survive finalize() (the one-shot
+    // flag only guards the JSON write) — the report generator may ask for
+    // the summary AFTER the capture stage finalized the instrument.
+    bool has_records() const { return !events_.empty(); }
+
     // One record per image draw ATTEMPT anywhere in the pipeline.
     // origin: "imageview-direct" | "imageview-resid" | "background-bitmap" |
     //         "canvas-drawBitmap" | "bitmapfactory-decode"
@@ -192,6 +197,62 @@ public:
         j["top_colors_rgb"] = std::move(tc);
         frames_.push_back(std::move(j));
         cap_bounded(frames_, kMaxFrames, frame_drops_);
+    }
+
+    // ── S20 tracker integration (CODER-06 S34-S37 recovery, #770 lesson):
+    // the RESOURCE PIPELINE SUMMARY for the report generator. The S36
+    // lesson: "DECODED=True" was never proof of rendering — a resource can
+    // be discovered, parsed and decoded yet never constructed into a
+    // drawable, never drawn, drawn without producing pixels, or produce
+    // pixels that never reach the final frame. These stages must NOT
+    // collapse. This summary buckets every recorded image by its FIRST
+    // DIVERGENCE bit (the §34 derivation) so the report can state, per
+    // stage, how far each resource actually got. The canonical tracker
+    // language maps onto the chain bits:
+    //   discovered     = ASSET_FOUND
+    //   parsed         = RESOURCE_RESOLVED / RESOURCE_SELECTED
+    //   decoded        = DECODED
+    //   constructed    = BITMAP_CREATED / DRAWABLE_CREATED
+    //   draw-called    = DRAW_CALLED
+    //   pixels-made    = CANVAS_MUTATED / SURFACE_WRITTEN
+    //   frame-visible  = COMPOSITED / SCREENSHOT_CAPTURED
+    // A successful decode NEVER implies successful rendering here.
+    nlohmann::json summary_json() const {
+        nlohmann::json out;
+        out["law"] =
+            "DECODED is not RENDERED: the resource pipeline stages are "
+            "stated separately (discovered / parsed / decoded / "
+            "constructed / draw-called / pixels-made / frame-visible); a "
+            "successful decode never implies a rendered pixel";
+        out["total_images"] = events_.size();
+        nlohmann::json stage_counts = nlohmann::json::object();
+        nlohmann::json diverged_at = nlohmann::json::object();
+        size_t fully_rendered = 0;
+        const auto& order = chain_order();
+        for (const auto& ev : events_) {
+            if (!ev.is_object()) continue;
+            bool diverged = false;
+            for (const auto& bit : order) {
+                auto it = ev.find(bit);
+                if (it == ev.end() || !it->is_boolean()) continue;
+                if (it->get<bool>()) {
+                    stage_counts[bit] = stage_counts.value(bit, 0) + 1;
+                    continue;
+                }
+                diverged_at[bit] = diverged_at.value(bit, 0) + 1;
+                diverged = true;
+                break;
+            }
+            if (!diverged) ++fully_rendered;
+        }
+        out["stage_passed_counts"] = stage_counts;
+        out["first_divergence_counts"] = diverged_at;
+        out["fully_rendered"] = fully_rendered;
+        out["note"] =
+            "fully_rendered counts images whose whole applicable chain "
+            "passed (no divergence bit); every other image is counted at "
+            "its first divergence — never further";
+        return out;
     }
 
     // ── S83-GFX-BASE §34: FIRST_DIVERGENCE auto-derivation ───────────────

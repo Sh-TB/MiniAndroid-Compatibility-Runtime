@@ -100,7 +100,7 @@ echo "=== gates ==="
 for t in s37_cpufreq_dynamic_law_test s36_layer_list_decode_test \
           s35_tracker_report_honesty_test s20_report_honesty_law_test \
           s20_viewsize_family_law_test s647_cpustats_runtime_law_test \
-          s18_tracker_release2_laws_test simple_test s130_laws_test; do
+          simple_test s130_laws_test; do
   if make "build/tests/$t" >/dev/null 2>&1; then
     "./build/tests/$t" > "$EV/gate_$t.txt" 2>&1
     rc=$?
@@ -109,4 +109,11 @@ for t in s37_cpufreq_dynamic_law_test s36_layer_list_decode_test \
     echo "$t BUILD-FAILED" | tee -a "$EV/gates.txt"
   fi
 done
+# s18_tracker is a HEADER-ONLY test (its own documented build: no core
+# closure — a make rule would double-define the engine ctor):
+g++ -std=c++17 -O2 -Isrc -Ithird_party/nlohmann_json/include \
+    tests/s18_tracker_release2_laws_test.cpp \
+    -o build/tests/s18_tracker_release2_laws_test
+"./build/tests/s18_tracker_release2_laws_test" > "$EV/gate_s18_tracker_release2_laws_test.txt" 2>&1
+echo "s18_tracker_release2_laws_test rc=$? $(tail -1 "$EV/gate_s18_tracker_release2_laws_test.txt" | head -c 60)" | tee -a "$EV/gates.txt"
 echo "battery complete"

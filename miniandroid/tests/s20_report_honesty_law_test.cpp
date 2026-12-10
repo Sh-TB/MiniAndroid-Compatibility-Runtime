@@ -148,6 +148,45 @@ int main() {
               n_file_row == 1, "(" + std::to_string(n_file_row) + " File rows)");
     }
 
+    // ── H7: resource provenance distinction (CODER-06 S34-S37 recovery,
+    //      #770 lesson) — DECODED never implies RENDERED ──────────────────
+    {
+        // Face 1: three images — one fully rendered, one decoded but never
+        // drawn, one found but never decoded. The section must state the
+        // stages separately and count the non-rendered images at their
+        // first divergence — never at DECODED.
+        nlohmann::json prov;
+        prov["law"] = "DECODED is not RENDERED";
+        prov["total_images"] = 3;
+        prov["stage_passed_counts"] = {
+            {"ASSET_FOUND", 3}, {"RESOURCE_RESOLVED", 3}, {"DECODED", 2},
+            {"BITMAP_CREATED", 2}, {"DRAW_CALLED", 1}, {"CANVAS_MUTATED", 1},
+            {"COMPOSITED", 1}};
+        prov["first_divergence_counts"] = {{"DECODED", 1}, {"DRAW_CALLED", 1}};
+        prov["fully_rendered"] = 1;
+        te.set_resource_provenance(prov);
+        const std::string r = te.generate_markdown_report("a.b.c", "SUCCESS", "/x.apk");
+        check("H7a provenance section present",
+              contains(r, "## Resource Provenance"));
+        check("H7b the law is stated",
+              contains(r, "DECODED is not RENDERED"));
+        check("H7c stages stated separately",
+              contains(r, "| DECODED | 2 |") && contains(r, "| DRAW_CALLED | 1 |"));
+        check("H7d divergences counted at their stage",
+              contains(r, "`DECODED`: 1 image(s)") &&
+              contains(r, "`DRAW_CALLED`: 1 image(s)"));
+        check("H7e fully rendered is a fraction, never the decode count",
+              contains(r, "**Fully rendered (whole applicable chain passed):** 1 / 3 images"));
+        // Face 2: an absent instrument degrades to absence — no fabricated
+        // provenance section.
+        TraceEngine te3;
+        te3.start_session("s20-law3");
+        const std::string none =
+            te3.generate_markdown_report("a.b.c", "SUCCESS", "/x.apk");
+        check("H7f absent instrument -> absent section",
+              !contains(none, "## Resource Provenance"));
+    }
+
     std::printf("\n%d passed, %d failed\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;
 }

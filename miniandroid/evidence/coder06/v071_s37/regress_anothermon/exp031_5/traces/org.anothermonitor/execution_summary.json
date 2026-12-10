@@ -17,7 +17,7 @@
   },
   "halt_reason": "unwind Ljava/lang/NullPointerException;",
   "metrics": {
-    "execution_time_ms": 34.714227,
+    "execution_time_ms": 35.511454,
     "main_class": "Lorg/anothermonitor/ActivityMain;",
     "main_method": "onCreate",
     "total_api_calls": 212,
@@ -30,7 +30,7 @@
     "PC never advanced - possible infinite loop or stall",
     "Registers never changed - instructions may be NOPs"
   ],
-  "timestamp": "2026-12-10T18:51:44Z",
+  "timestamp": "2026-12-10T19:09:25Z",
   "title": "Real Dalvik Bytecode Execution Proof",
   "trace_files_generated": [
     "opcode_trace.json",

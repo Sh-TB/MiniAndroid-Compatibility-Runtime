@@ -218,6 +218,17 @@ public:
     void set_execution_stages(const std::string& stages_json_str) {
         stages_json_str_ = stages_json_str;
     }
+
+    // S20 tracker (CODER-06 S34-S37 recovery, #770 lesson): the resource
+    // pipeline summary (GfxProvenance::summary_json) — the report renders
+    // it as the Resource Provenance section. LAW: the stages discovered /
+    // parsed / decoded / constructed / draw-called / pixels-made /
+    // frame-visible are stated SEPARATELY; a successful decode never
+    // implies a rendered pixel (the S36 lesson: DECODED=True coexisted
+    // with an empty frequency card for weeks of evidence).
+    void set_resource_provenance(const nlohmann::json& provenance) {
+        resource_provenance_ = provenance;
+    }
     
     /**
      * Increment frame counter
@@ -384,6 +395,7 @@ private:
     // S20: report honesty inputs (set by the engine at report time)
     nlohmann::json repro_;                 // reproducibility identity
     std::string stages_json_str_;          // the S20 lifecycle JSON (text)
+    nlohmann::json resource_provenance_;   // the resource pipeline summary
     
     bool session_active_ = false;
 

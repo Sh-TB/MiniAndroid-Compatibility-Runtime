@@ -21,5 +21,11 @@ PASS H5c conflated row GONE
 PASS H5d summary labeled 
 PASS H6a exactly one section per file (2 sections for 2 distinct files)
 PASS H6b duplicate file has ONE File row (1 File rows)
+PASS H7a provenance section present 
+PASS H7b the law is stated 
+PASS H7c stages stated separately 
+PASS H7d divergences counted at their stage 
+PASS H7e fully rendered is a fraction, never the decode count 
+PASS H7f absent instrument -> absent section 
 
-23 passed, 0 failed
+29 passed, 0 failed

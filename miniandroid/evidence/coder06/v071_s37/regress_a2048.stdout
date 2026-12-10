@@ -7,7 +7,7 @@
 [TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
 [TRACE] 1 RUN_START state=apk=/home/z/my-project/research/a2048.apk result=PENDING
 [BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=1
-[BOOT-RSS] stage=load_apk rss_mb=13.0586
+[BOOT-RSS] stage=load_apk rss_mb=12.9258
 [EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$dimen; offset=0x172643 static_fields=2 with_defaults=0
 [EXP062-SV-DONE] Lcom/uberspot/a2048/R$dimen; with_defaults=2/2
 [EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$drawable; offset=0x17264e static_fields=1 with_defaults=0
@@ -28,14 +28,14 @@
 [EXP062-SV-DONE] Lde/cketti/library/changelog/R$string; with_defaults=16/16
 [EXP062-SV] parse_static_values for Lde/cketti/library/changelog/R$xml; offset=0x1726d6 static_fields=2 with_defaults=0
 [EXP062-SV-DONE] Lde/cketti/library/changelog/R$xml; with_defaults=2/2
-[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=36
-[BOOT-RSS] stage=parse_dex rss_mb=22.1289
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=37
+[BOOT-RSS] stage=parse_dex rss_mb=22.0508
 [U007-RES] ResourceRuntime loaded: /home/z/my-project/research/a2048.apk named_ids=30 types=8
 [S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
-[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=58
-[BOOT-RSS] stage=initialize_runtime rss_mb=32.6719
-[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=62
-[BOOT-RSS] stage=load_classes rss_mb=32.6719
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=59
+[BOOT-RSS] stage=initialize_runtime rss_mb=32.6523
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=63
+[BOOT-RSS] stage=load_classes rss_mb=32.6523
 [TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
 [DATA-ROOT] fresh-data-per-run: reset com.uberspot.a2048 (removed 8 entries)
 [DATA-ROOT] fresh-data-per-run: reset com.uberspot.a2048 (removed 8 entries)
@@ -63,7 +63,7 @@ FONT_SOURCE apk=/home/z/my-project/research/a2048.apk font_files=0 registered=0 
 [S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
 [F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=15)
-[MEM] method_exit: Lcom/uberspot/a2048/MainActivity;.<init> insns=2 RSS=37.1992 MB
+[MEM] method_exit: Lcom/uberspot/a2048/MainActivity;.<init> insns=2 RSS=37.125 MB
 [TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.attachBaseContext dex_report=YES
 [U0113-ACTIVITY] activity heap object #15 (Lcom/uberspot/a2048/MainActivity;) recorded for handler dispatch
 [C94-SINGLETON] LAUNCH-STORE key='Lcom/uberspot/a2048/MainActivity;' id=15
@@ -102,7 +102,7 @@ FONT_SOURCE apk=/home/z/my-project/research/a2048.apk font_files=0 registered=0 
 [EXP062-INIT] Lcom/uberspot/a2048/MainActivity; static_fields=5 with_defaults=5
 [CLASS_INIT] class=Lcom/uberspot/a2048/MainActivity; method=<clinit> bytecode_size=4
 [TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.<clinit> dex_report=YES
-[CLASS_INIT] class=Lcom/uberspot/a2048/MainActivity; method=<clinit> result=OK engine=0x7fff6017ee98 storage_size=42
+[CLASS_INIT] class=Lcom/uberspot/a2048/MainActivity; method=<clinit> result=OK engine=0x7ffef42501f8 storage_size=42
 [TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.isFullScreen dex_report=YES
 [TRY-ENTRY] Landroid/preference/PreferenceManager;.getDefaultSharedPreferences dex_report=YES
 [REC-MISS] Landroid/preference/PreferenceManager;.getDefaultSharedPreferences caller=Lcom/uberspot/a2048/MainActivity;.isFullScreen
@@ -631,7 +631,7 @@ FONT_SOURCE apk=/home/z/my-project/research/a2048.apk font_files=0 registered=0 
 [REC-MISS] Landroid/webkit/WebSettings;.setDomStorageEnabled caller=Lcom/uberspot/a2048/MainActivity;.onCreate
 [REC-MISS] Landroid/webkit/WebSettings;.setDatabaseEnabled caller=Lcom/uberspot/a2048/MainActivity;.onCreate
 [F817-LIVE-PROBE] class=Landroid/webkit/WebSettings$RenderPriority; field=HIGH
-[SGET-MISS] key=Landroid/webkit/WebSettings$RenderPriority;.HIGH storage_size=64 same_class_keys=0 engine=0x7fff6017ee98
+[SGET-MISS] key=Landroid/webkit/WebSettings$RenderPriority;.HIGH storage_size=64 same_class_keys=0 engine=0x7ffef42501f8
 [SGET] class=Lcom/uberspot/a2048/MainActivity; method=onCreate pc=115 field=Landroid/webkit/WebSettings$RenderPriority;.HIGH obj_id=0
 [REC-MISS] Landroid/webkit/WebSettings;.setRenderPriority caller=Lcom/uberspot/a2048/MainActivity;.onCreate
 [REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/uberspot/a2048/MainActivity;.onCreate
@@ -699,7 +699,7 @@ FONT_SOURCE apk=/home/z/my-project/research/a2048.apk font_files=0 registered=0 
 [G07-LIFECYCLE] Lcom/uberspot/a2048/MainActivity;.onStart() dispatched via DEX engine (ok=0, instructions=0)
 [FRAGMENT-LIFECYCLE] method=onResume declared_in=Lcom/uberspot/a2048/MainActivity; runtime_class=Lcom/uberspot/a2048/MainActivity;
 [G07-LIFECYCLE] Lcom/uberspot/a2048/MainActivity;.onResume() dispatched via DEX engine (ok=0, instructions=0)
-[EXP088-PHASE-B] ViewShadow found: 0x556f133a90c0 clickables: 1
+[EXP088-PHASE-B] ViewShadow found: 0x55d5a91ee0c0 clickables: 1
 [EXP088-PHASE-B] clickable view_id=700003 class=Landroid/widget/Button; listener_id=65
 [EXP088-PHASE-B] dispatching click on view_id=700003
 [UI-EVENT] event=DIALOG_CLICK dialog_obj=66 which=-1 listener=65
@@ -727,8 +727,8 @@ FONT_SOURCE apk=/home/z/my-project/research/a2048.apk font_files=0 registered=0 
 [UC009-ATTACH] attach dispatch complete ok=false
 [F100-STATE] pump entry: pending_cb=0 queue_size=0
 [F100-STATE] quiescence at tick=2 pending_cb=0 queue_size=0
-[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=113
-[BOOT-RSS] stage=execute_application rss_mb=56.207
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=112
+[BOOT-RSS] stage=execute_application rss_mb=56.3672
 [REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lcom/uberspot/a2048/MainActivity;.onCreate
 [REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lcom/uberspot/a2048/MainActivity;.onCreate
 [REC-MISS] Landroid/webkit/WebView;.dispatchApplyWindowInsets caller=Lcom/uberspot/a2048/MainActivity;.onCreate
@@ -753,14 +753,14 @@ FONT_RESOLUTION source=SYSTEM bold=1 (app did not request an app face)
 [EXP092-COPY] framebuffer_ has 268608 non-white pixels
 [TRACE] 13 RENDER_OK state=nonwhite=268608 total=2073600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
 [TRACE] 16 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
-[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=190
-[BOOT-RSS] stage=render_frame rss_mb=83.1484
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=185
+[BOOT-RSS] stage=render_frame rss_mb=83.4102
 [EXP061] View tree dumped: 2 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_a2048/view_tree.json
 [F100-STATE] pump entry: pending_cb=0 queue_size=0
 [F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
 [TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
-[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=359
-[BOOT-RSS] stage=capture_output rss_mb=90.9961
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=365
+[BOOT-RSS] stage=capture_output rss_mb=91.2578
 [TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
 [CONT48-F1] eager R$ harvest: 11 classes, 30 resids
 [ARSC-VALUES] drawable paths resolved via canonical resolver: 0/30
@@ -787,7 +787,7 @@ Message: Execution completed successfully [F-NEW-200 stub-census: 420 IMPLEMENTE
 --- Metrics ---
 API Calls: 0
 Frames Rendered: 2
-Execution Time: 602ms
+Execution Time: 595ms
 Errors: 0
 Warnings: 0
 

@@ -8,15 +8,15 @@
 [TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
 [TRACE] 1 RUN_START state=apk=/home/z/my-project/research/cpustats_26.apk result=PENDING
 [BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=4
-[BOOT-RSS] stage=load_apk rss_mb=14.9766
+[BOOT-RSS] stage=load_apk rss_mb=15.0039
 [BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=32
-[BOOT-RSS] stage=parse_dex rss_mb=22.4961
+[BOOT-RSS] stage=parse_dex rss_mb=22.4766
 [U007-RES] ResourceRuntime loaded: /home/z/my-project/research/cpustats_26.apk named_ids=3579 types=15
 [S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
 [BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=63
-[BOOT-RSS] stage=initialize_runtime rss_mb=40.5195
-[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=65
-[BOOT-RSS] stage=load_classes rss_mb=40.5195
+[BOOT-RSS] stage=initialize_runtime rss_mb=40.4414
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=66
+[BOOT-RSS] stage=load_classes rss_mb=40.4414
 [TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
 [DATA-ROOT] fresh-data-per-run: reset jp.takke.cpustats (removed 7 entries)
 [DATA-ROOT] fresh-data-per-run: reset jp.takke.cpustats (removed 7 entries)
@@ -40,7 +40,7 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [TRY-ENTRY] Landroid/content/ContentProvider;.<init> dex_report=YES
 [REC-MISS] Landroid/content/ContentProvider;.<init> caller=Landroidx/startup/InitializationProvider;.<init>
 [S186I-STUB] Landroid/content/ContentProvider;.<init> argc=1 caller=Landroidx/startup/InitializationProvider;.<init>
-[MEM] method_exit: Landroidx/startup/InitializationProvider;.<init> insns=2 RSS=44.9531 MB
+[MEM] method_exit: Landroidx/startup/InitializationProvider;.<init> insns=2 RSS=45.0547 MB
 [371-MD] ProviderInfo androidx.startup.InitializationProvider metaData entries=3
 [TRY-ENTRY] Landroidx/startup/InitializationProvider;.attachInfo dex_report=YES
 [TRY-ENTRY] Landroidx/startup/InitializationProvider;.onCreate dex_report=YES
@@ -55,10 +55,10 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Landroid/content/Context;.getApplicationContext caller=Landroidx/startup/InitializationProvider;.onCreate
 [CLASS_INIT] class=La0/a; method=<clinit> bytecode_size=8
 [TRY-ENTRY] La0/a;.<clinit> dex_report=YES
-[CLASS_INIT] class=La0/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=36
+[CLASS_INIT] class=La0/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=36
 [TRY-ENTRY] La0/a;.c dex_report=YES
 [F817-LIVE-PROBE] class=La0/a; field=d
-[SGET-MISS] key=La0/a;.d storage_size=36 same_class_keys=1 engine=0x7ffc36a37ad8 first=La0/a;.e
+[SGET-MISS] key=La0/a;.d storage_size=36 same_class_keys=1 engine=0x7ffe87be1df8 first=La0/a;.e
 [SGET] class=La0/a; method=c pc=0 field=La0/a;.d obj_id=0
 [SGET] class=La0/a; method=c pc=4 field=La0/a;.e obj_id=18
 [SGET] class=La0/a; method=c pc=7 field=La0/a;.d obj_id=0
@@ -113,7 +113,7 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
 [F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=32)
 [CLASS_INIT] class=Lq0/d; method=<clinit> bytecode_size=6
-[CLASS_INIT] class=Lq0/d; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=40
+[CLASS_INIT] class=Lq0/d; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=40
 [REC-MISS] Ljava/util/concurrent/atomic/AtomicReference;.<init> caller=Landroidx/lifecycle/u;.<init>
 [REC-MISS] Ljava/util/WeakHashMap;.<init> caller=Ln/f;.<init>
 [CLASS_INIT] class=Landroidx/lifecycle/m; method=<clinit> bytecode_size=66
@@ -122,7 +122,7 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Ljava/lang/Enum;.<init> caller=Landroidx/lifecycle/m;.<clinit>
 [REC-MISS] Ljava/lang/Enum;.<init> caller=Landroidx/lifecycle/m;.<clinit>
 [REC-MISS] Ljava/lang/Enum;.<init> caller=Landroidx/lifecycle/m;.<clinit>
-[CLASS_INIT] class=Landroidx/lifecycle/m; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=46
+[CLASS_INIT] class=Landroidx/lifecycle/m; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=46
 [SGET] class=Landroidx/lifecycle/u; method=<init> pc=25 field=Landroidx/lifecycle/m;.b obj_id=40
 [REC-MISS] Ljava/lang/ref/WeakReference;.<init> caller=Landroidx/lifecycle/u;.<init>
 [REC-MISS] Ljava/util/concurrent/CopyOnWriteArraySet;.<init> caller=La/a;.<init>
@@ -133,15 +133,15 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Ljava/lang/ref/WeakReference;.<init> caller=Landroidx/lifecycle/u;.<init>
 [REC-MISS] Ljava/util/WeakHashMap;.<init> caller=Ln/f;.<init>
 [CLASS_INIT] class=Lg0/a; method=<clinit> bytecode_size=6
-[CLASS_INIT] class=Lg0/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=47
+[CLASS_INIT] class=Lg0/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=47
 [SGET] class=Lg0/a; method=<init> pc=3 field=Lg0/a;.d obj_id=67
 [SGET] class=Landroidx/activity/p; method=<init> pc=12 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [W15-C16] dest=0 lit=33 rf_size=4
 [CLASS_INIT] class=Landroidx/activity/n; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Landroidx/activity/n; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=48
+[CLASS_INIT] class=Landroidx/activity/n; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=48
 [SGET] class=Landroidx/activity/p; method=<init> pc=26 field=Landroidx/activity/n;.a obj_id=69
 [REC-MISS] Landroid/os/SystemClock;.uptimeMillis caller=Landroidx/activity/i;.<init>
-[M3-CLOCK] SystemClock.uptimeMillis -> 0ms virtual hs=0x7ffc36a36d40
+[M3-CLOCK] SystemClock.uptimeMillis -> 0ms virtual hs=0x7ffe87be1060
 [M3-LONG-PUT] field=Landroidx/activity/i;.a caller=Landroidx/activity/i;.<init> value=10000
 [REC-MISS] Ljava/util/concurrent/atomic/AtomicInteger;.<init> caller=Landroidx/activity/j;.<init>
 [REC-MISS] Ljava/util/Random;.<init> caller=Landroidx/activity/result/g;.<init>
@@ -155,7 +155,7 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Ljava/util/concurrent/CopyOnWriteArrayList;.<init> caller=Landroidx/activity/j;.<init>
 [SGET] class=Landroidx/activity/j; method=<init> pc=127 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [F817-LIVE-PROBE] class=Lm/a; field=b
-[SGET-MISS] key=Lm/a;.b storage_size=48 same_class_keys=0 engine=0x7ffc36a37ad8
+[SGET-MISS] key=Lm/a;.b storage_size=48 same_class_keys=0 engine=0x7ffe87be1df8
 [SGET-MISS]   landed: Landroidx/lifecycle/m;.b
 [SGET] class=Lm/a; method=C pc=0 field=Lm/a;.b obj_id=0
 [C8-MONITOR] monitor-enter on class-token/no-heap monitor — not tracked (caller=Lm/a;.C)
@@ -176,7 +176,7 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [SGET] class=Landroidx/lifecycle/u; method=a pc=14 field=Landroidx/lifecycle/m;.a obj_id=39
 [SGET] class=Landroidx/lifecycle/u; method=a pc=19 field=Landroidx/lifecycle/m;.b obj_id=40
 [CLASS_INIT] class=Landroidx/lifecycle/v; method=<clinit> bytecode_size=15
-[CLASS_INIT] class=Landroidx/lifecycle/v; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=51
+[CLASS_INIT] class=Landroidx/lifecycle/v; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=51
 [SGET] class=Landroidx/lifecycle/u; method=a pc=26 field=Landroidx/lifecycle/v;.a obj_id=101
 [F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=57 caller=Ln/a;.a pc=2
 [F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=57 caller=Ln/a;.c pc=36
@@ -296,15 +296,15 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Ljava/lang/ref/Reference;.get caller=Landroidx/lifecycle/u;.h
 [CLASS_INIT] class=Landroidx/lifecycle/I; method=<clinit> bytecode_size=22
 [CLASS_INIT] class=Landroidx/lifecycle/M; method=<clinit> bytecode_size=15
-[CLASS_INIT] class=Landroidx/lifecycle/M; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=53
-[CLASS_INIT] class=Landroidx/lifecycle/I; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=56
+[CLASS_INIT] class=Landroidx/lifecycle/M; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=53
+[CLASS_INIT] class=Landroidx/lifecycle/I; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=56
 [SGET] class=Landroidx/lifecycle/I; method=b pc=11 field=Landroidx/lifecycle/m;.b obj_id=40
 [REC-MISS] Ljava/lang/Object;.getClass caller=Landroidx/lifecycle/I;.b
 [SGET] class=Ln/f; method=iterator pc=12 field=Ljava/lang/Boolean;.FALSE obj_id=123
 [REC-MISS] Ljava/util/WeakHashMap;.put caller=Ln/f;.iterator
 [F527-HMAP] Ljava/util/WeakHashMap;.put argc=3 recv_oid=63 caller=Ln/f;.iterator pc=14
 [CLASS_INIT] class=Lf0/f; method=<clinit> bytecode_size=17
-[CLASS_INIT] class=Lf0/f; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=59
+[CLASS_INIT] class=Lf0/f; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=59
 [SGET] class=Lf0/e; method=<init> pc=5 field=Lf0/f;.b obj_id=127
 [SGET] class=Lm/a; method=C pc=0 field=Lm/a;.b obj_id=94
 [SGET] class=Lm/a; method=C pc=4 field=Lm/a;.b obj_id=94
@@ -347,10 +347,10 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Ljava/util/concurrent/CopyOnWriteArrayList;.<init> caller=Landroidx/fragment/app/I;.<init>
 [CLASS_INIT] class=Landroidx/fragment/app/C; method=<clinit> bytecode_size=8
 [CLASS_INIT] class=Lo/d; method=<clinit> bytecode_size=10
-[CLASS_INIT] class=Lo/d; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=61
+[CLASS_INIT] class=Lo/d; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=61
 [SGET] class=Lo/k; method=<init> pc=3 field=Lo/d;.a obj_id=162
 [SGET] class=Lo/k; method=<init> pc=7 field=Lo/d;.b obj_id=163
-[CLASS_INIT] class=Landroidx/fragment/app/C; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=62
+[CLASS_INIT] class=Landroidx/fragment/app/C; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=62
 [W15-C16] dest=1 lit=15 rf_size=3
 [REC-MISS] Ljava/util/ArrayDeque;.<init> caller=Landroidx/fragment/app/I;.<init>
 [W15-C16] dest=1 lit=10 rf_size=3
@@ -459,16 +459,16 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Ljava/util/ArrayDeque;.<init> caller=Le/m;.<init>
 [W15-C16] dest=0 lit=-100 rf_size=2
 [CLASS_INIT] class=Lo/c; method=<clinit> bytecode_size=10
-[CLASS_INIT] class=Lo/c; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=85
+[CLASS_INIT] class=Lo/c; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=85
 [SGET] class=Lo/c; method=<init> pc=5 field=Lo/c;.e obj_id=214
 [SGET] class=Lo/c; method=<init> pc=9 field=Lo/c;.f obj_id=215
-[CLASS_INIT] class=Le/o; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=88
+[CLASS_INIT] class=Le/o; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=88
 [SGET] class=Le/i; method=r pc=4 field=Le/o;.a obj_id=209
 [CLASS_INIT] class=Le/A; method=<clinit> bytecode_size=29
 [SGET] class=Lo/k; method=<init> pc=3 field=Lo/d;.a obj_id=162
 [SGET] class=Lo/k; method=<init> pc=7 field=Lo/d;.b obj_id=163
 [SGET] class=Le/A; method=<clinit> pc=18 field=Landroid/os/Build;.FINGERPRINT obj_id=0
-[CLASS_INIT] class=Le/A; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=91
+[CLASS_INIT] class=Le/A; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=91
 [SGET] class=Le/A; method=<init> pc=65 field=Le/A;.h0 obj_id=219
 [REC-MISS] Landroid/app/Activity;.getClass caller=Le/A;.<init>
 [REC-MISS] Landroid/content/ContextWrapper;.getClass caller=Le/A;.<init>
@@ -480,10 +480,10 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [REC-MISS] Ljava/lang/Object;.hashCode caller=Lo/k;.e
 [CLASS_INIT] class=Ll/t; method=<clinit> bytecode_size=5
 [SGET] class=Ll/t; method=<clinit> pc=0 field=Landroid/graphics/PorterDuff$Mode;.SRC_IN obj_id=223
-[CLASS_INIT] class=Ll/t; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=93
+[CLASS_INIT] class=Ll/t; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=93
 [C8-MONITOR] monitor-enter on class-token/no-heap monitor — not tracked (caller=Ll/t;.c)
 [F817-LIVE-PROBE] class=Ll/t; field=c
-[SGET-MISS] key=Ll/t;.c storage_size=93 same_class_keys=1 engine=0x7ffc36a37ad8 first=Ll/t;.b
+[SGET-MISS] key=Ll/t;.c storage_size=93 same_class_keys=1 engine=0x7ffe87be1df8 first=Ll/t;.b
 [SGET-MISS]   landed: LB/g;.c
 [SGET-MISS]   landed: Le/o;.c
 [SGET-MISS]   landed: Landroidx/lifecycle/I;.c
@@ -493,10 +493,10 @@ FONT_SOURCE apk=/home/z/my-project/research/cpustats_26.apk font_files=0 registe
 [CLASS_INIT] class=Ll/O0; method=<clinit> bytecode_size=13
 [SGET] class=Ll/O0; method=<clinit> pc=0 field=Landroid/graphics/PorterDuff$Mode;.SRC_IN obj_id=223
 [REC-MISS] Ljava/util/LinkedHashMap;.<init> caller=Lo/f;.<init>
-[CLASS_INIT] class=Ll/O0; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=96
+[CLASS_INIT] class=Ll/O0; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=96
 [C8-MONITOR] monitor-enter on class-token/no-heap monitor — not tracked (caller=Ll/O0;.d)
 [F817-LIVE-PROBE] class=Ll/O0; field=i
-[SGET-MISS] key=Ll/O0;.i storage_size=96 same_class_keys=2 engine=0x7ffc36a37ad8 first=Ll/O0;.j
+[SGET-MISS] key=Ll/O0;.i storage_size=96 same_class_keys=2 engine=0x7ffe87be1df8 first=Ll/O0;.j
 [SGET-MISS]   landed: Le/o;.i
 [SGET-MISS]   landed: LB/g;.i
 [SGET-MISS]   landed: Landroid/graphics/BitmapFactory$Options;.inDensity
@@ -569,7 +569,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getTheme class=Landroid/app/Activity;
 [SGET] class=Lj/d; method=getResources pc=8 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [F817-LIVE-PROBE] class=Lj/d; field=f
-[SGET-MISS] key=Lj/d;.f storage_size=99 same_class_keys=0 engine=0x7ffc36a37ad8
+[SGET-MISS] key=Lj/d;.f storage_size=99 same_class_keys=0 engine=0x7ffe87be1df8
 [SGET-MISS]   landed: Le/o;.f
 [SGET-MISS]   landed: LB/g;.f
 [SGET-MISS]   landed: Lo/c;.f
@@ -601,7 +601,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [REC-MISS] Landroid/content/res/Resources$Theme;.applyStyle caller=Lj/d;.b
 [F364-APPLYSTYLE] resid=0x7f0f0122 force=1 caller=Lj/d;.b
 [CLASS_INIT] class=LA/b; method=<clinit> bytecode_size=194
-[CLASS_INIT] class=LA/b; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=105
+[CLASS_INIT] class=LA/b; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=105
 [SGET] class=LA/b; method=j pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [REC-MISS] Landroid/content/res/Resources$Theme;.rebase caller=LA/q;.a
 [S186I-STUB] Landroid/content/res/Resources$Theme;.rebase argc=1 caller=LA/q;.a
@@ -676,7 +676,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [REC-MISS] Ljava/util/LinkedHashMap;.<init> caller=Landroidx/lifecycle/N;.<init>
 [CLASS_INIT] class=LT/a; method=<clinit> bytecode_size=8
 [REC-MISS] Ljava/util/LinkedHashMap;.<init> caller=LT/b;.<init>
-[CLASS_INIT] class=LT/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=106
+[CLASS_INIT] class=LT/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=106
 [SGET] class=Landroidx/fragment/app/I; method=b pc=108 field=LT/a;.b obj_id=272
 [REC-MISS] Ljava/lang/Class;.getCanonicalName caller=Landroidx/fragment/app/I;.b
 [M3-REFLECT] Class.getCanonicalName -> androidx.fragment.app.K
@@ -692,8 +692,8 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [F527-HMAP] Ljava/util/LinkedHashMap;.put argc=3 recv_oid=275 caller=Landroidx/fragment/app/I;.b pc=166
 [F089-MAP] Ljava/util/LinkedHashMap;.put caller=Landroidx/fragment/app/I;.b pc=166 recv_oid=275 key=obj#119 val="androidx.lifecycle.ViewModelProvider.DefaultKey:androidx.fragment.app.K"
 [CLASS_INIT] class=Landroidx/fragment/app/K; method=<clinit> bytecode_size=1
-[MEM] method_exit: Landroidx/fragment/app/K;.<clinit> insns=1 RSS=59.4727 MB
-[CLASS_INIT] class=Landroidx/fragment/app/K; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=106
+[MEM] method_exit: Landroidx/fragment/app/K;.<clinit> insns=1 RSS=59.457 MB
+[CLASS_INIT] class=Landroidx/fragment/app/K; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=106
 [REC-MISS] Ljava/util/LinkedHashSet;.<init> caller=Landroidx/lifecycle/L;.<init>
 [REC-MISS] Ljava/util/Map;.put caller=Landroidx/fragment/app/I;.b
 [F527-HMAP] Ljava/util/LinkedHashMap;.put argc=3 recv_oid=271 caller=Landroidx/fragment/app/I;.b pc=182
@@ -799,11 +799,11 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [SGET] class=LE/g; method=a pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [REC-MISS] Landroid/os/LocaleList;.<init> caller=LE/f;.a
 [S186I-STUB] Landroid/os/LocaleList;.<init> argc=2 caller=LE/f;.a
-[CLASS_INIT] class=LE/g; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=107
+[CLASS_INIT] class=LE/g; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=107
 [CLASS_INIT] class=LE/e; method=<clinit> bytecode_size=30
 [REC-MISS] Ljava/util/Locale;.<init> caller=LE/e;.<clinit>
 [REC-MISS] Ljava/util/Locale;.<init> caller=LE/e;.<clinit>
-[CLASS_INIT] class=LE/e; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=108
+[CLASS_INIT] class=LE/e; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=108
 [REC-MISS] Ljava/util/Locale;.forLanguageTag caller=LE/e;.a
 [S186I-STUB] Ljava/util/Locale;.forLanguageTag argc=1 caller=LE/e;.a
 [SGET] class=LE/g; method=a pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
@@ -856,7 +856,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [CLASS_INIT] class=Ll/o0; method=<clinit> bytecode_size=22
 [REC-MISS] Landroid/graphics/Rect;.<init> caller=Ll/o0;.<clinit>
 [S186I-STUB] Landroid/graphics/Rect;.<init> argc=1 caller=Ll/o0;.<clinit>
-[CLASS_INIT] class=Ll/o0; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=111
+[CLASS_INIT] class=Ll/o0; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=111
 [REC-MISS] Landroid/graphics/drawable/VectorDrawable;.getClass caller=Ll/o0;.a
 [REC-MISS] Ljava/lang/Object;.getClass caller=Ll/o0;.a
 [REC-MISS] Ljava/lang/Class;.getName caller=Ll/o0;.a
@@ -898,7 +898,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getComponentName class=Ljp/takke/cpustats/PreviewActivity;
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getComponentName class=Landroid/app/Activity;
 [CLASS_INIT] class=Lx/e; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lx/e; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=112
+[CLASS_INIT] class=Lx/e; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=112
 [REC-MISS] Landroid/app/Activity;.getPackageManager caller=Lx/e;.c
 [REC-MISS] Landroid/content/ContextWrapper;.getPackageManager caller=Lx/e;.c
 [REC-MISS] Landroid/content/Context;.getPackageManager caller=Lx/e;.c
@@ -916,7 +916,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [REC-MISS] Ljava/lang/ref/WeakReference;.hashCode caller=Lo/c;.add
 [C8-MONITOR] monitor-enter on class-token/no-heap monitor — not tracked (caller=Lo/c;.a)
 [F817-LIVE-PROBE] class=Lo/c; field=g
-[SGET-MISS] key=Lo/c;.g storage_size=112 same_class_keys=2 engine=0x7ffc36a37ad8 first=Lo/c;.f
+[SGET-MISS] key=Lo/c;.g storage_size=112 same_class_keys=2 engine=0x7ffe87be1df8 first=Lo/c;.f
 [SGET-MISS]   landed: Le/o;.g
 [SGET-MISS]   landed: LB/g;.g
 [SGET] class=Lo/c; method=a pc=51 field=Lo/c;.g obj_id=0
@@ -935,7 +935,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [SGET] class=Lx/h; method=onCreate pc=3 field=Landroidx/lifecycle/G;.b value=0
 [SGET] class=Landroidx/lifecycle/I; method=c pc=5 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [CLASS_INIT] class=Landroidx/lifecycle/F; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Landroidx/lifecycle/F; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=115
+[CLASS_INIT] class=Landroidx/lifecycle/F; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=115
 [SGET] class=Landroidx/lifecycle/I; method=c pc=11 field=Landroidx/lifecycle/F;.Companion obj_id=351
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=registerActivityLifecycleCallbacks class=Ljp/takke/cpustats/PreviewActivity;
 [F058-REG] registerActivityLifecycleCallbacks obs=353 cls=Landroidx/lifecycle/F; total=1
@@ -950,24 +950,24 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [CLASS_INIT] class=LE/b; method=<clinit> bytecode_size=34
 [SGET] class=LE/b; method=<clinit> pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [CLASS_INIT] class=LE/a; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=LE/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=116
+[CLASS_INIT] class=LE/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=116
 [SGET] class=LE/b; method=<clinit> pc=2 field=LE/a;.a obj_id=358
 [S186I-STUB] Landroid/os/ext/SdkExtensions;.getExtensionVersion argc=1 caller=LE/a;.a
 [S186I-STUB] Landroid/os/ext/SdkExtensions;.getExtensionVersion argc=1 caller=LE/a;.a
 [S186I-STUB] Landroid/os/ext/SdkExtensions;.getExtensionVersion argc=1 caller=LE/a;.a
 [S186I-STUB] Landroid/os/ext/SdkExtensions;.getExtensionVersion argc=1 caller=LE/a;.a
-[CLASS_INIT] class=LE/b; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=116
+[CLASS_INIT] class=LE/b; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=116
 [F817-LIVE-PROBE] class=LE/b; field=a
 [SGET] class=Landroidx/activity/j; method=onCreate pc=42 field=LE/b;.a value=0
 [SGET] class=Landroidx/activity/j; method=onCreate pc=44 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getOnBackInvokedDispatcher class=Ljp/takke/cpustats/PreviewActivity;
 [SGET] class=Landroidx/activity/p; method=c pc=45 field=Landroidx/activity/n;.a obj_id=69
 [CLASS_INIT] class=Landroidx/lifecycle/l; method=<clinit> bytecode_size=97
-[CLASS_INIT] class=Landroidx/lifecycle/l; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=126
+[CLASS_INIT] class=Landroidx/lifecycle/l; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=126
 [SGET] class=Le/i; method=onCreate pc=5 field=Landroidx/lifecycle/l;.ON_CREATE obj_id=360
 [SGET] class=Lm/a; method=C pc=0 field=Lm/a;.b obj_id=94
 [CLASS_INIT] class=Landroidx/lifecycle/k; method=<clinit> bytecode_size=73
-[CLASS_INIT] class=Landroidx/lifecycle/k; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=127
+[CLASS_INIT] class=Landroidx/lifecycle/k; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=127
 [F527-HMAP] Ljava/util/WeakHashMap;.put argc=3 recv_oid=171 caller=Landroidx/lifecycle/u;.h pc=271
 [S27-W5-ITER-MINT] it=o375 src=o374 live_n=0
 [S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
@@ -1005,7 +1005,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [TAG-ENTRY] bridge_to_api Landroid/view/View;.setTag argc=3 caller=LB/g;.g0
 [TAG-PROBE] bridge_to_api entered Landroid/view/View;.setTag argc=3
 [CLASS_INIT] class=Ld/a; method=<clinit> bytecode_size=984
-[CLASS_INIT] class=Ld/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=154
+[CLASS_INIT] class=Ld/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=154
 [TAG-ENTRY] bridge_to_api Ljp/takke/cpustats/PreviewActivity;.obtainStyledAttributes argc=2 caller=Le/A;.w
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=obtainStyledAttributes class=Ljp/takke/cpustats/PreviewActivity;
 [F-NEW-175] obtainStyledAttributes attrs=127 theme-backed (apk=/home/z/my-project/research/cpustats_26.apk)
@@ -1024,7 +1024,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [DEFAULT-MEASURE] class=Landroidx/appcompat/widget/ContentFrameLayout; view=425 node=FOUND overrides_onMeasure=1 flag=0
 [EXP062-INIT] LI/Q; static_fields=5 with_defaults=3
 [CLASS_INIT] class=LI/Q; method=<clinit> bytecode_size=15
-[CLASS_INIT] class=LI/Q; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=159
+[CLASS_INIT] class=LI/Q; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=159
 [SGET] class=LI/F; method=u pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [C013-HIER] setOnApplyWindowInsetsListener dispatched via superclass chain: Landroidx/appcompat/widget/FitWindowsLinearLayout; -> Landroid/widget/LinearLayout; (declared=Landroidx/appcompat/widget/FitWindowsLinearLayout; receiver=Landroidx/appcompat/widget/FitWindowsLinearLayout;)
 [EXP088-B-ENTER] bridge_to_api: Landroidx/appcompat/widget/FitWindowsLinearLayout;.findViewById args=2 shadow=YES
@@ -1033,7 +1033,7 @@ LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderServi
 [C013-HIER] findViewById dispatched via superclass chain: Landroidx/appcompat/widget/FitWindowsLinearLayout; -> Landroid/widget/LinearLayout; (declared=Landroidx/appcompat/widget/FitWindowsLinearLayout; receiver=Landroidx/appcompat/widget/FitWindowsLinearLayout;)
 [CLASS_INIT] class=Ll/o1; method=<clinit> bytecode_size=12
 [SGET] class=Ll/o1; method=<clinit> pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
-[CLASS_INIT] class=Ll/o1; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=160
+[CLASS_INIT] class=Ll/o1; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=160
 [F817-LIVE-PROBE] class=Ll/o1; field=a
 [SGET] class=Le/A; method=w pc=264 field=Ll/o1;.a value=0
 [F-NEW-219] NOT-RESOLVED Landroidx/appcompat/widget/FitWindowsLinearLayout;.makeOptionalFitsSystemWindows(...) → NoSuchMethodException caller=Le/A;.w
@@ -1084,7 +1084,7 @@ LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
 [F-NEW-334] SparseArray law: put recv=444 caller=Landroidx/constraintlayout/widget/ConstraintLayout;.<init>
 [C013-HIER] getContext dispatched via superclass chain: Landroidx/constraintlayout/widget/ConstraintLayout; -> Landroid/view/ViewGroup; (declared=Landroidx/constraintlayout/widget/ConstraintLayout; receiver=Landroidx/constraintlayout/widget/ConstraintLayout;)
 [CLASS_INIT] class=Lv/r; method=<clinit> bytecode_size=1056
-[CLASS_INIT] class=Lv/r; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=173
+[CLASS_INIT] class=Lv/r; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=173
 [TAG-ENTRY] bridge_to_api Ljp/takke/cpustats/PreviewActivity;.obtainStyledAttributes argc=5 caller=Landroidx/constraintlayout/widget/ConstraintLayout;.<init>
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=obtainStyledAttributes class=Ljp/takke/cpustats/PreviewActivity;
 [F-NEW-175] obtainStyledAttributes attrs=115 theme-backed (apk=/home/z/my-project/research/cpustats_26.apk)
@@ -1388,7 +1388,7 @@ LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
 [SGET] class=Ll/o0; method=a pc=8 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [C013-HIER] getContext dispatched via superclass chain: Landroidx/appcompat/widget/Toolbar; -> Landroid/view/ViewGroup; (declared=Landroidx/appcompat/widget/Toolbar; receiver=Landroidx/appcompat/widget/Toolbar;)
 [CLASS_INIT] class=Ll/V0; method=<clinit> bytecode_size=1
-[CLASS_INIT] class=Ll/V0; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=173
+[CLASS_INIT] class=Ll/V0; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=173
 [SGET] class=Le/i; method=getResources pc=0 field=Ll/l1;.a value=0
 [F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.getResources method_id=1599 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Le/i;.getResources
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
@@ -1401,7 +1401,7 @@ LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
 [SGET] class=Ll/V0; method=a pc=11 field=Ll/l1;.a value=0
 [CLASS_INIT] class=Ll/U0; method=<clinit> bytecode_size=54
-[CLASS_INIT] class=Ll/U0; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=180
+[CLASS_INIT] class=Ll/U0; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=180
 [TAG-ENTRY] bridge_to_api Ljp/takke/cpustats/PreviewActivity;.obtainStyledAttributes argc=2 caller=Ll/U0;.a
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=obtainStyledAttributes class=Ljp/takke/cpustats/PreviewActivity;
 [F-NEW-175] obtainStyledAttributes attrs=127 theme-backed (apk=/home/z/my-project/research/cpustats_26.apk)
@@ -1652,11 +1652,11 @@ LOG/i/CpuStats: UsageUpdateService.startThread: already running
 [CLASS_INIT] class=Lq0/h; method=<clinit> bytecode_size=25
 [R350-FORNAME] "kotlin.reflect.jvm.internal.ReflectionFactoryImpl" → ClassNotFoundException
 [SYNTH-EXC] R350-FORNAME (deferred): Ljava/lang/ClassNotFoundException; (kotlin.reflect.jvm.internal.ReflectionFactoryImpl) method=Lq0/h;.<clinit> pc=3 → deferred handler @0x0xe type=Ljava/lang/ClassNotFoundException;
-[CLASS_INIT] class=Lq0/h; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=181
+[CLASS_INIT] class=Lq0/h; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=181
 [CLASS_INIT] class=Lq0/b; method=<clinit> bytecode_size=623
 [S27-W5-ITER-MINT] it=o901 src=o899 live_n=23
 [CLASS_INIT] class=Lg0/l; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lg0/l; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=182
+[CLASS_INIT] class=Lg0/l; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=182
 [S27-W5-ITER-MINT] it=o950 src=o900 live_n=23
 [F527-HMAP] Ljava/util/LinkedHashMap;.put argc=3 recv_oid=949 caller=Lg0/n;.D pc=44
 [F089-MAP] Ljava/util/LinkedHashMap;.put caller=Lg0/n;.D pc=44 recv_oid=949 key=obj#876 val=obj#902
@@ -1902,9 +1902,9 @@ LOG/i/CpuStats: UsageUpdateService.startThread: already running
 [F527-HMAP] Ljava/util/LinkedHashMap;.put argc=3 recv_oid=1004 caller=Lq0/b;.<clinit> pc=618
 [STR] substring(7,12) of "kotlin.Short" → "Short"
 [F527-HMAP] Ljava/util/LinkedHashMap;.put argc=3 recv_oid=1004 caller=Lq0/b;.<clinit> pc=618
-[CLASS_INIT] class=Lq0/b; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=183
+[CLASS_INIT] class=Lq0/b; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=183
 [CLASS_INIT] class=Landroidx/lifecycle/H; method=<clinit> bytecode_size=9
-[CLASS_INIT] class=Landroidx/lifecycle/H; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=184
+[CLASS_INIT] class=Landroidx/lifecycle/H; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=184
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplication class=Ljp/takke/cpustats/PreviewActivity;
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplication class=Landroid/app/Activity;
 [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplication class=Ljp/takke/cpustats/PreviewActivity;
@@ -2023,7 +2023,7 @@ LOG/i/CpuStats:  interval[5000ms]
 [SGET] class=Landroidx/lifecycle/F; method=onActivityPostResumed pc=5 field=Landroidx/lifecycle/G;.b value=0
 [F058-DISPATCH] onActivityPostResumed -> Landroidx/lifecycle/F; obs=357 ins=67
 [F058] onActivityPostResumed fan-out: 2/2 observers executed
-[EXP088-PHASE-B] ViewShadow found: 0x55937a64b0e0 clickables: 1
+[EXP088-PHASE-B] ViewShadow found: 0x561c249a60e0 clickables: 1
 [EXP088-PHASE-B] clickable view_id=728 class=Ll/x; listener_id=830
 [EXP088-PHASE-B] dispatching click on view_id=728
 [UI-EVENT] event=CLICK view_object=728 view_class=Ll/x; listener=830 listener_class=Ll/f1;
@@ -2041,8 +2041,8 @@ LOG/i/CpuStats:  interval[5000ms]
 [UC009-ATTACH] attach dispatch complete ok=true
 [F100-STATE] pump entry: pending_cb=0 queue_size=0
 [F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
-[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=261
-[BOOT-RSS] stage=execute_application rss_mb=68.1914
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=250
+[BOOT-RSS] stage=execute_application rss_mb=67.918
 [F384-ROOTINSETS] root=o421 cls=Landroidx/appcompat/widget/FitWindowsLinearLayout; insets=o1141 dispatched=false
 [TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
 [CONT48-F1] eager R$ harvest: 0 classes, 0 resids
@@ -2080,7 +2080,7 @@ LOG/i/CpuStats:  interval[5000ms]
 [C013-HIER] getPaddingStart dispatched via superclass chain: Landroidx/constraintlayout/widget/ConstraintLayout; -> Landroid/view/ViewGroup; (declared=Landroidx/constraintlayout/widget/ConstraintLayout; receiver=Landroidx/constraintlayout/widget/ConstraintLayout;)
 [C013-HIER] getPaddingEnd dispatched via superclass chain: Landroidx/constraintlayout/widget/ConstraintLayout; -> Landroid/view/ViewGroup; (declared=Landroidx/constraintlayout/widget/ConstraintLayout; receiver=Landroidx/constraintlayout/widget/ConstraintLayout;)
 [CLASS_INIT] class=Ls/g; method=<clinit> bytecode_size=6
-[CLASS_INIT] class=Ls/g; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=186
+[CLASS_INIT] class=Ls/g; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=186
 [F-NEW-595] resolve caller=Landroidx/constraintlayout/widget/ConstraintLayout;.onMeasure size=1080 spec=0x40000438
 [F-NEW-595] resolve caller=Landroidx/constraintlayout/widget/ConstraintLayout;.onMeasure size=1920 spec=0x40000780
 [C013-HIER] setMeasuredDimension dispatched via superclass chain: Landroidx/constraintlayout/widget/ConstraintLayout; -> Landroid/view/ViewGroup; (declared=Landroidx/constraintlayout/widget/ConstraintLayout; receiver=Landroidx/constraintlayout/widget/ConstraintLayout;)
@@ -2251,14 +2251,14 @@ FONT_RESOLUTION source=SYSTEM bold=0 (app did not request an app face)
 [EXP092-COPY] fb has 2036364 non-white pixels out of 2073600 total
 [EXP092-COPY] framebuffer_ updated, checking...
 [EXP092-COPY] framebuffer_ has 2036364 non-white pixels
-[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=353
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=340
 [BOOT-RSS] stage=render_frame rss_mb=87.2109
 [EXP061] View tree dumped: 35 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/run_f_static/view_tree.json
 [F100-STATE] pump entry: pending_cb=0 queue_size=0
 [F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
 [TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
-[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=548
-[BOOT-RSS] stage=capture_output rss_mb=94.2852
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=521
+[BOOT-RSS] stage=capture_output rss_mb=94.2266
 LOG/i/CpuStats: UsageUpdateService.GatherThread: start
 [F868-SKIP] SystemClock.sleep(5000ms) elapsed — resume skip (sleep-first body o856)
 [SGET] class=LB/g; method=d pc=0 field=LB/g;.o value=8
@@ -2433,7 +2433,7 @@ LOG/i/CpuStats: UsageUpdateService.GatherThread: start
 [PARSE] Ljava/lang/Integer;.parseInt("2000000", radix 10) → 2000000
 [SGET] class=LB/g; method=u0 pc=5 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 LOG/i/CpuStats: fallback[35]
-[M3-LONG-PUT] field=Le0/j;.c caller=Ljp/takke/cpustats/UsageUpdateService;.a value=1796928702470
+[M3-LONG-PUT] field=Le0/j;.c caller=Ljp/takke/cpustats/UsageUpdateService;.a value=1796929763884
 [F713P-GSS] receiver=Ljp/takke/cpustats/UsageUpdateService; argc=2 arg1_type=5 arg1_desc= arg1_str=notification caller=Ljp/takke/cpustats/UsageUpdateService;.a
 [R339-SVC] getSystemService("notification") → Landroid/app/NotificationManager; (shadow layer, caller=Ljp/takke/cpustats/UsageUpdateService;.a)
 [S123-ICTOR2] Intent.<init> recv=1254 args=2 a0k6 a1k6="Ljp/takke/cpustats/PreviewActivity;"
@@ -2443,108 +2443,108 @@ LOG/i/CpuStats: fallback[35]
 [F713P-GSS] receiver=Ljp/takke/cpustats/UsageUpdateService; argc=2 arg1_type=5 arg1_desc= arg1_str=notification caller=Le0/j;.a
 [R339-SVC] getSystemService("notification") → Landroid/app/NotificationManager; (shadow layer, caller=Le0/j;.a)
 [F-C4-599] createNotificationChannel recorded o1261 for jp.takke.cpustats
-[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Lx/p;.<init> value=1796928702471
-[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Le0/j;.b value=1796928702470
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Lx/p;.<init> value=1796929763885
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Le0/j;.b value=1796929763884
 [F713P-GSS] receiver=Ljp/takke/cpustats/UsageUpdateService; argc=2 arg1_type=5 arg1_desc= arg1_str=keyguard caller=Le0/j;.c
 [R339-SVC] getSystemService("keyguard") → Landroid/app/KeyguardManager; (shadow layer, caller=Le0/j;.c)
 [SGET] class=Lx/p; method=a pc=10 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [SGET] class=Lx/p; method=a pc=437 field=Landroid/os/Build$VERSION;.SDK_INT value=35
 [NOTIFY] id=10
 [CLASS_INIT] class=Lx0/M; method=<clinit> bytecode_size=13
-[CLASS_INIT] class=Lx0/M; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=187
+[CLASS_INIT] class=Lx0/M; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=187
 [CLASS_INIT] class=Lx0/p; method=<clinit> bytecode_size=73
-[CLASS_INIT] class=Lx0/p; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=195
+[CLASS_INIT] class=Lx0/p; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=195
 [CLASS_INIT] class=Lx0/O; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lx0/O; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=196
+[CLASS_INIT] class=Lx0/O; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=196
 [CLASS_INIT] class=Lx0/v; method=<clinit> bytecode_size=11
 [CLASS_INIT] class=Lx0/k; method=<clinit> bytecode_size=12
 [CLASS_INIT] class=Lh0/e; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lh0/e; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=197
+[CLASS_INIT] class=Lh0/e; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=197
 [CLASS_INIT] class=Lx0/i; method=<clinit> bytecode_size=9
-[CLASS_INIT] class=Lx0/i; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=198
-[CLASS_INIT] class=Lx0/k; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=199
+[CLASS_INIT] class=Lx0/i; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=198
+[CLASS_INIT] class=Lx0/k; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=199
 [CLASS_INIT] class=Lx0/B; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lx0/B; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=199
+[CLASS_INIT] class=Lx0/B; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=199
 [CLASS_INIT] class=Lkotlinx/coroutines/scheduling/d; method=<clinit> bytecode_size=14
 [CLASS_INIT] class=Lkotlinx/coroutines/scheduling/k; method=<clinit> bytecode_size=90
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/o; method=<clinit> bytecode_size=11
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/o; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=200
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/o; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=200
 [SGET] class=Lkotlinx/coroutines/internal/a; method=c pc=7 field=Lkotlinx/coroutines/internal/o;.a value=4
 [SGET] class=Lkotlinx/coroutines/scheduling/k; method=<clinit> pc=18 field=Lkotlinx/coroutines/internal/o;.a value=4
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/a; method=<clinit> bytecode_size=41
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=205
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=205
 [SGET] class=Lkotlinx/coroutines/internal/a; method=c pc=7 field=Lkotlinx/coroutines/internal/o;.a value=4
 [SGET] class=Lkotlinx/coroutines/internal/a; method=c pc=7 field=Lkotlinx/coroutines/internal/o;.a value=4
 [SGET] class=Lkotlinx/coroutines/internal/a; method=c pc=7 field=Lkotlinx/coroutines/internal/o;.a value=4
 [CLASS_INIT] class=Lkotlinx/coroutines/scheduling/f; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/f; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=210
-[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/k; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=213
+[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/f; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=210
+[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/k; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=213
 [SGET] class=Lkotlinx/coroutines/scheduling/d; method=<clinit> pc=2 field=Lkotlinx/coroutines/scheduling/k;.b value=4
 [SGET] class=Lkotlinx/coroutines/scheduling/d; method=<clinit> pc=4 field=Lkotlinx/coroutines/scheduling/k;.c value=2097150
 [SGET] class=Lkotlinx/coroutines/scheduling/d; method=<clinit> pc=6 field=Lkotlinx/coroutines/scheduling/k;.d value=-129542144
 [CLASS_INIT] class=Lkotlinx/coroutines/scheduling/b; method=<clinit> bytecode_size=37
-[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/b; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=217
+[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/b; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=217
 [M3-LONG-PUT] field=Lkotlinx/coroutines/scheduling/b;.c caller=Lkotlinx/coroutines/scheduling/b;.<init> value=60000000000
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/g; method=<clinit> bytecode_size=13
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/g; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=218
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/g; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=218
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/i; method=<clinit> bytecode_size=31
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/i; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=221
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/i; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=221
 [M3-LONG-PUT] field=Lkotlinx/coroutines/internal/i;._state caller=Lkotlinx/coroutines/internal/i;.<init> value=0
 [M3-LONG-PUT] field=Lkotlinx/coroutines/internal/i;._state caller=Lkotlinx/coroutines/internal/i;.<init> value=0
 [M3-LONG-PUT] field=Lkotlinx/coroutines/scheduling/b;.parkedWorkersStack caller=Lkotlinx/coroutines/scheduling/b;.<init> value=0
 [M3-LONG-PUT] field=Lkotlinx/coroutines/scheduling/b;.controlState caller=Lkotlinx/coroutines/scheduling/b;.<init> value=17592186044416
-[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/d; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=222
+[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/d; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=222
 [CLASS_INIT] class=Lx0/V; method=<clinit> bytecode_size=6
-[CLASS_INIT] class=Lx0/V; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=223
+[CLASS_INIT] class=Lx0/V; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=223
 [F817-LIVE-PROBE] class=Lx0/V; field=c
 [SGET] class=Lx0/v; method=<clinit> pc=4 field=Lx0/V;.c value=0
 [CLASS_INIT] class=Lkotlinx/coroutines/scheduling/c; method=<clinit> bytecode_size=64
 [CLASS_INIT] class=Lkotlinx/coroutines/scheduling/l; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/l; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=226
+[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/l; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=226
 [SGET] class=Lkotlinx/coroutines/scheduling/c; method=<clinit> pc=9 field=Lkotlinx/coroutines/internal/o;.a value=4
 [SGET] class=Lkotlinx/coroutines/internal/a; method=c pc=7 field=Lkotlinx/coroutines/internal/o;.a value=4
 [CLASS_INIT] class=Lx0/r; method=<clinit> bytecode_size=36
 [SGET] class=Lx0/r; method=<clinit> pc=2 field=Lkotlinx/coroutines/internal/o;.a value=4
 [CLASS_INIT] class=Lx0/z; method=<clinit> bytecode_size=18
-[CLASS_INIT] class=Lx0/z; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=227
+[CLASS_INIT] class=Lx0/z; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=227
 [CLASS_INIT] class=Lx0/q; method=<clinit> bytecode_size=43
 [M3-LONG-PUT] field=Lx0/A;.c caller=Lx0/q;.<clinit> value=1
-[CLASS_INIT] class=Lx0/q; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=230
-[CLASS_INIT] class=Lx0/r; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=230
+[CLASS_INIT] class=Lx0/q; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=230
+[CLASS_INIT] class=Lx0/r; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=230
 [F817-LIVE-PROBE] class=Lx0/r; field=a
 [SGET] class=Lkotlinx/coroutines/internal/d; method=<init> pc=17 field=Lx0/r;.a value=0
 [M3-LONG-PUT] field=Lkotlinx/coroutines/internal/i;._state caller=Lkotlinx/coroutines/internal/i;.<init> value=0
-[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/c; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=232
-[CLASS_INIT] class=Lx0/v; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=233
+[CLASS_INIT] class=Lkotlinx/coroutines/scheduling/c; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=232
+[CLASS_INIT] class=Lx0/v; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=233
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/j; method=<clinit> bytecode_size=141
 [SGET] class=Lkotlinx/coroutines/internal/j; method=<clinit> pc=3 field=Lkotlinx/coroutines/internal/o;.a value=4
 [CLASS_INIT] class=Ly0/d; method=<clinit> bytecode_size=27
 [SGET] class=Ly0/d; method=a pc=4 field=Landroid/os/Build$VERSION;.SDK_INT value=35
-[CLASS_INIT] class=Ly0/d; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=233
+[CLASS_INIT] class=Ly0/d; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=233
 [SGET] class=Ly0/d; method=a pc=4 field=Landroid/os/Build$VERSION;.SDK_INT value=35
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/j; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=234
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/j; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=234
 [CLASS_INIT] class=Lh0/j; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lh0/j; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=235
+[CLASS_INIT] class=Lh0/j; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=235
 [CLASS_INIT] class=Lh0/b; method=<clinit> bytecode_size=19
-[CLASS_INIT] class=Lh0/b; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=237
+[CLASS_INIT] class=Lh0/b; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=237
 [CLASS_INIT] class=Lx0/l; method=<clinit> bytecode_size=15
-[CLASS_INIT] class=Lx0/l; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=239
+[CLASS_INIT] class=Lx0/l; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=239
 [CLASS_INIT] class=Lx0/h; method=<clinit> bytecode_size=19
-[CLASS_INIT] class=Lx0/h; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=241
+[CLASS_INIT] class=Lx0/h; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=241
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/f; method=<clinit> bytecode_size=29
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/f; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=244
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/f; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=244
 [CLASS_INIT] class=Lq/e; method=<clinit> bytecode_size=1
-[CLASS_INIT] class=Lq/e; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=244
+[CLASS_INIT] class=Lq/e; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=244
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/c; method=<clinit> bytecode_size=10
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/c; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=244
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/c; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=244
 [M3-LONG-PUT] field=Lkotlinx/coroutines/scheduling/h;.a caller=Lkotlinx/coroutines/scheduling/h;.<init> value=0
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/p; method=<clinit> bytecode_size=28
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/p; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=247
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/p; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=247
 [ROUTE-PROBE] domain-chain myLooper
 [F689-MYLOOPER] null (drained worker has no looper)
 [QUEUE] Runnable id=1378 enqueued (delay=0ms, ready_at=5000ms virtual, queue_depth=1)
 [CLASS_INIT] class=Lkotlinx/coroutines/internal/b; method=<clinit> bytecode_size=13
-[CLASS_INIT] class=Lkotlinx/coroutines/internal/b; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=248
+[CLASS_INIT] class=Lkotlinx/coroutines/internal/b; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=248
 [M3-LONG-PUT] field=Lkotlinx/coroutines/scheduling/h;.a caller=Lkotlinx/coroutines/scheduling/h;.<init> value=0
 [F689-MYLOOPER] null (drained worker has no looper)
 [QUEUE] Runnable id=1394 enqueued (delay=0ms, ready_at=5000ms virtual, queue_depth=2)
@@ -2558,9 +2558,9 @@ LOG/i/CpuStats: fallback[35]
 [F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=57 caller=Landroidx/lifecycle/u;.b pc=11
 [F527-HMAP] Ljava/util/WeakHashMap;.put argc=3 recv_oid=56 caller=Landroidx/lifecycle/u;.h pc=271
 [CLASS_INIT] class=Li0/a; method=<clinit> bytecode_size=38
-[CLASS_INIT] class=Li0/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=250
+[CLASS_INIT] class=Li0/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=250
 [CLASS_INIT] class=Lj0/a; method=<clinit> bytecode_size=8
-[CLASS_INIT] class=Lj0/a; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=251
+[CLASS_INIT] class=Lj0/a; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=251
 [EXP090-DRAIN] Runnable id=1378 invoked
 [EXP090-DRAIN] Invoking Runnable id=1394 class=Lkotlinx/coroutines/internal/c;
 [EXP088-B-ENTER] bridge_to_api: Landroid/view/Window;.findViewById args=2 shadow=YES
@@ -4049,7 +4049,7 @@ LOG/i/CpuStats: UsageUpdateService.GatherThread: start
 [THREAD-START] drained oid=856 cls=Le0/q; (self-run law) → REAL DEX run() executed
 [F866-DRAIN] plain-run drain-to-deadline: 2 runnable(s) fired, 9 parked body resume(s), virtual_now=45000ms (start=0ms, deadline=45000ms, queue_left=0, parked_left=yes)
 [CLASS_INIT] class=Lj/i; method=<clinit> bytecode_size=13
-[CLASS_INIT] class=Lj/i; method=<clinit> result=OK engine=0x7ffc36a37ad8 storage_size=253
+[CLASS_INIT] class=Lj/i; method=<clinit> result=OK engine=0x7ffe87be1df8 storage_size=253
 [C013-HIER] getContext dispatched via superclass chain: Landroidx/appcompat/widget/Toolbar; -> Landroid/view/ViewGroup; (declared=Landroidx/appcompat/widget/Toolbar; receiver=Landroidx/appcompat/widget/Toolbar;)
 [F-NEW-471-RES-GAP] super-call Landroid/view/MenuInflater;.inflate method_id=2726 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lj/i;.inflate
 [ENG-116-DBG] title ref=0x7f0e0033 resolved=Settings raw=""
@@ -4741,7 +4741,7 @@ Message: Execution completed successfully [F-NEW-200 stub-census: 10960 IMPLEMEN
 --- Metrics ---
 API Calls: 0
 Frames Rendered: 3
-Execution Time: 1061ms
+Execution Time: 1007ms
 Errors: 0
 Warnings: 0
 

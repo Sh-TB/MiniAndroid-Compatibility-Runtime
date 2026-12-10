@@ -1,7 +1,7 @@
 {
   "activity": "org.anothermonitor.ActivityMain",
   "apk_package": "org.anothermonitor",
-  "duration_ms": 723,
+  "duration_ms": 740,
   "events_retained": 36,
   "events_total": 36,
   "first_divergence": null,
@@ -75,24 +75,24 @@
       },
       "package": "org.anothermonitor",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 5,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704321
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765724
     },
     {
       "component": "boot",
       "event": "CLASSES_LOADED",
       "package": "org.anothermonitor",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 6,
       "sev": "CONFIRMED",
       "state": "classes=1395",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704321
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765724
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -100,12 +100,12 @@
       "event": "ACTIVITY_RESOLVED",
       "package": "org.anothermonitor",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 7,
       "sev": "CONFIRMED",
       "state": "org.anothermonitor.ActivityMain",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704326
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765729
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -113,12 +113,12 @@
       "event": "APPLICATION_CREATE",
       "package": "org.anothermonitor",
       "result": "PENDING",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 8,
       "sev": "PENDING",
       "state": "dex interpreter",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704326
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765729
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -154,12 +154,12 @@
       },
       "package": "org.anothermonitor",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 9,
       "sev": "CONFIRMED",
       "state": "RESUMED",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704382
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765786
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -167,12 +167,12 @@
       "event": "RENDER_START",
       "package": "org.anothermonitor",
       "result": "PENDING",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 10,
       "sev": "PENDING",
       "state": "measure/layout/draw pass",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704416
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765820
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -180,12 +180,12 @@
       "event": "VIEWTREE_CREATED",
       "package": "org.anothermonitor",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 11,
       "sev": "CONFIRMED",
       "state": "root_id=138",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704416
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765820
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -195,12 +195,12 @@
       "provenance": "stage_render_frame default walk",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 12,
       "sev": "RENDERER",
       "state": "CLASSIC_CANVAS",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704416
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765820
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -209,12 +209,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 13,
       "sev": "CONFIRMED",
       "state": "nonwhite=2066599 total=2073600 app_ops=19 diag_regions=1",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704484
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765894
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -223,12 +223,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 14,
       "sev": "CONFIRMED",
       "state": "visited=79",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704484
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765894
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -237,12 +237,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 15,
       "sev": "CONFIRMED",
       "state": "layout_src=inflater",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704484
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765894
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -251,12 +251,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 16,
       "sev": "CONFIRMED",
       "state": "app_ops=19",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704484
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765894
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -265,12 +265,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 17,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704491
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765901
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -283,12 +283,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 18,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704565
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765975
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -310,12 +310,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 19,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704585
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765995
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -364,12 +364,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "CENSUS",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 20,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704585
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929765995
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -378,12 +378,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "PENDING",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 21,
       "sev": "PENDING",
       "state": "measure/layout/draw pass",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704658
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766068
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -392,12 +392,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 22,
       "sev": "CONFIRMED",
       "state": "root_id=346",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704658
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766068
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -406,12 +406,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 23,
       "sev": "CONFIRMED",
       "state": "nonwhite=2070388 total=2073600 app_ops=4 diag_regions=0",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704698
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766114
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -420,12 +420,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 24,
       "sev": "CONFIRMED",
       "state": "visited=7",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704698
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766114
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -434,12 +434,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 25,
       "sev": "CONFIRMED",
       "state": "layout_src=inflater",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704698
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766114
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -448,12 +448,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 26,
       "sev": "CONFIRMED",
       "state": "app_ops=4",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704698
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766114
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -462,12 +462,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "PENDING",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 27,
       "sev": "PENDING",
       "state": "measure/layout/draw pass",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704710
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766125
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -476,12 +476,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 28,
       "sev": "CONFIRMED",
       "state": "root_id=346",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704710
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766125
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -490,12 +490,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 29,
       "sev": "CONFIRMED",
       "state": "nonwhite=2070388 total=2073600 app_ops=4 diag_regions=0",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704749
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766169
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -504,12 +504,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 30,
       "sev": "CONFIRMED",
       "state": "visited=7",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704749
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766169
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -518,12 +518,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 31,
       "sev": "CONFIRMED",
       "state": "layout_src=inflater",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704749
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766169
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -532,12 +532,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 32,
       "sev": "CONFIRMED",
       "state": "app_ops=4",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704749
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766169
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -546,12 +546,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 33,
       "sev": "CONFIRMED",
       "state": "1080x1920",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704759
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766179
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -573,12 +573,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "OK",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 34,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704865
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766285
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -627,12 +627,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "CENSUS",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 35,
       "sev": "INFO",
       "state": "REAL_APP_CONTENT",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704865
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766285
     },
     {
       "activity": "org.anothermonitor.ActivityMain",
@@ -644,12 +644,12 @@
       "package": "org.anothermonitor",
       "renderer_family": "CLASSIC_CANVAS",
       "result": "FAIL",
-      "run_id": "1796928704238-1",
+      "run_id": "1796929765642-1",
       "seq": 36,
       "sev": "FAILURE",
       "state": "Execution completed successfully [F-016 exception-honesty: 3 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1393 IMPLEMENTED, 94 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]",
-      "thread": "tid:139877041370816",
-      "ts_ms": 1796928704961
+      "thread": "tid:139724615718592",
+      "ts_ms": 1796929766382
     }
   ],
   "last_exception": {
@@ -662,18 +662,18 @@
     "package": "org.anothermonitor",
     "renderer_family": "CLASSIC_CANVAS",
     "result": "FAIL",
-    "run_id": "1796928704238-1",
+    "run_id": "1796929765642-1",
     "seq": 36,
     "sev": "FAILURE",
     "state": "Execution completed successfully [F-016 exception-honesty: 3 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1393 IMPLEMENTED, 94 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]",
-    "thread": "tid:139877041370816",
-    "ts_ms": 1796928704961
+    "thread": "tid:139724615718592",
+    "ts_ms": 1796929766382
   },
   "lifecycle": "RESUMED",
   "renderer_family": "CLASSIC_CANVAS",
-  "run_id": "1796928704238-1",
+  "run_id": "1796929765642-1",
   "schema": "miniandroid.boot_trace/1.0",
-  "session_id": "EXP-001-20261210-185144-0902",
+  "session_id": "EXP-001-20261210-190925-9362",
   "severity_census": {
     "CONFIRMED": 25,
     "FAILURE": 1,

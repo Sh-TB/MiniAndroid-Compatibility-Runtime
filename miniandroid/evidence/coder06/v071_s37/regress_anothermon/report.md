@@ -12,7 +12,7 @@
 |----------|-------|
 | APK SHA-256 | `95fa902b33221488b3a76950bbe402cd4fe503727dcd54a5d3fa38b988c3bfb3` |
 | Runtime version | 0.0.7.1 |
-| Runtime commit | `48bd767b9e4139aa4ae96543768f64cb10b1faf5` |
+| Runtime commit | `b9f384c429685676d8037d7416bd13ceb4598c09` |
 | Command line | `/home/z/my-project/lane_int/miniandroid/build/miniandroid run --trace-live --dump-view-tree -o /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_anothermon --max-seconds 45 /home/z/my-project/research/anothermonitor.apk` |
 | Evidence quality | process-level (see §D Verification Checklist) |
 
@@ -43,11 +43,30 @@
 
 | Item | Verdict | Basis |
 |------|---------|-------|
-| Process started | PROVEN | session `EXP-001-20261210-185144-0902` started (this report exists) |
+| Process started | PROVEN | session `EXP-001-20261210-190925-9362` started (this report exists) |
 | Reached expected screen | PROVEN | frame analysis: REAL_APP_CONTENT |
 | Interaction completed | NOT_PROVEN | no interaction stage requested/ran |
 | Expected visual produced | PROVEN | frame analysis: real app pixels painted |
 | Exited normally | PROVEN | final status token: SUCCESS |
+
+## Resource Provenance (DECODED is not RENDERED)
+
+The resource pipeline stages are counted separately — a successful decode never implies successful rendering:
+
+| Pipeline stage (chain bit) | Images reaching it |
+|----------------------------|--------------------|
+| ASSET_FOUND | 22 |
+| RESOURCE_RESOLVED | 22 |
+| DECODED | 22 |
+| BITMAP_CREATED | 22 |
+| VIEW_RECEIVED | 22 |
+| DRAW_CALLED | 11 |
+
+**First divergences** (the stage where each non-rendered image stopped):
+
+- `DRAW_CALLED`: 11 image(s)
+
+- **Fully rendered (whole applicable chain passed):** 11 / 22 images
 
 ## Metrics
 
@@ -56,8 +75,8 @@
 | Engine-stage trace records | 1477 |
 | App-level API calls | see `api_calls.json` (authoritative inventory) |
 | Frames Rendered | 3 |
-| Execution Time | 708ms |
-| Memory Peak | 94.87 MB |
+| Execution Time | 725ms |
+| Memory Peak | 95.32 MB |
 | Errors | 0 |
 | Warnings | 0 |
 
@@ -106,5 +125,5 @@
 
 ## Session Info
 
-- **Session ID:** `EXP-001-20261210-185144-0902`
-- **Generated:** 2026-12-10 18:51:44 UTC
+- **Session ID:** `EXP-001-20261210-190925-9362`
+- **Generated:** 2026-12-10 19:09:26 UTC

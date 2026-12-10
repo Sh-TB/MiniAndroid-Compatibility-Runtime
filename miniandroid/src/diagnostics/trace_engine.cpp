@@ -383,6 +383,53 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
         oss << "\n";
     }
 
+    // ── S20 Resource Provenance (CODER-06 S34-S37 recovery, #770 lesson):
+    // the resource pipeline stages are stated SEPARATELY — discovered /
+    // parsed / decoded / constructed / draw-called / pixels-made /
+    // frame-visible. A successful decode NEVER implies a rendered pixel
+    // (the S36 lesson: DECODED=True coexisted with an empty frequency
+    // card). Rendered from GfxProvenance::summary_json — engine records
+    // only, absence degrades to absence.
+    if (resource_provenance_.is_object() &&
+        resource_provenance_.contains("total_images") &&
+        resource_provenance_["total_images"].is_number() &&
+        resource_provenance_["total_images"].get<size_t>() > 0) {
+        oss << "## Resource Provenance (DECODED is not RENDERED)\n\n";
+        oss << "The resource pipeline stages are counted separately — a "
+               "successful decode never implies successful rendering:\n\n";
+        oss << "| Pipeline stage (chain bit) | Images reaching it |\n";
+        oss << "|----------------------------|--------------------|\n";
+        const auto& stage_counts =
+            resource_provenance_.value("stage_passed_counts",
+                                       nlohmann::json::object());
+        for (const auto& bit : {"ASSET_FOUND", "RESOURCE_RESOLVED",
+                                "RESOURCE_SELECTED", "DECODED",
+                                "BITMAP_CREATED", "DRAWABLE_CREATED",
+                                "VIEW_RECEIVED", "VIEW_BOUND",
+                                "DRAW_CALLED", "CANVAS_MUTATED",
+                                "SURFACE_WRITTEN", "COMPOSITED",
+                                "SCREENSHOT_CAPTURED"}) {
+            if (stage_counts.contains(bit))
+                oss << "| " << bit << " | "
+                    << stage_counts[bit].get<size_t>() << " |\n";
+        }
+        oss << "\n";
+        const auto& diverged = resource_provenance_.value(
+            "first_divergence_counts", nlohmann::json::object());
+        if (!diverged.empty()) {
+            oss << "**First divergences** (the stage where each "
+                   "non-rendered image stopped):\n\n";
+            for (auto it = diverged.begin(); it != diverged.end(); ++it)
+                oss << "- `" << it.key() << "`: "
+                    << it.value().get<size_t>() << " image(s)\n";
+            oss << "\n";
+        }
+        oss << "- **Fully rendered (whole applicable chain passed):** "
+            << resource_provenance_.value("fully_rendered", size_t(0))
+            << " / " << resource_provenance_["total_images"].get<size_t>()
+            << " images\n\n";
+    }
+
     // Metrics — S20 (CODER-06 S35 metric split): the old "APIs Called" row
     // conflated the engine-stage trace counter with app-level dispatch.
     // Both are now labeled; app-level inventory lives in api_calls.json.
