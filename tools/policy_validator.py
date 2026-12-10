@@ -15,7 +15,8 @@ Checks (Constitution §172.5):
   2. top-level directory ownership map (unknown new top-level entries fail)
   3. forbidden artifact classes: .pyc/.pyo, DB WAL/SHM/LOCK, extracted-app
      trees, raw stdout/stderr/log residues, unapproved ELF/archives in
-     non-canonical locations, new screenshots outside canonical evidence
+     non-canonical locations, new screenshots outside canonical evidence,
+     tracked APK/AAB (zero-APK law §20, absolute)
   4. evidence size gate: image >1 MiB fails, >500 KiB warns, unless allowlisted
   5. machine paths (/home/z, C:\\Users): ZERO tolerance in maintained areas;
      per-entry reviewed allowlist elsewhere (historical records)
@@ -341,15 +342,42 @@ def main():
         size = st.st_size
         low = f.lower()
         # 3. forbidden classes (path-based; no read needed)
-        if low.endswith((".pyc", ".pyo")):
+        if low.endswith(".pyc") or low.endswith(".pyo"):
             if f not in al_cls:
                 violations.append(("FORBIDDEN_CLASS", f, "python bytecode tracked"))
         if low.endswith(("-wal", "-shm", "-lock")) or low.endswith(DB_EXT):
             if f not in al_cls:
                 violations.append(("FORBIDDEN_CLASS", f, "database/WAL/SHM/LOCK tracked (run-store residue)"))
+        # 3b. zero-APK law (CONSTITUTION §20, absolute — no allowlist route):
+        # APK/AAB identity = external cache + SHA pin; committing one is never
+        # legal (S19 gap fix: the hygiene gate enforced this, the validator
+        # did not — two tracked APKs proved it at the 2026-12-10 baseline).
+        if low.endswith((".apk", ".aab")):
+            violations.append(("FORBIDDEN_CLASS", f,
+                "APK/AAB tracked — the zero-APK law (§20) is absolute: externalize "
+                "+ pin SHA-256 (see docs/corpus/EXTERNAL_APK_PINS.md), never commit"))
         if RAWLOG.search(f) and not low.endswith((".log.md",)):
             if f not in al_cls and not f.startswith("evidence/") and not f.startswith("docs/"):
                 violations.append(("FORBIDDEN_CLASS", f, "raw log/output residue outside evidence areas"))
+        # 3c. unapproved ELF binary (§172.5 "unapproved ELF"; S19 gap fix —
+        # the 32.8MB build_dev engine proved this check was missing). Pinned
+        # toolchain roots are the approved binary homes; one legacy evidence
+        # probe rides the documented per-entry allowlist. Cheap magic read
+        # only for non-text extensions.
+        _TEXT_EXTS = (".py", ".sh", ".md", ".json", ".jsonl", ".yml", ".yaml",
+                      ".js", ".c", ".h", ".cpp", ".tsv", ".txt", ".mk", ".cmake",
+                      ".bat", ".ps1", ".cfg", ".ini", ".toml", ".xml")
+        if not low.endswith(_TEXT_EXTS) and not low.endswith((".apk", ".aab")):
+            try:
+                with open(p, "rb") as _fh:
+                    if _fh.read(4) == b"\x7fELF":
+                        if f not in al_cls:
+                            violations.append(("FORBIDDEN_CLASS", f,
+                                "ELF binary outside the pinned-dependency roots — "
+                                "build outputs never enter Git (regenerate via the "
+                                "build; legacy probes need a documented allowlist entry)"))
+            except OSError:
+                pass
         # 4. evidence size gate (stat-based; no read of large binaries)
         ext = os.path.splitext(f)[1].lower()
         if ext in IMG_EXT and size > 1048576 and f not in al_img:

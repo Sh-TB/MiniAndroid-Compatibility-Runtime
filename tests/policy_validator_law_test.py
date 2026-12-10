@@ -91,6 +91,13 @@ NEGATIVES = [
     ("CONTRADICTORY_EVIDENCE", "evidence/w998/run1/trace_summary.json",
      json.dumps({"frame_analysis": {"app_draw_ops": 0, "verdict": "REAL_APP_CONTENT"}}),
      "CONTRADICTORY_EVIDENCE"),
+    # S19 gap-fix laws: the zero-APK absolute + the unapproved-ELF rejection
+    ("TRACKED_APK", "corpus/w999-app.apk", b"PK\x03\x04fake-apk-payload",
+     "FORBIDDEN_CLASS"),
+    ("TRACKED_AAB", "download/w999-app.aab", b"PK\x03\x04fake-aab-payload",
+     "FORBIDDEN_CLASS"),
+    ("UNAPPROVED_ELF", "miniandroid/build_dev/miniandroid", b"\x7fELFfake-binary\x00\x00",
+     "FORBIDDEN_CLASS"),
 ]
 
 
@@ -117,7 +124,7 @@ def main():
         for f in failures:
             print(" -", f)
         sys.exit(1)
-    print("POLICY LAW TEST: PASS — positive baseline accepted; all 8 negative classes rejected")
+    print("POLICY LAW TEST: PASS — positive baseline accepted; all 11 negative classes rejected")
 
 
 if __name__ == "__main__":

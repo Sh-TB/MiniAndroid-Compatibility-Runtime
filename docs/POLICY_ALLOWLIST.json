@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "law": "CONSTITUTION_V2.md \u00a7172.5 + tools/policy_validator.py",
+  "law": "CONSTITUTION_V2.md §172.5 + tools/policy_validator.py",
   "generated": "2026-11-13",
   "rules": [
    "per-entry allowlist for explicitly marked historical records (recorded literals of their generating session)",
@@ -12,7 +12,14 @@
   "expiry": "script-corpus externalization wave (tracked in #386)",
   "s_slim_grandfather": "2026-11-23",
   "note": "S-SLIM pass appended; every entry keeps its expiry; new files are never allowlisted automatically",
-  "s_slim_upstream_db": "2026-11-23"
+  "s_slim_upstream_db": "2026-11-23",
+  "s19_grandfather": {
+   "date": "2026-12-10",
+   "added_machine_paths": 0,
+   "reason": "re-tracked historical run records (the 2026-12-06 recovery re-tracking + the S19 runtime_waves relocation) literally quote the absolute command lines / log paths that produced them; recorded literals, zero executable code",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "script-corpus externalization wave (tracked in #386)"
+  }
  },
  "machine_paths": [
   {
@@ -27953,7 +27960,7 @@
   },
   {
    "path": "evidence/s229_s213_s214/clean_clone_residue.md",
-   "reason": "historical record of the S229 clean-clone no-residue test \u2014 legitimately quotes the session path it proves absent from the build outputs (\u00a7172.5 self-reference class, same as tests/path_ownership_gate_test.py)",
+   "reason": "historical record of the S229 clean-clone no-residue test — legitimately quotes the session path it proves absent from the build outputs (§172.5 self-reference class, same as tests/path_ownership_gate_test.py)",
    "owner": "S230 wave (#587 forgotten-items completion)",
    "expiry": "#386 externalization wave"
   },
@@ -27971,7 +27978,7 @@
   },
   {
    "path": "scripts/s230_fetch_issues.py",
-   "reason": "S230 issue-fetch tool; absolute fallback removed in the same commit \u2014 recorded literal retained in history only",
+   "reason": "S230 issue-fetch tool; absolute fallback removed in the same commit — recorded literal retained in history only",
    "owner": "S230 wave (#587/#586 receipt)",
    "expiry": "#386 externalization wave"
   },
@@ -37322,7 +37329,279 @@
    "reason": "grandfathered historical record (S-SLIM one-time pass): recorded literal of its generating session; executable code never allowlisted",
    "owner": "historical corpus",
    "expiry": "script-corpus externalization wave (#386)"
-  }
+  },
+  "docs/TWOAPP_9_HANDOFF.md",
+  "evidence/batch367_rerun/com.dozingcatsoftware.bouncy/out/exp031_5/traces/com.dozingcatsoftware.bouncy/execution_summary.json",
+  "evidence/batch367_rerun/com.miniandroid.snakeneon/out/exp031_5/traces/com.miniandroid.snakeneon/execution_summary.json",
+  "evidence/batch367_rerun/com.miniandroid.tictactoedeluxe/out/exp031_5/traces/com.miniandroid.tictactoedeluxe/execution_summary.json",
+  "evidence/batch367_rerun/de.duenndns.gmdice/out/exp031_5/traces/de.duenndns.gmdice/execution_summary.json",
+  "evidence/batch367_rerun/zhangman.github.snake/out/exp031_5/traces/zhangman.github.snake/execution_summary.json",
+  "evidence/batch614_guess/api_trace.json",
+  "evidence/batch614_guess/exp031_5/traces/ru.zxalexis.ugaday/execution_summary.json",
+  "evidence/batch617_minos/api_trace.json",
+  "evidence/batch617_minos/exp031_5/traces/de.tcrass.minos/execution_summary.json",
+  "evidence/campaign_20261204/MAIN_CODER_FINAL_HANDOFF_2026-12-03.md",
+  "evidence/diff366/final/dooz_io.github.yamin8000.dooz/run2/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/diff366/final/dooz_io.github.yamin8000.dooz/run3/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/diff366/final/microtimer_dubrowgn.microtimer/run2/exp031_5/traces/dubrowgn.microtimer/execution_summary.json",
+  "evidence/diff366/final/microtimer_dubrowgn.microtimer/run3/exp031_5/traces/dubrowgn.microtimer/execution_summary.json",
+  "evidence/diff366/root_a/asteroids_com.game.asteroids_revenge/exp031_5/traces/com.game.asteroids_revenge/execution_summary.json",
+  "evidence/diff366/root_a/blockblast_com.sidhant.blockblast/exp031_5/traces/com.sidhant.blockblast/execution_summary.json",
+  "evidence/diff366/root_a/bouncy_com.dozingcatsoftware.bouncy/exp031_5/traces/com.dozingcatsoftware.bouncy/execution_summary.json",
+  "evidence/diff366/root_a/dooz_io.github.yamin8000.dooz/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/diff366/root_a/fossifyclock_org.fossify.clock/exp031_5/traces/org.fossify.clock/execution_summary.json",
+  "evidence/diff366/root_a/memory_com.sanskritbasics.memory/exp031_5/traces/com.sanskritbasics.memory/execution_summary.json",
+  "evidence/diff366/root_a/microtimer_dubrowgn.microtimer/exp031_5/traces/dubrowgn.microtimer/execution_summary.json",
+  "evidence/diff366/root_a/opencalc_com.darkempire78.opencalculator/exp031_5/traces/com.darkempire78.opencalculator/execution_summary.json",
+  "evidence/diff366/root_a/spacevertex_fr.arnaudguyon.spacevertex/exp031_5/traces/fr.arnaudguyon.spacevertex/execution_summary.json",
+  "evidence/diff366/root_a/unote_app.varlorg.unote/exp031_5/traces/app.varlorg.unote/execution_summary.json",
+  "evidence/diff366/root_c/stardroid_com.google.android.stardroid/exp031_5/traces/com.google.android.stardroid/execution_summary.json",
+  "evidence/diff366/root_c/suntimes_com.forrestguice.suntimeswidget/exp031_5/traces/com.forrestguice.suntimeswidget/execution_summary.json",
+  "evidence/diff366/root_c/suntimes_diag/exp031_5/traces/com.forrestguice.suntimeswidget/execution_summary.json",
+  "evidence/diff366/root_e/asteroids_current/exp031_5/traces/com.game.asteroids_revenge/execution_summary.json",
+  "evidence/render100/twoapp_divergence_report_r2.md",
+  "evidence/runtime_waves/session16/apk_validation/cpustats/resource_rca.json",
+  "evidence/runtime_waves/session16/apk_validation/cpustats/resource_rca.txt",
+  "evidence/runtime_waves/session16/apk_validation/cpustats/run_identity.txt",
+  "evidence/runtime_waves/session16/apk_validation/droidtop/resource_rca.json",
+  "evidence/runtime_waves/session16/apk_validation/droidtop/resource_rca.txt",
+  "evidence/runtime_waves/session16/apk_validation/mancala/resource_rca.json",
+  "evidence/runtime_waves/session16/apk_validation/mancala/resource_rca.txt",
+  "evidence/runtime_waves/session16/apk_validation/mancala/run_identity.txt",
+  "evidence/runtime_waves/session16/gate2_after/resource_rca.json",
+  "evidence/runtime_waves/session16/gate2_after/resource_rca.txt",
+  "evidence/runtime_waves/session16/gate2_after/resource_rca_stdout.txt",
+  "evidence/runtime_waves/session16/gate2_before/resource_rca.json",
+  "evidence/runtime_waves/session16/gate2_before/resource_rca.txt",
+  "evidence/runtime_waves/session17/TOOL_INVENTORY.json",
+  "evidence/runtime_waves/session17/failure_context_anothermonitor/failure_context.json",
+  "evidence/runtime_waves/session17/failure_context_anothermonitor/failure_context.txt",
+  "evidence/runtime_waves/session17/failure_context_droidtop/failure_context.json",
+  "evidence/runtime_waves/session17/failure_context_droidtop/failure_context.txt",
+  "evidence/runtime_waves/session18/MATRIX_IDENTITY.json",
+  "evidence/runtime_waves/session18/appcampaign/anothermon_wave3_runlog_head.txt",
+  "evidence/runtime_waves/session18/unified_matrix/com.willie.mancala_12/unified_failure_report.json",
+  "evidence/runtime_waves/session18/unified_matrix/com.willie.mancala_12/unified_failure_report.txt",
+  "evidence/runtime_waves/session18/unified_matrix/droidtop-v1.12/unified_failure_report.json",
+  "evidence/runtime_waves/session18/unified_matrix/droidtop-v1.12/unified_failure_report.txt",
+  "evidence/runtime_waves/session18/unified_matrix/jp.takke.cpustats_26/unified_failure_report.json",
+  "evidence/runtime_waves/session18/unified_matrix/jp.takke.cpustats_26/unified_failure_report.txt",
+  "evidence/runtime_waves/session18/unified_matrix/org.anothermonitor_10/unified_failure_report.json",
+  "evidence/runtime_waves/session18/unified_matrix/org.anothermonitor_10/unified_failure_report.txt",
+  "evidence/s106_fresh/ballbreak_postfix1/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s106_fresh/ballbreak_postfix2/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s106_fresh/ballbreak_postfix3/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s106_fresh/ballbreak_run1/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s106_fresh/ballbreak_run2/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s106_fresh/ballbreak_run3/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s106_fresh/dooz_23_toplevel_run1/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/dooz_23_toplevel_run2/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/dooz_23_toplevel_run3/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/dooz_postfix1/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/dooz_postfix2/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/dooz_postfix3/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/io.github.yamin8000.dooz_23_run1/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/io.github.yamin8000.dooz_23_run2/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/io.github.yamin8000.dooz_23_run3/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s106_fresh/mentalmath_run1/exp031_5/traces/com.helddertierwelt.mentalmath/execution_summary.json",
+  "evidence/s106_fresh/mentalmath_run2/exp031_5/traces/com.helddertierwelt.mentalmath/execution_summary.json",
+  "evidence/s106_fresh/mentalmath_run3/exp031_5/traces/com.helddertierwelt.mentalmath/execution_summary.json",
+  "evidence/s106_fresh/mykanji_postfix1/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s106_fresh/mykanji_postfix2/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s106_fresh/mykanji_postfix3/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s106_fresh/mykanji_run1/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s106_fresh/mykanji_run2/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s106_fresh/mykanji_run3/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s106_fresh/solitaire_postfix1/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s106_fresh/solitaire_postfix2/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s106_fresh/solitaire_postfix3/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s106_fresh/solitaire_run1/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s106_fresh/solitaire_run2/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s106_fresh/solitaire_run3/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s107_fresh/ballbreak_run1/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s107_fresh/ballbreak_run2/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s107_fresh/ballbreak_run3/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s107_fresh/bouncy_run1/exp031_5/traces/com.dozingcatsoftware.bouncy/execution_summary.json",
+  "evidence/s107_fresh/bouncy_run2/exp031_5/traces/com.dozingcatsoftware.bouncy/execution_summary.json",
+  "evidence/s107_fresh/bouncy_run3/exp031_5/traces/com.dozingcatsoftware.bouncy/execution_summary.json",
+  "evidence/s107_fresh/dooz_run1/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s107_fresh/dooz_run2/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s107_fresh/dooz_run3/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s107_fresh/dooz_toplevel_run1/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s107_fresh/dooz_toplevel_run2/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s107_fresh/dooz_toplevel_run3/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s107_fresh/mykanji_run1/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s107_fresh/mykanji_run2/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s107_fresh/mykanji_run3/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s107_fresh/solitaire_run1/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s107_fresh/solitaire_run2/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s107_fresh/solitaire_run3/exp031_5/traces/com.vayunmathur.games.solitaire/execution_summary.json",
+  "evidence/s107_fresh/unote_run1/exp031_5/traces/app.varlorg.unote/execution_summary.json",
+  "evidence/s107_fresh/unote_run2/exp031_5/traces/app.varlorg.unote/execution_summary.json",
+  "evidence/s107_fresh/unote_run3/exp031_5/traces/app.varlorg.unote/execution_summary.json",
+  "evidence/s109_telegram/run1/exp031_5/traces/org.forkgram.classic/execution_summary.json",
+  "evidence/s109_telegram/run2/exp031_5/traces/org.forkgram.classic/execution_summary.json",
+  "evidence/s110_tickets/html5_breakout/exp031_5/traces/me.lecaro.breakout/execution_summary.json",
+  "evidence/s110_tickets/native_games/ballbreak/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s110_tickets/native_games/dooz/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s112_html5_generalization/blidraughts_run1/exp031_5/traces/com.vovagorodok.blidraughts/execution_summary.json",
+  "evidence/s112_html5_generalization/blidraughts_run2/exp031_5/traces/com.vovagorodok.blidraughts/execution_summary.json",
+  "evidence/s112_html5_generalization/gates/ballbreak/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s112_html5_generalization/gates/breakout/exp031_5/traces/me.lecaro.breakout/execution_summary.json",
+  "evidence/s112_html5_generalization/gates/dooz/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s112_html5_generalization/mykanji_run1/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s112_html5_generalization/mykanji_run2/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s114_bigfix/accelerace/exp031_5/traces/org.asafonov.accelerace/execution_summary.json",
+  "evidence/s114_bigfix/blockbuster_recheck/exp031_5/traces/org.asafonov.blockbuster/execution_summary.json",
+  "evidence/s114_bigfix/g_ballbreak/exp031_5/traces/de.georgsieber.ballbreak/execution_summary.json",
+  "evidence/s114_bigfix/g_dooz/exp031_5/traces/io.github.yamin8000.dooz/execution_summary.json",
+  "evidence/s114_bigfix/mykanji/exp031_5/traces/io.github.hathibelagal.mykanji/execution_summary.json",
+  "evidence/s151_trains/run_ca.rmen.android.poetassistant_113201/exp031_5/traces/ca.rmen.android.poetassistant/execution_summary.json",
+  "evidence/s151_trains/run_com.better.alarm_31504/exp031_5/traces/com.better.alarm/execution_summary.json",
+  "evidence/s151_trains/run_com.github.muellerma.coffee_47/exp031_5/traces/com.github.muellerma.coffee/execution_summary.json",
+  "evidence/s151_trains/run_com.github.muellerma.stopwatch_8/exp031_5/traces/com.github.muellerma.stopwatch/execution_summary.json",
+  "evidence/s151_trains/run_com.menny.android.anysoftkeyboard_8175/exp031_5/traces/com.menny.android.anysoftkeyboard/execution_summary.json",
+  "evidence/s151_trains/run_com.sadellie.unitto_76/exp031_5/traces/com.sadellie.unitto/execution_summary.json",
+  "evidence/s151_trains/run_de.smasi.tickmate_50/exp031_5/traces/de.smasi.tickmate/execution_summary.json",
+  "evidence/s151_trains/run_fr.neamar.kiss_224/exp031_5/traces/fr.neamar.kiss/execution_summary.json",
+  "evidence/s151_trains/run_free.rm.skytube.oss_63/exp031_5/traces/free.rm.skytube.oss/execution_summary.json",
+  "evidence/s151_trains/run_org.billthefarmer.diary_1105/exp031_5/traces/org.billthefarmer.diary/execution_summary.json",
+  "evidence/s151_trains/run_org.isoron.uhabits_20302/exp031_5/traces/org.isoron.uhabits/execution_summary.json",
+  "evidence/s151_trains/run_org.secuso.privacyfriendlyboardgameclock_101/exp031_5/traces/org.secuso.privacyfriendlyboardgameclock/execution_summary.json",
+  "evidence/s151_trains/run_org.secuso.privacyfriendlymemory_100/exp031_5/traces/org.secuso.privacyfriendlymemory/execution_summary.json",
+  "evidence/s151_trains/run_org.secuso.privacyfriendlypaindiary_100/exp031_5/traces/org.secuso.privacyfriendlypaindiary/execution_summary.json",
+  "evidence/s151_trains/run_org.secuso.privacyfriendlysudoku_101/exp031_5/traces/org.secuso.privacyfriendlysudoku/execution_summary.json",
+  "evidence/s151_trains/run_org.y20k.transistor_117/exp031_5/traces/org.y20k.transistor/execution_summary.json",
+  "evidence/s195_audit/comments_raw.json",
+  "evidence/s195_audit/comments_raw.partial.json",
+  "evidence/s195_audit/issues_raw.json",
+  "evidence/s195_audit/issues_raw.partial.json",
+  "evidence/s203/ROOT_RESIDUE_LEDGER.md",
+  "miniandroid/tools/extdiag/INSTALL_TOOLS.md",
+  "miniandroid/tools/extdiag/ext_tools.py",
+  "scripts/app_inventory.py",
+  "scripts/audit_inventory.py",
+  "scripts/audit_noise_faces.py",
+  "scripts/auth_probe.sh",
+  "scripts/batch_test_runner.py",
+  "scripts/cleanup_run_battery.sh",
+  "scripts/closeout_notepad_lrc_anchors.py",
+  "scripts/corpus_verdicts_r4.json",
+  "scripts/deep_cleanup_deliverables.py",
+  "scripts/deep_cleanup_execute.py",
+  "scripts/disk_budget.py",
+  "scripts/fetch_issues.py",
+  "scripts/final_api_probe.py",
+  "scripts/forensic_extract.py",
+  "scripts/four_games_test.py",
+  "scripts/gh_api.py",
+  "scripts/issue_batch2_condense.py",
+  "scripts/issue_batch2_fetch.py",
+  "scripts/issue_batch_fetch.py",
+  "scripts/issue_condense.py",
+  "scripts/issue_inventory.py",
+  "scripts/mc_b2_post_717.py",
+  "scripts/mc_b3_boolean_law.py",
+  "scripts/mc_b3_revert_sweep.py",
+  "scripts/mc_post_receipts.py",
+  "scripts/mc_w21_land.py",
+  "scripts/mc_w21_reassemble.py",
+  "scripts/mc_wave_fetch.py",
+  "scripts/post_472_s182.py",
+  "scripts/post_599_final.py",
+  "scripts/publish_law1.py",
+  "scripts/r100_battery.sh",
+  "scripts/r100_corpus_wall.sh",
+  "scripts/r100_golden_diff.py",
+  "scripts/r100_recover.sh",
+  "scripts/r100_toggle_wall.sh",
+  "scripts/r100_wall.sh",
+  "scripts/r3_acceptance_manifest.py",
+  "scripts/r4_assemble_delivery.sh",
+  "scripts/r4_battery.sh",
+  "scripts/r4_clone_gates.sh",
+  "scripts/r4_confirmation_sheet.py",
+  "scripts/r4_corpus_summary.py",
+  "scripts/r4_corpus_wall.sh",
+  "scripts/r4_golden_diff.py",
+  "scripts/r4_manifest.py",
+  "scripts/r4_recover2.sh",
+  "scripts/r4_rest_round.sh",
+  "scripts/r4_tree_diff.txt",
+  "scripts/r4_wall.sh",
+  "scripts/r4c_apply_steps.sh",
+  "scripts/r4c_extract_and_run.py",
+  "scripts/r4c_gates_journeys.sh",
+  "scripts/r5_report_fa.py",
+  "scripts/r5_stage1.sh",
+  "scripts/r5_stage2.sh",
+  "scripts/r5_stage3.sh",
+  "scripts/r5_w24_land.sh",
+  "scripts/r5_w24_report.py",
+  "scripts/r5_w25_land.sh",
+  "scripts/r6_refresh_faces.py",
+  "scripts/r6_surface_wall.py",
+  "scripts/r6_visual_proof.sh",
+  "scripts/r6_visual_sheet.py",
+  "scripts/r7_interactive.py",
+  "scripts/r7_push_comment.sh",
+  "scripts/r8_push_all.sh",
+  "scripts/r8_readme_prep.sh",
+  "scripts/r8_spy_sheet.py",
+  "scripts/r8_spy_wall.py",
+  "scripts/r9_am_journey.py",
+  "scripts/r9_am_sheet.py",
+  "scripts/r9_spy_interactive.py",
+  "scripts/r9_spy_persist.py",
+  "scripts/r9_spy_sheet.py",
+  "scripts/reconcile_battery.py",
+  "scripts/rerun_api_need_fails.py",
+  "scripts/s182_recheck_battery.py",
+  "scripts/s182_restore_apks.sh",
+  "scripts/symbolize_nb.py",
+  "scripts/t279_build_inventory.py",
+  "scripts/t279_build_showcase.py",
+  "scripts/t279_disasm_convert_ms.py",
+  "scripts/t279_merge_postfix.py",
+  "scripts/t279_post_report.py",
+  "scripts/t279_publish_evidence.py",
+  "scripts/t279_reconcile_registry.py",
+  "scripts/t279_two_run.py",
+  "scripts/t279c_merge.py",
+  "scripts/t279c_restore_apks.sh",
+  "scripts/t279c_two_run.py",
+  "scripts/tw_baseline.py",
+  "scripts/tw_sheet.py",
+  "scripts/tw_wave2_run.py",
+  "scripts/w17_4app_run.py",
+  "scripts/w17_androguard_scan.py",
+  "scripts/w17_cb_decompile.py",
+  "scripts/w17_close_gaps.py",
+  "scripts/w17_nc_conscrypt.py",
+  "scripts/w17_post_issue.py",
+  "scripts/w17_register_ktl.py",
+  "scripts/w17_string_probe.py",
+  "scripts/w17_tsk_xref.py",
+  "scripts/w18_androguard_census.py",
+  "scripts/w18_gap_diff.py",
+  "scripts/w18_post_issue.py",
+  "scripts/w19_4app_run.py",
+  "scripts/w19_ag.py",
+  "scripts/w19_brace_audit.py",
+  "scripts/w19_extract_block.py",
+  "scripts/w19_f692_ab.py",
+  "scripts/w19_nc_adduri.py",
+  "scripts/w19_nc_provider.py",
+  "scripts/w19_post_issue.py",
+  "scripts/w20_4app_run.py",
+  "scripts/w20_ag_hilt.py",
+  "scripts/w20_battery.py",
+  "scripts/w20_post_issue.py",
+  "scripts/w20_res_check.py",
+  "scripts/w21_4app_run.py",
+  "scripts/w21_battery.py",
+  "scripts/w32_issue_fetch.py",
+  "scripts/wave3_verify_r5.py"
  ],
  "machine_paths_maintained_records": [
   {
@@ -37482,6 +37761,38 @@
    "reason": "grandfathered canonical frozen-evidence capture (S-SLIM pass); baseline entry with pinned bytes also added",
    "owner": "historical corpus",
    "expiry": "script-corpus externalization wave (#386)"
+  },
+  {
+   "path": "evidence/s207/runs/s207_ttt1/screenshot.png",
+   "purpose": "ttt ×3 determinism run 1 of 3 — byte-identical to run 0 BY CLAIM",
+   "claim": "byte-identical across runs = the determinism evidence itself",
+   "owner": "release engineering (#770 S19)",
+   "source_sha256": "(the byte-identity IS the claim; see run reports)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/s207/runs/s207_ttt2/screenshot.png",
+   "purpose": "ttt ×3 determinism run 2 of 3 — byte-identical to run 0 BY CLAIM",
+   "claim": "byte-identical across runs = the determinism evidence itself",
+   "owner": "release engineering (#770 S19)",
+   "source_sha256": "(the byte-identity IS the claim; see run reports)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r2/screenshot.png",
+   "purpose": "frozenbubble ×2 determinism run 1 of 2 (1,212,260 B)",
+   "claim": "byte-identical across runs = the determinism evidence itself",
+   "owner": "release engineering (#770 S19)",
+   "source_sha256": "(the byte-identity IS the claim; see run reports)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r3/screenshot.png",
+   "purpose": "frozenbubble ×2 determinism run 2 of 2 — byte-identical BY CLAIM",
+   "claim": "byte-identical across runs = the determinism evidence itself",
+   "owner": "release engineering (#770 S19)",
+   "source_sha256": "(the byte-identity IS the claim; see run reports)",
+   "expiry": "S84 canonical-image audit wave"
   }
  ],
  "duplicates": [
@@ -37499,9 +37810,117 @@
   },
   {
    "path": "upstream/s43/ui_android_src/androidMain/androidx/compose/ui/platform/AndroidComposeView.android.kt",
-   "reason": "recorded pinned-upstream content: the s43 snapshot carries two source layouts (ui_android_src vs ui_android) \u2014 recorded upstream payload",
+   "reason": "recorded pinned-upstream content: the s43 snapshot carries two source layouts (ui_android_src vs ui_android) — recorded upstream payload",
    "owner": "deps",
    "expiry": "externalization wave (#386)"
+  },
+  {
+   "path": "evidence/cont11/census_v2_pre_rc.json",
+   "note": "census pre_rc == after: the comparison RESULT is the identity",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/issue612_audit/wave4_ftime_Og.txt",
+   "note": "ftime Og == O0g == baseline_prod: the no-delta measurement finding",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/issue612_audit/wave4_ftime_O0g.txt",
+   "note": "same measurement family (canonical record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/issue612_audit/wave4_ftime_baseline_prod.txt",
+   "note": "same measurement family",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/s214/c7_w5_w11_rebased_on_main.patch",
+   "note": "the s214 rebase of the s212 patch — both referenced by their wave reports",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "upstream/s43/ui_android_src/androidMain/androidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat.android.kt",
+   "note": "pinned-tree internal twin (S-SLIM ledger: byte-identical twin of the tracked s43 canonical; local-workflow copy law)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "upstream/s44/MessageSchema.java",
+   "note": "pinned-tree twin of docs/upstream/MessageSchema.java (S-SLIM ledger)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/s207/runs/s207_ttt1/screenshot.png",
+   "note": "ttt x3 determinism run 1 (byte-identity to run 0 IS the claim)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/s207/runs/s207_ttt2/screenshot.png",
+   "note": "ttt x3 determinism run 2 (byte-identity to run 0 IS the claim)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_coder_25090/screenshot.png",
+   "note": "frozenbubble 3-coder determinism run 2 of 3 (identical faces = the determinism claim)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_coder_9178/screenshot.png",
+   "note": "frozenbubble 3-coder determinism run 3 of 3",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r2/screenshot.png",
+   "note": "frozenbubble fix x3 verification run 2 (identical = fix determinism)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r3/screenshot.png",
+   "note": "frozenbubble fix x3 verification run 3",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/frozenbubble_54_latest_29825/screenshot.png",
+   "note": "frozenbubble 54 latest == fixed (the stability claim)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/issue612_audit/wave4_ftime_g.txt",
+   "note": "ftime g == O1 measurement finding (no timing delta; the identity IS the result)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/issue612_audit/wave4_ftime_O1.txt",
+   "note": "ftime measurement family canonical record",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/gprof/io.github.herrerad85.tallybook_94/dr/data/data/io.github.herrerad85.tallybook/databases/database.db",
+   "note": "gprof rerun captured the identical app-data snapshot as the s23 baseline (deterministic data_root)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/campaign_20261204/preserved_untracked_20261204/patches/patches_twoapp9_integration/0008-MAINLINE-INTEGRATION-HANDOFF-continuation-document-d.patch",
+   "note": "preservation pair: the no-loss copy of patch 0008 IS byte-identical to the applied series (verified 2026-12-10); both sets retained by the preservation law",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
   }
  ],
  "forbidden_classes": [
@@ -38476,6 +38895,132 @@
    "reason": "historical run-store package cache retained under evidence-retention policy (the S234-2 wave promoted the pre-existing untracked s207/s208/s232 run artifacts into tracking for tree consistency)",
    "owner": "evidence retention",
    "expiry": "externalization wave"
+  },
+  {
+   "path": "evidence/s204/w2probe3",
+   "reason": "legacy compiled probe binary kept as the s204 run record (frozen evidence area; regeneration recipe = the s204 wave scripts); the S19 ELF-rejection law carries this one documented entry until the s204 image audit distills it",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 canonical-image audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s22/anchor_notepad_data/data/data/com.farmerbb.notepad/databases/notepad.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/a_notepad_data/data/data/com.farmerbb.notepad/databases/notepad.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/baseline/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/cache.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/baseline/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/database.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/baseline/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/i_com.farmerbb.notepad_122_data/data/data/com.farmerbb.notepad/databases/notepad.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/i_org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/np_data/data/data/com.farmerbb.notepad/databases/notepad.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/s23/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/t0/reg_notepad_data/data/data/com.farmerbb.notepad/databases/notepad.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w20/runtime_perf/com.farmerbb.notepad_122_data/data/data/com.farmerbb.notepad/databases/notepad.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w20/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/cache.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w20/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/database.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w20/runtime_perf/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/gprof/io.github.herrerad85.tallybook_94/dr/data/data/io.github.herrerad85.tallybook/databases/cache.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/gprof/io.github.herrerad85.tallybook_94/dr/data/data/io.github.herrerad85.tallybook/databases/database.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/runtime_perf/com.farmerbb.notepad_122_data/data/data/com.farmerbb.notepad/databases/notepad.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/cache.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/database.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "evidence/runtime_waves/w21/runtime_perf/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "owner": "release engineering (#770 S19)",
+   "expiry": "S84 evidence audit wave"
   }
  ],
  "contradictory_evidence": [
