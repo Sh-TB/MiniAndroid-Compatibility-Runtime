@@ -231,6 +231,15 @@ public:
     // Returns 0 when nothing is declared.
     uint32_t resolve_activity_theme(const std::string& apk_path,
                                     const std::string& activity_class);
+    // ── F-NEW-875 (S39, #599): AOSP ActivityInfo.loadLabel for one
+    // activity class — the ActivityThread.performLaunchActivity title
+    // source. Resolution order (the loadLabel law): the component's
+    // nonLocalizedLabel literal, else its labelRes through the ARSC
+    // (resolve_string), else the plain-text label_ref via find_id (the
+    // F-094 pattern), else the <application android:label> (resolved
+    // the same way). Returns "" on an honest miss — never invented.
+    std::string resolve_activity_label(const std::string& apk_path,
+                                       const std::string& activity_class);
     // ── F-C4-565 (W4): the <application android:theme> of the loaded APK
     // (ActivityInfo.getThemeResource base authority + ContextThemeWrapper
     // initializeTheme setTo seed — see set_activity_theme). Cached per APK.

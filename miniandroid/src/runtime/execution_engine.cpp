@@ -11105,6 +11105,21 @@ nlohmann::json ExecutionEngine::consume_pending_intent() {
         miniandroid::resources::ResourceRuntime::instance().set_activity_theme(
             b_theme);
     }
+    // ── F-NEW-875 (S39, #599): load B's title BEFORE its onCreate — the
+    // same ActivityThread.performLaunchActivity window as the theme bind
+    // above (ActivityInfo.loadLabel → attach → mTitle; Activity.getTitle
+    // answers it inside onCreate).
+    {
+        std::string b_label =
+            miniandroid::resources::ResourceRuntime::instance()
+                .resolve_activity_label(apk_path_, cls);
+        if (!b_label.empty()) {
+            as->set_activity_title(b_id, b_label);
+            std::cerr << "[F875-TITLE] G08 activity " << cls << " obj#"
+                      << b_id << " title=\"" << b_label
+                      << "\" (ActivityInfo.loadLabel law)" << std::endl;
+        }
+    }
     dispatch_cb("onCreate", b_id, cls, intent_arg, "callbacks");
     // ── CODER7 WAVE-7: foreign ACTIVITY EXECUTION evidence ──────────────
     // LoadedApk-lite (the W6 store-dex ingestion): a launched activity

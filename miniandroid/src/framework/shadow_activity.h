@@ -352,6 +352,21 @@ public:
     // post-launch probes (click-test android:onClick dispatch) can invoke
     // handlers with the REAL activity instance as `this`.
     void set_activity_heap_id(uint32_t id) { current_activity_id_ = id; }
+    // ── F-NEW-875 (S39, #599): the AOSP Activity.mTitle model ──────────
+    // ActivityThread.performLaunchActivity loads the title through
+    // ActivityInfo.loadLabel (the component label, else the application
+    // label) BEFORE attach; Activity.setTitle(CharSequence) overwrites
+    // it afterwards. Stored per activity OBJECT (keyed by heap oid) —
+    // the app's bytecodes never iget the framework field directly (only
+    // the getTitle()/setTitle() methods), so a shadow-side store cannot
+    // drift from the interpreter's field view.
+    void set_activity_title(uint32_t activity_obj_id, const std::string& t) {
+        if (activity_obj_id != 0) activity_titles_[activity_obj_id] = t;
+    }
+    std::string activity_title(uint32_t activity_obj_id) const {
+        auto it = activity_titles_.find(activity_obj_id);
+        return it == activity_titles_.end() ? std::string() : it->second;
+    }
     // ENG-116 (MW-008): once-per-activity options-menu drain flag
     bool options_menu_drained() const { return options_menu_drained_; }
     void set_options_menu_drained() { options_menu_drained_ = true; }
@@ -660,6 +675,10 @@ private:
     // activity/receiver object id.
     std::map<uint32_t, uint32_t> base_contexts_;
     std::map<uint32_t, std::string> base_context_classes_;
+    // F-NEW-875 (S39): per-activity title (AOSP Activity.mTitle — loaded
+    // by ActivityThread at launch, overwritten by setTitle). Keyed by the
+    // activity object id.
+    std::map<uint32_t, std::string> activity_titles_;
     // F-NEW-197: createConfigurationContext law — derived context id →
     // the override Configuration heap object (bounded evidence record).
     std::map<uint32_t, uint32_t> config_overrides_;

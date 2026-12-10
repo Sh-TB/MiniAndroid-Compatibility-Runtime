@@ -913,6 +913,92 @@ uint32_t ResourceRuntime::resolve_activity_theme(
     return resid;
 }
 
+// F-NEW-875 (S39, #599): AOSP ActivityInfo.loadLabel for one activity —
+// the ActivityThread.performLaunchActivity title source. Mirrors the
+// resolve_activity_theme matching conventions (descriptor/dotted/short
+// forms), then applies the loadLabel resolution order: the component's
+// own nonLocalizedLabel literal → labelRes through the ARSC → the
+// plain-text label_ref (find_id, the F-094 pattern) → the application
+// label (label literal → application_label_resid through the ARSC →
+// label_ref form). "" = honest miss, never invented.
+std::string ResourceRuntime::resolve_activity_label(
+        const std::string& apk_path, const std::string& activity_class) {
+    if (!ensure_loaded(apk_path)) return std::string();
+    std::vector<uint8_t> mf = apk_.extract_entry_cached("AndroidManifest.xml");
+    if (mf.empty()) return std::string();
+    apk::ManifestReader mr;
+    apk::ManifestInfo mi = mr.parse(mf);
+
+    std::string want = activity_class;
+    if (!want.empty() && want[0] == 'L' && want.back() == ';') {
+        want = want.substr(1, want.size() - 2);
+        for (auto& c : want)
+            if (c == '/') c = '.';
+    }
+    std::string want_short;
+    {
+        size_t last_dot = want.rfind('.');
+        want_short = last_dot == std::string::npos ? want
+                                                   : want.substr(last_dot);
+        if (!want_short.empty() && want_short[0] == '.') want_short.erase(0, 1);
+    }
+    const apk::ManifestInfo::ActivityInfo* hit = nullptr;
+    for (const auto& act : mi.activities) {
+        std::string nm = act.name;
+        std::string full = nm;
+        if (!full.empty() && full[0] == '.')
+            full = mi.package_name + full;
+        else if (!full.empty() && full.find('.') == std::string::npos)
+            full = mi.package_name + "." + full;
+        if (full == want || nm == want) {
+            hit = &act;
+            break;
+        }
+    }
+    if (!hit) {
+        for (const auto& act : mi.activities) {
+            std::string nm = act.name;
+            if (nm.rfind('.') != std::string::npos &&
+                nm.substr(nm.rfind('.') + 1) == want_short) {
+                hit = &act;
+                break;
+            }
+        }
+    }
+
+    // The component's own label chain.
+    if (hit) {
+        if (!hit->non_localized_label.empty()) return hit->non_localized_label;
+        if (hit->label_resid != 0) {
+            auto s = arsc_.resolve_string(hit->label_resid);
+            if (s.has_value() && !s->empty()) return *s;
+        }
+        if (!hit->label_ref.empty()) {
+            std::string ref = hit->label_ref;
+            if (ref.rfind("@", 0) == 0) ref.erase(0, 1);
+            std::string type = "string", name = ref;
+            size_t slash = ref.find('/');
+            if (slash != std::string::npos) {
+                type = ref.substr(0, slash);
+                name = ref.substr(slash + 1);
+            }
+            if (type.rfind("android:", 0) == 0) type.erase(0, 8);
+            if (auto id = arsc_.find_id(mi.package_name, type, name)) {
+                auto s = arsc_.resolve_string(*id);
+                if (s.has_value() && !s->empty()) return *s;
+            }
+        }
+    }
+
+    // The application-label fallback (the loadLabel law tail).
+    if (!mi.application_label.empty()) return mi.application_label;
+    if (mi.application_label_resid != 0) {
+        auto s = arsc_.resolve_string(mi.application_label_resid);
+        if (s.has_value() && !s->empty()) return *s;
+    }
+    return std::string();
+}
+
 // CONT-68: shared post-hit conversion for theme attr answers (was inline in
 // resolve_theme_attr_typed's base-theme branch; the active-activity-theme
 // authority #1 path reuses it verbatim so both authorities convert values

@@ -7863,6 +7863,32 @@ void DalvikExecutionEngine::run_activity_default_init(const std::string& cls,
                 e.what());
         }
     }
+
+    // ── F-NEW-875 (S39, #599): AOSP Activity-title initialization law ────
+    // ActivityThread.performLaunchActivity, right before activity.attach:
+    //   CharSequence title = activityInfo.loadLabel(...);
+    //   activity.attach(..., title, ...);   // → Activity.mTitle = title
+    // loadLabel order: the component's own label (nonLocalizedLabel, else
+    // labelRes through Resources), falling back to the application label.
+    // The law runs here — the same pre-onCreate attach window as
+    // attachBaseContext above — so Activity.getTitle() inside onCreate
+    // answers the manifest label. CPU Stats #599 evidence: the R8-inlined
+    // setSupportActionBar chain passes Activity.getTitle() into the
+    // ToolbarWidgetWrapper ctor; without this law the title was "" and
+    // the toolbar never received "CPU Stats".
+    {
+        std::string label = resources::ResourceRuntime::instance()
+                                .resolve_activity_label(apk_path_, cls);
+        if (!label.empty() && shadow_registry_ != nullptr) {
+            auto* as875 = shadow_registry_->find_as<framework::ActivityShadow>();
+            if (as875 != nullptr) {
+                as875->set_activity_title(activity_obj_id, label);
+                std::cerr << "[F875-TITLE] activity " << cls << " obj#"
+                          << activity_obj_id << " title=\"" << label
+                          << "\" (ActivityInfo.loadLabel law)" << std::endl;
+            }
+        }
+    }
 }
 
 // ── R-NEW-341 (S40): AOSP handleBindApplication law ──────────────────────

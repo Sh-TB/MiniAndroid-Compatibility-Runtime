@@ -746,6 +746,26 @@ void ManifestReader::process_start_element(const std::string& ns, const std::str
             attrs, "parentActivityName");
         act_info.theme_resid = activity_theme_resid_pending_;
         act_info.theme_ref = activity_theme_ref_pending_;
+        // ── F-NEW-875 (S39, #599): the component's android:label in its
+        // AOSP forms (ActivityInfo.labelRes / nonLocalizedLabel).
+        // REFERENCE (0x01) → label_resid (the identity; resolves through
+        // the ARSC at load time — the A7 law, component side). A literal
+        // string value → non_localized_label verbatim. Never invented;
+        // absent attribute keeps all three fields unset (the loadLabel
+        // law then falls back to the application label).
+        for (const auto& a : attrs) {
+            if (get_string(a.name_index) != "label") continue;
+            if ((a.value_data_type & 0xFF) == 0x01 ||
+                (a.value_data_type & 0xFF) == 0x02) {
+                act_info.label_resid = a.value_data;
+                act_info.non_localized_label.clear();
+            } else {
+                act_info.non_localized_label =
+                    get_attribute_value(attrs, "label");
+                act_info.label_resid = 0;
+            }
+            break;
+        }
         result_.activities.push_back(act_info);
         
         log("Activity: " + current_activity_name_ + (name == "activity-alias" ? " (alias, target=" + current_activity_target_ + ")" : ""));
@@ -1510,6 +1530,17 @@ ManifestInfo ManifestReader::parse_plain_xml(const std::vector<uint8_t>& data) {
 
             ManifestInfo::ActivityInfo act;
             act.name = current_activity_name_;
+            // F-NEW-875 (S39): the plain-text twin of the binary label
+            // capture — "@string/x" reference → label_ref (ARSC find_id
+            // at use time, the F-094 theme_ref pattern); a literal is the
+            // nonLocalizedLabel verbatim.
+            {
+                const std::string lb = extract_attr("android:label");
+                if (!lb.empty()) {
+                    if (lb.rfind("@", 0) == 0) act.label_ref = lb;
+                    else act.non_localized_label = lb;
+                }
+            }
             result_.activities.push_back(act);
             log("Found activity: " + current_activity_name_);
             

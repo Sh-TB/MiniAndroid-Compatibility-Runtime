@@ -8125,6 +8125,28 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
         return CallResult::handled_bool(stack_.empty() &&
                                         current_activity_id_ == 0);
     }
+    // ── F-NEW-875 (S39, #599): AOSP Activity.getTitle / setTitle ─────────
+    // Activity.getTitle answers mTitle — loaded by ActivityThread at launch
+    // through ActivityInfo.loadLabel (the component label, else the
+    // application label) and overwritten by setTitle(CharSequence).
+    // CPU Stats #599 evidence: the R8-inlined setSupportActionBar chain
+    // reads Activity.getTitle() for the ToolbarWidgetWrapper title — the
+    // old ViewShadow WebView-getTitle interception (the user-class
+    // catch-all claimed the obfuscated AppCompatActivity Le/i) answered
+    // "" for the Activity receiver, so the Toolbar never received the
+    // "CPU Stats" title. The per-object title store is the AOSP mTitle
+    // model (see shadow_activity.h).
+    if (m == "getTitle") {
+        return CallResult::handled_string(activity_title(ctx.receiver_id));
+    }
+    if (m == "setTitle" && ctx.args.size() >= 1) {
+        // The CharSequence overload. (The setTitle(int resid) overload
+        // resolves through Resources; the shadow has no Resources access —
+        // an INT argument is honestly ignored here, matching the
+        // never-invented rule.)
+        set_activity_title(ctx.receiver_id, ctx.arg_as_string(0));
+        return CallResult::handled_void();
+    }
     if (m == "getApplicationContext") {
         // [R341-APPCTX] AOSP identity law — serve the bound manifest
         // Application object (Hilt type-checks it; dooz23 Lk2;.b evidence).
@@ -12673,8 +12695,18 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         return CallResult::handled_string(n ? n->web_url : std::string());
     }
     if (m == "getTitle") {
+        // F-NEW-875 (S39, #599): WebView.getTitle answers ONLY for a real
+        // view node (the WebView document title). A receiver with NO node
+        // — e.g. an Activity object that reached this catch-all through
+        // the C013 superclass walk on an R8-renamed appcompat class
+        // (CPU Stats Le/i) — must fall through (not_handled) so the walk
+        // CONTINUES to android/app/Activity and ActivityShadow.getTitle
+        // answers with the loaded manifest label (AOSP Activity.getTitle
+        // → mTitle). The old unconditional answer returned "" for every
+        // such receiver and swallowed the Activity title chain.
         const ViewNode* n = find_node(ctx.receiver_id);
-        return CallResult::handled_string(n ? n->web_title : std::string());
+        if (n) return CallResult::handled_string(n->web_title);
+        return CallResult::not_handled();
     }
     if (m == "canGoBack" || m == "canGoForward") {
         return CallResult::handled_bool(false);

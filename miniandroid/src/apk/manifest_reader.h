@@ -162,6 +162,21 @@ struct ManifestInfo {
         // reference string ("@style/AppTheme.NoActionBar") — resolved via
         // ARSC find_id at use time (no ARSC access inside the parser).
         std::string theme_ref;
+        // ── F-NEW-875 (S39, #599): AOSP ActivityInfo.labelRes /
+        // nonLocalizedLabel — android:label on the COMPONENT. AOSP
+        // ActivityThread.performLaunchActivity loads the activity title
+        // through ActivityInfo.loadLabel BEFORE attach: the component's
+        // own label (nonLocalizedLabel literal, else labelRes resolved
+        // through Resources), falling back to the application label.
+        // The engine previously kept ONLY the application label (A7), so
+        // Activity.getTitle() answered "" and the appcompat
+        // setSupportActionBar-inline chain (CPU Stats PreviewActivity →
+        // ToolbarWidgetWrapper title) never received the "CPU Stats"
+        // title. REFERENCE form → label_resid (identity); literal →
+        // non_localized_label; plain-text "@string/x" → label_ref.
+        uint32_t label_resid = 0;
+        std::string label_ref;
+        std::string non_localized_label;
     };
     std::vector<ActivityInfo> activities;
     
