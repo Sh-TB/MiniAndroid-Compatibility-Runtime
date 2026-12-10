@@ -1,0 +1,55 @@
+From c875592f2ed38dfdce545b7a71b2b1f6e4634399 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Wed, 9 Dec 2026 21:29:45 +0000
+Subject: [PATCH 08/21] S16 G3 follow-up: link stamp back to a NORMAL
+ prerequisite
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The order-only form (my earlier reconstruction guess, superseded in the
+Gate-3 commit's link-recipe fix) never re-triggers a relink — order-only
+prerequisites do not make the target out of date. With the recipe now
+naming its inputs explicitly (never $^), the NORMAL prerequisite is both
+safe (the stamp can never reach ld) and correct: a LIBS-only change
+materializes a NEW stamp with the newest mtime -> 0 compiles + 1 relink.
+
+Re-verified end-to-end (A/B/C): -lrt removed/added/removed -> 0 compiles +
+1 relink each, -lrt present in the link line, .text stable across the
+cycle.
+---
+ miniandroid/Makefile | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/miniandroid/Makefile b/miniandroid/Makefile
+index 246ad8de..ab0108b3 100755
+--- a/miniandroid/Makefile
++++ b/miniandroid/Makefile
+@@ -360,10 +360,11 @@ $(MAIN_OBJECT): $(CXX_CONF_STAMP)
+ $(TEST_OBJECT): $(CXX_CONF_STAMP)
+ $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o: $(CC_CONF_STAMP)
+ $(QUICKJS_OBJECTS): $(QJS_CONF_STAMP)
+-$(EXECUTABLE): | $(LINK_CONF_STAMP)
+-# (S16 reconstruction note: order-only — the link recipe uses $^, so a normal
+-# prerequisite would pass the stamp FILE to ld; order-only still re-links
+-# when the stamp is recreated, matching the verified G3 test-6 semantics.)
++$(EXECUTABLE): $(LINK_CONF_STAMP)
++# (S16 G3: NORMAL prerequisite — a LIBS-only change materializes a NEW stamp
++# with the newest mtime, which re-links the executable without recompiling.
++# The recipe names its inputs explicitly (never $^) so the stamp file can
++# never leak into the linker command line.)
+ 
+ # F-NEW-387 anchor set (CONT-113): the Android-soname ELF anchors
+ # (libm.so/liblog.so/libc.so/libdl.so/libstdc++.so under build/anchor_libs)
+@@ -386,7 +387,7 @@ all: $(EXECUTABLE) anchors
+ 
+ $(EXECUTABLE): $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o
+ 	@mkdir -p $(BUILDDIR)
+-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ $^ $(LIBS) $(FONTS_LIBS)
++	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o $(LIBS) $(FONTS_LIBS)
+ 	@echo "Build complete: $(EXECUTABLE)"
+ 
+ $(THUNK_OBJECT): $(SRCDIR)/jni/native_thunk.S
+-- 
+2.47.3
+

@@ -1,0 +1,94 @@
+From c71a3e394f0fc55468ec751091090126d305b1cc Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Thu, 10 Dec 2026 06:18:17 +0000
+Subject: [PATCH 20/21] =?UTF-8?q?S17=20evidence=20fix:=20regenerate=20the?=
+ =?UTF-8?q?=20DroidTop=20failure=20context=20with=20the=20placeholder=20la?=
+ =?UTF-8?q?w=20(source=20file=20SourceFile=20->=20UNAVAILABLE,=20raw=20dir?=
+ =?UTF-8?q?ective=20preserved=20=E2=80=94=20the=20earlier=20artifact=20pre?=
+ =?UTF-8?q?dated=20the=20fix=20and=20was=20caught=20by=20the=20final=20del?=
+ =?UTF-8?q?iverable=20check)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../failure_context.json                      | 19 ++++++++++---------
+ .../failure_context.txt                       |  2 +-
+ 2 files changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/miniandroid/evidence/session17/failure_context_droidtop/failure_context.json b/miniandroid/evidence/session17/failure_context_droidtop/failure_context.json
+index ff24cbd5..549f9e5d 100644
+--- a/miniandroid/evidence/session17/failure_context_droidtop/failure_context.json
++++ b/miniandroid/evidence/session17/failure_context_droidtop/failure_context.json
+@@ -85,15 +85,15 @@
+     "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+     "com.android.tools.smali.baksmali.Main",
+     "disassemble",
+-    "/tmp/s17_exp/fc_dt/_extracted/classes.dex",
++    "/tmp/s17_exp/fc_dt2/_extracted/classes.dex",
+     "-o",
+-    "/tmp/s17_exp/fc_dt/smali",
++    "/tmp/s17_exp/fc_dt2/smali",
+     "--code-offsets"
+    ],
+    "rc": 0,
+    "status": "OK",
+    "version": "3.0.10 (jar set, --help rc=1)",
+-   "wall_s": 0.747
++   "wall_s": 0.699
+   },
+   "jadx": {
+    "command": [
+@@ -103,13 +103,13 @@
+     "--single-class",
+     "j.d",
+     "-d",
+-    "/tmp/s17_exp/fc_dt/jadx",
++    "/tmp/s17_exp/fc_dt2/jadx",
+     "/home/z/my-project/MiniAndroid-Compatibility-Runtime/corpus/droidtop-v1.12.apk"
+    ],
+    "rc": 0,
+    "status": "OK",
+    "version": "1.5.6",
+-   "wall_s": 1.721
++   "wall_s": 1.541
+   }
+  },
+  "unavailable_capabilities": [],
+@@ -195,15 +195,16 @@
+    "mechanism": "the method carries no .line directives (debug info stripped or never emitted)"
+   },
+   "source_claim": {
+-   "source_file": "SourceFile",
+-   "accuracy": "EXACT",
+-   "mechanism": "baksmali .source directive (DEX debug info)"
++   "source_file": null,
++   "raw_source_directive": "SourceFile",
++   "accuracy": "UNAVAILABLE",
++   "mechanism": "baksmali .source directive carries only the R8 placeholder 'SourceFile' (minified build \u2014 real file name not retained)"
+   },
+   "tool": "baksmali (Google smali fork) --code-offsets"
+  },
+  "decompiled": {
+   "tool": "JADX",
+-  "output_file": "/tmp/s17_exp/fc_dt/jadx/sources/j/d.java",
++  "output_file": "/tmp/s17_exp/fc_dt2/jadx/sources/j/d.java",
+   "accuracy": "RECONSTRUCTED",
+   "correlated_source_line": null,
+   "method_excerpt": [
+diff --git a/miniandroid/evidence/session17/failure_context_droidtop/failure_context.txt b/miniandroid/evidence/session17/failure_context_droidtop/failure_context.txt
+index 4a6c9ff4..c566d7b5 100644
+--- a/miniandroid/evidence/session17/failure_context_droidtop/failure_context.txt
++++ b/miniandroid/evidence/session17/failure_context_droidtop/failure_context.txt
+@@ -20,7 +20,7 @@ SMALI AT THE FAILURE PC (baksmali --code-offsets, exact PC match: True):
+     @0x000b          throw p0 <-- FAILURE PC
+ 
+ SOURCE LINE : UNAVAILABLE — the method carries no .line directives (debug info stripped or never emitted)
+-SOURCE FILE : SourceFile  [EXACT]
++SOURCE FILE : None  [UNAVAILABLE]
+ ------------------------------------------------------------
+ DECOMPILED METHOD (JADX — RECONSTRUCTED, NOT original source):
+                     }
+-- 
+2.47.3
+

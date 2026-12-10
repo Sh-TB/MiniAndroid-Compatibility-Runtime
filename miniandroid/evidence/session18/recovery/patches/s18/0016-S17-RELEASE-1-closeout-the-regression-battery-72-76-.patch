@@ -1,0 +1,241 @@
+From 89cc231eaf21bf91958f254016f1a6e92620ff67 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Thu, 10 Dec 2026 06:16:58 +0000
+Subject: [PATCH 16/21] =?UTF-8?q?S17=20RELEASE=201=20closeout=20=E2=80=94?=
+ =?UTF-8?q?=20the=20regression=20battery=20(72/76,=20exactly=20the=20four?=
+ =?UTF-8?q?=20known=20#769=20signatures,=20zero=20new=20failures)=20+=20th?=
+ =?UTF-8?q?e=20publication=20status=20(BLOCKED:=20credential=20absence)=20?=
+ =?UTF-8?q?+=20the=20prepared=20Issue=20update=20body=20+=20the=20recovery?=
+ =?UTF-8?q?=20package=20manifest?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../evidence/session17/PUBLICATION_STATUS.md  | 54 ++++++++++++
+ .../evidence/session17/battery_s17_72of76.log | 87 +++++++++++++++++++
+ .../issue_update_s17_diagnostics.md           | 57 ++++++++++++
+ 3 files changed, 198 insertions(+)
+ create mode 100644 miniandroid/evidence/session17/PUBLICATION_STATUS.md
+ create mode 100644 miniandroid/evidence/session17/battery_s17_72of76.log
+ create mode 100644 miniandroid/evidence/session17/issue_updates/issue_update_s17_diagnostics.md
+
+diff --git a/miniandroid/evidence/session17/PUBLICATION_STATUS.md b/miniandroid/evidence/session17/PUBLICATION_STATUS.md
+new file mode 100644
+index 00000000..9b628b70
+--- /dev/null
++++ b/miniandroid/evidence/session17/PUBLICATION_STATUS.md
+@@ -0,0 +1,54 @@
++# S17 Release 1 — Remote Publication Status & Recovery Package
++
++Date: 2026-12-10 · Session: S17 (external-tool diagnostics, Release 1).
++
++## Status: REMOTE PUBLICATION **BLOCKED** (credential absence — NOT a code problem)
++
++Same blocker class as S16-F (see evidence/session16/PUBLICATION_STATUS.md),
++re-verified this session:
++
++```
++$ git push origin s17:s17
++fatal: could not read Username for 'https://github.com': No such device or address
++```
++
++- No GitHub token in this sandbox (`/tmp/gh_token` was destroyed with the
++  recycled sandbox that also emptied the working tree at session start —
++  the tree was RESTORED this session from the S16 recovery bundle + a
++  fresh anonymous clone of origin/main @ `698546ee`, verified: branch s16
++  @ `b8039c21`, 14 commits ahead, bundle SHA-256
++  `9836334956507eea271791d953c52f92ba2ff9a3b96a7bff71f65a54f2f7c4b2`
++  matched the COMMIT_MAP record byte-for-byte).
++- Anonymous reads WORK (clone + ls-remote verified); anonymous writes
++  and API writes are impossible; API reads rate-limited.
++
++## Unblocking action (the next authorized operator)
++
++1. Provision a PAT (repo + issues:write scopes) for
++   `Sh-TB/MiniAndroid-Compatibility-Runtime`, then:
++   `cd MiniAndroid-Compatibility-Runtime && git push origin s17:s17`.
++2. Post the prepared Issue update body
++   (`evidence/session17/issue_updates/issue_update_s17_diagnostics.md`)
++   as a comment on the EXISTING master/diagnostics tracker (do NOT open
++   a duplicate Issue — the campaign's no-duplicate law), then read it
++   back from GitHub and record the comment URL here.
++
++## The self-contained recovery package (LOCAL, verified)
++
++- Branch `s17` @ `667df82d` (= s16 b8039c21 + this release commit; the
++  battery-evidence commit may follow on top — see the bundle's
++  COMMIT_MAP for the final head).
++- `evidence/session17/recovery/s17-recovery.bundle` — a git bundle of
++  the full s17 branch, prerequisite origin/main @ 698546ee (fetchable
++  anonymously; verified reachable this session).
++- Restore procedure (tested this session, same steps):
++  clone the remote → `git fetch <bundle> s17:s17` → `git checkout s17`.
++- Patches: `recovery/patches/s17/0001-*.patch` (git format-patch
++  origin/main..s17), the same belt-and-braces as S16.
++
++## What is honestly NOT done without the operator
++
++- The GitHub Issue update (body prepared, see above) — BLOCKED.
++- The PR (branch push) — BLOCKED.
++- Live re-verification of the current GitHub issue state (anonymous API
++  reads are rate-limited) — PENDING.
+diff --git a/miniandroid/evidence/session17/battery_s17_72of76.log b/miniandroid/evidence/session17/battery_s17_72of76.log
+new file mode 100644
+index 00000000..e26d0d21
+--- /dev/null
++++ b/miniandroid/evidence/session17/battery_s17_72of76.log
+@@ -0,0 +1,87 @@
++=== check-source-parity ===
++[PARITY-DORMANT] src/dex/api_dispatcher.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/dalvik_engine.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/exception_system.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/execution_guard.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/execution_observatory.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/renderer/view_renderer.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/resources/real_layout.cpp (documented dormant — not linked)
++[PARITY-OK] 88 core sources manifest-parity
++[PASS] check-source-parity
++[PASS] simple_test
++[PASS] s130_laws_test
++[PASS] gp582_engine_probe_test
++[PASS] w15_dalvik_lit_from16_law_test
++[PASS] g04_hostile_test
++[PASS] g06g08_hostile_test
++[PASS] resource_hostile_test
++[PASS] m3_laneb_index_bound_law_test
++[PASS] lifecycle_law_test
++[PASS] input_pipeline_law_test
++[PASS] linear_layout_law_test
++[PASS] t280_rectf_choreo_law_test
++[PASS] s260_oi04_animation_family_contract_test
++[PASS] s261_array_adapter_store_test
++[PASS] s262_menu_subsystem_test
++[PASS] t283_tablelayout_law_test
++[PASS] g10_layout_law_test
++[PASS] g11_ctor_law_test
++[PASS] mutf8_string_pool_test
++[PASS] resource_core_law_test
++[PASS] resource_config_selection_test
++[PASS] s98_prefs_law_test
++[PASS] s98_scroll_transform_law_test
++[PASS] s98_text_law_test
++[PASS] s106_cia_law_test
++[PASS] s106_gif_law_test
++[PASS] s106_layout_net_law_test
++[PASS] s106_text2_law_test
++[PASS] encoded_value_law_test
++[PASS] gp583_gles_law_test
++[PASS] c9_bitmap_density_law_test
++[FAIL] r25_dispatch_matrix_test (rc=1) — log: build/tests/r25_dispatch_matrix_test.log
++[PASS] gp583_img004_bounds_law_test
++[PASS] gp_dex003_fuzz_law_test
++[PASS] s225m_wave_law_test
++[PASS] s231_view_resource_law_test
++[FAIL] s234_w26_engine_laws_test (rc=1) — log: build/tests/s234_w26_engine_laws_test.log
++[FAIL] s235_lane_laws_test (rc=1) — log: build/tests/s235_lane_laws_test.log
++[FAIL] s236_port_laws_test (rc=1) — log: build/tests/s236_port_laws_test.log
++[PASS] s237_append_bounded_law_test
++[PASS] s238_achievements_audit_test
++[PASS] s239_wave_stack_audit_test
++[PASS] s240_generic_law_battery_test
++[PASS] s241_compare_law_battery_test
++[PASS] s243_font_pipeline_law_test
++[PASS] s244_app_font_discovery_law_test
++[PASS] s245_font_final_matrix_test
++[PASS] s246_layout_closure_law_test
++[PASS] s247_grid_rtl_law_test
++[PASS] s248_sqlite_cursor_contract_test
++[PASS] s249_adapter_position_contract_test
++[PASS] s250_dialog_lifecycle_contract_test
++[PASS] s251_activity_result_contract_test
++[PASS] s252_view_state_flags_contract_test
++[PASS] s263_small_api_gaps_test
++[PASS] s646_boolean_arg_law_test
++[PASS] s647_cpustats_runtime_law_test
++[PASS] s254_version_identity_law_test
++[PASS] s17_focus_laws_test
++[PASS] s18_dimension_rounding_laws_test
++[PASS] s18_weightsum_laws_test
++[PASS] s18_text_layout_laws_test
++[PASS] s18_sql_shadow_laws_test
++[PASS] s18_renderer_surface_laws_test
++[PASS] s18_gravity_direction_laws_test
++[PASS] s18_linear_extras_laws_test
++[PASS] s18_constraint_law_test
++[PASS] s19_grid_scroll_laws_test
++[PASS] s25_laws_test
++[PASS] s27_audit_laws_test
++[PASS] s255_viewgroup_remove_law_test
++[PASS] t9_anim_state_test
++[PASS] t9_device_screen_test
++[PASS] t9_list_indexed_add_test
++[PASS] t9_meminfo_law_test
++[PASS] t9_anim_exec_test
++=== BATTERY RESULT: total=76 pass=72 fail=4 ===
+diff --git a/miniandroid/evidence/session17/issue_updates/issue_update_s17_diagnostics.md b/miniandroid/evidence/session17/issue_updates/issue_update_s17_diagnostics.md
+new file mode 100644
+index 00000000..eafa29e1
+--- /dev/null
++++ b/miniandroid/evidence/session17/issue_updates/issue_update_s17_diagnostics.md
+@@ -0,0 +1,57 @@
++## [S17 RELEASE 1] External-tool diagnostics — execution-failure trace + source-level correlation (evidence-backed)
++
++**IMPLEMENTATION:** Architectural correction honored: the runtime now
++DISCOVERS, VALIDATES, and ORCHESTRATES existing external tools (JADX
++1.5.6, Google's smali-baksmali 3.0.10, Androguard 4.1.4 — official
++releases, SHA-256-pinned in-repo) instead of reimplementing any of
++them. New runtime surface is minimal by design:
++`execution_failure_trace.h` (env-gated JSONL, the resource_trace.h v2
++reliability laws) hooked at 4 exception sites in the live split TUs +
++the dormant monolith mirror, recording failing frame identity, DEX PC,
++exception type+message, handler outcome, DEX path, and a 12-frame
++call-stack snapshot — failure-family only.
++
++**TESTED (real pinned APKs, all evidence in-repo
++`miniandroid/evidence/session17/`):**
++- AnotherMonitor (debug info present): NPE at
++  `NotificationCompat$BigTextStyle.apply` pc=23 — EXACT
++  instruction-boundary match in baksmali `--code-offsets` smali;
++  source line **2125 [EXACT]** via `.line`; `NotificationCompat.java
++  [EXACT]` via `.source`; jadx `/* 2125 */` statement contains the
++  failing `.bigText(...)` call (three-way PC → .line → statement
++  correlation); last-success @0x15 vs first-failure @0x17; 5-frame
++  call chain.
++- DroidTop (R8-minified, stripped): `j/d.b` athrow pc=11 — EXACT PC
++  match (`throw p0`); line/file UNAVAILABLE (honest fallback, the R8
++  `.source "SourceFile"` placeholder downgraded, never fabricated);
++  RECONSTRUCTED jadx context only.
++- Reproducibility: 3/3 runs byte-identical
++  (`df2a6c9a89bc38dc1ffcc2b7ebf679d11c39c180237895bb8e6b442d028d2f32`).
++- NORMAL-mode overhead: **+0.18%** (noise band; 3× each arm).
++- Tool honesty: every INSTALLED claim is probe-rc=0-verified (never
++  presence); apktool + retrace MISSING with actionable install
++  instructions (the live missing-tool demo).
++- Regression: 76-test battery unchanged (the four known #769
++  signatures, zero new failures — log in-repo).
++
++**PRE-EXISTING DEFECT FOUND (not fixed, out of session scope):**
++`MINIANDROID_GFX_PROVENANCE=1` (set by `--trace-live`) flushes to a
++literal file named `1` in the CWD when a run fails before finalize
++(reproduced via a mis-pathed run; the same class was fixed in the new
++exec trace by binding the output path at begin). One-line R2 hygiene
++item — see `docs/S17_ROADMAP_AND_GAPS.md` F-1.
++
++**RELEASE 2 SCOPE (committed, not open-ended):** APK-open/DEX-parse
++failure rows in the same schema; the unified report generator (runtime
++evidence + external analysis + resource RCA); StackFrame.source_file
++population; multidex identity on the event; 4-APK source-location
++matrix; apktool resource correlation.
++
++**EVIDENCE_STATUS:** all artifacts local in the s17 branch +
++`evidence/session17/recovery/s17-recovery.bundle` (remote publication
++BLOCKED: no credential in this sandbox; restore procedure verified this
++session from the S16 bundle). This comment posts when a token is
++provisioned — see `evidence/session17/PUBLICATION_STATUS.md`.
++
++**Repo refs:** branch `s17` @ `667df82d` (base: `b8039c21` =
++origin/main `698546ee` + the validated S16 chain).
+-- 
+2.47.3
+

@@ -1,0 +1,72 @@
+S18 RECOVERY COMMIT MAP
+=======================
+
+Date: 2026-12-10 · Session: S18 (Tracker Release 2 + release candidate).
+
+RELEASE HEAD (what the bundle carries)
+--------------------------------------
+Branch: s18 @ 3be27485
+  "S18 RELEASE 2 — the unified failure report + the remaining tracker
+  integration: loading-stage rows (R2-1), StackFrame.source_file
+  (R2-3), multidex DEX identity (R2-4), the 4-APK source-location
+  matrix (R2-5), the androguard resid join (R2-6), the F-1 placeholder
+  fix — plus the release report, the 4-APK unified matrix evidence,
+  and the focused laws test (18/18)"
+
+Base: origin/main @ 698546ee (verified anonymously reachable this
+session). Parent chain: s17 @ c71a3e39 (the S17 Release 1 head, all
+S17 evidence intact — verified at session start, nothing re-run).
+
+THE BUNDLE
+----------
+evidence/session18/recovery/s18-recovery.bundle
+  covers: origin/main..s18 = 698546ee..3be27485
+  SHA-256: af78118f26b8228a29322a7668aea77ff80054e0d9a632b94aa4a7befaa95864
+  (recorded BEFORE this map commit; this COMMIT_MAP commit is an
+  EVIDENCE-ONLY DELTA on top of 3be27485 — the same self-reference
+  note law as the S17 map. The bundle file in the working tree is the
+  byte-exact artifact the SHA covers.)
+
+THE PATCHES (belt and braces)
+-----------------------------
+evidence/session18/recovery/patches/s18/0001..0021 —
+  git format-patch origin/main..3be27485 (the full chain the bundle
+  carries: 12 reconstructed S12-S14/S16 commits + 767/768 closures +
+  the S16/S16-F chain + the S17 Release 1 chain + the S18 release
+  commit).
+
+VERIFIED RESTORE PROCEDURE (same as S16/S17)
+--------------------------------------------
+1. git clone https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime
+   (anonymous read — verified reachable this session)
+2. cd MiniAndroid-Compatibility-Runtime
+3. git fetch <path-to>/s18-recovery.bundle s18:s18
+4. git checkout s18
+5. sha256sum <path-to>/s18-recovery.bundle  → must equal the SHA-256
+   above
+6. verify: git log --oneline -1  → 3be27485
+7. rebuild: cd miniandroid && make -j2 all  (full build ~398 s, rc=0)
+8. smoke:  ./build/miniandroid run -o /tmp/smoke \
+      <org.anothermonitor_10.apk>  → PARTIAL SUCCESS rc=1 (the known
+      face), 2 frames, 99.8% painted screenshot
+9. focused tests: g++ -std=c++17 -O2 -Isrc -Ithird_party/nlohmann_json/include \
+      tests/s18_tracker_release2_laws_test.cpp \
+      -o build/tests/s18_tracker_release2_laws_test && \
+   ./build/tests/s18_tracker_release2_laws_test → 18 pass, 0 fail
+
+WHAT S18 DELIVERED (one-line map)
+---------------------------------
+R2-1 stage_event rows · R2-2 tools/extdiag/unified_failure_report.py ·
+R2-3 frame source_file · R2-4 per_dex_names_ + defining_dex_name_for ·
+R2-5 4-APK matrix (evidence/session18/unified_matrix/) · R2-6 androguard
+ARSC resid join · F-1 rebind_placeholder (GfxProvenance + FileIoTrace +
+ResourceTrace) · tests/s18_tracker_release2_laws_test.cpp (18/18) ·
+evidence/session18/ (release report, identity manifest, fixtures).
+
+PUBLICATION
+-----------
+BLOCKED on GitHub credentials (owner action) — push `git push origin
+s18:s18` once a PAT is provisioned, then post the prepared updates in
+evidence/session18/issue_updates/ as comments on the EXISTING trackers
+(no duplicates): issue_update_s18_diagnostics.md (master diagnostics
+tracker) + issue769_addendum_s18.md (Issue #769).
