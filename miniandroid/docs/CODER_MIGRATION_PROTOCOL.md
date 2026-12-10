@@ -8,16 +8,22 @@ Applies to: every coder, every workstream, every branch that does not already si
 
 ## 0. THE CANONICAL BASELINE RULE (permanent)
 
-**The canonical baseline is `origin/s18` at `059ee86e5f627a24993115fb6b5ba058cc3dc2bc`.**
+**The canonical baseline is `origin/main` at the `v0.0.7.1` tag (the
+BANTAM release, 2026-12-10).**
 
-- Every NEW development task starts from this baseline (branch off `s18`, or
-  work directly on the canonical branch per the task's scope).
+- Every NEW development task starts from this baseline (branch off
+  `main` at the tag, or from the current `main` tip if it has advanced
+  with post-release work).
 - Every MIGRATED development task must reconcile against this baseline
   before further work.
-- `origin/main` (@ `698546ee` at the time of adoption) is the shared
-  ancestry base, NOT the development baseline: it lacks the S16–S18
-  reconstruction, Build Intelligence, S17 diagnostics and S18 Tracker
-  Release 2 chains.
+- `origin/s18` (campaign tip `a38cc40e` + the v0.0.7.1 release docs) is
+  the immediate ancestor lineage of the tag — identical at publication,
+  kept as the campaign alias. The earlier adopted baseline
+  `s18 @ 059ee86e` is superseded history.
+- `main` @ `698546ee` (the pre-campaign base) is the shared ancestry
+  base, NOT the development baseline: it lacks the S16–S18
+  reconstruction, Build Intelligence, S17 diagnostics, S18 Tracker
+  Release 2 and the app-campaign waves 1–3.
 - No parallel development branch may silently become an alternative
   baseline. Any exception (a hotfix lane, a release branch) must be
   explicitly documented here and approved by the release owner.

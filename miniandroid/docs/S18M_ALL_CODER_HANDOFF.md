@@ -3,18 +3,29 @@
 Date: 2026-12-10 · Audience: every active coder, every new coder, the owner.
 This is the ONE document to read before doing any work on this repository.
 
+> **RELEASE v0.0.7.1 — BANTAM 🐥** is published. Every coder migrates to
+> the v0.0.7.1 baseline on `main` per §13 BEFORE any further development.
+> Supported platform: Linux x86/x86_64, CPU-first, software rendering,
+> no GPU. **ARM: NOT SUPPORTED / NOT VALIDATED in v0.0.7.1.**
+
 ---
 
 ## 1. Canonical repository and branch
 
 - Repository: `Sh-TB/MiniAndroid-Compatibility-Runtime`
-- Canonical branch: **`origin/s18`** (the single development baseline).
-- Canonical baseline commit: **`059ee86e5f627a24993115fb6b5ba058cc3dc2bc`**
-  (the Session 18 release; the branch has since advanced with the S18
-  campaign commits — always branch off the CURRENT `origin/s18` tip).
-- `origin/main` @ `698546ee` is the shared ancestry base, NOT the
-  development baseline (it predates the S16–S18 reconstruction,
-  Build Intelligence, S17 diagnostics and S18 Tracker Release 2).
+- Canonical branch: **`main`** — advanced (fast-forward only, zero history
+  rewrite) to the Session 18 campaign tip `a38cc40e` and now carrying the
+  **v0.0.7.1 BANTAM** release documentation. The `v0.0.7.1` tag is the
+  release identity; `origin/s18` remains an alias of the same lineage
+  (both branches are identical at publication).
+- **v0.0.7.1 is the RELEASE BASELINE for every coder** — release page:
+  `https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/releases`
+  (download `MiniAndroid-v0.0.7.1-linux-x64.tar.gz`; SHA-256 on the
+  release page and in `docs/releases/RELEASE_MANIFEST.json`). The exact
+  canonical release commit and artifact identity are recorded there and
+  in `miniandroid/docs/RELEASE_v0.0.7.1.md`.
+- `main` @ `698546ee` (the pre-campaign base) is HISTORY, superseded by the
+  release baseline; never branch from it again.
 
 ## 2. Migration protocol
 
@@ -137,3 +148,33 @@ record · inspect before creating · preserve at every handoff · report
 concrete commits + test evidence · never report theoretical success as
 tested · keep the original Issue updated · identify blockers
 explicitly.
+
+## 13. v0.0.7.1 migration (the current active step)
+
+- **Baseline:** `main` @ the `v0.0.7.1` tag (release commit identity +
+  downloadable Linux x86_64 artifact + SHA-256 in
+  `docs/releases/RELEASE_MANIFEST.json` and on the GitHub release page).
+- **Release URL:**
+  `https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/releases`
+- **Build instructions:** `miniandroid/docs/BUILD_AND_RUNTIME_DIAGNOSTICS.md`
+  + the release tarball's `README.txt` (the supported production build is
+  `make -j2 all` from `miniandroid/`; the packaged binary is the stripped
+  release artifact, Linux x86_64 only).
+- **Test evidence locations:** focused gates
+  `tests/s18_tracker_release2_laws_test` (18/18) +
+  `tests/s16f_resource_trace_reliability_test` (15/15); the pinned 4-APK
+  matrix evidence `evidence/session18/appcampaign/`; the release build
+  evidence in `docs/releases/RELEASE_MANIFEST.json` and on the release
+  page.
+- **Known limitations:** §5 above + the wave-4 queue + #769 four known
+  regression signatures + S18-FU1/FU2 (the release never hides them —
+  see `miniandroid/docs/RELEASE_v0.0.7.1.md` §G).
+- **Migration steps for every secondary coder:** (1) preserve your
+  current unfinished work FIRST (WIP commit or patch on your branch,
+  per §10); (2) comment your state in your Issue; (3) branch off the
+  v0.0.7.1 baseline on `main`; (4) follow
+  `docs/CODER_MIGRATION_PROTOCOL.md` §3–§4 and acknowledge in your
+  Issue row of `docs/MIGRATION_REGISTRY.md`; (5) NEVER develop against
+  stale branches (the superseded lanes are classified in the registry).
+  Do not wait for Wave 4 — migrate now; the wave-4 queue is the work
+  list AFTER migration.

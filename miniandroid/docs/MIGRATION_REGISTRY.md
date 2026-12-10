@@ -5,8 +5,9 @@ Governing protocol: `docs/CODER_MIGRATION_PROTOCOL.md` (§4 defines what
 state. Update it at every handoff. A coder row is only marked MIGRATED
 when all §4 checklist boxes hold.
 
-Canonical baseline: `origin/s18` @ `059ee86e` (adopted 2026-12-10,
-Session 18).
+Canonical baseline: `origin/main` @ the `v0.0.7.1` tag (BANTAM release,
+2026-12-10; supersedes the 2026-12-10 adoption of `s18 @ 059ee86e` —
+that lineage is the direct ancestor of the tag, campaign tip `a38cc40e`).
 
 ## 1. Technical workstreams (remote branches)
 

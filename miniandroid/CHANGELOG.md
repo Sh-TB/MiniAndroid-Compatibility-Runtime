@@ -9,6 +9,60 @@ Release codenames continue the project's hen-breed line
 (Brahma → Australorp → Chantecler → Silkie → Leghorn → …). Point releases
 (x.y.z.1) take the name of a color variety of the parent breed.
 
+## [v0.0.7.1] - 2026-12-10 — BANTAM 🐥
+
+The Session 16–18 engineering campaign release: the canonical baseline is
+now **`main`** (fast-forwarded, no history rewrite), the branch is
+**published with downloadable Linux x86_64 artifacts**, and every secondary
+coder migrates to this release. The full evidence-backed changelog is
+**`docs/RELEASE_v0.0.7.1.md`** — the sections below are the summary.
+
+**Supported platform: Linux x86 / x86_64, CPU-first, software rendering,
+no GPU. ARM: NOT SUPPORTED / NOT VALIDATED.**
+
+**Runtime & build architecture:** the TU fan-out decompositions landed
+(gfx_trace de-fan 16→5 TUs; shadow_registry split; G3 build-config
+fingerprint stamps; #767 res_config cluster 35→22 / 33→19 / 34→23 TUs;
+#768 refuted with the negative-result record), Build Intelligence
+(build_explain / build_dashboard), the one generated version+commit header,
+the split-TU live-domain law, the virtual device model
+(`meminfo_law.h` + the NEW `proc_model_law.h` /proc channel, env-gated),
+and the deterministic CPU-first software renderer as the release stance.
+
+**Diagnostics (S17–S18):** execution failure trace (env-gated JSONL at 4
+exception sites, +0.18% NORMAL overhead, bounded ring), the external-tool
+orchestrator (ext_tools.py — validate-on-run, never presence-trust), the
+source-level failure correlation workflow (androguard + baksmali + JADX,
+EXACT/RECONSTRUCTED/APPROXIMATE/UNAVAILABLE labels), the unified failure
+report generator, StackFrame.source_file (98/98), multidex DEX identity,
+the 4-APK source-location matrix, the androguard resid join, Resource
+Trace v2 with rebind_placeholder provenance.
+
+**Real-application campaign (waves 1–3 + phase 5):** Mancala genuinely
+playable (full game per Mancala rules, TESTED); CPU Stats real modeled
+data with `MINIANDROID_SYSFS_MODEL=1` (usage% PENDING the sampler);
+AnotherMonitor 8→4 events (partial, improving); DroidTop 13→13 stable
+(rc 1→0; the popup menu works; remaining throws are app-owned). The five
+Wave-3 laws: F-W3-PROC, F-W3-SVCTIMING, F-W3-SPLIT, F-W3-PROCMEM,
+F-W3-POPUPWIN (generic bridge laws, zero app knowledge — full
+defect/root-cause/verification record in the release doc). Phase-5 first
+runs: Loop Habit Tracker (24 ev), Markor (14 ev), Shattered Pixel
+Dungeon (6 ev), Minos (2 ev, zero drift + the refined S27-W5 copy-fallthrough
+root). New runner stage: `--ime-submit` (real DEX onEditorAction).
+
+**Governance & knowledge transfer:** the coder migration protocol + live
+registry (every remote workstream classified), the all-coder handoff
+package, recovery bundles with verified restore procedures (proven live
+across three sandbox recycles), and the ARM exclusion rule stated above.
+
+**Known limitations (unchanged, recorded):** #769 four regression
+signatures; the wave-4 queue (per-pid /proc, the pc=1778 view-field layer,
+CPU Stats sampler, DroidTop d.b chain, split full-regex, S27-W5 copy
+law); S18-FU1 dormant monolith; S18-FU2 real multidex validation;
+Windows x86_64 BLOCKED (S214, Linux-only preview class); `make test-all`
+not disk-feasible in the standard sandbox (selective focused gates are
+the law).
+
 ## [Unreleased]
 
 ### Governance — S213/S214 (#587, 2026-11-13)
