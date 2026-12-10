@@ -1,0 +1,47 @@
+# MIGRATION REGISTRY — the live coder/workstream migration ledger
+
+Governing protocol: `docs/CODER_MIGRATION_PROTOCOL.md` (§4 defines what
+"migrated" means). This table is the single source of truth for migration
+state. Update it at every handoff. A coder row is only marked MIGRATED
+when all §4 checklist boxes hold.
+
+Canonical baseline: `origin/s18` @ `059ee86e` (adopted 2026-12-10,
+Session 18).
+
+## 1. Technical workstreams (remote branches)
+
+| Coder / workstream | Old baseline | New baseline | Preserved work | Port status | Validation | Evidence |
+|---|---|---|---|---|---|---|
+| wave9/dev-so-clean @ `1e5c8fb9` | `main` ancestry (merged) | s18 lineage (ancestor) | remote branch kept | **MIGRATED** (content is an ancestor of the canonical baseline) | historical (battery 3/3 recorded on the branch) | branch itself; `git merge-base` proof |
+| exec-achievements-2026-12-03 @ `87a018f0` | `main` ancestry (merged) | s18 lineage (ancestor) | remote branch kept | **MIGRATED** (ancestor) | historical | branch itself |
+| spy-reverify-2026-12-02 @ `f0993a62` | `main` ancestry (merged) | s18 lineage (ancestor) | remote branch kept | **MIGRATED** (ancestor) | historical | branch itself |
+| wave10/dalvik-accel @ `671d2577` (W10–W20) | `1e5c8fb9` + 15 commits | s18 (content re-landed on main) | remote branch kept; evidence dirs on the branch | **MIGRATED (content-level)** — file-level residual vs main = 0/153; the P0 domain split, dev-so profiles, W11–W18 laws live on main/s18 | code-level presence checks 2026-12-10; per-file content diff pending only if touched again | protocol Appendix A; `git cat-file` checks |
+| wave9/dev-so-integration @ `4f34a77f` | `b567ca9a` + 3 commits | superseded by dev-so-clean + wave10 re-landing | remote branch kept | **CLOSED — SUPERSEDED** | n/a (content superseded with evidence in the branch messages) | branch messages; dev-so-clean |
+| audit/s236 @ `0f4e43b3` (#595/#596) | `74eb5efc` + 7 commits | s18 (laws + tests absorbed) | remote branch kept | **MIGRATED (content-level) + RESIDUAL QUEUED** — `evidence/s236/deep_v2/` raw evidence (JSONs, screenshots) + 3 scripts (`s236_sudoku_596.py`, `s236_path1_rerun.py`, `s236_deep_verify.py` at repo-root `scripts/`) are SAFE TO PORT when next needed | s236_port_laws_test present on main; 12/12 historical | protocol Appendix A |
+| audit/m16-litehtml @ `951ea2bf` (#596 M-16) | `ba184db9` + 3 commits | none (intentionally not in baseline) | remote branch kept; the vendored litehtml + adapter + probe live only there | **OPEN — OPTIONAL LANE** (PARITY-OPTIONAL, OFF by default; requires explicit release-owner approval to port, per protocol §0) | probe evidence on the branch (real runs recorded) | protocol Appendix A |
+| cont24/skeleton-light-experiment @ `d723a93e` | `f172e64e` + 534 commits | none (superseded) | remote branch kept; `evidence/cont24/` inventory | **CLOSED — SUPERSEDED (historical)** | measurement experiment, "branch only, not merged" by design | branch messages; `evidence/cont24/` |
+| gh-pages @ `ab33d08e` | orphan site lane | n/a | remote branch kept | **EXEMPT — not a development baseline** | n/a | protocol §0 |
+| showcase-v1 @ `0fc5aa9d` | orphan gallery lane | n/a | remote branch kept | **EXEMPT — not a development baseline** | n/a | protocol §0 |
+
+## 2. GitHub coder records (Return-to-Issue-First-Workflow Issues)
+
+These Issues are the primary work records for the named coders. Each must
+acknowledge the canonical baseline and complete protocol §3 before their
+row can leave PENDING.
+
+| Coder | Issue | Old baseline declared | New baseline acknowledged | Outstanding work to reconcile | Status |
+|---|---|---|---|---|---|
+| CODER-001 | #750 | see issue body | PENDING | see issue body | **PENDING** |
+| CODER-KT001 | #749 | see issue body | PENDING | see issue body | **PENDING** |
+| CODER-02 | #747 | see issue body | PENDING | see issue body | **PENDING** |
+| CODER-03 | #740 | see issue body | PENDING | see issue body | **PENDING** |
+| CODER-04 | #739 | see issue body | PENDING | see issue body | **PENDING** |
+| CODER-05 | #742 | see issue body | PENDING | see issue body | **PENDING** |
+| CODER-06 | #745 / #744 / #760 | see issue bodies | PENDING | see issue bodies | **PENDING** |
+| coder-20261202-160224 | #743 | see issue body | PENDING | see issue body | **PENDING** |
+
+## 3. Change log
+
+- 2026-12-10 (Session 18): registry created; adoption audit recorded
+  (protocol Appendix A); branch workstreams classified; coder rows opened
+  as PENDING.
