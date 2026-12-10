@@ -1,0 +1,647 @@
+{
+ "schema": "miniandroid.path_audit.v1",
+ "baseline": {
+  "head": "2d9f3a35ff4cd8b3ac86d10d588ca37452cbf17f",
+  "date": "2026-12-10",
+  "policy_validator_failures": 587,
+  "check_repo_hygiene_failures": 60,
+  "tracked_files": 17863
+ },
+ "families": [
+  {
+   "family": "root-s203-logs",
+   "paths": [
+    "s203_gate_out.txt",
+    "s203_out2.txt",
+    "s203_out3.txt",
+    "s203_out4.txt",
+    "s203_out5.txt",
+    "s203_out6.txt",
+    "s203_out7.txt"
+   ],
+   "artifact_type": "RAW_LOG",
+   "current_owner": "root (none)",
+   "intended_consumer": "S203 glyph-gate campaign record",
+   "status_class": "raw-output",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "PROMOTE_THEN_DELETE",
+   "preservation": "distill every fact line (golden gate verdicts, RUN command identity, face ft/gdx counts) into evidence/s203/ROOT_RESIDUE_LEDGER.md before deletion; out2==out3 byte-identical noted in ledger",
+   "note": "raw run residue at repo root; S-SLIM claimed removal but the 2026-12-06 recovery re-tracked them; also MACHINE_PATH_MAINTAINED x6 + SCRATCH_RESIDUE",
+   "status": "PENDING",
+   "tracked_hits_now": 7
+  },
+  {
+   "family": "root-w241-json",
+   "paths": [
+    "w_s241_androguard.json"
+   ],
+   "artifact_type": "GENERATED_DATA",
+   "current_owner": "root (none)",
+   "intended_consumer": "W22/W241 androguard app-census consumers",
+   "status_class": "raw-output",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:evidence/w22/",
+   "preservation": "verbatim move (git mv preserves history); a2048 identity already pinned in evidence/w22/target_digest.md",
+   "note": "androguard analysis of a2048 + opensudoku; evidence/w22 is an approved dir",
+   "status": "PENDING",
+   "tracked_hits_now": 1
+  },
+  {
+   "family": "corpus-droidtop-apk",
+   "paths": [
+    "corpus/droidtop-v1.12.apk"
+   ],
+   "artifact_type": "APK_PAYLOAD",
+   "current_owner": "corpus/ (unregistered)",
+   "intended_consumer": "DroidTop regression runner (external cache fetch)",
+   "status_class": "generated",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "UNTRACK_EXTERNALIZE",
+   "preservation": "SHA-256 + F-Droid retrieval metadata recorded in docs/corpus pin registry + relocation ledger; file stays on disk via .gitignore (local cache), never committed",
+   "note": "zero-APK law §20; committed by 63a08cee 'r5 claim made true'; the hygiene gate caught what the validator missed (validator APK check = enforcement gap, fixed in this wave)",
+   "status": "PENDING",
+   "tracked_hits_now": 1
+  },
+  {
+   "family": "download-minos-apk",
+   "paths": [
+    "download/batch614_624_evidence/de.tcrass.minos_10004.apk"
+   ],
+   "artifact_type": "APK_PAYLOAD",
+   "current_owner": "download/ (unregistered)",
+   "intended_consumer": "Minos Tetris regression runner (external cache fetch)",
+   "status_class": "generated",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "UNTRACK_EXTERNALIZE",
+   "preservation": "SHA-256 af76923388c4ee3a265f66ea1fdab800… recorded in app inventory + corpus pin registry; local cache via .gitignore",
+   "note": "zero-APK law §20",
+   "status": "PENDING",
+   "tracked_hits_now": 1
+  },
+  {
+   "family": "download-batch-evidence-duplicates",
+   "paths": [
+    "download/batch614_624_evidence/batch614_guess_run.log",
+    "download/batch614_624_evidence/batch614_guess_screenshot.png",
+    "download/batch614_624_evidence/batch614_guess_view_tree.json",
+    "download/batch614_624_evidence/batch617_minos_run.log",
+    "download/batch614_624_evidence/batch617_minos_screenshot.png",
+    "download/batch614_624_evidence/batch617_minos_view_tree.json"
+   ],
+   "artifact_type": "DUPLICATE",
+   "current_owner": "download/ (unregistered)",
+   "intended_consumer": "none (canonical copies in evidence/batch614_guess + evidence/batch617_minos)",
+   "status_class": "raw-output",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "DELETE",
+   "preservation": "byte-identity to the canonical evidence copies VERIFIED (cmp) + recorded in ledger; no unique bytes",
+   "note": "verified byte-identical to evidence/ canonical copies 2026-12-10",
+   "status": "PENDING",
+   "tracked_hits_now": 6
+  },
+  {
+   "family": "download-render100-reports",
+   "paths": [
+    "download/render100_delivery/twoapp_divergence_report_r2.md",
+    "download/render100_delivery/twoapp_divergence_report_r3.md",
+    "download/render100_delivery/twoapp_divergence_report_r4.md",
+    "download/render100_delivery/twoapp_divergence_report_r5.md"
+   ],
+   "artifact_type": "CANONICAL_EVIDENCE",
+   "current_owner": "download/ (unregistered)",
+   "intended_consumer": "render100/TWOAPP divergence campaign record",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:evidence/render100/",
+   "preservation": "verbatim move; register evidence/render100 in PATH_OWNERSHIP + snapshot amendment",
+   "note": "the r2..r5 divergence reports are the campaign's distilled records",
+   "status": "PENDING",
+   "tracked_hits_now": 4
+  },
+  {
+   "family": "download-render100-phase1-logs",
+   "paths": [
+    "download/render100_delivery/twoapp_phase1/*.log"
+   ],
+   "artifact_type": "RAW_LOG",
+   "current_owner": "download/ (unregistered)",
+   "intended_consumer": "referenced by the divergence reports (baseline vs fix runs)",
+   "status_class": "raw-output",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:evidence/render100/twoapp_phase1/",
+   "preservation": "verbatim move (17 logs); evidence area accepts curated campaign raw material per validator law (RAWLOG exempts evidence/)",
+   "note": "phase-1 run logs tw_*; hygiene checker prefers their distillation but the divergence reports carry the facts; retained as campaign evidence",
+   "status": "PENDING",
+   "tracked_hits_now": 17
+  },
+  {
+   "family": "download-render100-comment-drafts",
+   "paths": [
+    "download/render100_delivery/cpu_spy_comment.md",
+    "download/render100_delivery/cpu_stats_comment.md"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "download/ (unregistered)",
+   "intended_consumer": "issue #720/#599 publication material",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:docs/pending_comments/render100/",
+   "preservation": "verbatim move; publication-pending drafts belong with the pending-comments family (docs/pending_comments)",
+   "note": "issue publication drafts, not runtime evidence",
+   "status": "PENDING",
+   "tracked_hits_now": 2
+  },
+  {
+   "family": "scripts-r4-corpus-summary",
+   "paths": [
+    "scripts/r4_corpus_summary_out.txt"
+   ],
+   "artifact_type": "RAW_LOG",
+   "current_owner": "scripts/",
+   "intended_consumer": "none",
+   "status_class": "raw-output",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "PROMOTE_THEN_DELETE",
+   "preservation": "distill any unpromoted fact into the root-residue ledger; delete",
+   "note": "SCRATCH_RESIDUE (scratch rule _out\\d*.txt$)",
+   "status": "PENDING",
+   "tracked_hits_now": 1
+  },
+  {
+   "family": "scripts-publication-queue",
+   "paths": [
+    "scripts/publication_queue_20261206c/**"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "scripts/",
+   "intended_consumer": "issue publication pipeline (PENDING comments)",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:docs/pending_comments/publication_queue_20261206c/",
+   "preservation": "verbatim move; 31 issue-draft payloads (waveA..E)",
+   "note": "publication drafts are docs, not maintained scripts; scripts/ forbids run outputs beside scripts",
+   "status": "PENDING",
+   "tracked_hits_now": 31
+  },
+  {
+   "family": "scripts-patches-twoapp9",
+   "paths": [
+    "scripts/patches_twoapp9_integration/**"
+   ],
+   "artifact_type": "CANONICAL_EVIDENCE",
+   "current_owner": "scripts/",
+   "intended_consumer": "TWOAPP-9 recovery record (applied on main)",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:evidence/campaign_20261204/patches_twoapp9_integration/",
+   "preservation": "verbatim move; patch series are campaign evidence",
+   "note": "patches are one-off campaign artifacts, not maintained scripts",
+   "status": "PENDING",
+   "tracked_hits_now": 9
+  },
+  {
+   "family": "scripts-patches-eng002",
+   "paths": [
+    "scripts/patches_campaign_20261204/**"
+   ],
+   "artifact_type": "CANONICAL_EVIDENCE",
+   "current_owner": "scripts/",
+   "intended_consumer": "ENG-002 DroidTop completion record",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:evidence/campaign_20261204/patches_campaign_20261204/",
+   "preservation": "verbatim move incl. SHA256SUMS.txt",
+   "note": "same family as above",
+   "status": "PENDING",
+   "tracked_hits_now": 3
+  },
+  {
+   "family": "scripts-preserved-untracked",
+   "paths": [
+    "scripts/preserved_untracked_20261204/**"
+   ],
+   "artifact_type": "CANONICAL_EVIDENCE",
+   "current_owner": "scripts/",
+   "intended_consumer": "no-loss preservation record of the untracked originals",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:evidence/campaign_20261204/preserved_untracked_20261204/",
+   "preservation": "verbatim move; 7 of 9 patches DIFFER from the applied series (preserved original state) — both sets retained, byte-diffs recorded in ledger",
+   "note": "verified NOT byte-identical to scripts/patches_twoapp9_integration (only 0008/0009 identical)",
+   "status": "PENDING",
+   "tracked_hits_now": 9
+  },
+  {
+   "family": "tools-mdebs",
+   "paths": [
+    "tools/mdebs/*.deb"
+   ],
+   "artifact_type": "CACHE",
+   "current_owner": "tools/",
+   "intended_consumer": "windows cross-build lane (BLOCKED in v0.0.7.1)",
+   "status_class": "generated",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "UNTRACK_EXTERNALIZE",
+   "preservation": "SHA-256 + exact Debian pool URL + version recorded in docs/build/MINGW_DEBS_LEDGER.md + fetch script scripts/build/fetch_mingw_mdebs.sh; local cache via .gitignore",
+   "note": "57MB of .deb archives violate the no-archive law + tools size budget (59.3MB vs 1.5MB); deterministically re-fetchable; tools sans mdebs = 503,560 B (under budget)",
+   "status": "PENDING",
+   "tracked_hits_now": 4
+  },
+  {
+   "family": "miniandroid-build-dev",
+   "paths": [
+    "miniandroid/build_dev/*"
+   ],
+   "artifact_type": "BUILD_ARTIFACT",
+   "current_owner": "miniandroid/",
+   "intended_consumer": "none (regenerable: make DEV=1)",
+   "status_class": "generated",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "DELETE",
+   "preservation": "ledger records ELF identity (32.8MB engine + i612 test + 2 stamps); deterministic regeneration via make DEV=1; .gitignore build_dev/",
+   "note": "BUILD_ARTIFACT class law: deterministically regenerable; also the unimplemented ELF rejection gap (fixed in this wave)",
+   "status": "PENDING",
+   "tracked_hits_now": 4
+  },
+  {
+   "family": "miniandroid-make-logs",
+   "paths": [
+    "miniandroid/make_out*.txt",
+    "miniandroid/make_err*.txt",
+    "miniandroid/make_fg1.txt"
+   ],
+   "artifact_type": "RAW_LOG",
+   "current_owner": "miniandroid/",
+   "intended_consumer": "none (build-time facts promoted to release/report docs)",
+   "status_class": "raw-output",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "PROMOTE_THEN_DELETE",
+   "preservation": "anchor-lib sha16 lines + build verdicts distilled into the relocation ledger (unique values only); then delete",
+   "note": "SCRATCH_RESIDUE + part of the make_out/err corpus S-SLIM claimed removed; re-tracked by recovery waves",
+   "status": "PENDING",
+   "tracked_hits_now": 38
+  },
+  {
+   "family": "miniandroid-rej-files",
+   "paths": [
+    "miniandroid/src/dex/dalvik_engine.cpp.rej",
+    "miniandroid/src/jni/dlopen_exec.cpp.rej",
+    "miniandroid/src/jni/dlopen_exec.h.rej"
+   ],
+   "artifact_type": "TEMPORARY",
+   "current_owner": "miniandroid/src/",
+   "intended_consumer": "none",
+   "status_class": "temporary",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "DELETE",
+   "preservation": "patch-reject residue; the applied change is in history (patch residue law)",
+   "note": "SCRATCH_RESIDUE .rej",
+   "status": "PENDING",
+   "tracked_hits_now": 3
+  },
+  {
+   "family": "miniandroid-docs-migration",
+   "paths": [
+    "miniandroid/docs/CODER_MIGRATION_PROTOCOL.md",
+    "miniandroid/docs/CODER_RECOVERY_PROTOCOL.md",
+    "miniandroid/docs/MIGRATION_REGISTRY.md",
+    "miniandroid/docs/S18M_ALL_CODER_HANDOFF.md",
+    "miniandroid/docs/SESSION_HANDOFF_TEMPLATE.md",
+    "miniandroid/docs/CODER_V0_0_7_1_MIGRATION_AND_TRACKER_RULE.md"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "miniandroid/docs (conflicted)",
+   "intended_consumer": "every active coder (v0.0.7.1 rule doc chain)",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "MOVE_TO:docs/migration/",
+   "preservation": "verbatim move together (inter-family relative links keep working); update every external consumer (README, handoffs, registry)",
+   "note": "§172.1: miniandroid/ = runtime implementation/build/tests, human docs live in docs/",
+   "status": "PENDING",
+   "tracked_hits_now": 6
+  },
+  {
+   "family": "miniandroid-docs-release",
+   "paths": [
+    "miniandroid/docs/RELEASE_v0.0.7.1.md"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "miniandroid/docs (conflicted)",
+   "intended_consumer": "release readers + README",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "MOVE_TO:docs/releases/",
+   "preservation": "verbatim move; docs/releases already registered + carries prior release notes",
+   "note": "release notes are human documentation",
+   "status": "PENDING",
+   "tracked_hits_now": 1
+  },
+  {
+   "family": "miniandroid-docs-diagnostics",
+   "paths": [
+    "miniandroid/docs/EXECUTION_TRACKER_DESIGN.md",
+    "miniandroid/docs/SOURCE_LEVEL_DIAGNOSTICS_RESEARCH.md",
+    "miniandroid/docs/SOURCE_LOCATION_MAPPING_DESIGN.md",
+    "miniandroid/docs/ANDROID_DEBUG_TOOL_COMPARISON.md",
+    "miniandroid/docs/REAL_APK_FAILURE_EXPERIMENT.md",
+    "miniandroid/docs/BUILD_AND_RUNTIME_DIAGNOSTICS.md",
+    "miniandroid/docs/S17_ROADMAP_AND_GAPS.md"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "miniandroid/docs (conflicted)",
+   "intended_consumer": "tracker/diagnostics workflow readers",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "MOVE_TO:docs/diagnostics/",
+   "preservation": "verbatim move; consumers updated (release doc, session reports)",
+   "note": "diagnostics/tracker design docs",
+   "status": "PENDING",
+   "tracked_hits_now": 7
+  },
+  {
+   "family": "miniandroid-docs-arch",
+   "paths": [
+    "miniandroid/docs/dev-so-architecture.md"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "miniandroid/docs (conflicted)",
+   "intended_consumer": "architecture readers",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "MOVE_TO:docs/architecture/",
+   "preservation": "verbatim move; docs/architecture already registered",
+   "note": "architecture doc",
+   "status": "PENDING",
+   "tracked_hits_now": 1
+  },
+  {
+   "family": "miniandroid-docs-apps-ledger",
+   "paths": [
+    "miniandroid/docs/evidence/APPS_EXECUTION_LEDGER.md",
+    "miniandroid/docs/evidence/apps_ledger/**"
+   ],
+   "artifact_type": "CANONICAL_EVIDENCE",
+   "current_owner": "miniandroid/docs (conflicted)",
+   "intended_consumer": "apps execution ledger readers",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": false,
+   "retention_covered": false,
+   "disposition": "MOVE_TO:docs/evidence/apps_ledger/",
+   "preservation": "verbatim move (66 images + ledger + md); ledger_images.json (15 PNG entries, sha256-pinned) stays authoritative for which images are canonical",
+   "note": "evidence assets inside the runtime implementation area; png/jpg pairs retained (ledger pins the PNGs; jpgs are the web-facing compact variants) — dedupe deferred to the S84 image audit, not silently deleted",
+   "status": "PENDING",
+   "tracked_hits_now": 67
+  },
+  {
+   "family": "miniandroid-evidence-waves",
+   "paths": [
+    "miniandroid/evidence/**"
+   ],
+   "artifact_type": "CANONICAL_EVIDENCE",
+   "current_owner": "miniandroid/ (violates no-run-output)",
+   "intended_consumer": "wave/session evidence readers",
+   "status_class": "transitional",
+   "constitution_approved": false,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "MOVE_TO:evidence/runtime_waves/",
+   "preservation": "verbatim move of the whole tree (git mv); evidence/w21 + evidence/w22 name collisions resolved by the runtime_waves/ parent; PATH_OWNERSHIP amendment + SIZE_BUDGET evidence-area re-measure (66MB+) + snapshot re-baseline",
+   "note": "68.7MB of wave/session evidence (w20/w21/w22/s21-s24/t0/session16-18...) inside the runtime implementation area; §172.1 forbids run output under miniandroid/",
+   "status": "PENDING",
+   "tracked_hits_now": 1966
+  },
+  {
+   "family": "evidence-frozen-drift",
+   "paths": [
+    "evidence/** (snapshot delta)"
+   ],
+   "artifact_type": "REGISTRY_BASELINE",
+   "current_owner": "evidence/",
+   "intended_consumer": "policy validator frozen-snapshot check",
+   "status_class": "transitional",
+   "constitution_approved": true,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "amendments ledger documents the 63a08cee WIP-PRESERVATION re-tracking (+356 files) + the S19 relocations; snapshot re-baselined to the post-repair census",
+   "note": "FROZEN_SNAPSHOT_DRIFT: 6351 vs 5995; the additions are the 2026-12-06 recovery re-tracking, never registered",
+   "status": "PENDING",
+   "tracked_hits_now": 0
+  },
+  {
+   "family": "machine-path-historical-records",
+   "paths": [
+    "evidence/s106_fresh/** (30)",
+    "evidence/s107_fresh/** (21)",
+    "miniandroid/evidence/** (28 → evidence/runtime_waves)",
+    "evidence/diff366/** (18)",
+    "evidence/s151_trains/** (16)",
+    "evidence/s112_html5_generalization/** (7)",
+    "evidence/s114_bigfix/** (5)",
+    "evidence/batch367_rerun/** (5)",
+    "evidence/s195_audit/** (4)",
+    "evidence/s110_tickets/** (3)",
+    "evidence/s109_telegram/** (2)",
+    "others (re-tracked run records)"
+   ],
+   "artifact_type": "HISTORICAL_RECORD",
+   "current_owner": "evidence/ + evidence/runtime_waves/",
+   "intended_consumer": "historical run-record readers",
+   "status_class": "historical",
+   "constitution_approved": true,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "per-entry reviewed allowlist entries (machine_paths, reason='recorded literals of the generating session (2026-12-06 recovery re-tracking)', owner='release engineering (#770 S19)', expiry='script-corpus externalization wave') — the S-SLIM grandfather precedent, appended openly in the registry-amendment commit, never silently",
+   "note": "MACHINE_PATH x271: run records literally quoting the absolute command lines that produced them; zero executable code involved",
+   "status": "PENDING",
+   "tracked_hits_now": 0
+  },
+  {
+   "family": "docs-project-intelligence",
+   "paths": [
+    "docs/project-intelligence/**"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "docs/",
+   "intended_consumer": "integration-ledger readers",
+   "status_class": "transitional",
+   "constitution_approved": true,
+   "path_ownership_approved": false,
+   "retention_covered": true,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "register in approved_dirs (owner: release engineering; purpose: mainline integration ledger family)",
+   "note": "18 files; UNREGISTERED_DIRECTORY only — proper docs content in the right top-level area",
+   "status": "PENDING",
+   "tracked_hits_now": 18
+  },
+  {
+   "family": "docs-pending-comments",
+   "paths": [
+    "docs/pending_comments/**"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "docs/",
+   "intended_consumer": "issue-publication workflow",
+   "status_class": "transitional",
+   "constitution_approved": true,
+   "path_ownership_approved": false,
+   "retention_covered": true,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "register in approved_dirs",
+   "note": "6 files; receives the render100 + publication_queue drafts",
+   "status": "PENDING",
+   "tracked_hits_now": 6
+  },
+  {
+   "family": "docs-issue-forensics",
+   "paths": [
+    "docs/issue_forensics/**"
+   ],
+   "artifact_type": "CANONICAL_DOC",
+   "current_owner": "docs/",
+   "intended_consumer": "issue-forensics readers",
+   "status_class": "transitional",
+   "constitution_approved": true,
+   "path_ownership_approved": false,
+   "retention_covered": true,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "register in approved_dirs",
+   "note": "3 files",
+   "status": "PENDING",
+   "tracked_hits_now": 3
+  },
+  {
+   "family": "size-budget-overruns",
+   "paths": [
+    "miniandroid/**",
+    "scripts/**",
+    "tools/**"
+   ],
+   "artifact_type": "SIZE_BUDGET",
+   "current_owner": "multi",
+   "intended_consumer": "policy validator size check",
+   "status_class": "transitional",
+   "constitution_approved": true,
+   "path_ownership_approved": true,
+   "retention_covered": false,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "re-measure + amend docs/SIZE_BUDGET.json in the same reviewed change: miniandroid −~102MB (build_dev + evidence + logs out), scripts −(queues+patches out), tools −57MB (mdebs out), evidence +~70MB (relocations in), docs +~2MB; reasons + re-measurement recorded",
+   "note": "SIZE_BUDGET_EXCEEDED x3 at baseline: miniandroid 144.6/99.5MB, scripts 15.9/13.2MB, tools 59.3/1.5MB",
+   "status": "PENDING",
+   "tracked_hits_now": 5922
+  },
+  {
+   "family": "oversize-determinism-images",
+   "paths": [
+    "evidence/s207/runs/s207_ttt0/screenshot.png",
+    "evidence/s207/runs/s207_ttt1/screenshot.png",
+    "evidence/s207/runs/s207_ttt2/screenshot.png",
+    "evidence/runtime_waves/w21/frozenbubble_11_fixed_r2/screenshot.png",
+    "evidence/runtime_waves/w21/frozenbubble_11_fixed_r3/screenshot.png"
+   ],
+   "artifact_type": "CANONICAL_EVIDENCE",
+   "current_owner": "evidence/",
+   "intended_consumer": "×3/×2 determinism claims",
+   "status_class": "historical",
+   "constitution_approved": true,
+   "path_ownership_approved": true,
+   "retention_covered": false,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "per-file oversize_images allowlist entries (purpose+claim+owner+source SHA+expiry): the ×N byte-identity IS the determinism evidence; deletion would destroy the run records",
+   "note": "IMAGE_OVER_1MB x4 + DUPLICATE x3 at baseline",
+   "status": "PENDING",
+   "tracked_hits_now": 3
+  },
+  {
+   "family": "duplicate-census-records",
+   "paths": [
+    "evidence/cont11/census_v2_pre_rc.json",
+    "evidence/cont11/census_v2_after.json",
+    "evidence/runtime_waves/issue612_audit/wave4_ftime_Og.txt",
+    "evidence/runtime_waves/issue612_audit/wave4_ftime_O0g.txt",
+    "evidence/runtime_waves/issue612_audit/wave4_ftime_baseline_prod.txt",
+    "evidence/s214/c7_w5_w11_rebased_on_main.patch",
+    "evidence/s212/c7_w5_w11_rebased.patch",
+    "upstream/s43/ui_android_src/** (internal dup)",
+    "upstream/s44/MessageSchema.java",
+    "docs/upstream/MessageSchema.java"
+   ],
+   "artifact_type": "DUPLICATE",
+   "current_owner": "evidence/ + upstream/",
+   "intended_consumer": "comparison records / pinned trees",
+   "status_class": "historical",
+   "constitution_approved": true,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "KEEP_REGISTER",
+   "preservation": "duplicates allowlist entries with notes: census pre_rc==after IS the finding; ftime Og==O0g==baseline IS the measurement finding (no timing delta); s214/s212 patch pair both referenced by their wave reports; pinned upstream trees stay frozen (no destruction)",
+   "note": "byte-identity here is evidentiary, not waste",
+   "status": "PENDING",
+   "tracked_hits_now": 6
+  },
+  {
+   "family": "duplicate-s80-gifs",
+   "paths": [
+    "docs/evidence/s80/g2048_gameplay.gif",
+    "docs/evidence/s80/snake_gameplay.gif",
+    "docs/evidence/s80/tetris_gameplay.gif"
+   ],
+   "artifact_type": "DUPLICATE",
+   "current_owner": "docs/evidence/s80/",
+   "intended_consumer": "none (canonical: docs/evidence/canonical/)",
+   "status_class": "obsolete",
+   "constitution_approved": true,
+   "path_ownership_approved": true,
+   "retention_covered": true,
+   "disposition": "DELETE",
+   "preservation": "byte-identity to canonical GIFs verified + ledger; canonical copies carry the claims",
+   "note": "clear staging duplicates, NOT frozen area",
+   "status": "PENDING",
+   "tracked_hits_now": 3
+  }
+ ]
+}
