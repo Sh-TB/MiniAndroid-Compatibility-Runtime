@@ -33,10 +33,10 @@ repo + issues:write scopes):
 
 NOTE (bundle/self-reference law, same as S16): a bundle cannot contain
 the commit that commits the bundle file itself. The bundle above
-therefore describes the last CONTENT commit (89cc231e); the single
-later commit (a7cc3bc4) added ONLY the bundle bytes + patches + this
-map. HEAD after that commit is the evidence-only fast-forward on top
-of 89cc231e.
+therefore describes the last CONTENT commit (89cc231e). The two later
+commits (a7cc3bc4, e338de25) refresh ONLY the bundle bytes, the
+patches, and this map — the evidence-only fast-forward on top of
+89cc231e; their content is exactly this recovery directory.
 
 Bundle SHA-256 (for integrity checking before restore):
   44b4663326173254a16aff09da66e784a377ee98cc7d87eabe85683bfa5ed59e
