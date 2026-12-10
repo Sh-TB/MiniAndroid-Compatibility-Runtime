@@ -162,6 +162,15 @@ struct ExecutionConfig {
     int swipe_x1 = 0, swipe_y1 = 0, swipe_x2 = 0, swipe_y2 = 0;
     int swipe_at_frame = 2;
     int swipe_steps = 12;
+    // S18m app-campaign (#766 Mancala lane): `--ime-submit <text>` (REPEATABLE)
+    // — each submission types <text> into the FIRST EditText-family view
+    // with a registered OnEditorActionListener, then dispatches the AOSP
+    // IME submit contract: onEditorAction(view, IME_ACTION_DONE=6, null
+    // KeyEvent). Between submissions the stage drains framework work and
+    // re-renders (the S67 state→render law), so a multi-submit sequence
+    // plays the app turn by turn — pits → seeds → moves → game over.
+    bool ime_submit_enabled = false;
+    std::vector<std::string> ime_submit_texts;
     bool generate_reports = true;
     
     // EXP-031: Execution mode (CRITICAL - determines real vs fake path)
@@ -264,6 +273,10 @@ private:
                               bool final_pass = false);
     // UNIFIED_011.2 CLICK-TEST: generic post-first-frame interaction probe.
     bool stage_click_test(ExecutionResult& result, const ExecutionConfig& config);
+    // S18m app-campaign (#766 Mancala lane): AOSP IME submit contract —
+    // --ime-submit types into the listener-bearing EditText and fires
+    // onEditorAction(view, IME_ACTION_DONE=6, null).
+    bool stage_ime_submit(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_click_sequence(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_frame_sequence(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_long_press(ExecutionResult& result, const ExecutionConfig& config);

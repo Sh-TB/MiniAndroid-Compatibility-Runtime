@@ -178,6 +178,8 @@ void print_usage(const char* program_name) {
     std::cout << "  --tap <x>,<y>         Canonical tap gesture (DOWN/UP law pipeline) after the first frame\n";
     std::cout << "                         (hit test -> 500ms timeout -> onLongClick; consumed\n";
     std::cout << "                          long press suppresses the UP click — AOSP law)\n";
+    std::cout << "  --ime-submit <text>   Type <text> + IME_ACTION_DONE into the EditText with an\n";
+    std::cout << "                         OnEditorActionListener (console-app input pipeline)\n";
     std::cout << "  --execution-mode <mode> Execution mode: legacy | real-dalvik (default: real-dalvik)\n";
     std::cout << "  --data-root <dir>       App private storage root (Android /data/data analog).\n";
     std::cout << "                          Determinism/persistence drivers MUST set this per run.\n";
@@ -1480,6 +1482,18 @@ int main(int argc, char* argv[]) {
                               ? (") after frame " + std::to_string(tap_at_frame))
                               : "")
                       << ") — frames + touch trace saved to <output>/frames/\n";
+        } else if (arg == "--ime-submit" && i + 1 < argc) {
+            // S18m app-campaign (#766 Mancala lane): the AOSP IME submit
+            // contract — type <text> into the EditText-family view holding
+            // an OnEditorActionListener, then dispatch
+            // onEditorAction(view, IME_ACTION_DONE=6, null KeyEvent)
+            // through the real DEX listener. REPEATABLE: each --ime-submit
+            // appends one console turn (pits → seeds → moves → game over).
+            config.ime_submit_enabled = true;
+            config.ime_submit_texts.emplace_back(argv[++i]);
+            std::cout << "[*] IME-SUBMIT " << config.ime_submit_texts.size()
+                      << ": type \"" << config.ime_submit_texts.back()
+                      << "\" + IME_ACTION_DONE (ime_submit.json + frames)\n";
         } else if (arg == "--swipe" && i + 1 < argc) {
             // S129 (R-NEW-425/426): generic swipe/drag gesture through the
             // TouchDispatcher law pipeline. DOWN at (x1,y1), N MOVEs at 16ms

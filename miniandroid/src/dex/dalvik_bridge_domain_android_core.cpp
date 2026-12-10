@@ -8393,6 +8393,187 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
     // APP-BOUNDARY death (the face became reachable once F-NEW-225d made
     // the launcher flow skip its token-identity-masked relaunch loop).
     // ────────────────────────────────────────────────────────────────────────
+    // S18m APP-CAMPAIGN F-1 (#766 Mancala lane): the TextView TEXT-STORAGE
+    // FAMILY — append(CharSequence) / setText(CharSequence) / getText().
+    // Pre-fix: append + setText fell to the void tail (api_calls.json
+    // "TextView; append STUBBED" ×2 on the Mancala baseline) — the app's
+    // console output text never reached the ViewShadow node, so the
+    // renderer drew nothing (app_ops=0, 2 unique colors) while the whole
+    // lifecycle ran green. AOSP law: TextView.append(text) ==
+    // setText(getText() + text) — append to the CURRENT text, never
+    // replace; setText replaces; getText answers the view's text.
+    // Storage: the ViewShadow ViewNode's `text` field — the same field
+    // the inflater's android:text/hint path and the adapter-row
+    // materializer write, so the renderer, view-tree dump and getText
+    // all read ONE source of truth. The bounded append(CharSequence,
+    // int, int) slice law follows the F-NEW-639 StringBuilder precedent.
+    // Live face: com.willie.mancala onCreate s() banner append ×2 →
+    // gone from the stub census after this law (the console UI paints).
+    // ────────────────────────────────────────────────────────────────────────
+    if ((method == "append" || method == "setText" || method == "getText") &&
+        (class_name.find("Landroid/widget/TextView;") == 0 ||
+         class_name.find("Landroid/widget/Button;") == 0 ||
+         class_name.find("Landroid/widget/EditText;") == 0 ||
+         class_name.find("Landroid/widget/CheckBox;") == 0 ||
+         is_subclass_of(class_name, "Landroid/widget/TextView;")) &&
+        !args.empty() && args[0].type == DalvikType::OBJECT_REF) {
+        const uint32_t recv = args[0].object_id;
+        auto* vs_s18m = shadow_registry_
+                            ? shadow_registry_->find_as<framework::ViewShadow>()
+                            : nullptr;
+        auto* n_s18m = vs_s18m ? vs_s18m->find_node(recv) : nullptr;
+        if (method == "getText") {
+            // AOSP getText() answers the view's text (an Editable in
+            // AOSP; here the string value — String.toString returns
+            // itself, so chained .toString().replaceAll(...) runs the
+            // app's real DEX on the real text).
+            std::string cur_s18m = n_s18m ? n_s18m->text : std::string();
+            result = DalvikValue::make_string(cur_s18m, 1);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // setText / append: the payload is args[1]. A CharSequence can be
+        // a plain String OR an OBJECT (SpannableStringBuilder /
+        // StringBuilder / heap String — the CPU Stats row-binding face:
+        // setText(SpannableStringBuilder) wiped the row text when only
+        // STRING_REF was understood). Object payloads resolve through
+        // the sb_value law, then a REAL toString() dispatch.
+        std::string payload_s18m;
+        bool have_payload_s18m = false;
+        const DalvikValue& pv_s18m = args[1];
+        if (pv_s18m.type == DalvikType::STRING_REF && !pv_s18m.is_null) {
+            payload_s18m = std::string(pv_s18m.string_val);
+            have_payload_s18m = true;
+        } else if (pv_s18m.type == DalvikType::OBJECT_REF &&
+                   pv_s18m.object_id != 0 &&
+                   heap_.has_object(pv_s18m.object_id)) {
+            auto fv_s18m =
+                heap_.get_object_field(pv_s18m.object_id, "sb_value");
+            if (fv_s18m.has_value() &&
+                fv_s18m->type == DalvikType::STRING_REF) {
+                payload_s18m = std::string(fv_s18m->string_val);
+                have_payload_s18m = true;
+            } else {
+                std::string icls_s18m;
+                heap_.get_object_class(pv_s18m.object_id, icls_s18m);
+                if (!icls_s18m.empty()) {
+                    DalvikValue tret_s18m = DalvikValue::make_void();
+                    DalvikExecutionResult tres_s18m;
+                    if (try_recursive_invoke(
+                            icls_s18m, "toString", {pv_s18m}, tret_s18m,
+                            tres_s18m, "()Ljava/lang/String;") &&
+                        tret_s18m.type == DalvikType::STRING_REF &&
+                        !tret_s18m.is_null) {
+                        payload_s18m = std::string(tret_s18m.string_val);
+                        have_payload_s18m = true;
+                    }
+                }
+            }
+        } else if (pv_s18m.type == DalvikType::INT32) {
+            // setText(int resId): the AOSP law resolves the resource
+            // string. No bridge-level resource resolver exists yet —
+            // the HONEST degrade is to leave the current text
+            // UNCHANGED (the pre-law stub preserved it; clearing was a
+            // live regression on resource-bound rows). Recorded as the
+            // documented boundary until a resId→string bridge law lands.
+            have_payload_s18m = false;
+        }
+        if (method == "append" && have_payload_s18m && args.size() >= 4 &&
+            args[2].type == DalvikType::INT32 &&
+            args[3].type == DalvikType::INT32) {
+            // AOSP bounded append: the [start, end) slice (F-NEW-639 law
+            // shape; out-of-bounds defers StringIndexOutOfBounds).
+            const int32_t st_s = dalvik_int_value(args[2]);
+            const int32_t en_s = dalvik_int_value(args[3]);
+            if (st_s < 0 || en_s < st_s ||
+                en_s > static_cast<int32_t>(payload_s18m.size())) {
+                throw_deferred(
+                    "Ljava/lang/StringIndexOutOfBoundsException;",
+                    "start " + std::to_string(st_s) + ", end " +
+                        std::to_string(en_s) + ", length " +
+                        std::to_string(payload_s18m.size()),
+                    "S18M-TEXT-APPEND");
+                return true;
+            }
+            payload_s18m = payload_s18m.substr(st_s, en_s - st_s);
+        }
+        if (!have_payload_s18m) {
+            // Unresolvable payload (setText(int resId) without a resource
+            // bridge): leave the view text UNTOUCHED (the stub-era
+            // contract — clearing was a live regression).
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (n_s18m != nullptr) {
+            if (method == "append")
+                n_s18m->text += payload_s18m;
+            else
+                n_s18m->text = payload_s18m;
+            // AOSP append/setText resets the transformation memo; the
+            // engine's measured-geometry law re-measures on the next
+            // frame pass (wrap_content height grows with the text).
+            n_s18m->measured_height = 0;
+            static thread_local uint64_t s18m_diag = 0;
+            if (s18m_diag++ < 12)
+                std::cerr << "[S18M-TEXT] " << method << " view=o" << recv
+                          << " len=" << n_s18m->text.size() << " \""
+                          << n_s18m->text.substr(0, 48) << "\"" << std::endl;
+        } else {
+            // No ViewShadow node (a detached/programmatic TextView): keep
+            // the text on the heap object so getText stays coherent.
+            std::string cur =
+                method == "append"
+                    ? std::string(heap_.get_object_field(recv, "__view_text__")
+                                      .value_or(DalvikValue::make_string("", 0))
+                                      .string_val)
+                    : std::string();
+            heap_.set_object_field(
+                recv, "__view_text__",
+                DalvikValue::make_string(cur + payload_s18m, 1));
+        }
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+    // ────────────────────────────────────────────────────────────────────────
+    // S18m APP-CAMPAIGN F-1b (#766 Mancala lane):
+    // TextView.setOnEditorActionListener — the console-game input law.
+    // Pre-fix: STUBBED → the game's Enter pipeline never registered, so
+    // no input could ever reach the game logic (a title-less console app
+    // with no input = unplayable by construction). AOSP: the view stores
+    // the listener; the IME fires onEditorAction(view, actionId, event)
+    // on submit. Stored like every other listener family (id + class);
+    // the --ime-submit runner stage reads it.
+    // ────────────────────────────────────────────────────────────────────────
+    if (method == "setOnEditorActionListener" &&
+        (class_name.find("Landroid/widget/TextView;") == 0 ||
+         class_name.find("Landroid/widget/EditText;") == 0 ||
+         is_subclass_of(class_name, "Landroid/widget/TextView;")) &&
+        args.size() >= 2 && args[0].type == DalvikType::OBJECT_REF &&
+        args[1].type == DalvikType::OBJECT_REF && args[1].object_id != 0) {
+        auto* vs_s18m2 = shadow_registry_
+                             ? shadow_registry_->find_as<framework::ViewShadow>()
+                             : nullptr;
+        if (auto* n2 = vs_s18m2
+                            ? vs_s18m2->get_or_create_node(
+                                  args[0].object_id, class_name)
+                            : nullptr) {
+            n2->editor_action_listener_id = args[1].object_id;
+            std::string lc_s18m;
+            heap_.get_object_class(args[1].object_id, lc_s18m);
+            n2->editor_action_listener_class = lc_s18m;
+            static thread_local uint64_t s18m2_diag = 0;
+            if (s18m2_diag++ < 8)
+                std::cerr << "[S18M-IME] setOnEditorActionListener view=o"
+                          << args[0].object_id << " listener=o"
+                          << args[1].object_id << " " << lc_s18m
+                          << std::endl;
+        }
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
     if (method == "getPaint" &&
         (class_name.find("Landroid/widget/TextView;") == 0 ||
          class_name.find("Landroid/widget/Button;") == 0 ||

@@ -590,6 +590,41 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
         return true;
     }
 
+    // ── S18 §F-C4-712-PORT (W20 origin): KeyCharacterMap load/keyboard-
+    // type truth. The W20 law landed in the dormant monolith's
+    // bridge_to_api_w19 (dalvik_engine.cpp:40941) — the split-TU trap
+    // struck again: the LIVE split TUs never received it, so in the
+    // default build KeyCharacterMap.load(...) fell to the void tail
+    // (null) and appcompat PhoneWindow.preparePanel NPE'd on the
+    // virtual getKeyboardType call. Live face (Mancala #766, S18
+    // app-campaign baseline): com.willie.mancala MainActivity.onCreate
+    // pc=52 PROPAGATE "invoke virtual KeyCharacterMap;.getKeyboardType
+    // on a null object reference" via the obfuscated preparePanel arm
+    // (Le/b0;.H pc=335) — onCreate dies, the game paints background
+    // only (2 unique colors). AOSP contract: load(VIRTUAL_KEYBOARD)
+    // answers a never-null KeyCharacterMap (a fake full keyboard for
+    // the touch device); getKeyboardType answers KEYBOARD_TYPE_QWERTY
+    // (=2, the touch-IME device truth); deviceHasKey(menu) answers
+    // false (no hardware keys). Shared-runtime fix: every appcompat
+    // menu panel walks this path, not just Mancala.
+    if (class_name == "Landroid/view/KeyCharacterMap;") {
+        if (method == "load") {
+            result = get_or_create_singleton("Landroid/view/KeyCharacterMap;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getKeyboardType") {
+            result = DalvikValue::make_int(2);   // KEYBOARD_TYPE_QWERTY
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "deviceHasKey") {
+            result = DalvikValue::make_bool(false);  // no hardware keys
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
     // ── S86 §F-NEW-169b: android.graphics.RectF / Rect constructor law ───
     // AOSP android.graphics.RectF(int/float ctor) stores left/top/right/
     // bottom as FIELDS on the object. The engine allocated RectF objects

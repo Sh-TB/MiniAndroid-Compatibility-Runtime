@@ -473,6 +473,12 @@ public:
         std::string item_selected_listener_class;
         uint32_t key_listener_id = 0;              // View.OnKeyListener
         std::string key_listener_class;
+        // S18m app-campaign (Mancala #766 lane): TextView.
+        // setOnEditorActionListener(OnEditorActionListener) — stored like
+        // the other listener families; the --ime-submit stage dispatches
+        // onEditorAction(view, IME_ACTION_DONE=6, null) through it.
+        uint32_t editor_action_listener_id = 0;    // TextView.OnEditorActionListener
+        std::string editor_action_listener_class;
         // S130: View.alpha (View.java mTransformationInfo mAlpha, 0..1 —
         // stored 0..255; renderer consumption is the recorded frontier).
         uint8_t alpha = 255;

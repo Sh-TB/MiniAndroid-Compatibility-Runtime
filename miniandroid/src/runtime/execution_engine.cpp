@@ -295,6 +295,11 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
         stage_click_test(result, config);
     if ((success || result.content_view) && config.click_count > 0)
         stage_click_sequence(result, config);
+    // S18m app-campaign: the IME submit probe (like --click-test, a
+    // post-first-frame interaction stage; runs even on the PARTIAL class
+    // — a resumed-but-crashed console app still owns its input field).
+    if ((success || result.content_view) && config.ime_submit_enabled)
+        stage_ime_submit(result, config);
     // GOLDEN-02: coordinate-anchored long-press gesture (AOSP touch law).
     if (success && config.long_press_enabled) stage_long_press(result, config);
     // G06 §4/§6: canonical tap gesture through the TouchDispatcher law
@@ -7826,6 +7831,192 @@ bool ExecutionEngine::stage_capture_output( ExecutionResult& result, const Execu
 // A changed second frame is the full L9→L12 evidence chain:
 //   touch accepted → callback executed → state changed → second frame rendered.
 // Never alters run success/failure — this is a probe, not a gate.
+// ──────────────────────────────────────────────────────────────────────────
+// S18m APP-CAMPAIGN (#766 Mancala lane): stage_ime_submit — the AOSP IME
+// submit contract for console-style apps. `--ime-submit <text>`:
+//   1. find the FIRST EditText-family view with a registered
+//      OnEditorActionListener (the F-1b storage law);
+//   2. type: the field's text becomes <text> (AOSP fresh-focus IME law);
+//   3. dispatch onEditorAction(view, IME_ACTION_DONE=6, null KeyEvent)
+//      through try_recursive_invoke — the app's REAL DEX listener runs
+//      (the game's input pipeline);
+//   4. drain the framework work the listener produced (pending intents,
+//      finish cascades — the S67 state→render law), re-render, diff vs
+//      the untouched frame-1, and re-capture the end-of-window evidence.
+// Like --click-test: a PROBE, never a run gate.
+// ──────────────────────────────────────────────────────────────────────────
+bool ExecutionEngine::stage_ime_submit(ExecutionResult& result, const ExecutionConfig& config) {
+    trace_engine_.info("ExecutionEngine", "stage_ime_submit", "IME-SUBMIT probe (--ime-submit)");
+    if (!shadow_registry_ || !result.content_view) return true;
+    auto* view_shadow = shadow_registry_->find_as<framework::ViewShadow>();
+    if (!view_shadow) return true;
+
+    uint32_t target = 0;
+    std::string tclass, lclass;
+    uint32_t listener = 0;
+    for (const auto& [id, n] : view_shadow->all_nodes()) {
+        if (!n || n->editor_action_listener_id == 0) continue;
+        if (n->class_desc.find("EditText;") == std::string::npos &&
+            n->class_desc.find("TextView;") == std::string::npos)
+            continue;
+        target = id;
+        tclass = n->class_desc;
+        listener = n->editor_action_listener_id;
+        lclass = n->editor_action_listener_class;
+        break;  // deterministic: lowest view id wins (map order)
+    }
+    if (target == 0) {
+        std::cerr << "[S18M-IME-SUBMIT] no EditText/TextView with an "
+                     "OnEditorActionListener — nothing to submit to"
+                  << std::endl;
+        return true;
+    }
+    if (lclass.empty() || !dalvik_engine_.get_heap().has_object(listener)) {
+        std::string lc;
+        dalvik_engine_.get_heap().get_object_class(listener, lc);
+        lclass = lc.empty()
+                     ? "Landroid/widget/TextView$OnEditorActionListener;"
+                     : lc;
+    }
+    auto* tn = view_shadow->find_node(target);
+    if (tn == nullptr) return true;
+
+    const std::vector<uint8_t> frame1 = framebuffer_;  // untouched baseline
+    nlohmann::json report;
+    nlohmann::json submits = nlohmann::json::array();
+    report["target_view_id"] = target;
+    report["target_class"] = tclass;
+    report["listener_id"] = listener;
+    report["listener_class"] = lclass;
+    size_t total_diff = 0;
+    bool any_ran = false;
+
+    // Each submission: type → dispatch onEditorAction → drain framework
+    // work → re-render → diff (vs the ORIGINAL frame 1, so multi-submit
+    // progression accumulates honestly in the report).
+    for (size_t si = 0; si < config.ime_submit_texts.size(); ++si) {
+        const std::string& text = config.ime_submit_texts[si];
+        const std::string prev_text = tn->text;
+        // AOSP IME fresh-focus law: the field content is replaced.
+        tn->text = text;
+        tn->measured_height = 0;
+        std::cerr << "[S18M-IME-SUBMIT] #" << (si + 1) << " view=o" << target
+                  << " (" << tclass << ") typed=\"" << text
+                  << "\" (was \"" << prev_text.substr(0, 32)
+                  << "\") listener=o" << listener << " " << lclass
+                  << std::endl;
+
+        std::vector<miniandroid::dalvik::DalvikValue> iargs;
+        iargs.push_back(miniandroid::dalvik::DalvikValue::make_object(listener, lclass));
+        iargs.push_back(miniandroid::dalvik::DalvikValue::make_object(target, tclass));
+        iargs.push_back(miniandroid::dalvik::DalvikValue::make_int(6));
+        iargs.push_back(miniandroid::dalvik::DalvikValue::make_null());
+        miniandroid::dalvik::DalvikValue iret =
+            miniandroid::dalvik::DalvikValue::make_void();
+        miniandroid::dalvik::DalvikExecutionResult ires;
+        bool ran = dalvik_engine_.try_recursive_invoke(
+            lclass, "onEditorAction", iargs, iret, ires,
+            "(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z");
+        any_ran |= ran;
+        std::cerr << "[S18M-IME-SUBMIT] #" << (si + 1) << " onEditorAction "
+                  << (ran ? "DISPATCHED" : "FAILED") << std::endl;
+
+        // S67 state→render law: drain the work, re-render through the
+        // REAL pipeline, diff vs the original frame 1.
+        consume_pending_intent();
+        consume_finish_cascade();
+        size_t diff_px = 0;
+        if (!stage_render_frame(result, config)) {
+            std::cerr << "[S18M-IME-SUBMIT] #" << (si + 1)
+                      << " render FAILED — diff suppressed" << std::endl;
+        } else {
+            if (framebuffer_.size() == frame1.size()) {
+                for (size_t i = 0; i < framebuffer_.size(); i += 4) {
+                    if (framebuffer_[i] != frame1[i] ||
+                        framebuffer_[i + 1] != frame1[i + 1] ||
+                        framebuffer_[i + 2] != frame1[i + 2])
+                        diff_px++;
+                }
+            }
+        }
+        total_diff = std::max(total_diff, diff_px);
+        nlohmann::json entry;
+        entry["seq"] = si + 1;
+        entry["typed_text"] = text;
+        entry["prev_text"] = prev_text;
+        entry["dispatched"] = ran;
+        entry["changed_px_vs_frame1"] = diff_px;
+        // The console state after each submit lives in the view-tree
+        // dump (--dump-view-tree) — the authoritative artifact.
+        submits.push_back(entry);
+
+        // Per-submit frame evidence (like the click-probe's frames).
+        if (diff_px > 0) {
+            try {
+                renderer::FrameBuffer fb(config.screen_width, config.screen_height);
+                for (int y = 0; y < config.screen_height; ++y) {
+                    for (int x = 0; x < config.screen_width; ++x) {
+                        size_t i =
+                            (static_cast<size_t>(y) * config.screen_width + x) * 4;
+                        if (i + 3 < framebuffer_.size()) {
+                            fb.set_pixel(x, y,
+                                         renderer::RGBA{framebuffer_[i],
+                                                         framebuffer_[i + 1],
+                                                         framebuffer_[i + 2],
+                                                         framebuffer_[i + 3]});
+                        }
+                    }
+                }
+                char name[64];
+                snprintf(name, sizeof name, "/ime_submit_frame_%zu.png", si + 1);
+                renderer::PNGWriter::write_png(
+                    config.output_directory + std::string(name), fb);
+            } catch (...) {
+            }
+        }
+    }
+
+    // Re-capture the end-of-window evidence (the post-submit frame is
+    // the run's final state — the F-NEW-198 law).
+    try {
+        renderer::FrameBuffer fb(config.screen_width, config.screen_height);
+        for (int y = 0; y < config.screen_height; ++y) {
+            for (int x = 0; x < config.screen_width; ++x) {
+                size_t i =
+                    (static_cast<size_t>(y) * config.screen_width + x) * 4;
+                if (i + 3 < framebuffer_.size()) {
+                    fb.set_pixel(x, y,
+                                 renderer::RGBA{framebuffer_[i],
+                                                 framebuffer_[i + 1],
+                                                 framebuffer_[i + 2],
+                                                 framebuffer_[i + 3]});
+                }
+            }
+        }
+        renderer::PNGWriter::write_png(
+            config.output_directory + "/screenshot.png", fb);
+        renderer::PNGWriter::write_png(
+            config.output_directory + "/ime_submit_frame.png", fb);
+    } catch (const std::exception& e) {
+        std::cerr << "[S18M-IME-SUBMIT] frame save failed: " << e.what()
+                  << std::endl;
+    }
+
+    report["submits"] = submits;
+    report["any_dispatched"] = any_ran;
+    report["max_changed_px_vs_frame1"] = total_diff;
+    report["state_changed"] = (total_diff > 0);
+    try {
+        std::ofstream ofs(config.output_directory + "/ime_submit.json");
+        ofs << report.dump(2);
+    } catch (...) {
+    }
+    std::cerr << "[S18M-IME-SUBMIT] " << config.ime_submit_texts.size()
+              << " submit(s), state_changed=" << (total_diff > 0)
+              << " max_changed_px=" << total_diff << std::endl;
+    return true;
+}
+
 bool ExecutionEngine::stage_click_test( ExecutionResult& result, const ExecutionConfig& config) {
     trace_engine_.info("ExecutionEngine", "stage_click_test", "CLICK-TEST probe");
     if (!shadow_registry_ || !result.content_view) return true;

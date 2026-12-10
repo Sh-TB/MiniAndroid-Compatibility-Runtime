@@ -1,0 +1,256 @@
+{
+  "any_dispatched": true,
+  "listener_class": "Lg2/a;",
+  "listener_id": 497,
+  "max_changed_px_vs_frame1": 56152,
+  "state_changed": true,
+  "submits": [
+    {
+      "changed_px_vs_frame1": 54201,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 1,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 55862,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 2,
+      "typed_text": "4"
+    },
+    {
+      "changed_px_vs_frame1": 56152,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 3,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 56152,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 4,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 56152,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 5,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 56152,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 6,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 56152,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 7,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 56152,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 8,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 56152,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 9,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 55030,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 10,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 11,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 12,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 13,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 14,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 15,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 16,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 17,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 18,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 19,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 20,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 21,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 22,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 23,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 24,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 25,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 26,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 27,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 28,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 29,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 30,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 31,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 32,
+      "typed_text": "3"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 33,
+      "typed_text": "1"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 34,
+      "typed_text": "2"
+    },
+    {
+      "changed_px_vs_frame1": 45316,
+      "dispatched": true,
+      "prev_text": "",
+      "seq": 35,
+      "typed_text": "3"
+    }
+  ],
+  "target_class": "Landroid/widget/EditText;",
+  "target_view_id": 496
+}
