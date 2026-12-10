@@ -1,0 +1,36 @@
+S17 RECOVERY COMMIT MAP (created 2026-12-10, final: branch s17 @ 89cc231e)
+============================================================================
+origin/main: 698546ee5eec4d82e4fb03e77c38f7f6cfb6b740 (verified by anonymous
+             ls-remote this session — unchanged)
+s17 HEAD:    89cc231eaf21bf91958f254016f1a6e92620ff67
+Ahead of origin/main: 16 commits (the S12–S16 chain + the 2 S17 commits):
+
+89cc231e S17 RELEASE 1 closeout — battery (72/76, the four #769 signatures)
+667df82d S17 RELEASE 1 — external-tool diagnostics: the execution-failure
+         trace + the orchestrator (source-level failure correlation)
+b8039c21 S16-F FINAL (…the full S16 chain below, see the S16 COMMIT_MAP…)
+698546ee M5 FT bridge (origin/main)
+
+Bundle: evidence/session17/recovery/s17-recovery.bundle
+  git bundle verify → "okay"; ref 89cc231e refs/heads/s17;
+  requires origin/main @ 698546ee (anonymous clone works — verified).
+Patches: evidence/session17/recovery/patches/s17/0001..0016
+  (git format-patch origin/main..s17)
+
+RESTORE PROCEDURE (verified this session on the S16 bundle — same steps):
+  git clone https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime \
+      MiniAndroid-Compatibility-Runtime
+  cd MiniAndroid-Compatibility-Runtime
+  git fetch <path-to>/s17-recovery.bundle s17:s17
+  git checkout s17
+
+PUSH INSTRUCTIONS (authorized operator — after provisioning a PAT with
+repo + issues:write scopes):
+  git push origin s17:s17
+  # then post evidence/session17/issue_updates/issue_update_s17_diagnostics.md
+  # as a comment on the EXISTING master/diagnostics tracker (no duplicate
+  # Issues), read it back, and record the URL in PUBLICATION_STATUS.md.
+
+NOTE (bundle/self-reference law, same as S16): a bundle cannot contain
+the commit that commits the bundle file itself; the single later commit
+refreshes ONLY this map + the bundle bytes.

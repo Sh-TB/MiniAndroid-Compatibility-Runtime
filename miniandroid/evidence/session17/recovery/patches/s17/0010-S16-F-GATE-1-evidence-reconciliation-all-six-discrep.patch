@@ -1,0 +1,365 @@
+From 12a78bf1c8c5094b47940848e0e7699e2273aba6 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Wed, 9 Dec 2026 21:46:07 +0000
+Subject: [PATCH 10/16] =?UTF-8?q?S16-F=20GATE=201=20=E2=80=94=20evidence?=
+ =?UTF-8?q?=20reconciliation:=20all=20six=20discrepancies=20resolved=20wit?=
+ =?UTF-8?q?h=20raw=20evidence?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+D1 six-vs-seven lost commits: SIX at S14 start (S12+S13, SESSION14_
+RECOVERY.md 'ahead 6'), SEVENTH = S14's own 35deb279 (G3+G4, the S15
+AFTER revision) — both numbers correct in their own frame.
+D2 S16 commit count: '698546ee + 6 commits' was a group-count; the
+true count at 21639be8 = 7 commits; + the post-report G3 follow-up
+c875592f = 8 (the final S16 tree).
+D3 65/76: 11 failures = 7 BUILD-FAIL test-TU closure gaps (the brief's
+'seven failures') + the 4 known #769 runtime gaps; post-fix 72/76 with
+unchanged #769 signatures (raw logs preserved: battery_*_65of76.log /
+72of76.log).
+D4 the 7 one-line test-include fixes inside 00b44c8e are reconstruction
+completion (restoring the lost S13 test closure to the historical
+72/76), labeled TEST-CLOSURE FIXUPS in the commit, not #767 surgery.
+D5 21639be8 vs final tree: report drafted before c875592f; the final
+S16 tree is c875592f (working tree clean, verified).
+D6 the CONSUMER event wording is an over-claim — routed to Gate 3.
+
+Original reports preserved unmodified; this is the reconciling layer.
+---
+ .../session16/SESSION16_RECONCILIATION.md     | 133 ++++++++++++++++++
+ .../battery_s16_post767fix_72of76.log         |  87 ++++++++++++
+ .../battery_s16_pre767fix_65of76.log          |  87 ++++++++++++
+ 3 files changed, 307 insertions(+)
+ create mode 100644 miniandroid/evidence/session16/SESSION16_RECONCILIATION.md
+ create mode 100644 miniandroid/evidence/session16/battery_s16_post767fix_72of76.log
+ create mode 100644 miniandroid/evidence/session16/battery_s16_pre767fix_65of76.log
+
+diff --git a/miniandroid/evidence/session16/SESSION16_RECONCILIATION.md b/miniandroid/evidence/session16/SESSION16_RECONCILIATION.md
+new file mode 100644
+index 00000000..8f1a536f
+--- /dev/null
++++ b/miniandroid/evidence/session16/SESSION16_RECONCILIATION.md
+@@ -0,0 +1,133 @@
++# SESSION 16 — EVIDENCE RECONCILIATION (Gate 1 of the finalization campaign)
++
++Date: 2026-12-10. Scope: the two Session-16 reports
++(`download/SESSION16_GATE0_RECOVERY.md`, `download/SESSION16_CAMPAIGN_REPORT.md`,
++both PRESERVED UNMODIFIED) audited against the raw evidence: the surviving
++S12–S15 session reports, the raw battery logs
++(`/tmp/s16_767_battery.log`, `/tmp/s16_767_battery2.log`), the git object
++database, and the branch `s16` commit graph. Historical results are NOT
++rewritten; each discrepancy is resolved by naming its frame.
++
++## D1 — "Six" versus "seven" lost S12–S14 commits
++
++- **Original claims**: GATE0 report §1 says "the six unpushed S12–S14
++  commits was recycled" and, in the same section, "All seven chain commits
++  (`f7e2efde`, `559ba287`, `8e9c9c67`, `21af94b8`, `bdb86b97`, `f22d2d8d`,
++  `35deb279`) verified MISSING".
++- **Raw evidence**:
++  - `download/SESSION14_RECOVERY.md` §2 (written at S14 takeover, HEAD still
++    `f22d2d8d`): "`main...origin/main [ahead 6]`; ahead 6, behind 0" with
++    ancestry `698546ee → f7e2efde → 559ba287 → 8e9c9c67 → 21af94b8 →
++    bdb86b97 → f22d2d8d` — SIX commits, all S12+S13 (S12: `f7e2efde`,
++    `559ba287`, `8e9c9c67`; S13: `21af94b8`, `bdb86b97`, `f22d2d8d`).
++  - `download/SESSION15_REAL_WORLD_VALIDATION.md`: AFTER revision =
++    `35deb279` — "S14 — BUILD…" — the SEVENTH commit, created during S14
++    itself (G3 fingerprint stamps + G4 android_shadows decomposition).
++- **Corrected interpretation**: both numbers are right in their own frame.
++  SIX commits existed when Session 14 took over (S12+S13). S14 then added
++  `35deb279`, its own single closing commit. When the sandbox was recycled
++  before S16, SEVEN unpushed commits were lost in total. The GATE0
++  report's "six" is the stale S14-start count; its own verified list of
++  seven is the complete loss inventory.
++- **Establishing evidence**: `SESSION14_RECOVERY.md` (six @ S14 start),
++  `SESSION15_REAL_WORLD_VALIDATION.md` (AFTER = `35deb279`, the seventh),
++  `SESSION16_GATE0_RECOVERY.md` §1 (the seven-SHA miss list).
++- **Residual note**: the amend twin `c88be304` (pre-amend of `f7e2efde`,
++  same tree `019377ad`) was never part of the chain —
++  `SESSION14_RECOVERY.md` §3 documents it; it adds no eighth commit.
++
++## D2 — The S16 branch commit count and the final HEAD
++
++- **Original claim**: CAMPAIGN report §8: "Branch `s16` @ `21639be8`:
++  698546ee + 6 commits (3 reconstruction + #767 + #768-investigation +
++  Gates 3/4/5)".
++- **Raw evidence**: `git rev-list --count origin/main..21639be8` = **7**
++  (`97383a2c`, `80956d40`, `71ade772`, `00b44c8e`, `c4778a3a`, `2c858545`,
++  `21639be8`); the parenthetical names six GROUPS but "Gates 3/4/5" is two
++  commits (`2c858545` Gate 3 + `21639be8` Gates 4+5). The report's "6" is a
++  group-count, not a commit-count.
++- **The follow-up commit**: after the report was written, the session landed
++  `c875592f` (G3 follow-up: link stamp back to a NORMAL prerequisite — the
++  Makefile fix re-verifying the LIBS-only A/B/C cycle end-to-end). The
++  campaign report is therefore stale by one commit; the true session-16-end
++  HEAD was `c875592f`, i.e. **8 commits ahead of `origin/main`**, verified
++  on 2026-12-10 (`git rev-list --count origin/main..c875592f` = 8, working
++  tree clean).
++- **Corrected interpretation**: final Session-16 state = branch `s16` @
++  `c875592f` = `698546ee` + 8 commits (3 reconstruction, #767, #768
++  investigation, Gate 3, Gates 4+5, G3 follow-up). The "reported
++  eight-commit S16 branch" in the finalization brief is this exact state.
++
++## D3 — The 65/76 initial battery result and "the seven failures"
++
++- **Original claims**: CAMPAIGN report §2: "battery 72/76 (exactly the 4
++  known #769 failures)" and "Also fixed 7 latent test-TU closure gaps from
++  the S13 reconstruction (surfaced by the battery; 65→72 PASS)".
++- **Raw evidence** (`/tmp/s16_767_battery.log`, the pre-fix run):
++  `BATTERY RESULT: total=76 pass=65 fail=11`, failures =
++  - 7 × BUILD-FAIL (test-TU closure): `t280_rectf_choreo_law_test`,
++    `s260_oi04_animation_family_contract_test`, `s261_array_adapter_store_test`,
++    `s262_menu_subsystem_test`, `s248_sqlite_cursor_contract_test`,
++    `s249_adapter_position_contract_test`, `s250_dialog_lifecycle_contract_test`
++  - 4 × runtime FAIL (the known #769 engine gaps): `r25_dispatch_matrix_test`,
++    `s234_w26_engine_laws_test`, `s235_lane_laws_test`, `s236_port_laws_test`
++  (`/tmp/s16_767_battery2.log`, post-fix): `total=76 pass=72 fail=4` —
++  exactly the four #769 signatures, unchanged.
++- **Corrected interpretation**: 65/76 = 11 failures, of which SEVEN were
++  build failures — the "seven failures" of the brief are the 7 latent
++  test-TU closure gaps (not the total failure count). The historical S12
++  record (`download/CURRENT_STATE.md`) already pinned 72/76 as the
++  pre-existing baseline with the same four #769 signatures, so the 65-run
++  was a reconstruction artifact, not a regression introduced by #767.
++
++## D4 — Reconstruction fixes versus new #767 changes (inside commit `00b44c8e`)
++
++- **Original claim**: `git show 00b44c8e` commit message, "TEST-CLOSURE
++  FIXUPS (latent reconstruction debts, surfaced by the battery): 7 test TUs
++  gained direct shadow includes (t280/s248/s250 + shadow_allocator.h;
++  s260/s261/s262/s249 + shadow_registry.h) — the original S13 session
++  evidently made equivalent edits (lost with the chain; the surviving
++  scripts covered only the core closure). Battery was 65/76 before them,
++  72/76 after — matches the historical 72/76 exactly."
++- **Raw evidence**: the commit diffstat contains exactly those 7 test
++  files, each +1 include line (`miniandroid/tests/s248…t280`), alongside
++  the 19 #767-proper files (res_value.h split, carrier surgery, repoints).
++- **Corrected interpretation**: the 7 one-line test-include fixes are
++  RECONSTRUCTION COMPLETION (restoring the lost S13 test-closure edits to
++  reach the historical 72/76), not part of the #767 decomposition proper.
++  They share commit `00b44c8e` for build-coherence, and the commit message
++  labels them explicitly. The #767 fan-out numbers (35→22, 33→19, 34→23)
++  are measured on the core TUs and are unaffected by test-TU includes.
++
++## D5 — `21639be8`, the final report, and the final source tree
++
++- **Original claim**: CAMPAIGN report §8 "Branch `s16` @ `21639be8`".
++- **Raw evidence**: the final session-16 source tree was `c875592f`
++  (committed 21:29:45, after the report text was written; the report's own
++  Gate-3 section already describes the stamp fix "beyond the
++  reconstruction" that `c875592f` formalized). Working tree at 2026-12-10
++  session start: clean at `c875592f`.
++- **Corrected interpretation**: `21639be8` was the last content commit when
++  the report body was drafted; `c875592f` (a 1-file Makefile fix) is the
++  true final Session-16 tree. All Session-16 evidence
++  (`miniandroid/evidence/s16/*`) is consistent with the `c875592f` tree.
++  This finalization campaign starts from `c875592f`.
++
++## D6 — The adaptive-icon DECODE_FAIL wording (carried into Gate 2)
++
++The S16 campaign report §5 correctly reports the DroidTop/Mancala boundary
++as last-success=READ, first-failure=DECODE with the reason
++"adaptive-icon: layers reference app resources but no resolver was
++provided" (`evidence/s16/resource_trace_droidtop.jsonl` id=1, seq=6).
++The brief's "65/76 … explanation of seven failures" and the trace evidence
++agree; no discrepancy. The CONSUMER-event wording
++("Bitmap heap object allocated — ready for ImageView/Drawable") is,
++however, an over-claim — it names object creation, not consumer
++assignment; that is Gate 3 of THIS campaign (see
++`SESSION16_FINALIZATION_REPORT.md`).
++
++## Reconciliation verdict
++
++All six audited discrepancies are resolved with raw evidence; none of them
++indicates lost work or a false historical claim. The two original reports
++stand unmodified; this document is the reconciling layer.
+diff --git a/miniandroid/evidence/session16/battery_s16_post767fix_72of76.log b/miniandroid/evidence/session16/battery_s16_post767fix_72of76.log
+new file mode 100644
+index 00000000..e26d0d21
+--- /dev/null
++++ b/miniandroid/evidence/session16/battery_s16_post767fix_72of76.log
+@@ -0,0 +1,87 @@
++=== check-source-parity ===
++[PARITY-DORMANT] src/dex/api_dispatcher.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/dalvik_engine.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/exception_system.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/execution_guard.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/execution_observatory.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/renderer/view_renderer.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/resources/real_layout.cpp (documented dormant — not linked)
++[PARITY-OK] 88 core sources manifest-parity
++[PASS] check-source-parity
++[PASS] simple_test
++[PASS] s130_laws_test
++[PASS] gp582_engine_probe_test
++[PASS] w15_dalvik_lit_from16_law_test
++[PASS] g04_hostile_test
++[PASS] g06g08_hostile_test
++[PASS] resource_hostile_test
++[PASS] m3_laneb_index_bound_law_test
++[PASS] lifecycle_law_test
++[PASS] input_pipeline_law_test
++[PASS] linear_layout_law_test
++[PASS] t280_rectf_choreo_law_test
++[PASS] s260_oi04_animation_family_contract_test
++[PASS] s261_array_adapter_store_test
++[PASS] s262_menu_subsystem_test
++[PASS] t283_tablelayout_law_test
++[PASS] g10_layout_law_test
++[PASS] g11_ctor_law_test
++[PASS] mutf8_string_pool_test
++[PASS] resource_core_law_test
++[PASS] resource_config_selection_test
++[PASS] s98_prefs_law_test
++[PASS] s98_scroll_transform_law_test
++[PASS] s98_text_law_test
++[PASS] s106_cia_law_test
++[PASS] s106_gif_law_test
++[PASS] s106_layout_net_law_test
++[PASS] s106_text2_law_test
++[PASS] encoded_value_law_test
++[PASS] gp583_gles_law_test
++[PASS] c9_bitmap_density_law_test
++[FAIL] r25_dispatch_matrix_test (rc=1) — log: build/tests/r25_dispatch_matrix_test.log
++[PASS] gp583_img004_bounds_law_test
++[PASS] gp_dex003_fuzz_law_test
++[PASS] s225m_wave_law_test
++[PASS] s231_view_resource_law_test
++[FAIL] s234_w26_engine_laws_test (rc=1) — log: build/tests/s234_w26_engine_laws_test.log
++[FAIL] s235_lane_laws_test (rc=1) — log: build/tests/s235_lane_laws_test.log
++[FAIL] s236_port_laws_test (rc=1) — log: build/tests/s236_port_laws_test.log
++[PASS] s237_append_bounded_law_test
++[PASS] s238_achievements_audit_test
++[PASS] s239_wave_stack_audit_test
++[PASS] s240_generic_law_battery_test
++[PASS] s241_compare_law_battery_test
++[PASS] s243_font_pipeline_law_test
++[PASS] s244_app_font_discovery_law_test
++[PASS] s245_font_final_matrix_test
++[PASS] s246_layout_closure_law_test
++[PASS] s247_grid_rtl_law_test
++[PASS] s248_sqlite_cursor_contract_test
++[PASS] s249_adapter_position_contract_test
++[PASS] s250_dialog_lifecycle_contract_test
++[PASS] s251_activity_result_contract_test
++[PASS] s252_view_state_flags_contract_test
++[PASS] s263_small_api_gaps_test
++[PASS] s646_boolean_arg_law_test
++[PASS] s647_cpustats_runtime_law_test
++[PASS] s254_version_identity_law_test
++[PASS] s17_focus_laws_test
++[PASS] s18_dimension_rounding_laws_test
++[PASS] s18_weightsum_laws_test
++[PASS] s18_text_layout_laws_test
++[PASS] s18_sql_shadow_laws_test
++[PASS] s18_renderer_surface_laws_test
++[PASS] s18_gravity_direction_laws_test
++[PASS] s18_linear_extras_laws_test
++[PASS] s18_constraint_law_test
++[PASS] s19_grid_scroll_laws_test
++[PASS] s25_laws_test
++[PASS] s27_audit_laws_test
++[PASS] s255_viewgroup_remove_law_test
++[PASS] t9_anim_state_test
++[PASS] t9_device_screen_test
++[PASS] t9_list_indexed_add_test
++[PASS] t9_meminfo_law_test
++[PASS] t9_anim_exec_test
++=== BATTERY RESULT: total=76 pass=72 fail=4 ===
+diff --git a/miniandroid/evidence/session16/battery_s16_pre767fix_65of76.log b/miniandroid/evidence/session16/battery_s16_pre767fix_65of76.log
+new file mode 100644
+index 00000000..20f08d61
+--- /dev/null
++++ b/miniandroid/evidence/session16/battery_s16_pre767fix_65of76.log
+@@ -0,0 +1,87 @@
++=== check-source-parity ===
++[PARITY-DORMANT] src/dex/api_dispatcher.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/dalvik_engine.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/exception_system.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/execution_guard.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/dex/execution_observatory.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/renderer/view_renderer.cpp (documented dormant — not linked)
++[PARITY-DORMANT] src/resources/real_layout.cpp (documented dormant — not linked)
++[PARITY-OK] 88 core sources manifest-parity
++[PASS] check-source-parity
++[PASS] simple_test
++[PASS] s130_laws_test
++[PASS] gp582_engine_probe_test
++[PASS] w15_dalvik_lit_from16_law_test
++[PASS] g04_hostile_test
++[PASS] g06g08_hostile_test
++[PASS] resource_hostile_test
++[PASS] m3_laneb_index_bound_law_test
++[PASS] lifecycle_law_test
++[PASS] input_pipeline_law_test
++[PASS] linear_layout_law_test
++[BUILD-FAIL] t280_rectf_choreo_law_test
++[BUILD-FAIL] s260_oi04_animation_family_contract_test
++[BUILD-FAIL] s261_array_adapter_store_test
++[BUILD-FAIL] s262_menu_subsystem_test
++[PASS] t283_tablelayout_law_test
++[PASS] g10_layout_law_test
++[PASS] g11_ctor_law_test
++[PASS] mutf8_string_pool_test
++[PASS] resource_core_law_test
++[PASS] resource_config_selection_test
++[PASS] s98_prefs_law_test
++[PASS] s98_scroll_transform_law_test
++[PASS] s98_text_law_test
++[PASS] s106_cia_law_test
++[PASS] s106_gif_law_test
++[PASS] s106_layout_net_law_test
++[PASS] s106_text2_law_test
++[PASS] encoded_value_law_test
++[PASS] gp583_gles_law_test
++[PASS] c9_bitmap_density_law_test
++[FAIL] r25_dispatch_matrix_test (rc=1) — log: build/tests/r25_dispatch_matrix_test.log
++[PASS] gp583_img004_bounds_law_test
++[PASS] gp_dex003_fuzz_law_test
++[PASS] s225m_wave_law_test
++[PASS] s231_view_resource_law_test
++[FAIL] s234_w26_engine_laws_test (rc=1) — log: build/tests/s234_w26_engine_laws_test.log
++[FAIL] s235_lane_laws_test (rc=1) — log: build/tests/s235_lane_laws_test.log
++[FAIL] s236_port_laws_test (rc=1) — log: build/tests/s236_port_laws_test.log
++[PASS] s237_append_bounded_law_test
++[PASS] s238_achievements_audit_test
++[PASS] s239_wave_stack_audit_test
++[PASS] s240_generic_law_battery_test
++[PASS] s241_compare_law_battery_test
++[PASS] s243_font_pipeline_law_test
++[PASS] s244_app_font_discovery_law_test
++[PASS] s245_font_final_matrix_test
++[PASS] s246_layout_closure_law_test
++[PASS] s247_grid_rtl_law_test
++[BUILD-FAIL] s248_sqlite_cursor_contract_test
++[BUILD-FAIL] s249_adapter_position_contract_test
++[BUILD-FAIL] s250_dialog_lifecycle_contract_test
++[PASS] s251_activity_result_contract_test
++[PASS] s252_view_state_flags_contract_test
++[PASS] s263_small_api_gaps_test
++[PASS] s646_boolean_arg_law_test
++[PASS] s647_cpustats_runtime_law_test
++[PASS] s254_version_identity_law_test
++[PASS] s17_focus_laws_test
++[PASS] s18_dimension_rounding_laws_test
++[PASS] s18_weightsum_laws_test
++[PASS] s18_text_layout_laws_test
++[PASS] s18_sql_shadow_laws_test
++[PASS] s18_renderer_surface_laws_test
++[PASS] s18_gravity_direction_laws_test
++[PASS] s18_linear_extras_laws_test
++[PASS] s18_constraint_law_test
++[PASS] s19_grid_scroll_laws_test
++[PASS] s25_laws_test
++[PASS] s27_audit_laws_test
++[PASS] s255_viewgroup_remove_law_test
++[PASS] t9_anim_state_test
++[PASS] t9_device_screen_test
++[PASS] t9_list_indexed_add_test
++[PASS] t9_meminfo_law_test
++[PASS] t9_anim_exec_test
++=== BATTERY RESULT: total=76 pass=65 fail=11 ===
+-- 
+2.47.3
+

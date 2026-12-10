@@ -1,0 +1,775 @@
+From 00b44c8ef9a63cd6184e616ce520d05523df5a2e Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Wed, 9 Dec 2026 20:56:35 +0000
+Subject: [PATCH 04/16] =?UTF-8?q?#767=20IMPLEMENTED=20=E2=80=94=20res=5Fco?=
+ =?UTF-8?q?nfig=20resource-cluster=20fan-out=20decomposition?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The largest remaining measured fan-out cluster (res_config 35 / res_id 34 /
+arsc_parser 33 core TUs — re-verified EXACT on the reconstructed tree,
+evidence/s16/g2_fanout_s16.json) is decomposed by the validated S13/S14
+method. Census + carrier map: evidence/s16/issue767_census_and_design.md.
+
+THE SPLIT (byte-verbatim relocations):
+- NEW res_value.h (105 lines): chunk constants + DataType + DimUnit +
+  ResValue + complex_to_float decl — extracted from arsc_parser.h.
+  Self-contained: no res_config/res_id dependency.
+- arsc_parser.h 449 -> 378 lines: keeps L3 (resolution results) + L4 (the
+  parser class); includes res_value.h + res_config.h + res_id.h — the full
+  historical re-export set preserved (compat law).
+
+CARRIER SURGERY (each verified by comment-stripped symbol census):
+- dalvik_engine_types.h: arsc_parser.h AND res_config.h includes REMOVED
+  (zero arsc-family refs — pure carriers)
+- dalvik_bridge_frame.h: resource_runtime.h REMOVED (zero refs)
+- axml_parser.h + attribute_set_store.h -> res_value.h (L1 only)
+- font_family.h: arsc_parser.h REMOVED (zero refs)
+- layout_inflater.h: arsc_parser.h -> res_value.h + res_id.h + ArscParser
+  fwd decl (reference-only member; census miss on DensityContext fixed)
+- dalvik_engine_internal.h: the 2 resource-using inline helpers
+  (fnew304_resolve_pref_text, c9_fill_display_metrics) relocated
+  BYTE-VERBATIM out-of-line to dalvik_engine_core.cpp (the S13
+  out-of-line technique) — the engine include chain stops carrying the
+  resource stack
+
+TU REPOINTS (IWYU): device_config users -> res_config.h direct (engine_tail,
+opcodes, opcodes_invoke, bitmap_shadow); ResourceRuntime users ->
+resource_runtime.h direct (app_runtime/io_lang/jdk/ui_graphics bridges,
+engine_core, engine_invoke, dialog_shadow); ResId users -> res_id.h
+(android_core); ArscParser users -> arsc_parser.h (install_inspection,
+manifest_reader [existing]); dalvik_bridge.cpp's carrier include dropped
+(pure victim).
+
+MEASURED (real touch probes, make -j2, object sets from actual -o lines;
+host g++ 14.2.0-19, 2 CPU):
+| header | before | after | delta |
+|---|---:|---:|---:|
+| res_config.h | 35 | 22 | -37% |
+| arsc_parser.h | 33 | 19 | -42% |
+| res_id.h | 34 | 23 | -32% |
+| res_value.h (new) | - | 33 | rare-edit AOSP-port surface |
+The 22/19/23 sets are the census-genuine consumers (deep ResourceRuntime
+users + device_config/ArscParser/ResId users + the resources family).
+The pure victims (dalvik_bridge, android_core, trace_exporter,
+task_stack_builder, s132_svg_reader, vector_inflater, application_runtime,
+sqlite_shadow, main's resource chain) compile NO arsc-family content.
+
+VERIFICATION — TESTED:
+- check-source-parity: PASS (88 sources)
+- codegen: 90/97 objects .text byte-identical to the baseline; the 7
+  differing = the 5 documented S12-S14 delta objects + app_runtime.o +
+  engine_core.o (the out-of-line relocation class — verified at symbol
+  level: strong definitions in engine_core.o, U refs in the callers; the
+  same accepted class as the S13 init-body relocation)
+- battery: 72/76 — the four #769 engine-gap failures (r25/s234/s235/s236)
+  with unchanged signatures, nothing new
+- DroidTop smoke: screenshot 07a40d9c... BYTE-IDENTICAL to the S15
+  reference, rc=1 unchanged
+
+TEST-CLOSURE FIXUPS (latent reconstruction debts, surfaced by the battery):
+7 test TUs gained direct shadow includes (t280/s248/s250 + shadow_allocator.h;
+s260/s261/s262/s249 + shadow_registry.h) — the original S13 session
+evidently made equivalent edits (lost with the chain; the surviving
+scripts covered only the core closure). Battery was 65/76 before them,
+72/76 after — matches the historical 72/76 exactly.
+
+Labels: IMPLEMENTED + TESTED (probes, codegen, battery, smoke); census ==
+probe verified per header.
+---
+ miniandroid/src/dex/dalvik_bridge.cpp         |   3 +-
+ .../dex/dalvik_bridge_domain_android_core.cpp |   1 +
+ .../dex/dalvik_bridge_domain_app_runtime.cpp  |   1 +
+ .../src/dex/dalvik_bridge_domain_io_lang.cpp  |   1 +
+ .../src/dex/dalvik_bridge_domain_jdk.cpp      |   1 +
+ .../dex/dalvik_bridge_domain_ui_graphics.cpp  |   1 +
+ miniandroid/src/dex/dalvik_bridge_frame.h     |   4 +-
+ miniandroid/src/dex/dalvik_engine_core.cpp    |  63 +++++++++++
+ miniandroid/src/dex/dalvik_engine_internal.h  |  60 +++-------
+ miniandroid/src/dex/dalvik_engine_tail.cpp    |   1 +
+ miniandroid/src/dex/dalvik_engine_types.h     |   8 +-
+ miniandroid/src/dex/dalvik_opcodes.cpp        |   1 +
+ miniandroid/src/dex/dalvik_opcodes_invoke.cpp |   1 +
+ miniandroid/src/resources/arsc_parser.h       |  73 +-----------
+ .../src/resources/attribute_set_store.h       |   2 +-
+ miniandroid/src/resources/axml_parser.h       |   2 +-
+ miniandroid/src/resources/font_family.h       |   4 +-
+ miniandroid/src/resources/layout_inflater.h   |   7 +-
+ miniandroid/src/resources/res_value.h         | 105 ++++++++++++++++++
+ .../s248_sqlite_cursor_contract_test.cpp      |   1 +
+ .../s249_adapter_position_contract_test.cpp   |   1 +
+ .../s250_dialog_lifecycle_contract_test.cpp   |   1 +
+ ...60_oi04_animation_family_contract_test.cpp |   1 +
+ .../tests/s261_array_adapter_store_test.cpp   |   1 +
+ .../tests/s262_menu_subsystem_test.cpp        |   1 +
+ .../tests/t280_rectf_choreo_law_test.cpp      |   1 +
+ 26 files changed, 219 insertions(+), 127 deletions(-)
+ create mode 100644 miniandroid/src/resources/res_value.h
+
+diff --git a/miniandroid/src/dex/dalvik_bridge.cpp b/miniandroid/src/dex/dalvik_bridge.cpp
+index 67505761..5ce2f988 100644
+--- a/miniandroid/src/dex/dalvik_bridge.cpp
++++ b/miniandroid/src/dex/dalvik_bridge.cpp
+@@ -21,7 +21,8 @@
+ #include "../framework/bitmap_shadow.h"  // S109 ROOT-033: getDrawable raster decode
+ #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: AOSP framework ancestry law
+ #include "../storage/sqlite_shadow.h"    // M3 F-ROOM-CHAIN: SQLite family shadow
+-#include "../resources/resource_runtime.h"  // G10 FIX-G10-002: early classifier wiring
++// S16 #767 de-fan: resource_runtime.h include REMOVED (zero resource symbols
++// in this TU — census-verified pure carrier).
+ #include "../resources/font_family.h"    // C9-16/C9-17 (CODER 9): font-family + weight law
+ #include "../resources/plurals.h"        // C9-20 (CODER 9): CLDR plural-category law
+ #include <png.h>                          // C9-7 (CODER 9): Bitmap.compress PNG encode
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp b/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp
+index a3a975ba..71f18b89 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_android_core.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../resources/res_id.h"  // S16 #767 (IWYU): DensityContext + complex-dimension laws
+ #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+ #include "shadow_threading.h"
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+index 00498652..cdc36ef8 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_app_runtime.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
+ #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
+ #include "shadow_threading.h"
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp b/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
+index 2e01db90..2b644530 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_io_lang.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
+ #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
+ // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+index d5333601..fc79e63a 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_jdk.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
+ #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+ #include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
+ // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+diff --git a/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp b/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp
+index b003ec74..792a35aa 100644
+--- a/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp
++++ b/miniandroid/src/dex/dalvik_bridge_domain_ui_graphics.cpp
+@@ -9,6 +9,7 @@
+ // in the legacy coordinator.
+ // ────────────────────────────────────────────────────────────
+ #include "dex/dalvik_bridge_frame.h"
++#include "../resources/resource_runtime.h"  // S16 #767 (IWYU): ResourceRuntime + the arsc chain (deep user)
+ #include "../framework/shadow_registry.h"  // S13 split: shadow_registry_->find_as (direct, was carrier)
+ #include "dex/anim_state_law.h"  // T9-M01: Animation state pure law
+ // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
+diff --git a/miniandroid/src/dex/dalvik_bridge_frame.h b/miniandroid/src/dex/dalvik_bridge_frame.h
+index a6d2d8dc..3f06161d 100644
+--- a/miniandroid/src/dex/dalvik_bridge_frame.h
++++ b/miniandroid/src/dex/dalvik_bridge_frame.h
+@@ -82,7 +82,9 @@
+ #include "../framework/bitmap_shadow.h"  // S109 ROOT-033: getDrawable raster decode
+ #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: AOSP framework ancestry law
+ #include "../storage/sqlite_shadow.h"    // M3 F-ROOM-CHAIN: SQLite family shadow
+-#include "../resources/resource_runtime.h"  // G10 FIX-G10-002: early classifier wiring
++// S16 #767 de-fan: resource_runtime.h include REMOVED — this dispatch-frame
++// header references zero resource symbols (census-verified; the genuine
++// resource users include the narrow headers they use directly).
+ #include "../resources/font_family.h"    // C9-16/C9-17 (CODER 9): font-family + weight law
+ #include "../resources/plurals.h"        // C9-20 (CODER 9): CLDR plural-category law
+ #include <png.h>                          // C9-7 (CODER 9): Bitmap.compress PNG encode
+diff --git a/miniandroid/src/dex/dalvik_engine_core.cpp b/miniandroid/src/dex/dalvik_engine_core.cpp
+index 706cd6eb..de1e7cc6 100644
+--- a/miniandroid/src/dex/dalvik_engine_core.cpp
++++ b/miniandroid/src/dex/dalvik_engine_core.cpp
+@@ -185,8 +185,71 @@ static bool diag_env(const char* name) {
+ }
+ 
+ #include "dex/dalvik_engine_internal.h"
++#include "../resources/resource_runtime.h"  // S16 #767: bodies of the relocated helpers
++
+ namespace miniandroid {
+ namespace dalvik {
++// ─────────────────────────────────────────────────────────────────────────
++// S16 #767 out-of-line relocations from dalvik_engine_internal.h (verbatim
++// bodies; the header keeps only the declarations — the engine include
++// chain no longer carries the resource stack).
++// ─────────────────────────────────────────────────────────────────────────
++// ── verbatim helper block 8858-8877 (anon wrapper dropped) ──
++// F-NEW-304 helper: resolve a preference-XML attribute value to text.
++// String literals answer as-is; resource refs resolve through the ARSC
++// string pool (AOSP Resources.getString). Returns "" when unresolvable —
++// the caller records the honest gap instead of inventing text.
++std::string fnew304_resolve_pref_text(const resources::ResValue& val) {
++    if (val.is_string()) return val.string_value;
++    if (val.type == resources::DataType::STRING &&
++        !val.string_value.empty()) {
++        return val.string_value;
++    }
++    if (val.ref_id != 0) {
++        auto& rt = resources::ResourceRuntime::instance();
++        if (rt.arsc().resolve_string(val.ref_id)) {
++            return *rt.arsc().resolve_string(val.ref_id);
++        }
++    }
++    return std::string();
++}
++
++// ── C9-10 (CODER 9) — DisplayMetrics device-profile law ────────────────
++// ONE density authority: resources::device_config() — the SAME
++// ResTableConfig the bucket selection (AssetManager2 match) and the C9-1
++// BitmapFactory inTargetDensity use. The previous constants
++// (2.625/420/1080x1920 hardcoded) diverged from the runtime device the
++// moment MINIANDROID_DENSITY selected another bucket (the registered §2
++// gap: densityDpi answered 420 while the bucket law served 160/240-
++// selected resources). density = dpi/160 (AOSP DisplayMetrics law);
++// scaledDensity = density (fontScale 1.0); xdpi/ydpi = densityDpi.
++void c9_fill_display_metrics(DalvikHeap& heap,
++                                    uint32_t dm_id) {
++    if (dm_id == 0 || !heap.has_object(dm_id)) return;
++    const auto& cfg = resources::device_config();
++    const float density = (float)cfg.density / 160.0f;
++    auto set_f = [&](const char* f, float v) {
++        heap.set_object_field(dm_id, f, DalvikValue::make_float(v));
++    };
++    auto set_i = [&](const char* f, int32_t v) {
++        heap.set_object_field(dm_id, f, DalvikValue::make_int(v));
++    };
++    set_f("density", density);
++    set_i("densityDpi", (int32_t)cfg.density);
++    set_f("scaledDensity", density);
++    set_i("widthPixels", (int32_t)cfg.screenWidth);
++    set_i("heightPixels", (int32_t)cfg.screenHeight);
++    set_f("xdpi", (float)cfg.density);
++    set_f("ydpi", (float)cfg.density);
++    static thread_local uint64_t c9_dm_log = 0;
++    if (c9_dm_log++ < 8)
++        std::cerr << "[C9-10] DisplayMetrics <- device_config(): density="
++                  << density << " dpi=" << cfg.density << " "
++                  << cfg.screenWidth << "x" << cfg.screenHeight
++                  << std::endl;
++}
++
++
+ std::map<uint32_t, std::vector<CvFlat>>& g_content_values_mirror_ref() {
+     static std::map<uint32_t, std::vector<CvFlat>> m;
+     return m;
+diff --git a/miniandroid/src/dex/dalvik_engine_internal.h b/miniandroid/src/dex/dalvik_engine_internal.h
+index f221d68e..38eea9bf 100644
+--- a/miniandroid/src/dex/dalvik_engine_internal.h
++++ b/miniandroid/src/dex/dalvik_engine_internal.h
+@@ -11,6 +11,10 @@
+ #define MINIANDROID_DALVIK_ENGINE_INTERNAL_H
+ 
+ #include "dex/dalvik_engine_impl.h"
++// S16 #767 de-fan: the resource-using helper bodies moved out-of-line
++// to dalvik_engine_core.cpp — this header holds only their declarations
++// (ResValue appears by reference only).
++namespace miniandroid { namespace resources { struct ResValue; }}
+ 
+ namespace miniandroid {
+ namespace dalvik {
+@@ -361,23 +365,10 @@ inline uint32_t dalvik_raw_bits32(const DalvikValue& v) {
+ 
+ // ── verbatim helper block 8858-8877 (anon wrapper dropped) ──
+ // F-NEW-304 helper: resolve a preference-XML attribute value to text.
+-// String literals answer as-is; resource refs resolve through the ARSC
+-// string pool (AOSP Resources.getString). Returns "" when unresolvable —
+-// the caller records the honest gap instead of inventing text.
+-inline std::string fnew304_resolve_pref_text(const resources::ResValue& val) {
+-    if (val.is_string()) return val.string_value;
+-    if (val.type == resources::DataType::STRING &&
+-        !val.string_value.empty()) {
+-        return val.string_value;
+-    }
+-    if (val.ref_id != 0) {
+-        auto& rt = resources::ResourceRuntime::instance();
+-        if (rt.arsc().resolve_string(val.ref_id)) {
+-            return *rt.arsc().resolve_string(val.ref_id);
+-        }
+-    }
+-    return std::string();
+-}
++// S16 #767 out-of-line (see dalvik_engine_core.cpp): the body resolves
++// resource refs through the runtime ARSC — kept out of this header so
++// the engine include chain stops carrying the resource stack.
++std::string fnew304_resolve_pref_text(const resources::ResValue& val);
+ 
+ // ── verbatim helper block 21553-21586 (anon wrapper dropped) ──
+ inline int32_t conv_f2i(double d) {
+@@ -522,37 +513,12 @@ inline bool c9_png_encode_rgba(int w, int h,
+ // ── C9-10 (CODER 9) — DisplayMetrics device-profile law ────────────────
+ // ONE density authority: resources::device_config() — the SAME
+ // ResTableConfig the bucket selection (AssetManager2 match) and the C9-1
+-// BitmapFactory inTargetDensity use. The previous constants
+-// (2.625/420/1080x1920 hardcoded) diverged from the runtime device the
+-// moment MINIANDROID_DENSITY selected another bucket (the registered §2
+-// gap: densityDpi answered 420 while the bucket law served 160/240-
+-// selected resources). density = dpi/160 (AOSP DisplayMetrics law);
++// BitmapFactory inTargetDensity use. density = dpi/160 (AOSP law);
+ // scaledDensity = density (fontScale 1.0); xdpi/ydpi = densityDpi.
+-inline void c9_fill_display_metrics(DalvikHeap& heap,
+-                                    uint32_t dm_id) {
+-    if (dm_id == 0 || !heap.has_object(dm_id)) return;
+-    const auto& cfg = resources::device_config();
+-    const float density = (float)cfg.density / 160.0f;
+-    auto set_f = [&](const char* f, float v) {
+-        heap.set_object_field(dm_id, f, DalvikValue::make_float(v));
+-    };
+-    auto set_i = [&](const char* f, int32_t v) {
+-        heap.set_object_field(dm_id, f, DalvikValue::make_int(v));
+-    };
+-    set_f("density", density);
+-    set_i("densityDpi", (int32_t)cfg.density);
+-    set_f("scaledDensity", density);
+-    set_i("widthPixels", (int32_t)cfg.screenWidth);
+-    set_i("heightPixels", (int32_t)cfg.screenHeight);
+-    set_f("xdpi", (float)cfg.density);
+-    set_f("ydpi", (float)cfg.density);
+-    static thread_local uint64_t c9_dm_log = 0;
+-    if (c9_dm_log++ < 8)
+-        std::cerr << "[C9-10] DisplayMetrics <- device_config(): density="
+-                  << density << " dpi=" << cfg.density << " "
+-                  << cfg.screenWidth << "x" << cfg.screenHeight
+-                  << std::endl;
+-}
++// S16 #767 out-of-line (see dalvik_engine_core.cpp): reads device_config()
++// fields — kept out of this header so the engine include chain stops
++// carrying res_config.h.
++void c9_fill_display_metrics(DalvikHeap& heap, uint32_t dm_id);
+ // ── cross-TU stateful helper declarations ──
+ std::map<uint32_t, std::vector<CvFlat>>& g_content_values_mirror_ref();
+ std::vector<CvFlat> content_values_flat_snapshot(uint32_t oid);
+diff --git a/miniandroid/src/dex/dalvik_engine_tail.cpp b/miniandroid/src/dex/dalvik_engine_tail.cpp
+index 226c46a0..a2d23d1f 100644
+--- a/miniandroid/src/dex/dalvik_engine_tail.cpp
++++ b/miniandroid/src/dex/dalvik_engine_tail.cpp
+@@ -182,6 +182,7 @@ static bool diag_env(const char* name) {
+ }
+ 
+ #include "dex/dalvik_engine_internal.h"
++#include "../resources/res_config.h"  // S16 #767 (IWYU): direct narrow resource include
+ namespace miniandroid {
+ namespace dalvik {
+ 
+diff --git a/miniandroid/src/dex/dalvik_engine_types.h b/miniandroid/src/dex/dalvik_engine_types.h
+index 253ca44d..c1c81c44 100644
+--- a/miniandroid/src/dex/dalvik_engine_types.h
++++ b/miniandroid/src/dex/dalvik_engine_types.h
+@@ -35,9 +35,13 @@ extern std::set<uint32_t> g_s221_bridged;
+ #include "../runtime/runtime_metadata.h"
+ #include "../runtime/vtable_dispatch.h"
+ #include "../api/android_stubs.h"
+-#include "../resources/arsc_parser.h"   // GOLDEN-03: canonical resolver hook
++// S16 #767 de-fan: arsc_parser.h include REMOVED — this engine types
++// header references zero arsc-family symbols (verified by census; the
++// TUs that use the resource models include them directly now).
+ #include "../resources/attribute_set_store.h"  // F-NEW-197: XML AttributeSet law
+-#include "../resources/res_config.h"    // G04 §4: device_config() (inTargetDensity)
++// S16 #767 de-fan: res_config.h include REMOVED — zero res_config symbols
++// in this header (census-verified carrier; the device_config() callers
++// among the engine TUs include res_config.h directly).
+ #include "../storage/sqlite_shadow.h"   // M3 F-ROOM-CHAIN: databases dir wiring
+ #include "../storage/data_root.h"       // M3 FINDING-012: app-data root law
+ #include "../framework/adapter_scrap_bin.h"  // F-S231-A: RecycleBin scrap contract
+diff --git a/miniandroid/src/dex/dalvik_opcodes.cpp b/miniandroid/src/dex/dalvik_opcodes.cpp
+index 4a7f4deb..b30c8556 100644
+--- a/miniandroid/src/dex/dalvik_opcodes.cpp
++++ b/miniandroid/src/dex/dalvik_opcodes.cpp
+@@ -183,6 +183,7 @@ static bool diag_env(const char* name) {
+ }
+ 
+ #include "dex/dalvik_engine_internal.h"
++#include "../resources/res_config.h"  // S16 #767 (IWYU): direct narrow resource include
+ namespace miniandroid {
+ namespace dalvik {
+ bool DalvikExecutionEngine::execute_new_instance(uint32_t pc, InstructionTrace& trace) {
+diff --git a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+index f7fec5df..cd573dcf 100644
+--- a/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
++++ b/miniandroid/src/dex/dalvik_opcodes_invoke.cpp
+@@ -186,6 +186,7 @@ static bool diag_env(const char* name) {
+ }
+ 
+ #include "dex/dalvik_engine_internal.h"
++#include "../resources/res_config.h"  // S16 #767 (IWYU): direct narrow resource include
+ namespace miniandroid {
+ namespace dalvik {
+ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace& trace,
+diff --git a/miniandroid/src/resources/arsc_parser.h b/miniandroid/src/resources/arsc_parser.h
+index 0bb64da9..01b8dedf 100644
+--- a/miniandroid/src/resources/arsc_parser.h
++++ b/miniandroid/src/resources/arsc_parser.h
+@@ -35,81 +35,13 @@
+ #include <optional>
+ #include <sstream>
+ #include <algorithm>
++#include "res_value.h"    // S16 (#767): the value model (constants/DataType/ResValue)
+ #include "res_config.h"
+ #include "res_id.h"   // GOLDEN-03 §3/§7/§9: canonical ResId + TypedValue laws
+ 
+ namespace miniandroid {
+ namespace resources {
+ 
+-// ---------------------------------------------------------------------------
+-// Android resource constants (from AOSP ResourceTypes.h)
+-// ---------------------------------------------------------------------------
+-static constexpr uint16_t RES_STRING_POOL_TYPE      = 0x0001;
+-static constexpr uint16_t RES_TABLE_TYPE            = 0x0002;
+-static constexpr uint16_t RES_XML_START_ELEMENT     = 0x0102;
+-static constexpr uint16_t RES_XML_END_ELEMENT       = 0x0103;
+-static constexpr uint16_t RES_XML_RESOURCE_MAP      = 0x0180;
+-static constexpr uint16_t RES_TABLE_PACKAGE_TYPE    = 0x0200;
+-// C9-15 (CODER 9): AOSP ResourceTypes.h — RES_TABLE_LIBRARY_TYPE. Sibling of
+-// the package chunks under the root table; declares {packageId, packageName}
+-// pairs the table's DYNAMIC_REFERENCE values refer to.
+-static constexpr uint16_t RES_TABLE_LIBRARY_TYPE    = 0x0203;
+-static constexpr uint16_t RES_TABLE_TYPE_TYPE       = 0x0201;
+-static constexpr uint16_t RES_TABLE_TYPE_SPEC_TYPE  = 0x0202;
+-
+-static constexpr uint32_t RES_STRING_POOL_UTF8_FLAG = 1u << 8;
+-static constexpr uint32_t NO_ENTRY                  = 0xFFFFFFFFu;
+-
+-// Res_value dataType
+-enum class DataType : uint8_t {
+-    NULL_ = 0x00, REFERENCE = 0x01, ATTRIBUTE = 0x02, STRING = 0x03,
+-    FLOAT = 0x04, DIMENSION = 0x05, FRACTION = 0x06,
+-    INT_DEC = 0x10, INT_HEX = 0x11, INT_BOOLEAN = 0x12,
+-    COLOR_ARGB8 = 0x1C, COLOR_RGB8 = 0x1D, COLOR_ARGB4 = 0x1E, COLOR_RGB4 = 0x1F,
+-    DYNAMIC_REFERENCE = 0x07,
+-};
+-
+-// ResTable_entry flags (AOSP ResourceTypes.h main — ResTable_entry::enum).
+-// S127 R-NEW-423: PUBLIC is 0x0002 (was mislabeled WEAK at 0x0002),
+-// WEAK is 0x0004, COMPACT (0x0008) marks the 8-byte ResTable_entry::Compact
+-// {u16 key, u16 flags(high8 = Res_value dataType, low8 = these flags),
+-//  u32 inline data} — the modern aapt2 encoding for simple entries.
+-static constexpr uint16_t ENTRY_FLAG_COMPLEX = 0x0001;
+-static constexpr uint16_t ENTRY_FLAG_PUBLIC  = 0x0002;
+-static constexpr uint16_t ENTRY_FLAG_WEAK    = 0x0004;
+-static constexpr uint16_t ENTRY_FLAG_COMPACT = 0x0008;
+-// ResTable_type flags
+-static constexpr uint8_t  TYPE_FLAG_SPARSE   = 0x01;
+-
+-// Dimension units (Res_value.dataType == DIMENSION, data = COMPLEX_MANTISSA|unit<<4)
+-enum DimUnit : uint8_t { DIM_PX = 0, DIM_DIP = 1, DIM_SP = 2, DIM_PT = 3, DIM_IN = 4, DIM_MM = 5 };
+-
+-struct ResValue {
+-    DataType  type = DataType::NULL_;
+-    uint32_t  data = 0;          // raw data word
+-    std::string string_value;    // resolved for STRING
+-    // For DIMENSION: decoded
+-    float     dim_value = 0.0f;
+-    uint8_t   dim_unit = DIM_PX;
+-    // For REFERENCE: target resource id
+-    uint32_t  ref_id = 0;
+-
+-    bool is_reference() const { return type == DataType::REFERENCE || type == DataType::ATTRIBUTE || type == DataType::DYNAMIC_REFERENCE; }
+-    bool is_string()    const { return type == DataType::STRING; }
+-    bool is_color()     const {
+-        switch (type) {
+-            case DataType::COLOR_ARGB8: case DataType::COLOR_RGB8:
+-            case DataType::COLOR_ARGB4: case DataType::COLOR_RGB4: return true;
+-            default: return false;
+-        }
+-    }
+-    bool is_dimension() const { return type == DataType::DIMENSION; }
+-    bool is_fraction()  const { return type == DataType::FRACTION; }
+-    bool is_bool()      const { return type == DataType::INT_BOOLEAN; }
+-    bool is_int()       const { return type == DataType::INT_DEC || type == DataType::INT_HEX; }
+-    bool is_null()      const { return type == DataType::NULL_; }
+-};
+-
+ // One concrete resource value bound to a config
+ struct ArscEntry {
+     uint32_t  resource_id = 0;
+@@ -443,7 +375,4 @@ private:
+ } // namespace resources
+ } // namespace miniandroid
+ 
+-// shared complex-dimension decoder (defined in arsc_parser.cpp)
+-namespace miniandroid { namespace resources { float complex_to_float(uint32_t data); } }
+-
+ #endif // MINIANDROID_ARSC_PARSER_H
+diff --git a/miniandroid/src/resources/attribute_set_store.h b/miniandroid/src/resources/attribute_set_store.h
+index de88b909..b9eb9f15 100644
+--- a/miniandroid/src/resources/attribute_set_store.h
++++ b/miniandroid/src/resources/attribute_set_store.h
+@@ -22,7 +22,7 @@
+ #include <unordered_map>
+ #include <vector>
+ 
+-#include "arsc_parser.h"   // DataType
++#include "res_value.h"  // S16 #767: the value model only (census-verified)   // DataType
+ 
+ namespace miniandroid {
+ namespace resources {
+diff --git a/miniandroid/src/resources/axml_parser.h b/miniandroid/src/resources/axml_parser.h
+index e0370e87..c4a165cb 100644
+--- a/miniandroid/src/resources/axml_parser.h
++++ b/miniandroid/src/resources/axml_parser.h
+@@ -19,7 +19,7 @@
+ #include <optional>
+ #include <sstream>
+ 
+-#include "arsc_parser.h"  // DataType, ResValue reuse
++#include "res_value.h"  // S16 #767: the value model only (census-verified)  // DataType, ResValue reuse
+ 
+ namespace miniandroid {
+ namespace resources {
+diff --git a/miniandroid/src/resources/font_family.h b/miniandroid/src/resources/font_family.h
+index a58cd500..ceaa7e3d 100644
+--- a/miniandroid/src/resources/font_family.h
++++ b/miniandroid/src/resources/font_family.h
+@@ -19,7 +19,9 @@
+ #ifndef MINIANDROID_RESOURCES_FONT_FAMILY_H
+ #define MINIANDROID_RESOURCES_FONT_FAMILY_H
+ 
+-#include "arsc_parser.h"
++// S16 #767 de-fan: arsc_parser.h include REMOVED — zero arsc-family
++// references in this header (pure carrier; consumers include the
++// narrow resource headers they use directly).
+ 
+ #include <cstdint>
+ #include <string>
+diff --git a/miniandroid/src/resources/layout_inflater.h b/miniandroid/src/resources/layout_inflater.h
+index fae37445..12437124 100644
+--- a/miniandroid/src/resources/layout_inflater.h
++++ b/miniandroid/src/resources/layout_inflater.h
+@@ -22,7 +22,10 @@
+ #include <unordered_map>
+ #include <climits>   // M3 FIX-M3-002: INT_MIN sentinels for style-bag layout params
+ 
+-#include "arsc_parser.h"
++#include "res_value.h"  // S16 #767: the value model (ArscParser is held by
++                       // reference — forward-declared below)
++#include "res_id.h"     // S16 #767: DensityContext (L5 census miss —
++                       // apply_style_item's density context member)
+ #include "axml_parser.h"
+ #include "attribute_set_store.h"  // F-C4-617: XmlAttrRecord for the onInflate hook
+ #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: framework ancestry law
+@@ -32,6 +35,8 @@
+ namespace miniandroid {
+ namespace resources {
+ 
++class ArscParser;   // S16 #767 (fwd): reference member only
++
+ // Virtual device metrics for dp→px (Pixel-1-like: 1080×1920 @ 420dpi)
+ struct DeviceMetrics {
+     int screen_width = 1080;
+diff --git a/miniandroid/src/resources/res_value.h b/miniandroid/src/resources/res_value.h
+new file mode 100644
+index 00000000..eb4bc161
+--- /dev/null
++++ b/miniandroid/src/resources/res_value.h
+@@ -0,0 +1,105 @@
++/*
++ * res_value.h — the Android resource VALUE MODEL, extracted byte-verbatim
++ * from arsc_parser.h (S16, issue #767: the resource-cluster fan-out
++ * decomposition). This header owns: the chunk constants, DataType, DimUnit,
++ * ResValue, and the shared complex-dimension decoder declaration.
++ *
++ * Self-contained by design: NO dependency on res_config.h or res_id.h —
++ * consumers of the resolved-value model stop rebuilding when the
++ * configuration or id models change. arsc_parser.h re-exports this whole
++ * surface for historical consumers (compatibility law).
++ */
++
++#ifndef MINIANDROID_RES_VALUE_H
++#define MINIANDROID_RES_VALUE_H
++
++#include <cstdint>
++#include <cstring>
++#include <string>
++#include <set>
++#include <vector>
++#include <map>
++#include <unordered_map>
++#include <optional>
++#include <sstream>
++#include <algorithm>
++
++namespace miniandroid {
++namespace resources {
++
++// ---------------------------------------------------------------------------
++// Android resource constants (from AOSP ResourceTypes.h)
++// ---------------------------------------------------------------------------
++static constexpr uint16_t RES_STRING_POOL_TYPE      = 0x0001;
++static constexpr uint16_t RES_TABLE_TYPE            = 0x0002;
++static constexpr uint16_t RES_XML_START_ELEMENT     = 0x0102;
++static constexpr uint16_t RES_XML_END_ELEMENT       = 0x0103;
++static constexpr uint16_t RES_XML_RESOURCE_MAP      = 0x0180;
++static constexpr uint16_t RES_TABLE_PACKAGE_TYPE    = 0x0200;
++// C9-15 (CODER 9): AOSP ResourceTypes.h — RES_TABLE_LIBRARY_TYPE. Sibling of
++// the package chunks under the root table; declares {packageId, packageName}
++// pairs the table's DYNAMIC_REFERENCE values refer to.
++static constexpr uint16_t RES_TABLE_LIBRARY_TYPE    = 0x0203;
++static constexpr uint16_t RES_TABLE_TYPE_TYPE       = 0x0201;
++static constexpr uint16_t RES_TABLE_TYPE_SPEC_TYPE  = 0x0202;
++
++static constexpr uint32_t RES_STRING_POOL_UTF8_FLAG = 1u << 8;
++static constexpr uint32_t NO_ENTRY                  = 0xFFFFFFFFu;
++
++// Res_value dataType
++enum class DataType : uint8_t {
++    NULL_ = 0x00, REFERENCE = 0x01, ATTRIBUTE = 0x02, STRING = 0x03,
++    FLOAT = 0x04, DIMENSION = 0x05, FRACTION = 0x06,
++    INT_DEC = 0x10, INT_HEX = 0x11, INT_BOOLEAN = 0x12,
++    COLOR_ARGB8 = 0x1C, COLOR_RGB8 = 0x1D, COLOR_ARGB4 = 0x1E, COLOR_RGB4 = 0x1F,
++    DYNAMIC_REFERENCE = 0x07,
++};
++
++// ResTable_entry flags (AOSP ResourceTypes.h main — ResTable_entry::enum).
++// S127 R-NEW-423: PUBLIC is 0x0002 (was mislabeled WEAK at 0x0002),
++// WEAK is 0x0004, COMPACT (0x0008) marks the 8-byte ResTable_entry::Compact
++// {u16 key, u16 flags(high8 = Res_value dataType, low8 = these flags),
++//  u32 inline data} — the modern aapt2 encoding for simple entries.
++static constexpr uint16_t ENTRY_FLAG_COMPLEX = 0x0001;
++static constexpr uint16_t ENTRY_FLAG_PUBLIC  = 0x0002;
++static constexpr uint16_t ENTRY_FLAG_WEAK    = 0x0004;
++static constexpr uint16_t ENTRY_FLAG_COMPACT = 0x0008;
++// ResTable_type flags
++static constexpr uint8_t  TYPE_FLAG_SPARSE   = 0x01;
++
++// Dimension units (Res_value.dataType == DIMENSION, data = COMPLEX_MANTISSA|unit<<4)
++enum DimUnit : uint8_t { DIM_PX = 0, DIM_DIP = 1, DIM_SP = 2, DIM_PT = 3, DIM_IN = 4, DIM_MM = 5 };
++
++struct ResValue {
++    DataType  type = DataType::NULL_;
++    uint32_t  data = 0;          // raw data word
++    std::string string_value;    // resolved for STRING
++    // For DIMENSION: decoded
++    float     dim_value = 0.0f;
++    uint8_t   dim_unit = DIM_PX;
++    // For REFERENCE: target resource id
++    uint32_t  ref_id = 0;
++
++    bool is_reference() const { return type == DataType::REFERENCE || type == DataType::ATTRIBUTE || type == DataType::DYNAMIC_REFERENCE; }
++    bool is_string()    const { return type == DataType::STRING; }
++    bool is_color()     const {
++        switch (type) {
++            case DataType::COLOR_ARGB8: case DataType::COLOR_RGB8:
++            case DataType::COLOR_ARGB4: case DataType::COLOR_RGB4: return true;
++            default: return false;
++        }
++    }
++    bool is_dimension() const { return type == DataType::DIMENSION; }
++    bool is_fraction()  const { return type == DataType::FRACTION; }
++    bool is_bool()      const { return type == DataType::INT_BOOLEAN; }
++    bool is_int()       const { return type == DataType::INT_DEC || type == DataType::INT_HEX; }
++    bool is_null()      const { return type == DataType::NULL_; }
++};
++
++} // namespace resources
++} // namespace miniandroid
++
++// shared complex-dimension decoder (defined in arsc_parser.cpp)
++namespace miniandroid { namespace resources { float complex_to_float(uint32_t data); } }
++
++#endif // MINIANDROID_RES_VALUE_H
+diff --git a/miniandroid/tests/s248_sqlite_cursor_contract_test.cpp b/miniandroid/tests/s248_sqlite_cursor_contract_test.cpp
+index 6a6180de..9a9fd56b 100644
+--- a/miniandroid/tests/s248_sqlite_cursor_contract_test.cpp
++++ b/miniandroid/tests/s248_sqlite_cursor_contract_test.cpp
+@@ -7,6 +7,7 @@
+ //      the AOSP message shape + available-columns list (OrThrow)
+ // Shadow-level contract: real DatabaseShadow, real in-file sqlite db.
+ #include "../src/storage/sqlite_shadow.h"
++#include "../src/framework/shadow_allocator.h"  // S16 (S13-split IWYU): HeapAllocator subclass
+ #include "../src/dex/dalvik_engine_impl.h"
+ // W20-K test adapter: DalvikHeap behind the shadow HeapAllocator face.
+ class TestHeapAdapter : public miniandroid::framework::HeapAllocator {
+diff --git a/miniandroid/tests/s249_adapter_position_contract_test.cpp b/miniandroid/tests/s249_adapter_position_contract_test.cpp
+index 2b5cdac0..81d277d8 100644
+--- a/miniandroid/tests/s249_adapter_position_contract_test.cpp
++++ b/miniandroid/tests/s249_adapter_position_contract_test.cpp
+@@ -12,6 +12,7 @@
+ #include <iostream>
+ #include <limits>
+ #include <vector>
++#include "../src/framework/shadow_registry.h"  // S16 (S13-split IWYU): instantiates ShadowRegistry
+ 
+ using miniandroid::dalvik::DalvikExecutionEngine;
+ using miniandroid::dalvik::DalvikType;
+diff --git a/miniandroid/tests/s250_dialog_lifecycle_contract_test.cpp b/miniandroid/tests/s250_dialog_lifecycle_contract_test.cpp
+index 0cff0b28..cc9add2a 100644
+--- a/miniandroid/tests/s250_dialog_lifecycle_contract_test.cpp
++++ b/miniandroid/tests/s250_dialog_lifecycle_contract_test.cpp
+@@ -6,6 +6,7 @@
+ // Shadow-level contract (tokens) + the engine drain API exists; real DEX
+ // delivery exercised by the APK regression runs.
+ #include "../src/framework/dialog_shadow.h"
++#include "../src/framework/shadow_allocator.h"  // S16 (S13-split IWYU): HeapAllocator subclass
+ #include "../src/dex/dalvik_engine_impl.h"
+ // W20-K test adapter: DalvikHeap behind the shadow HeapAllocator face.
+ class TestHeapAdapter : public miniandroid::framework::HeapAllocator {
+diff --git a/miniandroid/tests/s260_oi04_animation_family_contract_test.cpp b/miniandroid/tests/s260_oi04_animation_family_contract_test.cpp
+index aa1bd8ff..50b62f93 100644
+--- a/miniandroid/tests/s260_oi04_animation_family_contract_test.cpp
++++ b/miniandroid/tests/s260_oi04_animation_family_contract_test.cpp
+@@ -23,6 +23,7 @@
+ #include <vector>
+ 
+ #include "../src/dex/dalvik_engine_impl.h"
++#include "../src/framework/shadow_registry.h"  // S16 (S13-split IWYU): instantiates ShadowRegistry
+ 
+ using namespace miniandroid;
+ using dalvik::DalvikExecutionEngine;
+diff --git a/miniandroid/tests/s261_array_adapter_store_test.cpp b/miniandroid/tests/s261_array_adapter_store_test.cpp
+index ab5b064d..84219448 100644
+--- a/miniandroid/tests/s261_array_adapter_store_test.cpp
++++ b/miniandroid/tests/s261_array_adapter_store_test.cpp
+@@ -20,6 +20,7 @@
+ #include <vector>
+ 
+ #include "../src/dex/dalvik_engine_impl.h"
++#include "../src/framework/shadow_registry.h"  // S16 (S13-split IWYU): instantiates ShadowRegistry
+ 
+ using namespace miniandroid;
+ using dalvik::DalvikExecutionEngine;
+diff --git a/miniandroid/tests/s262_menu_subsystem_test.cpp b/miniandroid/tests/s262_menu_subsystem_test.cpp
+index b9467fd0..4c8205b3 100644
+--- a/miniandroid/tests/s262_menu_subsystem_test.cpp
++++ b/miniandroid/tests/s262_menu_subsystem_test.cpp
+@@ -18,6 +18,7 @@
+ #include <string>
+ 
+ #include "../src/dex/dalvik_engine_impl.h"
++#include "../src/framework/shadow_registry.h"  // S16 (S13-split IWYU): instantiates ShadowRegistry
+ 
+ using namespace miniandroid;
+ using dalvik::DalvikExecutionEngine;
+diff --git a/miniandroid/tests/t280_rectf_choreo_law_test.cpp b/miniandroid/tests/t280_rectf_choreo_law_test.cpp
+index 9235fbe9..65b8a1d0 100644
+--- a/miniandroid/tests/t280_rectf_choreo_law_test.cpp
++++ b/miniandroid/tests/t280_rectf_choreo_law_test.cpp
+@@ -24,6 +24,7 @@
+ #include <cstdio>
+ #include <string>
+ #include <vector>
++#include "../src/framework/shadow_allocator.h"  // S16 (S13-split IWYU): HeapShim subclasses HeapAllocator
+ 
+ using namespace miniandroid;
+ using dalvik::DalvikExecutionEngine;
+-- 
+2.47.3
+

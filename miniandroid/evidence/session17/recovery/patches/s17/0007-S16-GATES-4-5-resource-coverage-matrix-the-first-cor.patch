@@ -1,0 +1,499 @@
+From 21639be8d1dbf05e7ddc5de48171a0561a518598 Mon Sep 17 00:00:00 2001
+From: Z User <z@container>
+Date: Wed, 9 Dec 2026 21:28:44 +0000
+Subject: [PATCH 07/16] =?UTF-8?q?S16=20GATES=204+5=20=E2=80=94=20resource?=
+ =?UTF-8?q?=20coverage=20matrix=20+=20the=20first=20correlated=20request?=
+ =?UTF-8?q?=20lifecycle=20(XML/image=20pipeline)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Gate 4 (§4.2/§4.3): the full resource-family coverage matrix from source
+inspection — 12 families x 11 stages, honest per-stage states. Audit
+conclusion: the runtime HAS every pipeline stage as code + scattered
+per-site markers, GfxProvenance, FileIoTrace, TraceEngine — but NO
+request-correlated lifecycle. Evidence: evidence/s16/gates4_5_resource_matrix.md
+
+Gate 5 (§4.4): the first complete correlated pipeline IMPLEMENTED + TESTED
+on real APKs:
+- src/diagnostics/resource_trace.h — env-gated (MINIANDROID_RESOURCE_TRACE;
+  auto-on with --trace-live), bounded (4000 events), zero-cost when unset.
+  Wired at the A7b identity chain + both BitmapFactory decode sites.
+- CPU Stats (#599): TWO full SUCCESS chains — icon 0x7f0800cd -> res/M2.png
+  -> 96x96 rgba; app drawable res/B2.png -> 90x96 palette->rgba -> heap
+  obj=636 -> CONSUMER (request-to-consumer, correlated by id).
+- DroidTop (#748) + Mancala (#766): the FAILURE chain with the exact
+  first-failure boundary — REQUEST -> RESOLVE(res/E4.xml) -> ENTRY(548B) ->
+  READ -> DECODE_FAIL('adaptive-icon: layers reference app resources but no
+  resolver was provided'). The §5.1 first-failure analysis is now
+  machine-readable: last confirmed success = READ, first failure = DECODE,
+  root-cause candidate carried with HIGH confidence.
+- Behavior-neutrality: CPU Stats + DroidTop screenshots byte-identical to
+  the S15 references (b75409b2 / 07a40d9c) on the instrumented binary.
+
+Honest gaps (documented in the matrix): font pipeline (§4.5), drawable/
+theme lifecycle (§4.6), and the FRAME presentation stage are
+NOT_INSTRUMENTED — the ranked next wiring targets. Raw traces:
+evidence/s16/resource_trace_{cpustats,droidtop}.jsonl
+
+Labels: IMPLEMENTED + TESTED (matrix: OBSERVED by source census; traces:
+TESTED on real APKs).
+---
+ .../evidence/s16/gates4_5_resource_matrix.md  |  75 ++++++++++
+ .../s16/resource_trace_cpustats.jsonl         |  11 ++
+ .../s16/resource_trace_droidtop.jsonl         |   7 +
+ miniandroid/src/diagnostics/resource_trace.h  | 131 ++++++++++++++++++
+ miniandroid/src/framework/bitmap_shadow.cpp   |  31 +++++
+ miniandroid/src/main.cpp                      |   1 +
+ miniandroid/src/runtime/execution_engine.cpp  |  45 +++++-
+ 7 files changed, 300 insertions(+), 1 deletion(-)
+ create mode 100644 miniandroid/evidence/s16/gates4_5_resource_matrix.md
+ create mode 100644 miniandroid/evidence/s16/resource_trace_cpustats.jsonl
+ create mode 100644 miniandroid/evidence/s16/resource_trace_droidtop.jsonl
+ create mode 100644 miniandroid/src/diagnostics/resource_trace.h
+
+diff --git a/miniandroid/evidence/s16/gates4_5_resource_matrix.md b/miniandroid/evidence/s16/gates4_5_resource_matrix.md
+new file mode 100644
+index 00000000..e32faf8b
+--- /dev/null
++++ b/miniandroid/evidence/s16/gates4_5_resource_matrix.md
+@@ -0,0 +1,75 @@
++# S16 Gates 4+5 — Resource coverage matrix + the first correlated request lifecycle
++
++Date: 2026-12-10 · Tree: s16 (post-Gate-3). Method: source inspection of the
++actual call sites (comment-stripped census) + real-APK traced runs.
++Labels: OBSERVED (source), TESTED (executed), NOT_INSTRUMENTED (verified gap).
++
++## Gate 4 — the resource coverage matrix (§4.3)
++
++Legend per stage: state ∈ {OBSERVED_SUCCESS, OBSERVED_FAILURE, NOT_REACHED,
++NOT_INSTRUMENTED, N/A}. "Existing" = the pre-S16 markers/instruments found
++at the site (source inspection).
++
++| Family | Entry point | ID/name resolution | Config/variant | APK entry | Read | Parse/decode | Object | Consumer | Layout | Render | Existing instrumentation | After S16 |
++|---|---|---|---|---|---|---|---|---|---|---|---|---|
++| Layout XML | Resources.getLayout → LayoutInflate | ARSC (A7 markers) | ARSC match | ApkParser entry | extract | AxmlParser | LayoutInflater | View tree | ✓ (EXP061/62 markers) | ✓ (EXP092) | partial stderr markers | REQUEST/RESOLVE/ENTRY/READ (icon chain); XML parse NOT_INSTRUMENTED |
++| Bitmap/image | BitmapFactory.decode* | ARSC/resolve | density law (C9-1) | ApkParser entry | extract | decode_image_bytes | BitmapStore/heap obj | ImageView/setImage | ✓ | ✓ | [BITMAP-FACTORY] stderr; GfxProvenance | **FULL: REQUEST→DECODE_OK/FAIL→CONSUMER (correlated, JSONL)** |
++| XML Drawable (vector/adaptive) | getDrawable | ARSC | select_file | entry | extract | vector_decode/adaptive | Drawable | View background | ✓ | ✓ | [A7b] stderr only | RESOLVE/ENTRY/READ/DECODE_FAIL (failure boundary; success path NOT_INSTRUMENTED) |
++| Fonts/Typeface | Typeface.create | ARSC (font-family) | config | entry | read | FreeType | Typeface obj | TextView | ✓ | ✓ | NONE | NOT_INSTRUMENTED (font_family.cpp: 0 trace sites) |
++| Strings | getString | ARSC | config | — | — | pool | String obj | UI | ✓ | ✓ | [STR] markers | PARTIAL (values, not correlated) |
++| Dimensions/colors | getDimension/getColor | ARSC | config | — | — | decode word | value | UI | ✓ | ✓ | [RES] markers | PARTIAL |
++| Styles/themes | theme_engine bag_value | ARSC | config | entry | read | bag walk | TypedArray | View | ✓ | ✓ | theme markers | PARTIAL |
++| Animations | animator shadow | ARSC | config | entry | read | inflate | Animator | View | ✓ | ✓ | [T9-M01] | PARTIAL |
++| Raw/assets | Assets.open | — | — | entry | read | — | stream | app | — | — | FileIoTrace (asset subsystem) | PARTIAL (FileIoTrace wired in the dex/engine paths) |
++| Framework res | android.R.* | framework ARSC | config | fw apk | read | same | value | UI | ✓ | ✓ | [F10] markers | PARTIAL |
++| Frame submission | draw pass | — | — | — | — | software renderer | fb | ViewRoot | — | ✓ | [EXP092-COPY] px stats | FRAME stage NOT_INSTRUMENTED |
++
++**Audit conclusion (§4.2)**: the runtime HAS the pipeline (every family's
++stages exist as code) and has scattered per-site stderr markers
++([A7b]/[BITMAP-FACTORY]/[RES]/[STR]/EXP*), GfxProvenance, FileIoTrace, and
++the TraceEngine api_trace.json — but NO request-correlated lifecycle. The
++S16 instrument (below) adds the correlation for the bitmap/image family
++(the §4.4 first pipeline) end-to-end: request → resolve → entry → read →
++decode → consumer.
++
++## Gate 5 — the first complete pipeline: request → decode → consumer (§4.4)
++
++**Instrument**: `src/diagnostics/resource_trace.h` — env-gated
++(MINIANDROID_RESOURCE_TRACE, auto-enabled by --trace-live), bounded (4000
++events), zero-cost when unset, JSONL to <output>/resource_trace.jsonl.
++Wired at: the A7b identity chain (execution_engine.cpp), both
++BitmapFactory decode sites (bitmap_shadow.cpp), incl. the density-law
++sampling path.
++
++**Real-APK results (TESTED, all screenshots byte-identical to the S15
++references — behavior-neutral instrumentation):**
++
++1. CPU Stats (#599) SUCCESS chain, two correlated requests:
++   - id=1: REQUEST(0x7f0800cd) → RESOLVE(res/M2.png) → ENTRY(3896 B) →
++     READ → DECODE_START → DECODE_OK(96x96 rgba)
++   - id=2: REQUEST(res/B2.png, app drawable) → DECODE_START →
++     DECODE_OK(90x96 palette→rgba → heap obj=636) → CONSUMER(Bitmap heap
++     object allocated — ready for ImageView/Drawable)
++2. DroidTop (#748) FAILURE chain (the §5.1 first-failure analysis,
++   machine-readable): id=1: REQUEST(0x7f060000) → RESOLVE(res/E4.xml) →
++   ENTRY(548 B) → READ → DECODE_START → **DECODE_FAIL("adaptive-icon:
++   layers reference app resources but no resolver was provided")** — last
++   confirmed success = READ; first confirmed failure = DECODE; root-cause
++   candidate = the adaptive-icon layer resolver (HIGH confidence — the
++   exact reason is carried in the event).
++3. Mancala (#766): same adaptive-icon DECODE_FAIL boundary (res/BW.xml).
++
++**Negative-evidence semantics (§5.3)**: stages not emitted for a request are
++NOT_REACHED when a later stage of the same request was OBSERVED (proof by
++ordering), else NOT_INSTRUMENTED for that family (see the matrix). The
++FRAME/presentation stage remains NOT_INSTRUMENTED (the renderer's
++[EXP092-COPY] pixel stats exist but are not correlated to request ids).
++
++## What is NOT done (honest)
++
++- The font pipeline (§4.5), drawable/theme lifecycle (§4.6), and the frame
++  stage are documented NOT_INSTRUMENTED — the natural next wiring targets.
++- Perfetto/Tracy evaluation (§8): NOT STARTED this session.
++- The §5.2 ranked-hypothesis generator: the DECODE_FAIL events carry the
++  reason + boundary (the hard part); a report generator on top is future
++  work.
+diff --git a/miniandroid/evidence/s16/resource_trace_cpustats.jsonl b/miniandroid/evidence/s16/resource_trace_cpustats.jsonl
+new file mode 100644
+index 00000000..29f4ef38
+--- /dev/null
++++ b/miniandroid/evidence/s16/resource_trace_cpustats.jsonl
+@@ -0,0 +1,11 @@
++{"seq":1,"id":1,"stage":"REQUEST","resid":"0x7f0800cd","path":"","ok":true,"detail":"application icon identity chain"}
++{"seq":2,"id":1,"stage":"RESOLVE","resid":"0x7f0800cd","path":"res/M2.png","ok":true,"detail":"ARSC file selection: res/M2.png"}
++{"seq":3,"id":1,"stage":"ENTRY","resid":"","path":"res/M2.png","ok":true,"detail":"APK entry extracted: 3896 bytes"}
++{"seq":4,"id":1,"stage":"READ","resid":"","path":"res/M2.png","ok":true,"detail":"bytes read into the decoder"}
++{"seq":5,"id":1,"stage":"DECODE_START","resid":"","path":"res/M2.png","ok":true,"detail":"decode_image_bytes entered"}
++{"seq":6,"id":1,"stage":"DECODE_OK","resid":"","path":"res/M2.png","ok":true,"detail":"96x96 rgba"}
++{"seq":7,"id":2,"stage":"REQUEST","resid":"","path":"","ok":true,"detail":"BitmapFactory decode: res/B2.png"}
++{"seq":8,"id":2,"stage":"DECODE_START","resid":"","path":"res/B2.png","ok":true,"detail":"decode_image_bytes entered"}
++{"seq":9,"id":2,"stage":"DECODE_OK","resid":"","path":"res/B2.png","ok":true,"detail":"90x96 palette→rgba -> heap obj=636"}
++{"seq":10,"id":2,"stage":"CONSUMER","resid":"","path":"res/B2.png","ok":true,"detail":"Bitmap heap object allocated (ready for ImageView/Drawable)"}
++{"summary":{"stages":{"CONSUMER":1,"DECODE_OK":2,"DECODE_START":2,"ENTRY":1,"READ":1,"REQUEST":2,"RESOLVE":1},"events":10,"dropped":0,"requests":2}}
+diff --git a/miniandroid/evidence/s16/resource_trace_droidtop.jsonl b/miniandroid/evidence/s16/resource_trace_droidtop.jsonl
+new file mode 100644
+index 00000000..f489b4b6
+--- /dev/null
++++ b/miniandroid/evidence/s16/resource_trace_droidtop.jsonl
+@@ -0,0 +1,7 @@
++{"seq":1,"id":1,"stage":"REQUEST","resid":"0x7f060000","path":"","ok":true,"detail":"application icon identity chain"}
++{"seq":2,"id":1,"stage":"RESOLVE","resid":"0x7f060000","path":"res/E4.xml","ok":true,"detail":"ARSC file selection: res/E4.xml"}
++{"seq":3,"id":1,"stage":"ENTRY","resid":"","path":"res/E4.xml","ok":true,"detail":"APK entry extracted: 548 bytes"}
++{"seq":4,"id":1,"stage":"READ","resid":"","path":"res/E4.xml","ok":true,"detail":"bytes read into the decoder"}
++{"seq":5,"id":1,"stage":"DECODE_START","resid":"","path":"res/E4.xml","ok":true,"detail":"decode_image_bytes entered"}
++{"seq":6,"id":1,"stage":"DECODE_FAIL","resid":"","path":"res/E4.xml","ok":false,"detail":"adaptive-icon: layers reference app resources but no resolver was provided"}
++{"summary":{"stages":{"DECODE_FAIL":1,"DECODE_START":1,"ENTRY":1,"READ":1,"REQUEST":1,"RESOLVE":1},"events":6,"dropped":0,"requests":1}}
+diff --git a/miniandroid/src/diagnostics/resource_trace.h b/miniandroid/src/diagnostics/resource_trace.h
+new file mode 100644
+index 00000000..b2ebd560
+--- /dev/null
++++ b/miniandroid/src/diagnostics/resource_trace.h
+@@ -0,0 +1,131 @@
++// S16 (§4.4/§5) — RESOURCE REQUEST LIFECYCLE TRACE (header-only).
++//
++// The correlated request instrument: every resource request gets an ID
++// and every pipeline stage appends an event for THAT id, so a real APK's
++// resource load can be followed end-to-end: request → resolution → APK
++// entry → bytes → decode → consumer → rendering outcome — including the
++// FIRST CONFIRMED FAILURE boundary (the §5.1 first-failure analysis).
++//
++// Env-gated: MINIANDROID_RESOURCE_TRACE=<out.jsonl> enables it. Bounded
++// (max 4000 events; counters keep totals). Zero cost when unset.
++//
++// Event: {"seq":N,"id":<request>,"stage":"REQUEST|RESOLVE|ENTRY|READ|
++//         DECODE_START|DECODE_OK|DECODE_FAIL|CONSUMER|FRAME",
++//         "resid":"0x...","path":"...","detail":"...","ok":bool}
++#ifndef MINIANDROID_RESOURCE_TRACE_H
++#define MINIANDROID_RESOURCE_TRACE_H
++
++#include <cstdint>
++#include <cstdlib>
++#include <fstream>
++#include <map>
++#include <mutex>
++#include <string>
++#include <vector>
++
++namespace miniandroid {
++namespace diagnostics {
++
++class ResourceTrace {
++public:
++    static ResourceTrace& instance() {
++        static ResourceTrace inst;
++        return inst;
++    }
++
++    void begin() {
++        const char* p = std::getenv("MINIANDROID_RESOURCE_TRACE");
++        if (p && *p) {
++            std::lock_guard<std::mutex> lk(mu_);
++            enabled_ = true;
++            out_path_ = p;
++        }
++    }
++
++    bool enabled() const { return enabled_; }
++
++    uint64_t next_request() {
++        std::lock_guard<std::mutex> lk(mu_);
++        return ++next_id_;
++    }
++
++    // One pipeline event for a request id. Cheap no-op when disabled.
++    void stage(uint64_t id, const std::string& stage_name,
++               const std::string& detail, bool ok = true,
++               const std::string& resid = "", const std::string& path = "") {
++        if (!enabled_) return;
++        std::lock_guard<std::mutex> lk(mu_);
++        counters_[stage_name]++;
++        if (events_.size() >= kMaxEvents) {
++            dropped_++;
++            return;
++        }
++        Event e;
++        e.seq = ++seq_;
++        e.id = id;
++        e.stage = stage_name;
++        e.resid = resid;
++        e.path = path;
++        e.detail = detail;
++        e.ok = ok;
++        events_.push_back(e);
++    }
++
++    // Bind the output to the run's output directory (run-mode finalize).
++    void set_output(const std::string& path) {
++        std::lock_guard<std::mutex> lk(mu_);
++        out_path_ = path;
++    }
++
++    // Flush JSONL to the env path (called at exit; safe to call twice).
++    void flush() {
++        std::lock_guard<std::mutex> lk(mu_);
++        if (!enabled_ || flushed_) return;
++        flushed_ = true;
++        std::ofstream out(out_path_, std::ios::trunc);
++        for (const auto& e : events_) {
++            out << "{\"seq\":" << e.seq
++                << ",\"id\":" << e.id
++                << ",\"stage\":\"" << e.stage << "\""
++                << ",\"resid\":\"" << e.resid << "\""
++                << ",\"path\":\"" << e.path << "\""
++                << ",\"ok\":" << (e.ok ? "true" : "false")
++                << ",\"detail\":\"" << e.detail << "\"}\n";
++        }
++        out << "{\"summary\":{\"stages\":{";
++        bool first = true;
++        for (const auto& [k, v] : counters_) {
++            if (!first) out << ",";
++            out << "\"" << k << "\":" << v;
++            first = false;
++        }
++        out << "},\"events\":" << events_.size()
++            << ",\"dropped\":" << dropped_ << ",\"requests\":" << next_id_
++            << "}}\n";
++    }
++
++    ~ResourceTrace() { flush(); }
++
++private:
++    ResourceTrace() = default;
++    struct Event {
++        uint64_t seq = 0, id = 0;
++        std::string stage, resid, path, detail;
++        bool ok = true;
++    };
++    static constexpr size_t kMaxEvents = 4000;
++    std::mutex mu_;
++    bool enabled_ = false;
++    bool flushed_ = false;
++    uint64_t seq_ = 0;
++    uint64_t next_id_ = 0;
++    size_t dropped_ = 0;
++    std::string out_path_;
++    std::vector<Event> events_;
++    std::map<std::string, size_t> counters_;
++};
++
++} // namespace diagnostics
++} // namespace miniandroid
++
++#endif // MINIANDROID_RESOURCE_TRACE_H
+diff --git a/miniandroid/src/framework/bitmap_shadow.cpp b/miniandroid/src/framework/bitmap_shadow.cpp
+index 11406cfd..84049745 100644
+--- a/miniandroid/src/framework/bitmap_shadow.cpp
++++ b/miniandroid/src/framework/bitmap_shadow.cpp
+@@ -1,6 +1,7 @@
+ // bitmap_shadow.cpp — S68 §12/§13: Bitmap/BitmapFactory implementation.
+ // See bitmap_shadow.h for the upstream law.
+ #include "bitmap_shadow.h"
++#include "../diagnostics/resource_trace.h"  // S16 §4.4
+ #include "shadow_allocator.h"  // S13 split: heap_-> field/element access
+ #include "matrix_shadow.h"
+ #include "../diagnostics/gfx_provenance.h"
+@@ -102,10 +103,18 @@ uint32_t BitmapShadow::decode_and_register(const std::vector<uint8_t>& bytes,
+                                            HeapAllocator* heap) {
+     if (!heap) return 0;
+     renderer::DecodedImage decoded;
++    // S16 §4.4: the app-level image decode, correlated (id = this bitmap).
++    auto& rtr = miniandroid::diagnostics::ResourceTrace::instance();
++    const uint64_t rt_id = rtr.next_request();
++    rtr.stage(rt_id, "REQUEST", "BitmapFactory decode: " + desc, true);
++    rtr.stage(rt_id, "DECODE_START", "decode_image_bytes entered", true, "", desc);
+     if (!renderer::decode_image_bytes(bytes, &decoded, resources::device_config().density) || decoded.width <= 0 ||
+         decoded.height <= 0 || decoded.rgba.empty()) {
+         // AOSP: failed decode → null. The failure is ALREADY reported by
+         // decode_image_bytes (format named) — never silent.
++        rtr.stage(rt_id, "DECODE_FAIL",
++                  decoded.error.empty() ? "empty output" : decoded.error,
++                  false, "", desc);
+         std::cerr << "[BITMAP-FACTORY] decode FAILED (" << desc << "): "
+                   << decoded.error << std::endl;
+         if (diagnostics::GfxProvenance::instance().enabled())
+@@ -117,6 +126,13 @@ uint32_t BitmapShadow::decode_and_register(const std::vector<uint8_t>& bytes,
+     const uint32_t obj = heap->allocate("Landroid/graphics/Bitmap;");
+     BitmapStore::instance().store(obj, decoded.width, decoded.height,
+                                   std::move(decoded.rgba), desc);
++    rtr.stage(rt_id, "DECODE_OK",
++              std::to_string(decoded.width) + "x" + std::to_string(decoded.height) +
++                  " " + decoded.color_type_name + " -> heap obj=" + std::to_string(obj),
++              true, "", desc);
++    rtr.stage(rt_id, "CONSUMER",
++              "Bitmap heap object allocated (ready for ImageView/Drawable)",
++              true, "", desc);
+     std::cerr << "[BITMAP-FACTORY] decoded " << desc << " -> Bitmap obj=" << obj
+               << " (" << decoded.width << "x" << decoded.height << ", "
+               << decoded.color_type_name << ")" << std::endl;
+@@ -305,15 +321,30 @@ static uint32_t f240_decode_with_options(const std::vector<uint8_t>& bytes,
+         }
+     }
+     renderer::DecodedImage decoded;
++    // S16 §4.4: the second decode site (the decodeResource/decodeFile
++    // family) — same correlated lifecycle.
++    const uint64_t rt_id2 =
++        miniandroid::diagnostics::ResourceTrace::instance().next_request();
++    miniandroid::diagnostics::ResourceTrace::instance().stage(
++        rt_id2, "REQUEST", "BitmapFactory decode (resource/file): " + desc, true, "", desc);
++    miniandroid::diagnostics::ResourceTrace::instance().stage(
++        rt_id2, "DECODE_START", "decode_image_bytes entered", true, "", desc);
+     if (!renderer::decode_image_bytes(bytes, &decoded,
+                                       resources::device_config().density) ||
+         decoded.width <= 0 || decoded.height <= 0 || decoded.rgba.empty()) {
++        miniandroid::diagnostics::ResourceTrace::instance().stage(
++            rt_id2, "DECODE_FAIL",
++            decoded.error.empty() ? "empty output" : decoded.error, false, "", desc);
+         std::cerr << "[BITMAP-FACTORY] decode FAILED (" << desc << "): "
+                   << decoded.error << std::endl;
+         // AOSP still records best-effort out* (0) on failure — nothing to
+         // write here; the caller answers null.
+         return 0;
+     }
++    miniandroid::diagnostics::ResourceTrace::instance().stage(
++        rt_id2, "DECODE_OK",
++        std::to_string(decoded.width) + "x" + std::to_string(decoded.height) +
++            " " + decoded.color_type_name, true, "", desc);
+     const std::string mime = f240_mime_of(bytes);
+     // (The inJustDecodeBounds pass now lives ABOVE the decode — GP583-IMG-004
+     // V2: the bounds request never reaches this line, zero pixels allocated.)
+diff --git a/miniandroid/src/main.cpp b/miniandroid/src/main.cpp
+index 0fff5bae..15087c49 100755
+--- a/miniandroid/src/main.cpp
++++ b/miniandroid/src/main.cpp
+@@ -1358,6 +1358,7 @@ int main(int argc, char* argv[]) {
+             setenv("MINIANDROID_GFX_TRACE", "1", 0);
+             setenv("MINIANDROID_GFX_PROVENANCE", "1", 0);
+             setenv("MINIANDROID_FILE_IO", "1", 0);  // the switch file_io_trace.h actually reads
++            setenv("MINIANDROID_RESOURCE_TRACE", "1", 0);  // S16 §4.4: the resource lifecycle trace
+             if (lvl == "verbose") {
+                 setenv("MINIANDROID_GFX_TRACE_VERBOSE", "1", 0);
+                 std::cout << "[*] TRACE-LIVE verbose (typed per-call args on)\n";
+diff --git a/miniandroid/src/runtime/execution_engine.cpp b/miniandroid/src/runtime/execution_engine.cpp
+index 29d4bd40..62225fd5 100755
+--- a/miniandroid/src/runtime/execution_engine.cpp
++++ b/miniandroid/src/runtime/execution_engine.cpp
+@@ -12,7 +12,8 @@
+ #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
+ #include "../diagnostics/gfx_provenance.h"  // S82-GFX §6: evidence-bit pixel chain
+ #include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B: op-level graphics trace
+-#include "../diagnostics/file_io_trace.h"   // IAPK: file-IO provenance (F-NEW-234 wave)
++#include "../diagnostics/file_io_trace.h"
++#include "../diagnostics/resource_trace.h"  // S16 §4.4   // IAPK: file-IO provenance (F-NEW-234 wave)
+ #include <cstdlib>                           // CODER7 WAVE-5: MINIANDROID_PKG_STORE
+ #include "../storage/data_root.h"           // F-NEW-234: per-package context law
+ #include "../diagnostics/trace_overlay.h"   // S135: visual runtime boot/trace logger
+@@ -199,6 +200,8 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
+     // work runs — app code writes files from onCreate onward (the render-stage
+     // begin() missed every pre-capture write; empty-trace bug fixed).
+     diagnostics::FileIoTrace::instance().begin();
++    // S16 §4.4: the correlated resource-request lifecycle trace.
++    diagnostics::ResourceTrace::instance().begin();
+     // S135: canonical runtime event backbone — ONE backbone, many sinks
+     // (JSONL / ring buffer / stage machine / visual overlay / evidence).
+     trace_engine_.boot_trace_begin(config.output_directory, path);
+@@ -1291,14 +1294,37 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
+                     // icons — those are separate semantic steps.
+                     const uint32_t icon_resid =
+                         result.apk_info.application_icon_resid;
++                    // S16 §4.4: the request lifecycle, correlated by id.
++                    auto& rtrace = diagnostics::ResourceTrace::instance();
++                    const uint64_t rt_id = rtrace.next_request();
++                    {
++                        char buf[32];
++                        std::snprintf(buf, sizeof buf, "0x%x", icon_resid);
++                        rtrace.stage(rt_id, "REQUEST",
++                                     "application icon identity chain", true, buf);
++                    }
+                     std::vector<std::string> entries;
+                     for (const auto& e : rt.apk().list_entries_cached())
+                         entries.push_back(e.name);
+                     auto sel = arsc.select_file(
+                         icon_resid, entries, resources::device_config());
+                     if (sel.has_value()) {
++                        {
++                            char buf[32];
++                            std::snprintf(buf, sizeof buf, "0x%x", icon_resid);
++                            rtrace.stage(rt_id, "RESOLVE",
++                                         "ARSC file selection: " + sel->path,
++                                         true, buf, sel->path);
++                        }
+                         auto bytes =
+                             rt.apk().extract_entry_cached(sel->path);
++                        rtrace.stage(rt_id, "ENTRY",
++                                     "APK entry extracted: " + std::to_string(bytes.size()) + " bytes",
++                                     true, "", sel->path);
++                        rtrace.stage(rt_id, "READ",
++                                     "bytes read into the decoder", true, "", sel->path);
++                        rtrace.stage(rt_id, "DECODE_START",
++                                     "decode_image_bytes entered", true, "", sel->path);
+                         renderer::DecodedImage img;
+                         if (renderer::decode_image_bytes(bytes, &img, resources::device_config().density) &&
+                             img.ok) {
+@@ -1307,6 +1333,10 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
+                                 fnv ^= b;
+                                 fnv *= 1099511628211ULL;
+                             }
++                            rtrace.stage(rt_id, "DECODE_OK",
++                                         std::to_string(img.width) + "x" +
++                                             std::to_string(img.height) + " " +
++                                             img.color_type_name, true, "", sel->path);
+                             std::cerr << "[A7b] icon @0x" << std::hex
+                                       << icon_resid << std::dec << " -> "
+                                       << sel->path << " (" << bytes.size()
+@@ -1317,6 +1347,10 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
+                                       << " fnv1a=0x" << std::hex << fnv
+                                       << std::dec << std::endl;
+                         } else {
++                            rtrace.stage(rt_id, "DECODE_FAIL",
++                                         (img.error.empty() ? "unsupported format"
++                                                            : img.error),
++                                         false, "", sel->path);
+                             std::cerr << "[A7b] icon @0x" << std::hex
+                                       << icon_resid << std::dec << " -> "
+                                       << sel->path << " DECODE FAILED ("
+@@ -1325,6 +1359,9 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
+                                       << ") — honest miss" << std::endl;
+                         }
+                     } else {
++                        rtrace.stage(rt_id, "RESOLVE",
++                                     "NO ARSC file selection (adaptive/XML drawable?)",
++                                     false);
+                         std::cerr << "[A7b] icon resid @0x" << std::hex
+                                   << icon_resid << std::dec
+                                   << " has NO ARSC file selection (honest"
+@@ -7469,6 +7506,12 @@ bool ExecutionEngine::stage_capture_output( ExecutionResult& result, const Execu
+             diagnostics::FileIoTrace::instance().finalize(
+                 Storage::context_package());
+         }
++        // S16 §4.4: the correlated resource-request lifecycle JSONL.
++        if (diagnostics::ResourceTrace::instance().enabled()) {
++            diagnostics::ResourceTrace::instance().set_output(
++                config.output_directory + "/resource_trace.jsonl");
++            diagnostics::ResourceTrace::instance().flush();
++        }
+     } catch (const std::exception& e) {
+         trace_engine_.record_error("PNG_WRITE_ERROR", e.what(),
+                                    "PNGWriter", "write_png");
+-- 
+2.47.3
+
