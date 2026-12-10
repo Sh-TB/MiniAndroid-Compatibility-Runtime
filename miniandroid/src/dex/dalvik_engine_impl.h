@@ -2786,6 +2786,12 @@ public:
         bool on_unbind_overridden = false;  // computed once from DEX
         uint32_t retained_binder_oid = 0;   // binder from the first onBind
         std::string retained_binder_cls;
+        // F-W3-SVCTIMING (S18m wave 3): onBind ran for this bring-up —
+        // AOSP ActiveServices produces ONE onBind per service lifetime;
+        // every queued connection receives the SAME retained binder (the
+        // legacy inline path re-ran onBind per connection). Reset at
+        // bring-down with the rest of the lifetime state.
+        bool bind_ran = false;
         // per-connection binding records (AOSP: unbindService(conn) removes
         // THAT connection only — the old code decremented the FIRST live
         // service with bindings>0 regardless of which connection unbound).
@@ -2808,6 +2814,24 @@ public:
     // the base/wave-1 teardown path skipped onUnbind entirely (recorded
     // PENDING in the wave-1 issue §7). Shared by every teardown site.
     void c7_service_bring_down(ServiceInstance& svc, const char* reason);
+    // ── F-W3-SVCTIMING (S18m app-campaign wave 3): AOSP bindService
+    // DELIVERY TIMING. LoadedApk.ServiceDispatcher NEVER calls
+    // onServiceConnected inline at bindService — it posts a RunConnection
+    // onto the MAIN looper (LoadedApk.java), so the callback lands AFTER
+    // the current main-thread frame (Activity.onCreate) returns. The
+    // inline delivery fired the callback mid-onCreate BEFORE findViewById
+    // assigned the view fields (AnotherMonitor: setIconRecording
+    // SeekBar-null NPE → PROPAGATE derailed the rest of onCreate). Split
+    // of the CODER7 WAVE-3 bind-delivery law:
+    //   c7_run_bind     — onRebind-or-onBind ONCE per bring-up (bind_ran),
+    //                     capturing the retained binder;
+    //   c7_deliver_conn — the onServiceConnected callback with the retained
+    //                     binder (null binder → no delivery, AOSP law);
+    //   flush_deferred_service_connections — the looper-tick delivery
+    //                     point: called at every handler-queue drain.
+    void c7_run_bind(ServiceInstance& svc, uint32_t bind_intent_oid);
+    bool c7_deliver_conn(ServiceInstance& svc, uint32_t conn_oid);
+    void flush_deferred_service_connections();
     // AOSP BroadcastReceiver dispatch law: sendBroadcast(Intent) resolves
     // receivers whose intent-filter action matches the intent action —
     // dynamic registerReceiver registrations AND manifest <receiver>

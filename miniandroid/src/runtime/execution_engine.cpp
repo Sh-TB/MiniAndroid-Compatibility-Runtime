@@ -2297,6 +2297,11 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                 }
             }
         }
+        // F-W3-SVCTIMING (S18m wave 3): the AOSP main-looper connection
+        // delivery — bindService-deferred connections (the
+        // ServiceDispatcher RunConnection posts) land here, after
+        // Activity.onCreate returned (LoadedApk law).
+        dalvik_engine_.flush_deferred_service_connections();
 
         // ===================================================================
         // G07 §7: RUNTIME LIFECYCLE STATE MACHINE — the launch sequence.
@@ -2615,6 +2620,13 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
     } else if (shadow_registry_ && result.status != ExecutionStatus::FAILURE) {
         auto* view_shadow = shadow_registry_->find_as<framework::ViewShadow>();
         if (view_shadow) {
+            // F-W3-SVCTIMING (S18m wave 3): the looper drained — deliver
+            // bindService-deferred connections (the ServiceDispatcher
+            // RunConnection posts) BEFORE the probe click, so the app's
+            // service-derived state is current when the click handler runs
+            // (AnotherMonitor $10.onClick read a not-yet-connected
+            // ServiceReader and NPE'd at the app boundary).
+            dalvik_engine_.flush_deferred_service_connections();
             auto clickables = view_shadow->find_all_with_click_listener("");
             std::cerr << "[EXP088-PHASE-B] ViewShadow found: " << (void*)view_shadow
                       << " clickables: " << clickables.size() << std::endl;
@@ -7925,6 +7937,7 @@ bool ExecutionEngine::stage_ime_submit(ExecutionResult& result, const ExecutionC
         // REAL pipeline, diff vs the original frame 1.
         consume_pending_intent();
         consume_finish_cascade();
+        dalvik_engine_.flush_deferred_service_connections();  // F-W3-SVCTIMING
         size_t diff_px = 0;
         if (!stage_render_frame(result, config)) {
             std::cerr << "[S18M-IME-SUBMIT] #" << (si + 1)
@@ -9497,6 +9510,7 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
                 if (!launch497.is_null()) ++launches_497;
                 (void)consume_finish_cascade();
             }
+            dalvik_engine_.flush_deferred_service_connections();  // F-W3-SVCTIMING
             if (hs->queue_size() == 0) break;
             int64_t now = hs->virtual_now_ms();
             int64_t next = hs->next_ready_ms();
@@ -11029,6 +11043,11 @@ bool ExecutionEngine::stage_tap(ExecutionResult& result,
     // deterministically terminates pathological forever-chains. Both
     // bounds are fixed constants — zero wall-clock input.
     auto drain_quiescent = [&](nlohmann::json* drain_log) {
+        // F-W3-SVCTIMING: looper-tick service-connection delivery (the
+        // ServiceDispatcher RunConnection posts) — deliver BEFORE the
+        // queued runnables so callbacks posted earlier run earlier
+        // (AOSP main-looper FIFO order).
+        dalvik_engine_.flush_deferred_service_connections();
         int storm_rounds = 0;                       // consecutive low-progress dispatches
         static constexpr int kStormCap = 64;        // §18 hostile-storm bound
         static constexpr int kTotalRoundCap = 512;  // absolute per-drain bound

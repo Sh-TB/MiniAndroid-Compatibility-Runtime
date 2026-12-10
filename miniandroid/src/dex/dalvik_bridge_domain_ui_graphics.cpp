@@ -14502,6 +14502,150 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
     }
 
+    // ────────────────────────────────────────────────────────────────────────
+    // android.widget.PopupWindow FAMILY (F-W3-POPUPWIN, S18m wave 3).
+    // Pre-fix: NO PopupWindow arm existed — AnotherMonitor #758's menu
+    // overlay `mPWMenu = new PopupWindow(mLMenu, w, WRAP_CONTENT)` left
+    // the contentView unrecorded, so `getContentView()` answered the
+    // void-tail NULL and ActivityMain.onCreate pc=719
+    // (`getContentView().setOnKeyListener(...)`) NPE'd — the ROOT of the
+    // app's remaining domino chain (setIconRecording's null SeekBar and
+    // setTextLabelCPU's null TextView are all fields the DERAILED
+    // onCreate never assigned). AOSP PopupWindow contract
+    // (android.widget.PopupWindow):
+    //   • <init>(View contentView[, w, h[, focusable]]) — stores the
+    //     content view (the (Context) / (int,int) ctors leave it unset
+    //     until setContentView);
+    //   • setContentView(View) — stores;
+    //   • getContentView() — the stored view (null before set — AOSP);
+    //   • setAnimationStyle(int) / setBackgroundDrawable(Drawable) /
+    //     setFocusable(Z) / setOutsideTouchable(Z) / setTouchable(Z) /
+    //     setOnDismissListener(l) — stored state (render-neutral here:
+    //     this app keeps the content view attached in its own tree);
+    //   • show()/showAtLocation(...)/showAsDropDown(...) — showing=true;
+    //     dismiss() — showing=false; isShowing() answers the flag.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/widget/PopupWindow;") {
+        auto pw_store_content = [&](uint32_t pw_id,
+                                    const DalvikValue& v) {
+            heap_.set_object_field(pw_id, "__pw_content__", v);
+        };
+        if (method == "<init>") {
+            // Type-driven: an OBJECT_REF arg[1] is the content view
+            // (View,int,int[,boolean] form); width/height stored when
+            // present.
+            if (args.size() >= 2 &&
+                args[1].type == DalvikType::OBJECT_REF &&
+                args[1].object_id != 0) {
+                pw_store_content(args[0].object_id, args[1]);
+            }
+            if (args.size() >= 4 && args[2].type == DalvikType::INT32 &&
+                args[3].type == DalvikType::INT32) {
+                heap_.set_object_field(
+                    args[0].object_id, "__pw_w__",
+                    DalvikValue::make_int(args[2].int_val));
+                heap_.set_object_field(
+                    args[0].object_id, "__pw_h__",
+                    DalvikValue::make_int(args[3].int_val));
+            }
+            heap_.set_object_field(args[0].object_id, "__pw_showing__",
+                                   DalvikValue::make_bool(false));
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "setContentView" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF &&
+            args[1].object_id != 0) {
+            pw_store_content(args[0].object_id, args[1]);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "getContentView") {
+            auto cv = heap_.get_object_field(args[0].object_id,
+                                              "__pw_content__");
+            if (cv.has_value() &&
+                cv->type == DalvikType::OBJECT_REF &&
+                cv->object_id != 0) {
+                std::string cv_cls = "Landroid/view/View;";
+                if (heap_.has_object(cv->object_id)) {
+                    const auto* h = heap_.get(cv->object_id);
+                    if (h && !h->class_descriptor.empty())
+                        cv_cls = h->class_descriptor;
+                }
+                DalvikValue r;
+                r.type = DalvikType::OBJECT_REF;
+                r.object_id = cv->object_id;
+                r.class_desc = cv_cls;
+                result = r;
+            } else {
+                result = DalvikValue::make_null();
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setAnimationStyle" || method == "setFocusable" ||
+            method == "setOutsideTouchable" || method == "setTouchable" ||
+            method == "setClippingEnabled" ||
+            method == "setBackgroundDrawable" ||
+            method == "setOnDismissListener" ||
+            method == "setTouchInterceptor" ||
+            method == "setWidth" || method == "setHeight" ||
+            method == "setInputMethodMode") {
+            if (args.size() >= 2) {
+                std::string fld = "__pw_" + method.substr(3) + "__";
+                std::transform(fld.begin() + 5, fld.begin() + 6,
+                               fld.begin() + 5, ::tolower);
+                heap_.set_object_field(args[0].object_id, fld, args[1]);
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "show" || method == "showAtLocation" ||
+            method == "showAsDropDown" || method == "dismiss") {
+            const bool pw_show = method != "dismiss";
+            heap_.set_object_field(args[0].object_id, "__pw_showing__",
+                                   DalvikValue::make_bool(pw_show));
+            static thread_local uint64_t s18m_pww = 0;
+            if (s18m_pww++ < 8)
+                std::cerr << "[S18M-POPUPWIN] " << method
+                          << " popup=o" << args[0].object_id
+                          << " -> showing=" << (pw_show ? 1 : 0)
+                          << std::endl;
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "isShowing") {
+            auto sv = heap_.get_object_field(args[0].object_id,
+                                              "__pw_showing__");
+            bool showing = false;
+            if (sv.has_value() && sv->type == DalvikType::BOOLEAN)
+                showing = sv->bool_val;
+            result = DalvikValue::make_bool(showing);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getWidth" || method == "getHeight") {
+            const char* fld =
+                method == "getWidth" ? "__pw_w__" : "__pw_h__";
+            auto v = heap_.get_object_field(args[0].object_id, fld);
+            int32_t out = -2;  // AOSP WRAP_CONTENT default
+            if (v.has_value() && v->type == DalvikType::INT32)
+                out = v->int_val;
+            result = DalvikValue::make_int(out);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "update") {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+    }
+
     if (!provider_ctx366 &&
         try_shadow_dispatch(class_name, method, args, result, status)) {
             // ────────────────────────────────────────────────────────────

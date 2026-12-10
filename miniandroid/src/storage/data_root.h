@@ -148,6 +148,12 @@ enum class PathCategory {
     SYSFS_VIRTUAL,       // F-NEW-646-CPU (#599 G3): /sys/devices/system/cpu/**
                          // backed by the deterministic virtual8 model tree
                          // (MINIANDROID_SYSFS_MODEL) — reads only
+    PROC_VIRTUAL,        // F-W3-PROC (S18m wave 3): /proc/{stat,meminfo,
+                         // loadavg,uptime} — each resolve materializes a
+                         // FRESH deterministic snapshot at a unique per-tick
+                         // host path (<root>/proc/<leaf>.<tick>, the
+                         // proc_model_law.h formulas; env-gated by the same
+                         // MINIANDROID_SYSFS_MODEL switch) — reads only
     DENIED_HOST_PATH     // any other absolute host path — NOT in the namespace
 };
 

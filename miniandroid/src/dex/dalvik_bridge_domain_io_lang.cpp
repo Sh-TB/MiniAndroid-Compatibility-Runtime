@@ -21,6 +21,60 @@
 namespace miniandroid {
 namespace dalvik {
 
+// ── F-W3-SPLIT (S18m app-campaign wave 3) — the String.split
+// whitespace-regex subset law ──
+// OpenJDK String.split(String regex) is Pattern.compile(regex)
+// .split(this, 0) — a REGEX API. The bridge law covered literal / empty /
+// \Q-\E delimiters only; the corpus's whitespace-run forms ("\s+",
+// "\s", " +", "[ \t]+") never matched the literal find and answered ONE
+// whole-string element, so callers' parts[1] threw AIOOBE (live face:
+// AnotherMonitor #758 ServiceReader.read pc=340 parsing the /proc
+// model's meminfo — F-W3-PROC's first consumer; the DEX string table
+// carries "\s+" and " +"). Bounded subset: a PURE whitespace-class
+// delimiter splits on its characters (a '+' quantifier makes maximal
+// runs, Pattern semantics); every other delimiter keeps the existing
+// literal law unchanged. Zero app knowledge — one law for every
+// procfs/sysfs parser that splits on \s+.
+static bool f_w3_split_ws_class(const std::string& d, std::string* chars,
+                                bool* runs) {
+    std::string body = d;
+    *runs = false;
+    if (body.empty()) return false;
+    if (body.back() == '+') {
+        *runs = true;
+        body.pop_back();
+    } else if (body.back() == '*') {
+        return false;  // zero-width forms: literal law (unchanged)
+    }
+    if (body.size() >= 2 && body.front() == '[' && body.back() == ']')
+        body = body.substr(1, body.size() - 2);
+    if (body.empty()) return false;
+    std::string out;
+    for (size_t i = 0; i < body.size(); ++i) {
+        const char c = body[i];
+        if (c == '\\' && i + 1 < body.size()) {
+            switch (body[i + 1]) {
+                case 's': out += " \t\n\r\f\v"; break;
+                case 't': out += '\t'; break;
+                case 'n': out += '\n'; break;
+                case 'r': out += '\r'; break;
+                case 'f': out += '\f'; break;
+                case 'v': out += '\v'; break;
+                default: return false;  // \d, \w, ... not whitespace-only
+            }
+            ++i;
+        } else if (c == ' ' || c == '\t' || c == '\n' || c == '\r' ||
+                   c == '\f' || c == '\v') {
+            out += c;
+        } else {
+            return false;  // not a pure whitespace form → literal law
+        }
+    }
+    if (out.empty()) return false;
+    *chars = out;
+    return true;
+}
+
 bool DalvikExecutionEngine::bridge_domain_io_lang(
     DalvikBridgeFrame& fr) {
     // ── F-NEW-817 (ENG-002): android.system.Os.sysconf — bionic contract.
@@ -4344,6 +4398,28 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             delim = delim.substr(2, delim.size() - 4);
         }
         std::vector<std::string> parts;
+        // F-W3-SPLIT (S18m wave 3): the whitespace-class regex subset.
+        std::string f_w3_chars;
+        bool f_w3_runs = false;
+        if (f_w3_split_ws_class(delim, &f_w3_chars, &f_w3_runs)) {
+            std::string f_w3_cur;
+            for (size_t ci = 0; ci < str.size(); ++ci) {
+                if (f_w3_chars.find(str[ci]) != std::string::npos) {
+                    parts.push_back(f_w3_cur);
+                    f_w3_cur.clear();
+                    if (f_w3_runs)
+                        while (ci + 1 < str.size() &&
+                               f_w3_chars.find(str[ci + 1]) !=
+                                   std::string::npos)
+                            ++ci;
+                } else {
+                    f_w3_cur += str[ci];
+                }
+            }
+            parts.push_back(f_w3_cur);
+            while (parts.size() > 1 && parts.back().empty())
+                parts.pop_back();
+        } else
         /* F-NEW-269 (CONT-18g): JDK String.split zero-length-match law — an
          * EMPTY delimiter splits at every char boundary ("ab".split("") →
          * ["a","b"]). The old loop hung forever here (find("") returns the
@@ -8482,6 +8558,27 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
         uint32_t arr_id = heap_.allocate("Larray;", pc_,
                                           call_stack_.empty() ? 0 : call_stack_.top().frame_id);
         std::vector<std::string> parts;
+        // F-W3-SPLIT (S18m wave 3): the whitespace-class regex subset.
+        std::string f_w3_chars;
+        bool f_w3_runs = false;
+        if (f_w3_split_ws_class(delim, &f_w3_chars, &f_w3_runs)) {
+            std::string f_w3_cur;
+            for (size_t ci = 0; ci < s.size(); ++ci) {
+                if (f_w3_chars.find(s[ci]) != std::string::npos) {
+                    parts.push_back(f_w3_cur);
+                    f_w3_cur.clear();
+                    if (f_w3_runs)
+                        while (ci + 1 < s.size() &&
+                               f_w3_chars.find(s[ci + 1]) !=
+                                   std::string::npos)
+                            ++ci;
+                } else {
+                    f_w3_cur += s[ci];
+                }
+            }
+            parts.push_back(f_w3_cur);
+            while (parts.size() > 1 && parts.back().empty()) parts.pop_back();
+        } else
         /* F-NEW-269 (CONT-18g): LAW PARITY with the invoke-layer split
          * handler (dalvik_engine.cpp F-NEW-269 site) — the two dispatch
          * layers must stay semantically identical:
@@ -10023,7 +10120,28 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             delim.compare(delim.size() - 2, 2, "\\E") == 0)
             delim = delim.substr(2, delim.size() - 4);
         std::vector<std::string> parts;
-        if (delim.empty()) {
+        // F-W3-SPLIT (S18m wave 3): the whitespace-class regex subset.
+        std::string f_w3_chars;
+        bool f_w3_runs = false;
+        if (f_w3_split_ws_class(delim, &f_w3_chars, &f_w3_runs)) {
+            std::string f_w3_cur;
+            for (size_t ci = 0; ci < hs.size(); ++ci) {
+                if (f_w3_chars.find(hs[ci]) != std::string::npos) {
+                    parts.push_back(f_w3_cur);
+                    f_w3_cur.clear();
+                    if (f_w3_runs)
+                        while (ci + 1 < hs.size() &&
+                               f_w3_chars.find(hs[ci + 1]) !=
+                                   std::string::npos)
+                            ++ci;
+                } else {
+                    f_w3_cur += hs[ci];
+                }
+            }
+            parts.push_back(f_w3_cur);
+            while (parts.size() > 1 && parts.back().empty())
+                parts.pop_back();
+        } else if (delim.empty()) {
             for (size_t ci = 0; ci < hs.size(); ++ci)
                 parts.push_back(std::string(1, hs[ci]));
         } else {

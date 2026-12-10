@@ -3,6 +3,7 @@
 #include <fstream>
 #include <system_error>
 #include "data_root.h"
+#include "proc_model_law.h"
 #include "sqlite_shadow.h"
 
 #include <cstdlib>
@@ -298,6 +299,53 @@ PathResolution resolve_android_path(const std::string& logical) {
         r.host_path = host;
         r.allowed = true;
         return r;
+    }
+
+    // ── F-W3-PROC (S18m app-campaign wave 3): the virtual /proc FILE
+    // family. Env-gated by the SAME MINIANDROID_SYSFS_MODEL switch (the
+    // virtual-device profile: sysfs cpufreq + procfs snapshots together).
+    // Without the env the DENIED face stands (the pinned goldens'
+    // /proc-deny policy — AnotherMonitor's recorded EACCES). Only the
+    // four GLOBAL files are modeled (stat, meminfo, loadavg, uptime —
+    // the proc_model_law.h formulas, the file-open counterpart of the
+    // f752 shell law); every other /proc path keeps the DENIED face
+    // (per-pid /proc/<pid>/* stays on the shell channel for now — the
+    // recorded wave-3 follow-up). Each resolve materializes a FRESH
+    // deterministic snapshot at a unique per-tick host path
+    // (<root>/proc/<leaf>.<tick>), so every stream open observes
+    // advancing counters (a real sampler's kernel view) while each
+    // single stream keeps one stable byte-snapshot (procfs per-open
+    // file-instance consistency). Model snapshots are NEVER pruned
+    // mid-run: an in-flight stream's cache key must keep its backing
+    // bytes (each file is a few hundred bytes).
+    if (logical.rfind("/proc/", 0) == 0 &&
+        logical.find('/', 6) == std::string::npos) {
+        static const bool proc_model_on =
+            std::getenv("MINIANDROID_SYSFS_MODEL") != nullptr;
+        if (proc_model_on) {
+            const std::string leaf = logical.substr(6);
+            const unsigned long long tick =
+                miniandroid::storage::proc_model_next_tick();
+            const std::string body =
+                miniandroid::storage::proc_model_file_body(logical, tick);
+            if (!body.empty()) {
+                fs::path pdir = fs::path(g_app_data_root) / "proc";
+                std::error_code pm_ec;
+                fs::create_directories(pdir, pm_ec);
+                fs::path host =
+                    pdir / (leaf + "." + std::to_string(tick));
+                {
+                    std::ofstream out(host,
+                                      std::ios::binary | std::ios::trunc);
+                    out << body;
+                }
+                r.category = PathCategory::PROC_VIRTUAL;
+                r.host_path = host;
+                r.allowed = true;
+                return r;
+            }
+        }
+        return r;  // DENIED (the honest /proc-deny face)
     }
 
     // ── /data family. Shape: /data/<flavor>/<pkg>/<rest…> where flavor ∈

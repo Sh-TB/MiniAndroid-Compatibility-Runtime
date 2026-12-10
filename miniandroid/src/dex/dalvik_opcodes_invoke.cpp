@@ -7298,6 +7298,11 @@ void DalvikExecutionEngine::c7_service_bring_down(ServiceInstance& svc,
     svc.destroyed = true;
     svc.started = false;
     svc.bindings = 0;
+    // F-W3-SVCTIMING: the bring-up bind state resets with the lifetime —
+    // a re-created service produces a fresh onBind + binder (AOSP).
+    svc.bind_ran = false;
+    svc.retained_binder_oid = 0;
+    svc.retained_binder_cls.clear();
     svc.conn_bindings.clear();
     miniandroid::diagnostics::FileIoTrace::instance().record(
         "SVC-STOP", svc.cls, true,

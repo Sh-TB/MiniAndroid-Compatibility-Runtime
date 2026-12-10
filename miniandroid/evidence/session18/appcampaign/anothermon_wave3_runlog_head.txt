@@ -1,0 +1,85 @@
+[*] DUMP-VIEW-TREE enabled (view_tree.json after final capture)
+[*] MAX-SECONDS enabled (25 s wall-clock soft budget)
+[*] Running APK: /home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk
+[*] Output directory: /tmp/w3/am7
+[ROUTE] NO_PROFILE for stem=org — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=3
+[BOOT-RSS] stage=load_apk rss_mb=13.707
+[EXP062-SV] parse_static_values for Landroidx/activity/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/activity/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/activity/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/activity/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/activity/R$id; offset=0x1a7f17 static_fields=67 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$id; with_defaults=67/67
+[EXP062-SV] parse_static_values for Landroidx/activity/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/activity/R$layout; offset=0x1a806d static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$layout; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/activity/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/activity/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/activity/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$anim; offset=0x1a8113 static_fields=24 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$anim; with_defaults=24/24
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$attr; offset=0x1a818c static_fields=278 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$attr; with_defaults=278/278
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$bool; offset=0x1a86fc static_fields=3 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$bool; with_defaults=3/3
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$color; offset=0x1a870c static_fields=84 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$color; with_defaults=84/84
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$dimen; offset=0x1a88b1 static_fields=117 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$dimen; with_defaults=117/117
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$drawable; offset=0x1a8afb static_fields=108 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$drawable; with_defaults=108/108
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$id; offset=0x1a8d18 static_fields=142 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$id; with_defaults=142/142
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$integer; offset=0x1a8fe0 static_fields=5 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$integer; with_defaults=5/5
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$interpolator; offset=0x1a8ffa static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$interpolator; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$layout; offset=0x1a901e static_fields=39 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$layout; with_defaults=39/39
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$string; offset=0x1a90e2 static_fields=29 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$string; with_defaults=29/29
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$style; offset=0x1a9174 static_fields=349 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$style; with_defaults=349/349
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$styleable; offset=0x1a9847 static_fields=467 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$styleable; with_defaults=467/467
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$dimen; with_defaults=22/22
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onDestroy class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onDestroy
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onDestroy class=Landroid/app/Activity;
+[QUEUE] removeCallbacks(runnable=21) removed 0 entries
+[S18M-POPUPWIN] dismiss popup=o246 -> showing=0
+[SYNTH-EXC] SVC-UNBIND (deferred): Ljava/lang/IllegalArgumentException; (Service not registered: connection not bound) method=Lorg/anothermonitor/ActivityMain;.onDestroy pc=53 → uncaught (deferred frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/IllegalArgumentException; uncaught at caller Lorg/anothermonitor/ActivityMain;.onCreate invoke_pc=1782 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[G07-FINISH] beneath-finisher onDestroy: Lorg/anothermonitor/ActivityMain; (ok=1)
+[G07-FINISH] beneath-finisher cascade complete — top Lorg/anothermonitor/ActivityProcesses; stays RESUMED, no restore
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Execution completed successfully [F-016 exception-honesty: 3 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1391 IMPLEMENTED, 94 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 2
+Execution Time: 0ms
+Errors: 0
+Warnings: 1
+
+Screenshot: /tmp/w3/am7/screenshot.png
+Report: /tmp/w3/am7/report.md

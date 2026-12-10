@@ -8964,6 +8964,107 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        if (method == "getProcessMemoryInfo" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF &&
+            args[1].object_id != 0 &&
+            heap_.has_object(args[1].object_id)) {
+            // F-W3-PROCMEM (S18m app-campaign wave 3): AOSP
+            // ActivityManager.getProcessMemoryInfo(int[] pids) →
+            // Debug.MemoryInfo[], one per pid. Live face: AnotherMonitor
+            // #758 ServiceReader.onCreate pc=98 assigned the result to
+            // amMI; the fail-soft null default left the array NULL and
+            // read() pc=508 (amMI[i].getTotalPrivateDirty) threw "read
+            // from null array" inside the app's own catch — the reader
+            // thread's memory panel died on the FIRST sample. The
+            // serialized single-process law ([C8-PROC] myPid → 1) makes
+            // every pid the SAME virtual process; values derive from the
+            // ONE meminfo authority (meminfo_law.h) with the SAME
+            // user-dominant split as the /proc/stat law (user_d = 3/4):
+            // dalvik = 3/4 of the modeled own-process dirty, native = 1/8,
+            // other = the remainder. Deterministic per tick, clearly
+            // virtualized (the virtual8 profile), never host telemetry.
+            static thread_local unsigned long long f_w3_pm_tick = 0;
+            const auto f_w3_mi = miniandroid::dalvik::meminfo_law_values(
+                f_w3_pm_tick++);
+            const int64_t f_w3_used_kb =
+                f_w3_mi.total_kb - f_w3_mi.avail_kb;
+            // The own-process share of system dirty memory
+            // (deterministic virtual8 law).
+            const int64_t f_w3_own_kb = f_w3_used_kb / 8;
+            int64_t f_w3_n = 1;
+            auto lf_n = heap_.get_object_field(args[1].object_id,
+                                               "__array_length__");
+            if (lf_n.has_value() && lf_n->type == DalvikType::INT32 &&
+                lf_n->int_val > 0)
+                f_w3_n = lf_n->int_val;
+            if (f_w3_n > 64) f_w3_n = 64;  // bounded (hostile-input law)
+            const int64_t f_w3_dalvik = (f_w3_own_kb * 3) / 4;
+            const int64_t f_w3_native = f_w3_own_kb / 8;
+            const int64_t f_w3_other =
+                f_w3_own_kb - f_w3_dalvik - f_w3_native;
+            uint32_t arr_id = heap_.allocate("Larray;", pc_, 0);
+            for (int64_t k = 0; k < f_w3_n; ++k) {
+                uint32_t mid = heap_.allocate(
+                    "Landroid/os/Debug$MemoryInfo;", pc_, 0);
+                auto set_kb = [&](const char* fld, int64_t kb) {
+                    heap_.set_object_field(
+                        mid, fld,
+                        DalvikValue::make_int(
+                            static_cast<int32_t>(kb)));
+                };
+                set_kb("dalvikPrivateDirty", f_w3_dalvik);
+                set_kb("nativePrivateDirty", f_w3_native);
+                set_kb("otherPrivateDirty", f_w3_other);
+                set_kb("totalPrivateDirty",
+                       f_w3_dalvik + f_w3_native + f_w3_other);
+                set_kb("dalvikPss", f_w3_dalvik);
+                set_kb("nativePss", f_w3_native);
+                set_kb("otherPss", f_w3_other);
+                set_kb("totalPss", f_w3_own_kb);
+                set_kb("totalSwappablePss", 0);
+                heap_.set_object_field(
+                    arr_id, "array[" + std::to_string(k) + "]",
+                    DalvikValue::make_object(
+                        mid, "Landroid/os/Debug$MemoryInfo;"));
+            }
+            heap_.set_object_field(
+                arr_id, "__array_length__",
+                DalvikValue::make_int(
+                    static_cast<int32_t>(f_w3_n)));
+            result = DalvikValue::make_object(arr_id, "Larray;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
+    // F-W3-PROCMEM (S18m app-campaign wave 3): the Debug$MemoryInfo getter
+    // family — AOSP Debug.MemoryInfo exposes public fields; the corpus's
+    // compiled accessors (getTotalPrivateDirty & siblings) answer the
+    // stored fields (values minted by the getProcessMemoryInfo law above).
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/os/Debug$MemoryInfo;" &&
+        !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 && heap_.has_object(args[0].object_id) &&
+        method.rfind("get", 0) == 0) {
+        const std::string f_w3_f = method.substr(3);
+        if (f_w3_f == "TotalPrivateDirty" || f_w3_f == "TotalPss" ||
+            f_w3_f == "DalvikPrivateDirty" ||
+            f_w3_f == "NativePrivateDirty" ||
+            f_w3_f == "OtherPrivateDirty" || f_w3_f == "DalvikPss" ||
+            f_w3_f == "NativePss" || f_w3_f == "OtherPss" ||
+            f_w3_f == "TotalSwappablePss") {
+            std::string fld;
+            fld += static_cast<char>(tolower(f_w3_f[0]));
+            fld += f_w3_f.substr(1);
+            auto fv = heap_.get_object_field(args[0].object_id, fld);
+            int32_t v = 0;
+            if (fv.has_value() && fv->type == DalvikType::INT32)
+                v = fv->int_val;
+            result = DalvikValue::make_int(v);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
     }
 
     // ────────────────────────────────────────────────────────────────────────

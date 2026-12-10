@@ -20,6 +20,118 @@
 namespace miniandroid {
 namespace dalvik {
 
+// ═══════════════════════════════════════════════════════════════════════
+// F-W3-SVCTIMING (S18m app-campaign wave 3) — the bind-delivery split.
+// See dalvik_engine_impl.h for the law text (AOSP LoadedApk
+// ServiceDispatcher: onServiceConnected is POSTED to the main looper,
+// never called inline at bindService).
+// ═══════════════════════════════════════════════════════════════════════
+void DalvikExecutionEngine::c7_run_bind(ServiceInstance& svc,
+                                        uint32_t bind_intent_oid) {
+    // The bind half of the CODER7 WAVE-3 shared bind-delivery law (AOSP
+    // ActivityThread.handleBindService + ActiveServices bringUp):
+    // onUnbind(true) → the NEXT bind delivers onRebind(intent) and
+    // re-publishes the RETAINED binder; otherwise onBind delivers and its
+    // binder is retained. F-W3-SVCTIMING: runs ONCE per bring-up
+    // (bind_ran) — AOSP produces ONE onBind per service lifetime and every
+    // connection receives the SAME binder instance (the legacy inline path
+    // re-ran onBind per queued connection, a shape AOSP never produces).
+    if (svc.bind_ran) return;
+    svc.bind_ran = true;
+    DalvikValue iarg =
+        (bind_intent_oid != 0 && heap_.has_object(bind_intent_oid))
+            ? DalvikValue::make_object(bind_intent_oid,
+                                       "Landroid/content/Intent;")
+            : DalvikValue::make_null();
+    if (svc.do_rebind) {
+        DalvikValue rb_ignore;
+        invoke_lifecycle_method(svc.oid, svc.cls, "onRebind", {iarg},
+                                rb_ignore);
+        svc.do_rebind = false;
+    } else {
+        DalvikValue binder;
+        bool has_bind = invoke_lifecycle_method(svc.oid, svc.cls, "onBind",
+                                                {iarg}, binder);
+        if (has_bind && binder.type == DalvikType::OBJECT_REF &&
+            binder.object_id != 0) {
+            svc.retained_binder_oid = binder.object_id;
+            svc.retained_binder_cls = binder.class_desc;
+        }
+    }
+}
+
+bool DalvikExecutionEngine::c7_deliver_conn(ServiceInstance& svc,
+                                           uint32_t conn_oid) {
+    // The connection half: onServiceConnected(name, binder) with the
+    // retained binder. A null binder delivers NOTHING (AOSP ActiveServices:
+    // a null onBind result means the connection is never established —
+    // no callback, no death recipient).
+    if (svc.retained_binder_oid == 0) return false;
+    if (conn_oid == 0 || !heap_.has_object(conn_oid)) return false;
+    std::string conn_cls = heap_.get(conn_oid)->class_descriptor;
+    uint32_t cn_id =
+        heap_.allocate("Landroid/content/ComponentName;", pc_, 0);
+    DalvikValue cn = DalvikValue::make_object(
+        cn_id, "Landroid/content/ComponentName;");
+    DalvikValue binder = DalvikValue::make_object(svc.retained_binder_oid,
+                                                  svc.retained_binder_cls);
+    DalvikValue cb_ret;
+    DalvikExecutionResult cb_tmp;
+    std::vector<DalvikValue> cb_args{
+        DalvikValue::make_object(conn_oid, conn_cls), cn, binder};
+    return try_recursive_invoke(conn_cls, "onServiceConnected", cb_args,
+                                cb_ret, cb_tmp, "");
+}
+
+void DalvikExecutionEngine::flush_deferred_service_connections() {
+    // The looper-tick delivery point: called at every handler-queue drain
+    // (the post-onCreate drain, drain_quiescent, the frame window, the
+    // ime-submit drain) — the runtime's counterpart of the main looper
+    // picking up the ServiceDispatcher RunConnection posts. Delivers
+    // every deferred connection (needs_connect on a LIVE service);
+    // connections queued against a not-yet-created service stay queued
+    // (the CODER7 no-autocreate law; they flush at startService bring-up).
+    // Re-entry guarded: a connection callback that binds ANOTHER service
+    // defers again and is picked up by the bounded next round (the rounds
+    // model the looper queue turns; AOSP FIFO posting order preserved).
+    static bool f_flushing = false;
+    if (f_flushing) return;
+    f_flushing = true;
+    int delivered_total = 0;
+    for (int round = 0; round < 16; ++round) {
+        int delivered_round = 0;
+        for (auto& [cls, svc] : live_services_) {
+            if (!svc.created || svc.oid == 0) continue;
+            for (auto& [coid, cb] : svc.conn_bindings) {
+                if (!cb.needs_connect) continue;
+                c7_run_bind(svc, cb.bind_intent_oid);
+                bool ok = c7_deliver_conn(svc, coid);
+                cb.needs_connect = false;
+                ++delivered_round;
+                miniandroid::diagnostics::FileIoTrace::instance().record(
+                    "SVC-BIND", svc.cls, true,
+                    std::string("deferred connection delivered at the "
+                                "looper drain (") +
+                        (ok ? "onServiceConnected ran"
+                            : "no binder to deliver") +
+                        ") — AOSP ServiceDispatcher RunConnection post",
+                    "flush_deferred_service_connections");
+            }
+        }
+        delivered_total += delivered_round;
+        if (delivered_round == 0) break;
+    }
+    f_flushing = false;
+    if (delivered_total > 0) {
+        static thread_local uint64_t f_log = 0;
+        if (f_log++ < 6)
+            std::cerr << "[F-W3-SVC] flushed " << delivered_total
+                      << " deferred service connection(s) at the looper"
+                         " drain"
+                      << std::endl;
+    }
+}
+
 bool DalvikExecutionEngine::bridge_domain_android_core(
     DalvikBridgeFrame& fr) {
     const std::string& class_name = fr.class_name;
@@ -1276,63 +1388,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         auto c7_deliver_bind = [&](ServiceInstance& c7_svc,
                                    uint32_t c7_conn_oid,
                                    ServiceInstance::ConnBinding& c7_cb) {
-            DalvikValue c7_iarg =
-                (c7_cb.bind_intent_oid != 0 &&
-                 heap_.has_object(c7_cb.bind_intent_oid))
-                    ? DalvikValue::make_object(c7_cb.bind_intent_oid,
-                                               "Landroid/content/Intent;")
-                    : DalvikValue::make_null();
-            DalvikValue c7_binder;
-            bool c7_rebind = c7_svc.do_rebind;
-            if (c7_rebind) {
-                DalvikValue c7_rb_ignore;
-                invoke_lifecycle_method(c7_svc.oid, c7_svc.cls, "onRebind",
-                                        {c7_iarg}, c7_rb_ignore);
-                c7_svc.do_rebind = false;
-                if (c7_svc.retained_binder_oid != 0)
-                    c7_binder = DalvikValue::make_object(
-                        c7_svc.retained_binder_oid, c7_svc.retained_binder_cls);
-            } else {
-                bool has_bind = invoke_lifecycle_method(
-                    c7_svc.oid, c7_svc.cls, "onBind", {c7_iarg}, c7_binder);
-                if (has_bind && c7_binder.type == DalvikType::OBJECT_REF &&
-                    c7_binder.object_id != 0) {
-                    c7_svc.retained_binder_oid = c7_binder.object_id;
-                    c7_svc.retained_binder_cls = c7_binder.class_desc;
-                }
-            }
-            bool c7_delivered = false;
-            if (c7_binder.type == DalvikType::OBJECT_REF &&
-                c7_binder.object_id != 0 && c7_conn_oid != 0 &&
-                heap_.has_object(c7_conn_oid)) {
-                std::string conn_cls =
-                    heap_.get(c7_conn_oid)->class_descriptor;
-                uint32_t cn_id = heap_.allocate(
-                    "Landroid/content/ComponentName;", pc_, 0);
-                DalvikValue cn = DalvikValue::make_object(
-                    cn_id, "Landroid/content/ComponentName;");
-                DalvikValue cb_ret;
-                DalvikExecutionResult cb_tmp;
-                std::vector<DalvikValue> cb_args{
-                    DalvikValue::make_object(c7_conn_oid, conn_cls), cn,
-                    c7_binder};
-                c7_delivered = try_recursive_invoke(
-                    conn_cls, "onServiceConnected", cb_args, cb_ret, cb_tmp, "");
-            }
-            miniandroid::diagnostics::FileIoTrace::instance().record(
-                "SVC-BIND", c7_svc.cls, true,
-                std::string(c7_rebind ? "onRebind+retained binder; "
-                                      : "onCreate+onBind; ") +
-                    "connected=" + (c7_delivered ? "1" : "0"),
-                current_class_ + "." + current_method_);
-            {
-                static thread_local uint64_t c7_bind_log = 0;
-                if (c7_bind_log++ < 6)
-                    std::cerr << "[C7-BIND] svc=" << c7_svc.cls
-                              << " connected=" << (c7_delivered ? 1 : 0)
-                              << " conn=oid" << c7_conn_oid << std::endl;
-            }
-            return c7_delivered;
+            // F-W3-SVCTIMING: the law body moved to the member split
+            // (c7_run_bind + c7_deliver_conn — ONE onBind per bring-up,
+            // the SAME retained binder to every connection, AOSP shape).
+            // This adapter keeps the local call-shape for the startService
+            // bring-up flush path below.
+            c7_run_bind(c7_svc, c7_cb.bind_intent_oid);
+            return c7_deliver_conn(c7_svc, c7_conn_oid);
         };
         if (svc.oid == 0) {
             svc.cls = target_desc;
@@ -1448,8 +1510,23 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 invoke_lifecycle_method(svc.oid, svc.cls, "onCreate", {}, ignore);
                 svc.created = true;
             }
-            bool c7_connected = c7_deliver_bind(svc, c7_conn_oid0, c7_cb0);
-            c7_cb0.needs_connect = false;
+            // F-W3-SVCTIMING: run the BIND inline (the binder is captured
+            // and retained) but DEFER the connection callback — AOSP
+            // LoadedApk.ServiceDispatcher posts a RunConnection to the
+            // main looper, so onServiceConnected lands AFTER the current
+            // main-thread frame (Activity.onCreate) returns. The legacy
+            // inline delivery fired it mid-onCreate BEFORE findViewById
+            // assigned the view fields (AnotherMonitor: setIconRecording
+            // SeekBar-null NPE → PROPAGATE derailed the rest of onCreate).
+            // The deferred connection is delivered at the next looper
+            // drain point (flush_deferred_service_connections).
+            c7_run_bind(svc, c7_cb0.bind_intent_oid);
+            c7_cb0.needs_connect = true;
+            miniandroid::diagnostics::FileIoTrace::instance().record(
+                "SVC-BIND", svc.cls, true,
+                "bind ran; connection deferred (AOSP ServiceDispatcher "
+                "main-looper post — delivered at the next looper drain)",
+                current_class_ + "." + current_method_);
             result = DalvikValue::make_bool(true);
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
