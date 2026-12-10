@@ -14425,6 +14425,83 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             }
         }
     }
+    // ── S18m APP-CAMPAIGN F-2 (#748 DroidTop lane): the
+    // android.widget.PopupMenu FAMILY. Pre-fix: NO PopupMenu arm
+    // existed, so `PopupMenu.getMenuInflater()` answered the void
+    // tail (null) and the app's overflow-menu click handler died:
+    // `Lb/a0;.onClick` pc=42 "invoke virtual
+    // MenuInflater;.inflate on a null object reference" (the
+    // PROPAGATE face in the DroidTop trace). The AOSP contract:
+    //   • PopupMenu(Context, View[, int gravity]) ctor — stores
+    //     context/anchor (no further state needed here);
+    //   • getMenu() — the Menu this popup will show (a
+    //     MenuShadow-backed object: findItem/add/getItem/size all
+    //     dispatch through the existing MenuShadow store);
+    //   • getMenuInflater() — a MenuInflater (the ENG-116 mint —
+    //     its inflate law parses the menu AXML into MenuShadow);
+    //   • setOnMenuItemClickListener(l) — stored on the popup
+    //     object (heap field) for the item-tap dispatch;
+    //   • show()/dismiss() — the store IS the shown menu (the
+    //     items materialized; an overlay-render law is the
+    //     recorded next frontier).
+    if (class_name.find("PopupMenu") != std::string::npos) {
+        if (method == "<init>") {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "getMenuInflater") {
+            uint32_t mi = heap_.allocate(
+                "Landroid/view/MenuInflater;", pc_,
+                call_stack_.empty()
+                    ? 0
+                    : call_stack_.top().frame_id);
+            DalvikValue r;
+            r.type = DalvikType::OBJECT_REF;
+            r.object_id = mi;
+            r.class_desc = "Landroid/view/MenuInflater;";
+            result = r;
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getMenu") {
+            uint32_t mn = heap_.allocate(
+                "Landroid/view/Menu;", pc_,
+                call_stack_.empty()
+                    ? 0
+                    : call_stack_.top().frame_id);
+            DalvikValue r;
+            r.type = DalvikType::OBJECT_REF;
+            r.object_id = mn;
+            r.class_desc = "Landroid/view/Menu;";
+            result = r;
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setOnMenuItemClickListener" &&
+            args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF &&
+            args[1].object_id != 0) {
+            heap_.set_object_field(
+                args[0].object_id, "__popup_item_listener__",
+                args[1]);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "show" || method == "dismiss") {
+            static thread_local uint64_t s18m_pm = 0;
+            if (s18m_pm++ < 8)
+                std::cerr << "[S18M-POPUP] " << method
+                          << " popup=o" << args[0].object_id
+                          << " (items in the MenuShadow store)"
+                          << std::endl;
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+    }
+
     if (!provider_ctx366 &&
         try_shadow_dispatch(class_name, method, args, result, status)) {
             // ────────────────────────────────────────────────────────────

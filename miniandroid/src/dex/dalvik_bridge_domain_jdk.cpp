@@ -3406,6 +3406,49 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             return true;
         }
     }
+    // ────────────────────────────────────────────────────────────────────────
+    // S18m APP-CAMPAIGN F-3 (#758 AnotherMonitor lane): AOSP
+    // Notification$BigTextStyle / Notification$Style FLUENT-CHAIN law —
+    // the same §12 family as the CONT-41 Builder law above.
+    // UPSTREAM (Notification.java): BigTextStyle extends Style; EVERY
+    // public setter is FLUENT (@NonNull return this):
+    //   BigTextStyle(Builder) ctor → void;
+    //   setBigContentTitle(CharSequence) → this;
+    //   bigText(CharSequence) → this;
+    //   setSummaryText(CharSequence) → this (Style).
+    // EVIDENCE (org.anothermonitor_10, branch-s18 app-campaign baseline):
+    // androidx NotificationCompat$BigTextStyle.apply runs
+    //   new Notification$BigTextStyle(p3.getBuilder())
+    //       .setBigContentTitle(title).bigText(text)
+    // — with no law, setBigContentTitle answered the STUBBED void →
+    // move-result-object wrote NULL → "invoke virtual
+    // Notification$BigTextStyle;.bigText on a null object reference"
+    // (apply pc=23) → PROPAGATE ActivityMain.onCreate pc=14 → the whole
+    // notification path + the onCreate continuation derailed (the
+    // downstream null-field NPEs cascade from here). Generic: keyed on
+    // the framework class descriptor, zero app knowledge.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/app/Notification$BigTextStyle;" ||
+        class_name == "Landroid/app/Notification$Style;" ||
+        class_name == "Landroid/app/Notification$BigPictureStyle;" ||
+        class_name == "Landroid/app/Notification$InboxStyle;" ||
+        class_name == "Landroid/app/Notification$MessagingStyle;" ||
+        class_name == "Landroid/app/Notification$DecoratedCustomViewStyle;") {
+        if (method == "<init>") {
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0 &&
+            (method.rfind("set", 0) == 0 || method == "bigText" ||
+             method == "bigPicture" || method == "addLine" ||
+             method == "addMessage" || method.rfind("add", 0) == 0)) {
+            result = args[0];  // fluent: return THIS (AOSP Style law)
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
     if (class_name == "Landroid/app/Notification;") {
         if (method == "<init>") {
             // The deprecated public ctor: the object is already allocated
