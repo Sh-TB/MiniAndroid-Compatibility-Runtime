@@ -1,6 +1,6 @@
 # Repository path-ownership audit — S19 governance repair (2026-12-10)
 
-Baseline: `main` @ `2d9f3a35ff4c` · policy validator **587 FAIL** · hygiene gate **60 FAIL** · 17863 tracked files.
+Baseline: `main` @ `2d9f3a35ff4c` · policy validator **587 FAIL** · hygiene gate **60 FAIL** · 17807 tracked files.
 Normative authority: CONSTITUTION_V2.md §172 + docs/PATH_OWNERSHIP.json + docs/SIZE_BUDGET.json
  (+ the enforcement arms tools/policy_validator.py, tools/check_repo_hygiene.py).
  This audit is the reviewed disposition record + relocation ledger for the repair;
@@ -9,38 +9,38 @@ Normative authority: CONSTITUTION_V2.md §172 + docs/PATH_OWNERSHIP.json + docs/
 
 | Family | Type | Const. | Own. | Ret. | Disposition | Status | Files |
 |---|---|---|---|---|---|---|---|
-| root-s203-logs | RAW_LOG | VIOL | VIOL | VIOL | PROMOTE_THEN_DELETE | **PENDING** | 7 |
-| root-w241-json | GENERATED_DATA | VIOL | VIOL | VIOL | MOVE_TO:evidence/w22/ | **PENDING** | 1 |
-| corpus-droidtop-apk | APK_PAYLOAD | VIOL | VIOL | VIOL | UNTRACK_EXTERNALIZE | **PENDING** | 1 |
-| download-minos-apk | APK_PAYLOAD | VIOL | VIOL | VIOL | UNTRACK_EXTERNALIZE | **PENDING** | 1 |
-| download-batch-evidence-duplicates | DUPLICATE | VIOL | VIOL | VIOL | DELETE | **PENDING** | 6 |
-| download-render100-reports | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/render100/ | **PENDING** | 4 |
-| download-render100-phase1-logs | RAW_LOG | VIOL | VIOL | VIOL | MOVE_TO:evidence/render100/twoapp_phase1/ | **PENDING** | 17 |
-| download-render100-comment-drafts | CANONICAL_DOC | VIOL | VIOL | VIOL | MOVE_TO:docs/pending_comments/render100/ | **PENDING** | 2 |
-| scripts-r4-corpus-summary | RAW_LOG | VIOL | OK | OK | PROMOTE_THEN_DELETE | **PENDING** | 1 |
-| scripts-publication-queue | CANONICAL_DOC | VIOL | VIOL | VIOL | MOVE_TO:docs/pending_comments/publication_queue_20261206c/ | **PENDING** | 31 |
-| scripts-patches-twoapp9 | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/campaign_20261204/patches_twoapp9_integration/ | **PENDING** | 9 |
-| scripts-patches-eng002 | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/campaign_20261204/patches_campaign_20261204/ | **PENDING** | 3 |
-| scripts-preserved-untracked | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/campaign_20261204/preserved_untracked_20261204/ | **PENDING** | 9 |
-| tools-mdebs | CACHE | VIOL | VIOL | VIOL | UNTRACK_EXTERNALIZE | **PENDING** | 4 |
-| miniandroid-build-dev | BUILD_ARTIFACT | VIOL | VIOL | VIOL | DELETE | **PENDING** | 4 |
-| miniandroid-make-logs | RAW_LOG | VIOL | OK | OK | PROMOTE_THEN_DELETE | **PENDING** | 38 |
-| miniandroid-rej-files | TEMPORARY | VIOL | OK | OK | DELETE | **PENDING** | 3 |
-| miniandroid-docs-migration | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/migration/ | **PENDING** | 6 |
-| miniandroid-docs-release | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/releases/ | **PENDING** | 1 |
-| miniandroid-docs-diagnostics | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/diagnostics/ | **PENDING** | 7 |
-| miniandroid-docs-arch | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/architecture/ | **PENDING** | 1 |
-| miniandroid-docs-apps-ledger | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:docs/evidence/apps_ledger/ | **PENDING** | 67 |
-| miniandroid-evidence-waves | CANONICAL_EVIDENCE | VIOL | OK | OK | MOVE_TO:evidence/runtime_waves/ | **PENDING** | 1966 |
-| evidence-frozen-drift | REGISTRY_BASELINE | OK | OK | OK | KEEP_REGISTER | **PENDING** | 0 |
-| machine-path-historical-records | HISTORICAL_RECORD | OK | OK | OK | KEEP_REGISTER | **PENDING** | 0 |
-| docs-project-intelligence | CANONICAL_DOC | OK | VIOL | OK | KEEP_REGISTER | **PENDING** | 18 |
-| docs-pending-comments | CANONICAL_DOC | OK | VIOL | OK | KEEP_REGISTER | **PENDING** | 6 |
-| docs-issue-forensics | CANONICAL_DOC | OK | VIOL | OK | KEEP_REGISTER | **PENDING** | 3 |
-| size-budget-overruns | SIZE_BUDGET | OK | OK | VIOL | KEEP_REGISTER | **PENDING** | 5922 |
-| oversize-determinism-images | CANONICAL_EVIDENCE | OK | OK | VIOL | KEEP_REGISTER | **PENDING** | 3 |
-| duplicate-census-records | DUPLICATE | OK | OK | OK | KEEP_REGISTER | **PENDING** | 6 |
-| duplicate-s80-gifs | DUPLICATE | OK | OK | OK | DELETE | **PENDING** | 3 |
+| root-s203-logs | RAW_LOG | VIOL | VIOL | VIOL | PROMOTE_THEN_DELETE | **DONE** | 0 |
+| root-w241-json | GENERATED_DATA | VIOL | VIOL | VIOL | MOVE_TO:evidence/w22/ | **DONE** | 0 |
+| corpus-droidtop-apk | APK_PAYLOAD | VIOL | VIOL | VIOL | UNTRACK_EXTERNALIZE | **DONE** | 0 |
+| download-minos-apk | APK_PAYLOAD | VIOL | VIOL | VIOL | UNTRACK_EXTERNALIZE | **DONE** | 0 |
+| download-batch-evidence-duplicates | DUPLICATE | VIOL | VIOL | VIOL | DELETE | **DONE** | 0 |
+| download-render100-reports | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/render100/ | **DONE** | 0 |
+| download-render100-phase1-logs | RAW_LOG | VIOL | VIOL | VIOL | MOVE_TO:evidence/render100/twoapp_phase1/ | **DONE** | 0 |
+| download-render100-comment-drafts | CANONICAL_DOC | VIOL | VIOL | VIOL | MOVE_TO:docs/pending_comments/render100/ | **DONE** | 0 |
+| scripts-r4-corpus-summary | RAW_LOG | VIOL | OK | OK | PROMOTE_THEN_DELETE | **DONE** | 0 |
+| scripts-publication-queue | CANONICAL_DOC | VIOL | VIOL | VIOL | MOVE_TO:docs/pending_comments/publication_queue_20261206c/ | **DONE** | 0 |
+| scripts-patches-twoapp9 | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/campaign_20261204/patches_twoapp9_integration/ | **DONE** | 0 |
+| scripts-patches-eng002 | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/campaign_20261204/patches_campaign_20261204/ | **DONE** | 0 |
+| scripts-preserved-untracked | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:evidence/campaign_20261204/preserved_untracked_20261204/ | **DONE** | 0 |
+| tools-mdebs | CACHE | VIOL | VIOL | VIOL | UNTRACK_EXTERNALIZE | **DONE** | 0 |
+| miniandroid-build-dev | BUILD_ARTIFACT | VIOL | VIOL | VIOL | DELETE | **DONE** | 0 |
+| miniandroid-make-logs | RAW_LOG | VIOL | OK | OK | PROMOTE_THEN_DELETE | **DONE** | 0 |
+| miniandroid-rej-files | TEMPORARY | VIOL | OK | OK | DELETE | **DONE** | 0 |
+| miniandroid-docs-migration | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/migration/ | **DONE** | 0 |
+| miniandroid-docs-release | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/releases/ | **DONE** | 0 |
+| miniandroid-docs-diagnostics | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/diagnostics/ | **DONE** | 0 |
+| miniandroid-docs-arch | CANONICAL_DOC | VIOL | OK | OK | MOVE_TO:docs/architecture/ | **DONE** | 0 |
+| miniandroid-docs-apps-ledger | CANONICAL_EVIDENCE | VIOL | VIOL | VIOL | MOVE_TO:docs/evidence/apps_ledger/ | **DONE** | 0 |
+| miniandroid-evidence-waves | CANONICAL_EVIDENCE | VIOL | OK | OK | MOVE_TO:evidence/runtime_waves/ | **DONE** | 0 |
+| evidence-frozen-drift | REGISTRY_BASELINE | OK | OK | OK | KEEP_REGISTER | **DONE** | 0 |
+| machine-path-historical-records | HISTORICAL_RECORD | OK | OK | OK | KEEP_REGISTER | **DONE** | 0 |
+| docs-project-intelligence | CANONICAL_DOC | OK | VIOL | OK | KEEP_REGISTER | **DONE** | 18 |
+| docs-pending-comments | CANONICAL_DOC | OK | VIOL | OK | KEEP_REGISTER | **DONE** | 39 |
+| docs-issue-forensics | CANONICAL_DOC | OK | VIOL | OK | KEEP_REGISTER | **DONE** | 3 |
+| size-budget-overruns | SIZE_BUDGET | OK | OK | VIOL | KEEP_REGISTER | **DONE** | 3772 |
+| oversize-determinism-images | CANONICAL_EVIDENCE | OK | OK | VIOL | KEEP_REGISTER | **DONE** | 5 |
+| duplicate-census-records | DUPLICATE | OK | OK | OK | KEEP_REGISTER | **DONE** | 9 |
+| duplicate-s80-gifs | DUPLICATE | OK | OK | OK | DELETE | **DONE** | 0 |
 
 ## Field key
 - Const./Own./Ret. = approved by CONSTITUTION_V2 §172 / docs/PATH_OWNERSHIP.json

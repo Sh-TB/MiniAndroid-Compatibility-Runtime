@@ -259,6 +259,7 @@ FAMILIES = [
          type="REGISTRY_BASELINE", owner="evidence/", consumer="policy validator frozen-snapshot check",
          status_class="transitional", constitution_ok=True, ownership_ok=True, retention_ok=True,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["FROZEN_SNAPSHOT_DRIFT"],
          preservation="amendments ledger documents the 63a08cee WIP-PRESERVATION re-tracking (+356 files) + the S19 relocations; snapshot re-baselined to the post-repair census",
          note="FROZEN_SNAPSHOT_DRIFT: 6351 vs 5995; the additions are the 2026-12-06 recovery re-tracking, never registered"),
     # ---- machine-path grandfather batch ------------------------------------
@@ -270,6 +271,7 @@ FAMILIES = [
          type="HISTORICAL_RECORD", owner="evidence/ + evidence/runtime_waves/", consumer="historical run-record readers",
          status_class="historical", constitution_ok=True, ownership_ok=True, retention_ok=True,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["MACHINE_PATH"],
          preservation="per-entry reviewed allowlist entries (machine_paths, reason='recorded literals of the generating session (2026-12-06 recovery re-tracking)', owner='release engineering (#770 S19)', expiry='script-corpus externalization wave') — the S-SLIM grandfather precedent, appended openly in the registry-amendment commit, never silently",
          note="MACHINE_PATH x271: run records literally quoting the absolute command lines that produced them; zero executable code involved"),
     # ---- unregistered docs subdirs -----------------------------------------
@@ -278,6 +280,7 @@ FAMILIES = [
          type="CANONICAL_DOC", owner="docs/", consumer="integration-ledger readers",
          status_class="transitional", constitution_ok=True, ownership_ok=False, retention_ok=True,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["UNREGISTERED_DIRECTORY"],
          preservation="register in approved_dirs (owner: release engineering; purpose: mainline integration ledger family)",
          note="18 files; UNREGISTERED_DIRECTORY only — proper docs content in the right top-level area"),
     dict(family="docs-pending-comments",
@@ -285,6 +288,7 @@ FAMILIES = [
          type="CANONICAL_DOC", owner="docs/", consumer="issue-publication workflow",
          status_class="transitional", constitution_ok=True, ownership_ok=False, retention_ok=True,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["UNREGISTERED_DIRECTORY"],
          preservation="register in approved_dirs",
          note="6 files; receives the render100 + publication_queue drafts"),
     dict(family="docs-issue-forensics",
@@ -292,6 +296,7 @@ FAMILIES = [
          type="CANONICAL_DOC", owner="docs/", consumer="issue-forensics readers",
          status_class="transitional", constitution_ok=True, ownership_ok=False, retention_ok=True,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["UNREGISTERED_DIRECTORY"],
          preservation="register in approved_dirs",
          note="3 files"),
     # ---- size budgets --------------------------------------------------------
@@ -300,6 +305,7 @@ FAMILIES = [
          type="SIZE_BUDGET", owner="multi", consumer="policy validator size check",
          status_class="transitional", constitution_ok=True, ownership_ok=True, retention_ok=False,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["SIZE_BUDGET_EXCEEDED"],
          preservation="re-measure + amend docs/SIZE_BUDGET.json in the same reviewed change: miniandroid −~102MB (build_dev + evidence + logs out), scripts −(queues+patches out), tools −57MB (mdebs out), evidence +~70MB (relocations in), docs +~2MB; reasons + re-measurement recorded",
          note="SIZE_BUDGET_EXCEEDED x3 at baseline: miniandroid 144.6/99.5MB, scripts 15.9/13.2MB, tools 59.3/1.5MB"),
     # ---- oversize images + duplicates (frozen evidence) ---------------------
@@ -312,6 +318,7 @@ FAMILIES = [
          type="CANONICAL_EVIDENCE", owner="evidence/", consumer="×3/×2 determinism claims",
          status_class="historical", constitution_ok=True, ownership_ok=True, retention_ok=False,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["IMAGE_OVER_1MB"],
          preservation="per-file oversize_images allowlist entries (purpose+claim+owner+source SHA+expiry): the ×N byte-identity IS the determinism evidence; deletion would destroy the run records",
          note="IMAGE_OVER_1MB x4 + DUPLICATE x3 at baseline"),
     dict(family="duplicate-census-records",
@@ -328,6 +335,7 @@ FAMILIES = [
          type="DUPLICATE", owner="evidence/ + upstream/", consumer="comparison records / pinned trees",
          status_class="historical", constitution_ok=True, ownership_ok=True, retention_ok=True,
          disposition="KEEP_REGISTER",
+         _validator_codes_absent=["DUPLICATE_OVER_100KB"],
          preservation="duplicates allowlist entries with notes: census pre_rc==after IS the finding; ftime Og==O0g==baseline IS the measurement finding (no timing delta); s214/s212 patch pair both referenced by their wave reports; pinned upstream trees stay frozen (no destruction)",
          note="byte-identity here is evidentiary, not waste"),
     dict(family="duplicate-s80-gifs",
@@ -390,10 +398,18 @@ def family_status(fam, files):
         hits.extend(match(pattern, files))
     hits = sorted(set(hits))
     if disp == "KEEP_REGISTER":
-        # registration families are DONE when the destination/registration
-        # exists in the registry — the ledger records which amendment lands it;
-        # checked via the JSON status field updated by the repair commits.
-        return "REGISTERED" if fam.get("_registered") else ("DONE" if fam.get("_done") else "PENDING"), hits
+        # Registration families are DONE only when the LIVE policy validator
+        # reports the family's specific violation code absent (the gate that
+        # originally flagged it) — never on assumption.
+        need = fam.get("_validator_codes_absent", [])
+        if need:
+            out = subprocess.run(
+                ["python3", os.path.join(ROOT, "tools/policy_validator.py"), "check"],
+                capture_output=True, text=True).stdout
+            if not any(c in out for c in need):
+                return "DONE", hits
+            return "PENDING", hits
+        return "PENDING", hits
     ok = all(check(h, files) for h in hits) if hits else True
     # families with globs that match nothing (already moved/deleted) are DONE
     return ("DONE" if ok else "PENDING"), hits
