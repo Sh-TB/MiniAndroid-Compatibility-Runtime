@@ -148,6 +148,13 @@ androguard.db*
 /docs/upstream/MessageSchema.java
 /upstream/s43/ui_android_src/androidMain/androidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat.android.kt
 
+# S19 governance repair: externalized cache paths (identity pinned in
+# docs/corpus/EXTERNAL_APK_PINS.md + docs/build/MINGW_DEBS_LEDGER.md; the
+# zero-APK law + no-archive law mean these NEVER enter Git again)
+/corpus/
+/download/
+miniandroid/build_dev/
+
 # T282: local run artifacts (never commit)
 t282_work/
 run_t282/

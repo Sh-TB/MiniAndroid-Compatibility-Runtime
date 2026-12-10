@@ -1,1 +1,0 @@
-apps: 18  DETERMINISTIC (r3f rule): 18  DETERMINISTIC (rc-strict): 7
