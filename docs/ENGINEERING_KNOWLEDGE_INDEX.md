@@ -1,7 +1,16 @@
-# ENGINEERING KNOWLEDGE INDEX (master entry point)
+# ENGINEERING KNOWLEDGE INDEX (engineering-state entry point — SECONDARY)
 
-> Updated: 2026-12-04. Read THIS file first, then follow pointers. Everything here is verified
-> against the repository state of 2026-12-04 unless tagged otherwise.
+> **Scope (S19 knowledge-consolidation law):** this is the entry point for the
+> ENGINEERING-STATE family only (current state, architecture, verified laws,
+> regression anchors, gaps, backlog, publication status). The CANONICAL knowledge
+> navigation index is [`docs/KNOWLEDGE_INDEX.md`](KNOWLEDGE_INDEX.md) (S52 law,
+> generated from the tracked tree by `scripts/s52_gen_knowledge_index.py`); the
+> concept-navigation hub is [`docs/INDEX.md`](INDEX.md). When this file and
+> KNOWLEDGE_INDEX disagree, KNOWLEDGE_INDEX wins and this file gets regenerated.
+>
+> Updated: 2026-12-10. Read the canonical index first, then this file for the
+> engineering-state family. Everything here is verified against the repository
+> state of 2026-12-10 unless tagged otherwise.
 
 ## One-paragraph state
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """S37 ledger update — compress batch screenshots to 540x960 medium-quality
-PNG, copy into miniandroid/docs/evidence/apps_ledger/, and emit a ready-to-
+PNG, copy into docs/migration/evidence/apps_ledger/, and emit a ready-to-
 paste markdown table block with SHA-256 (screenshot + APK) for the
 APPS_EXECUTION_LEDGER.md. Zero-APK law: only names/hashes/links.
 """
@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 WORK = Path("/tmp/s37_runs")
-LEDGER_IMG_DIR = Path("/home/z/my-project/miniandroid/docs/evidence/apps_ledger")
+LEDGER_IMG_DIR = Path("/home/z/my-project/docs/migration/evidence/apps_ledger")
 OUT = Path("/tmp/s37_ledger_rows.md")
 
 NAMES = {

@@ -23,7 +23,7 @@ This is the ONE document to read before doing any work on this repository.
   (download `MiniAndroid-v0.0.7.1-linux-x64.tar.gz`; SHA-256 on the
   release page and in `docs/releases/RELEASE_MANIFEST.json`). The exact
   canonical release commit and artifact identity are recorded there and
-  in `miniandroid/docs/RELEASE_v0.0.7.1.md`.
+  in `docs/migration/RELEASE_v0.0.7.1.md`.
 - `main` @ `698546ee` (the pre-campaign base) is HISTORY, superseded by the
   release baseline; never branch from it again.
 
@@ -163,7 +163,7 @@ explicitly.
 - **Release URL:**
   `https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/releases`
   (tag `v0.0.7.1`, codename BANTAM).
-- **Build instructions:** `miniandroid/docs/BUILD_AND_RUNTIME_DIAGNOSTICS.md`
+- **Build instructions:** `docs/migration/BUILD_AND_RUNTIME_DIAGNOSTICS.md`
   + the release tarball's `README.txt` (the supported production build is
   `make -j2 all` from `miniandroid/`; the packaged binary is the stripped
   release artifact, Linux x86_64 only).
@@ -172,11 +172,11 @@ explicitly.
   `tests/s16f_resource_trace_reliability_test` (15/15) — both re-run at
   the release build; the pinned 4-APK matrix re-run with ZERO signature
   drift on all four apps (evidence comparison in
-  `miniandroid/docs/RELEASE_v0.0.7.1.md` §I); machine-readable build
+  `docs/migration/RELEASE_v0.0.7.1.md` §I); machine-readable build
   evidence `docs/releases/RELEASE_MANIFEST.json`.
 - **Known limitations:** §5 above + the wave-4 queue + #769 four known
   regression signatures + S18-FU1/FU2 (the release never hides them —
-  see `miniandroid/docs/RELEASE_v0.0.7.1.md` §G). ARM is NOT SUPPORTED /
+  see `docs/migration/RELEASE_v0.0.7.1.md` §G). ARM is NOT SUPPORTED /
   NOT VALIDATED in v0.0.7.1 (§H of the release doc).
 - **Migration steps for every secondary coder:** (1) preserve your
   current unfinished work FIRST (WIP commit or patch on your branch,

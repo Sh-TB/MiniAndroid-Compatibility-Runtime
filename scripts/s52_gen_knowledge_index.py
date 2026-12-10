@@ -68,7 +68,7 @@ def status_of(path):
     if path in ('README.md', 'worklog.md'): return 'KEEP (root)'
     if path.startswith('docs/maintenance/'): return 'KEEP (process)'
     if path.startswith('miniandroid/.agent/'): return 'LOCAL-AGENT (process notes)'
-    if path == 'miniandroid/docs/README.md': return 'KEEP (module)'
+    if path == 'docs/migration/README.md': return 'KEEP (module)'
     if path.startswith('docs/compatibility/'): return 'KEEP'
     if path.startswith('docs/research/'): return 'KEEP'
     if path.startswith('docs/runtime/knowledge/'): return 'KEEP (knowledge core)'
@@ -91,7 +91,7 @@ PERFILE_DIRS = ('docs/runtime/knowledge/', 'docs/research/', 'docs/compatibility
                 'docs/architecture/', 'docs/upstream/', 'docs/forensics/', 'docs/decisions/',
                 'docs/security/', 'docs/testing/', 'docs/tooling/', 'docs/build/',
                 'docs/development/', 'docs/demos/', 'docs/agent-index/',
-                'docs/maintenance/', 'miniandroid/docs/')
+                'docs/maintenance/', 'docs/migration/')
 perfile = [r for r in rows if r['path'].startswith(PERFILE_DIRS)]
 perfile += [r for r in rows if r['path'] == 'docs/runtime/' + r['path'].split('/')[-1] and not ERAPAT.search(r['path'].split('/')[-1])]
 

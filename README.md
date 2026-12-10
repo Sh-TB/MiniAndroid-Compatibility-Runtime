@@ -10,7 +10,7 @@
 
 
 > <strong>🚀 Current baseline: v0.0.7.1 — BANTAM (2026-12-10)</strong><br>
-> All active and returning coders must migrate before continuing work. Read the <a href="miniandroid/docs/CODER_V0_0_7_1_MIGRATION_AND_TRACKER_RULE.md">mandatory coder migration, debugging & tracker rule</a>, then the <a href="miniandroid/docs/RELEASE_v0.0.7.1.md">complete release notes</a>. Preserve old work; do not blind-reset or create duplicate Issues.
+> All active and returning coders must migrate before continuing work. Read the <a href="docs/migration/CODER_V0_0_7_1_MIGRATION_AND_TRACKER_RULE.md">mandatory coder migration, debugging & tracker rule</a>, then the <a href="docs/releases/RELEASE_v0.0.7.1.md">complete release notes</a>. Preserve old work; do not blind-reset or create duplicate Issues.
 
 ## What v0.0.7.1 brings
 

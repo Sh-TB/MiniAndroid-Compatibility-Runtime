@@ -39,7 +39,7 @@ checks = {
  "F710_core_byval": "BY VALUE (F-NEW-710)" in open("miniandroid/src/dex/dalvik_engine_core.cpp").read(),
  "F711_probe_gate": "F-NEW-711" in open("miniandroid/src/runtime/execution_engine.cpp").read(),
  "F709_regression_test": os.path.exists("miniandroid/tests/f709_filedescriptor_law_test.cpp"),
- "eng_doc": os.path.exists("miniandroid/docs/dev-so-architecture.md"),
+ "eng_doc": os.path.exists("docs/migration/dev-so-architecture.md"),
  "evidence_w11": os.path.exists("evidence/runtime_waves/wave11/apk_campaign.json"),
 }
 out["fix_presence"] = checks

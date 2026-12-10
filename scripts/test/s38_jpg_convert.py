@@ -4,7 +4,7 @@ compression, update ledger references. Re-created after container reset."""
 import os, hashlib
 from PIL import Image
 
-LEDGER_DIR = "/home/z/my-project/miniandroid/docs/evidence/apps_ledger"
+LEDGER_DIR = "/home/z/my-project/docs/migration/evidence/apps_ledger"
 MAX_BYTES = 100 * 1024
 
 def sha256(p):

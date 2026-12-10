@@ -15,7 +15,7 @@ STALE = [
     r"docs/campaign014_evidence",
     r"(?<![-\w])source_forensics/",
     r"evidence/20260911-",
-    r"miniandroid/docs/",
+    r"docs/migration/",
     r"miniandroid/experiments/",
     r"miniandroid/research/",
     r"docs/demo/",

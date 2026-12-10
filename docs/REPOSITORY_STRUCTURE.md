@@ -1,7 +1,7 @@
 # Repository structure (#587 WP3/R35 — generated from CONSTITUTION_V2 §172)
 
 Owner of record: **CONSTITUTION_V2.md §172** (normative authority). This
-document is the explanatory map. Last regenerated: 2026-11-13 at `7d22f5d3`.
+document is the explanatory map. Last regenerated: 2026-12-10 at the S19 governance-repair wave (#770).
 
 | Top-level path | Owner | Allowed | Forbidden | Notes |
 |---|---|---|---|---|
@@ -36,7 +36,33 @@ document is the explanatory map. Last regenerated: 2026-11-13 at `7d22f5d3`.
 `canonical/root_cause_registry.json`, byte-identical, retirement trigger =
 externalization of the 265 historical reader scripts).
 
-## Migration status (this release wave)
+## S19 additions (2026-12-10, governance repair — see docs/audit/PATH_AUDIT_20261210.md)
+
+- `miniandroid/docs/` DISSOLVED (the §172.1 conflict): human docs now live in
+  `docs/migration/` (coder migration protocol + registry + handoffs), `docs/releases/`,
+  `docs/diagnostics/` (tracker + diagnostics design), `docs/architecture/`,
+  and `docs/evidence/apps_ledger/` — every consumer link updated.
+- `miniandroid/evidence/` (1,966 files) relocated to `evidence/runtime_waves/`
+  (the engine-lane wave/session evidence); `evidence/render100/` +
+  `evidence/campaign_20261204/` registered as campaign evidence.
+- `corpus/` + `download/` DISSOLVED (unregistered areas): both tracked APKs
+  externalized (zero-APK law; pins in `docs/corpus/EXTERNAL_APK_PINS.md`),
+  render100 material to `evidence/render100/`, batch-evidence duplicates deleted
+  (byte-identity proven), comment drafts to `docs/pending_comments/`.
+- `tools/mdebs/` externalized (57 MB; pinned fetch recipe
+  `scripts/build/fetch_mingw_mdebs.sh` + `docs/build/MINGW_DEBS_LEDGER.md`);
+  `miniandroid/build_dev/` untracked (BUILD_ARTIFACT class).
+- Root strays removed (s203_out* logs + w_s241 json; facts promoted to
+  `evidence/s203/ROOT_RESIDUE_LEDGER.md` first).
+- New approved dirs (registry-amended): `docs/migration`, `docs/diagnostics`,
+  `docs/pending_comments{,/render100,/publication_queue_20261206c}`,
+  `docs/project-intelligence`, `docs/issue_forensics`, `docs/evidence/apps_ledger`,
+  `evidence/render100{,/twoapp_phase1}`, `evidence/campaign_20261204`,
+  `evidence/runtime_waves`.
+- Enforcement hardened: the policy validator now rejects tracked APK/AAB
+  (absolute, §20) + unapproved ELF binaries; law tests 11 negatives.
+
+## Migration status (prior waves)
 
 - S-SLIM (2026-11-23): 481-line campaign-list .gitignore → grouped stable
   rules; evidence/doc dirs untracked-by-default with explicit `git add -f`

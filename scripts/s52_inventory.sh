@@ -40,7 +40,7 @@ git ls-files | grep -iE '\.(png|jpg|jpeg)$' | sed 's|/[^/]*$||' | sort | uniq -c
 
 echo; echo "=== J. MD FILES UNDER docs/ (count) + top-level dirs ==="
 git ls-files 'docs/*.md' | wc -l
-git ls-files 'miniandroid/docs/*.md' 2>/dev/null | wc -l
+git ls-files 'docs/migration/*.md' 2>/dev/null | wc -l
 
 echo; echo "=== K. UNTRACKED-IGNORED BIG ITEMS (local-only) ==="
 git status --ignored --short 2>/dev/null | grep '^!!' | head -20

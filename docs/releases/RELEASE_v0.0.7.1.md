@@ -625,10 +625,10 @@ migrate to an ARM-based baseline.
 
 ## J. Knowledge-transfer documents in this release
 
-- `miniandroid/docs/CODER_MIGRATION_PROTOCOL.md` — the permanent law.
-- `miniandroid/docs/MIGRATION_REGISTRY.md` — the live registry.
-- `miniandroid/docs/S18M_ALL_CODER_HANDOFF.md` — the universal orientation
+- `docs/migration/CODER_MIGRATION_PROTOCOL.md` — the permanent law.
+- `docs/migration/MIGRATION_REGISTRY.md` — the live registry.
+- `docs/migration/S18M_ALL_CODER_HANDOFF.md` — the universal orientation
   (updated with the v0.0.7.1 release identity).
-- `miniandroid/docs/RELEASE_v0.0.7.1.md` — this document.
-- `miniandroid/docs/CODER_RECOVERY_PROTOCOL.md` — the recovery law.
+- `docs/releases/RELEASE_v0.0.7.1.md` — this document.
+- `docs/migration/CODER_RECOVERY_PROTOCOL.md` — the recovery law.
 - Release page: `https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/releases`

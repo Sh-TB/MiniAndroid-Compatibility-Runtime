@@ -9,7 +9,7 @@ import os
 from PIL import Image
 
 ROOT = "/home/z/my-project"
-OUT = os.path.join(ROOT, "miniandroid/docs/evidence/apps_ledger")
+OUT = os.path.join(ROOT, "docs/migration/evidence/apps_ledger")
 os.makedirs(OUT, exist_ok=True)
 
 # (source_path, ledger_name)

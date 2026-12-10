@@ -4,8 +4,8 @@ full SHA-256 hashes for every screenshot and APK (zero-APK law)."""
 import hashlib
 from pathlib import Path
 
-IMG = Path("/home/z/my-project/miniandroid/docs/evidence/apps_ledger")
-LEDGER = Path("/home/z/my-project/miniandroid/docs/evidence/APPS_EXECUTION_LEDGER.md")
+IMG = Path("/home/z/my-project/docs/migration/evidence/apps_ledger")
+LEDGER = Path("/home/z/my-project/docs/migration/evidence/APPS_EXECUTION_LEDGER.md")
 
 
 def sha(p: Path) -> str:

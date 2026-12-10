@@ -1,7 +1,13 @@
-# Coder Knowledge Index
+# Coder Knowledge Index — HISTORICAL (2026-08-26 era record)
+
+> **Status (S19):** HISTORICAL. The canonical knowledge navigation is
+> [`docs/KNOWLEDGE_INDEX.md`](../../KNOWLEDGE_INDEX.md); the current
+> coder/migration rules live in [`docs/migration/`](../../migration/)
+> (v0.0.7.1 migration rule + registry). This index is retained as the era
+> record of the 2026-08 coder missions; do not add new entries here.
 
 **Last Updated:** 2026-08-26
-**Primary Branch HEAD:** `063c772`
+**Primary Branch HEAD (era):** `063c772`
 
 ## Coder Missions
 

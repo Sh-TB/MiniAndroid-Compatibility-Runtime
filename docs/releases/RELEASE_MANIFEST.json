@@ -8,7 +8,7 @@
   "value": "linux-only-preview",
   "law": "S214 no-silent-downgrade: a normal/stable desktop release requires BOTH linux-x64 and windows-x64 PASS. v0.0.7.1 BANTAM ships Linux x86_64 only — it is classified as a Linux-only preview, NOT a completed cross-platform release; the platform gap is prominent here, in the release notes and on the GitHub release page",
   "windows_status": "BLOCKED",
-  "note": "S214 no-silent-downgrade: the Windows x86_64 artifact is BLOCKED (see required_platforms.windows-x64), so v0.0.7.1 BANTAM ships Linux x86_64 only. ARM (any version) is NOT SUPPORTED and NOT VALIDATED in this release — out of scope by explicit release policy (miniandroid/docs/RELEASE_v0.0.7.1.md §H)."
+  "note": "S214 no-silent-downgrade: the Windows x86_64 artifact is BLOCKED (see required_platforms.windows-x64), so v0.0.7.1 BANTAM ships Linux x86_64 only. ARM (any version) is NOT SUPPORTED and NOT VALIDATED in this release — out of scope by explicit release policy (docs/releases/RELEASE_v0.0.7.1.md §H)."
  },
  "required_platforms": {
   "linux-x64": {
@@ -42,7 +42,7 @@
  },
  "verification_at_tag": {
   "focused_gates": "s18_tracker_release2_laws_test 18/18; s16f_resource_trace_reliability_test 15/15 (both compiled and run at the release build)",
-  "matrix_4apk": "zero signature drift on all four pinned apps (details in required_platforms.linux-x64.verification; full evidence comparison in miniandroid/docs/RELEASE_v0.0.7.1.md)",
+  "matrix_4apk": "zero signature drift on all four pinned apps (details in required_platforms.linux-x64.verification; full evidence comparison in docs/releases/RELEASE_v0.0.7.1.md)",
   "binary_architecture": "ELF 64-bit LSB pie executable, x86-64 (file + readelf), CPU-first software rendering, no GPU requirement",
   "build_id": "cc29820193c596989d17071c2a1f35548694c2b4 (build tree == packaged binary)",
   "test_all": "NOT RUN (not disk-feasible in the standard sandbox — recorded, not claimed)",
@@ -72,7 +72,7 @@
   }
  ],
  "changelog": "miniandroid/CHANGELOG.md#v0071---2026-12-10",
- "release_notes": "miniandroid/docs/RELEASE_v0.0.7.1.md",
+ "release_notes": "docs/releases/RELEASE_v0.0.7.1.md",
  "mascot": "BANTAM — the release identity artwork ships as the bantam_mascot_v0.0.7.1 asset on the GitHub release page",
  "known_limitations": [
   "PLATFORM: Windows x86_64 artifact BLOCKED (S214) — v0.0.7.1 is a Linux-only preview, not a completed cross-platform release",

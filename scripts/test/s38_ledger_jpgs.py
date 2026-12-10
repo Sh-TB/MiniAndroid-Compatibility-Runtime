@@ -9,7 +9,7 @@ JOBS = [
     ("hello_smoke.jpg",   "/tmp/s38_runs/wave4/hs_fixed/screenshot.png"),
     ("scroll_min.jpg",    "/tmp/s38_runs/wave4/sm_fixed/screenshot.png"),
 ]
-OUT = "/home/z/my-project/miniandroid/docs/evidence/apps_ledger"
+OUT = "/home/z/my-project/docs/migration/evidence/apps_ledger"
 LIMIT = 100 * 1024
 
 for name, src in JOBS:

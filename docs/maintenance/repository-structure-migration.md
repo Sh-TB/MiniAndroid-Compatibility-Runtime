@@ -6,7 +6,7 @@ Before this migration the repository root carried 43 tracked files — 38 of the
 markdown campaign reports, handoffs and ledgers — next to nine top-level
 directories with overlapping roles (`demo/` vs `docs/demo/`, `evidence/` vs
 `docs/evidence/` vs `docs/campaign014_evidence/`, `source_forensics/`,
-`recovery/`, `golden/`). Runtime knowledge was spread across `miniandroid/docs/`
+`recovery/`, `golden/`). Runtime knowledge was spread across `docs/migration/`
 (313 files), `miniandroid/experiments/`, and two worklogs. The tree was honest
 but unreadable; this migration gives every file exactly one canonical home
 without deleting knowledge and without touching runtime behavior.
@@ -29,7 +29,7 @@ without deleting knowledge and without touching runtime behavior.
 | Tracked files at repository root | 43 | 4 |
 | Root markdown files | 38 | 1 (README.md) |
 | Top-level directories | 10 (+2 container) | 7 (`docs`, `miniandroid`, `scripts`, `tools`, `examples`, `.agent`) |
-| Top-level markdown knowledge dirs | scattered (root + `docs/` flat + `miniandroid/docs` + `miniandroid/experiments`) | one `docs/` tree with 16 role-owned subdirs |
+| Top-level markdown knowledge dirs | scattered (root + `docs/` flat + `docs/migration` + `miniandroid/experiments`) | one `docs/` tree with 16 role-owned subdirs |
 
 ## BEFORE root structure
 
@@ -75,7 +75,7 @@ without deleting knowledge and without touching runtime behavior.
 │   ├── releases/              # release notes + STATUS snapshots
 │   ├── maintenance/           # worklog, NOT_DONE, CLOSURE_QUEUE, recovery/
 │   ├── history/               # archived campaigns, pass3, runtime-project, experiments
-│   ├── runtime/               # runtime project knowledge (was miniandroid/docs/)
+│   ├── runtime/               # runtime project knowledge (was docs/migration/)
 │   ├── agent-index/ · root-searchlight/ · tooling/ · assets/
 ├── miniandroid/               # runtime project (clean root: code + build + registry)
 ├── scripts/                   # orchestration: build/ test/ verify/ release/ forensic/ maintenance/
@@ -114,7 +114,7 @@ without deleting knowledge and without touching runtime behavior.
 | `docs/campaign014_evidence/` | `docs/evidence/campaign014/` | one evidence tree |
 | `source_forensics/` | `docs/research/source-forensics/` | research + forensic evidence, contract preserved |
 | `recovery/` | `docs/maintenance/recovery/` | historical recovery records |
-| `miniandroid/docs/` (313 files) | `docs/runtime/` | runtime knowledge centralized; internal contract preserved wholesale |
+| `docs/migration/` (313 files) | `docs/runtime/` | runtime knowledge centralized; internal contract preserved wholesale |
 | `miniandroid/experiments/` | `docs/history/experiments/` | archived experiment records |
 | `miniandroid/research/` (2 notes) | `docs/architecture/` | architecture notes |
 | `miniandroid/{CODER_HANDOFF_011_1,MASTER_*,OPEN_SOURCE_MASTER,RELEASE_NOTES_011_1,RELEASE_NOTES_UNIFIED_011,START_HERE}.md`, `miniandroid/status*.json` | `docs/history/runtime-project/` | runtime handoffs/state snapshots |

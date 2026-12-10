@@ -89,7 +89,7 @@ def classify(path: str, size: int) -> str:
                      "docs/demos/", "docs/development/", "docs/decisions/",
                      "docs/execution-skill/", "docs/knowledge/",
                      "docs/agent-index/", "docs/architecture/",
-                     "miniandroid/docs/", "miniandroid/database/",
+                     "docs/migration/", "miniandroid/database/",
                      "registry/", "evidence/")):
         return "CANONICAL_EVIDENCE"
     if p.startswith("docs/build/"):
