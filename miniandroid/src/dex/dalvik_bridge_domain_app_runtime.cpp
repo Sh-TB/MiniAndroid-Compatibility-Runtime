@@ -492,12 +492,42 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
         args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF) {
         // AOSP Display.getSize(Point out): out.x = width, out.y = height.
         // Engine-bridge framing: args[1] = the Point out-param.
+        // S20 VIEW-SIZE family: fed from device_config() — the ONE device
+        // law (c9/C9-10 doctrine), never a hardcoded resolution (the old
+        // constants diverged the moment MINIANDROID_DENSITY selected a
+        // different bucket).
         uint32_t pt = args[1].object_id;
         if (pt != 0) {
-            heap_.set_object_field(pt, "x", DalvikValue::make_int(1080));
-            heap_.set_object_field(pt, "y", DalvikValue::make_int(1920));
+            const auto& s20_cfg = resources::device_config();
+            heap_.set_object_field(pt, "x",
+                                   DalvikValue::make_int(s20_cfg.screenWidth));
+            heap_.set_object_field(pt, "y",
+                                   DalvikValue::make_int(s20_cfg.screenHeight));
         }
         result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // ── S20 VIEW-SIZE family (the S19-G refined Minos root, P0): AOSP
+    // Display.getWidth()/getHeight() answer the display's pixel
+    // dimensions. The runtime had NO handler — every invoke fell to the
+    // REC-MISS int default 0, so any app computing geometry from them
+    // built a ZERO-SIZED world (Minos: Display.getWidth ×3 +
+    // Resources.getDimension → GameMetrics maze 0×0 → createCells(0) →
+    // next(0) IAE). Law: the SAME device_config() authority as
+    // getMetrics/getSize (c9/C9-10 doctrine) — a generic device-profile
+    // law, zero app knowledge. AOSP mapping (android.view.Display.java):
+    //   getWidth()  = mWidth  = device_config().screenWidth
+    //   getHeight() = mHeight = device_config().screenHeight
+    if (method == "getWidth" && class_name == "Landroid/view/Display;") {
+        const auto& s20_cfg = resources::device_config();
+        result = DalvikValue::make_int((int32_t)s20_cfg.screenWidth);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getHeight" && class_name == "Landroid/view/Display;") {
+        const auto& s20_cfg = resources::device_config();
+        result = DalvikValue::make_int((int32_t)s20_cfg.screenHeight);
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
@@ -7284,6 +7314,63 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
                   << std::endl;
         status = ApiCallTrace::Status::IMPLEMENTED;
         result = DalvikValue::make_int(dimen_val);
+        return true;
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // S20 VIEW-SIZE family — Resources.getDimension(int) → float. AOSP
+    // Resources.getDimension(id): "Retrieve a dimensional for a particular
+    // resource ID... Unit conversions are based on the current
+    // DisplayMetrics" — answers the RAW px float (no rounding; the caller
+    // rounds via getDimensionPixelSize/Offset). The runtime had NO
+    // handler: every app invoke (Minos GameMetrics: three
+    // getDimension(margin) reads feeding the maze geometry) fell to the
+    // REC-MISS 0-stub → 0-sized world. Same ARSC-first law as the sibling
+    // getDimensionPixelSize arm (S67 A2 layer 3); the fallback keeps the
+    // honest 0 only when truly unresolved (never a fabricated value).
+    // ────────────────────────────────────────────────────────────────────
+    if (method == "getDimension" &&
+        class_name.find("Resources") != std::string::npos &&
+        class_name.find("TypedArray") == std::string::npos) {
+        int32_t gdim_resid = 0;
+        if (args.size() >= 2) gdim_resid = args[1].int_val;
+        else if (args.size() == 1) gdim_resid = args[0].int_val;  // static form
+        float gdim_val = 0.0f;
+        bool gdim_resolved = false;
+        {
+            auto& rt = resources::ResourceRuntime::instance();
+            if (rt.loaded()) {
+                auto v = rt.arsc().resolve_value((uint32_t)gdim_resid);
+                if (v && v->type == resources::DataType::DIMENSION) {
+                    // applyDimension law (unit × value × density) — the
+                    // SAME converter the sibling PixelSize arm uses.
+                    gdim_val = resources::complex_unit_to_dimension_px(
+                        v->dim_unit, (float)v->dim_value,
+                        resources::DensityContext{});
+                    gdim_resolved = true;
+                }
+            }
+        }
+        if (!gdim_resolved) {
+            // Name-map fallback (the sibling arm's layer-3 precedent):
+            // the density-converted device-px seed already carries the
+            // answer for R$dimen-seeded ids.
+            auto it = field_name_by_resid_.find(gdim_resid);
+            if (it != field_name_by_resid_.end()) {
+                auto dit = resource_dimen_values_.find(it->second);
+                if (dit != resource_dimen_values_.end()) {
+                    gdim_val = (float)dit->second;
+                    gdim_resolved = true;
+                }
+            }
+        }
+        std::cerr << "[RES] getDimension resid=0x" << std::hex << gdim_resid
+                  << std::dec << " → " << gdim_val << "px"
+                  << (gdim_resolved ? " (ARSC/type-table)"
+                                    : " (0.0 — not resolved)")
+                  << std::endl;
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_float(gdim_val);
         return true;
     }
 
