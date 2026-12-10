@@ -56,7 +56,7 @@ Both corpus APKs were re-recovered from F-Droid (CPU Stats SHA-256 byte-identica
 
 | CPU Spy Reborn — data face | CPU Stats — main face |
 |---|---|
-| <a href="download/render100_delivery/spy_reverify_2026-12-02/spy_data_face.png"><img src="download/render100_delivery/spy_reverify_2026-12-02/spy_data_face.png" width="300" alt="CPU Spy data face"></a> | <a href="download/render100_delivery/spy_reverify_2026-12-02/cpustats_main_face.png"><img src="download/render100_delivery/spy_reverify_2026-12-02/cpustats_main_face.png" width="300" alt="CPU Stats main face"></a> |
+| <a href="docs/evidence/canonical/com.zoffcc.applications.cpuspy.jpg"><img src="docs/evidence/canonical/com.zoffcc.applications.cpuspy.jpg" width="300" alt="CPU Spy data face"></a> | <a href="docs/evidence/canonical/jp.takke.cpustats.jpg"><img src="docs/evidence/canonical/jp.takke.cpustats.jpg" width="300" alt="CPU Stats main face"></a> |
 
 Issue trail: CPU Stats → #599 · CPU Spy → #720 · TWO-APP campaign → #748.
 

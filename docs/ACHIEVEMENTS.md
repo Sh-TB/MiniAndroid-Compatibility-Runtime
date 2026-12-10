@@ -754,6 +754,34 @@ L0 recognized → L1 manifest → L2 DEX → L3 lifecycle → L4 UI machinery �
 * **Remaining:** graphics completeness beyond L3
 * **Notes:** S83 real-screenshot campaign evidence (games__eu.quelltext.memory_7__L0_LOADED_ONLY.jpg)
 
+### CPU Spy Reborn
+
+* **Package / identity:** `com.zoffcc.applications.cpuspy` · type: app · version: 20004
+* **Source:** F-Droid (re-recovered, 29,570 B)
+* **APK SHA256:** `—` (external-cache pin: docs/pending_comments/render100/cpu_spy_comment.md)
+* **Sessions:** S19 (spy-reverify 2026-12-02 lineage) · status: **VERIFIED** · rendering: L3
+* **Execution evidence:** launched=true · rendered=true · interacted=true · state_changed=true
+* **Canonical screenshot:** [com.zoffcc.applications.cpuspy.jpg](../docs/evidence/canonical/com.zoffcc.applications.cpuspy.jpg) · SHA256 `d99605c7cb0ec8f1…`
+* **Original capture:** 1080x1920 PNG face=frame_001 `a26dfe32df0b5285…` (r9_coldstart, ×15 deterministic — SHA == the campaign pins in ENGINEERING_CURRENT_STATE / ENGINEERING_REGRESSION_CATALOG / TWOAPP_9_HANDOFF)
+* **Root cause:** none · issue trail: #720 #748
+* **Proven exactly:** LOADED/LAUNCHED/RENDERED/INTERACTED
+* **Remaining:** interactive GAP = known, not regression (BACKLOG ENG-092)
+* **Notes:** S19 promotion — the original face never landed on main (WIP-PRESERVATION dropped it); recovered from branch spy-reverify-2026-12-02 @ f0993a62, verified (SHA pin match + non-blank + VLM app identity), promoted as the S84-law 460px JPG.
+
+### CPU Stats
+
+* **Package / identity:** `jp.takke.cpustats` · type: app · version: 2.2.2 (vc26)
+* **Source:** F-Droid (re-recovered, byte-identical to the knowledge-transfer pin)
+* **APK SHA256:** `56e916543f7cb36d…043543`
+* **Sessions:** S19 (spy-reverify 2026-12-02 lineage) · status: **VERIFIED** · rendering: L3
+* **Execution evidence:** launched=true · rendered=true · interacted=false · state_changed=false
+* **Canonical screenshot:** [jp.takke.cpustats.jpg](../docs/evidence/canonical/jp.takke.cpustats.jpg) · SHA256 `2985517c3ffb689b…`
+* **Original capture:** 1080x1920 PNG face=frame_000 `581933d453563e4b…` (r6_warm, 62/62 — SHA == the TWOAPP_9_HANDOFF README pin)
+* **Root cause:** none · issue trail: #599 #748
+* **Proven exactly:** LOADED/LAUNCHED/RENDERED
+* **Remaining:** usage% live sampling (the app's timed sampler; v0.0.7.1 release limitations)
+* **Notes:** S19 promotion — same recovery lineage as CPU Spy Reborn; verified (SHA pin match + non-blank + VLM core-gauge identity), promoted as the S84-law 460px JPG.
+
 ### Fish Rings
 
 * **Package / identity:** `eu.veldsoft.fish.rings` · type: game · version: —

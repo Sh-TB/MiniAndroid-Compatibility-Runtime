@@ -6,7 +6,7 @@
 > Machine source: `docs/evidence/canonical/registry.json`.
 > Validate: `python3 tools/verify_canonical_evidence.py`
 
-148 titles · 12 GIF · 24 JPG · 12 interactive · 12 state-change proven
+150 titles · 12 GIF · 26 JPG · 12 interactive · 13 state-change proven
 
 | Title | Type | Package | Source | APK SHA256 | Screenshot | SHA256 | Level | State Change | Session |
 |---|---|---|---|---|---|---|---|---|---|
@@ -122,6 +122,8 @@
 | dev.lonami.klooni | game | `dev.lonami.klooni` | [source](https://codeberg.org/Lonami/Klooni1010) | 55641cdb5dba7f30… | — | — | L1 | — | S85 |
 | eu.quelltext.counting | game | `eu.quelltext.counting` | [source](https://gitlab.com/niccokunzmann/12345) | 98fe65f21ff8e519… | — | — | L0 | — | S85 |
 | Memory | game | `eu.quelltext.memory` | F-Droid | 4dd3957983e3c3f3… | [eu.quelltext.memory.jpg](docs/evidence/canonical/eu.quelltext.memory.jpg) | 1f36d707ec9f685c… | L0 | — | S83 |
+| CPU Spy Reborn | app | `com.zoffcc.applications.cpuspy` | F-Droid (29,570 B, re-recovered) | — | [com.zoffcc.applications.cpuspy.jpg](docs/evidence/canonical/com.zoffcc.applications.cpuspy.jpg) | d99605c7cb0ec8f1… | L3 | yes (data face) | S19 spy-reverify |
+| CPU Stats | app | `jp.takke.cpustats` | F-Droid (byte-identical to the knowledge-transfer pin) | 56e916543f7cb36d… | [jp.takke.cpustats.jpg](docs/evidence/canonical/jp.takke.cpustats.jpg) | 2985517c3ffb689b… | L3 | — | S19 spy-reverify |
 | Fish Rings | game | `eu.veldsoft.fish.rings` | [source](https://github.com/VelbazhdSoftwareLLC/FishRingsForAndroid) | — | [eu.veldsoft.fish.rings.gif](docs/evidence/canonical/eu.veldsoft.fish.rings.gif) | 28c952a6e1657b02… | L10 | — | S65 |
 | FreeKlondike | game | `eu.veldsoft.free.klondike` | [source](https://github.com/VelbazhdSoftwareLLC/FreeKlondike) | — | [eu.veldsoft.free.klondike.jpg](docs/evidence/canonical/eu.veldsoft.free.klondike.jpg) | 7dd689bf2d692980… | L10 | — | S64 |
 | No Thanks! | game | `eu.veldsoft.no.thanks` | F-Droid | — | — | — | L1 | — | S83 |
