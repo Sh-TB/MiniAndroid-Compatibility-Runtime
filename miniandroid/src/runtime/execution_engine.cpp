@@ -14,6 +14,7 @@
 #include "../diagnostics/gfx_trace.h"  // CONT-83 WS-B: op-level graphics trace
 #include "../diagnostics/file_io_trace.h"
 #include "../diagnostics/resource_trace.h"  // S16 §4.4   // IAPK: file-IO provenance (F-NEW-234 wave)
+#include "../diagnostics/execution_failure_trace.h"  // S17 source-level diagnostics
 #include <cstdlib>                           // CODER7 WAVE-5: MINIANDROID_PKG_STORE
 #include "../storage/data_root.h"           // F-NEW-234: per-package context law
 #include "../diagnostics/trace_overlay.h"   // S135: visual runtime boot/trace logger
@@ -202,6 +203,13 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     diagnostics::FileIoTrace::instance().begin();
     // S16 §4.4: the correlated resource-request lifecycle trace.
     diagnostics::ResourceTrace::instance().begin();
+    // S17 source-level diagnostics: the DEX exception-event trace
+    // (failure-family only). The output path binds IMMEDIATELY (not only at
+    // finalize) so an early loading-stage failure still flushes to the
+    // run's output directory instead of the literal env value.
+    diagnostics::ExecutionFailureTrace::instance().begin();
+    diagnostics::ExecutionFailureTrace::instance().set_output(
+        config.output_directory + "/execution_failure_trace.jsonl");
     // S135: canonical runtime event backbone — ONE backbone, many sinks
     // (JSONL / ring buffer / stage machine / visual overlay / evidence).
     trace_engine_.boot_trace_begin(config.output_directory, path);
@@ -7703,6 +7711,14 @@ bool ExecutionEngine::stage_capture_output( ExecutionResult& result, const Execu
             diagnostics::ResourceTrace::instance().set_output(
                 config.output_directory + "/resource_trace.jsonl");
             diagnostics::ResourceTrace::instance().flush();
+        }
+        // S17 source-level diagnostics: the DEX exception-event JSONL
+        // (every [SYNTH-EXC]/[EXCEPTION]/[EXC-PROPAGATE] face, structured
+        // for the external-tool correlation — tools/extdiag).
+        if (diagnostics::ExecutionFailureTrace::instance().enabled()) {
+            diagnostics::ExecutionFailureTrace::instance().set_output(
+                config.output_directory + "/execution_failure_trace.jsonl");
+            diagnostics::ExecutionFailureTrace::instance().flush();
         }
     } catch (const std::exception& e) {
         trace_engine_.record_error("PNG_WRITE_ERROR", e.what(),

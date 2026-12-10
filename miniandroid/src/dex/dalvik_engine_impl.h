@@ -1670,6 +1670,19 @@ public:
                         const std::string& message,
                         const char* origin_tag);
 
+    // S17 source-level diagnostics: structured JSONL capture of one DEX
+    // exception event (SYNTH_DEFERRED / SYNTH_DIRECT / ATHROW /
+    // PROPAGATE) — failing frame identity, DEX PC, exception type +
+    // message, handler outcome, dex_path, bounded call-stack snapshot.
+    // No-op unless MINIANDROID_EXEC_TRACE is set (the failure-first law:
+    // failure events only, zero cost on the success path).
+    void note_exec_failure_event(const char* kind,
+                                 const std::string& exc_class_desc,
+                                 const std::string& message,
+                                 const std::string& origin_tag,
+                                 bool handler_found,
+                                 const std::string& handler_desc);
+
     // ────────────────────────────────────────────────────────────────────
     // F-141 (S72-W3): ART NULL-RECEIVER INVOKE LAW — receiver null test.
     // Null = NULL_REF type, or OBJECT_REF with object_id 0 (the engine-wide

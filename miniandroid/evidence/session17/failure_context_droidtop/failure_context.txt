@@ -1,0 +1,49 @@
+MINIANDROID SOURCE-LEVEL FAILURE CONTEXT (S17)
+============================================================
+APK        : /home/z/my-project/MiniAndroid-Compatibility-Runtime/corpus/droidtop-v1.12.apk
+APK SHA-256: b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1
+Failure    : ATHROW Ljava/lang/NullPointerException;
+Message    : 
+Call chain : b@pc125 <- onCreate@pc0
+------------------------------------------------------------
+FAILING CLASS  : Lj/d;
+FAILING METHOD : b
+DEX PC         : 11 (0xb)
+DEFINING DEX   : classes.dex [EXACT]
+------------------------------------------------------------
+SMALI AT THE FAILURE PC (baksmali --code-offsets, exact PC match: True):
+    @0x0000          if-eqz p0, :cond_3
+    @0x0002          return-void
+    @0x0003          new-instance p0, Ljava/lang/NullPointerException;
+    @0x0005          invoke-direct {p0}, Ljava/lang/NullPointerException;-><init>()V
+    @0x0008          invoke-static {p0}, Lj/d;->f(Ljava/lang/RuntimeException;)V <-- last success
+    @0x000b          throw p0 <-- FAILURE PC
+
+SOURCE LINE : UNAVAILABLE — the method carries no .line directives (debug info stripped or never emitted)
+SOURCE FILE : SourceFile  [EXACT]
+------------------------------------------------------------
+DECOMPILED METHOD (JADX — RECONSTRUCTED, NOT original source):
+                    }
+    
+                    public static void b(Object obj) {
+                        if (obj != null) {
+                            return;
+                        }
+                        NullPointerException nullPointerException = new NullPointerException();
+                        f(nullPointerException);
+                        throw nullPointerException;
+                    }
+    
+                    public static void c(Object obj, String str) {
+------------------------------------------------------------
+MISSING EXTERNAL TOOLS (actionable):
+  - Apktool [MISSING]: Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).
+    Install: Download the official jar + wrapper script from apktool.org; requires Java 8+.
+    Official: https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)
+    Auto-install supported: False
+  - R8 Retrace [MISSING]: Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.
+    Install: Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.
+    Official: https://r8.googlesource.com/r8/ (retrace jar in the release zip)
+    Auto-install supported: False
+
+Tool evidence recorded in failure_context.json.

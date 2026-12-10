@@ -1,0 +1,56 @@
+MINIANDROID SOURCE-LEVEL FAILURE CONTEXT (S17)
+============================================================
+APK        : /home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk
+APK SHA-256: 95fa902b33221488b3a76950bbe402cd4fe503727dcd54a5d3fa38b988c3bfb3
+Failure    : SYNTH_DEFERRED Ljava/lang/NullPointerException;
+Message    : Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference
+Call chain : apply@pc6 <- build@pc5 <- build@pc411 <- onCreate@pc14
+------------------------------------------------------------
+FAILING CLASS  : Landroidx/core/app/NotificationCompat$BigTextStyle;
+FAILING METHOD : apply
+DEX PC         : 23 (0x17)
+DEFINING DEX   : classes.dex [EXACT]
+------------------------------------------------------------
+SMALI AT THE FAILURE PC (baksmali --code-offsets, exact PC match: True):
+    @0x000b line 2123 move-result-object p1
+    @0x000c line 2123 invoke-direct {v0, p1}, Landroid/app/Notification$BigTextStyle;-><init>(Landroid/app/Notification$Builder;)V
+    @0x000f line 2123 iget-object p1, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mBigContentTitle:Ljava/lang/CharSequence;
+    @0x0011 line 2124 invoke-virtual {v0, p1}, Landroid/app/Notification$BigTextStyle;->setBigContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
+    @0x0014 line 2124 move-result-object p1
+    @0x0015 line 2124 iget-object v0, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mBigText:Ljava/lang/CharSequence; <-- last success
+    @0x0017 line 2125 invoke-virtual {p1, v0}, Landroid/app/Notification$BigTextStyle;->bigText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle; <-- FAILURE PC
+    @0x001a line 2125 move-result-object p1
+    @0x001b line 2126 iget-boolean v0, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mSummaryTextSet:Z
+    @0x001d line 2126 if-eqz v0, :cond_24
+    @0x001f line 2127 iget-object v0, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mSummaryText:Ljava/lang/CharSequence;
+    @0x0021 line 2127 invoke-virtual {p1, v0}, Landroid/app/Notification$BigTextStyle;->setSummaryText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
+    @0x0024 line 2127 return-void
+
+SOURCE LINE : 2125  [EXACT] — DEX debug_info_item .line (decoded by baksmali) covering the failing instruction
+SOURCE FILE : NotificationCompat.java  [EXACT]
+------------------------------------------------------------
+DECOMPILED METHOD (JADX — RECONSTRUCTED, NOT original source):
+    
+                        @Override // androidx.core.app.NotificationCompat.Style
+    /* 2120 */          public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
+    /* 2121 */              if (Build.VERSION.SDK_INT >= 16) {
+    /* 2125 */                  Notification.BigTextStyle bigTextStyleBigText = new Notification.BigTextStyle(notificationBuilderWithBuilderAccessor.getBuilder()).setBigContentTitle(this.mBigContentTitle).bigText(this.mBigText);
+    /* 2126 */                  if (this.mSummaryTextSet) {
+    /* 2127 */                      bigTextStyleBigText.setSummaryText(this.mSummaryText);
+                                }
+                            }
+                        }
+                    }
+    
+------------------------------------------------------------
+MISSING EXTERNAL TOOLS (actionable):
+  - Apktool [MISSING]: Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).
+    Install: Download the official jar + wrapper script from apktool.org; requires Java 8+.
+    Official: https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)
+    Auto-install supported: False
+  - R8 Retrace [MISSING]: Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.
+    Install: Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.
+    Official: https://r8.googlesource.com/r8/ (retrace jar in the release zip)
+    Auto-install supported: False
+
+Tool evidence recorded in failure_context.json.

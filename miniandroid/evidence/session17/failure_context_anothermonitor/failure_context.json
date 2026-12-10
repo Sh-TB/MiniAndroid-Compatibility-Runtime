@@ -1,0 +1,281 @@
+{
+ "apk": {
+  "path": "/home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk",
+  "sha256": "95fa902b33221488b3a76950bbe402cd4fe503727dcd54a5d3fa38b988c3bfb3"
+ },
+ "failure_event": {
+  "seq": 2,
+  "kind": "SYNTH_DEFERRED",
+  "exception_class": "Ljava/lang/NullPointerException;",
+  "message": "Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference",
+  "origin_tag": "f141-null-recv",
+  "class": "Landroidx/core/app/NotificationCompat$BigTextStyle;",
+  "method": "apply",
+  "method_descriptor": "(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V",
+  "pc": 23,
+  "handler_found": false,
+  "handler_desc": "uncaught (deferred frame unwind + propagate)",
+  "dex_path": "classes.dex",
+  "call_stack": [
+   {
+    "class": "Landroidx/core/app/NotificationCompat$BigTextStyle;",
+    "method": "apply",
+    "descriptor": "(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V",
+    "source_file": "",
+    "caller_pc": 6
+   },
+   {
+    "class": "Landroidx/core/app/NotificationCompatBuilder;",
+    "method": "build",
+    "descriptor": "()Landroid/app/Notification;",
+    "source_file": "",
+    "caller_pc": 5
+   },
+   {
+    "class": "Landroidx/core/app/NotificationCompat$Builder;",
+    "method": "build",
+    "descriptor": "()Landroid/app/Notification;",
+    "source_file": "",
+    "caller_pc": 411
+   },
+   {
+    "class": "Lorg/anothermonitor/ServiceReader;",
+    "method": "onCreate",
+    "descriptor": "()V",
+    "source_file": "",
+    "caller_pc": 14
+   },
+   {
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "onCreate",
+    "descriptor": "(Landroid/os/Bundle;)V",
+    "source_file": "",
+    "caller_pc": 0
+   }
+  ]
+ },
+ "runtime_claims": {
+  "class_descriptor": "Landroidx/core/app/NotificationCompat$BigTextStyle;",
+  "method": "apply",
+  "dex_pc": 23,
+  "stage": "SYNTH_DEFERRED"
+ },
+ "external_tools": {
+  "inventory": {
+   "jadx": {
+    "state": "INSTALLED",
+    "version": "1.5.6",
+    "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+    "detail": "probe rc=0"
+   },
+   "baksmali": {
+    "state": "INSTALLED",
+    "version": "3.0.10 (jar set, --help rc=1)",
+    "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+    "detail": "validated per-invocation (jar classpath)"
+   },
+   "androguard": {
+    "state": "INSTALLED",
+    "version": "4.1.4",
+    "path": "/home/z/.venv/bin/androguard",
+    "detail": "probe rc=0"
+   },
+   "apktool": {
+    "state": "MISSING",
+    "version": null,
+    "path": null,
+    "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+   },
+   "retrace": {
+    "state": "MISSING",
+    "version": null,
+    "path": null,
+    "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+   },
+   "addr2line": {
+    "state": "INSTALLED",
+    "version": "2",
+    "path": "/usr/bin/addr2line",
+    "detail": "probe rc=0"
+   }
+  },
+  "baksmali": {
+   "command": [
+    "java",
+    "-cp",
+    "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+    "com.android.tools.smali.baksmali.Main",
+    "disassemble",
+    "/tmp/s17_exp/fc_am/_extracted/classes.dex",
+    "-o",
+    "/tmp/s17_exp/fc_am/smali",
+    "--code-offsets"
+   ],
+   "rc": 0,
+   "status": "OK",
+   "version": "3.0.10 (jar set, --help rc=1)",
+   "wall_s": 1.852
+  },
+  "jadx": {
+   "command": [
+    "/home/z/exttools/jadx-1.5.6/bin/jadx",
+    "--add-debug-lines",
+    "--no-res",
+    "--single-class",
+    "androidx.core.app.NotificationCompat$BigTextStyle",
+    "-d",
+    "/tmp/s17_exp/fc_am/jadx",
+    "/home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk"
+   ],
+   "rc": 0,
+   "status": "OK",
+   "version": "1.5.6",
+   "wall_s": 3.025
+  }
+ },
+ "unavailable_capabilities": [],
+ "missing_tools": [
+  {
+   "tool": "apktool",
+   "official_name": "Apktool",
+   "status": "MISSING",
+   "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+   "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+   "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+   "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+   "automatic_installation_supported": false
+  },
+  {
+   "tool": "retrace",
+   "official_name": "R8 Retrace",
+   "status": "MISSING",
+   "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+   "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+   "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+   "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+   "automatic_installation_supported": false
+  }
+ ],
+ "dex": {
+  "defining_dex": "classes.dex",
+  "accuracy": "EXACT",
+  "detail": "defining entry located by androguard class scan"
+ },
+ "smali": {
+  "method_header": ".method public apply(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V",
+  "registers": 4,
+  "source_file": "NotificationCompat.java",
+  "instruction_count": 18,
+  "failure_pc_hex": "0x17",
+  "anchor_is_exact_pc": true,
+  "anchor_instruction": {
+   "pc": 23,
+   "line": 2125,
+   "text": "invoke-virtual {p1, v0}, Landroid/app/Notification$BigTextStyle;->bigText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;"
+  },
+  "last_success_instruction": {
+   "pc": 21,
+   "line": 2124,
+   "text": "iget-object v0, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mBigText:Ljava/lang/CharSequence;"
+  },
+  "window": [
+   {
+    "pc": 11,
+    "line": 2123,
+    "text": "move-result-object p1"
+   },
+   {
+    "pc": 12,
+    "line": 2123,
+    "text": "invoke-direct {v0, p1}, Landroid/app/Notification$BigTextStyle;-><init>(Landroid/app/Notification$Builder;)V"
+   },
+   {
+    "pc": 15,
+    "line": 2123,
+    "text": "iget-object p1, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mBigContentTitle:Ljava/lang/CharSequence;"
+   },
+   {
+    "pc": 17,
+    "line": 2124,
+    "text": "invoke-virtual {v0, p1}, Landroid/app/Notification$BigTextStyle;->setBigContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;"
+   },
+   {
+    "pc": 20,
+    "line": 2124,
+    "text": "move-result-object p1"
+   },
+   {
+    "pc": 21,
+    "line": 2124,
+    "text": "iget-object v0, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mBigText:Ljava/lang/CharSequence;"
+   },
+   {
+    "pc": 23,
+    "line": 2125,
+    "text": "invoke-virtual {p1, v0}, Landroid/app/Notification$BigTextStyle;->bigText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;"
+   },
+   {
+    "pc": 26,
+    "line": 2125,
+    "text": "move-result-object p1"
+   },
+   {
+    "pc": 27,
+    "line": 2126,
+    "text": "iget-boolean v0, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mSummaryTextSet:Z"
+   },
+   {
+    "pc": 29,
+    "line": 2126,
+    "text": "if-eqz v0, :cond_24"
+   },
+   {
+    "pc": 31,
+    "line": 2127,
+    "text": "iget-object v0, p0, Landroidx/core/app/NotificationCompat$BigTextStyle;->mSummaryText:Ljava/lang/CharSequence;"
+   },
+   {
+    "pc": 33,
+    "line": 2127,
+    "text": "invoke-virtual {p1, v0}, Landroid/app/Notification$BigTextStyle;->setSummaryText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;"
+   },
+   {
+    "pc": 36,
+    "line": 2127,
+    "text": "return-void"
+   }
+  ],
+  "line_claim": {
+   "line": 2125,
+   "accuracy": "EXACT",
+   "mechanism": "DEX debug_info_item .line (decoded by baksmali) covering the failing instruction"
+  },
+  "source_claim": {
+   "source_file": "NotificationCompat.java",
+   "accuracy": "EXACT",
+   "mechanism": "baksmali .source directive (DEX debug info)"
+  },
+  "tool": "baksmali (Google smali fork) --code-offsets"
+ },
+ "decompiled": {
+  "tool": "JADX",
+  "output_file": "/tmp/s17_exp/fc_am/jadx/sources/androidx/core/app/NotificationCompat.java",
+  "accuracy": "RECONSTRUCTED",
+  "correlated_source_line": 2125,
+  "method_excerpt": [
+   "",
+   "                    @Override // androidx.core.app.NotificationCompat.Style",
+   "/* 2120 */          public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {",
+   "/* 2121 */              if (Build.VERSION.SDK_INT >= 16) {",
+   "/* 2125 */                  Notification.BigTextStyle bigTextStyleBigText = new Notification.BigTextStyle(notificationBuilderWithBuilderAccessor.getBuilder()).setBigContentTitle(this.mBigContentTitle).bigText(this.mBigText);",
+   "/* 2126 */                  if (this.mSummaryTextSet) {",
+   "/* 2127 */                      bigTextStyleBigText.setSummaryText(this.mSummaryText);",
+   "                            }",
+   "                        }",
+   "                    }",
+   "                }",
+   ""
+  ],
+  "note": "Decompiled code position is NOT the original source line; original lines (when debug info exists) appear in the smali .line claim above and as /* NNN */ comments in the excerpt (jadx --add-debug-lines)."
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "session": "S17 (source-level diagnostics, Release 1)",
+ "law": "Every INSTALLED claim below is validated by RUNNING the tool (probe rc=0), never by path presence. Artifacts pinned by SHA-256 at install time from official distribution points.",
+ "environment": {
+  "java": "OpenJDK 21.0.13.1",
+  "python": "3.12",
+  "host": "Debian, 2 vCPU"
+ },
+ "tools": {
+  "jadx": {
+   "tool": "jadx",
+   "state": "INSTALLED",
+   "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+   "version": "1.5.6",
+   "probe_rc": 0,
+   "probe_output_tail": "1.5.6",
+   "why": "Decompiled, human-readable Java context for the failing method (with --add-debug-lines: the original source line numbers as comments where DEX debug info exists).",
+   "official": "https://github.com/skylot/jadx/releases (jadx-<ver>.zip; needs Java 11+)",
+   "install": {
+    "method": "manual",
+    "recipe": "Download the official release zip, unpack, use bin/jadx. Recorded pin for this environment: jadx-1.5.6.zip (verified --version == 1.5.6)."
+   },
+   "detail": "probe rc=0"
+  },
+  "baksmali": {
+   "tool": "baksmali",
+   "state": "INSTALLED",
+   "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+   "version": "3.0.10 (jar set, --help rc=1)",
+   "probe_rc": 0,
+   "detail": "validated per-invocation (jar classpath)",
+   "why": "The authoritative PC-anchored instruction listing: the smali around the failing DEX PC plus the DEX debug-info line directives decoded by the tool that owns that format.",
+   "official": "https://github.com/google/smali (releases; artifacts on Google Maven: com.android.tools.smali:smali-baksmali)",
+   "install": {
+    "method": "manual",
+    "recipe": "Fetch the official Google Maven jars (smali-baksmali, smali-dexlib2, smali-util, guava, jcommander) \u2014 see tools/extdiag/INSTALL_TOOLS.md."
+   }
+  },
+  "androguard": {
+   "tool": "androguard",
+   "state": "INSTALLED",
+   "path": "/home/z/.venv/bin/androguard",
+   "version": "4.1.4",
+   "probe_rc": 0,
+   "probe_output_tail": "4.1.4",
+   "why": "Cross-validation of the DEX method inventory (code item offsets, descriptors) without a JVM; also the APK identity surface (package/version) for the unified report.",
+   "official": "https://github.com/androguard/androguard (pip install androguard)",
+   "install": {
+    "method": "pip",
+    "recipe": "pip install androguard"
+   },
+   "detail": "probe rc=0"
+  },
+  "apktool": {
+   "tool": "apktool",
+   "state": "MISSING",
+   "path": null,
+   "version": null,
+   "why": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+   "official": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+   "install": {
+    "method": "manual",
+    "recipe": "Download the official jar + wrapper script from apktool.org; requires Java 8+."
+   },
+   "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+  },
+  "retrace": {
+   "tool": "retrace",
+   "state": "MISSING",
+   "path": null,
+   "version": null,
+   "why": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+   "official": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+   "install": {
+    "method": "manual",
+    "recipe": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace."
+   },
+   "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+  },
+  "addr2line": {
+   "tool": "addr2line",
+   "state": "INSTALLED",
+   "path": "/usr/bin/addr2line",
+   "version": "2",
+   "probe_rc": 0,
+   "probe_output_tail": "GNU addr2line (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.",
+   "why": "Symbolizing native library frames (APK .so files) and host-side crash addresses; distinguishes host missing-DLL from APK missing-.so diagnostics.",
+   "official": "https://www.gnu.org/software/binutils/ (system package)",
+   "install": {
+    "method": "manual",
+    "recipe": "Install the binutils system package."
+   },
+   "detail": "probe rc=0"
+  }
+ },
+ "artifact_pins": {
+  "sha256": {
+   "jadx-1.5.6.zip": "545ea2be9c242511bc145755cf4bda2485ade42966e096f8b4d3da2a230e8974",
+   "smali-baksmali-3.0.10.jar": "7d6578dfe5c44f1984b64268e91834432b0942d49e08186a501039dd92b58213",
+   "smali-dexlib2-3.0.10.jar": "688dee6a46962a4dd1774b64be926534b0b6504bfd5d5c9f89c0f5af284f50c1",
+   "smali-util-3.0.10.jar": "cc2ef8349765644e4b15371f2c9f77d69b5412a094a38fe5fd992a124b7322fe",
+   "guava-31.1-android.jar": "32ac2ed709d96d278b5d2e3e5cea178fa4939939c525fb647532f013308db309",
+   "jcommander-1.82.jar": "deeac157c8de6822878d85d0c7bc8467a19cc8484d37788f7804f039dde280b1"
+  },
+  "notes": {
+   "guava": "guava MD5 cross-checked against Maven Central published checksum (22585f87f08f0d5b2e737eb71c8a5d9f)",
+   "baksmali_set": "Google Maven com.android.tools.smali:smali-baksmali 3.0.10 + its declared runtime deps (dexlib2, smali-util, guava 31.1-android per its POM, jcommander for the CLI)",
+   "jadx": "github.com/skylot/jadx release v1.5.6 official zip (no publisher checksum published for this asset; our SHA-256 recorded as the environment pin)"
+  }
+ },
+ "missing_tools_demo": [
+  {
+   "tool": "apktool",
+   "official_name": "Apktool",
+   "status": "MISSING",
+   "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+   "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+   "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+   "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+   "automatic_installation_supported": false
+  },
+  {
+   "tool": "retrace",
+   "official_name": "R8 Retrace",
+   "status": "MISSING",
+   "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+   "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+   "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+   "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+   "automatic_installation_supported": false
+  }
+ ]
+}

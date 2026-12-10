@@ -1359,6 +1359,7 @@ int main(int argc, char* argv[]) {
             setenv("MINIANDROID_GFX_PROVENANCE", "1", 0);
             setenv("MINIANDROID_FILE_IO", "1", 0);  // the switch file_io_trace.h actually reads
             setenv("MINIANDROID_RESOURCE_TRACE", "1", 0);  // S16 §4.4: the resource lifecycle trace
+            setenv("MINIANDROID_EXEC_TRACE", "1", 0);  // S17: the DEX exception-event trace
             if (lvl == "verbose") {
                 setenv("MINIANDROID_GFX_TRACE_VERBOSE", "1", 0);
                 std::cout << "[*] TRACE-LIVE verbose (typed per-call args on)\n";

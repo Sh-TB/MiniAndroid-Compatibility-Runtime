@@ -13,6 +13,7 @@
 #include "dalvik_engine_impl.h"
 #include "dex_parser.h"
 #include "mutf8.h"
+#include "../diagnostics/execution_failure_trace.h"  // S17 source-level diagnostics
 #include <dlfcn.h>  // #371 PHASE B2: real dlopen/dlerror boundary diagnostics
 #include <openssl/evp.h>  // #371 PHASE B2: sha16 file identity for loadLibrary law
 #include <atomic>  // CONT-86 F-NEW-390 bounded diag counters
@@ -8268,6 +8269,13 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                           << " invoke_pc=" << pc_
                           << " handler=0x" << to_hex(prop_handler)
                           << " type=" << prop_catch_type << std::endl;
+                // S17 source-level diagnostics: the disposition chain —
+                // where the in-flight exception was finally CAUGHT.
+                note_exec_failure_event(
+                        "PROPAGATE", unwind_desc, unwind_exc.string_val,
+                        "caught-at-caller", true,
+                        "handler @0x" + to_hex(prop_handler) +
+                            " type=" + prop_catch_type);
                 pending_exception_ = unwind_exc;
                 pc_ = prop_handler;
                 // Defer the jump until after the invoke handler's own
@@ -8378,6 +8386,18 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                                          : " → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)")
                                   : " → unwind continues (Dalvik law)")
                           << std::endl;
+                // S17 source-level diagnostics: the disposition chain — the
+                // FIRST CONFIRMED FAILURE boundary for this exception (the
+                // app boundary where ART would kill the process).
+                note_exec_failure_event(
+                        "PROPAGATE", unwind_desc, unwind_exc.string_val,
+                        top_of_stack ? "app-boundary-uncaught"
+                                     : "uncaught-at-caller",
+                        false,
+                        top_of_stack
+                            ? std::string("APP BOUNDARY unwind (ART "
+                                          "process-death law)")
+                            : std::string("unwind continues (Dalvik law)"));
                 if (!top_of_stack) {
                     // Keep the exception in flight: the next outer invoke
                     // site repeats the handler search (real call-stack

@@ -26,6 +26,7 @@
 // S12 de-fan (reconstructed): gfx_trace.h include removed — direct-but-unused (zero GfxTrace refs).
 // The genuine emitters keep their direct includes.
 #include "../diagnostics/mem_probe.h"
+#include "../diagnostics/execution_failure_trace.h"  // S17 source-level diagnostics
 #include "../diagnostics/click_audit.h"  // UNIFIED_002 EXP-100: env-gated click audit (DIAGNOSTIC)
 #include "../diagnostics/crash_forensics.h"  // S100 §3: last-op ring (issue #345)
 #include "../diagnostics/gfx_provenance.h"  // S82-GFX §6: evidence-bit pixel chain
@@ -4291,6 +4292,26 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     std::cerr << " handler_addr=" << handler_addr
                               << " catch_type=" << catch_type;
                 }
+                // S17 source-level diagnostics: the structured JSONL mirror
+                // of the [EXCEPTION] athrow face (app-thrown exceptions).
+                {
+                    std::string ev_msg;
+                    if (exc.object_id != 0) {
+                        auto mv = heap_.get_object_field(exc.object_id,
+                                                         "message");
+                        if (mv.has_value() &&
+                            mv->type == DalvikType::STRING_REF)
+                            ev_msg = mv->string_val;
+                    }
+                    note_exec_failure_event(
+                            "ATHROW", exc_class, ev_msg,
+                            "athrow", handler_found,
+                            handler_found
+                                ? "handler @" +
+                                      std::to_string(handler_addr) +
+                                      " type=" + catch_type
+                                : "uncaught (frame unwind + propagate)");
+                }
                 // M9: exception MESSAGE in the trace line — root-hunt
                 // diagnostic (the Kotlin `error(...)`/`check(...)` messages
                 // ARE the app's own failure law; without them every hunt
@@ -6111,6 +6132,38 @@ bool DalvikExecutionEngine::find_catch_handler_for_pc(
     return false;
 }
 
+// S17 source-level diagnostics: structured capture of one DEX exception
+// event (the JSONL mirror of the console [SYNTH-EXC]/[EXCEPTION]/
+// [EXC-PROPAGATE] faces). Records what the runtime ALREADY knows at the
+// throw site — failing frame identity, DEX PC, exception type + message,
+// handler outcome, DEX file identity, bounded call-stack snapshot — and
+// nothing else: line mapping / decompiled context belong to the external
+// tool orchestrator (tools/extdiag), never the runtime. Zero cost when
+// MINIANDROID_EXEC_TRACE is unset. (Live-TU copy; the monolith mirror
+// in dalvik_engine.cpp carries the same helper — repo sync law.)
+void DalvikExecutionEngine::note_exec_failure_event(
+        const char* kind, const std::string& exc_class_desc,
+        const std::string& message, const std::string& origin_tag,
+        bool handler_found, const std::string& handler_desc) {
+    auto& t = diagnostics::ExecutionFailureTrace::instance();
+    if (!t.enabled()) return;
+    std::vector<diagnostics::ExecutionFailureTrace::FrameSnapshot> stack;
+    for (const auto& f : call_stack_.peek_frames_top_first(12)) {
+        diagnostics::ExecutionFailureTrace::FrameSnapshot fs;
+        fs.cls = f.class_name;
+        fs.method = f.method_name;
+        fs.proto = f.method_descriptor;
+        fs.source_file = f.source_file;
+        fs.caller_pc = f.caller_pc;
+        stack.push_back(std::move(fs));
+    }
+    t.event(kind, exc_class_desc, message, origin_tag,
+            current_class_, current_method_,
+            stack.empty() ? std::string() : stack.front().proto,
+            pc_, handler_found, handler_desc,
+            dex_report_ ? dex_report_->dex_path : std::string(), stack);
+}
+
 // Raise a synthetic runtime exception following real Dalvik semantics as
 // far as the engine supports them. See header for the full contract.
 // MASTER RECONCILIATION (2026-09-03): deferred exception raise.
@@ -6156,6 +6209,14 @@ bool DalvikExecutionEngine::throw_deferred(
     CrashForensics::note("EXC", "%s %s.%s pc=%u %s", exc_class_desc.c_str(),
                          current_class_.c_str(), current_method_.c_str(), pc_,
                          message.c_str());
+    // S17 source-level diagnostics: the structured JSONL mirror of the
+    // [SYNTH-EXC] face above (deferred flavor).
+    note_exec_failure_event(
+            "SYNTH_DEFERRED", exc_class_desc, message,
+            origin_tag ? origin_tag : "runtime", found,
+            found ? "deferred handler @0x" + to_hex(handler_addr) +
+                        " type=" + catch_type
+                  : "uncaught (deferred frame unwind + propagate)");
 
     pending_exception_ = exc;
     deferred_exception_ = exc;
@@ -6199,6 +6260,14 @@ bool DalvikExecutionEngine::raise_synthetic_exception(
                                  + " type=" + catch_type
                                  : "uncaught (frame unwind + propagate)")
               << std::endl;
+    // S17 source-level diagnostics: the structured JSONL mirror of the
+    // [SYNTH-EXC] face above (direct flavor).
+    note_exec_failure_event(
+            "SYNTH_DIRECT", exc_class_desc, message,
+            origin_tag ? origin_tag : "runtime", found,
+            found ? "catch handler @0x" + to_hex(handler_addr) +
+                        " type=" + catch_type
+                  : "uncaught (frame unwind + propagate)");
 
     if (found) {
         pending_exception_ = exc;
