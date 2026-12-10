@@ -74,20 +74,20 @@
   },
   "docs": {
    "measured_at_adopted": 50168513,
-   "budget_bytes": 55746305,
-   "headroom_bytes": 5067846,
+   "budget_bytes": 55815073,
+   "headroom_bytes": 5074098,
    "review_trigger": "any tracked addition pushing the area over budget",
    "measured_at_s_slim": 48255518,
-   "measured_at_s19": 50678459,
+   "measured_at_s19": 50740975,
    "s19_amendment": "S19: +migration +diagnostics +pending_comments +apps_ledger relocations; budget re-set at the post-relocation census +10%"
   },
   "evidence": {
    "measured_at_adopted": 128069492,
-   "budget_bytes": 249878368,
-   "headroom_bytes": 22716216,
+   "budget_bytes": 249884666,
+   "headroom_bytes": 22716788,
    "review_trigger": "any tracked addition pushing the area over budget (S-SLIM re-adoption; growth beyond this fails the validator)",
    "measured_at_s_slim": 106444690,
-   "measured_at_s19": 227162152,
+   "measured_at_s19": 227167878,
    "s19_amendment": "S19: +runtime_waves (68.7MB relocated from miniandroid/) +render100 +campaign_20261204 −download duplicates; budget re-set at the post-relocation census +10% headroom"
   },
   "examples": {
@@ -127,11 +127,11 @@
   },
   "miniandroid": {
    "measured_at_adopted": 29470637,
-   "budget_bytes": 40349614,
-   "headroom_bytes": 3668147,
+   "budget_bytes": 40356100,
+   "headroom_bytes": 3668737,
    "review_trigger": "any tracked addition pushing the area over budget (S-SLIM re-adoption; growth beyond this fails the validator)",
    "measured_at_s_slim": 69883368,
-   "measured_at_s19": 36681467,
+   "measured_at_s19": 36687363,
    "s19_amendment": "S19: −build_dev (32.9MB, externalized) −evidence (68.7MB, relocated) −40 raw logs; budget restored to the S-SLIM level — no growth claim"
   },
   "plugins": {
@@ -178,11 +178,11 @@
   },
   "scripts": {
    "measured_at_adopted": 10758538,
-   "budget_bytes": 14375561,
-   "headroom_bytes": 1306870,
+   "budget_bytes": 14391100,
+   "headroom_bytes": 1308282,
    "review_trigger": "any tracked addition pushing the area over budget (S-SLIM re-adoption; growth beyond this fails the validator)",
    "measured_at_s_slim": 11998806,
-   "measured_at_s19": 13068691,
+   "measured_at_s19": 13082818,
    "s19_amendment": "S19: −publication_queue −patches −preserved-untracked −loose handoff mds (all relocated to their owning areas); under budget"
   },
   "tests": {
@@ -194,11 +194,11 @@
   },
   "tools": {
    "measured_at_adopted": 447436,
-   "budget_bytes": 592441,
-   "headroom_bytes": 53859,
+   "budget_bytes": 600267,
+   "headroom_bytes": 54570,
    "review_trigger": "any tracked addition pushing the area over budget",
    "measured_at_s_slim": 503560,
-   "measured_at_s19": 538582,
+   "measured_at_s19": 545697,
    "s19_amendment": "S19: −mdebs (57MB externalized with the pinned fetch recipe; see docs/build/MINGW_DEBS_LEDGER.md)"
   },
   "upstream": {

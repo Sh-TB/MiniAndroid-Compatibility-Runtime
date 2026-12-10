@@ -126,15 +126,20 @@ def amend_path_ownership(files):
             "docs/audit/PATH_AUDIT_20261210.md"),
     }
     d.setdefault("frozen_snapshot_amendments", [])
-    d["frozen_snapshot_amendments"].append({
+    s19_amend = {
         "area": "evidence",
         "date": AMEND_DATE,
         "wave": "S19 (#770 governance repair)",
         "reason": ("registered the 63a08cee recovery re-tracking (+356 files) that "
                    "caused the undocumented frozen-snapshot drift (6351 vs 5995), "
-                   "plus the render100/campaign_20261204/runtime_waves relocations"),
+                   "plus the render100/campaign_20261204/runtime_waves relocations "
+                   "and the S19 wave evidence (the S19_RUNTIME_AND_PERF report)"),
         "ledger": "docs/audit/PATH_AUDIT_20261210.md + evidence/s203/ROOT_RESIDUE_LEDGER.md",
-    })
+    }
+    d["frozen_snapshot_amendments"] = [
+        a for a in d["frozen_snapshot_amendments"]
+        if not (a.get("wave") == "S19 (#770 governance repair)"
+                and a.get("area") == "evidence")] + [s19_amend]
 
     # 1e. current wave registration: the render100 campaign dir
     d["wave_evidence_registered"] = {

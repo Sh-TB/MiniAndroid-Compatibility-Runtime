@@ -867,8 +867,8 @@
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "evidence": {
-   "tracked_file_count": 8342,
-   "snapshot_sha256": "c18de206eeb82c770db9af7df1832a77490bab0b1162b30083cc8af92075268b",
+   "tracked_file_count": 8343,
+   "snapshot_sha256": "05ce2e02ca1bd9dc5aeab8c01e77ffa5ae4ff86a012d08dbf656a0218ea1633e",
    "refreshed": "2026-12-10",
    "refresh_reason": "S19 governance repair re-baseline: (a) the 63a08cee WIP-PRESERVATION re-tracking (+356 files, s106_fresh/s107_fresh/diff366/s151_trains/s113_fullgui/s114_bigfix/s109_webview/s112_html5/batch614/617/... evidence) had never been registered; (b) the S19 relocations brought evidence/render100 + evidence/campaign_20261204 + evidence/runtime_waves in and removed the 6 byte-identical download/ duplicates. Full ledger: docs/audit/PATH_AUDIT_20261210.md"
   },
@@ -988,14 +988,7 @@
    "area": "evidence",
    "date": "2026-12-10",
    "wave": "S19 (#770 governance repair)",
-   "reason": "registered the 63a08cee recovery re-tracking (+356 files) that caused the undocumented frozen-snapshot drift (6351 vs 5995), plus the render100/campaign_20261204/runtime_waves relocations",
-   "ledger": "docs/audit/PATH_AUDIT_20261210.md + evidence/s203/ROOT_RESIDUE_LEDGER.md"
-  },
-  {
-   "area": "evidence",
-   "date": "2026-12-10",
-   "wave": "S19 (#770 governance repair)",
-   "reason": "registered the 63a08cee recovery re-tracking (+356 files) that caused the undocumented frozen-snapshot drift (6351 vs 5995), plus the render100/campaign_20261204/runtime_waves relocations",
+   "reason": "registered the 63a08cee recovery re-tracking (+356 files) that caused the undocumented frozen-snapshot drift (6351 vs 5995), plus the render100/campaign_20261204/runtime_waves relocations and the S19 wave evidence (the S19_RUNTIME_AND_PERF report)",
    "ledger": "docs/audit/PATH_AUDIT_20261210.md + evidence/s203/ROOT_RESIDUE_LEDGER.md"
   }
  ],
