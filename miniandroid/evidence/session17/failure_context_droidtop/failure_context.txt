@@ -20,7 +20,7 @@ SMALI AT THE FAILURE PC (baksmali --code-offsets, exact PC match: True):
     @0x000b          throw p0 <-- FAILURE PC
 
 SOURCE LINE : UNAVAILABLE — the method carries no .line directives (debug info stripped or never emitted)
-SOURCE FILE : SourceFile  [EXACT]
+SOURCE FILE : None  [UNAVAILABLE]
 ------------------------------------------------------------
 DECOMPILED METHOD (JADX — RECONSTRUCTED, NOT original source):
                     }
