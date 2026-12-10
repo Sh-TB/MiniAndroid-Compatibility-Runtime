@@ -45,3 +45,11 @@ row can leave PENDING.
 - 2026-12-10 (Session 18): registry created; adoption audit recorded
   (protocol Appendix A); branch workstreams classified; coder rows opened
   as PENDING.
+
+## 4. Change log (continued)
+
+- 2026-12-10 (S18m campaign, later): the baseline NOTICES were posted on
+  all 9 coder-record Issues (#750/#749/#747/#745/#744/#743/#742/#740/#739)
+  — the rows above are now NOTICED; they stay PENDING until each coder
+  posts their acknowledgement + reconciliation result per protocol §3.
+  The final acceptance report: #770 issuecomment-7581181684.
