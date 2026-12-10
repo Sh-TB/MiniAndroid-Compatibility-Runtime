@@ -160,6 +160,17 @@ renderer::VectorRefResolver ExecutionEngine::image_ref_resolver() {
             out->argb = val->data;
             return true;
         }
+        // F-NEW-870 (S36): dimension-typed values (the @dimen channel for
+        // the layer-list decode law — the F-NEW-360 law, decode edition).
+        // Resolved BEFORE the file-cache probe: a dimen is never a file.
+        if (val && val->is_dimension()) {
+            out->resolved = true;
+            out->is_dim = true;
+            out->is_color = false;
+            out->dim_value = val->dim_value;
+            out->dim_unit = val->dim_unit;
+            return true;
+        }
         auto hit = cache->find(resid);
         if (hit != cache->end()) {
             out->resolved = true;

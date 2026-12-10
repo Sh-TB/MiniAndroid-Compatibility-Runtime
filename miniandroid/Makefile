@@ -598,6 +598,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s646_boolean_arg_law_test \
 	s647_cpustats_runtime_law_test \
 	s35_tracker_report_honesty_test \
+	s36_layer_list_decode_test \
 	s254_version_identity_law_test s17_focus_laws_test \
 	s18_dimension_rounding_laws_test s18_weightsum_laws_test \
 	s18_text_layout_laws_test s18_sql_shadow_laws_test \

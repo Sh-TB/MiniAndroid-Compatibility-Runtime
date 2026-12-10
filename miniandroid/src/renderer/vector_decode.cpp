@@ -533,6 +533,307 @@ void stretch_layer(const DecodedImage& layer, int R, std::vector<uint8_t>* dst) 
     }
 }
 
+// ── F-NEW-870 (S36): <layer-list> src-path compositing law ─────────────
+// AOSP LayerDrawable.inflate: EVERY <item> composes into ONE drawable —
+// document order index 0 paints first (bottom), later items paint OVER.
+// The item's drawable, in AOSP priority:
+//   * the android:drawable attribute (reference → resolver; literal color);
+//   * the first inline child element: <bitmap android:src="@ref"
+//     android:gravity="..."/> (BitmapDrawable law), <color android:color/...>
+//     (ColorDrawable), or an inline <shape> whose <solid> color rasterizes
+//     as a solid layer (every other shape feature belongs to the paint-path
+//     laws; such items are SKIPPED with a named counter, never silently);
+//   * the android:color attribute as the literal-color fallback.
+// Item left/top/right/bottom are per-layer insets (setLayerInset) in px —
+// dp/sp scale by density/160, pt/in/mm by their physical ratios (the
+// AOSP TypedValue DIMENSION law).
+// Intrinsic size: AOSP getIntrinsicWidth/Height = max over pixel layers of
+// (child intrinsic + left + right) / (+ top + bottom); color-only layers
+// have intrinsic -1 and never raise the maximum. All-color layer-lists
+// raster at the 64px state-list color convention.
+// <bitmap> gravity: AOSP Gravity.apply — FILL_* stretches to the inset
+// rect; LEFT/START(0x3), RIGHT/END(0x5), TOP(0x30), BOTTOM(0x50),
+// CENTER_VERTICAL(0x10), CENTER_HORIZONTAL(0x1) anchor at intrinsic size;
+// an axis carrying no bits defaults to FILL (the Gravity composite
+// default — BitmapDrawable's own default gravity is FILL). android:
+// drawable items fill their inset rect (a bare PNG resource is a
+// BitmapDrawable with default gravity FILL).
+// Compositing is source-over per pixel, bottom layer first.
+bool decode_layer_list(const resources::AxmlElement& root,
+                        int density_dpi, DecodedImage* out,
+                        const VectorRefResolver* resolver, int depth) {
+    if (depth > 3) {
+        out->error = "layer-list: reference depth exceeded (cycle?)";
+        return false;
+    }
+    struct Layer {
+        bool has = false;
+        bool solid = false;
+        uint32_t argb = 0;
+        bool bitmap_child = false;      // <bitmap> child → gravity placement
+        uint32_t gravity = 0x77;       // FILL default (AOSP BitmapDrawable)
+        int left = 0, top = 0, right = 0, bottom = 0;
+        DecodedImage img;
+    };
+    const float dpi = density_dpi > 0 ? (float)density_dpi : 320.f;
+    auto unit_px = [&](float v, uint8_t unit) -> int {
+        switch (unit) {
+            case resources::DIM_PX: return (int)std::lround(v);
+            case resources::DIM_DIP:
+            case resources::DIM_SP: return (int)std::lround(v * dpi / 160.f);
+            case resources::DIM_PT: return (int)std::lround(v * dpi / 72.f);
+            case resources::DIM_IN: return (int)std::lround(v * dpi);
+            case resources::DIM_MM: return (int)std::lround(v * dpi / 25.4f);
+            default: return (int)std::lround(v * dpi / 160.f);
+        }
+    };
+    auto dim_px = [&](const resources::AxmlAttribute* at) -> int {
+        if (!at) return 0;
+        if (at->value.is_dimension())
+            return unit_px(at->value.dim_value, at->value.dim_unit);
+        if (at->value.is_reference()) {
+            // F-NEW-870a: aapt2 compiles android:left="@dimen/x" as a
+            // typed REFERENCE whose data word is the resource id (the
+            // F-NEW-360 law, decode-path edition). Without this the layer
+            // insets collapsed to 0 and the bitmap children stacked at
+            // the same origin (cpustats #599: the "1.9" digits overlapped
+            // into a single glyph).
+            if (!resolver || !*resolver) return 0;
+            VectorImageRef ref;
+            if (resolver->operator()(at->value.ref_id, &ref) && ref.resolved &&
+                ref.is_dim)
+                return unit_px(ref.dim_value, ref.dim_unit);
+            return 0;
+        }
+        float v = 0.f;
+        if (attr_float(at, 0.f, &v)) return (int)std::lround(v);
+        return 0;
+    };
+    auto read_gravity = [&](const resources::AxmlAttribute* at) -> uint32_t {
+        if (!at) return 0x77;  // FILL (AOSP BitmapDrawable default)
+        if (at->value.type == resources::DataType::INT_DEC ||
+            at->value.type == resources::DataType::INT_HEX)
+            return at->value.data;
+        const std::string& s =
+            !at->raw_value.empty() ? at->raw_value : at->value.string_value;
+        if (s.empty()) return 0x77;
+        uint32_t bits = 0;
+        bool any = false;
+        size_t p = 0;
+        while (p <= s.size()) {
+            size_t q = s.find('|', p);
+            std::string tok = s.substr(
+                p, q == std::string::npos ? s.size() - p : q - p);
+            // trim spaces
+            const size_t b = tok.find_first_not_of(" \t");
+            const size_t e = tok.find_last_not_of(" \t");
+            tok = (b == std::string::npos) ? std::string() : tok.substr(b, e - b + 1);
+            if (tok == "fill") { bits |= 0x77; any = true; }
+            else if (tok == "fill_vertical") { bits |= 0x70; any = true; }
+            else if (tok == "fill_horizontal") { bits |= 0x07; any = true; }
+            else if (tok == "left" || tok == "start") { bits |= 0x03; any = true; }
+            else if (tok == "right" || tok == "end") { bits |= 0x05; any = true; }
+            else if (tok == "top") { bits |= 0x30; any = true; }
+            else if (tok == "bottom") { bits |= 0x50; any = true; }
+            else if (tok == "center") { bits |= 0x11; any = true; }
+            else if (tok == "center_vertical") { bits |= 0x10; any = true; }
+            else if (tok == "center_horizontal") { bits |= 0x01; any = true; }
+            else if (tok == "clip_vertical") { bits |= 0x80; any = true; }
+            else if (tok == "clip_horizontal") { bits |= 0x08; any = true; }
+            if (q == std::string::npos) break;
+            p = q + 1;
+        }
+        return any ? bits : 0x77;
+    };
+    std::string first_err;
+    int skipped_shapes = 0;
+    std::vector<Layer> layers;
+    for (const auto& item : root.children) {
+        if (item.name != "item") continue;
+        Layer L;
+        L.left = dim_px(item.attr("left"));
+        L.top = dim_px(item.attr("top"));
+        L.right = dim_px(item.attr("right"));
+        L.bottom = dim_px(item.attr("bottom"));
+        bool sourced = false;
+        const auto* dr = item.attr("drawable");
+        if (dr) {
+            if (dr->value.is_reference()) {
+                if (!resolver || !*resolver) {
+                    out->error = "layer-list: items reference app resources "
+                                 "but no resolver was provided";
+                    return false;
+                }
+                VectorImageRef ref;
+                if (resolver->operator()(dr->value.ref_id, &ref) &&
+                    ref.resolved) {
+                    if (ref.is_color) {
+                        L.solid = true; L.argb = ref.argb; L.has = true; sourced = true;
+                    } else if (decode_image_bytes(ref.bytes, &L.img, density_dpi,
+                                                  resolver, depth + 1)) {
+                        L.has = true; sourced = true;
+                    } else if (first_err.empty()) {
+                        first_err = L.img.error;
+                    }
+                }
+            } else {
+                uint32_t c = 0;
+                std::string e;
+                if (attr_color(dr, &c, &e, resolver)) {
+                    L.solid = true; L.argb = c; L.has = true; sourced = true;
+                }
+            }
+        }
+        if (!sourced) {
+            for (const auto& ch : item.children) {
+                if (ch.name == "bitmap") {
+                    const auto* sr = ch.attr("src");
+                    if (sr && sr->value.is_reference()) {
+                        if (!resolver || !*resolver) {
+                            out->error = "layer-list: bitmap children reference "
+                                         "app resources but no resolver was provided";
+                            return false;
+                        }
+                        VectorImageRef ref;
+                        if (resolver->operator()(sr->value.ref_id, &ref) &&
+                            ref.resolved) {
+                            if (ref.is_color) {
+                                L.solid = true; L.argb = ref.argb; L.has = true; sourced = true;
+                            } else if (decode_image_bytes(ref.bytes, &L.img,
+                                                          density_dpi, resolver,
+                                                          depth + 1)) {
+                                L.has = true; sourced = true;
+                            } else if (first_err.empty()) {
+                                first_err = L.img.error;
+                            }
+                        }
+                    }
+                    if (sourced) {
+                        L.bitmap_child = true;
+                        L.gravity = read_gravity(ch.attr("gravity"));
+                    }
+                    if (sourced) break;
+                } else if (ch.name == "color") {
+                    uint32_t c = 0;
+                    std::string e;
+                    if (attr_color(ch.attr("color"), &c, &e, resolver)) {
+                        L.solid = true; L.argb = c; L.has = true; sourced = true;
+                        break;
+                    }
+                } else if (ch.name == "shape") {
+                    const resources::AxmlElement* so = nullptr;
+                    for (const auto& c2 : ch.children)
+                        if (c2.name == "solid") { so = &c2; break; }
+                    if (so) {
+                        uint32_t c = 0;
+                        std::string e;
+                        if (attr_color(so->attr("color"), &c, &e, resolver)) {
+                            L.solid = true; L.argb = c; L.has = true; sourced = true;
+                            break;
+                        }
+                    }
+                    // shape features beyond <solid> belong to the paint-path
+                    // laws (view backgrounds); skipped HERE with a name.
+                    ++skipped_shapes;
+                }
+            }
+        }
+        if (!sourced) {
+            const auto* ca = item.attr("color");
+            if (ca) {
+                uint32_t c = 0;
+                std::string e;
+                if (attr_color(ca, &c, &e, resolver)) {
+                    L.solid = true; L.argb = c; L.has = true; sourced = true;
+                }
+            }
+        }
+        if (L.has) layers.push_back(std::move(L));
+    }
+    if (layers.empty()) {
+        out->error = first_err.empty() ? "layer-list: no resolvable items"
+                                       : first_err;
+        return false;
+    }
+    // Intrinsic law: max over pixel layers of (intrinsic + insets).
+    int W = 0, H = 0;
+    for (const auto& L : layers) {
+        if (L.solid) continue;
+        W = std::max(W, L.img.width + L.left + L.right);
+        H = std::max(H, L.img.height + L.top + L.bottom);
+    }
+    if (W <= 0 || H <= 0) { W = 64; H = 64; }  // all-color: state-list color size
+    out->rgba.assign((size_t)W * H * 4, 0);
+    // paint: source-over, bottom (document order) first.
+    auto over_pixel = [&](size_t idx, uint8_t r, uint8_t g, uint8_t b, uint8_t a) {
+        uint8_t* d = &out->rgba[idx * 4];
+        const uint32_t ia = 255u - a;
+        d[0] = (uint8_t)((r * a + d[0] * ia) / 255u);
+        d[1] = (uint8_t)((g * a + d[1] * ia) / 255u);
+        d[2] = (uint8_t)((b * a + d[2] * ia) / 255u);
+        d[3] = (uint8_t)std::min(255, (int)(a + (d[3] * ia) / 255u));
+    };
+    auto fill_rect = [&](int l, int t, int r, int b, uint32_t argb) {
+        const Rgba c = argb_to_rgba(argb);
+        for (int y = t; y < b; ++y)
+            for (int x = l; x < r; ++x)
+                if (x >= 0 && y >= 0 && x < W && y < H)
+                    over_pixel((size_t)y * W + x, c.r, c.g, c.b, c.a);
+    };
+    auto blit = [&](const DecodedImage& im, int x0, int y0, int ww, int hh) {
+        if (im.rgba.empty() || ww <= 0 || hh <= 0) return;
+        for (int y = 0; y < hh; ++y) {
+            const int dy = y0 + y;
+            if (dy < 0 || dy >= H) continue;
+            const int sy = (int)((int64_t)y * im.height / hh);
+            for (int x = 0; x < ww; ++x) {
+                const int dx = x0 + x;
+                if (dx < 0 || dx >= W) continue;
+                const int sx = (int)((int64_t)x * im.width / ww);
+                const uint8_t* p = &im.rgba[((size_t)sy * im.width + sx) * 4];
+                over_pixel((size_t)dy * W + dx, p[0], p[1], p[2], p[3]);
+            }
+        }
+    };
+    for (const auto& L : layers) {
+        int l = L.left, t = L.top;
+        int r = W - L.right, b = H - L.bottom;
+        if (r <= l || b <= t) continue;  // empty inset rect: layer draws nothing
+        if (L.solid) {
+            fill_rect(l, t, r, b, L.argb);
+        } else if (L.bitmap_child) {
+            const int dw = L.img.width, dh = L.img.height;
+            // horizontal axis (FILL_HORIZONTAL=0x7, LEFT=0x3, RIGHT=0x5,
+            // CENTER_HORIZONTAL=0x1; no bits → FILL)
+            int x0, ww;
+            if ((L.gravity & 0x07u) == 0x07u) { x0 = l; ww = r - l; }
+            else if ((L.gravity & 0x03u) == 0x03u) { x0 = l; ww = dw; }
+            else if ((L.gravity & 0x05u) == 0x05u) { x0 = r - dw; ww = dw; }
+            else if (L.gravity & 0x01u) { x0 = l + (r - l - dw) / 2; ww = dw; }
+            else { x0 = l; ww = r - l; }
+            // vertical axis (FILL_VERTICAL=0x70, TOP=0x30, BOTTOM=0x50,
+            // CENTER_VERTICAL=0x10; no bits → FILL)
+            int y0, hh;
+            if ((L.gravity & 0x70u) == 0x70u) { y0 = t; hh = b - t; }
+            else if ((L.gravity & 0x30u) == 0x30u) { y0 = t; hh = dh; }
+            else if ((L.gravity & 0x50u) == 0x50u) { y0 = b - dh; hh = dh; }
+            else if (L.gravity & 0x10u) { y0 = t + (b - t - dh) / 2; hh = dh; }
+            else { y0 = t; hh = b - t; }
+            blit(L.img, x0, y0, ww, hh);
+        } else {
+            blit(L.img, l, t, r - l, b - t);  // android:drawable item: FILL inset rect
+        }
+    }
+    out->width = W;
+    out->height = H;
+    out->color_type_name = "layer-list->rgba";
+    if (skipped_shapes > 0)
+        out->color_type_name += " (skipped " + std::to_string(skipped_shapes) +
+                                 " shape-only items)";
+    out->ok = true;
+    return true;
+}
+
 bool decode_adaptive_icon(const resources::AxmlElement& root,
                           int density_dpi, DecodedImage* out,
                           const VectorRefResolver* resolver, int depth) {
@@ -666,8 +967,17 @@ bool decode_vector_drawable(const std::vector<uint8_t>& axml_bytes,
         // (AOSP AdaptiveIconDrawable law, see decode_adaptive_icon).
         return decode_adaptive_icon(root, density_dpi, out, resolver, depth);
     }
-    if (root.name == "selector" || root.name == "level-list" ||
-        root.name == "layer-list") {
+    if (root.name == "layer-list") {
+        // F-NEW-870 (S36): a <layer-list> is a LayerDrawable, NOT a state
+        // machine. Under L-S95-STATELIST-1 it decoded to its FIRST
+        // state-less item only (a selector law), which flattened every
+        // composite gauge icon to its bottom plate — the cpustats #599
+        // frequency-number card rendered as an empty dark plate (the digit
+        // and dot bitmap layers were silently dropped). The compositing
+        // law lives in decode_layer_list below.
+        return decode_layer_list(root, density_dpi, out, resolver, depth);
+    }
+    if (root.name == "selector" || root.name == "level-list") {
         // L-S95-STATELIST-1: src-path state-list inflation. AOSP
         // StateListDrawable law: the FIRST item whose state set matches the
         // view state wins; an item with NO state attributes matches any
