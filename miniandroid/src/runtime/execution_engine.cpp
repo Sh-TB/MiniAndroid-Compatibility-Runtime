@@ -308,6 +308,23 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     // frame-sequence stage (scheduled-tap law — one tap per frame boundary).
     if (success && config.tap_enabled && config.frame_count <= 0) stage_tap(result, config);
     if (success && config.frame_count > 0) stage_frame_sequence(result, config);
+    // F-NEW-866 (S35, #599): PLAIN-RUN APP-LIFE WINDOW LAW. --max-seconds
+    // promises an app-life window on the ONE virtual clock (the F-NEW-497
+    // wording) — but the 497 drain lives inside stage_frame_sequence and
+    // only runs under --frames. A plain `run --max-seconds N` with no
+    // --frames and no taps therefore NEVER advances the clock: every
+    // future-dated postDelayed and every parked worker body (F-NEW-642
+    // SystemClock.sleep park, F-110b Thread.sleep yield) stays frozen for
+    // the whole window. First live face: cpustats #599 run A — the
+    // GatherThread parked at wake=5000ms, the 45 s window ended with it
+    // still parked, usage% stayed 0 (no /proc/stat read ever issued;
+    // F866 stage evidence: run D). This stage runs the SAME bounded
+    // drain-to-deadline law for the no-frames path, with the F-150
+    // yielded-body resume (a parked body IS pending work — the drain may
+    // not exit while one is due inside the window) and the F-NEW-868
+    // sleep-first resume skip.
+    if (success && config.frame_count <= 0 && config.max_wall_seconds > 0)
+        stage_drain_to_deadline(result, config);
 
     // ── F-NEW-198 (S92): END-OF-WINDOW EVIDENCE LAW ─────────────────────
     // AOSP test-harness law (UiAutomator/screencap semantics): the
@@ -2278,7 +2295,14 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                 // entries wait for the --frames clock gates.
                 std::vector<std::pair<uint32_t, uint32_t>> drained;
                 size_t n = hs->drain_ready_ex(&drained);
-                size_t pending = hs->queue_size() - n;
+                // F-NEW-867 (S35, tracker honesty): the pending count is the
+                // queue depth AFTER the drain — drain_ready_ex already popped
+                // the due entries, so the previous `queue_size() - n`
+                // underflowed to SIZE_MAX whenever the drain emptied the
+                // queue. Live face: S34 run A printed "18446744073709551615
+                // future-dated Runnables pending" over an actually-EMPTY
+                // queue — a fabricated number in the published evidence.
+                size_t pending = hs->queue_size();
                 if (n > 0) {
                     trace_engine_.info("ExecutionEngine", "drain_handler_queue",
                                        "Drained " + std::to_string(n) + " Runnables after onCreate");
@@ -9089,6 +9113,18 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
             while (resumed < 8 &&
                    ts150->take_due_yielded(now150, y_oid, yr_oid)) {
                 ++resumed;
+                // F-NEW-868 (S35, #599): the SLEEP-FIRST resume skip — a
+                // body classified sleep-first (first park with a
+                // bridge-only prefix) must treat its loop-head sleep as
+                // ALREADY ELAPSED on this resume (wake <= now; a real
+                // thread simply returns from it), else the restart-resume
+                // re-parks before any work (cpustats GatherThread: 3
+                // resumes, 0 samples). The channel carries the body's oid;
+                // the sleep arms consume it only when the active drained
+                // identity matches (identity law).
+                if (ts150->thread_is_sleep_first(y_oid))
+                    miniandroid::framework::g_f868_skip_sleep_once.store(
+                        static_cast<int>(y_oid), std::memory_order_relaxed);
                 dalvik_engine_.run_thread_start_body(y_oid, yr_oid);
                 now150 = hs ? hs->virtual_now_ms() : INT64_MAX;
             }
@@ -9576,6 +9612,199 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
     std::cerr << "[FRAME-SEQ] done: runnables_fired=" << fired_total
               << " frames=" << manifest["frames"].size()
               << " dir=" << frames_dir << std::endl;
+    return true;
+}
+
+// ============================================================================
+// F-NEW-866 (S35, #599) — PLAIN-RUN DRAIN-TO-DEADLINE.
+//
+// The harness promises an app-life window: --max-seconds N (the F-NEW-497
+// wording). The 497 law implements the promise ONLY inside
+// stage_frame_sequence (--frames runs); the plain `run --max-seconds N`
+// path — no frames, no taps — had NO clock gate at all: the post-onCreate
+// drain is DUE-ONLY (F-NEW-197: no fast-forward at idle-settle), so every
+// future-dated postDelayed and every parked worker body (F-NEW-642
+// SystemClock.sleep park / F-110b Thread.sleep yield) stayed frozen for
+// the entire window. First live face: cpustats #599 run A — the app's
+// GatherThread parked at wake=5000ms inside the 45 s window and NOTHING
+// resumed it; the sampler never read /proc/stat; usage% stayed 0 for the
+// whole run (the user-visible "static bars, constant color").
+//
+// LAW (uniform — no app checks; deterministic — the deadline comes from
+// the DECLARED budget on the ONE virtual clock, never the wall clock):
+// after the interaction stages, while pending work exists (Handler queue
+// entries OR parked bodies) and the next gate is inside the window:
+//   1. G07/G08 boundary — consume pending activity transitions,
+//   2. F-W3-SVCTIMING — flush deferred service connections,
+//   3. poll-timeout advance — advance the clock to the next gate
+//      (min of the Handler-queue head and the earliest parked wake),
+//   4. drain due runnables (the same invoke_handler_runnable path as the
+//      per-frame law),
+//   5. F-150 — resume due parked bodies (with the F-NEW-868 sleep-first
+//      resume skip: the elapsed loop-head sleep returns immediately so
+//      the body runs its work before re-parking),
+//   6. render the drained state ONCE at the end (the F-NEW-198 final
+//      capture then publishes exactly this framebuffer).
+// Bounds = the §18 storm law: 512 rounds absolute, 64 consecutive
+// no-progress rounds. Frame 0/1 (the launch-frame contract) is untouched.
+bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
+                                              const ExecutionConfig& config) {
+    if (!shadow_registry_) return true;
+    auto* hs = shadow_registry_->find_as<framework::HandlerShadow>();
+    if (!hs) return true;
+    auto* ts = shadow_registry_->find_as<framework::ThreadShadow>();
+
+    // Fast path: no pending work at all (the common single-frame run).
+    const bool queue_pending = hs->queue_size() > 0;
+    const bool bodies_pending = ts && ts->has_yielded_bodies();
+    if (!queue_pending && !bodies_pending) return true;
+
+    const int64_t deadline_ms =
+        static_cast<int64_t>(config.max_wall_seconds) * 1000;
+    const int64_t start_virtual_ms = hs->virtual_now_ms();
+    trace_engine_.info("ExecutionEngine", "stage_drain_to_deadline",
+                       "F866 plain-run drain-to-deadline: queue=" +
+                           std::to_string(hs->queue_size()) + " parked=" +
+                           std::to_string(bodies_pending ? 1 : 0) +
+                           " deadline_ms=" + std::to_string(deadline_ms));
+
+    int64_t drained_runnables = 0;
+    int64_t resumed_bodies = 0;
+    int launches = 0;
+    int rounds = 0;
+    int no_progress = 0;
+    while (rounds < 512) {
+        // G07/G08 boundary: activity transitions requested by drained
+        // callbacks apply at THIS boundary (the 497 loop law).
+        {
+            nlohmann::json launch = consume_pending_intent();
+            if (!launch.is_null()) ++launches;
+            (void)consume_finish_cascade();
+        }
+        // F-W3-SVCTIMING: deferred service connections deliver here too.
+        dalvik_engine_.flush_deferred_service_connections();
+
+        // Drain what is due NOW (the frame-boundary order: queue first).
+        std::vector<uint32_t> drained;
+        size_t n = hs->drain_ready(&drained);
+        if (n > 0) {
+            for (uint32_t rid : drained) invoke_handler_runnable(rid);
+            drained_runnables += static_cast<int64_t>(n);
+        }
+
+        // F-150: resume due parked bodies (earliest wake first, bounded).
+        int resumed_here = 0;
+        if (ts) {
+            uint32_t y_oid = 0, yr_oid = 0;
+            int64_t now866 = hs->virtual_now_ms();
+            while (resumed_here < 8 &&
+                   ts->take_due_yielded(now866, y_oid, yr_oid)) {
+                ++resumed_here;
+                // F-NEW-868: the sleep-first resume skip channel.
+                if (ts->thread_is_sleep_first(y_oid))
+                    miniandroid::framework::g_f868_skip_sleep_once.store(
+                        static_cast<int>(y_oid), std::memory_order_relaxed);
+                dalvik_engine_.run_thread_start_body(y_oid, yr_oid);
+                now866 = hs->virtual_now_ms();
+            }
+            resumed_bodies += resumed_here;
+        }
+
+        if (n > 0 || resumed_here > 0 || launches > 0) {
+            ++rounds;
+            no_progress = 0;
+            launches = 0;  // counted per round; the total is in the receipt
+        } else {
+            // Nothing was due at the current instant — poll-timeout
+            // fast-forward to the next gate (FINDING-009 law).
+            if (hs->queue_size() == 0 && !(ts && ts->has_yielded_bodies()))
+                break;  // quiescence is EMPTY queue AND no parked body
+            int64_t now = hs->virtual_now_ms();
+            int64_t next = hs->next_ready_ms();
+            int64_t wake = (ts && ts->has_yielded_bodies())
+                               ? ts->earliest_yielded_wake_ms()
+                               : INT64_MAX;
+            int64_t gate = (next < wake) ? next : wake;
+            if (gate > deadline_ms) break;  // nothing fires inside the window
+            if (gate > now) {
+                hs->advance_virtual(gate - now);
+                if (++no_progress > 64) break;  // §18 storm bound
+            } else {
+                // gate <= now but nothing drained and nothing resumed:
+                // defensive escape (a gate source that never becomes due).
+                if (++no_progress > 64) break;
+            }
+        }
+    }
+
+    if (drained_runnables > 0 || resumed_bodies > 0) {
+        std::cerr << "[F866-DRAIN] plain-run drain-to-deadline: "
+                  << drained_runnables << " runnable(s) fired, "
+                  << resumed_bodies << " parked body resume(s), virtual_now="
+                  << hs->virtual_now_ms() << "ms (start="
+                  << start_virtual_ms << "ms, deadline=" << deadline_ms
+                  << "ms, queue_left=" << hs->queue_size() << ", parked_left="
+                  << (ts && ts->has_yielded_bodies() ? "yes" : "no") << ")"
+                  << std::endl;
+        // One deterministic render of the drained state — the F-NEW-198
+        // final capture then publishes exactly this framebuffer.
+        if (!stage_render_frame(result, config)) {
+            std::cerr << "[F866-DRAIN] drained-state render FAILED — the"
+                      << " final capture keeps the last honest frame"
+                      << std::endl;
+        }
+        nlohmann::json f866;
+        f866["stage"] = "F-NEW-866 plain-run drain-to-deadline";
+        f866["looper_virtual_ms_start"] = start_virtual_ms;
+        f866["looper_virtual_ms_end"] = hs->virtual_now_ms();
+        f866["deadline_ms"] = deadline_ms;
+        f866["runnables_fired"] = drained_runnables;
+        f866["parked_bodies_resumed"] = resumed_bodies;
+        f866["queue_left"] = hs->queue_size();
+        f866["parked_bodies_left"] =
+            ts ? (ts->has_yielded_bodies() ? 1 : 0) : 0;
+        // Visible texts of the LIVE content root (the F-NEW-196 current-
+        // window law, compact form — same traversal as the frame-sequence
+        // collect_texts): the receipt must show what the drained state
+        // actually displays (the #599 acceptance reads the Core rows
+        // here).
+        if (auto* vs866 =
+                shadow_registry_->find_as<framework::ViewShadow>()) {
+            nlohmann::json arr = nlohmann::json::array();
+            std::set<uint64_t> live;
+            if (auto* as_ = shadow_registry_->find_as<
+                    framework::ActivityShadow>()) {
+                if (as_->content_view_id() != 0 &&
+                    vs866->find_node(as_->content_view_id())) {
+                    std::vector<uint32_t> queue{as_->content_view_id()};
+                    live.insert(queue.front());
+                    while (!queue.empty()) {
+                        uint32_t oid = queue.front();
+                        queue.erase(queue.begin());
+                        const auto* n_ = vs866->find_node(oid);
+                        if (n_ == nullptr) continue;
+                        for (uint32_t child : n_->children) {
+                            if (live.insert(child).second)
+                                queue.push_back(child);
+                        }
+                    }
+                }
+            }
+            for (const auto& [id, node_ptr] : vs866->all_nodes()) {
+                if (node_ptr && !node_ptr->text.empty() &&
+                    (live.empty() || live.count(id))) {
+                    arr.push_back({{"view_id", id},
+                                   {"class", node_ptr->class_desc},
+                                   {"text", node_ptr->text}});
+                }
+            }
+            f866["visible_texts"] = arr;
+        }
+        try {
+            std::ofstream df(config.output_directory + "/drain_to_deadline.json");
+            df << f866.dump(2);
+        } catch (...) {}
+    }
     return true;
 }
 

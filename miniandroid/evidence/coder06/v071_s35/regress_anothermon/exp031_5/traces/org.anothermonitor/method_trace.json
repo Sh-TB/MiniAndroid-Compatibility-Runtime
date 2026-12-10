@@ -1,0 +1,2042 @@
+{
+  "apk_name": "anothermonitor.apk",
+  "main_class": "Lorg/anothermonitor/ActivityMain;",
+  "main_method": "onCreate",
+  "methods": [
+    {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "entry_point": true,
+      "method": "onCreate",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/app/Activity;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/text/DecimalFormat;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/text/DecimalFormat;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/text/DecimalFormat;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/os/Handler;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/os/Handler;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$1;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$2;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$3;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/BroadcastReceiver;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$4;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/BroadcastReceiver;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$5;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/BroadcastReceiver;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$6;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "Lorg/anothermonitor/ActivityMain;#15",
+        "null"
+      ],
+      "class": "Landroid/app/Activity;",
+      "invocation_type": "virtual",
+      "method": "onCreate",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/Intent;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v2"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "startService",
+      "return_value": "Landroid/content/ComponentName;#137",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v2"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "setContentView",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"AnotherMonitor\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v3"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#222",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v3"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#222",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"AnotherMonitorPrefs\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v2",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getSharedPreferences",
+      "return_value": "Landroid/content/SharedPreferences;#50",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "Lorg/anothermonitor/ActivityMain;#15"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getResources",
+      "return_value": "Landroid/content/res/Resources;#86",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getDisplayMetrics",
+      "return_value": "Landroid/util/DisplayMetrics;#203",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getDisplayMetrics",
+      "return_value": "Landroid/util/DisplayMetrics;#203",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getConfiguration",
+      "return_value": "Landroid/content/res/Configuration;#224",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v13",
+        "v14",
+        "v15"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getIdentifier",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v13"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getDimensionPixelSize",
+      "return_value": "24",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v2"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/SeekBar;#217",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v13"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Lorg/anothermonitor/ViewGraphic;#200",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13",
+        "v14"
+      ],
+      "class": "Lorg/anothermonitor/ViewGraphic;",
+      "invocation_type": "virtual",
+      "method": "setGraphicMode",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v13"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/ToggleButton;#171",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$7;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13",
+        "v14"
+      ],
+      "class": "Landroid/widget/ToggleButton;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13",
+        "v14"
+      ],
+      "class": "Landroid/widget/ToggleButton;",
+      "invocation_type": "virtual",
+      "method": "setChecked",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13",
+        "v14"
+      ],
+      "class": "Lorg/anothermonitor/ViewGraphic;",
+      "invocation_type": "virtual",
+      "method": "setProcessesMode",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v13"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/Button;#152",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$8;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13",
+        "v14"
+      ],
+      "class": "Landroid/widget/Button;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v14"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"Memory\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13",
+        "v14"
+      ],
+      "class": "Landroid/widget/Button;",
+      "invocation_type": "virtual",
+      "method": "setText",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v13"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#140",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v13"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/FrameLayout;#204",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "Lorg/anothermonitor/ActivityMain;#15"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getWindow",
+      "return_value": "Landroid/view/Window;#229",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13"
+      ],
+      "class": "Landroid/view/Window;",
+      "invocation_type": "virtual",
+      "method": "getDecorView",
+      "return_value": "Landroid/view/View;#230",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13",
+        "v15"
+      ],
+      "class": "Landroid/view/View;",
+      "invocation_type": "virtual",
+      "method": "setSystemUiVisibility",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getConfiguration",
+      "return_value": "Landroid/content/res/Configuration;#224",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "Lorg/anothermonitor/ActivityMain;#15"
+      ],
+      "class": "Landroid/view/ViewConfiguration;",
+      "invocation_type": "virtual",
+      "method": "get",
+      "return_value": "Landroid/view/ViewConfiguration;#231",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v15"
+      ],
+      "class": "Landroid/view/ViewConfiguration;",
+      "invocation_type": "virtual",
+      "method": "hasPermanentMenuKey",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/view/KeyCharacterMap;",
+      "invocation_type": "virtual",
+      "method": "deviceHasKey",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v15"
+      ],
+      "class": "Landroid/content/res/Resources;",
+      "invocation_type": "virtual",
+      "method": "getConfiguration",
+      "return_value": "Landroid/content/res/Configuration;#224",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "getPaddingTop",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "getPaddingBottom",
+      "return_value": "5",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v13"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "getPaddingLeft",
+      "return_value": "53",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v14"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "getPaddingRight",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v15",
+        "v13",
+        "v3",
+        "v14",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setPadding",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#139",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/ImageView;#143",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$9;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/ImageView;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/ImageView;#142",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$10;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/ImageView;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$11;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/ImageView;",
+      "invocation_type": "virtual",
+      "method": "setOnLongClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "Lorg/anothermonitor/ActivityMain;#15"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getLayoutInflater",
+      "return_value": "Landroid/view/LayoutInflater;#235",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "class": "Landroid/view/LayoutInflater;",
+      "invocation_type": "virtual",
+      "method": "inflate",
+      "return_value": "Landroid/view/View;#236",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setFocusableInTouchMode",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/widget/PopupWindow;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/PopupWindow;",
+      "invocation_type": "virtual",
+      "method": "setAnimationStyle",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/graphics/drawable/BitmapDrawable;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/PopupWindow;",
+      "invocation_type": "virtual",
+      "method": "setBackgroundDrawable",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Landroid/widget/PopupWindow;",
+      "invocation_type": "virtual",
+      "method": "getContentView",
+      "return_value": "Landroid/widget/LinearLayout;#236",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$12;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnKeyListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#237",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$13;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#240",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$14;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#243",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$15;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#166",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#153",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v6"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setTag",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$16;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#157",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v7"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setTag",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$17;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v4"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "getChildAt",
+      "return_value": "Landroid/widget/LinearLayout;#160",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "getChildAt",
+      "return_value": "Landroid/widget/TextView;#162",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#254",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/os/Process;",
+      "invocation_type": "virtual",
+      "method": "myPid",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#254",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"Pid: 1\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/TextView;",
+      "invocation_type": "virtual",
+      "method": "setText",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#172",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v8"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setTag",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$18;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#177",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v9"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setTag",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$19;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#182",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v10"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setTag",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$20;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#187",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v11"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setTag",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$21;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#192",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v12"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setTag",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$22;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/LinearLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#156",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#164",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#165",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#170",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#175",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#176",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#180",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#181",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#185",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#186",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#190",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#191",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#195",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#196",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/FrameLayout;#206",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Landroid/widget/FrameLayout;",
+      "invocation_type": "virtual",
+      "method": "getViewTreeObserver",
+      "return_value": "Landroid/view/ViewTreeObserver;#800200",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$23;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/view/ViewTreeObserver;",
+      "invocation_type": "virtual",
+      "method": "addOnGlobalLayoutListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$24;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/FrameLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$25;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/FrameLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnLongClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Lorg/anothermonitor/ViewGraphic;",
+      "invocation_type": "virtual",
+      "method": "setOpaque",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$26;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Lorg/anothermonitor/ViewGraphic;",
+      "invocation_type": "virtual",
+      "method": "setSurfaceTextureListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ViewGraphic;",
+      "invocation_type": "virtual",
+      "method": "getViewTreeObserver",
+      "return_value": "Landroid/view/ViewTreeObserver;#800200",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$27;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/view/ViewTreeObserver;",
+      "invocation_type": "virtual",
+      "method": "addOnGlobalLayoutListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/Button;#167",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$28;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/Button;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/Button;#151",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$29;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/Button;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#212",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v6"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"Read interval:\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#267",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#267",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8",
+        "v9"
+      ],
+      "class": "Ljava/text/DecimalFormat;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "return_value": "null",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#267",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#267",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"Read interval: null s\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v5"
+      ],
+      "class": "Landroid/widget/TextView;",
+      "invocation_type": "virtual",
+      "method": "setText",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v5"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#214",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v8"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"Update interval:\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#269",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#269",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8",
+        "v9",
+        "v10"
+      ],
+      "class": "Ljava/text/DecimalFormat;",
+      "invocation_type": "virtual",
+      "method": "format",
+      "return_value": "null",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#269",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v8"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#269",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"Update interval: null s\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "v7"
+      ],
+      "class": "Landroid/widget/TextView;",
+      "invocation_type": "virtual",
+      "method": "setText",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v7"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#216",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v9"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"Graph interval width:\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8",
+        "v9"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#271",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#271",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#271",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8",
+        "v6"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#271",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v8"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"Graph interval width: 1 dp\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v7",
+        "v6"
+      ],
+      "class": "Landroid/widget/TextView;",
+      "invocation_type": "virtual",
+      "method": "setText",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v6"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/SeekBar;#213",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v9",
+        "v6"
+      ],
+      "class": "Landroid/widget/SeekBar;",
+      "invocation_type": "virtual",
+      "method": "setProgress",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$30;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v6",
+        "v9"
+      ],
+      "class": "Landroid/widget/SeekBar;",
+      "invocation_type": "virtual",
+      "method": "setOnSeekBarChangeListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v3"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/SeekBar;#215",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v6"
+      ],
+      "class": "Landroid/widget/SeekBar;",
+      "invocation_type": "virtual",
+      "method": "setProgress",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$31;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "v6"
+      ],
+      "class": "Landroid/widget/SeekBar;",
+      "invocation_type": "virtual",
+      "method": "setOnSeekBarChangeListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v4"
+      ],
+      "class": "Landroid/widget/SeekBar;",
+      "invocation_type": "virtual",
+      "method": "setProgress",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$32;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v4"
+      ],
+      "class": "Landroid/widget/SeekBar;",
+      "invocation_type": "virtual",
+      "method": "setOnSeekBarChangeListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v4"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/FrameLayout;#209",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lorg/anothermonitor/ActivityMain$33;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v5"
+      ],
+      "class": "Landroid/widget/FrameLayout;",
+      "invocation_type": "virtual",
+      "method": "setOnClickListener",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "v2"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "checkSelfPermission",
+      "return_value": "-1",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p0",
+        "v3",
+        "v4"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "requestPermissions",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroidx/core/app/ActivityCompat;",
+      "invocation_type": "virtual",
+      "method": "requestPermissions",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/SharedPreferences;",
+      "invocation_type": "virtual",
+      "method": "edit",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/TimeZone;",
+      "invocation_type": "virtual",
+      "method": "getTimeZone",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/Calendar;",
+      "invocation_type": "virtual",
+      "method": "getInstance",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Ljava/util/Calendar;",
+      "invocation_type": "virtual",
+      "method": "getTimeInMillis",
+      "return_value": "1796922051879L",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/SharedPreferences$Editor;",
+      "invocation_type": "virtual",
+      "method": "putLong",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/content/SharedPreferences$Editor;",
+      "invocation_type": "virtual",
+      "method": "apply",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967280",
+        "p4294967281"
+      ],
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/view/ViewStub;#218",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "p4294967281"
+      ],
+      "class": "Landroid/view/ViewStub;",
+      "invocation_type": "virtual",
+      "method": "inflate",
+      "return_value": "null",
+      "source": "REAL_DALVIK_INTERPRETER"
+    }
+  ],
+  "timestamp": "2026-12-10T17:00:51Z",
+  "total_api_calls": 212
+}

@@ -1,0 +1,306 @@
+{
+  "apk_name": "cpuspy_204.apk",
+  "main_class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+  "main_method": "onCreate",
+  "methods": [
+    {
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "entry_point": true,
+      "method": "onCreate",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/app/Application;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/ArrayList;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/util/HashMap;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lcom/bvalosek/cpuspy/CpuStateMonitor;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Landroid/app/Application;<super>",
+      "invocation_type": "virtual",
+      "method": "onCreate",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v15",
+        "v1",
+        "v2"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/CpuSpyApp;",
+      "invocation_type": "virtual",
+      "method": "getSharedPreferences",
+      "return_value": "Landroid/content/SharedPreferences;#18",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v1"
+      ],
+      "class": "<unknown>",
+      "invocation_type": "virtual",
+      "method": "length",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/CpuSpyApp;",
+      "invocation_type": "virtual",
+      "method": "loadOffsets",
+      "return_value": "0",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/io/FileInputStream;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/util/Log;",
+      "invocation_type": "virtual",
+      "method": "e",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/CpuSpyApp;",
+      "invocation_type": "virtual",
+      "method": "updateKernelVersion",
+      "return_value": "\"\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Landroid/app/Activity;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v5"
+      ],
+      "class": "Landroid/app/Activity;<super>",
+      "invocation_type": "virtual",
+      "method": "onCreate",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v2"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "setContentView",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "getApplicationContext",
+      "return_value": "Lcom/bvalosek/cpuspy/CpuSpyApp;#14",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/LinearLayout;#26",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#33",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#29",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#28",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#30",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#27",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v3",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViewById",
+      "return_value": "Landroid/widget/TextView;#31",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "findViews",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "<init>",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "v3"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "getString",
+      "return_value": "\"CPU Spy\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "v3"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#34",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2",
+        "p4294967293"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "append",
+      "return_value": "Ljava/lang/StringBuilder;#34",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v2"
+      ],
+      "class": "Ljava/lang/StringBuilder;",
+      "invocation_type": "virtual",
+      "method": "toString",
+      "return_value": "\"CPU Spy v2.0.4\"",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4",
+        "p4294967293"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "setTitle",
+      "return_value": "void",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v4"
+      ],
+      "class": "Lcom/bvalosek/cpuspy/ui/HomeActivity;",
+      "invocation_type": "virtual",
+      "method": "getIntent",
+      "return_value": "Landroid/content/Intent;#36",
+      "source": "REAL_DALVIK_INTERPRETER"
+    },
+    {
+      "arguments": [
+        "v5",
+        "p4294967293",
+        "v2"
+      ],
+      "class": "Landroid/content/Intent;",
+      "invocation_type": "virtual",
+      "method": "getBooleanExtra",
+      "return_value": "false",
+      "source": "REAL_DALVIK_INTERPRETER"
+    }
+  ],
+  "timestamp": "2026-12-10T17:01:11Z",
+  "total_api_calls": 31
+}

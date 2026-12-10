@@ -1,0 +1,1069 @@
+{
+ "chain_law": "C7: FIRST_DIVERGENCE = first applicable bit=0 while all earlier applicable bits=1",
+ "drops": {
+  "events": 0,
+  "frames": 0
+ },
+ "events": [
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 98,
+   "origin": "imageview-resid",
+   "path": "res/hJ.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230867,
+   "src_density": 0,
+   "width": 92
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 147.0
+   },
+   "height": 98,
+   "origin": "imageview-resid",
+   "path": "res/hJ.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230867,
+   "src_density": 320,
+   "width": 92
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 347.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 547.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 747.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 947.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1147.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1347.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1547.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1747.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 98,
+   "origin": "imageview-resid",
+   "path": "res/hJ.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230867,
+   "src_density": 0,
+   "width": 92
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 147.0
+   },
+   "height": 98,
+   "origin": "imageview-resid",
+   "path": "res/hJ.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230867,
+   "src_density": 320,
+   "width": 92
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 347.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 547.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 747.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 947.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1147.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1347.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1547.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 189.0,
+    "w": 177.0,
+    "x": 6.0,
+    "y": 1747.0
+   },
+   "height": 96,
+   "origin": "imageview-resid",
+   "path": "res/B2.png",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131230808,
+   "src_density": 320,
+   "width": 90
+  }
+ ],
+ "first_divergence": {
+  "bit": "DRAW_CALLED",
+  "earlier_passed": [
+   "ASSET_FOUND",
+   "RESOURCE_RESOLVED",
+   "DECODED",
+   "BITMAP_CREATED",
+   "VIEW_RECEIVED"
+  ],
+  "origin": "imageview-resid"
+ },
+ "frame_census": [
+  {
+   "frame": 0,
+   "nonwhite_px": 2036364,
+   "top_colors_rgb": [
+    2236962,
+    3158064,
+    8235,
+    16777215,
+    5701634,
+    20992,
+    17674,
+    5845504
+   ],
+   "total_px": 2073600,
+   "unique_colors": 284
+  },
+  {
+   "frame": 1,
+   "nonwhite_px": 2036364,
+   "top_colors_rgb": [
+    2236962,
+    3158064,
+    8235,
+    16777215,
+    5701634,
+    20992,
+    17674,
+    5845504
+   ],
+   "total_px": 2073600,
+   "unique_colors": 284
+  }
+ ],
+ "instrument": "MINIANDROID_GFX_PROVENANCE",
+ "screenshot": {
+  "SCREENSHOT_CAPTURED": true,
+  "nonwhite_px": 2036364,
+  "path": "evidence/coder06/v071_s35/run_b_repro/screenshot.png",
+  "unique_colors": 298
+ }
+}

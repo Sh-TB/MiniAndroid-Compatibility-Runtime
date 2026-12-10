@@ -1,0 +1,4962 @@
+{
+  "frame_count_requested": 60,
+  "frame_delay_ms": 300,
+  "frames": [
+    {
+      "event": "launch (no interaction)",
+      "file": "frame_000.png",
+      "index": 0,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_001.png",
+      "index": 1,
+      "looper_virtual_ms": 300,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_002.png",
+      "index": 2,
+      "looper_virtual_ms": 600,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_003.png",
+      "index": 3,
+      "looper_virtual_ms": 900,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_004.png",
+      "index": 4,
+      "looper_virtual_ms": 1200,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_005.png",
+      "index": 5,
+      "looper_virtual_ms": 1500,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_006.png",
+      "index": 6,
+      "looper_virtual_ms": 1800,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_007.png",
+      "index": 7,
+      "looper_virtual_ms": 2100,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_008.png",
+      "index": 8,
+      "looper_virtual_ms": 2400,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_009.png",
+      "index": 9,
+      "looper_virtual_ms": 2700,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_010.png",
+      "index": 10,
+      "looper_virtual_ms": 3000,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_011.png",
+      "index": 11,
+      "looper_virtual_ms": 3300,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_012.png",
+      "index": 12,
+      "looper_virtual_ms": 3600,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_013.png",
+      "index": 13,
+      "looper_virtual_ms": 3900,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_014.png",
+      "index": 14,
+      "looper_virtual_ms": 4200,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_015.png",
+      "index": 15,
+      "looper_virtual_ms": 4500,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_016.png",
+      "index": 16,
+      "looper_virtual_ms": 4800,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_017.png",
+      "index": 17,
+      "looper_virtual_ms": 5100,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_018.png",
+      "index": 18,
+      "looper_virtual_ms": 5400,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_019.png",
+      "index": 19,
+      "looper_virtual_ms": 5700,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_020.png",
+      "index": 20,
+      "looper_virtual_ms": 6000,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_021.png",
+      "index": 21,
+      "looper_virtual_ms": 6300,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_022.png",
+      "index": 22,
+      "looper_virtual_ms": 6600,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_023.png",
+      "index": 23,
+      "looper_virtual_ms": 6900,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_024.png",
+      "index": 24,
+      "looper_virtual_ms": 7200,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_025.png",
+      "index": 25,
+      "looper_virtual_ms": 7500,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_026.png",
+      "index": 26,
+      "looper_virtual_ms": 7800,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_027.png",
+      "index": 27,
+      "looper_virtual_ms": 8100,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_028.png",
+      "index": 28,
+      "looper_virtual_ms": 8400,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_029.png",
+      "index": 29,
+      "looper_virtual_ms": 8700,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_030.png",
+      "index": 30,
+      "looper_virtual_ms": 9000,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_031.png",
+      "index": 31,
+      "looper_virtual_ms": 9300,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_032.png",
+      "index": 32,
+      "looper_virtual_ms": 9600,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_033.png",
+      "index": 33,
+      "looper_virtual_ms": 9900,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_034.png",
+      "index": 34,
+      "looper_virtual_ms": 10200,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_035.png",
+      "index": 35,
+      "looper_virtual_ms": 10500,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_036.png",
+      "index": 36,
+      "looper_virtual_ms": 10800,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_037.png",
+      "index": 37,
+      "looper_virtual_ms": 11100,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_038.png",
+      "index": 38,
+      "looper_virtual_ms": 11400,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_039.png",
+      "index": 39,
+      "looper_virtual_ms": 11700,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_040.png",
+      "index": 40,
+      "looper_virtual_ms": 12000,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_041.png",
+      "index": 41,
+      "looper_virtual_ms": 12300,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_042.png",
+      "index": 42,
+      "looper_virtual_ms": 12600,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_043.png",
+      "index": 43,
+      "looper_virtual_ms": 12900,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_044.png",
+      "index": 44,
+      "looper_virtual_ms": 13200,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_045.png",
+      "index": 45,
+      "looper_virtual_ms": 13500,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_046.png",
+      "index": 46,
+      "looper_virtual_ms": 13800,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_047.png",
+      "index": 47,
+      "looper_virtual_ms": 14100,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_048.png",
+      "index": 48,
+      "looper_virtual_ms": 14400,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_049.png",
+      "index": 49,
+      "looper_virtual_ms": 14700,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_050.png",
+      "index": 50,
+      "looper_virtual_ms": 15000,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_051.png",
+      "index": 51,
+      "looper_virtual_ms": 15300,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_052.png",
+      "index": 52,
+      "looper_virtual_ms": 15600,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_053.png",
+      "index": 53,
+      "looper_virtual_ms": 15900,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_054.png",
+      "index": 54,
+      "looper_virtual_ms": 16200,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_055.png",
+      "index": 55,
+      "looper_virtual_ms": 16500,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_056.png",
+      "index": 56,
+      "looper_virtual_ms": 16800,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_057.png",
+      "index": 57,
+      "looper_virtual_ms": 17100,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_058.png",
+      "index": 58,
+      "looper_virtual_ms": 17400,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_059.png",
+      "index": 59,
+      "looper_virtual_ms": 17700,
+      "png_sha256": "581933d453563e4b57fc4d46fc8fe0d1aa52ee1bc6fa7528e974da8803fcc80b",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ad3b18a63827ddeea435bcb8a8ee305ef990297e2d857671f0f51a602daa0894",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "0 MHz  [Core 1: 0%]\n (0 MHz - 0 MHz)",
+          "view_id": 557
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core1: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 560
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core2: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 563
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core3: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 566
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core4: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 569
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core5: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 572
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core6: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 575
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core7: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 578
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Core8: 0%\n 300 MHz [0%]\n (300 MHz - 2.0 GHz)",
+          "view_id": 581
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Settings",
+          "view_id": 1161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Show Notification",
+          "view_id": 1162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Hide Notification",
+          "view_id": 1163
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "About",
+          "view_id": 1164
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Exit",
+          "view_id": 1165
+        }
+      ]
+    }
+  ],
+  "runnables_fired_total": 0,
+  "screen": {
+    "height": 1920,
+    "width": 1080
+  }
+}

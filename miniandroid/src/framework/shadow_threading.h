@@ -102,6 +102,28 @@ extern std::atomic<uint32_t> g_f689_active_drained;
 // main-thread queue (the CPU Stats onCreate/bind starvation, measured).
 // The RuntimeShadow arm writes (wake_ms, or INT64_MIN = no park); the
 // interpreter loop + the drained-body executor consume and clear.
+//
+// F-NEW-868 (S35, #599): the SLEEP-FIRST RESUME SKIP channel. The park
+// protocol re-drains the body's run() from pc=0 (the engine has no frame
+// continuation). For the WORK-FIRST loop shape (while(r){ tick();
+// sleep(T); } — anuto GameLoop, the F-150 corpus) a restart-resume is
+// CORRECT: each resume re-runs one tick and parks at the next sleep. For
+// the SLEEP-FIRST shape (while(r){ sleep(T); gather(); } — cpustats'
+// GatherThread, verified: 3 resumes at frames 17/34/51, ZERO /proc/stat
+// reads — every restart re-entered the loop-head sleep before the work)
+// a restart-resume NEVER reaches the work. The law: when the body's FIRST
+// park happens with NO real-DEX method invocation since body entry (a
+// bridge-only prefix: Log.i + field reads + the sleep), the body is
+// classified sleep-first ONCE; every resume of a sleep-first body marks
+// ONE sleep as ALREADY ELAPSED (the wake time has passed — a real thread
+// would simply return from it), so the re-run passes the loop-head sleep,
+// executes one iteration of work, and parks at the NEXT sleep. Cadence:
+// exactly one work unit per wake — the AOSP thread semantics. Multi-sleep
+// iteration bodies are approximated (documented limitation: only the
+// loop-head sleep is skipped). The engine sets this before re-draining a
+// sleep-first body; the SystemClock.sleep (RuntimeShadow) and
+// Thread.sleep (engine bridge) arms consume it once, depth-1 bodies only.
+extern std::atomic<int> g_f868_skip_sleep_once;
 extern std::atomic<int64_t> g_f642_sc_park_wake;
 
 class ThreadShadow : public Shadow {
@@ -290,11 +312,47 @@ public:
         return true;
     }
 
+    // ── F-NEW-866/#599 + F-NEW-868 read-only probes ─────────────────────
+    // has_yielded_bodies(): parked work still exists — a drain-to-deadline
+    // may not exit while a parked body holds work inside the window even
+    // when the Handler queue itself is empty (run A: queue empty, the
+    // GatherThread parked at wake=5000 — the sampler was the ONLY pending
+    // work and nothing ever resumed it).
+    bool has_yielded_bodies() const { return !yielded_threads_.empty(); }
+    // earliest_yielded_wake_ms(): the earliest parked wake (INT64_MAX when
+    // none) — the next scheduler gate is min(Handler-queue head,
+    // earliest parked wake); both channels advance the ONE virtual clock.
+    int64_t earliest_yielded_wake_ms() const {
+        int64_t best = INT64_MAX;
+        for (const auto& kv : yielded_threads_)
+            if (kv.second.second < best) best = kv.second.second;
+        return best;
+    }
+    // F-NEW-868: sleep-first loop-shape classification — STICKY: derived
+    // ONCE at the body's FIRST park (bridge-only prefix since body entry =
+    // the loop head sleeps before any real-DEX work) and never re-derived
+    // (a skip-resume's drain includes the work, which would flip the shape
+    // and alternate the resume law half-speed). Absent = unclassified.
+    void classify_thread_loop_shape(uint32_t thread_oid, bool sleep_first) {
+        if (!thread_oid) return;
+        thread_loop_shape_.insert({thread_oid, sleep_first});
+    }
+    bool thread_loop_shape_known(uint32_t thread_oid) const {
+        return thread_loop_shape_.count(thread_oid) != 0;
+    }
+    bool thread_is_sleep_first(uint32_t thread_oid) const {
+        auto it = thread_loop_shape_.find(thread_oid);
+        return it != thread_loop_shape_.end() && it->second;
+    }
+
 private:
     uint32_t main_thread_id_ = 0;
     std::map<uint32_t, uint32_t> runnables_;              // thread → target
     std::vector<std::pair<uint32_t, uint32_t>> pending_starts_;
     std::map<uint32_t, std::pair<uint32_t, int64_t>> yielded_threads_;
+    // F-NEW-868: sticky loop-shape classification per thread body
+    // (true = sleep-first, false = work-first; absent = unclassified).
+    std::map<uint32_t, bool> thread_loop_shape_;
     uint32_t active_drained_thread_ = 0;  // F-110d: 0 = main thread
     // [S193-C8] F-C8-185/199 per-thread observable state (engine-member
     // state per F-025 — no static locals).

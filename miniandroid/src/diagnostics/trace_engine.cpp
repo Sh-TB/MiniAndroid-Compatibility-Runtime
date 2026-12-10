@@ -147,6 +147,24 @@ void TraceEngine::record_error(const std::string& type, const std::string& messa
 }
 
 void TraceEngine::log_screenshot(const std::string& path, int width, int height, size_t size) {
+    // F-NEW-869 (S35, #770 finding 1): stage_capture_output runs twice per
+    // run (the initial pass + the F-NEW-198 final re-capture of the SAME
+    // file) — the previous unconditional push duplicated the record and
+    // the markdown report rendered TWO identical "Output Frame" sections
+    // per screenshot. AOSP screencap semantics: one file, one latest
+    // capture — UPDATE the record in place (the final pass owns the
+    // freshest width/height/size).
+    for (auto& ss : screenshots_) {
+        if (ss.file_path == path) {
+            ss.width = width;
+            ss.height = height;
+            ss.file_size_bytes = size;
+            ss.timestamp_ms = get_timestamp_ms();
+            info("TraceEngine", "log_screenshot",
+                 "Screenshot re-captured (record updated in place): " + path);
+            return;
+        }
+    }
     ScreenshotRecord ss;
     ss.file_path = path;
     ss.width = width;
@@ -224,10 +242,15 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
     oss << "- **APK:** `" << apk_path << "`\n";
     oss << "- **Package:** `" << app_name << "`\n";
     oss << "- **Status:** ";
+    // F-NEW-869 (S35, #770 finding 2): the status line is the PROCESS-level
+    // verdict (rc / boot-stage success) — it must never read as an
+    // app-level success claim. BUILD_AND_RUNTIME_DIAGNOSTICS §D mandates
+    // the itemized statements; the §D Verification Checklist section below
+    // carries them, and this line points at it.
     if (status == "SUCCESS") {
-        oss << "**SUCCESS** ✅\n";
+        oss << "**SUCCESS (process-level)** ✅ — see the §D Verification Checklist below\n";
     } else {
-        oss << "**FAILURE** ❌\n";
+        oss << "**FAILURE** ❌ — see the §D Verification Checklist below\n";
     }
     oss << "\n";
     
@@ -235,7 +258,15 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
     oss << "## Metrics\n\n";
     oss << "| Metric | Value |\n";
     oss << "|--------|-------|\n";
-    oss << "| APIs Called | " << metrics_.api_calls_count << " |\n";
+    // F-NEW-869 (S35, #770 finding 3): the old "| APIs Called |" row counted
+    // category=="API" traces — a counter NOTHING in the pipeline increments
+    // (always 0) — while the API Trace Summary table below listed hundreds
+    // of ENGINE-STAGE records. App-level dispatch and engine-stage tracing
+    // are different inventories: label the stage count here and point at
+    // api_calls.json (the ExecutionObservatory record) for the
+    // authoritative app-level API inventory.
+    oss << "| Engine-stage trace records | " << traces_.size() << " |\n";
+    oss << "| App-level API calls | see api_calls.json (authoritative inventory) |\n";
     oss << "| Frames Rendered | " << metrics_.frames_rendered << " |\n";
     oss << "| Execution Time | " << metrics_.duration_ms << "ms |\n";
     oss << "| Memory Peak | " << format_bytes(metrics_.memory_peak_bytes) << " |\n";
@@ -246,7 +277,7 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
     // API Call Summary
     auto class_summary = get_call_summary_by_class();
     
-    oss << "## API Trace Summary\n\n";
+    oss << "## API Trace Summary (engine-stage records by class)\n\n";
     oss << "| Class | Calls |\n";
     oss << "|-------|-------|\n";
     
@@ -297,6 +328,53 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
             oss << "![Screenshot](" << ss.file_path << ")\n\n";
         }
     }
+    
+    // ── F-NEW-869 (S35, #770 finding 2): §D VERIFICATION CHECKLIST ──────
+    // BUILD_AND_RUNTIME_DIAGNOSTICS §D mandates SEPARATE statements for
+    // process started / reached expected screen / interaction completed /
+    // expected visual produced / exited normally. A process-level SUCCESS
+    // never proves the app's purpose-data rendered (live face: cpustats
+    // #599 S34 run A — rc=0 + all usage% zero). Every row is stated with
+    // an explicit verdict derived from THIS engine's own records; what
+    // cannot be derived here is stated NOT_PROVEN — never silently
+    // claimed.
+    oss << "## §D Verification Checklist\n\n";
+    oss << "| §D item | Verdict | Evidence basis |\n";
+    oss << "|---------|---------|----------------|\n";
+    {
+        bool started = false;
+        bool interaction = false;
+        for (const auto& t : traces_) {
+            if (t.source_method.rfind("stage_", 0) == 0) {
+                started = true;
+                if (t.source_method != "stage_load_apk" &&
+                    t.source_method != "stage_parse_dex" &&
+                    t.source_method != "stage_load_classes" &&
+                    t.source_method != "stage_initialize_runtime" &&
+                    t.source_method != "stage_execute_application" &&
+                    t.source_method != "stage_render_frame" &&
+                    t.source_method != "stage_capture_output")
+                    interaction = true;
+            }
+        }
+        oss << "| Process started | " << (started ? "PROVEN" : "NOT_PROVEN")
+            << " | engine stage records in this session |\n";
+        oss << "| Reached expected screen | "
+            << (metrics_.frames_rendered > 0 ? "PROVEN" : "NOT_PROVEN")
+            << " | frames rendered = " << metrics_.frames_rendered << " |\n";
+        oss << "| Interaction completed | "
+            << (interaction ? "PROVEN" : "NOT_PROVEN")
+            << " | interaction stage records (tap/click/ime/frames/drain) |\n";
+        oss << "| Expected visual produced | "
+            << (!screenshots_.empty() ? "PARTIAL" : "NOT_PROVEN")
+            << " | a frame was captured; the app's PURPOSE-DATA content is "
+               "not derivable from process signals — inspect view_tree.json "
+               "text rows (NOT_PROVEN until verified there) |\n";
+        oss << "| Exited normally | "
+            << (status == "SUCCESS" ? "PROVEN" : "NOT_PROVEN")
+            << " | caller-reported process status = " << status << " |\n";
+    }
+    oss << "\n";
     
     // Session info
     oss << "## Session Info\n\n";

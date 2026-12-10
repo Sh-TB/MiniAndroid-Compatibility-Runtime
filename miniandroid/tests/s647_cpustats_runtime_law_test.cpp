@@ -237,6 +237,65 @@ int main(int argc, char** argv) {
                "save/restore law leaves the main face intact");
     }
 
+    // ── F-NEW-866/868: the timed-sampler lifecycle laws (S35, #599) ──
+    // The plain-run drain-to-deadline probes + the sleep-first resume skip
+    // registry: parked bodies ARE pending work (has_yielded_bodies), the
+    // next scheduler gate is min(queue head, earliest parked wake), and
+    // the loop-shape classification is sticky per thread body.
+    {
+        auto* ts86x = registry.find_as<flw::ThreadShadow>();
+        record("f866_threadshadow_present", ts86x != nullptr,
+               "the yielded-thread registry exists");
+        if (ts86x) {
+            uint32_t gatherer = heap.allocate("Le0/q;", 0, 0);
+            // Nothing parked yet: no pending bodies, gate = INT64_MAX.
+            record("f866_no_bodies_initial", !ts86x->has_yielded_bodies(),
+                   "empty registry reports no pending bodies");
+            record("f866_earliest_wake_max",
+                   ts86x->earliest_yielded_wake_ms() == INT64_MAX,
+                   "earliest wake on empty registry = INT64_MAX");
+            // Park the GatherThread at wake=5000 (run A ground truth).
+            ts86x->mark_thread_yielded(gatherer, gatherer, 5000);
+            record("f866_body_pending", ts86x->has_yielded_bodies(),
+                   "a parked body is pending work");
+            record("f866_earliest_wake_5000",
+                   ts86x->earliest_yielded_wake_ms() == 5000,
+                   "earliest parked wake = 5000 (the run-A park)");
+            // Not due before the wake; due at/after it (the F-150 law).
+            uint32_t o = 0, t = 0;
+            record("f866_not_due_early",
+                   !ts86x->take_due_yielded(4999, o, t),
+                   "poll-timeout before the wake returns nothing");
+            record("f866_due_at_wake",
+                   ts86x->take_due_yielded(5000, o, t) && o == gatherer,
+                   "the boundary at/after the wake resumes the body");
+            record("f866_resumed_body_unregistered",
+                   !ts86x->has_yielded_bodies(),
+                   "the resumed body leaves the pending set");
+            // F-NEW-868: sticky loop-shape classification.
+            record("f868_shape_unknown_initial",
+                   !ts86x->thread_loop_shape_known(gatherer),
+                   "unclassified before the first park");
+            ts86x->classify_thread_loop_shape(gatherer, true);
+            record("f868_sleep_first_sticky",
+                   ts86x->thread_is_sleep_first(gatherer),
+                   "classified sleep-first (bridge-only prefix)");
+            // Re-classification attempts must NOT flip the sticky shape
+            // (a skip-resume drain includes the work — the alternation
+            // guard).
+            ts86x->classify_thread_loop_shape(gatherer, false);
+            record("f868_shape_not_rederived",
+                   ts86x->thread_is_sleep_first(gatherer),
+                   "classify() on a known body is a no-op (sticky law)");
+            uint32_t gameloop = heap.allocate("Lcom/example/GameLoop;", 0, 0);
+            ts86x->classify_thread_loop_shape(gameloop, false);
+            record("f868_work_first_classified",
+                   ts86x->thread_loop_shape_known(gameloop) &&
+                       !ts86x->thread_is_sleep_first(gameloop),
+                   "a work-first body keeps the unmodified resume cadence");
+        }
+    }
+
     std::cout << "s647: " << g_pass << "/" << (g_pass + g_fail) << "\n";
     return g_fail == 0 ? 0 : 1;
 }

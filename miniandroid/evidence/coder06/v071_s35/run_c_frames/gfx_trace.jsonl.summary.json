@@ -1,0 +1,8 @@
+{
+ "events_dropped": 0,
+ "events_written": 0,
+ "first_missing_transition": null,
+ "gl_frames": 0,
+ "instrument": "MINIANDROID_GFX_TRACE",
+ "schema": 1
+}
