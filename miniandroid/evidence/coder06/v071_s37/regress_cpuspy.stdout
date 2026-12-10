@@ -1,0 +1,1034 @@
+[*] TRACE-LIVE enabled (bounded default preset: boot+gfx+provenance+file-io, failure-first)
+[*] DUMP-VIEW-TREE enabled (view_tree.json after final capture)
+[*] MAX-SECONDS enabled (30 s wall-clock soft budget)
+[*] Running APK: /home/z/my-project/research/cpuspy_204.apk
+[*] Output directory: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_cpuspy
+[ROUTE] NO_PROFILE for stem=cpuspy_204 — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[TRACE] 1 RUN_START state=apk=/home/z/my-project/research/cpuspy_204.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=11.4609
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$color; offset=0x42fd static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$color; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$drawable; offset=0x4303 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$drawable; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$id; offset=0x430e static_fields=15 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$id; with_defaults=15/15
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$layout; offset=0x435a static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$layout; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$menu; offset=0x4365 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$menu; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$mipmap; offset=0x436b static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$mipmap; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$string; offset=0x4376 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$style; offset=0x437c static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$style; with_defaults=1/1
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=0
+[BOOT-RSS] stage=parse_dex rss_mb=12.4375
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/research/cpuspy_204.apk named_ids=25 types=8
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=21
+[BOOT-RSS] stage=initialize_runtime rss_mb=20.4883
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=21
+[BOOT-RSS] stage=load_classes rss_mb=20.4883
+[TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
+[DATA-ROOT] fresh-data-per-run: reset com.zoffcc.applications.cpuspy (removed 7 entries)
+[DATA-ROOT] fresh-data-per-run: reset com.zoffcc.applications.cpuspy (removed 7 entries)
+[DATA-ROOT] context package = com.zoffcc.applications.cpuspy (data dir runtime/data/data/data/com.zoffcc.applications.cpuspy)
+[S123-ACTION-REG] activities=1 action_targets=1
+FONT_SOURCE apk=/home/z/my-project/research/cpuspy_204.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 67 entries (17 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'com.bvalosek.cpuspy.ui.HomeActivity'
+[ARSC-VALUES] apk=/home/z/my-project/research/cpuspy_204.apk strings=1 colors=1 dimens=0 bools=0 integers=0 raw=0 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "CPU Spy" (resid @0x7f070000)
+[A7b] icon @0x7f060000 -> res/BW.xml (448 bytes) DECODED 189x189 adaptive-icon->rgba rgba_bytes=142884 fnv1a=0xc4c22c37ad2115c6
+[EXP093-APP] Manifest declares Application class: Lcom/bvalosek/cpuspy/CpuSpyApp; (engine binds it post-DEX-inject)
+[BMF-RESOLVER] registering resolver EARLY (entries=14)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE-AUTO] runtime/data/data/app ok=1 install store absent — nothing to auto-index
+[C7-W8] install-store auto-index root=runtime/data packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] com.zoffcc.applications.cpuspy ok=1 components: a=1 s=0 r=0 p=0
+[R341-APP] instantiating Application Lcom/bvalosek/cpuspy/CpuSpyApp; obj#14 (post-DEX-inject, AOSP order)
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Application;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Application;.<init> caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.<init>
+[EXP062-INIT] Lcom/bvalosek/cpuspy/CpuStateMonitor; static_fields=3 with_defaults=3
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init> dex_report=YES
+[TRY-ENTRY] Ljava/util/ArrayList;.<init> dex_report=YES
+[TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
+[MEM] method_exit: Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init> insns=8 RSS=38.2539 MB
+[R341-APP] <init> OK
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.attachBaseContext dex_report=YES
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate dex_report=YES
+[TRY-ENTRY] Landroid/app/Application;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Application;.onCreate caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Application;.onCreate method_id=6 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate
+[S71-ANCESTRY] re-dispatch Landroid/app/Application; as Landroid/content/Context; for .onCreate
+[S186I-STUB] Landroid/content/Context;.onCreate argc=1 caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.loadOffsets dex_report=YES
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.getSharedPreferences dex_report=YES
+[F-NEW-801-PREFS-A] getString key=offsets handled_heap=0
+[TRY-ENTRY] Ljava/lang/String;.length dex_report=YES
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion dex_report=YES
+[TRY-ENTRY] Ljava/io/FileInputStream;.<init> dex_report=YES
+[REC-MISS] Ljava/io/FileInputStream;.<init> caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion
+[PATH-LAW] DENIED FileInputStream "/proc/version" → FileNotFoundException (AOSP contract)
+[SYNTH-EXC] STREAM-OPEN (deferred): Ljava/io/FileNotFoundException; (/proc/version (open failed: EACCES — path is outside the Android app namespace)) method=Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion pc=4 → deferred handler @0x0x20 type=Ljava/lang/Exception;
+[TRY-ENTRY] Landroid/util/Log;.e dex_report=YES
+[REC-MISS] Landroid/util/Log;.e caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion
+LOG/e/CpuSpyApp: Problem reading kernel version file
+[R341-APP] onCreate OK ins=32
+[R341-APP] identity published to ActivityShadow
+[R341-APP] bound application obj#14 (Lcom/bvalosek/cpuspy/CpuSpyApp;)
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+[F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=21)
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.attachBaseContext dex_report=YES
+[U0113-ACTIVITY] activity heap object #21 (Lcom/bvalosek/cpuspy/ui/HomeActivity;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lcom/bvalosek/cpuspy/ui/HomeActivity;' id=21
+[TRY-ENTRY] Landroid/app/Activity;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=1 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP062-INIT] Lcom/bvalosek/cpuspy/R$layout; static_fields=2 with_defaults=2
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=onCreate pc=7 field=Lcom/bvalosek/cpuspy/R$layout;.home_layout value=2130968576
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.setContentView dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Lcom/bvalosek/cpuspy/ui/HomeActivity; args=1 arg0_kind=0 arg0_int=2130968576
+[U007-INFLATE] setContentView(layoutResId=0x7f040000)
+[S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
+[U007-INFLATE] root_id=22 views=12 strings=0 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=22 recorded for first-traversal attach+measure
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.getApplicationContext dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP062-INIT] Lcom/bvalosek/cpuspy/ui/HomeActivity; static_fields=2 with_defaults=2
+[CLASS_INIT] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=<clinit> bytecode_size=1
+[MEM] method_exit: Lcom/bvalosek/cpuspy/ui/HomeActivity;.<clinit> insns=1 RSS=38.5117 MB
+[CLASS_INIT] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=<clinit> result=OK engine=0x7ffe1a6989a8 storage_size=44
+[EXP062-INIT] Lcom/bvalosek/cpuspy/R$id; static_fields=15 with_defaults=15
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=0 field=Lcom/bvalosek/cpuspy/R$id;.ui_states_view value=2130903052
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903052
+[EXP088-B-DBG] findViewById: target=0x7f03000c content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f03000c) → view_id=26
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=10 field=Lcom/bvalosek/cpuspy/R$id;.ui_kernel_string value=2130903049
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903049
+[EXP088-B-DBG] findViewById: target=0x7f030009 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030009) → view_id=33
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=20 field=Lcom/bvalosek/cpuspy/R$id;.ui_additional_states value=2130903043
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903043
+[EXP088-B-DBG] findViewById: target=0x7f030003 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030003) → view_id=29
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=30 field=Lcom/bvalosek/cpuspy/R$id;.ui_header_additional_states value=2130903047
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903047
+[EXP088-B-DBG] findViewById: target=0x7f030007 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030007) → view_id=28
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=40 field=Lcom/bvalosek/cpuspy/R$id;.ui_header_total_state_time value=2130903048
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903048
+[EXP088-B-DBG] findViewById: target=0x7f030008 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030008) → view_id=30
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=50 field=Lcom/bvalosek/cpuspy/R$id;.ui_states_warning value=2130903053
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903053
+[EXP088-B-DBG] findViewById: target=0x7f03000d content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f03000d) → view_id=27
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=60 field=Lcom/bvalosek/cpuspy/R$id;.ui_total_state_time value=2130903054
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903054
+[EXP088-B-DBG] findViewById: target=0x7f03000e content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f03000e) → view_id=31
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[EXP062-INIT] Lcom/bvalosek/cpuspy/R$string; static_fields=1 with_defaults=1
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=onCreate pc=28 field=Lcom/bvalosek/cpuspy/R$string;.app_name value=2131165184
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[RES-F136] getString resid=0x7f070000 → "CPU Spy"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Lcom/bvalosek/cpuspy/ui/HomeActivity; as Landroid/app/Activity; for .setTitle
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .setTitle
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .setTitle
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S186I-STUB] Landroid/content/Context;.setTitle argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getIntent class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP057-INTENT] getIntent → intent_id=36 (synthetic)
+[REC-MISS] Landroid/content/Intent;.getBooleanExtra caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lcom/bvalosek/cpuspy/ui/HomeActivity; runtime_class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[G07-LIFECYCLE] Lcom/bvalosek/cpuspy/ui/HomeActivity;.onStart() dispatched via DEX engine (ok=0, instructions=0)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lcom/bvalosek/cpuspy/ui/HomeActivity; runtime_class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Landroid/app/Activity; runtime_class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[REC-MISS] Landroid/app/Activity;.onResume caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onResume method_id=3 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S186I-STUB] Landroid/content/Context;.onResume argc=1 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume
+[REC-MISS] Landroid/os/AsyncTask;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity$RefreshStateDataTask;.<init>
+[REC-MISS] Ljava/io/FileInputStream;.<init> caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[SYSFS-MODEL] virtual8: 8 cores, min 300000 max 2000000 kHz, deterministic virtual data (not host telemetry)
+[F104-FIS] stream=o39 path="runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state" present=1 caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[EXP071-WRAP] Ljava/io/InputStreamReader;.<init> propagated asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state from 39 to 40
+[EXP071-ASSET] Ljava/io/InputStreamReader;.<init> this=40 wrapped=39 asset="file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state"
+[EXP071-WRAP] Ljava/io/BufferedReader;.<init> propagated asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state from 40 to 41
+[EXP071-ASSET] Ljava/io/BufferedReader;.<init> this=41 wrapped=40 asset="file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state"
+[REC-MISS] Ljava/util/List;.clear caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[EXP071-READLINE] line="300000 1000" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("300000", radix 10) → 300000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1000", radix 10) → 1000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=300000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1000
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] line="550000 1040" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("550000", radix 10) → 550000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1040", radix 10) → 1040
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=550000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1040
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] line="800000 1080" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("800000", radix 10) → 800000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1080", radix 10) → 1080
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=800000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1080
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] line="1050000 1120" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1050000", radix 10) → 1050000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1120", radix 10) → 1120
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1050000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1120
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] line="1300000 1160" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1300000", radix 10) → 1300000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1160", radix 10) → 1160
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1300000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1160
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] line="1550000 1200" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1550000", radix 10) → 1550000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1200", radix 10) → 1200
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1550000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1200
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] line="1800000 1240" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1800000", radix 10) → 1800000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1240", radix 10) → 1240
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1800000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1240
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] line="2050000 1280" asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("2050000", radix 10) → 2050000
+[REC-MISS] Ljava/lang/Long;.parseLong caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[PARSE] Ljava/lang/Long;.parseLong("1280", radix 10) → 1280
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=2050000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1280
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.readInStates
+[EXP071-READLINE] EOF asset=file:runtime/data/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state
+[REC-MISS] Landroid/os/SystemClock;.elapsedRealtime caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[M3-CLOCK] SystemClock.elapsedRealtime -> 0ms virtual hs=0x7ffe1a697c10
+[REC-MISS] Landroid/os/SystemClock;.uptimeMillis caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[M3-CLOCK] SystemClock.uptimeMillis -> 0ms virtual hs=0x7ffe1a697c10
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=0
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=0
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[REC-MISS] Ljava/util/Collections;.sort caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[REC-MISS] Landroid/util/Log;.d caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.log
+LOG/d/CpuSpy: finished data update
+[REC-MISS] Landroid/widget/LinearLayout;.removeAllViews caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S27-W5-ITER-MINT] it=o62 src=o16 live_n=9
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=300000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1000
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=550000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1040
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=800000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1080
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1050000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1120
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1300000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1160
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.freq caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1550000
+[M3-LONG-PUT] field=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.duration caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuState;.<init> value=1200
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/lang/Long;.valueOf caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Map;.containsKey caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/List;.add caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[S27-W5-ITER-MINT] it=o81 src=o61 live_n=9
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/view/LayoutInflater;.from caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[REC-MISS] Landroid/view/LayoutInflater;.inflate caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S27-W5-ITER-MINT] it=o90 src=o16 live_n=9
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Map;.entrySet caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Set;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=53 → FOUND view_id=85 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=53 → FOUND view_id=86 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=53 → FOUND view_id=87 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=53 → FOUND view_id=88 (receiver subtree)
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o85 len=7 "300 MHz"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o87 len=3 "10%"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o86 len=7 "0:00:10"
+[REC-MISS] Landroid/widget/ProgressBar;.setProgress caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=83 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[REC-MISS] Landroid/widget/LinearLayout;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=83
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/view/LayoutInflater;.from caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[REC-MISS] Landroid/view/LayoutInflater;.inflate caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S27-W5-ITER-MINT] it=o106 src=o16 live_n=9
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Map;.entrySet caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Set;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=63 → FOUND view_id=101 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=63 → FOUND view_id=102 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=63 → FOUND view_id=103 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=63 → FOUND view_id=104 (receiver subtree)
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o101 len=7 "550 MHz"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o103 len=3 "11%"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o102 len=7 "0:00:10"
+[REC-MISS] Landroid/widget/ProgressBar;.setProgress caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=99 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[REC-MISS] Landroid/widget/LinearLayout;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=99
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/view/LayoutInflater;.from caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[REC-MISS] Landroid/view/LayoutInflater;.inflate caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S27-W5-ITER-MINT] it=o122 src=o16 live_n=9
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Map;.entrySet caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Set;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=73 → FOUND view_id=117 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=73 → FOUND view_id=118 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=73 → FOUND view_id=119 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=73 → FOUND view_id=120 (receiver subtree)
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o117 len=7 "800 MHz"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o119 len=3 "11%"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o118 len=7 "0:00:10"
+[REC-MISS] Landroid/widget/ProgressBar;.setProgress caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=115 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[REC-MISS] Landroid/widget/LinearLayout;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=115
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/view/LayoutInflater;.from caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[REC-MISS] Landroid/view/LayoutInflater;.inflate caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S27-W5-ITER-MINT] it=o138 src=o16 live_n=9
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Map;.entrySet caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Set;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=83 → FOUND view_id=133 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=83 → FOUND view_id=134 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=83 → FOUND view_id=135 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=83 → FOUND view_id=136 (receiver subtree)
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o133 len=8 "1050 MHz"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o135 len=3 "12%"
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S18M-TEXT] setText view=o134 len=7 "0:00:11"
+[REC-MISS] Landroid/widget/ProgressBar;.setProgress caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=131 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[REC-MISS] Landroid/widget/LinearLayout;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Landroid/view/ViewGroup;.addView caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=131
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/view/LayoutInflater;.from caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[REC-MISS] Landroid/view/LayoutInflater;.inflate caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S27-W5-ITER-MINT] it=o154 src=o16 live_n=9
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.next caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Map;.entrySet caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Set;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=93 → FOUND view_id=149 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=93 → FOUND view_id=150 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=93 → FOUND view_id=151 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=93 → FOUND view_id=152 (receiver subtree)
+[S18M-TEXT] setText view=o149 len=8 "1300 MHz"
+[S18M-TEXT] setText view=o151 len=3 "12%"
+[S18M-TEXT] setText view=o150 len=7 "0:00:11"
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=147 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=147
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[S27-W5-ITER-MINT] it=o170 src=o16 live_n=9
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=a3 → FOUND view_id=165 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=a3 → FOUND view_id=166 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=a3 → FOUND view_id=167 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=a3 → FOUND view_id=168 (receiver subtree)
+[S18M-TEXT] setText view=o165 len=8 "1550 MHz"
+[S18M-TEXT] setText view=o167 len=3 "13%"
+[S18M-TEXT] setText view=o166 len=7 "0:00:12"
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=163 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=163
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[S27-W5-ITER-MINT] it=o186 src=o16 live_n=9
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=b3 → FOUND view_id=181 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=b3 → FOUND view_id=182 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=b3 → FOUND view_id=183 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=b3 → FOUND view_id=184 (receiver subtree)
+[S18M-TEXT] setText view=o181 len=8 "1800 MHz"
+[S18M-TEXT] setText view=o183 len=3 "13%"
+[S18M-TEXT] setText view=o182 len=7 "0:00:12"
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=179 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=179
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=6 field=Lcom/bvalosek/cpuspy/R$layout;.state_row value=2130968577
+[W2-ATTR] framework attr 0x01010078 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[S27-W5-ITER-MINT] it=o202 src=o16 live_n=9
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=94 field=Lcom/bvalosek/cpuspy/R$id;.ui_freq_text value=2130903046
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030006 receiver=c3 → FOUND view_id=197 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=102 field=Lcom/bvalosek/cpuspy/R$id;.ui_duration_text value=2130903045
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030005 receiver=c3 → FOUND view_id=198 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=110 field=Lcom/bvalosek/cpuspy/R$id;.ui_percentage_text value=2130903050
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f03000a receiver=c3 → FOUND view_id=199 (receiver subtree)
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=generateStateRow pc=118 field=Lcom/bvalosek/cpuspy/R$id;.ui_bar value=2130903044
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f030004 receiver=c3 → FOUND view_id=200 (receiver subtree)
+[S18M-TEXT] setText view=o197 len=8 "2050 MHz"
+[S18M-TEXT] setText view=o199 len=3 "14%"
+[S18M-TEXT] setText view=o198 len=7 "0:00:12"
+[S186I-STUB] Landroid/widget/ProgressBar;.setProgress argc=2 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=2 this_id=26 this_class=Landroid/widget/LinearLayout; child_type=7 child_id=195 child_class=Landroid/widget/LinearLayout; caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.generateStateRow pc=138
+[EXP061-ADDVIEW] parent=26 parent_class=Landroid/widget/LinearLayout; child=195
+[S27-W5-ITER-MINT] it=o212 src=o16 live_n=9
+[W15-C16] dest=4 lit=8 rf_size=11
+[S27-W5-ITER-MINT] it=o231 src=o16 live_n=9
+[S18M-TEXT] setText view=o31 len=7 "0:01:31"
+[S27-W5-ITER-MINT] it=o238 src=o60 live_n=1
+[P1-1-VIS] view=29 Landroid/widget/TextView; visibility 8 -> 0 (requestLayout raised)
+[P1-1-VIS] view=28 Landroid/widget/TextView; visibility 8 -> 0 (requestLayout raised)
+[S18M-TEXT] setText view=o29 len=10 "Deep Sleep"
+[S18M-TEXT] setText view=o33 len=0 ""
+[F104-ATASK] Lcom/bvalosek/cpuspy/ui/HomeActivity$RefreshStateDataTask; execute → doInBackground + onPostExecute dispatched
+[G07-LIFECYCLE] Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume() dispatched via DEX engine (ok=1, instructions=21)
+[EXP088-PHASE-B] ViewShadow found: 0x563b83c790e0 clickables: 0
+[EXP088-PHASE-B] No views with click listeners found
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=17 nodes=70 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=41
+[BOOT-RSS] stage=execute_application rss_mb=39.5195
+[F384-ROOTINSETS] root=o22 cls=Landroid/widget/LinearLayout; insets=o240 dispatched=false
+[TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
+[CONT48-F1] eager R$ harvest: 8 classes, 25 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 4/25
+[ECR-ROOT] scalar content_view_id root=22
+[P0-1-ORDER] first-traversal attach wave root=22 attached=0 (attach strictly precedes measure)
+[TEXTSHAPER] READY primary=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bold=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf fallback=/usr/share/fonts/truetype/freefont/FreeSerif.ttf emoji=/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf(strike=109) monospace=/home/z/my-project/lane_int/miniandroid/build/../runtime/data/fonts/DroidSansMono.ttf cjk=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+FONT_RESOLUTION source=SYSTEM bold=1 (app did not request an app face)
+[V1-CONTENT-BOUNDS] root=22 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=22 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=23 class=Landroid/widget/ScrollView; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=24 class=Landroid/widget/LinearLayout; text="" children=9 depth=2 pos=(0,0) size=(1080x1401)
+[EXP092-RENDER] node=25 class=Landroid/widget/TextView; text="Time In State" children=0 depth=3 pos=(0,0) size=(1080x66)
+[EXP092-RENDER] node=26 class=Landroid/widget/LinearLayout; text="" children=8 depth=3 pos=(0,66) size=(1080x642)
+[EXP092-RENDER] node=83 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,71) size=(1070x79)
+[EXP092-RENDER] node=84 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,76) size=(1070x47)
+[EXP092-RENDER] node=85 class=Landroid/widget/TextView; text="300 MHz" children=0 depth=6 pos=(5,76) size=(759x47)
+[EXP092-RENDER] node=86 class=Landroid/widget/TextView; text="0:00:10" children=0 depth=6 pos=(764,76) size=(146x47)
+[EXP092-RENDER] node=87 class=Landroid/widget/TextView; text="10%" children=0 depth=6 pos=(931,76) size=(144x41)
+[EXP092-RENDER] node=88 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,126) size=(1048x11)
+[EXP092-RENDER] node=89 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,142) size=(1070x3)
+[EXP092-RENDER] node=99 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,150) size=(1070x79)
+[EXP092-RENDER] node=100 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,155) size=(1070x47)
+[EXP092-RENDER] node=101 class=Landroid/widget/TextView; text="550 MHz" children=0 depth=6 pos=(5,155) size=(759x47)
+[EXP092-RENDER] node=102 class=Landroid/widget/TextView; text="0:00:10" children=0 depth=6 pos=(764,155) size=(146x47)
+[EXP092-RENDER] node=103 class=Landroid/widget/TextView; text="11%" children=0 depth=6 pos=(931,155) size=(144x41)
+[EXP092-RENDER] node=104 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,205) size=(1048x11)
+[EXP092-RENDER] node=105 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,221) size=(1070x3)
+[EXP092-RENDER] node=115 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,229) size=(1070x79)
+[EXP092-RENDER] node=116 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,234) size=(1070x47)
+[EXP092-RENDER] node=117 class=Landroid/widget/TextView; text="800 MHz" children=0 depth=6 pos=(5,234) size=(759x47)
+[EXP092-RENDER] node=118 class=Landroid/widget/TextView; text="0:00:10" children=0 depth=6 pos=(764,234) size=(146x47)
+[EXP092-RENDER] node=119 class=Landroid/widget/TextView; text="11%" children=0 depth=6 pos=(931,234) size=(144x41)
+[EXP092-RENDER] node=120 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,284) size=(1048x11)
+[EXP092-RENDER] node=121 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,300) size=(1070x3)
+[EXP092-RENDER] node=131 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,308) size=(1070x79)
+[EXP092-RENDER] node=132 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,313) size=(1070x47)
+[EXP092-RENDER] node=133 class=Landroid/widget/TextView; text="1050 MHz" children=0 depth=6 pos=(5,313) size=(759x47)
+[EXP092-RENDER] node=134 class=Landroid/widget/TextView; text="0:00:11" children=0 depth=6 pos=(764,313) size=(146x47)
+[EXP092-RENDER] node=135 class=Landroid/widget/TextView; text="12%" children=0 depth=6 pos=(931,313) size=(144x41)
+[EXP092-RENDER] node=136 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,363) size=(1048x11)
+[EXP092-RENDER] node=137 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,379) size=(1070x3)
+[EXP092-RENDER] node=147 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,387) size=(1070x79)
+[EXP092-RENDER] node=148 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,392) size=(1070x47)
+[EXP092-RENDER] node=149 class=Landroid/widget/TextView; text="1300 MHz" children=0 depth=6 pos=(5,392) size=(759x47)
+[EXP092-RENDER] node=150 class=Landroid/widget/TextView; text="0:00:11" children=0 depth=6 pos=(764,392) size=(146x47)
+[EXP092-RENDER] node=151 class=Landroid/widget/TextView; text="12%" children=0 depth=6 pos=(931,392) size=(144x41)
+[EXP092-RENDER] node=152 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,442) size=(1048x11)
+[EXP092-RENDER] node=153 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,458) size=(1070x3)
+[EXP092-RENDER] node=163 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,466) size=(1070x79)
+[EXP092-RENDER] node=164 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,471) size=(1070x47)
+[EXP092-RENDER] node=165 class=Landroid/widget/TextView; text="1550 MHz" children=0 depth=6 pos=(5,471) size=(759x47)
+[EXP092-RENDER] node=166 class=Landroid/widget/TextView; text="0:00:12" children=0 depth=6 pos=(764,471) size=(146x47)
+[EXP092-RENDER] node=167 class=Landroid/widget/TextView; text="13%" children=0 depth=6 pos=(931,471) size=(144x41)
+[EXP092-RENDER] node=168 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,521) size=(1048x11)
+[EXP092-RENDER] node=169 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,537) size=(1070x3)
+[EXP092-RENDER] node=179 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,545) size=(1070x79)
+[EXP092-RENDER] node=180 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,550) size=(1070x47)
+[EXP092-RENDER] node=181 class=Landroid/widget/TextView; text="1800 MHz" children=0 depth=6 pos=(5,550) size=(759x47)
+[EXP092-RENDER] node=182 class=Landroid/widget/TextView; text="0:00:12" children=0 depth=6 pos=(764,550) size=(146x47)
+[EXP092-RENDER] node=183 class=Landroid/widget/TextView; text="13%" children=0 depth=6 pos=(931,550) size=(144x41)
+[EXP092-RENDER] node=184 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,600) size=(1048x11)
+[EXP092-RENDER] node=185 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,616) size=(1070x3)
+[EXP092-RENDER] node=195 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,624) size=(1070x79)
+[EXP092-RENDER] node=196 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,629) size=(1070x47)
+[EXP092-RENDER] node=197 class=Landroid/widget/TextView; text="2050 MHz" children=0 depth=6 pos=(5,629) size=(759x47)
+[EXP092-RENDER] node=198 class=Landroid/widget/TextView; text="0:00:12" children=0 depth=6 pos=(764,629) size=(146x47)
+[EXP092-RENDER] node=199 class=Landroid/widget/TextView; text="14%" children=0 depth=6 pos=(931,629) size=(144x41)
+[EXP092-RENDER] node=200 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,679) size=(1048x11)
+[EXP092-RENDER] node=201 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,695) size=(1070x3)
+[EXP092-RENDER] node=28 class=Landroid/widget/TextView; text="Unused CPU states" children=0 depth=3 pos=(0,708) size=(1080x66)
+[EXP092-RENDER] node=29 class=Landroid/widget/TextView; text="Deep Sleep" children=0 depth=3 pos=(0,774) size=(1080x66)
+[EXP092-RENDER] node=30 class=Landroid/widget/TextView; text="Total State Time" children=0 depth=3 pos=(0,840) size=(1080x66)
+[EXP092-RENDER] node=31 class=Landroid/widget/TextView; text="0:01:31" children=0 depth=3 pos=(0,906) size=(1080x100)
+[EXP092-RENDER] node=32 class=Landroid/widget/TextView; text="Kernel Info" children=0 depth=3 pos=(0,1006) size=(1080x66)
+[EXP092-RENDER] node=33 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(0,1072) size=(1080x22)
+[EXP092-COPY] fb has 2051148 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2051148 non-white pixels
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=99
+[BOOT-RSS] stage=render_frame rss_mb=58.6289
+[EXP061] View tree dumped: 68 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_cpuspy/view_tree.json
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=282
+[BOOT-RSS] stage=capture_output rss_mb=66.6758
+[TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 8 classes, 25 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/25
+[ECR-ROOT] scalar content_view_id root=22
+[V1-CONTENT-BOUNDS] root=22 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=22 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=23 class=Landroid/widget/ScrollView; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=24 class=Landroid/widget/LinearLayout; text="" children=9 depth=2 pos=(0,0) size=(1080x1401)
+[EXP092-RENDER] node=25 class=Landroid/widget/TextView; text="Time In State" children=0 depth=3 pos=(0,0) size=(1080x66)
+[EXP092-RENDER] node=26 class=Landroid/widget/LinearLayout; text="" children=8 depth=3 pos=(0,66) size=(1080x642)
+[EXP092-RENDER] node=83 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,71) size=(1070x79)
+[EXP092-RENDER] node=84 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,76) size=(1070x47)
+[EXP092-RENDER] node=85 class=Landroid/widget/TextView; text="300 MHz" children=0 depth=6 pos=(5,76) size=(759x47)
+[EXP092-RENDER] node=86 class=Landroid/widget/TextView; text="0:00:10" children=0 depth=6 pos=(764,76) size=(146x47)
+[EXP092-RENDER] node=87 class=Landroid/widget/TextView; text="10%" children=0 depth=6 pos=(931,76) size=(144x41)
+[EXP092-RENDER] node=88 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,126) size=(1048x11)
+[EXP092-RENDER] node=89 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,142) size=(1070x3)
+[EXP092-RENDER] node=99 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,150) size=(1070x79)
+[EXP092-RENDER] node=100 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,155) size=(1070x47)
+[EXP092-RENDER] node=101 class=Landroid/widget/TextView; text="550 MHz" children=0 depth=6 pos=(5,155) size=(759x47)
+[EXP092-RENDER] node=102 class=Landroid/widget/TextView; text="0:00:10" children=0 depth=6 pos=(764,155) size=(146x47)
+[EXP092-RENDER] node=103 class=Landroid/widget/TextView; text="11%" children=0 depth=6 pos=(931,155) size=(144x41)
+[EXP092-RENDER] node=104 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,205) size=(1048x11)
+[EXP092-RENDER] node=105 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,221) size=(1070x3)
+[EXP092-RENDER] node=115 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,229) size=(1070x79)
+[EXP092-RENDER] node=116 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,234) size=(1070x47)
+[EXP092-RENDER] node=117 class=Landroid/widget/TextView; text="800 MHz" children=0 depth=6 pos=(5,234) size=(759x47)
+[EXP092-RENDER] node=118 class=Landroid/widget/TextView; text="0:00:10" children=0 depth=6 pos=(764,234) size=(146x47)
+[EXP092-RENDER] node=119 class=Landroid/widget/TextView; text="11%" children=0 depth=6 pos=(931,234) size=(144x41)
+[EXP092-RENDER] node=120 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,284) size=(1048x11)
+[EXP092-RENDER] node=121 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,300) size=(1070x3)
+[EXP092-RENDER] node=131 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,308) size=(1070x79)
+[EXP092-RENDER] node=132 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,313) size=(1070x47)
+[EXP092-RENDER] node=133 class=Landroid/widget/TextView; text="1050 MHz" children=0 depth=6 pos=(5,313) size=(759x47)
+[EXP092-RENDER] node=134 class=Landroid/widget/TextView; text="0:00:11" children=0 depth=6 pos=(764,313) size=(146x47)
+[EXP092-RENDER] node=135 class=Landroid/widget/TextView; text="12%" children=0 depth=6 pos=(931,313) size=(144x41)
+[EXP092-RENDER] node=136 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,363) size=(1048x11)
+[EXP092-RENDER] node=137 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,379) size=(1070x3)
+[EXP092-RENDER] node=147 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,387) size=(1070x79)
+[EXP092-RENDER] node=148 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,392) size=(1070x47)
+[EXP092-RENDER] node=149 class=Landroid/widget/TextView; text="1300 MHz" children=0 depth=6 pos=(5,392) size=(759x47)
+[EXP092-RENDER] node=150 class=Landroid/widget/TextView; text="0:00:11" children=0 depth=6 pos=(764,392) size=(146x47)
+[EXP092-RENDER] node=151 class=Landroid/widget/TextView; text="12%" children=0 depth=6 pos=(931,392) size=(144x41)
+[EXP092-RENDER] node=152 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,442) size=(1048x11)
+[EXP092-RENDER] node=153 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,458) size=(1070x3)
+[EXP092-RENDER] node=163 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,466) size=(1070x79)
+[EXP092-RENDER] node=164 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,471) size=(1070x47)
+[EXP092-RENDER] node=165 class=Landroid/widget/TextView; text="1550 MHz" children=0 depth=6 pos=(5,471) size=(759x47)
+[EXP092-RENDER] node=166 class=Landroid/widget/TextView; text="0:00:12" children=0 depth=6 pos=(764,471) size=(146x47)
+[EXP092-RENDER] node=167 class=Landroid/widget/TextView; text="13%" children=0 depth=6 pos=(931,471) size=(144x41)
+[EXP092-RENDER] node=168 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,521) size=(1048x11)
+[EXP092-RENDER] node=169 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,537) size=(1070x3)
+[EXP092-RENDER] node=179 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,545) size=(1070x79)
+[EXP092-RENDER] node=180 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,550) size=(1070x47)
+[EXP092-RENDER] node=181 class=Landroid/widget/TextView; text="1800 MHz" children=0 depth=6 pos=(5,550) size=(759x47)
+[EXP092-RENDER] node=182 class=Landroid/widget/TextView; text="0:00:12" children=0 depth=6 pos=(764,550) size=(146x47)
+[EXP092-RENDER] node=183 class=Landroid/widget/TextView; text="13%" children=0 depth=6 pos=(931,550) size=(144x41)
+[EXP092-RENDER] node=184 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,600) size=(1048x11)
+[EXP092-RENDER] node=185 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,616) size=(1070x3)
+[EXP092-RENDER] node=195 class=Landroid/widget/LinearLayout; text="" children=3 depth=4 pos=(5,624) size=(1070x79)
+[EXP092-RENDER] node=196 class=Landroid/widget/LinearLayout; text="" children=3 depth=5 pos=(5,629) size=(1070x47)
+[EXP092-RENDER] node=197 class=Landroid/widget/TextView; text="2050 MHz" children=0 depth=6 pos=(5,629) size=(759x47)
+[EXP092-RENDER] node=198 class=Landroid/widget/TextView; text="0:00:12" children=0 depth=6 pos=(764,629) size=(146x47)
+[EXP092-RENDER] node=199 class=Landroid/widget/TextView; text="14%" children=0 depth=6 pos=(931,629) size=(144x41)
+[EXP092-RENDER] node=200 class=Landroid/widget/ProgressBar; text="" children=0 depth=5 pos=(16,679) size=(1048x11)
+[EXP092-RENDER] node=201 class=Landroid/view/View; text="" children=0 depth=5 pos=(5,695) size=(1070x3)
+[EXP092-RENDER] node=28 class=Landroid/widget/TextView; text="Unused CPU states" children=0 depth=3 pos=(0,708) size=(1080x66)
+[EXP092-RENDER] node=29 class=Landroid/widget/TextView; text="Deep Sleep" children=0 depth=3 pos=(0,774) size=(1080x66)
+[EXP092-RENDER] node=30 class=Landroid/widget/TextView; text="Total State Time" children=0 depth=3 pos=(0,840) size=(1080x66)
+[EXP092-RENDER] node=31 class=Landroid/widget/TextView; text="0:01:31" children=0 depth=3 pos=(0,906) size=(1080x100)
+[EXP092-RENDER] node=32 class=Landroid/widget/TextView; text="Kernel Info" children=0 depth=3 pos=(0,1006) size=(1080x66)
+[EXP092-RENDER] node=33 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(0,1072) size=(1080x22)
+[EXP092-COPY] fb has 2051148 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2051148 non-white pixels
+[EXP061] View tree dumped: 68 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_cpuspy/view_tree.json
+[TRACE] 28 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+
+=== Execution Result ===
+
+Status: SUCCESS ✅
+
+Message: Execution completed successfully [F-NEW-200 stub-census: 836 IMPLEMENTED, 11 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 2
+Execution Time: 516ms
+Errors: 0
+Warnings: 0
+
+Screenshot: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_cpuspy/screenshot.png
+Report: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_cpuspy/report.md

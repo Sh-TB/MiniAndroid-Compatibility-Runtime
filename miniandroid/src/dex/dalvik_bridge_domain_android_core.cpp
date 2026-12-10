@@ -8592,7 +8592,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
             // frame pass (wrap_content height grows with the text).
             n_s18m->measured_height = 0;
             static thread_local uint64_t s18m_diag = 0;
-            if (s18m_diag++ < 12)
+            // F-NEW-871 evidence need: the old cap (12 receipts per
+            // thread) hid the per-tick UI updates in run E's console —
+            // only the first 3 of 9 tick-1 rows were logged, and nothing
+            // after. A live-sampler run produces ~9 rows × (1 + ticks)
+            // setText receipts; 256 keeps any run bounded while the
+            // per-tick delivery stays observable.
+            if (s18m_diag++ < 256)
                 std::cerr << "[S18M-TEXT] " << method << " view=o" << recv
                           << " len=" << n_s18m->text.size() << " \""
                           << n_s18m->text.substr(0, 48) << "\"" << std::endl;

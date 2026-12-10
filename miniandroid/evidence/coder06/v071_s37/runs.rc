@@ -1,0 +1,5 @@
+run_f_static rc=0
+run_g_dynamic rc=0
+anothermonitor rc=1
+cpuspy rc=0
+a2048 rc=0

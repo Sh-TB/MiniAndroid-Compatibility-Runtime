@@ -1,0 +1,4 @@
+[C86-FSM] scroll dx=0 dy=-100 prev=100,1000 focus=100,1100
+[C86-FSM] scroll dx=0 dy=-50 prev=100,1100 focus=100,1150
+[C86-FSM] scroll dx=0 dy=-50 prev=100,1150 focus=100,1200
+s130_laws_test: 51/51 checks PASS

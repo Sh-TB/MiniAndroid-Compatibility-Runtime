@@ -1,0 +1,18 @@
+[s35] tracker report-honesty acceptance gates
+  PASS  r1_screenshot_sections — expected 2 (screenshot.png + frame_001.png), got 2
+  PASS  r1_dedupe_same_path — the File row for a re-captured path must appear exactly once, got 1 (the markdown image reference is not a section)
+  PASS  r1_records_updated_in_place — registry holds 2 records (deduped)
+  PASS  r2_checklist_present — the §D section header must exist
+  PASS  r2_process_started — §D item 'Process started' stated
+  PASS  r2_reached_screen — §D item 'Reached expected screen' stated
+  PASS  r2_interaction_completed — §D item 'Interaction completed' stated (NOT_PROVEN is an acceptable verdict)
+  PASS  r2_purpose_visual_honest — the purpose-data row must be stated AND unproven from process signals alone
+  PASS  r2_exited_normally — §D item 'Exited normally' stated
+  PASS  r3_no_conflated_row — the old bare 'APIs Called' row must not appear
+  PASS  r3_stage_count_labeled — the metrics row must label the count as engine-stage records
+  PASS  r3_app_level_pointer — the report must point at api_calls.json for the authoritative app-level inventory
+  PASS  r4_status_qualified — the SUCCESS verdict must be labeled process-level
+  PASS  r4_status_references_checklist — the status line must reference the §D checklist
+  PASS  r2_failure_face_checklist — FAILURE reports carry the §D checklist too
+  PASS  r2_failure_no_false_visual — the purpose-data row is stated on the failure face
+s35: 16/16

@@ -1,0 +1,693 @@
+{
+ "chain_law": "C7: FIRST_DIVERGENCE = first applicable bit=0 while all earlier applicable bits=1",
+ "drops": {
+  "events": 0,
+  "frames": 0
+ },
+ "events": [
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable/button_stop_record.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165286,
+   "src_density": 0,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->vector->rgba",
+   "dst": {
+    "h": 89.0,
+    "w": 89.0,
+    "x": 841.0,
+    "y": 58.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable/button_stop_record.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165286,
+   "src_density": 0,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable/button_menu.xml",
+   "provenance_state": "IMAGE_APK_PATH",
+   "resid": 0,
+   "src_density": 0,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "state-list->vector->rgba",
+   "dst": {
+    "h": 94.0,
+    "w": 94.0,
+    "x": 954.0,
+    "y": 55.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable/button_menu.xml",
+   "provenance_state": "IMAGE_APK_PATH",
+   "resid": 0,
+   "src_density": 0,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 39.0,
+    "w": 39.0,
+    "x": 0.0,
+    "y": 362.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 39.0,
+    "w": 39.0,
+    "x": 0.0,
+    "y": 411.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 144,
+   "origin": "imageview-resid",
+   "path": "res/drawable-xxhdpi-v4/icon.png",
+   "provenance_state": "IMAGE_APK_PATH",
+   "resid": 0,
+   "src_density": 480,
+   "width": 144
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "palette→rgba",
+   "dst": {
+    "h": 79.0,
+    "w": 79.0,
+    "x": 65.0,
+    "y": 411.0
+   },
+   "height": 144,
+   "origin": "imageview-resid",
+   "path": "res/drawable-xxhdpi-v4/icon.png",
+   "provenance_state": "IMAGE_APK_PATH",
+   "resid": 0,
+   "src_density": 480,
+   "width": 144
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 39.0,
+    "w": 39.0,
+    "x": 0.0,
+    "y": 881.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 39.0,
+    "w": 39.0,
+    "x": 0.0,
+    "y": 930.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_play.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165303,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 39.0,
+    "w": 39.0,
+    "x": 0.0,
+    "y": 979.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_play.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165303,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_play.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165303,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 39.0,
+    "w": 39.0,
+    "x": 0.0,
+    "y": 1028.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_play.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165303,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 39.0,
+    "w": 39.0,
+    "x": 0.0,
+    "y": 1077.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_pause.xml",
+   "provenance_state": "IMAGE_RESOURCE",
+   "resid": 2131165302,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": false,
+   "FIRST_DIVERGENCE": {
+    "bit": "DRAW_CALLED",
+    "earlier_passed": [
+     "ASSET_FOUND",
+     "RESOURCE_RESOLVED",
+     "DECODED",
+     "BITMAP_CREATED",
+     "VIEW_RECEIVED"
+    ]
+   },
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 0.0,
+    "w": 0.0,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_angle_down.xml",
+   "provenance_state": "IMAGE_APK_PATH",
+   "resid": 0,
+   "src_density": 65534,
+   "width": 63
+  },
+  {
+   "ASSET_FOUND": true,
+   "BITMAP_CREATED": true,
+   "DECODED": true,
+   "DRAW_CALLED": true,
+   "RESOURCE_RESOLVED": true,
+   "VIEW_RECEIVED": true,
+   "byte_source": "OTHER_HOST_PATH",
+   "color_type": "vector->rgba",
+   "dst": {
+    "h": 131.0,
+    "w": 131.0,
+    "x": 474.0,
+    "y": 5.0
+   },
+   "height": 63,
+   "origin": "imageview-resid",
+   "path": "res/drawable-anydpi-v21/icon_angle_down.xml",
+   "provenance_state": "IMAGE_APK_PATH",
+   "resid": 0,
+   "src_density": 65534,
+   "width": 63
+  }
+ ],
+ "first_divergence": {
+  "bit": "DRAW_CALLED",
+  "earlier_passed": [
+   "ASSET_FOUND",
+   "RESOURCE_RESOLVED",
+   "DECODED",
+   "BITMAP_CREATED",
+   "VIEW_RECEIVED"
+  ],
+  "origin": "imageview-resid"
+ },
+ "frame_census": [
+  {
+   "frame": 0,
+   "nonwhite_px": 2066599,
+   "top_colors_rgb": [
+    16732754,
+    16777215,
+    15702682,
+    16761281,
+    16755627,
+    16764108,
+    16768991,
+    16738151
+   ],
+   "total_px": 2073600,
+   "unique_colors": 179
+  },
+  {
+   "frame": 1,
+   "nonwhite_px": 2070388,
+   "top_colors_rgb": [
+    15658734,
+    16732754,
+    7317724,
+    12986408,
+    16777215,
+    5275563,
+    16754856,
+    16733268
+   ],
+   "total_px": 2073600,
+   "unique_colors": 218
+  },
+  {
+   "frame": 2,
+   "nonwhite_px": 2070388,
+   "top_colors_rgb": [
+    15658734,
+    16732754,
+    7317724,
+    12986408,
+    16777215,
+    5275563,
+    16754856,
+    16733268
+   ],
+   "total_px": 2073600,
+   "unique_colors": 218
+  }
+ ],
+ "instrument": "MINIANDROID_GFX_PROVENANCE",
+ "screenshot": {
+  "SCREENSHOT_CAPTURED": true,
+  "nonwhite_px": 2070388,
+  "path": "/home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s37/regress_anothermon/screenshot.png",
+  "unique_colors": 319
+ }
+}

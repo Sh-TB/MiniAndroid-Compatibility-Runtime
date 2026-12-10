@@ -1,0 +1,9 @@
+{"seq":1,"id":1,"stage":"REQUEST","family":"icon","resid":"","path":"","ok":true,"detail":"application icon identity chain"}
+{"seq":2,"id":1,"stage":"RESOLVE","family":"","resid":"0x7f060000","path":"res/BW.xml","ok":true,"detail":"ARSC file selection: res/BW.xml"}
+{"seq":3,"id":1,"stage":"ENTRY","family":"","resid":"","path":"res/BW.xml","ok":true,"detail":"APK entry extracted: 448 bytes"}
+{"seq":4,"id":1,"stage":"READ","family":"","resid":"","path":"res/BW.xml","ok":true,"detail":"bytes read into the decoder"}
+{"seq":5,"id":1,"stage":"DECODE_START","family":"","resid":"","path":"res/BW.xml","ok":true,"detail":"decode_image_bytes entered (resolver wired)"}
+{"seq":6,"id":1,"stage":"LAYER_RESOLVE","family":"","resid":"0x7f010000","path":"","ok":true,"detail":"layer @0x7f010000 -> app color"}
+{"seq":7,"id":1,"stage":"LAYER_RESOLVE","family":"","resid":"0x7f020000","path":"","ok":true,"detail":"layer @0x7f020000 -> res/Qr.xml"}
+{"seq":8,"id":1,"stage":"DECODE_OK","family":"","resid":"","path":"res/BW.xml","ok":true,"detail":"189x189 adaptive-icon->rgba"}
+{"summary":{"stages":{"DECODE_OK":1,"DECODE_START":1,"ENTRY":1,"LAYER_RESOLVE":2,"READ":1,"REQUEST":1,"RESOLVE":1},"events":8,"dropped":0,"requests":1,"frame_seq":1,"frame_uncorrelated":0}}

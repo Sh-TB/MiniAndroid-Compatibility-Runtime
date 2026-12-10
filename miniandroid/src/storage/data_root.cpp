@@ -4,6 +4,7 @@
 #include <system_error>
 #include "data_root.h"
 #include "proc_model_law.h"
+#include "cpufreq_model_law.h"
 #include "sqlite_shadow.h"
 
 #include <cstdlib>
@@ -288,6 +289,81 @@ PathResolution resolve_android_path(const std::string& logical) {
             std::getenv("MINIANDROID_SYSFS_MODEL") != nullptr;
         if (!sysfs_model_on) return r;  // DENIED (the honest CS-1 face)
         ensure_virtual_sysfs_model(fs::path(g_app_data_root));
+        // ── F-NEW-871 (S37, #599): the DYNAMIC virtual-cpufreq profile ──
+        // Opt-in via MINIANDROID_CPUFREQ_DYNAMIC (any value), composing
+        // with the sysfs model above. When on, every scaling_cur_freq
+        // open is answered by a FRESH per-tick snapshot (the proc_model
+        // doctrine): a deterministic (core, tick) value from the governor
+        // table, materialized at a unique host path under <root>/sys/dyn/,
+        // chmod 444 (sysfs is read-only to apps — the same fence as the
+        // static tree; the side dir keeps the fenced static tree
+        // untouched). WHY: the app-side dedupe (UsageUpdateService.a(),
+        // pc 0x21a–0x26c — max-freq + whole-usage-vector comparison)
+        // skips identical consecutive samples, so the S18m static profile
+        // delivered exactly ONE live update; a moving governor makes every
+        // sample differ and the app's own delivery fires each interval.
+        // The static profile (no env) is UNCHANGED — byte-identical
+        // baselines (zero drift on every pinned golden).
+        static const bool freq_dynamic =
+            std::getenv("MINIANDROID_CPUFREQ_DYNAMIC") != nullptr;
+        if (freq_dynamic &&
+            logical.size() > strlen("/scaling_cur_freq") &&
+            logical.compare(logical.size() - strlen("/scaling_cur_freq"),
+                            strlen("/scaling_cur_freq"),
+                            "/scaling_cur_freq") == 0) {
+            // core index from .../cpuN/cpufreq/scaling_cur_freq. NOTE:
+            // a plain find("/cpu") answers the PARENT directory
+            // ("/system/cpu/", no digit) and "/cpufreq" also embeds
+            // "/cpu" — only a "/cpu" IMMEDIATELY followed by a digit is
+            // the core segment (cpu0..cpu7).
+            int core = -1;
+            for (size_t cpu_at = logical.find("/cpu");
+                 cpu_at != std::string::npos;
+                 cpu_at = logical.find("/cpu", cpu_at + 1)) {
+                const size_t digit_at = cpu_at + strlen("/cpu");
+                if (digit_at < logical.size() &&
+                    logical[digit_at] >= '0' && logical[digit_at] <= '9') {
+                    size_t end = digit_at;
+                    while (end < logical.size() &&
+                           logical[end] >= '0' && logical[end] <= '9')
+                        ++end;
+                    core = std::stoi(
+                        logical.substr(digit_at, end - digit_at));
+                    break;
+                }
+            }
+            if (core >= 0 && core < 8) {
+                const unsigned long long tick =
+                    miniandroid::storage::cpufreq_model_next_tick();
+                const int cur =
+                    miniandroid::storage::cpufreq_model_cur_freq(core, tick);
+                fs::path dyn_dir = fs::path(g_app_data_root) / "sys" / "dyn";
+                std::error_code dyn_ec;
+                fs::create_directories(dyn_dir, dyn_ec);
+                fs::path host = dyn_dir / ("scaling_cur_freq." +
+                                           std::to_string(core) + "." +
+                                           std::to_string(tick));
+                {
+                    std::ofstream out(host,
+                                      std::ios::binary | std::ios::trunc);
+                    out << std::to_string(cur) << "\n";
+                }
+                std::error_code perm_ec;
+                fs::permissions(host, fs::perms::owner_write |
+                                          fs::perms::group_write |
+                                          fs::perms::others_write,
+                                fs::perm_options::remove, perm_ec);
+                (void)perm_ec;
+                std::cerr << "[SYSFS-MODEL-DYN] cpu" << core
+                          << " tick=" << tick << " cur=" << cur
+                          << " kHz (modeled governor step, not host telemetry)"
+                          << std::endl;
+                r.category = PathCategory::SYSFS_VIRTUAL;
+                r.host_path = host;
+                r.allowed = true;
+                return r;
+            }
+        }
         fs::path base =
             fs::path(g_app_data_root) / "sys" / "devices" / "system" / "cpu";
         std::string tail = logical.substr(strlen("/sys/devices/system/cpu"));

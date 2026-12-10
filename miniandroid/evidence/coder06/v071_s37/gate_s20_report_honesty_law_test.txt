@@ -1,0 +1,25 @@
+PASS H1a PARTIAL SUCCESS verbatim 
+PASS H1b not collapsed to FAILURE 
+PASS H1c SUCCESS verbatim 
+PASS H2a sha rendered 
+PASS H2b commit rendered 
+PASS H2c command rendered 
+PASS H3a stages table 
+PASS H3b stage rows 
+PASS H3c frontier first failure 
+PASS H3d failure class 
+PASS H3e next action 
+PASS H3f last success 
+PASS H4a checklist present on FAILURE 
+PASS H4b PROVEN/NOT_PROVEN vocabulary used 
+PASS H4c no REAL_APP_CONTENT claim without frame evidence 
+PASS H4d checklist present on SUCCESS too 
+PASS H4e status line not the only verdict 
+PASS H5a engine-stage records row 
+PASS H5b app-level pointer 
+PASS H5c conflated row GONE 
+PASS H5d summary labeled 
+PASS H6a exactly one section per file (2 sections for 2 distinct files)
+PASS H6b duplicate file has ONE File row (1 File rows)
+
+23 passed, 0 failed
