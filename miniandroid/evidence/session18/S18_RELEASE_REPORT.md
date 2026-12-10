@@ -8,13 +8,15 @@ tree, all S17 evidence intact and reused — no re-validation campaign).
 
 - Branch: `s18` (off `s17` @ `c71a3e39`; `main` @ `698546ee` remains the
   remote base).
-- HEAD after the release commits: see `recovery/COMMIT_MAP.txt` (the
-  bundle carries the exact map; this file names it to avoid a stale
-  self-reference).
+- Release head: **`3be27485`** — the S18 Release 2 commit (what the
+  recovery bundle carries).
+- Current branch head: **`5a1c6133`** — the recovery-package commit (an
+  evidence-only delta: COMMIT_MAP + bundle + patches, no source changes).
 - Remote publication: **BLOCKED (credential absence)** — same blocker
   class as S16-F/S17 (no GitHub token in this sandbox; anonymous reads
-  verified working, writes impossible). Recovery bundle is
-  self-contained (§8).
+  verified working this session, writes impossible). Recovery bundle is
+  self-contained and the restore procedure was VERIFIED this session
+  from a fresh anonymous clone (§8).
 
 ## 2. Remaining Tracker work completed (Release 2)
 
