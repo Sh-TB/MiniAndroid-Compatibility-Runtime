@@ -1,0 +1,403 @@
+{
+ "schema": "miniandroid.tracker_records.v1",
+ "generated": "2026-12-10",
+ "law": "MINIANDROID MAIN CODER MANDATE 2026-12-10 §E + #770; the ONE machine-readable failure-record registry. Issue #770 stays the human master tracker; the original app/subsystem Issues stay the per-app work records; this registry is the shared, queryable, validated record layer — NOT a second competing source of truth (records reference their Issues; they never replace them).",
+ "stage_vocabulary": [
+  "APK_OPEN",
+  "DEX_PARSE",
+  "CLASS_RESOLUTION",
+  "METHOD_RESOLUTION",
+  "RESOURCE_RESOLUTION",
+  "NATIVE_LIB_LOAD",
+  "APP_ENTRY",
+  "METHOD_EXECUTION",
+  "RENDERING",
+  "INPUT",
+  "PERSISTENCE"
+ ],
+ "classification_vocabulary": [
+  "runtime-defect",
+  "app-owned-exception",
+  "unsupported-abi",
+  "missing-optional-tool",
+  "environment-limitation"
+ ],
+ "evidence_quality_vocabulary": [
+  "EXACT",
+  "RECONSTRUCTED",
+  "APPROXIMATE",
+  "UNAVAILABLE"
+ ],
+ "root_cause_vocabulary": [
+  "none",
+  "identified",
+  "in-progress",
+  "fixed",
+  "superseded"
+ ],
+ "status_vocabulary": [
+  "IMPLEMENTED",
+  "TESTED",
+  "OBSERVED",
+  "PARTIAL",
+  "BLOCKED",
+  "PENDING"
+ ],
+ "records": [
+  {
+   "id": "TR-599-1",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/599",
+   "issue_id": 599,
+   "app": {
+    "package": "jp.takke.cpustats",
+    "version": "2.2.2 (vc26)",
+    "apk_sha256": "56e916543f7cb36d0a02e942a9bebe68e22f0014f58ea622340f704463043543"
+   },
+   "runtime_commit": "e8cd615b (wave-3 binary; the v0.0.7.1 release lineage)",
+   "command": "./build/miniandroid run -o <out> --package jp.takke.cpustats (env MINIANDROID_SYSFS_MODEL=1; full command in the unified report)",
+   "environment": "Linux x86_64, CPU-first software rendering, MINIANDROID_SYSFS_MODEL=1 (the documented modeled-data environment)",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY (PreviewActivity.onCreate entered; appcompat locale metadata looked up)",
+   "failure_boundary": {
+    "exception_class": "Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "method": "Le/o;.c",
+    "descriptor": "appcompat locale metadata probe",
+    "dex_pc": 32,
+    "dex": "classes.dex"
+   },
+   "classification": "environment-limitation",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "evidence/runtime_waves/session18/unified_matrix/jp.takke.cpustats_26/unified_failure_report.json",
+    "evidence/runtime_waves/session18/unified_matrix/jp.takke.cpustats_26/unified_failure_report.txt",
+    "docs/evidence/canonical/jp.takke.cpustats.jpg"
+   ],
+   "root_cause_status": "none",
+   "regression_law": "F-W3-PROC (proc_model_law.h /proc FILE channel) + the cpustats s647 runtime law test",
+   "acceptance_command": "cd miniandroid && g++ -std=c++17 -O2 -Isrc tests/s647_cpustats_runtime_law_test.cpp -o build/tests/s647_cpustats_runtime_law_test && ./build/tests/s647_cpustats_runtime_law_test",
+   "owner": "S18m campaign (wave-4 queue: the timed sampler)",
+   "next_action": "wave-4: the app's timed sampler for live usage% (values today come from the modeled /proc channel)",
+   "before_after": {
+    "before": "3 events (S18 baseline)",
+    "after": "3 events, zero drift across waves 1-3; every core binds modeled values (300 MHz - 2.0 GHz); main face fully rendered (L3 canonical)"
+   },
+   "status": "PARTIAL",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "this record + the unified-report ingestion pattern",
+    "evidence": "canonical/tracker_records.json + tools/tracker_validator.py"
+   }
+  },
+  {
+   "id": "TR-720-1",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/720",
+   "issue_id": 720,
+   "app": {
+    "package": "com.zoffcc.applications.cpuspy",
+    "version": "20004",
+    "apk_sha256": "external-cache pin (docs/pending_comments/render100/cpu_spy_comment.md; F-Droid 29,570 B)"
+   },
+   "runtime_commit": "spy-reverify-2026-12-02 @ f0993a62 lineage (r9_coldstart runs)",
+   "command": "deterministic re-verification runs (r9_coldstart x4 identical; x15 frames recorded)",
+   "environment": "Linux x86_64, CPU-first software rendering",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY + the data face fully rendered",
+   "failure_boundary": {
+    "exception_class": "(none on the data face)",
+    "method": "(data face)",
+    "descriptor": "the interactive flow gap is separate (r9; BACKLOG ENG-092)",
+    "dex_pc": 0,
+    "dex": "classes.dex"
+   },
+   "classification": "runtime-defect",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "docs/evidence/canonical/com.zoffcc.applications.cpuspy.jpg",
+    "evidence/render100/twoapp_divergence_report_r5.md"
+   ],
+   "root_cause_status": "identified",
+   "regression_law": "the x15 deterministic face pin (a26dfe32)",
+   "acceptance_command": "face re-run + SHA comparison vs the a26dfe32 pin (the campaign procedure; see the render100 reports)",
+   "owner": "render100/TWOAPP campaign",
+   "next_action": "the r9 interactive-flow gap root-cause (BACKLOG ENG-092)",
+   "before_after": {
+    "before": "broken README reference (image never merged)",
+    "after": "canonical L3 face promoted + verified (S19); interactive gap unchanged (known, not regression)"
+   },
+   "status": "PARTIAL",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "the broken-image recovery + canonical promotion for this issue",
+    "evidence": "docs/evidence/canonical/registry.json (com.zoffcc.applications.cpuspy entry)"
+   }
+  },
+  {
+   "id": "TR-748-1",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/748",
+   "issue_id": 748,
+   "app": {
+    "package": "com.gmail.heagoo.droidtop",
+    "version": "v1.12",
+    "apk_sha256": "b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1"
+   },
+   "runtime_commit": "e8cd615b (wave-3 binary)",
+   "command": "./build/miniandroid run -o <out> --package com.gmail.heagoo.droidtop (full command in the unified report)",
+   "environment": "Linux x86_64, CPU-first software rendering",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY + the toolbar action row live + the overflow menu inflates AND shows (S18M-POPUP)",
+   "failure_boundary": {
+    "exception_class": "Ljava/lang/ClassNotFoundException;",
+    "method": "Lj/m;.<clinit>",
+    "descriptor": "kotlin.reflect.jvm.internal.ReflectionFactoryImpl",
+    "dex_pc": 3,
+    "dex": "classes.dex"
+   },
+   "classification": "runtime-defect",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "evidence/runtime_waves/session18/unified_matrix/droidtop-v1.12/unified_failure_report.json",
+    "evidence/runtime_waves/session18/appcampaign/droidtop_wave3_trace.jsonl"
+   ],
+   "root_cause_status": "in-progress",
+   "regression_law": "F-3 (Notification fluent family) + F-2 (PopupMenu family) + F-NEW-816/817/818 (ENG-002 row rendering)",
+   "acceptance_command": "the 4-APK matrix re-run: 13-event signature must stay byte-stable (zero drift law)",
+   "owner": "S18m campaign (wave-4 queue)",
+   "next_action": "wave-4: the app-owned d.b chain (obfuscated adapter data path)",
+   "before_after": {
+    "before": "15 events (S18 wave-1 baseline)",
+    "after": "13 events, zero drift; popup menu fixed; rows show names + live mem + computed cpu% (F-NEW-816/817/818)"
+   },
+   "status": "PARTIAL",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "record seeded from the unified matrix + the wave-1/2/3 drift ledger",
+    "evidence": "evidence/runtime_waves/session18/appcampaign/S18M_APP_CAMPAIGN_WAVE3.md"
+   },
+   "evidence_note": "wave-1/2/3 drift ledger: 15->13 events, zero drift; WAVE3 report in the same dir"
+  },
+  {
+   "id": "TR-766-1",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/766",
+   "issue_id": 766,
+   "app": {
+    "package": "com.willie.mancala",
+    "version": "vc12",
+    "apk_sha256": "827e9850e1eaf784e4b4dd4a3df7f11dfb323c61ada944cde96395bca56b4b41"
+   },
+   "runtime_commit": "e8cd615b (wave-3 binary)",
+   "command": "./build/miniandroid run -o <out> --package com.willie.mancala (full command in the unified report)",
+   "environment": "Linux x86_64, CPU-first software rendering",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY + FULL GAME PLAYABLE (setup 3x4, moves sow per rules, game-over screen, y-restart)",
+   "failure_boundary": {
+    "exception_class": "Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "method": "Le/o;.c",
+    "descriptor": "appcompat locale metadata probe (non-fatal, app continues)",
+    "dex_pc": 32,
+    "dex": "classes.dex"
+   },
+   "classification": "environment-limitation",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "evidence/runtime_waves/session18/unified_matrix/com.willie.mancala_12/unified_failure_report.json",
+    "evidence/runtime_waves/session18/appcampaign/S18M_APP_CAMPAIGN_WAVE1.md"
+   ],
+   "root_cause_status": "none",
+   "regression_law": "F-C4-712-PORT (KeyCharacterMap law) + the TextView text-storage family law",
+   "acceptance_command": "the mancala full-game regression (setup + move-1 sow + game-over + restart) + the 18/18 + 15/15 focused gates",
+   "owner": "S18m campaign",
+   "next_action": "none open for the game loop; monitor for drift in the 4-APK matrix",
+   "before_after": {
+    "before": "boot died at MainActivity.onCreate pc=52 (KeyCharacterMap NPE)",
+    "after": "GENUINELY PLAYABLE (3 events, zero drift)"
+   },
+   "status": "TESTED",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "record seeded from the unified matrix",
+    "evidence": "the unified report chain"
+   }
+  },
+  {
+   "id": "TR-674-1",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/674",
+   "issue_id": 674,
+   "app": {
+    "package": "org.isoron.uhabits",
+    "version": "1.8.9 (loop-1.8.9-release)",
+    "apk_sha256": "32abcbda3bdde040f2ea935130f77b2920bc317182e54a6dc87b45b575a395aa"
+   },
+   "runtime_commit": "e8cd615b (wave-3 binary)",
+   "command": "./build/miniandroid run -o <out> <loop-1.8.9-release.apk> (first-run pinning; see the stress report)",
+   "environment": "Linux x86_64, CPU-first software rendering",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY (launcher chain entered)",
+   "failure_boundary": {
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "method": "Timestamp.<init>",
+    "descriptor": "the timestamps/Room persistence chain",
+    "dex_pc": 46,
+    "dex": "classes.dex"
+   },
+   "classification": "runtime-defect",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "evidence/runtime_waves/session18/appcampaign/stress5/S18M_PHASE5_STRESS_REPORT.md",
+    "evidence/runtime_waves/session18/appcampaign/stress5/loop_wave3_trace.jsonl"
+   ],
+   "root_cause_status": "identified",
+   "regression_law": "(pending the fix) — the Date/long-family constructor law",
+   "acceptance_command": "re-run pinned first-run: 24-event signature must drop + the habit list must render",
+   "owner": "wave-4 queue (unassigned)",
+   "next_action": "the Timestamp.<init> IAE chain → RefreshTask → Room/Repository NPE family (24 events)",
+   "before_after": {
+    "before": "(first pinned run)",
+    "after": "24-event first-run signature recorded"
+   },
+   "status": "OBSERVED",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "record seeded from the stress-5 report",
+    "evidence": "the stress5 report chain"
+   }
+  },
+  {
+   "id": "TR-655-1",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/655",
+   "issue_id": 655,
+   "app": {
+    "package": "net.gsantner.markor",
+    "version": "2026.10.0 (v164)",
+    "apk_sha256": "c105bf5cc9530f7486b984323a185c17086b459a56ec936a5990ceb8da3d8440"
+   },
+   "runtime_commit": "e8cd615b (wave-3 binary)",
+   "command": "./build/miniandroid run -o <out> <markor apk> (first-run pinning; see the stress report)",
+   "environment": "Linux x86_64, CPU-first software rendering",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY (Material bottom-nav chain entered)",
+   "failure_boundary": {
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "method": "NavigationBarView.setItemBackground",
+    "descriptor": "Material bottom-nav family",
+    "dex_pc": 0,
+    "dex": "classes.dex"
+   },
+   "classification": "runtime-defect",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "evidence/runtime_waves/session18/appcampaign/stress5/S18M_PHASE5_STRESS_REPORT.md",
+    "evidence/runtime_waves/session18/appcampaign/stress5/markor_wave3_trace.jsonl"
+   ],
+   "root_cause_status": "identified",
+   "regression_law": "(pending the fix) — the Material NavigationBar setter family",
+   "acceptance_command": "re-run pinned first-run: 14-event signature must drop + the editor view must render",
+   "owner": "wave-4 queue (unassigned)",
+   "next_action": "the setItemBackground NPE family → MainActivity NPEs + SectionsPagerAdapter AIOOBE (14 events)",
+   "before_after": {
+    "before": "(first pinned run)",
+    "after": "14-event first-run signature recorded"
+   },
+   "status": "OBSERVED",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "record seeded from the stress-5 report",
+    "evidence": "the stress5 report chain"
+   }
+  },
+  {
+   "id": "TR-671-1",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/671",
+   "issue_id": 671,
+   "app": {
+    "package": "com.shatteredpixel.shatteredpixeldungeon",
+    "version": "v4.0.3",
+    "apk_sha256": "acfdc61aabd69ce02d75b21c5b07eb1519f6a001f1c65b13e876e6ce5ac2961d"
+   },
+   "runtime_commit": "e8cd615b (wave-3 binary)",
+   "command": "./build/miniandroid run -o <out> <ShatteredPD-v4.0.3-Android.apk> (first-run pinning; see the stress report)",
+   "environment": "Linux x86_64, CPU-first software rendering",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY (libGDX AndroidLauncher.onCreate chain entered)",
+   "failure_boundary": {
+    "exception_class": "(libGDX launcher chain)",
+    "method": "AndroidLauncher.onCreate",
+    "descriptor": "the libGDX lifecycle",
+    "dex_pc": 0,
+    "dex": "classes.dex"
+   },
+   "classification": "runtime-defect",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "evidence/runtime_waves/session18/appcampaign/stress5/S18M_PHASE5_STRESS_REPORT.md",
+    "evidence/runtime_waves/session18/appcampaign/stress5/spd_wave3_trace.jsonl"
+   ],
+   "root_cause_status": "identified",
+   "regression_law": "(pending the fix) — the libGDX launcher lifecycle family",
+   "acceptance_command": "re-run pinned first-run: 6-event signature must drop + the title screen must render",
+   "owner": "wave-4 queue (unassigned)",
+   "next_action": "the libGDX AndroidLauncher.onCreate chain (6 events)",
+   "before_after": {
+    "before": "(first pinned run)",
+    "after": "6-event first-run signature recorded"
+   },
+   "status": "OBSERVED",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "record seeded from the stress-5 report",
+    "evidence": "the stress5 report chain"
+   }
+  },
+  {
+   "id": "TR-617-2",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/617",
+   "issue_id": 617,
+   "app": {
+    "package": "de.tcrass.minos",
+    "version": "10004",
+    "apk_sha256": "af76923388c4ee3a265f66ea1fdab80092ed72400123d7e23f38a886281228a0"
+   },
+   "runtime_commit": "e8cd615b (wave-3 binary)",
+   "command": "./build/miniandroid run -o <out> <de.tcrass.minos_10004.apk> (regression re-run vs the batch617 baseline)",
+   "environment": "Linux x86_64, CPU-first software rendering",
+   "first_failing_stage": "METHOD_EXECUTION",
+   "last_successful_stage": "APP_ENTRY + the menu chain (start-maze path)",
+   "failure_boundary": {
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "method": "Random.nextInt",
+    "descriptor": "empty-range: the S27-W5-COPY-FALLTHROUGH leaves the ArrayList copy EMPTY when the source is not model-backed → List.size()==0 → nextInt(0)",
+    "dex_pc": 33,
+    "dex": "classes.dex (MazeFactory)"
+   },
+   "classification": "runtime-defect",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "evidence/runtime_waves/session18/appcampaign/stress5/S18M_PHASE5_STRESS_REPORT.md",
+    "evidence/runtime_waves/session18/appcampaign/stress5/minos_wave3_trace.jsonl",
+    "evidence/batch617_minos/report.md"
+   ],
+   "root_cause_status": "identified",
+   "regression_law": "S27-W5-COPY-FALLTHROUGH (the collection-copy law) — the wave-4 fix target",
+   "acceptance_command": "re-run: ZERO DRIFT vs the batch617 baseline must hold; after the copy-law fix the nextInt(0) IAE must be gone + the maze must generate",
+   "owner": "wave-4 queue (the S27-W5 copy law — THE priority target)",
+   "next_action": "implement the S27-W5 copy-fallthrough fix (non-model-backed ArrayList copy sources)",
+   "before_after": {
+    "before": "batch617 baseline",
+    "after": "ZERO DRIFT + the refined root (copy stays empty → nextInt(0) IAE at MazeFactory pc=33)"
+   },
+   "status": "OBSERVED",
+   "linked_records": [],
+   "tracker_contribution": {
+    "by": "main coder (S19)",
+    "what": "record seeded with the refined S27-W5 root cause",
+    "evidence": "the stress5 report chain"
+   }
+  }
+ ]
+}

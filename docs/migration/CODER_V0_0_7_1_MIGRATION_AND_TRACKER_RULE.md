@@ -74,6 +74,30 @@ Use the existing master tracker **[#770](https://github.com/Sh-TB/MiniAndroid-Co
 8. **Record:** update the original Issue, #770 where appropriate, and your migration-registry row.
 9. **Continue:** inspect the remaining backlog and adjacent failure signatures; do not declare a domain complete after fixing only one symptom.
 
+## 3b. The 10% shared-tracker contribution law (mandatory)
+
+Every active coder reserves **approximately 10% of their engineering capacity**
+for improving the shared tracker and the diagnostic/evidence workflow. This is
+not optional and never a reason to drop the assigned implementation task — the
+other ~90% continues the assigned runtime/compatibility/test/research work.
+
+Valid 10% contributions (recorded, never assumed):
+
+- add a missing diagnostic field or improve a failure-stage classifier;
+- add a tracker validation rule or improve a report generator;
+- link a proven root cause to the existing Issue + `canonical/tracker_records.json`;
+- add a reproducible regression command or improve evidence-quality labels;
+- reduce duplicate investigations or improve a tracker query/dashboard;
+- document a verified diagnostic workflow.
+
+**Recording law:** a contribution is real only when it lands somewhere
+checkable — a `tracker_contribution{by, what, evidence}` entry on the tracker
+record (`tools/tracker_validator.py` enforces the field), a registry row, or a
+committed tool/test. Merely reading the tracker does not count. Each record in
+`canonical/tracker_records.json` carries its contribution trail; validate
+with `python3 tools/tracker_validator.py` (law test:
+`tests/tracker_validator_law_test.py`, 12 cases).
+
 ## 4. Evidence and status vocabulary — mandatory
 
 Use these labels precisely:

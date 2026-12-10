@@ -9,6 +9,17 @@ Canonical baseline: `origin/main` @ the `v0.0.7.1` tag (BANTAM release,
 2026-12-10; supersedes the 2026-12-10 adoption of `s18 @ 059ee86e` —
 that lineage is the direct ancestor of the tag, campaign tip `a38cc40e`).
 
+## 0. Shared-tracker contribution ledger (the 10% law)
+
+Per the v0.0.7.1 migration rule §3b, every active coder records their
+shared-tracker/diagnostics contributions. The machine-readable record layer is
+`canonical/tracker_records.json` (validate: `python3 tools/tracker_validator.py`).
+
+| Coder / workstream | 10% contribution | Evidence | Status |
+|---|---|---|---|
+| main coder (S19 governance repair, 2026-12-10) | the tracker record schema + validator + 12-case law test + the 8 seeded records (4 pinned apps + 4 stress-5 apps) + the duplicate-linking + identity-field enforcement | `canonical/tracker_records.json`, `tools/tracker_validator.py`, `tests/tracker_validator_law_test.py` (12/12), `docs/diagnostics/EXECUTION_TRACKER_DESIGN.md` §8 | TESTED |
+| main coder (S19 governance repair, 2026-12-10) | the repository path-audit + relocation-ledger system + the hardened policy gates (zero-APK absolute, unapproved-ELF rejection) | `tools/path_audit.py`, `docs/audit/PATH_AUDIT_20261210.md`, `tools/policy_validator.py` (587→0 FAIL), `tests/policy_validator_law_test.py` (11/11) | TESTED |
+
 ## 1. Technical workstreams (remote branches)
 
 | Coder / workstream | Old baseline | New baseline | Preserved work | Port status | Validation | Evidence |

@@ -90,3 +90,31 @@ backbone, as the mis-pathed-run evidence shows).
 - R2-4: multidex identity carried on the runtime event (see gaps).
 - R2-5: source-location accuracy validation across all four pinned APKs
   (the 2-app proof becomes a 4-app matrix).
+
+## 8. The tracker record layer (S19 §E — IMPLEMENTED + TESTED)
+
+The machine-readable record layer is `canonical/tracker_records.json`
+(schema `miniandroid.tracker_records.v1`), validated by
+`tools/tracker_validator.py` (law test `tests/tracker_validator_law_test.py`,
+12 cases: positive + T1–T8 negatives). Issue #770 stays the human master
+tracker; the original app Issues stay the per-app work records; the registry
+is the shared queryable layer, never a competing source of truth.
+
+Every record carries the mandate's minimum fields: issue URL + id, APK
+package/version/SHA-256, runtime commit, exact command + environment,
+first-failing stage + last-successful stage (vocabulary: APK_OPEN,
+DEX_PARSE, CLASS_RESOLUTION, METHOD_RESOLUTION, RESOURCE_RESOLUTION,
+NATIVE_LIB_LOAD, APP_ENTRY, METHOD_EXECUTION, RENDERING, INPUT,
+PERSISTENCE), failure boundary (class/method/descriptor/DEX PC/dex),
+classification (runtime-defect / app-owned-exception / unsupported-abi /
+missing-optional-tool / environment-limitation), evidence quality (EXACT /
+RECONSTRUCTED / APPROXIMATE / UNAVAILABLE), evidence paths (existence-checked),
+root-cause status, regression law + acceptance command, owner + next action,
+before/after, status vocabulary, and the 10% `tracker_contribution` trail.
+
+Duplicate discipline (T4b): multiple records for the same issue are legal ONLY
+as an explicitly cross-linked family — the validator rejects silent forks.
+Seeded 2026-12-10 with 8 records: the 4-APK matrix (Mancala TESTED, CPU Stats
+PARTIAL, DroidTop PARTIAL, AnotherMonitor-lineage records) + the 4 stress-5
+apps (Loop Habit #674, Markor #655, Shattered Pixel Dungeon #671, Minos #617
+with the refined S27-W5-COPY-FALLTHROUGH root).
