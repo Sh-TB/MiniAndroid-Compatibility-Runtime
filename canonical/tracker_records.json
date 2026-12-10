@@ -371,7 +371,7 @@
    "failure_boundary": {
     "exception_class": "Ljava/lang/IllegalArgumentException;",
     "method": "Random.nextInt",
-    "descriptor": "empty-range: the S27-W5-COPY-FALLTHROUGH leaves the ArrayList copy EMPTY when the source is not model-backed → List.size()==0 → nextInt(0)",
+    "descriptor": "REFINED (S19): the copy source is legitimately EMPTY — the deeper root is the view-size family: Display.getWidth ×3 + Resources.getDimension answer the 0 stub → GameMetrics computes a 0-sized maze → createCells(0) never allocates Cells → next(0) IAE. The S27-W5-COPY-FALLTHROUGH alone is INCOMPLETE.",
     "dex_pc": 33,
     "dex": "classes.dex (MazeFactory)"
    },
@@ -380,16 +380,17 @@
    "evidence": [
     "evidence/runtime_waves/session18/appcampaign/stress5/S18M_PHASE5_STRESS_REPORT.md",
     "evidence/runtime_waves/session18/appcampaign/stress5/minos_wave3_trace.jsonl",
-    "evidence/batch617_minos/report.md"
+    "evidence/batch617_minos/report.md",
+    "evidence/runtime_waves/session18/appcampaign/S19_RUNTIME_AND_PERF.md"
    ],
    "root_cause_status": "identified",
    "regression_law": "S27-W5-COPY-FALLTHROUGH (the collection-copy law) — the wave-4 fix target",
    "acceptance_command": "re-run: ZERO DRIFT vs the batch617 baseline must hold; after the copy-law fix the nextInt(0) IAE must be gone + the maze must generate",
    "owner": "wave-4 queue (the S27-W5 copy law — THE priority target)",
-   "next_action": "implement the S27-W5 copy-fallthrough fix (non-model-backed ArrayList copy sources)",
+   "next_action": "P0 wave-4: the view-size family (Display/View getWidth/getHeight + Resources.getDimension must answer laid-out geometry) — then re-run this acceptance",
    "before_after": {
     "before": "batch617 baseline",
-    "after": "ZERO DRIFT + the refined root (copy stays empty → nextInt(0) IAE at MazeFactory pc=33)"
+    "after": "S19 A/B: identical signature (rc=1, 2 events, nextInt(0) IAE pc=33) on the F-W4-COPY build — the copy law is correct but inert here (source truly empty); zero drift on the 4-APK matrix"
    },
    "status": "OBSERVED",
    "linked_records": [],

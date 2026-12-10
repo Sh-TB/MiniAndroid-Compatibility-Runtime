@@ -794,8 +794,111 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 args[1].type == DalvikType::OBJECT_REF &&
                 args[1].object_id != 0 &&
                 heap_.has_object(args[1].object_id)) {
-                auto src_n =
-                    heap_.get_object_field(args[1].object_id, "__al_n__");
+                const uint32_t s27_src = args[1].object_id;
+                auto src_n = heap_.get_object_field(s27_src, "__al_n__");
+                // ── F-W4-COPY (the S27-W5-COPY-FALLTHROUGH root fix,
+                // Minos #617 / MazeFactory pc=33): a source without the slot
+                // model is NOT empty — its elements may live in the OTHER
+                // two conventions of the SAME list (the CollectionShadow
+                // store; the F-036 heap array-mirror). Materialize the
+                // SOURCE through the s24-entry dual-store doctrine FIRST,
+                // then copy. AOSP law: new ArrayList(Collection c) copies
+                // c.toArray() — an app-built list must never mint an empty
+                // copy. Same materialization order as the entry arm
+                // (shadow → array-mirror length → slot probe); never
+                // overwrites live slot data (only runs when __al_n__ is
+                // absent or 0).
+                if (!src_n.has_value() || src_n->type != DalvikType::INT32 ||
+                    src_n->int_val == 0) {
+                    int32_t w4_len = 0;
+                    auto w4_lenf = heap_.get_object_field(s27_src,
+                                                          "__array_length__");
+                    if (w4_lenf.has_value() &&
+                        w4_lenf->type == DalvikType::INT32)
+                        w4_len = w4_lenf->int_val;
+                    size_t w4_sz = 0;
+                    decltype(shadow_registry_->find_as<
+                        framework::CollectionShadow>()
+                             ->get_or_create(0u, false)) w4_st = nullptr;
+                    if (shadow_registry_) {
+                        auto* w4_csh =
+                            shadow_registry_->find_as<
+                                framework::CollectionShadow>();
+                        if (w4_csh)
+                            w4_st = w4_csh->get_or_create(
+                                s27_src, /*is_map=*/false);
+                        if (w4_st && !w4_st->elements.empty())
+                            w4_sz = w4_st->elements.size();
+                    }
+                    if (w4_sz == 0 && w4_len > 0)
+                        w4_sz = static_cast<size_t>(w4_len);
+                    if (w4_sz == 0) {
+                        for (int32_t i = 0; i < 256; ++i) {
+                            if (!heap_.get_object_field(
+                                     s27_src,
+                                     "array[" + std::to_string(i) + "]")
+                                     .has_value())
+                                break;
+                            w4_sz = static_cast<size_t>(i) + 1;
+                        }
+                    }
+                    if (w4_sz > 0) {
+                        int32_t w4_stored = 0;
+                        for (size_t i = 0; i < w4_sz; ++i) {
+                            DalvikValue v4;
+                            if (w4_st && !w4_st->elements.empty()) {
+                                const uint8_t k4 =
+                                    i < w4_st->elem_kinds.size()
+                                        ? w4_st->elem_kinds[i]
+                                        : 0;
+                                if (k4 == 1)
+                                    v4 = w4_st->elements[i] != 0
+                                             ? DalvikValue::make_object(
+                                                   w4_st->elements[i],
+                                                   "Ljava/lang/Object;")
+                                             : DalvikValue::make_null();
+                                else if (k4 == 2)
+                                    v4 = i <
+                                            w4_st->elem_strings.size()
+                                        ? DalvikValue::make_string(
+                                              w4_st->elem_strings[i], 0)
+                                        : DalvikValue::make_null();
+                                else if (k4 == 3)
+                                    v4 = i < w4_st->elem_ints.size()
+                                             ? DalvikValue::make_int(
+                                                   w4_st->elem_ints[i])
+                                             : DalvikValue::make_null();
+                                else
+                                    continue;
+                            } else {
+                                auto mv = heap_.get_object_field(
+                                    s27_src,
+                                    "array[" + std::to_string(i) + "]");
+                                if (!mv.has_value())
+                                    break;
+                                v4 = *mv;
+                            }
+                            heap_.set_object_field(
+                                s27_src,
+                                "__al_i" + std::to_string(i) + "__", v4);
+                            ++w4_stored;
+                        }
+                        if (w4_stored > 0) {
+                            heap_.set_object_field(
+                                s27_src, "__al_n__",
+                                DalvikValue::make_int(w4_stored));
+                            static thread_local uint64_t w4_sync_n = 0;
+                            if (w4_sync_n++ < 16)
+                                fprintf(stderr,
+                                        "[F-W4-COPY-SOURCE-SYNC] src=o%u "
+                                        "materialized %d elements into the "
+                                        "slot store before the copy\n",
+                                        s27_src, w4_stored);
+                            src_n = heap_.get_object_field(s27_src,
+                                                           "__al_n__");
+                        }
+                    }
+                }
                 if (src_n.has_value() && src_n->type == DalvikType::INT32) {
                     const int32_t sn = src_n->int_val;
                     for (int32_t k = 0; k < sn; ++k) {
@@ -824,8 +927,9 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     if (s27w5_cf_n++ < 12)
                         fprintf(stderr,
                                 "[S27-W5-COPY-FALLTHROUGH] recv=o%u "
-                                "src=o%u(%s) — source is NOT model-backed; "
-                                "the receiver stays EMPTY\n",
+                                "src=o%u(%s) — source is NOT model-backed "
+                                "(shadow/mirror empty too); the receiver "
+                                "stays EMPTY\n",
                                 s24_obj, args[1].object_id, src_cls.c_str());
                 }
                 // source not a model-backed list → fall through
