@@ -3,7 +3,7 @@
 'S18-LAW 2026-11-20: <verdict> — <detail>' to their S18-CLASS source_check."""
 import csv, sys
 
-FIND = "/home/z/my-project/miniandroid/evidence/audit/632_FINDINGS.csv"
+FIND = "/home/z/my-project/evidence/runtime_waves/audit/632_FINDINGS.csv"
 
 U = {
  "632-M3": ("RESOLVED-IN-TREE",

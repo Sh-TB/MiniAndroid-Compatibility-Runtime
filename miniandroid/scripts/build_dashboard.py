@@ -6,7 +6,7 @@ measurement) and prints the per-workflow trend table (absolute time AND
 percentage change across sessions — TU count is reported but never used
 as the sole performance metric, per the standing law).
 
-Ledger: miniandroid/evidence/s16/build_perf_ledger.jsonl (gitignored;
+Ledger: evidence/runtime_waves/s16/build_perf_ledger.jsonl (gitignored;
 promote deliberately). Fields: workflow, session, graph, tus, wall_s,
 peak_rss_kb, n_reps, method, note.
 """

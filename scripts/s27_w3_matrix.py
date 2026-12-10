@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 
-BASE = "/home/z/my-project/miniandroid/evidence/s27"
+BASE = "/home/z/my-project/evidence/runtime_waves/s27"
 OUT = os.path.join(BASE, "s27w3_matrix.tsv")
 
 ROWS = [

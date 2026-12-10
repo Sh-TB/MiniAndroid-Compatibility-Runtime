@@ -27,7 +27,7 @@
 
 Families D (grid margins/stretch) and E (gravity FILL) remain **defined-not-implemented** — deliberately deferred rather than rushed at session end; the classification keeps their rows TESTABLE-NO-APK.
 
-**4. Mutation validation (S18-5)** — one controlled production mutation per family, exact failures recorded in [s18_mutation_2026-11-20.log](https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/blob/main/miniandroid/evidence/audit/RAW_LOGS/s18_mutation_2026-11-20.log):
+**4. Mutation validation (S18-5)** — one controlled production mutation per family, exact failures recorded in [s18_mutation_2026-11-20.log](https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/blob/main/evidence/runtime_waves/audit/RAW_LOGS/s18_mutation_2026-11-20.log):
 
 | mutation | detected by | result |
 |---|---|---|
@@ -39,8 +39,8 @@ Families D (grid margins/stretch) and E (gravity FILL) remain **defined-not-impl
 
 All reverted; post-revert 7/4/8/6/4 green; `git diff src/ | grep -c MUTATION` = 0. Two process notes kept honestly: the first F injection was a **no-op** (placed before the assignment — visible in the log); the first C attempt proved the law tested the **wrong field** and the law was FIXED to the documented G47 field before its mutation was retargeted — precisely the harness-defect class this validation exists to catch.
 
-**5. Regression (S18-6).** Full law battery with the 5 families registered (Makefile TEST_LAW +5): **BATTERY SUMMARY total=48 passed=48 failed=0, rc=0** ([s18_battery_2026-11-20.log](https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/blob/main/miniandroid/evidence/audit/RAW_LOGS/s18_battery_2026-11-20.log)).
+**5. Regression (S18-6).** Full law battery with the 5 families registered (Makefile TEST_LAW +5): **BATTERY SUMMARY total=48 passed=48 failed=0, rc=0** ([s18_battery_2026-11-20.log](https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/blob/main/evidence/runtime_waves/audit/RAW_LOGS/s18_battery_2026-11-20.log)).
 
-**6. Deliverables (S18-7).** MASTER_AUDIT §1 item 16 + the S17-correction note; §4 114/234 honest; NEXT_INTEGRATION_PLAN item 8 updated; BLOCKED_AND_PENDING AUD-54 row; ACHIEVEMENT_LEDGER +AUD-59; LEDGER_VALIDATION_REPORT OVERALL: PASS; 11 rows upgraded `S18-LAW` (M3, E2, N2, N3, N4, NEW-23, SQL-4, SQL-5, SQL-6, O4, O5); methodology doc [s18_methodology_2026-11-20.md](https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/blob/main/miniandroid/evidence/audit/RAW_LOGS/s18_methodology_2026-11-20.md); regen verified idempotent apart from the self-referential session-HEAD line (documented convention).
+**6. Deliverables (S18-7).** MASTER_AUDIT §1 item 16 + the S17-correction note; §4 114/234 honest; NEXT_INTEGRATION_PLAN item 8 updated; BLOCKED_AND_PENDING AUD-54 row; ACHIEVEMENT_LEDGER +AUD-59; LEDGER_VALIDATION_REPORT OVERALL: PASS; 11 rows upgraded `S18-LAW` (M3, E2, N2, N3, N4, NEW-23, SQL-4, SQL-5, SQL-6, O4, O5); methodology doc [s18_methodology_2026-11-20.md](https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/blob/main/evidence/runtime_waves/audit/RAW_LOGS/s18_methodology_2026-11-20.md); regen verified idempotent apart from the self-referential session-HEAD line (documented convention).
 
 **Remaining (not blockers of S18):** 120 classified rows (84 TESTABLE-NO-APK — next: D/E families + the census batch); AUD-10b/42; coder-local artifacts (#634 MG-012, #295/#296/#297, RC-12, #630/#631); PR #626 close decision (owner). AUD-54 stays open by definition — S18 neither claims nor closes it.

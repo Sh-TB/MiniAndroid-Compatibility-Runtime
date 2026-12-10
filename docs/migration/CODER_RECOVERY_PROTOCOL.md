@@ -25,14 +25,14 @@ retrieved independently of the current sandbox.
    Verify the actual HEAD; never assume it is still the SHA a previous
    report cited. If the working tree is dirty or on an unexpected branch,
    STOP and reconcile before writing anything.
-2. **Read the latest handoff**: `miniandroid/evidence/session16/`
+2. **Read the latest handoff**: `evidence/runtime_waves/session16/`
    (`SESSION16_FINALIZATION_REPORT.md`, `SESSION16_EVIDENCE_INDEX.md`) and
    the newest `*_HANDOFF`/recovery doc before it. Follow
    `SESSION_HANDOFF_TEMPLATE.md` when you finish.
 3. **Identify the current branch, HEAD, and remote publication state**:
    is the branch pushed? Does `git ls-remote origin <branch>` answer? If
    NOT pushed, the recovery package
-   (`miniandroid/evidence/session16/recovery/` for S16) is the fallback
+   (`evidence/runtime_waves/session16/recovery/` for S16) is the fallback
    truth — verify its bundle: `git bundle verify <bundle>`.
 4. **Read the relevant GitHub Issues** (#767/#768/#769/#770 for the
    S14–S16 lineage; use `gh` or the API with a token at
@@ -50,7 +50,7 @@ retrieved independently of the current sandbox.
   BLOCKED / PENDING).
 - **Never leave evidence only in `/tmp`, a chat response, or an untracked
   directory.** Promote it to
-  `miniandroid/evidence/<session>/<topic>/` (`git add -f` where the
+  `evidence/runtime_waves/<session>/<topic>/` (`git add -f` where the
   evidence tree is gitignored) with a `run_identity.txt` (APK SHA-256,
   binary SHA-256, git HEAD, exact command, toolchain, rc) beside every
   artifact family.
@@ -73,9 +73,9 @@ Preserve in this order (Preserve first. Verify second. Improve third.):
 2. Refresh the session recovery bundle if the branch is not remotely
    published:
    ```bash
-   git bundle create miniandroid/evidence/session16/recovery/s16-recovery.bundle origin/main..s16
+   git bundle create evidence/runtime_waves/session16/recovery/s16-recovery.bundle origin/main..s16
    sha256sum <bundle>   # record in PUBLICATION_STATUS.md / COMMIT_MAP.txt
-   git format-patch origin/main..s16 -o miniandroid/evidence/session16/recovery/patches/
+   git format-patch origin/main..s16 -o evidence/runtime_waves/session16/recovery/patches/
    ```
 3. **Push to the authorized remote branch** (never force-push `main`;
    never merge to `main` without explicit authorization):
@@ -98,7 +98,7 @@ If push/issue access is BLOCKED (no token, network policy):
 ## 4. The handoff (when your session ends)
 
 Write the handoff with `docs/SESSION_HANDOFF_TEMPLATE.md` into
-`miniandroid/evidence/<session>/` and commit it. It MUST answer:
+`evidence/runtime_waves/<session>/` and commit it. It MUST answer:
 what was completed; what was actually tested; what remains unverified;
 what failed; what was learned; where the evidence is; which commits are
 remotely recoverable; which issues were updated (with read-back URLs);

@@ -7,7 +7,7 @@ import hashlib
 import os
 import re
 
-BASE = "/home/z/my-project/miniandroid/evidence/s25"
+BASE = "/home/z/my-project/evidence/runtime_waves/s25"
 OUT = os.path.join(BASE, "s25_run_matrix.tsv")
 
 

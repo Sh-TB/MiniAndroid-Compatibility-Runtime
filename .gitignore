@@ -61,7 +61,7 @@ miniandroid/download/
 # --- runtime run stores, raw traces, profiler dumps -------------------------
 /run*/
 miniandroid/run/
-miniandroid/evidence/
+evidence/runtime_waves/
 run_*/
 *.ppm
 gmon.out

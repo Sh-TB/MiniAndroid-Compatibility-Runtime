@@ -13,9 +13,9 @@ import json
 import statistics
 from pathlib import Path
 
-ROOT = Path("/home/z/my-project/miniandroid/evidence/w21")
+ROOT = Path("/home/z/my-project/evidence/runtime_waves/w21")
 NEW = ROOT / "runtime_baseline.tsv"
-OLD = Path("/home/z/my-project/miniandroid/evidence/w20/runtime_baseline.tsv")
+OLD = Path("/home/z/my-project/evidence/runtime_waves/w20/runtime_baseline.tsv")
 
 
 def read_tsv(p):

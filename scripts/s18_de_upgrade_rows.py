@@ -13,7 +13,7 @@ Arithmetic (matches the S18-corrected convention — no double-counting):
 import csv
 import sys
 
-CSV_PATH = "/home/z/my-project/miniandroid/evidence/audit/632_FINDINGS.csv"
+CSV_PATH = "/home/z/my-project/evidence/runtime_waves/audit/632_FINDINGS.csv"
 
 UPGRADES = {
     "D4": (" + S18-DE-LAW 2026-11-21: LAW-PINNED (was S16 PARTIAL) — STRING "

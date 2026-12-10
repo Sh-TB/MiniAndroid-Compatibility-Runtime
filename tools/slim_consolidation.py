@@ -84,7 +84,7 @@ def category_of(p):
         return "vendored"
     if p.startswith(("docs/", "CONSTITUTION", "README", "CHANGELOG")):
         return "doc"
-    if p.startswith(("evidence/", "miniandroid/evidence/", "canonical/", "audit/",
+    if p.startswith(("evidence/", "evidence/runtime_waves/", "canonical/", "audit/",
                      "probe_store/", "hc_provenance/", "reports/", "research/",
                      "campaigns/")):
         return "evidence"
@@ -214,7 +214,7 @@ def step3_grandfather(files):
 
 NEW_PREFIX_OWNER = {
     "evidence": ("runtime audit waves", "wave/audit receipts; new children need per-wave registration"),
-    "miniandroid": ("runtime waves", "wave evidence + audit raw logs under miniandroid/evidence; curated per wave"),
+    "miniandroid": ("runtime waves", "wave evidence + audit raw logs under evidence/runtime_waves; curated per wave"),
 }
 
 

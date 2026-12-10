@@ -45,7 +45,7 @@ TITLES = {
     "stacktower3d": ("upload/canonical_apks/stack.tower3d_1.apk", 45, "game", True),
     "emmanuelttt": ("upload/canonical_apks/com.emmanuelmess.tictactoe_3.apk", 45, "game", True),
     # ---- S23-S27 easy-APK wave (registry-absent achievements; SHAs pinned in
-    # miniandroid/evidence/s23/s23_apk_sha256.tsv, verified vs disk) ----
+    # evidence/runtime_waves/s23/s23_apk_sha256.tsv, verified vs disk) ----
     "npuzzle": ("upload/handoff_apks/name.livitski.games.puzzle.android_2.apk", 45, "game", True),
     "ugaday": ("upload/handoff_apks/ru.zxalexis.ugaday_15.apk", 45, "game", True),
     "blockinger": ("upload/handoff_apks/org.blockinger.game_14.apk", 45, "game", True),

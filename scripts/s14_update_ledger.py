@@ -4,8 +4,8 @@ re-run the independent validator, and sync to download/audit_v2/.
 All numbers are parsed from the committed RAW_LOGS — nothing hardcoded."""
 import csv, re, os, shutil, subprocess
 
-AUD = "/home/z/my-project/miniandroid/evidence/audit/ACHIEVEMENT_LEDGER.csv"
-RAW = "/home/z/my-project/miniandroid/evidence/audit/RAW_LOGS"
+AUD = "/home/z/my-project/evidence/runtime_waves/audit/ACHIEVEMENT_LEDGER.csv"
+RAW = "/home/z/my-project/evidence/runtime_waves/audit/RAW_LOGS"
 DL = "/home/z/my-project/download/audit_v2"
 
 def read(p):
@@ -98,6 +98,6 @@ if "OVERALL: PASS" not in r.stdout:
 # sync to download mirror
 os.makedirs(DL, exist_ok=True)
 shutil.copy(AUD, f"{DL}/ACHIEVEMENT_LEDGER.csv")
-shutil.copy("/home/z/my-project/miniandroid/evidence/audit/LEDGER_VALIDATION_REPORT.md",
+shutil.copy("/home/z/my-project/evidence/runtime_waves/audit/LEDGER_VALIDATION_REPORT.md",
             f"{DL}/LEDGER_VALIDATION_REPORT.md")
 print("synced: ACHIEVEMENT_LEDGER.csv + LEDGER_VALIDATION_REPORT.md -> download/audit_v2/")

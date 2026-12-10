@@ -438,7 +438,7 @@
   {
    "family": "miniandroid-evidence-waves",
    "paths": [
-    "miniandroid/evidence/**"
+    "evidence/runtime_waves/**"
    ],
    "artifact_type": "CANONICAL_EVIDENCE",
    "current_owner": "miniandroid/ (violates no-run-output)",
@@ -476,7 +476,7 @@
    "paths": [
     "evidence/s106_fresh/** (30)",
     "evidence/s107_fresh/** (21)",
-    "miniandroid/evidence/** (28 → evidence/runtime_waves)",
+    "evidence/runtime_waves/** (28 → evidence/runtime_waves)",
     "evidence/diff366/** (18)",
     "evidence/s151_trains/** (16)",
     "evidence/s112_html5_generalization/** (7)",

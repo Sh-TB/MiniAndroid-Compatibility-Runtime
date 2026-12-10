@@ -8,8 +8,8 @@
 """
 import csv, sys
 
-SRC = "/home/z/my-project/miniandroid/evidence/audit/ACHIEVEMENT_LEDGER.csv"
-DST = "/home/z/my-project/miniandroid/evidence/audit/ACHIEVEMENT_LEDGER.csv"  # overwrite in place
+SRC = "/home/z/my-project/evidence/runtime_waves/audit/ACHIEVEMENT_LEDGER.csv"
+DST = "/home/z/my-project/evidence/runtime_waves/audit/ACHIEVEMENT_LEDGER.csv"  # overwrite in place
 VERDICTS = {"CONFIRMED", "REJECTED", "PARTIALLY CONFIRMED", "BLOCKED", "PENDING", "SUPERSEDED"}
 LEVELS = {"TRACKER-STATE", "SOURCE-INSPECTED", "BINARY-INSPECTED", "BUILD-GRAPH-MEASURED",
           "BUILD-MEASURED", "RUNTIME-EXECUTED", "UNIT-TESTED", "INTEGRATION-TESTED", "ENV-BLOCKED"}
@@ -215,7 +215,7 @@ NEW_ROWS = [
    "Source inspected": "git ls-files: 53 build files + download/batch614_624_evidence/de.tcrass.minos_10004.apk; root .gitignore lacked build_w24*/ rule",
    "Test executed": "git rm --cached 53+7 files; gitignore rules added; SHAs recorded (binary a3013295..., APK af769233...)",
    "Runtime verified": "n/a", "Verdict": "CONFIRMED", "Evidence level": "SOURCE-INSPECTED",
-   "Evidence": "commit 051af519; miniandroid/evidence/audit/RAW_LOGS/untrack_evidence_shas.txt",
+   "Evidence": "commit 051af519; evidence/runtime_waves/audit/RAW_LOGS/untrack_evidence_shas.txt",
    "Integration status": "INTEGRATED", "Next action": "root cause: auto-add session committed the untracked candidate tree; binary churned per rebuild",
    "Split-from": ""}),
  dict(ID="AUD-52", **{"Issue/Coder": "S9/cmake", "Exact claim": "CMake graph measured (AUD-06 blocker resolved)",

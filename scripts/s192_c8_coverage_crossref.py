@@ -7,10 +7,10 @@ source? Anything ambiguous is flagged REVIEW, never silently passed.
 import json
 from pathlib import Path
 
-DECODE = Path("/home/z/my-project/work/miniandroid/evidence/s192_c8/"
+DECODE = Path("/home/z/my-project/work/evidence/runtime_waves/s192_c8/"
               "S192_C8_CONCURRENCY_DECODE.json")
 SRC = Path("/home/z/my-project/work/miniandroid/miniandroid/src")
-OUT = Path("/home/z/my-project/work/miniandroid/evidence/s192_c8/"
+OUT = Path("/home/z/my-project/work/evidence/runtime_waves/s192_c8/"
            "S192_C8_COVERAGE_CROSSREF.json")
 
 CORE_OBJECT = {"<init>", "toString", "getClass", "equals", "hashCode", "clone"}

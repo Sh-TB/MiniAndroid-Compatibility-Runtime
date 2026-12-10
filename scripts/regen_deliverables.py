@@ -3,8 +3,8 @@
 reconciled numbers. Numbers parsed from committed evidence logs — nothing hardcoded."""
 import re, os, subprocess, datetime
 
-AUD = "/home/z/my-project/miniandroid/evidence/audit"
-RAW = "/home/z/my-project/miniandroid/evidence/audit/RAW_LOGS"
+AUD = "/home/z/my-project/evidence/runtime_waves/audit"
+RAW = "/home/z/my-project/evidence/runtime_waves/audit/RAW_LOGS"
 LOG = f"{RAW}/mg011_build_testall.log"
 
 def read(p):

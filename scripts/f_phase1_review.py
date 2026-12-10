@@ -35,6 +35,6 @@ dv = open("/tmp/wt625_mn_dev.txt").read()
 print("=== 'make -n dev-so-test' plans commands:", len(dv.splitlines()), "| PIC rules present:", dv.count("-fPIC"))
 
 # committed acceptance evidence at the exact head
-ev = json.load(open("/tmp/wt625/miniandroid/evidence/wave9/w9_clean_results.json"))
+ev = json.load(open("/tmp/wt625/evidence/runtime_waves/wave9/w9_clean_results.json"))
 print("=== w9_clean_results.json (committed in PR, at exact head):")
 print(json.dumps(ev, indent=1)[:1500])

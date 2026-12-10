@@ -35,7 +35,7 @@ import os
 import sys
 
 # ── The stage lattice per family (S16-F source census; see
-#    miniandroid/evidence/session16/ for the wiring matrix). ──────────────
+#    evidence/runtime_waves/session16/ for the wiring matrix). ──────────────
 FAMILY_STAGES = {
     "image": [
         "REQUEST", "RESOLVE", "ENTRY", "READ", "DECODE_START", "DECODE_OK",

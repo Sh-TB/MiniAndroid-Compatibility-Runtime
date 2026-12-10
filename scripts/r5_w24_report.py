@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# r5_w24_report.py — generate miniandroid/evidence/w24_render100_r5/
+# r5_w24_report.py — generate evidence/runtime_waves/w24_render100_r5/
 # W24_FINAL_MISSION_REPORT.md (English, W-series style) from the REAL
 # regenerated Stage-1/2/3 result files. No invented numbers.
 import re, subprocess, hashlib, os
@@ -7,7 +7,7 @@ import re, subprocess, hashlib, os
 S = '/home/z/my-project/scripts'
 EV = '/home/z/my-project/download/render100_audit_r4'
 W = '/home/z/my-project/render100'
-EVD = '/home/z/my-project/miniandroid/evidence/w24_render100_r5'
+EVD = '/home/z/my-project/evidence/runtime_waves/w24_render100_r5'
 
 def rd(p):
     try:
@@ -108,7 +108,7 @@ A1_commit_chain lost with the first recycle). Confirmation set re-delivered:
 download/render100_confirmation/ (sheet + 4 faces + journey/gate logs + README).
 
 ## 5. This landing
-- miniandroid/evidence/w24_render100_r5/ — the decisive records of this reproduction
+- evidence/runtime_waves/w24_render100_r5/ — the decisive records of this reproduction
   (battery, corpus, golden diff, clone gates, journey receipts, faces, this report, FA report).
 - Branch render100-lane-r3-final — the lane commits fetched into this repository
   (object-store insurance; the working lane clone stays local, ignored).

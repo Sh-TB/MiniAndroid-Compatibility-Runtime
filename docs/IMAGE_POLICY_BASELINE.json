@@ -583,49 +583,49 @@
    "review_trigger": "incremental migration wave tracked in #386"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_11_coder_20831/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_coder_20831/screenshot.png",
    "bytes": 265077,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_11_coder_25090/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_coder_25090/screenshot.png",
    "bytes": 265077,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_11_coder_9178/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_coder_9178/screenshot.png",
    "bytes": 265077,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_11_fixed_r1/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r1/screenshot.png",
    "bytes": 1212260,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_11_fixed_r2/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r2/screenshot.png",
    "bytes": 1212260,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_11_fixed_r3/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r3/screenshot.png",
    "bytes": 1212260,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_54_fixed/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_54_fixed/screenshot.png",
    "bytes": 576153,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"
   },
   {
-   "path": "miniandroid/evidence/w21/frozenbubble_54_latest_29825/screenshot.png",
+   "path": "evidence/runtime_waves/w21/frozenbubble_54_latest_29825/screenshot.png",
    "bytes": 576153,
    "reason": "canonical frozen run capture (S-SLIM review); decisive visual receipt",
    "recorded": "2026-11-23"

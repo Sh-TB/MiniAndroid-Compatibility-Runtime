@@ -9,7 +9,7 @@ import json, re, csv, os, sys
 REPO = "/home/z/my-project/miniandroid"
 BODY_MD = "/tmp/i632_body.md"
 COMMENTS = "/tmp/i632_comments.json"
-OUT = "/home/z/my-project/miniandroid/evidence/audit/632_FINDINGS.csv"
+OUT = "/home/z/my-project/evidence/runtime_waves/audit/632_FINDINGS.csv"
 
 body = open(BODY_MD, encoding="utf-8").read()
 comments = json.load(open(COMMENTS))
@@ -116,7 +116,7 @@ for c in comments:
         sweep = b[b.find("## The 174 dropped attributes"):] if "## The 174 dropped attributes" in b else ""
         if sweep:
             sweep = sweep.split("## Why this batch matters")[0]
-            open("/home/z/my-project/miniandroid/evidence/audit/632_BATCH8_174_ATTRIBUTES.md", "w",
+            open("/home/z/my-project/evidence/runtime_waves/audit/632_BATCH8_174_ATTRIBUTES.md", "w",
                  encoding="utf-8").write("# BATCH 8 — Sweep S2: the 174 dropped attributes (verbatim from comment 7037681554)\n\n" + sweep)
     if c["id"] == 7038547151:
         items.append(dict(fid="632-REUSE-TOTAL", orig="REUSE-TOTAL", src=f"comment {c['id']}", ref=c["created_at"],

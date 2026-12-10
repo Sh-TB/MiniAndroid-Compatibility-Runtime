@@ -5159,7 +5159,7 @@ Work Log:
 - RESULT: dooz rc=0 ZERO uncaught exceptions through onCreate + WrappedComposition composition + onAttachedToWindow + queued composition runnables (Lb2/h; + J$c) — first time. Frame still 0/2,073,600 non-white (HONEST): composition content has not reached measure/layout/draw; AndroidComposeView children=0.
 - REGRESSION: battery 91/91 ALL PASS; hello_color APK rebuilt byte-identical to golden sha 77863f1f…; 3 runs byte-identical to golden frame 11e0056…; TicTacToe §29 8 checks PASS; dooz 3-run 31ddd4d5… ×3, rc=0 ×3, uncaught=0 ×3.
 - Diagnostics added (env-gated, read-only): MINIANDROID_PARAM_TRACE; METHOD-TRACE param window; MINIANDROID_ATOMIC_DIAG REF lines; MINIANDROID_INSTANCEOF_TRACE. DEX oracles: s20_dex_probe.py, s20_range_probe.py, s20_find_callers.py, s20_try_dump.py.
-- Evidence: miniandroid/evidence/20260911-s20_f071_f072_f073_dooz/ (local, §41 law) + curated docs/evidence/s20_f071_f072_f073/ excerpts + docs/evidence/S20_F071_F072_F073_REPORT.md.
+- Evidence: evidence/runtime_waves/20260911-s20_f071_f072_f073_dooz/ (local, §41 law) + curated docs/evidence/s20_f071_f072_f073/ excerpts + docs/evidence/S20_F071_F072_F073_REPORT.md.
 
 Stage Summary:
 - R-NEW-295 CLOSED as F-071; two new roots DISCOVERED+FIXED+PROVEN (R-NEW-296/F-072, R-NEW-297/F-073). V-F 13 → 16 after registry regen (294 by F-070; 295..297 this session); registry total 295 → 297.

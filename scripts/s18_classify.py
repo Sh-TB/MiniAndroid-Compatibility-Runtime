@@ -21,7 +21,7 @@ UNVERIFIABLE               process suggestion / plan / perf-without-oracle / ret
 """
 import csv, sys
 
-FIND = "/home/z/my-project/miniandroid/evidence/audit/632_FINDINGS.csv"
+FIND = "/home/z/my-project/evidence/runtime_waves/audit/632_FINDINGS.csv"
 
 C = {
 # ── repo-hygiene censuses (du/wc/grep — deterministic, no APK) ──────────────

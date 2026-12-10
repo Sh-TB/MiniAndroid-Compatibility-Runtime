@@ -27,7 +27,7 @@ logger.remove()
 from androguard.misc import AnalyzeAPK
 
 APKS = sorted(glob.glob("/home/z/my-project/upload/canonical_apks/*.apk"))
-OUT = "/home/z/my-project/work/miniandroid/evidence/s192_c8/S192_C8_CONCURRENCY_DECODE.json"
+OUT = "/home/z/my-project/work/evidence/runtime_waves/s192_c8/S192_C8_CONCURRENCY_DECODE.json"
 
 CONC = re.compile(
     r"^(?:"

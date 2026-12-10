@@ -4,7 +4,7 @@ new AUD-58 row (#626 wave10 superseded-in-full classification), re-validate,
 sync to download/audit_v2/."""
 import csv, subprocess, shutil, os
 
-AUD = "/home/z/my-project/miniandroid/evidence/audit/ACHIEVEMENT_LEDGER.csv"
+AUD = "/home/z/my-project/evidence/runtime_waves/audit/ACHIEVEMENT_LEDGER.csv"
 DL = "/home/z/my-project/download/audit_v2"
 
 rows = list(csv.DictReader(open(AUD, newline="", encoding="utf-8")))
@@ -64,5 +64,5 @@ if "OVERALL: PASS" not in r.stdout:
 
 os.makedirs(DL, exist_ok=True)
 shutil.copy(AUD, f"{DL}/ACHIEVEMENT_LEDGER.csv")
-shutil.copy("/home/z/my-project/miniandroid/evidence/audit/LEDGER_VALIDATION_REPORT.md", f"{DL}/LEDGER_VALIDATION_REPORT.md")
+shutil.copy("/home/z/my-project/evidence/runtime_waves/audit/LEDGER_VALIDATION_REPORT.md", f"{DL}/LEDGER_VALIDATION_REPORT.md")
 print("synced to download/audit_v2/")

@@ -754,7 +754,7 @@
   "miniandroid/VERSION",
   "miniandroid/database",
   "miniandroid/docs",
-  "miniandroid/evidence",
+  "evidence/runtime_waves",
   "miniandroid/golden",
   "miniandroid/runtime",
   "miniandroid/scripts",

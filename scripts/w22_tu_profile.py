@@ -5,7 +5,7 @@ import re
 import sys
 
 LOG = sys.argv[1] if len(sys.argv) > 1 else \
-    "/home/z/my-project/miniandroid/evidence/w22/prod_build_fresh.log"
+    "/home/z/my-project/evidence/runtime_waves/w22/prod_build_fresh.log"
 rows = []
 for line in open(LOG):
     m = re.match(r"\s*(\d+\.\d\d)\s+(.*)", line.rstrip())

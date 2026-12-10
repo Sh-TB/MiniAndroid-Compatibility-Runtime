@@ -3,7 +3,7 @@
 import hashlib, glob, os, subprocess
 
 HAND = '/home/z/my-project/upload/handoff_apks'
-OUT = '/home/z/my-project/miniandroid/evidence/s23'
+OUT = '/home/z/my-project/evidence/runtime_waves/s23'
 
 targets = [
     'name.livitski.games.puzzle.android_2.apk',

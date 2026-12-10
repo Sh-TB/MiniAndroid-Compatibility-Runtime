@@ -3,7 +3,7 @@
 Row source_check gets 'S17-LAW 2026-11-20: <verdict> — <detail>'."""
 import csv
 
-FIND = "/home/z/my-project/miniandroid/evidence/audit/632_FINDINGS.csv"
+FIND = "/home/z/my-project/evidence/runtime_waves/audit/632_FINDINGS.csv"
 L = "s17_focus_laws_test"
 
 U = {

@@ -137,12 +137,12 @@ para("ردیف‌ها: r1 محصوریت tail در /data/data — ردِ مسی�
 
 heading("۵. گیت‌های پس از اصلاح", 2)
 try:
-    gates = open("/home/z/my-project/miniandroid/evidence/audit_gates.log").read().strip()
+    gates = open("/home/z/my-project/evidence/runtime_waves/audit_gates.log").read().strip()
 except Exception:
     gates = "(در حال اجرا)"
 para(gates if gates else "(در حال اجرا)")
 try:
-    battery = open("/home/z/my-project/miniandroid/evidence/audit_battery.log").read()
+    battery = open("/home/z/my-project/evidence/runtime_waves/audit_battery.log").read()
     for line in battery.splitlines():
         if "SUMMARY" in line or "FAIL" in line:
             para(line.strip(), size=9)

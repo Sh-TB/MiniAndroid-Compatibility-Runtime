@@ -6,7 +6,7 @@ Merges three evidence sources into T279_RENDER_INVENTORY.json:
   2. evidence/s182_minimal2/S182_BATTERY.json   (20-title battery; 15 absent
      from the registry) + evidence/s182_recheck/S182_BATTERY.json (re-run
      results on 96878de83, 2026-11-27)
-  3. The S23-S27 easy-APK wave (miniandroid/evidence/s23..s27; 12 packages
+  3. The S23-S27 easy-APK wave (evidence/runtime_waves/s23..s27; 12 packages
      absent from the registry, incl. the 3 interactive STATE_CHANGED titles)
 
 Status vocabulary (8 labels, mutually exclusive):
@@ -116,7 +116,7 @@ for tag, v in bat.items():
 WAVE = {
     "name.livitski.games.puzzle.android": {
         "title": "n-Puzzle", "type": "game", "wave_status": "INTERACTIVE",
-        "evidence": "miniandroid/evidence/s23/s23_interaction_summary.tsv (S23 2026-11-21): CLICK_HANDLER_EXECUTED x12/run, 2 frame hashes STATE_CHANGED x3 runs; S27 wall w_pz faces 35c4e53b,6375a3a3 last IDENTICAL",
+        "evidence": "evidence/runtime_waves/s23/s23_interaction_summary.tsv (S23 2026-11-21): CLICK_HANDLER_EXECUTED x12/run, 2 frame hashes STATE_CHANGED x3 runs; S27 wall w_pz faces 35c4e53b,6375a3a3 last IDENTICAL",
         "apk": "upload/handoff_apks/name.livitski.games.puzzle.android_2.apk",
         "apk_sha256": "99b9221d44677f65e6326bda6161a046c96206bc6939bc87ceed89fc267a6aac",
         "level": 5,

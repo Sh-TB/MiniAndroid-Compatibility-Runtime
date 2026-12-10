@@ -6,7 +6,7 @@ import json
 import urllib.request
 
 REPO = "Sh-TB/MiniAndroid-Compatibility-Runtime"
-OUT = "/home/z/my-project/miniandroid/evidence/audit/RAW_LOGS/s20_issues_2026-11-21.md"
+OUT = "/home/z/my-project/evidence/runtime_waves/audit/RAW_LOGS/s20_issues_2026-11-21.md"
 
 
 def token() -> str:

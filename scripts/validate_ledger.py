@@ -4,8 +4,8 @@ from the writer. Produces the machine-generated validation report."""
 import csv, re, sys
 from collections import Counter
 
-PATH = "/home/z/my-project/miniandroid/evidence/audit/ACHIEVEMENT_LEDGER.csv"
-REPORT = "/home/z/my-project/miniandroid/evidence/audit/LEDGER_VALIDATION_REPORT.md"
+PATH = "/home/z/my-project/evidence/runtime_waves/audit/ACHIEVEMENT_LEDGER.csv"
+REPORT = "/home/z/my-project/evidence/runtime_waves/audit/LEDGER_VALIDATION_REPORT.md"
 VERDICTS = ["CONFIRMED","REJECTED","PARTIALLY CONFIRMED","BLOCKED","PENDING","SUPERSEDED"]
 LEVELS = ["TRACKER-STATE","SOURCE-INSPECTED","BINARY-INSPECTED","BUILD-GRAPH-MEASURED",
           "BUILD-MEASURED","RUNTIME-EXECUTED","UNIT-TESTED","INTEGRATION-TESTED","ENV-BLOCKED"]
@@ -85,7 +85,7 @@ R = []
 R.append("# LEDGER VALIDATION REPORT (machine-generated)")
 R.append("")
 R.append("Validator: `scripts/validate_ledger.py` (independent strict re-parse, csv module).")
-R.append(f"Ledger: `miniandroid/evidence/audit/ACHIEVEMENT_LEDGER.csv`")
+R.append(f"Ledger: `evidence/runtime_waves/audit/ACHIEVEMENT_LEDGER.csv`")
 R.append("")
 R.append("| Check | Result |")
 R.append("|---|---|")

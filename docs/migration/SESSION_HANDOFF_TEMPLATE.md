@@ -3,7 +3,7 @@
 > Fill EVERY section. "N/A" must be justified, never blank. The next
 > coder must be able to continue without your chat history or your
 > sandbox. Save as
-> `miniandroid/evidence/<session>/SESSION<NN>_HANDOFF.md`.
+> `evidence/runtime_waves/<session>/SESSION<NN>_HANDOFF.md`.
 
 ---
 
@@ -42,7 +42,7 @@
 
 ## 6. Where is the evidence?
 
-- `miniandroid/evidence/<session>/…` (git-tracked) with the index entry
+- `evidence/runtime_waves/<session>/…` (git-tracked) with the index entry
   in SESSION16_EVIDENCE_INDEX.md (or the session's own index).
 
 ## 7. Which commits are remotely recoverable?

@@ -2,7 +2,7 @@
 """S24 evidence pack: per-target run matrix + shared-law firing counts."""
 import glob, hashlib, os
 
-OUT = '/home/z/my-project/miniandroid/evidence/s24'
+OUT = '/home/z/my-project/evidence/runtime_waves/s24'
 os.makedirs(OUT, exist_ok=True)
 
 targets = [

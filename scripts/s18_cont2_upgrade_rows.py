@@ -16,7 +16,7 @@ S18-cont-1) -> they LEAVE the queue: 116 - 11 = 105 remaining, settled
 import csv
 import sys
 
-CSV_PATH = "/home/z/my-project/miniandroid/evidence/audit/632_FINDINGS.csv"
+CSV_PATH = "/home/z/my-project/evidence/runtime_waves/audit/632_FINDINGS.csv"
 
 UPGRADES = {
     "A2": (" + S18-CONT-2 2026-11-21: CENSUS-REMEASURED — tracked evidence/ = "

@@ -3,7 +3,7 @@
 set -uo pipefail
 M=/home/z/my-project
 S=$M/scripts
-EVD=$M/miniandroid/evidence/w25_render100_surfaces
+EVD=$M/evidence/runtime_waves/w25_render100_surfaces
 R=$M/download/render100_r6_surfaces
 
 mkdir -p "$EVD"

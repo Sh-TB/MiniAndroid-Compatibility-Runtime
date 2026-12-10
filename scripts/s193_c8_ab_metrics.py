@@ -4,7 +4,7 @@ bookkeeping rows + UNCAUGHT count — the wave-9 A/B metric shape."""
 import json
 from pathlib import Path
 
-RUNS = Path('/home/z/my-project/work/miniandroid/evidence/s193_c8/ab_runs')
+RUNS = Path('/home/z/my-project/work/evidence/runtime_waves/s193_c8/ab_runs')
 W9 = {"eu.veldsoft.free.klondike": "494/33", "stack.tower3d": "9214/63",
       "dubrowgn.microtimer": "1052/19", "eu.veldsoft.tri.peaks": "19/2"}
 
