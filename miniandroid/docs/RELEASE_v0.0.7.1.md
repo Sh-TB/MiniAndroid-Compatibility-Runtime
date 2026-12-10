@@ -535,27 +535,63 @@ migrate to an ARM-based baseline.
 
 ---
 
-## I. Artifacts, build and verification evidence
+## I. Artifacts, build and verification evidence (measured at the release build)
 
-(Recorded at release publication; the machine-readable copy is
-`docs/releases/RELEASE_MANIFEST.json` at the tag.)
-
-- **Artifact**: `MiniAndroid-v0.0.7.1-linux-x64.tar.gz` — stripped runtime
-  binary + `run-miniandroid.sh` + `LICENSE` + `README.txt` +
-  `miniandroid-demo.apk`; release-content validator PASS.
-- **Binary platform**: ELF 64-bit x86-64 (verified by `file` + `readelf`);
-  CPU-first software rendering; no GPU requirement.
-- **Build**: clean build of the committed tree; compiler, flags,
-  architecture and duration are recorded in the manifest and on the
-  GitHub release page (new measurements at tag time — not copied from
-  prior sessions).
-- **Focused gates at the release build**: `s18_tracker_release2_laws_test`
-  18/18; `s16f_resource_trace_reliability_test` 15/15.
-- **Pinned four-APK regression matrix at the release build**: re-run and
-  compared against the wave-3 evidence (§F.1) — result recorded in the
-  manifest and on the release page.
-- **Checksums**: SHA-256 for every downloadable asset is published on the
-  release page and in the manifest.
+- **Artifact**: `MiniAndroid-v0.0.7.1-linux-x64.tar.gz` —
+  SHA-256 `e90a3a9066a12e410aa2cee27003fb0db034a36716d3fb0c18ef42192578901a`,
+  5,173,819 bytes. Contents: stripped runtime binary + `run-miniandroid.sh`
+  + `LICENSE` + `README.txt` + `miniandroid-demo.apk`. Release-content
+  validator: PASS (0 development artifacts).
+- **Built from**: the release documentation commit
+  `46d7151562337eabf024899339876f2505370f02` (fresh clone, `rm -rf build`,
+  `make -j2 all`); the binary's `--version` reports exactly
+  `v0.0.7.1 / Commit: 46d7151562337eabf024899339876f2505370f02` — every
+  artifact traces to its commit.
+- **Compiler / flags / duration**: g++ (Debian 14.2.0-19) 14.2.0;
+  `-std=c++17 -Wall -Wextra -g -O2 -DMINIANDROID_HAVE_WEBP`;
+  build rc=0, duration **402 s** at `-j2` (fresh measurement — not copied
+  from prior sessions; the campaign class was ~398 s).
+- **Binary identity**: ELF 64-bit LSB pie executable, **x86-64**
+  (readelf Machine: AMD X86-64), CPU-first software rendering, no GPU.
+  Unstripped build SHA-256
+  `a602c3cb17aa7f444c370f7446dd1c25b1f84e8fe6e046e9fced79d13ec7eb1a`;
+  the packaged stripped binary is identity-proven against the tested
+  build by GNU Build ID `cc29820193c596989d17071c2a1f35548694c2b4`
+  (identical in build tree and package).
+- **Focused gates at the release build (both compiled and run fresh)**:
+  `s18_tracker_release2_laws_test` — **18/18**; 
+  `s16f_resource_trace_reliability_test` — **15/15**.
+- **Pinned four-APK regression matrix at the release build** (vs the
+  wave-3 evidence traces, `--dump-view-tree --max-seconds 60`,
+  `MINIANDROID_EXEC_TRACE=1`; CPU Stats + AnotherMonitor with
+  `MINIANDROID_SYSFS_MODEL=1` per the env contract):
+  - Mancala — rc=0, 3 events, signature **IDENTICAL** (zero drift).
+  - CPU Stats — rc=0, 3 events, benign family **IDENTICAL**; viewtree
+    data rows identical (`Core1..4: 0% 300 MHz [0%] (300 MHz – 2.0 GHz)`).
+  - AnotherMonitor — rc=1, 4 events, signature **IDENTICAL** (incl. the
+    `/proc/1/stat` pc=663 face and the pc=1778 view-field layer).
+  - DroidTop — 13/13 events **IDENTICAL** (same classes/methods/PCs +
+    `[S18M-POPUP] show popup=o691`); rc=1 under the documented runner
+    flags — the wave-3 report's `rc=0` column was not reproduced (its
+    flag set was not recorded in the evidence); rc=1 matches wave-2's
+    record and the F-016 exception-honesty law. The event-signature
+    oracle (the campaign's zero-drift law) is IDENTICAL on all 13.
+  - All four screenshots render (100% / 100% / 100% / 82.6% non-white
+    pixels, measured).
+- **Demo APK launch smoke test** (from the clean-extracted package):
+  the demo APK (source unchanged since v0.0.6.2) launches, executes real
+  DEX bytecode (8 clicks → 9 frames; timer mode advances its own ticker
+  count=0→3), and frames are **byte-identical across re-runs** (9/9). The
+  strict `rc==0` + `demo_manifest.json` byte-match gate is
+  **environment-sensitive**: in this sandbox it does not pass for the
+  SHIPPED v0.0.6.2 artifact either (A/B tested — identical
+  `PARTIAL SUCCESS` face + F-NEW-233 `VIEWTREE_NO_APP_PIXELS` verdict on
+  both release binaries). Recorded honestly; not a v0.0.7.1 regression.
+- **`make test-all`: NOT RUN** at this release (the recorded disk
+  constraint — §F.3); the focused gates are the standing law.
+- **Checksums**: the tarball SHA-256 above + the GitHub release page
+  assets each carry their SHA-256; `SHA256SUMS.txt` accompanies the
+  package staging.
 
 ## J. Knowledge-transfer documents in this release
 

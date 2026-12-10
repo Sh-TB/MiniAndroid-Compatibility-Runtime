@@ -151,24 +151,33 @@ explicitly.
 
 ## 13. v0.0.7.1 migration (the current active step)
 
-- **Baseline:** `main` @ the `v0.0.7.1` tag (release commit identity +
-  downloadable Linux x86_64 artifact + SHA-256 in
-  `docs/releases/RELEASE_MANIFEST.json` and on the GitHub release page).
+- **Baseline:** `main` @ the `v0.0.7.1` tag. Exact identities: the binary
+  was built from release-documentation commit
+  `46d7151562337eabf024899339876f2505370f02` (the `--version` commit);
+  the tag sits on the manifest/evidence delta commit on top of it (the
+  documented self-reference law). Artifact:
+  `MiniAndroid-v0.0.7.1-linux-x64.tar.gz`, SHA-256
+  `e90a3a9066a12e410aa2cee27003fb0db034a36716d3fb0c18ef42192578901a`
+  (5,173,819 bytes; build-id `cc298201…`; x86-64; build = clean
+  `make -j2`, g++ 14.2.0, 402 s).
 - **Release URL:**
   `https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/releases`
+  (tag `v0.0.7.1`, codename BANTAM).
 - **Build instructions:** `miniandroid/docs/BUILD_AND_RUNTIME_DIAGNOSTICS.md`
   + the release tarball's `README.txt` (the supported production build is
   `make -j2 all` from `miniandroid/`; the packaged binary is the stripped
   release artifact, Linux x86_64 only).
 - **Test evidence locations:** focused gates
   `tests/s18_tracker_release2_laws_test` (18/18) +
-  `tests/s16f_resource_trace_reliability_test` (15/15); the pinned 4-APK
-  matrix evidence `evidence/session18/appcampaign/`; the release build
-  evidence in `docs/releases/RELEASE_MANIFEST.json` and on the release
-  page.
+  `tests/s16f_resource_trace_reliability_test` (15/15) — both re-run at
+  the release build; the pinned 4-APK matrix re-run with ZERO signature
+  drift on all four apps (evidence comparison in
+  `miniandroid/docs/RELEASE_v0.0.7.1.md` §I); machine-readable build
+  evidence `docs/releases/RELEASE_MANIFEST.json`.
 - **Known limitations:** §5 above + the wave-4 queue + #769 four known
   regression signatures + S18-FU1/FU2 (the release never hides them —
-  see `miniandroid/docs/RELEASE_v0.0.7.1.md` §G).
+  see `miniandroid/docs/RELEASE_v0.0.7.1.md` §G). ARM is NOT SUPPORTED /
+  NOT VALIDATED in v0.0.7.1 (§H of the release doc).
 - **Migration steps for every secondary coder:** (1) preserve your
   current unfinished work FIRST (WIP commit or patch on your branch,
   per §10); (2) comment your state in your Issue; (3) branch off the
