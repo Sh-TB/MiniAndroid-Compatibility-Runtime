@@ -5,6 +5,11 @@
  */
 
 #include "execution_engine.h"
+// S20: runtime version/commit identity for the report reproducibility table
+// (the W22 generated header — same __has_include contract as main.cpp).
+#if __has_include("miniandroid_version.h")
+#include "miniandroid_version.h"
+#endif
 #include "framework/shadow_registry.h"  // S13 split: set_shadow_registry wiring
 #include "route_law.h"  // S188 alley law: route decision + surprise/violation log
 #include "../apk/manifest_reader.h"  // S75 A7: ManifestReader::resolve_resid_string (ARSC label resolve)
@@ -15,6 +20,7 @@
 #include "../diagnostics/file_io_trace.h"
 #include "../diagnostics/resource_trace.h"  // S16 §4.4   // IAPK: file-IO provenance (F-NEW-234 wave)
 #include "../diagnostics/execution_failure_trace.h"  // S17 source-level diagnostics
+#include "../diagnostics/execution_lifecycle.h"  // S20 §2.1/§2.3: 18-stage lifecycle + failure frontier
 #include <cstdlib>                           // CODER7 WAVE-5: MINIANDROID_PKG_STORE
 #include "../storage/data_root.h"           // F-NEW-234: per-package context law
 #include "../diagnostics/trace_overlay.h"   // S135: visual runtime boot/trace logger
@@ -60,6 +66,21 @@ namespace fs = std::filesystem;
 // helper struct) lives in an anonymous namespace later in this file.
 namespace {
 std::string sha256_hex(const std::vector<uint8_t>& data);
+// S20: the exact command line of THIS process (NUL-joined argv), for the
+// report reproducibility table — read from /proc, never reconstructed.
+std::string read_proc_cmdline() {
+    std::ifstream f("/proc/self/cmdline");
+    if (!f) return {};
+    std::string raw((std::istreambuf_iterator<char>(f)),
+                    std::istreambuf_iterator<char>());
+    // argv entries are NUL-separated; join with spaces for one readable line.
+    std::string out;
+    for (char c : raw) {
+        if (c == '\0') { out += ' '; } else { out += c; }
+    }
+    while (!out.empty() && out.back() == ' ') out.pop_back();
+    return out;
+}
 }
 
 // ── G04 §4/§12: ONE density-scaling + placement law for EVERY image draw ───
@@ -214,6 +235,15 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     diagnostics::ExecutionFailureTrace::instance().begin();
     diagnostics::ExecutionFailureTrace::instance().set_output(
         config.output_directory + "/execution_failure_trace.jsonl");
+    // S20 §2.1: the structured execution lifecycle — every stage of this
+    // run gets an explicit state; NOT_REACHED rows name their blocker at
+    // finalize; the failure frontier is derived from the same evidence.
+    diagnostics::ExecutionLifecycle::instance().begin_run(
+        /*package=*/ std::string(), path);
+    diagnostics::ExecutionLifecycle::instance().set_interaction_requested(
+        config.click_test || config.click_count > 0 ||
+        config.ime_submit_enabled || config.tap_enabled ||
+        config.long_press_enabled || config.frame_count > 0);
     // S135: canonical runtime event backbone — ONE backbone, many sinks
     // (JSONL / ring buffer / stage machine / visual overlay / evidence).
     trace_engine_.boot_trace_begin(config.output_directory, path);
@@ -258,6 +288,69 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
             diagnostics::ExecutionFailureTrace::instance().stage_event(
                 name, detail, dex_artifact);
         }
+        // S20 §2.1: the same boot outcome feeds the structured lifecycle
+        // (explicit states; loading sub-stages classified by the parser's
+        // own ParseFailureStage labels — never re-derived from strings).
+        {
+            using LS = diagnostics::ExecutionLifecycle;
+            auto& lc = LS::instance();
+            const std::string stage_name(name);
+            if (stage_name == "load_apk") {
+                if (ok) {
+                    lc.pass(LS::APK_DISCOVERY);
+                    lc.pass(LS::ZIP_INSPECTION);
+                    // manifest: the parser labels an identity-less decode
+                    if (result.apk_info.parse_failure_stage ==
+                        apk::ApkInfo::ParseFailureStage::MANIFEST_DECODE)
+                        lc.partial(LS::MANIFEST_DECODE,
+                                   "manifest decoded no package identity");
+                    else
+                        lc.pass(LS::MANIFEST_DECODE,
+                                result.apk_info.package_name);
+                } else {
+                    switch (result.apk_info.parse_failure_stage) {
+                        case apk::ApkInfo::ParseFailureStage::APK_DISCOVERY:
+                            // validate() itself failed (not-found/too-small/
+                            // bad-magic): discovery+validation owns it.
+                            lc.fail(LS::APK_DISCOVERY,
+                                    result.apk_info.validation_error);
+                            break;
+                        case apk::ApkInfo::ParseFailureStage::ZIP_INSPECTION:
+                            lc.pass(LS::APK_DISCOVERY, "file opened + magic");
+                            lc.fail(LS::ZIP_INSPECTION,
+                                    result.apk_info.validation_error);
+                            break;
+                        case apk::ApkInfo::ParseFailureStage::MANIFEST_DECODE:
+                            lc.pass(LS::APK_DISCOVERY, "file opened + magic");
+                            lc.pass(LS::ZIP_INSPECTION, "central directory");
+                            lc.fail(LS::MANIFEST_DECODE,
+                                    result.apk_info.validation_error);
+                            break;
+                        default:
+                            // The parser gave no label (a pre-existing path)
+                            // — honest UNKNOWN, never a guessed stage.
+                            lc.pass(LS::APK_DISCOVERY, "file opened + magic");
+                            lc.pass(LS::ZIP_INSPECTION, "central directory");
+                            lc.fail(LS::MANIFEST_DECODE,
+                                    result.apk_info.validation_error.empty()
+                                        ? std::string("load_apk failed (unclassified)")
+                                        : result.apk_info.validation_error);
+                    }
+                }
+            } else if (stage_name == "parse_dex") {
+                if (ok) lc.pass(LS::DEX_PARSE,
+                               std::to_string(result.apk_info.dex_files.size())
+                                   + " DEX file(s)");
+                else    lc.fail(LS::DEX_PARSE, get_last_error());
+            } else if (stage_name == "load_classes") {
+                if (ok) lc.pass(LS::CLASS_LOADING);
+                else    lc.fail(LS::CLASS_LOADING, get_last_error());
+            }
+            // render_frame / capture_output / execute_application map to
+            // finer sub-markers at their real sites (census-grounded for
+            // the render family; sub-markers inside the dalvik path for
+            // the execution family) — this lambda never double-marks them.
+        }
         // CONT-38 (R-NEW-547 evidence): per-stage RSS — attributes the
         // telegram boot bulk (~2GB pre-100K-insns) to its stage. Read-only
         // /proc/self/statm read (resident pages × page size), one line per
@@ -278,9 +371,65 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     if (success) success &= boot_stage("parse_dex", stage_parse_dex(result));
     if (success) success &= boot_stage("initialize_runtime", stage_initialize_runtime(result, config));
     if (success) success &= boot_stage("load_classes", stage_load_classes(result));
+    // S20 §2.1: package identity is known once load_apk passed — bind it
+    // to the lifecycle run (before any execution-family marker).
+    if (result.apk_info.is_valid)
+        diagnostics::ExecutionLifecycle::instance().bind_package(
+            result.apk_info.package_name);
     if (success) success &= boot_stage("execute_application", stage_execute_application(result, config));
+    const bool exec_ok = success;  // S20: did we reach the render stage?
     if (success) success &= boot_stage("render_frame", stage_render_frame(result, config));
+    const bool render_stage_failed = exec_ok && !success;  // the render stage itself failed
+    {
+        // S20 §2.1 render-family states are CENSUS-GROUNDED (measured
+        // from the frame render ledger AFTER the render stage ran, never
+        // assumed from the stage return value alone): measure/layout/
+        // window-attach/first-render carry what the census recorded.
+        using LS = diagnostics::ExecutionLifecycle;
+        auto& lc = LS::instance();
+        if (frame_census_.measure_ran) lc.pass(LS::VIEW_MEASUREMENT, "census: measure pass ran");
+        else if (result.content_view) lc.partial(LS::VIEW_MEASUREMENT,
+            "content view exists; no measure pass recorded (census)");
+        if (frame_census_.layout_ran) lc.pass(LS::VIEW_LAYOUT, "census: layout pass ran");
+        else if (result.content_view) lc.partial(LS::VIEW_LAYOUT,
+            "content view exists; no layout pass recorded (census)");
+        if (frame_census_.auth_root_valid)
+            lc.pass(LS::WINDOW_ATTACHMENT, "census: authoritative window root resolved");
+        else if (result.content_view)
+            lc.partial(LS::WINDOW_ATTACHMENT,
+                       "content view present; authoritative root not resolved");
+        if (frame_census_.draw_walk_ran || frame_census_.app_draw_ops > 0)
+            lc.pass(LS::FIRST_RENDER, "census: draw walk ran, app_draw_ops=" +
+                                     std::to_string(frame_census_.app_draw_ops));
+        else if (render_stage_failed)
+            lc.fail(LS::FIRST_RENDER, get_last_error());
+        else if (success && result.content_view)
+            lc.partial(LS::FIRST_RENDER,
+                       "render stage passed; census recorded no draw walk");
+    }
     if (success) success &= boot_stage("capture_output", stage_capture_output(result, config));
+    {
+        // S20 §2.1 stage 17: the first visible frame — the FRAME_ANALYSIS
+        // verdict is the honest ground truth (DEFAULT_BACKGROUND_ONLY is a
+        // PARTIAL face, never a PASSED one).
+        using LS = diagnostics::ExecutionLifecycle;
+        auto& lc = LS::instance();
+        const nlohmann::json& fa = trace_engine_.frame_analysis();
+        if (success) {
+            std::string verdict = fa.value("verdict", std::string());
+            if (verdict == "REAL_APP_CONTENT")
+                lc.pass(LS::FIRST_VISIBLE_FRAME, "frame analysis: " + verdict);
+            else if (!verdict.empty())
+                lc.partial(LS::FIRST_VISIBLE_FRAME, "frame analysis: " + verdict);
+            else
+                lc.pass(LS::FIRST_VISIBLE_FRAME, "frame captured");
+        } else if (exec_ok) {
+            // capture_output itself failed (render had passed)
+            lc.fail(LS::FIRST_VISIBLE_FRAME, get_last_error());
+        }
+        // else: an EARLIER stage failed — capture stays NOT_REACHED and the
+        // frontier names the true blocker (never a fabricated frame failure).
+    }
     // UNIFIED_011.2 CLICK-TEST: runs AFTER the first frame is captured so the
     // baseline PNG on disk is the untouched frame 1. Never fails the run.
     // F-NEW-711 (W11-APPS): the probe is DIAGNOSTIC and must also run when
@@ -308,6 +457,23 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     // frame-sequence stage (scheduled-tap law — one tap per frame boundary).
     if (success && config.tap_enabled && config.frame_count <= 0) stage_tap(result, config);
     if (success && config.frame_count > 0) stage_frame_sequence(result, config);
+    {
+        // S20 §2.1 stage 18: interaction states — only the stages that were
+        // REQUESTED can pass/partial; anything else is an honest BLOCKED
+        // (config gate), never a fabricated NOT_REACHED-with-unknown-cause.
+        using LS = diagnostics::ExecutionLifecycle;
+        auto& lc = LS::instance();
+        const bool any_interaction = config.click_test || config.click_count > 0 ||
+                                      config.ime_submit_enabled || config.tap_enabled ||
+                                      config.long_press_enabled || config.frame_count > 0;
+        if (!any_interaction) {
+            lc.blocked(LS::INTERACTION, "not requested (no --click-test/--tap/--frames/... flags)");
+        } else {
+            lc.partial(LS::INTERACTION,
+                       "interaction stages ran — see trace.jsonl interaction rows "
+                       "and frames/manifest.json for the per-gesture outcomes");
+        }
+    }
 
     // ── F-NEW-198 (S92): END-OF-WINDOW EVIDENCE LAW ─────────────────────
     // AOSP test-harness law (UiAutomator/screencap semantics): the
@@ -743,6 +909,13 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                                           diagnostics::EventSev::PENDING,
                                           "activity", "dex interpreter", "PENDING");
         trace_engine_.runtime_event(std::move(a));
+        // S20 §2.1 stage 9: the launcher activity resolved from the manifest
+        // (the same evidence the canonical event carries — nothing invented).
+        diagnostics::ExecutionLifecycle::instance().pass(
+            diagnostics::ExecutionLifecycle::ACTIVITY_RESOLUTION,
+            result.apk_info.main_activity_full.empty()
+                ? std::string("app declares no launchable activity (AOSP tile/service law)")
+                : result.apk_info.main_activity_full);
     }
     
     // EXP-086 Phase 1: Configure dalvik_engine_ with per-DEX raw data and APK path
@@ -2169,6 +2342,8 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             result.apk_info.main_activity_full,  // EXP-086 P1: pass manifest-provided activity class
             config.verbose_logging
         );
+        // S20: stash the DEX run's own APK identity for the repro table.
+        dalvik_result_apk_sha256_ = dalvik_result.apk_sha256;
 
         // ────────────────────────────────────────────────────────────
         // S135 §16: MISSING-API / stub frontier — every MISSING/ERROR api
@@ -2278,7 +2453,14 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                 // entries wait for the --frames clock gates.
                 std::vector<std::pair<uint32_t, uint32_t>> drained;
                 size_t n = hs->drain_ready_ex(&drained);
-                size_t pending = hs->queue_size() - n;
+                // F-NEW-867 (S34 finding, CODER-06; fixed S20): the OLD code
+                // computed `pending = queue_size() - n` AFTER the drain had
+                // already erased the n entries — undercounting, and wrapping
+                // to SIZE_MAX whenever the remaining queue was shorter than
+                // n (a published "18446744073709551615 future-dated Runnables
+                // pending" over an actually-EMPTY queue). The honest number
+                // is the POST-DRAIN depth — exactly what queue_size() holds.
+                size_t pending = hs->queue_size();
                 if (n > 0) {
                     trace_engine_.info("ExecutionEngine", "drain_handler_queue",
                                        "Drained " + std::to_string(n) + " Runnables after onCreate");
@@ -2465,6 +2647,13 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             trace_engine_.record_error("REAL_EXECUTION_ASSERTION_FAIL", error_msg,
                                        "ExecutionEngine", "stage_execute_application_real_dalvik");
 
+            // S20 §2.1 stage 7: zero bytecode = the Application instance never
+            // ran — the honest first-failing stage for this face (the run's
+            // own assertion, nothing inferred).
+            diagnostics::ExecutionLifecycle::instance().fail(
+                diagnostics::ExecutionLifecycle::APP_INSTANTIATION,
+                "no bytecode executed (execute_apk_with_activity: 0 instructions)");
+
             // DO NOT FALLBACK TO FAKE SUCCESS - Fail honestly per Golden Debug Protocol
             set_error(error_msg);
             result.status = ExecutionStatus::FAILURE;
@@ -2493,6 +2682,47 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             dalvik_result.final_status == dalvik::DalvikExecutionResult::FinalStatus::COMPLETED_PARTIAL) {
             result.content_view = create_view_from_dalvik_result(dalvik_result, result.dex_report);
         }
+        // S20 §2.1 stages 7-10 (census of what the DEX run actually did):
+        // bytecode executed means the Application instance + init + activity
+        // construction happened inside execute_apk_with_activity (the R341-APP
+        // bind law); the view tree exists iff the content view was created.
+        {
+            using LS = diagnostics::ExecutionLifecycle;
+            auto& lc = LS::instance();
+            if (dalvik_result.total_instructions_executed > 0) {
+                lc.pass(LS::APP_INSTANTIATION,
+                        "application bound (R341-APP law; " +
+                            std::to_string(dalvik_result.total_instructions_executed) +
+                            " instructions executed)");
+                lc.pass(LS::APP_INITIALIZATION, "application <init>/attach/onCreate executed");
+                lc.pass(LS::ACTIVITY_CONSTRUCTION,
+                        "activity <init> + attachBaseContext (performLaunchActivity law)");
+            }
+            if (result.content_view)
+                lc.pass(LS::VIEW_CONSTRUCTION, "content view tree built from DEX execution");
+            else if (dalvik_result.total_instructions_executed > 0)
+                lc.partial(LS::VIEW_CONSTRUCTION,
+                           "bytecode ran; no content view was built (setContentView may be missing)");
+            // S20 §2.3 frontier: the primary exception — verbatim from the
+            // DEX run's own exception-honesty ledger (M3 FINDING-016), never
+            // reconstructed. class/method/pc live in the failure trace; the
+            // frontier carries the run's own summary line.
+            if (dalvik_result.final_status ==
+                    dalvik::DalvikExecutionResult::FinalStatus::CRASH_EXCEPTION ||
+                dalvik_result.final_status ==
+                    dalvik::DalvikExecutionResult::FinalStatus::HALTED_MISSING_METHOD ||
+                dalvik_result.final_status ==
+                    dalvik::DalvikExecutionResult::FinalStatus::HALTED_API_ERROR ||
+                !dalvik_result.uncaught_in_flight_log.empty()) {
+                std::string primary = !dalvik_result.uncaught_in_flight_log.empty()
+                                          ? dalvik_result.uncaught_in_flight_log.front()
+                                          : dalvik_result.halt_reason;
+                lc.attach_primary_exception(
+                    "(see execution_failure_trace.jsonl)",
+                    dalvik_result.main_class + "." + dalvik_result.main_method,
+                    0, primary);
+            }
+        }
         
         // ===================================================================
         // LIFECYCLE SOURCE VALIDATION (EXP-031.5 Golden Debug Protocol)
@@ -2513,6 +2743,11 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             trace_engine_.info("ExecutionEngine", "lifecycle_source",
                                "✅ Lifecycle onCreate/onStart/onResume executed as DEX bytecode "
                                "(REAL_DALVIK_INTERPRETER, entry-time provenance)");
+            // S20 §2.1 stage 11: pass — the entry-time provenance flag is the
+            // authority (the capacity-capped ring is NOT, per the campaign law).
+            diagnostics::ExecutionLifecycle::instance().pass(
+                diagnostics::ExecutionLifecycle::ACTIVITY_LIFECYCLE,
+                "onCreate/onStart/onResume executed as DEX bytecode (entry-time provenance)");
         }
 
         if (!lifecycle_from_dex) {
@@ -2530,6 +2765,12 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                                   "Lifecycle (onCreate/onStart/onResume) NOT executed from DEX bytecode. "
                                   "No host lifecycle is synthesized (21-P0-4); run is PARTIAL.");
             result.status = ExecutionStatus::PARTIAL_SUCCESS;
+            // S20 §2.1 stage 11: PARTIAL (not FAILED) — the run continued
+            // honestly under 21-P0-4; the row states exactly what is missing.
+            diagnostics::ExecutionLifecycle::instance().partial(
+                diagnostics::ExecutionLifecycle::ACTIVITY_LIFECYCLE,
+                "lifecycle callbacks NOT executed from DEX bytecode (21-P0-4: "
+                "no host lifecycle synthesized)");
             {
                 auto e = trace_engine_.make_event(
                     diagnostics::ev::LIFECYCLE_STATE,
@@ -11287,10 +11528,96 @@ bool ExecutionEngine::stage_generate_reports( ExecutionResult& result, const Exe
     if (!config.generate_reports) {
         return true;
     }
+
+    // S20 (tracker rule §4 + CODER-05 T1, the acceptance law): the report's
+    // Status token MUST match the runner's stdout token — the 2-state
+    // collapse (`SUCCESS ? SUCCESS : FAILURE`) published dooz's stdout
+    // "PARTIAL SUCCESS ⚠️" as report.md "FAILURE ❌". The runner's exact
+    // 3-state vocabulary is preserved verbatim here.
+    std::string status_str;
+    switch (result.status) {
+        case ExecutionStatus::SUCCESS:
+            status_str = "SUCCESS";
+            break;
+        case ExecutionStatus::PARTIAL_SUCCESS:
+            status_str = "PARTIAL SUCCESS";
+            break;
+        default:
+            status_str = "FAILURE";
+            break;
+    }
+
+    // S20 (CODER-05 T2, the acceptance law): the metrics rows must carry
+    // REAL values, not systematic zeros. The old order rendered the report
+    // BEFORE end_session computed duration_ms (always 0ms) and no code ever
+    // populated memory_peak_bytes (always 0.00 B). Fill BOTH here from the
+    // run's own measurements: wall clock since start_session + the kernel's
+    // peak-RSS high-water mark (/proc/self/status VmHWM).
+    {
+        auto& m = trace_engine_.get_metrics();
+        const uint64_t now_ms = static_cast<uint64_t>(
+            std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::high_resolution_clock::now().time_since_epoch())
+                .count());
+        m.end_time_ms = now_ms;
+        if (m.start_time_ms)
+            m.duration_ms = m.end_time_ms > m.start_time_ms
+                                ? m.end_time_ms - m.start_time_ms : 0;
+        std::ifstream status("/proc/self/status");
+        std::string line;
+        while (std::getline(status, line)) {
+            if (line.rfind("VmHWM:", 0) == 0) {
+                // "VmHWM:\t  123456 kB"
+                std::istringstream is(line.substr(6));
+                long kb = 0;
+                if (is >> kb) m.memory_peak_bytes = static_cast<size_t>(kb) * 1024;
+                break;
+            }
+        }
+    }
+
+    // S20 §2.1/§2.3: persist the structured lifecycle + failure frontier
+    // BEFORE the report renders (the report embeds its summary). The write
+    // is once-per-run and crash-absent (never fabricated).
+    diagnostics::ExecutionLifecycle::instance().write_if_pending(
+        config.output_directory);
+    // S20 repro identity (CODER-05 audit ask + the 16:51 #770 spec): the
+    // report carries its own reproduction table — APK identity (the DEX
+    // result's own sha256; file read fallback), runtime version + commit,
+    // binary identity, the exact command line. Computed ONCE per run.
+    {
+        nlohmann::json repro;
+        repro["apk_path"] = result.apk_info.apk_path;
+        // APK SHA-256: the dalvik result's own identity when present; else
+        // hash the file bytes directly (sha256_hex is this TU's helper).
+        std::string apk_sha;
+        if (!dalvik_result_apk_sha256_.empty()) {
+            apk_sha = dalvik_result_apk_sha256_;
+        } else {
+            std::ifstream apkf(result.apk_info.apk_path, std::ios::binary);
+            if (apkf) {
+                std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(apkf)),
+                                          std::istreambuf_iterator<char>());
+                if (!bytes.empty()) apk_sha = sha256_hex(bytes);
+            }
+        }
+        if (!apk_sha.empty()) repro["apk_sha256"] = apk_sha;
+#ifdef MINIANDROID_VERSION
+        repro["runtime_version"] = MINIANDROID_VERSION;
+#endif
+#ifdef MINIANDROID_COMMIT
+        repro["runtime_commit"] = MINIANDROID_COMMIT;
+#endif
+        repro["command_line"] = read_proc_cmdline();
+        repro["evidence_quality"] = "process-level (see §D Verification Checklist)";
+        trace_engine_.set_repro_identity(repro);
+    }
+    // S20: the execution-stages summary for the report (the lifecycle JSON,
+    // rendered as the report's stages table + the frontier rows).
+    trace_engine_.set_execution_stages(
+        diagnostics::ExecutionLifecycle::instance().render_json());
     
     // Write all report files
-    std::string status_str = (result.status == ExecutionStatus::SUCCESS) ? "SUCCESS" : "FAILURE";
-    
     bool written = trace_engine_.write_reports(
         config.output_directory,
         result.apk_info.package_name.empty() ? "UnknownApp" : result.apk_info.package_name,

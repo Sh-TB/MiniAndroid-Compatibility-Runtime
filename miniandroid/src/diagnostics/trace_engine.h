@@ -210,6 +210,15 @@ public:
      */
     void log_screenshot(const std::string& path, int width, int height, size_t size);
     
+    // S20 (tracker rule §4; CODER-06 S35 + CODER-05 T1/T2): the report
+    // honesty surface — the reproducibility identity and the structured
+    // execution stages (the S20 lifecycle JSON) that generate_markdown_report
+    // renders. Both set by ExecutionEngine::stage_generate_reports.
+    void set_repro_identity(const nlohmann::json& repro) { repro_ = repro; }
+    void set_execution_stages(const std::string& stages_json_str) {
+        stages_json_str_ = stages_json_str;
+    }
+    
     /**
      * Increment frame counter
      */
@@ -372,6 +381,9 @@ private:
     std::vector<ErrorRecord> errors_;
     std::vector<ScreenshotRecord> screenshots_;
     ExecutionMetrics metrics_;
+    // S20: report honesty inputs (set by the engine at report time)
+    nlohmann::json repro_;                 // reproducibility identity
+    std::string stages_json_str_;          // the S20 lifecycle JSON (text)
     
     bool session_active_ = false;
 

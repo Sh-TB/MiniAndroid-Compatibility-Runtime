@@ -33,6 +33,18 @@ enum class ApkError {
 
 // APK information structure (output of parser)
 struct ApkInfo {
+    // S20 (lifecycle §2.1): which loading sub-stage produced the failure
+    // (NONE when is_valid). Set by the parser at its OWN failure sites —
+    // the engine's stage lifecycle reads this instead of re-deriving from
+    // error strings. is_valid semantics are UNCHANGED (labels only).
+    enum class ParseFailureStage {
+        NONE = 0,
+        APK_DISCOVERY,     // validate(): file open/size/magic
+        ZIP_INSPECTION,    // EOCD / central directory
+        MANIFEST_DECODE,   // AndroidManifest.xml missing/undecodable
+    };
+    ParseFailureStage parse_failure_stage = ParseFailureStage::NONE;
+
     // Basic info
     std::string apk_name;
     std::string apk_path;

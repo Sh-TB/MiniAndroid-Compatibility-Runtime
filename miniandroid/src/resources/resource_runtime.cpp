@@ -6,6 +6,9 @@
 #include "framework/state_list.h"
 #include "material_you_palette.h"
 #include "../apk/manifest_reader.h"
+// S20 lifecycle: the RESOURCE_TABLE_DECODE stage marker (header-only,
+// first terminal result wins — the lazy-load law is unchanged)
+#include "../diagnostics/execution_lifecycle.h"
 #include <fstream>
 #include <iostream>
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
@@ -21,6 +24,12 @@ ResourceRuntime& ResourceRuntime::instance() {
 
 bool ResourceRuntime::ensure_loaded(const std::string& apk_path) {
     if (loaded_ && apk_path_ == apk_path) return true;
+    // S20 lifecycle: RESOURCE_TABLE_DECODE is one-shot-honest — the FIRST
+    // terminal outcome for this run sticks (loaded_=true → PASSED below;
+    // a load_error_ → FAILED). Never-called runs stay NOT_REACHED with the
+    // honest lazy-load reason (the engine's finalize names it).
+    auto& lc = diagnostics::ExecutionLifecycle::instance();
+    const bool first_attempt = !loaded_ && load_error_.empty();
     loaded_ = false;
     apk_path_ = apk_path;
     // S124 THEME-BASE: the cached AOSP-law Theme is invalid for a new APK,
@@ -34,17 +43,26 @@ bool ResourceRuntime::ensure_loaded(const std::string& apk_path) {
     auto info = apk_.parse(apk_path);
     if (!info.is_valid) {
         load_error_ = "apk parse failed: " + apk_path;
+        if (first_attempt) lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                                    load_error_);
         return false;
     }
     std::vector<uint8_t> arsc_data = apk_.extract_entry_cached("resources.arsc");
     if (arsc_data.empty()) {
         load_error_ = "no resources.arsc in " + apk_path;
+        if (first_attempt) lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                                  load_error_);
         return false;
     }
     if (!arsc_.parse(arsc_data)) {
         load_error_ = "arsc parse failed: " + arsc_.last_error();
+        if (first_attempt) lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                                   load_error_);
         return false;
     }
+    if (first_attempt)
+        lc.pass(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                "resources.arsc parsed (" + std::to_string(arsc_data.size()) + " bytes)");
     metrics_ = DeviceMetrics{};  // default 1080x1920 @420dpi
     inflater_ = std::make_unique<LayoutInflater>(arsc_, apk_, apk_path_, metrics_);
     // G11 FIX-G11-001 (AOSP Factory law): a freshly created LayoutInflater

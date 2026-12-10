@@ -147,6 +147,18 @@ void TraceEngine::record_error(const std::string& type, const std::string& messa
 }
 
 void TraceEngine::log_screenshot(const std::string& path, int width, int height, size_t size) {
+    // S20 (CODER-06 S35 dedupe law): the SAME file re-captured by the
+    // F-NEW-198 end-of-window re-capture must UPDATE its record in place —
+    // never append a duplicate "### Output Frame" block for one file.
+    for (auto& ss : screenshots_) {
+        if (ss.file_path == path) {
+            ss.width = width;
+            ss.height = height;
+            ss.file_size_bytes = size;
+            ss.timestamp_ms = get_timestamp_ms();
+            return;
+        }
+    }
     ScreenshotRecord ss;
     ss.file_path = path;
     ss.width = width;
@@ -216,68 +228,202 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
                                                    const std::string& status,
                                                    const std::string& apk_path) const {
     std::ostringstream oss;
-    
+
     oss << "# MiniAndroid Execution Report\n\n";
-    
+
     // Header section
     oss << "## Application\n\n";
     oss << "- **APK:** `" << apk_path << "`\n";
     oss << "- **Package:** `" << app_name << "`\n";
-    oss << "- **Status:** ";
-    if (status == "SUCCESS") {
-        oss << "**SUCCESS** ✅\n";
-    } else {
-        oss << "**FAILURE** ❌\n";
-    }
+    // S20 (CODER-05 T1): the report Status token MUST equal the runner's
+    // stdout token — SUCCESS / PARTIAL SUCCESS / FAILURE, never collapsed.
+    // A process-level verdict; the §D checklist below separates app-level
+    // claims from it.
+    oss << "- **Status:** " << status << "\n";
     oss << "\n";
-    
-    // Metrics
+
+    // ── S20 Reproducibility table (tracker rule §4) ─────────────────────
+    // Two coders must be able to prove they ran the same APK on the same
+    // runtime: identity + command, stated by the runtime itself.
+    if (!repro_.is_null() && !repro_.empty()) {
+        oss << "## Reproducibility\n\n";
+        oss << "| Identity | Value |\n";
+        oss << "|----------|-------|\n";
+        if (repro_.contains("apk_sha256"))
+            oss << "| APK SHA-256 | `" << repro_["apk_sha256"].get<std::string>() << "` |\n";
+        if (repro_.contains("runtime_version"))
+            oss << "| Runtime version | " << repro_["runtime_version"].get<std::string>() << " |\n";
+        if (repro_.contains("runtime_commit"))
+            oss << "| Runtime commit | `" << repro_["runtime_commit"].get<std::string>() << "` |\n";
+        if (repro_.contains("command_line"))
+            oss << "| Command line | `" << repro_["command_line"].get<std::string>() << "` |\n";
+        if (repro_.contains("evidence_quality"))
+            oss << "| Evidence quality | " << repro_["evidence_quality"].get<std::string>() << " |\n";
+        oss << "\n";
+    }
+
+    // ── S20 Execution stages + failure frontier (§2.1/§2.3) ──────────────
+    // The structured 18-stage lifecycle with explicit states; NOT_REACHED
+    // rows name their blocker. The frontier carries the last confirmed
+    // success / first confirmed failure / next diagnostic action.
+    if (!stages_json_str_.empty()) {
+        try {
+            json stages = json::parse(stages_json_str_);
+            if (stages.contains("stages") && stages["stages"].is_array()) {
+                oss << "## Execution Stages\n\n";
+                oss << "| # | Stage | State | Detail |\n";
+                oss << "|---|-------|-------|--------|\n";
+                int n = 0;
+                for (const auto& s : stages["stages"]) {
+                    oss << "| " << ++n << " | `" << s.value("stage", std::string())
+                        << "` | " << s.value("state", std::string())
+                        << " | " << s.value("detail", std::string()) << " |\n";
+                }
+                oss << "\n";
+            }
+            if (stages.contains("failure_frontier") &&
+                stages["failure_frontier"].contains("first_confirmed_failure")) {
+                const auto& ff = stages["failure_frontier"];
+                oss << "### Failure Frontier\n\n";
+                if (ff.contains("last_confirmed_success") &&
+                    ff["last_confirmed_success"].is_object())
+                    oss << "- **Last confirmed success:** `"
+                        << ff["last_confirmed_success"].value("stage", std::string())
+                        << "`\n";
+                else if (ff.contains("last_confirmed_success"))
+                    oss << "- **Last confirmed success:** none (no stage passed"
+                          " before the failure)\n";
+                const auto& fcf = ff["first_confirmed_failure"];
+                oss << "- **First confirmed failure:** `"
+                    << fcf.value("stage", std::string()) << "` — "
+                    << fcf.value("detail", std::string()) << "\n";
+                if (fcf.contains("exception_class")) {
+                    oss << "  - Exception: `" << fcf.value("exception_class", std::string())
+                        << "` at `" << fcf.value("method", std::string()) << "`"
+                        << (fcf.value("pc", 0) ? " (pc=" + std::to_string(fcf.value("pc", 0)) + ")" : "")
+                        << "\n";
+                }
+                if (ff.contains("first_missing_expected"))
+                    oss << "- **First missing expected stage:** `"
+                        << ff["first_missing_expected"].value("stage", std::string())
+                        << "` (blocked by `" << ff["first_missing_expected"].value("blocked_by", std::string())
+                        << "`)\n";
+                if (ff.contains("failure_class"))
+                    oss << "- **Failure class:** " << ff.value("failure_class", std::string()) << "\n";
+                if (ff.contains("next_diagnostic_action"))
+                    oss << "- **Next diagnostic action:** " << ff.value("next_diagnostic_action", std::string()) << "\n";
+                oss << "\n";
+            }
+        } catch (const json::exception&) {
+            // honesty law: a malformed stages payload degrades to absence,
+            // never a fabricated table
+        }
+    }
+
+    // ── S20 §D Verification Checklist (CODER-06 S35 + BUILD_AND_RUNTIME_
+    //    DIAGNOSTICS §D): process-level SUCCESS never masquerades as
+    //    app-level proof. Every row is derived from engine records; each is
+    //    stated PROVEN or NOT_PROVEN — no silent gaps. ─────────────────────
+    {
+        oss << "## §D Verification Checklist\n\n";
+        oss << "| Item | Verdict | Basis |\n";
+        oss << "|------|---------|-------|\n";
+        oss << "| Process started | PROVEN | session `" << session_id_ << "` started (this report exists) |\n";
+        const std::string frame_verdict =
+            frame_analysis_.is_object()
+                ? frame_analysis_.value("verdict", std::string())
+                : std::string();
+        if (frame_verdict == "REAL_APP_CONTENT")
+            oss << "| Reached expected screen | PROVEN | frame analysis: REAL_APP_CONTENT |\n";
+        else if (!frame_verdict.empty())
+            oss << "| Reached expected screen | NOT_PROVEN | frame analysis: " << frame_verdict << " |\n";
+        else
+            oss << "| Reached expected screen | NOT_PROVEN | no frame analysis recorded |\n";
+        // Interaction: proven only when the lifecycle interaction stage ran.
+        bool interaction_ran = false;
+        if (!stages_json_str_.empty()) {
+            try {
+                json st = json::parse(stages_json_str_);
+                for (const auto& s : st.value("stages", json::array())) {
+                    if (s.value("stage", std::string()) == "INTERACTION" &&
+                        s.value("state", std::string()) != "NOT_REACHED" &&
+                        s.value("state", std::string()) != "BLOCKED")
+                        interaction_ran = true;
+                }
+            } catch (const json::exception&) {}
+        }
+        oss << "| Interaction completed | "
+            << (interaction_ran ? "PROVEN" : "NOT_PROVEN")
+            << " | "
+            << (interaction_ran
+                    ? "interaction stages ran (see trace.jsonl + frames/manifest.json)"
+                    : "no interaction stage requested/ran")
+            << " |\n";
+        // Expected visual: app-specific intent cannot be auto-proven from
+        // process signals — only REAL_APP_CONTENT is honest evidence.
+        oss << "| Expected visual produced | "
+            << (frame_verdict == "REAL_APP_CONTENT" ? "PROVEN" : "NOT_PROVEN")
+            << " | "
+            << (frame_verdict == "REAL_APP_CONTENT"
+                    ? "frame analysis: real app pixels painted"
+                    : "frame analysis did not prove real app content")
+            << " |\n";
+        oss << "| Exited normally | "
+            << (status == "SUCCESS" ? "PROVEN" : "NOT_PROVEN")
+            << " | final status token: " << status << " |\n";
+        oss << "\n";
+    }
+
+    // Metrics — S20 (CODER-06 S35 metric split): the old "APIs Called" row
+    // conflated the engine-stage trace counter with app-level dispatch.
+    // Both are now labeled; app-level inventory lives in api_calls.json.
     oss << "## Metrics\n\n";
     oss << "| Metric | Value |\n";
     oss << "|--------|-------|\n";
-    oss << "| APIs Called | " << metrics_.api_calls_count << " |\n";
+    oss << "| Engine-stage trace records | " << traces_.size() << " |\n";
+    oss << "| App-level API calls | see `api_calls.json` (authoritative inventory) |\n";
     oss << "| Frames Rendered | " << metrics_.frames_rendered << " |\n";
     oss << "| Execution Time | " << metrics_.duration_ms << "ms |\n";
     oss << "| Memory Peak | " << format_bytes(metrics_.memory_peak_bytes) << " |\n";
     oss << "| Errors | " << metrics_.errors_count << " |\n";
     oss << "| Warnings | " << metrics_.warnings_count << " |\n";
     oss << "\n";
-    
-    // API Call Summary
+
+    // API Call Summary — labeled as ENGINE-STAGE records by class (S20).
     auto class_summary = get_call_summary_by_class();
-    
-    oss << "## API Trace Summary\n\n";
+
+    oss << "## API Trace Summary (engine-stage records by class)\n\n";
     oss << "| Class | Calls |\n";
     oss << "|-------|-------|\n";
-    
+
     for (const auto& [cls, count] : class_summary) {
         oss << "| `" << cls << "` | " << count << " |\n";
     }
     oss << "\n";
-    
+
     // Detailed call breakdown (top methods)
     auto method_summary = get_call_summary_by_method();
-    
+
     oss << "## Top Method Calls\n\n";
     oss << "| Method | Calls |\n";
     oss << "|--------|-------|\n";
-    
+
     // Sort by count
     std::vector<std::pair<std::string, size_t>> sorted_methods(
         method_summary.begin(), method_summary.end());
     std::sort(sorted_methods.begin(), sorted_methods.end(),
               [](const auto& a, const auto& b) { return a.second > b.second; });
-    
+
     int max_show = std::min(static_cast<int>(sorted_methods.size()), 20);
     for (int i = 0; i < max_show; i++) {
         oss << "| `" << sorted_methods[i].first << "` | " << sorted_methods[i].second << " |\n";
     }
     oss << "\n";
-    
+
     // Errors/Warnings
     if (!errors_.empty()) {
         oss << "## Errors & Issues\n\n";
-        
+
         for (const auto& err : errors_) {
             oss << "### " << err.error_type << "\n\n";
             oss << "- **Message:** " << err.error_message << "\n";
@@ -285,8 +431,8 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
             oss << "- **Fatal:** " << (err.is_fatal ? "Yes" : "No") << "\n\n";
         }
     }
-    
-    // Screenshots
+
+    // Screenshots (deduped by file at log_screenshot — S20/CODER-06 S35)
     if (!screenshots_.empty()) {
         oss << "## Screenshots\n\n";
         for (const auto& ss : screenshots_) {
@@ -297,12 +443,12 @@ std::string TraceEngine::generate_markdown_report(const std::string& app_name,
             oss << "![Screenshot](" << ss.file_path << ")\n\n";
         }
     }
-    
+
     // Session info
     oss << "## Session Info\n\n";
     oss << "- **Session ID:** `" << session_id_ << "`\n";
     oss << "- **Generated:** " << format_timestamp(get_timestamp_ms()) << "\n";
-    
+
     return oss.str();
 }
 

@@ -366,6 +366,9 @@ private:
     // Components
     apk::ApkParser apk_parser_;
     std::string apk_path_;  // F-NEW-341: the committed APK path (theme-attr
+    // S20: the DEX run's own APK SHA-256 identity (dalvik_result.apk_sha256),
+    // stashed for the report reproducibility table (never recomputed).
+    std::string dalvik_result_apk_sha256_;
                             // resolution in image_ref_resolver; set at load)
     dex::DexParser dex_parser_;
     dalvik::DalvikExecutionEngine dalvik_engine_;  // EXP-031: Real executor

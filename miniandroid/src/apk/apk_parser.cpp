@@ -54,15 +54,17 @@ ApkInfo ApkParser::parse(const std::string& path, ProgressCallback callback) {
     if (validation_error != ApkError::NONE) {
         info.is_valid = false;
         info.validation_error = get_last_error();
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::APK_DISCOVERY;  // S20
         return info;
     }
-    
+
     if (callback) callback("Reading APK data", 20);
     
     // Step 2: Read entire file to memory
     std::vector<uint8_t> data;
     if (!read_file_to_memory(path, data)) {
         info.is_valid = false;
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::APK_DISCOVERY;  // S20
         return info;
     }
     
@@ -221,12 +223,14 @@ ApkInfo ApkParser::parse_apk_data(const std::vector<uint8_t>& data, const std::s
     if (!find_end_of_central_dir(data, eocd_offset)) {
         info.is_valid = false;
         info.validation_error = "Cannot find end of central directory";
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::ZIP_INSPECTION;  // S20
         return info;
     }
     
     if (!parse_central_directory(data, eocd_offset, entries)) {
         info.is_valid = false;
         info.validation_error = "Cannot parse central directory";
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::ZIP_INSPECTION;  // S20
         return info;
     }
     
@@ -283,6 +287,7 @@ ApkInfo ApkParser::parse_apk_data(const std::vector<uint8_t>& data, const std::s
     if (!has_manifest) {
         info.validation_error = "APK missing AndroidManifest.xml";
         info.is_valid = false;
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::MANIFEST_DECODE;  // S20
         return info;
     }
     
@@ -298,6 +303,17 @@ ApkInfo ApkParser::parse_apk_data(const std::vector<uint8_t>& data, const std::s
         analyze_manifest(manifest_data, info);
     } else {
         log("Warning: Could not extract AndroidManifest.xml");
+        // S20: an unextractable manifest is a MANIFEST_DECODE failure face
+        // (the entry exists but its bytes are unreadable). is_valid is
+        // unchanged (pre-existing semantics); the lifecycle reads the label.
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::MANIFEST_DECODE;
+    }
+    
+    // S20: a manifest that decodes NO package identity is the honest
+    // MANIFEST_DECODE failure face (corrupt AXML). Label only — behavior
+    // unchanged (the label feeds the stage lifecycle, never is_valid).
+    if (info.is_valid && info.package_name.empty()) {
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::MANIFEST_DECODE;
     }
     
     info.is_valid = true;
