@@ -1,0 +1,693 @@
+{
+ "generator": "tools/extdiag/unified_failure_report.py (S18 R2-2)",
+ "run_dir": "/tmp/s18_test/org.anothermonitor_10",
+ "apk": {
+  "path": "/home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk",
+  "sha256": "95fa902b33221488b3a76950bbe402cd4fe503727dcd54a5d3fa38b988c3bfb3"
+ },
+ "dex_execution_failures": {
+  "status": "RECORDED",
+  "trace": "/tmp/s18_test/org.anothermonitor_10/execution_failure_trace.jsonl",
+  "summary": {
+   "kinds": {
+    "PROPAGATE": 3,
+    "SYNTH_DEFERRED": 5
+   },
+   "events": 8,
+   "dropped": 0
+  },
+  "counts": {
+   "loading_stage_failures": 0,
+   "interpreter_events": 8
+  },
+  "interpreter_events": [
+   {
+    "seq": 1,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/io/FileNotFoundException;",
+    "message": "/proc/meminfo (open failed: EACCES — path is outside the Android app namespace)",
+    "origin_tag": "STREAM-OPEN",
+    "class": "Lorg/anothermonitor/ServiceReader;",
+    "method": "read",
+    "method_descriptor": "()V",
+    "pc": 8,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x510 type=Ljava/lang/Exception;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lorg/anothermonitor/ServiceReader;",
+      "method": "read",
+      "descriptor": "()V",
+      "source_file": "ServiceReader.java",
+      "caller_pc": 0
+     },
+     {
+      "class": "Lorg/anothermonitor/ServiceReader;",
+      "method": "access$100",
+      "descriptor": "(Lorg/anothermonitor/ServiceReader;)V",
+      "source_file": "ServiceReader.java",
+      "caller_pc": 14
+     },
+     {
+      "class": "Lorg/anothermonitor/ServiceReader$1;",
+      "method": "run",
+      "descriptor": "()V",
+      "source_file": "ServiceReader.java",
+      "caller_pc": 175
+     },
+     {
+      "class": "Lorg/anothermonitor/ServiceReader;",
+      "method": "onCreate",
+      "descriptor": "()V",
+      "source_file": "ServiceReader.java",
+      "caller_pc": 14
+     },
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 2,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference",
+    "origin_tag": "f141-null-recv",
+    "class": "Landroidx/core/app/NotificationCompat$BigTextStyle;",
+    "method": "apply",
+    "method_descriptor": "(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V",
+    "pc": 23,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Landroidx/core/app/NotificationCompat$BigTextStyle;",
+      "method": "apply",
+      "descriptor": "(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V",
+      "source_file": "NotificationCompat.java",
+      "caller_pc": 6
+     },
+     {
+      "class": "Landroidx/core/app/NotificationCompatBuilder;",
+      "method": "build",
+      "descriptor": "()Landroid/app/Notification;",
+      "source_file": "NotificationCompatBuilder.java",
+      "caller_pc": 5
+     },
+     {
+      "class": "Landroidx/core/app/NotificationCompat$Builder;",
+      "method": "build",
+      "descriptor": "()Landroid/app/Notification;",
+      "source_file": "NotificationCompat.java",
+      "caller_pc": 411
+     },
+     {
+      "class": "Lorg/anothermonitor/ServiceReader;",
+      "method": "onCreate",
+      "descriptor": "()V",
+      "source_file": "ServiceReader.java",
+      "caller_pc": 14
+     },
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 3,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "onCreate",
+    "method_descriptor": "(Landroid/os/Bundle;)V",
+    "pc": 14,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 4,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/view/View;.setOnKeyListener' on a null object reference",
+    "origin_tag": "f141-null-recv",
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "onCreate",
+    "method_descriptor": "(Landroid/os/Bundle;)V",
+    "pc": 719,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 5,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/widget/SeekBar;.setEnabled' on a null object reference",
+    "origin_tag": "f141-null-recv",
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "setIconRecording",
+    "method_descriptor": "()V",
+    "pc": 34,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "setIconRecording",
+      "descriptor": "()V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     },
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "access$3300",
+      "descriptor": "(Lorg/anothermonitor/ActivityMain;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 79
+     },
+     {
+      "class": "Lorg/anothermonitor/ActivityMain$3;",
+      "method": "onServiceConnected",
+      "descriptor": "(Landroid/content/ComponentName;Landroid/os/IBinder;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 13
+     },
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "onStart",
+      "descriptor": "()V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 6,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/widget/SeekBar;.setEnabled' on a null object reference",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "onCreate",
+    "method_descriptor": "",
+    "pc": 723,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": []
+   },
+   {
+    "seq": 7,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/IndexOutOfBoundsException;",
+    "message": "Index: 0, Size: 0",
+    "origin_tag": "s24-list-get-oob",
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "setTextLabelCPU",
+    "method_descriptor": "(Landroid/widget/TextView;Landroid/widget/TextView;Ljava/util/List;[Ljava/util/List;)V",
+    "pc": 16,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "setTextLabelCPU",
+      "descriptor": "(Landroid/widget/TextView;Landroid/widget/TextView;Ljava/util/List;[Ljava/util/List;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     },
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "access$600",
+      "descriptor": "(Lorg/anothermonitor/ActivityMain;Landroid/widget/TextView;Landroid/widget/TextView;Ljava/util/List;[Ljava/util/List;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 113
+     },
+     {
+      "class": "Lorg/anothermonitor/ActivityMain$1;",
+      "method": "run",
+      "descriptor": "()V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 8,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/IndexOutOfBoundsException;",
+    "message": "Index: 0, Size: 0",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "onCreate",
+    "method_descriptor": "",
+    "pc": 723,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": []
+   }
+  ]
+ },
+ "loading_stage_failures": {
+  "status": "NONE_OBSERVED",
+  "law": "kind=LOAD_STAGE_FAIL rows share the interpreter schema; empty class/method/pc mean no DEX execution existed at the failure (never fabricated)",
+  "events": []
+ },
+ "external_tools": {
+  "jadx": {
+   "state": "INSTALLED",
+   "version": "1.5.6",
+   "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+   "detail": "probe rc=0"
+  },
+  "baksmali": {
+   "state": "INSTALLED",
+   "version": "3.0.10 (jar set, --help rc=1)",
+   "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+   "detail": "validated per-invocation (jar classpath)"
+  },
+  "androguard": {
+   "state": "INSTALLED",
+   "version": "4.1.4",
+   "path": "/home/z/.venv/bin/androguard",
+   "detail": "probe rc=0"
+  },
+  "apktool": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+  },
+  "retrace": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+  },
+  "addr2line": {
+   "state": "INSTALLED",
+   "version": "2",
+   "path": "/usr/bin/addr2line",
+   "detail": "probe rc=0"
+  }
+ },
+ "missing_tools": [
+  {
+   "tool": "apktool",
+   "official_name": "Apktool",
+   "status": "MISSING",
+   "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+   "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+   "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+   "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+   "automatic_installation_supported": false
+  },
+  {
+   "tool": "retrace",
+   "official_name": "R8 Retrace",
+   "status": "MISSING",
+   "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+   "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+   "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+   "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+   "automatic_installation_supported": false
+  }
+ ],
+ "source_level_correlation": {
+  "status": "CORRELATED",
+  "runtime_event": {
+   "seq": 3,
+   "kind": "PROPAGATE",
+   "exception_class": "Ljava/lang/NullPointerException;",
+   "message": "Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference",
+   "origin_tag": "app-boundary-uncaught",
+   "class": "Lorg/anothermonitor/ActivityMain;",
+   "method": "onCreate",
+   "method_descriptor": "(Landroid/os/Bundle;)V",
+   "pc": 14,
+   "handler_found": false,
+   "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+   "dex_path": "classes.dex",
+   "call_stack": [
+    {
+     "class": "Lorg/anothermonitor/ActivityMain;",
+     "method": "onCreate",
+     "descriptor": "(Landroid/os/Bundle;)V",
+     "source_file": "ActivityMain.java",
+     "caller_pc": 0
+    }
+   ]
+  },
+  "report": {
+   "apk": {
+    "path": "/home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk",
+    "sha256": "95fa902b33221488b3a76950bbe402cd4fe503727dcd54a5d3fa38b988c3bfb3"
+   },
+   "failure_event": {
+    "seq": 3,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lorg/anothermonitor/ActivityMain;",
+    "method": "onCreate",
+    "method_descriptor": "(Landroid/os/Bundle;)V",
+    "pc": 14,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lorg/anothermonitor/ActivityMain;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "ActivityMain.java",
+      "caller_pc": 0
+     }
+    ]
+   },
+   "runtime_claims": {
+    "class_descriptor": "Lorg/anothermonitor/ActivityMain;",
+    "method": "onCreate",
+    "dex_pc": 14,
+    "stage": "PROPAGATE"
+   },
+   "external_tools": {
+    "inventory": {
+     "jadx": {
+      "state": "INSTALLED",
+      "version": "1.5.6",
+      "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "detail": "probe rc=0"
+     },
+     "baksmali": {
+      "state": "INSTALLED",
+      "version": "3.0.10 (jar set, --help rc=1)",
+      "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "detail": "validated per-invocation (jar classpath)"
+     },
+     "androguard": {
+      "state": "INSTALLED",
+      "version": "4.1.4",
+      "path": "/home/z/.venv/bin/androguard",
+      "detail": "probe rc=0"
+     },
+     "apktool": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+     },
+     "retrace": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+     },
+     "addr2line": {
+      "state": "INSTALLED",
+      "version": "2",
+      "path": "/usr/bin/addr2line",
+      "detail": "probe rc=0"
+     }
+    },
+    "baksmali": {
+     "command": [
+      "java",
+      "-cp",
+      "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "com.android.tools.smali.baksmali.Main",
+      "disassemble",
+      "evidence/session18/unified_matrix/org.anothermonitor_10/source_level/primary/_extracted/classes.dex",
+      "-o",
+      "evidence/session18/unified_matrix/org.anothermonitor_10/source_level/primary/smali",
+      "--code-offsets"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "3.0.10 (jar set, --help rc=1)",
+     "wall_s": 1.848
+    },
+    "jadx": {
+     "command": [
+      "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "--add-debug-lines",
+      "--no-res",
+      "--single-class",
+      "org.anothermonitor.ActivityMain",
+      "-d",
+      "evidence/session18/unified_matrix/org.anothermonitor_10/source_level/primary/jadx",
+      "/home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "1.5.6",
+     "wall_s": 3.317
+    }
+   },
+   "unavailable_capabilities": [],
+   "missing_tools": [
+    {
+     "tool": "apktool",
+     "official_name": "Apktool",
+     "status": "MISSING",
+     "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+     "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+     "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+     "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+     "automatic_installation_supported": false
+    },
+    {
+     "tool": "retrace",
+     "official_name": "R8 Retrace",
+     "status": "MISSING",
+     "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+     "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+     "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+     "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+     "automatic_installation_supported": false
+    }
+   ],
+   "dex": {
+    "defining_dex": "classes.dex",
+    "accuracy": "EXACT",
+    "detail": "defining entry located by androguard class scan"
+   },
+   "smali": {
+    "method_header": ".method public onCreate(Landroid/os/Bundle;)V",
+    "registers": 18,
+    "source_file": "ActivityMain.java",
+    "instruction_count": 988,
+    "failure_pc_hex": "0xe",
+    "anchor_is_exact_pc": true,
+    "anchor_instruction": {
+     "pc": 14,
+     "line": 253,
+     "text": "invoke-virtual {v0, v2}, Lorg/anothermonitor/ActivityMain;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;"
+    },
+    "last_success_instruction": {
+     "pc": 11,
+     "line": 253,
+     "text": "invoke-direct {v2, v0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V"
+    },
+    "window": [
+     {
+      "pc": 0,
+      "line": null,
+      "text": "move-object/from16 v0, p0"
+     },
+     {
+      "pc": 2,
+      "line": null,
+      "text": "move-object/from16 v1, p1"
+     },
+     {
+      "pc": 4,
+      "line": 252,
+      "text": "invoke-super/range {p0 .. p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V"
+     },
+     {
+      "pc": 7,
+      "line": 253,
+      "text": "new-instance v2, Landroid/content/Intent;"
+     },
+     {
+      "pc": 9,
+      "line": 253,
+      "text": "const-class v3, Lorg/anothermonitor/ServiceReader;"
+     },
+     {
+      "pc": 11,
+      "line": 253,
+      "text": "invoke-direct {v2, v0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V"
+     },
+     {
+      "pc": 14,
+      "line": 253,
+      "text": "invoke-virtual {v0, v2}, Lorg/anothermonitor/ActivityMain;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;"
+     },
+     {
+      "pc": 17,
+      "line": 253,
+      "text": "const v2, 0x7f0b001e"
+     },
+     {
+      "pc": 20,
+      "line": 254,
+      "text": "invoke-virtual {v0, v2}, Lorg/anothermonitor/ActivityMain;->setContentView(I)V"
+     },
+     {
+      "pc": 23,
+      "line": 256,
+      "text": "new-instance v2, Ljava/lang/StringBuilder;"
+     },
+     {
+      "pc": 25,
+      "line": 256,
+      "text": "invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V"
+     },
+     {
+      "pc": 28,
+      "line": 256,
+      "text": "const v3, 0x7f0c0023"
+     },
+     {
+      "pc": 31,
+      "line": 256,
+      "text": "invoke-virtual {v0, v3}, Lorg/anothermonitor/ActivityMain;->getString(I)Ljava/lang/String;"
+     }
+    ],
+    "line_claim": {
+     "line": 253,
+     "accuracy": "EXACT",
+     "mechanism": "DEX debug_info_item .line (decoded by baksmali) covering the failing instruction"
+    },
+    "source_claim": {
+     "source_file": "ActivityMain.java",
+     "raw_source_directive": "ActivityMain.java",
+     "accuracy": "EXACT",
+     "mechanism": "baksmali .source directive (DEX debug info)"
+    },
+    "tool": "baksmali (Google smali fork) --code-offsets"
+   },
+   "decompiled": {
+    "tool": "JADX",
+    "output_file": "evidence/session18/unified_matrix/org.anothermonitor_10/source_level/primary/jadx/sources/org/anothermonitor/ActivityMain.java",
+    "accuracy": "RECONSTRUCTED",
+    "correlated_source_line": 253,
+    "method_excerpt": [
+     "                /* JADX WARN: Code duplicated, block: B:95:0x071b  */",
+     "                @Override // android.app.Activity",
+     "/* 251 */       public void onCreate(Bundle bundle) {",
+     "                    int i;",
+     "                    int i2;"
+    ],
+    "note": "Decompiled code position is NOT the original source line; original lines (when debug info exists) appear in the smali .line claim above and as /* NNN */ comments in the excerpt (jadx --add-debug-lines)."
+   }
+  }
+ },
+ "resource_request_rca": {
+  "status": "RECORDED",
+  "counts": {
+   "requests": 6,
+   "succeeded": 6,
+   "failed": 0
+  },
+  "failed_requests": [],
+  "succeeded_request_ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "resource_identity": {
+  "status": "NO_RESIDS",
+  "resid_to_name": {},
+  "evidence": "no failing request carried a resid",
+  "note": "resolved through androguard's ARSC parser (the APK's own resource table); apktool would add only XML/manifest decode — its absence is reported in the tool section, never a blocker"
+ },
+ "crash_forensics": {
+  "present": true,
+  "path": "/tmp/s18_test/org.anothermonitor_10/crash.log",
+  "line_count": 35,
+  "entry_kinds_dex_family": [
+   "EXC-UNCAUGHT-TOP"
+  ],
+  "entry_kinds_native_family": [],
+  "tail": [
+   "MiniAndroid Crash/Error Log",
+   "============================",
+   "",
+   "Session: EXP-001-20261210-065424-4294",
+   "Generated: 2026-12-10 06:54:25 UTC",
+   "Total Errors: 4",
+   "",
+   "--- Error #1 ---",
+   "Type: EXC-UNCAUGHT-TOP",
+   "Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/core/app/NotificationCompatBuilder;.build invoke_pc=0x6 depth=4",
+   "Context: .",
+   "Fatal: NO",
+   "Timestamp: 2026-12-10 06:54:24 UTC",
+   "",
+   "--- Error #2 ---",
+   "Type: EXC-UNCAUGHT-TOP",
+   "Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/core/app/NotificationCompat$Builder;.build invoke_pc=0x5 depth=3",
+   "Context: .",
+   "Fatal: NO",
+   "Timestamp: 2026-12-10 06:54:24 UTC",
+   "",
+   "--- Error #3 ---",
+   "Type: EXC-UNCAUGHT-TOP",
+   "Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/anothermonitor/ServiceReader;.onCreate invoke_pc=0x19b depth=2",
+   "Context: .",
+   "Fatal: NO",
+   "Timestamp: 2026-12-10 06:54:24 UTC",
+   "",
+   "--- Error #4 ---",
+   "Type: EXC-UNCAUGHT-TOP",
+   "Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at Lorg/anothermonitor/ActivityMain;.onCreate invoke_pc=0xe depth=1 [APP-BOUNDARY]",
+   "Context: .",
+   "Fatal: NO",
+   "Timestamp: 2026-12-10 06:54:24 UTC",
+   ""
+  ],
+  "law": "crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law"
+ }
+}

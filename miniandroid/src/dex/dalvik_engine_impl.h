@@ -25,6 +25,13 @@ public:
         per_dex_raw_data_ = std::move(data);
         is_multidex_ = (per_dex_raw_data_.size() > 1);
     }
+    // S18 R2-4 (multidex identity): the APK entry names aligned with the
+    // raw slots (same index space as per_dex_raw_data_). Set right after
+    // set_per_dex_raw_data; callers that skip it keep the honest fallbacks
+    // in defining_dex_name_for (primary law / dex_slot_N).
+    void set_per_dex_names(std::vector<std::string> names) {
+        per_dex_names_ = std::move(names);
+    }
     // EXP-071 Phase 6: Set the APK path so AssetManager.open can read assets.
     void set_apk_path(const std::string& path) { apk_path_ = path; }
     // S-1 FIX (LOADING-CAMPAIGN): the manifest <provider> class list (AOSP
@@ -1413,6 +1420,36 @@ public:
     // using the correct per-DEX method_ids[] table.
     std::vector<std::vector<uint8_t>> per_dex_raw_data_;
     bool is_multidex_ = false;
+
+    // S18 R2-4 (multidex identity): the APK-internal entry NAME aligned with
+    // per_dex_raw_data_ (index i = the classes.dex/classes2.dex/... name the
+    // caller extracted entry i from). Lets a runtime failure event name the
+    // DEFINING DEX without the external workflow re-scanning the APK.
+    // Bound-safe: empty when the caller never set names (single-DEX and
+    // unit-fixture callers) — the helper falls back to dex_report_->dex_path.
+    std::vector<std::string> per_dex_names_;
+
+    // S18 R2-4: the defining DEX entry name for a class descriptor — the
+    // class_to_dex_index_ lookup + the name table; "classes.dex" when only
+    // the primary index is known (the AOSP law), the DexReport path for
+    // single-DEX fixtures, and an honest dex_slot_N label for unnamed
+    // injected slots (C7 foreign DEXes). Read-only, no interpretation.
+    std::string defining_dex_name_for(const std::string& class_desc) const {
+        auto it = class_to_dex_index_.find(class_desc);
+        if (it == class_to_dex_index_.end())
+            return dex_report_ ? dex_report_->dex_path : std::string();
+        const uint32_t di = it->second;
+        if (di < per_dex_names_.size() && !per_dex_names_[di].empty())
+            return per_dex_names_[di];          // exact (caller-supplied)
+        if (per_dex_raw_data_.empty())
+            return dex_report_ ? dex_report_->dex_path : std::string();
+        if (di == 0)
+            return "classes.dex";               // AOSP primary-DEX law
+        // Unnamed secondary slot (e.g. a C7 foreign DEX injected at runtime):
+        // the SLOT index is the honest identity — never a fabricated name.
+        return "dex_slot_" + std::to_string(di);
+    }
+
 
     // EXP-038 (BLOCKER-033): Map class descriptor → source DEX index.
     // Built during execute_apk() by scanning dex_report.classes.

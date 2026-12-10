@@ -62,6 +62,17 @@ public:
         }
     }
 
+    // S18 F-1 (the S17-recorded hygiene family): --trace-live sets this
+    // path-valued env to the placeholder "1"; an early-failed run never
+    // reaches the finalize-stage set_output, so the destructor flush
+    // writes a literal file named "1" in the CWD. Rebind EARLY — only the
+    // placeholder/empty binding is replaced; an operator-supplied real
+    // path (and the finalize rebind) keep their existing semantics.
+    void rebind_placeholder(const std::string& real_path) {
+        std::lock_guard<std::mutex> lk(mu_);
+        if (out_path_ == "1" || out_path_.empty()) out_path_ = real_path;
+    }
+
     bool enabled() const { return enabled_; }
 
     uint64_t next_request() {

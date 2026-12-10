@@ -1,0 +1,2 @@
+{"seq":1,"kind":"LOAD_STAGE_FAIL","exception_class":"","message":"APK parsing failed: File not found: /nonexistent/path/app.apk (apk: /nonexistent/path/app.apk)","origin_tag":"load_apk","class":"","method":"","method_descriptor":"","pc":0,"handler_found":false,"handler_desc":"","dex_path":"","call_stack":[]}
+{"summary":{"kinds":{"LOAD_STAGE_FAIL":1},"events":1,"dropped":0}}

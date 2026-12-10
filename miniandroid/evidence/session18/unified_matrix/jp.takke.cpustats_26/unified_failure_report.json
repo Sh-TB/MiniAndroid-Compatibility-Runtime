@@ -1,0 +1,688 @@
+{
+ "generator": "tools/extdiag/unified_failure_report.py (S18 R2-2)",
+ "run_dir": "/tmp/s18_test/jp.takke.cpustats_26",
+ "apk": {
+  "path": "/home/z/my-project/download/s15_validation_apks/jp.takke.cpustats_26.apk",
+  "sha256": "56e916543f7cb36d0a02e942a9bebe68e22f0014f58ea622340f704463043543"
+ },
+ "dex_execution_failures": {
+  "status": "RECORDED",
+  "trace": "/tmp/s18_test/jp.takke.cpustats_26/execution_failure_trace.jsonl",
+  "summary": {
+   "kinds": {
+    "SYNTH_DEFERRED": 6
+   },
+   "events": 6,
+   "dropped": 0
+  },
+  "counts": {
+   "loading_stage_failures": 0,
+   "interpreter_events": 6
+  },
+  "interpreter_events": [
+   {
+    "seq": 1,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "message": "androidx.appcompat.app.AppLocalesMetadataHolderService",
+    "origin_tag": "F275-SVCINFO",
+    "class": "Le/o;",
+    "method": "c",
+    "method_descriptor": "(Landroid/content/Context;)Z",
+    "pc": 32,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x35 type=Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Le/o;",
+      "method": "c",
+      "descriptor": "(Landroid/content/Context;)Z",
+      "source_file": "SourceFile",
+      "caller_pc": 22
+     },
+     {
+      "class": "Le/i;",
+      "method": "attachBaseContext",
+      "descriptor": "(Landroid/content/Context;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 2,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/NoSuchMethodException;",
+    "message": "Landroidx/appcompat/widget/FitWindowsLinearLayout;.makeOptionalFitsSystemWindows(...)",
+    "origin_tag": "F-NEW-219",
+    "class": "Le/A;",
+    "method": "w",
+    "method_descriptor": "()V",
+    "pc": 276,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x12e type=Ljava/lang/NoSuchMethodException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Le/A;",
+      "method": "w",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     },
+     {
+      "class": "Le/A;",
+      "method": "h",
+      "descriptor": "(I)V",
+      "source_file": "SourceFile",
+      "caller_pc": 7
+     },
+     {
+      "class": "Le/i;",
+      "method": "setContentView",
+      "descriptor": "(I)V",
+      "source_file": "SourceFile",
+      "caller_pc": 6
+     },
+     {
+      "class": "Ljp/takke/cpustats/PreviewActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 3,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/io/FileNotFoundException;",
+    "message": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq (open failed: EACCES — path is outside the Android app namespace)",
+    "origin_tag": "STREAM-OPEN",
+    "class": "LB/g;",
+    "method": "e0",
+    "method_descriptor": "(Ljava/lang/String;)I",
+    "pc": 6,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x24 type=Ljava/lang/Exception;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "LB/g;",
+      "method": "e0",
+      "descriptor": "(Ljava/lang/String;)I",
+      "source_file": "SourceFile",
+      "caller_pc": 26
+     },
+     {
+      "class": "LB/g;",
+      "method": "t0",
+      "descriptor": "(LI/m;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 166
+     },
+     {
+      "class": "Ljp/takke/cpustats/PreviewActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 4,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/io/FileNotFoundException;",
+    "message": "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq (open failed: EACCES — path is outside the Android app namespace)",
+    "origin_tag": "STREAM-OPEN",
+    "class": "LB/g;",
+    "method": "e0",
+    "method_descriptor": "(Ljava/lang/String;)I",
+    "pc": 6,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x24 type=Ljava/lang/Exception;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "LB/g;",
+      "method": "e0",
+      "descriptor": "(Ljava/lang/String;)I",
+      "source_file": "SourceFile",
+      "caller_pc": 53
+     },
+     {
+      "class": "LB/g;",
+      "method": "t0",
+      "descriptor": "(LI/m;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 166
+     },
+     {
+      "class": "Ljp/takke/cpustats/PreviewActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 5,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/io/FileNotFoundException;",
+    "message": "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq (open failed: EACCES — path is outside the Android app namespace)",
+    "origin_tag": "STREAM-OPEN",
+    "class": "LB/g;",
+    "method": "e0",
+    "method_descriptor": "(Ljava/lang/String;)I",
+    "pc": 6,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x24 type=Ljava/lang/Exception;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "LB/g;",
+      "method": "e0",
+      "descriptor": "(Ljava/lang/String;)I",
+      "source_file": "SourceFile",
+      "caller_pc": 80
+     },
+     {
+      "class": "LB/g;",
+      "method": "t0",
+      "descriptor": "(LI/m;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 166
+     },
+     {
+      "class": "Ljp/takke/cpustats/PreviewActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 6,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/ClassNotFoundException;",
+    "message": "kotlin.reflect.jvm.internal.ReflectionFactoryImpl",
+    "origin_tag": "R350-FORNAME",
+    "class": "Lq0/h;",
+    "method": "<clinit>",
+    "method_descriptor": "()V",
+    "pc": 3,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0xe type=Ljava/lang/ClassNotFoundException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lq0/h;",
+      "method": "<clinit>",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 19
+     },
+     {
+      "class": "Landroidx/activity/l;",
+      "method": "c",
+      "descriptor": "()Ljava/lang/Object;",
+      "source_file": "SourceFile",
+      "caller_pc": 20
+     },
+     {
+      "class": "Lf0/e;",
+      "method": "a",
+      "descriptor": "()Ljava/lang/Object;",
+      "source_file": "SourceFile",
+      "caller_pc": 2
+     },
+     {
+      "class": "Landroidx/lifecycle/J;",
+      "method": "b",
+      "descriptor": "()Landroidx/lifecycle/K;",
+      "source_file": "SourceFile",
+      "caller_pc": 47
+     },
+     {
+      "class": "Landroidx/lifecycle/SavedStateHandleAttacher;",
+      "method": "b",
+      "descriptor": "(Landroidx/lifecycle/s;Landroidx/lifecycle/l;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 22
+     },
+     {
+      "class": "Landroidx/lifecycle/t;",
+      "method": "a",
+      "descriptor": "(Landroidx/lifecycle/s;Landroidx/lifecycle/l;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 346
+     },
+     {
+      "class": "Landroidx/lifecycle/u;",
+      "method": "h",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 68
+     },
+     {
+      "class": "Landroidx/lifecycle/u;",
+      "method": "e",
+      "descriptor": "(Landroidx/lifecycle/m;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 14
+     },
+     {
+      "class": "Landroidx/lifecycle/u;",
+      "method": "d",
+      "descriptor": "(Landroidx/lifecycle/l;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 24
+     },
+     {
+      "class": "Landroidx/lifecycle/I;",
+      "method": "a",
+      "descriptor": "(Landroid/app/Activity;Landroidx/lifecycle/l;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 9
+     },
+     {
+      "class": "Landroidx/lifecycle/F;",
+      "method": "onActivityPostCreated",
+      "descriptor": "(Landroid/app/Activity;Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   }
+  ]
+ },
+ "loading_stage_failures": {
+  "status": "NONE_OBSERVED",
+  "law": "kind=LOAD_STAGE_FAIL rows share the interpreter schema; empty class/method/pc mean no DEX execution existed at the failure (never fabricated)",
+  "events": []
+ },
+ "external_tools": {
+  "jadx": {
+   "state": "INSTALLED",
+   "version": "1.5.6",
+   "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+   "detail": "probe rc=0"
+  },
+  "baksmali": {
+   "state": "INSTALLED",
+   "version": "3.0.10 (jar set, --help rc=1)",
+   "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+   "detail": "validated per-invocation (jar classpath)"
+  },
+  "androguard": {
+   "state": "INSTALLED",
+   "version": "4.1.4",
+   "path": "/home/z/.venv/bin/androguard",
+   "detail": "probe rc=0"
+  },
+  "apktool": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+  },
+  "retrace": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+  },
+  "addr2line": {
+   "state": "INSTALLED",
+   "version": "2",
+   "path": "/usr/bin/addr2line",
+   "detail": "probe rc=0"
+  }
+ },
+ "missing_tools": [
+  {
+   "tool": "apktool",
+   "official_name": "Apktool",
+   "status": "MISSING",
+   "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+   "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+   "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+   "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+   "automatic_installation_supported": false
+  },
+  {
+   "tool": "retrace",
+   "official_name": "R8 Retrace",
+   "status": "MISSING",
+   "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+   "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+   "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+   "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+   "automatic_installation_supported": false
+  }
+ ],
+ "source_level_correlation": {
+  "status": "CORRELATED",
+  "runtime_event": {
+   "seq": 1,
+   "kind": "SYNTH_DEFERRED",
+   "exception_class": "Landroid/content/pm/PackageManager$NameNotFoundException;",
+   "message": "androidx.appcompat.app.AppLocalesMetadataHolderService",
+   "origin_tag": "F275-SVCINFO",
+   "class": "Le/o;",
+   "method": "c",
+   "method_descriptor": "(Landroid/content/Context;)Z",
+   "pc": 32,
+   "handler_found": true,
+   "handler_desc": "deferred handler @0x0x35 type=Landroid/content/pm/PackageManager$NameNotFoundException;",
+   "dex_path": "classes.dex",
+   "call_stack": [
+    {
+     "class": "Le/o;",
+     "method": "c",
+     "descriptor": "(Landroid/content/Context;)Z",
+     "source_file": "SourceFile",
+     "caller_pc": 22
+    },
+    {
+     "class": "Le/i;",
+     "method": "attachBaseContext",
+     "descriptor": "(Landroid/content/Context;)V",
+     "source_file": "SourceFile",
+     "caller_pc": 0
+    }
+   ]
+  },
+  "report": {
+   "apk": {
+    "path": "/home/z/my-project/download/s15_validation_apks/jp.takke.cpustats_26.apk",
+    "sha256": "56e916543f7cb36d0a02e942a9bebe68e22f0014f58ea622340f704463043543"
+   },
+   "failure_event": {
+    "seq": 1,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "message": "androidx.appcompat.app.AppLocalesMetadataHolderService",
+    "origin_tag": "F275-SVCINFO",
+    "class": "Le/o;",
+    "method": "c",
+    "method_descriptor": "(Landroid/content/Context;)Z",
+    "pc": 32,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x35 type=Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Le/o;",
+      "method": "c",
+      "descriptor": "(Landroid/content/Context;)Z",
+      "source_file": "SourceFile",
+      "caller_pc": 22
+     },
+     {
+      "class": "Le/i;",
+      "method": "attachBaseContext",
+      "descriptor": "(Landroid/content/Context;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   "runtime_claims": {
+    "class_descriptor": "Le/o;",
+    "method": "c",
+    "dex_pc": 32,
+    "stage": "SYNTH_DEFERRED"
+   },
+   "external_tools": {
+    "inventory": {
+     "jadx": {
+      "state": "INSTALLED",
+      "version": "1.5.6",
+      "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "detail": "probe rc=0"
+     },
+     "baksmali": {
+      "state": "INSTALLED",
+      "version": "3.0.10 (jar set, --help rc=1)",
+      "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "detail": "validated per-invocation (jar classpath)"
+     },
+     "androguard": {
+      "state": "INSTALLED",
+      "version": "4.1.4",
+      "path": "/home/z/.venv/bin/androguard",
+      "detail": "probe rc=0"
+     },
+     "apktool": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+     },
+     "retrace": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+     },
+     "addr2line": {
+      "state": "INSTALLED",
+      "version": "2",
+      "path": "/usr/bin/addr2line",
+      "detail": "probe rc=0"
+     }
+    },
+    "baksmali": {
+     "command": [
+      "java",
+      "-cp",
+      "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "com.android.tools.smali.baksmali.Main",
+      "disassemble",
+      "evidence/session18/unified_matrix/jp.takke.cpustats_26/source_level/primary/_extracted/classes.dex",
+      "-o",
+      "evidence/session18/unified_matrix/jp.takke.cpustats_26/source_level/primary/smali",
+      "--code-offsets"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "3.0.10 (jar set, --help rc=1)",
+     "wall_s": 1.534
+    },
+    "jadx": {
+     "command": [
+      "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "--add-debug-lines",
+      "--no-res",
+      "--single-class",
+      "e.o",
+      "-d",
+      "evidence/session18/unified_matrix/jp.takke.cpustats_26/source_level/primary/jadx",
+      "/home/z/my-project/download/s15_validation_apks/jp.takke.cpustats_26.apk"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "1.5.6",
+     "wall_s": 2.472
+    }
+   },
+   "unavailable_capabilities": [],
+   "missing_tools": [
+    {
+     "tool": "apktool",
+     "official_name": "Apktool",
+     "status": "MISSING",
+     "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+     "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+     "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+     "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+     "automatic_installation_supported": false
+    },
+    {
+     "tool": "retrace",
+     "official_name": "R8 Retrace",
+     "status": "MISSING",
+     "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+     "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+     "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+     "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+     "automatic_installation_supported": false
+    }
+   ],
+   "dex": {
+    "defining_dex": "classes.dex",
+    "accuracy": "EXACT",
+    "detail": "defining entry located by androguard class scan"
+   },
+   "smali": {
+    "method_header": ".method public static c(Landroid/content/Context;)Z",
+    "registers": 5,
+    "source_file": "SourceFile",
+    "instruction_count": 36,
+    "failure_pc_hex": "0x20",
+    "anchor_is_exact_pc": true,
+    "anchor_instruction": {
+     "pc": 32,
+     "line": 33,
+     "text": "invoke-virtual {v1, v2, v0}, Landroid/content/pm/PackageManager;->getServiceInfo(Landroid/content/ComponentName;I)Landroid/content/pm/ServiceInfo;"
+    },
+    "last_success_instruction": {
+     "pc": 29,
+     "line": 30,
+     "text": "invoke-direct {v2, p0, v3}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V"
+    },
+    "window": [
+     {
+      "pc": 19,
+      "line": 20,
+      "text": "const/16 v0, 0x280"
+     },
+     {
+      "pc": 21,
+      "line": 22,
+      "text": "invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;"
+     },
+     {
+      "pc": 24,
+      "line": 25,
+      "text": "move-result-object v1"
+     },
+     {
+      "pc": 25,
+      "line": 26,
+      "text": "new-instance v2, Landroid/content/ComponentName;"
+     },
+     {
+      "pc": 27,
+      "line": 28,
+      "text": "const-class v3, Landroidx/appcompat/app/AppLocalesMetadataHolderService;"
+     },
+     {
+      "pc": 29,
+      "line": 30,
+      "text": "invoke-direct {v2, p0, v3}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V"
+     },
+     {
+      "pc": 32,
+      "line": 33,
+      "text": "invoke-virtual {v1, v2, v0}, Landroid/content/pm/PackageManager;->getServiceInfo(Landroid/content/ComponentName;I)Landroid/content/pm/ServiceInfo;"
+     },
+     {
+      "pc": 35,
+      "line": 36,
+      "text": "move-result-object p0"
+     },
+     {
+      "pc": 36,
+      "line": 37,
+      "text": "iget-object p0, p0, Landroid/content/pm/ServiceInfo;->metaData:Landroid/os/Bundle;"
+     },
+     {
+      "pc": 38,
+      "line": 39,
+      "text": "if-eqz p0, :cond_40"
+     },
+     {
+      "pc": 40,
+      "line": 41,
+      "text": "const-string v0, \"autoStoreLocales\""
+     },
+     {
+      "pc": 42,
+      "line": 43,
+      "text": "invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;)Z"
+     },
+     {
+      "pc": 45,
+      "line": 46,
+      "text": "move-result p0"
+     }
+    ],
+    "line_claim": {
+     "line": 33,
+     "accuracy": "EXACT",
+     "mechanism": "DEX debug_info_item .line (decoded by baksmali) covering the failing instruction"
+    },
+    "source_claim": {
+     "source_file": null,
+     "raw_source_directive": "SourceFile",
+     "accuracy": "UNAVAILABLE",
+     "mechanism": "baksmali .source directive carries only the R8 placeholder 'SourceFile' (minified build — real file name not retained)"
+    },
+    "tool": "baksmali (Google smali fork) --code-offsets"
+   },
+   "decompiled": {
+    "tool": "JADX",
+    "output_file": null,
+    "accuracy": "RECONSTRUCTED",
+    "correlated_source_line": 33,
+    "method_excerpt": null,
+    "note": "Decompiled code position is NOT the original source line; original lines (when debug info exists) appear in the smali .line claim above and as /* NNN */ comments in the excerpt (jadx --add-debug-lines)."
+   }
+  }
+ },
+ "resource_request_rca": {
+  "status": "RECORDED",
+  "counts": {
+   "requests": 4,
+   "succeeded": 4,
+   "failed": 0
+  },
+  "failed_requests": [],
+  "succeeded_request_ids": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "resource_identity": {
+  "status": "NO_RESIDS",
+  "resid_to_name": {},
+  "evidence": "no failing request carried a resid",
+  "note": "resolved through androguard's ARSC parser (the APK's own resource table); apktool would add only XML/manifest decode — its absence is reported in the tool section, never a blocker"
+ },
+ "crash_forensics": {
+  "present": true,
+  "path": "/tmp/s18_test/jp.takke.cpustats_26/crash.log",
+  "line_count": 8,
+  "entry_kinds_dex_family": [],
+  "entry_kinds_native_family": [],
+  "tail": [
+   "MiniAndroid Crash/Error Log",
+   "============================",
+   "",
+   "Session: EXP-001-20261210-065425-2988",
+   "Generated: 2026-12-10 06:54:26 UTC",
+   "Total Errors: 0",
+   "",
+   "[No errors recorded]"
+  ],
+  "law": "crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law"
+ }
+}

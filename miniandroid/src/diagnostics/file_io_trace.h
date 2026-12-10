@@ -44,6 +44,16 @@ public:
         }
     }
 
+    // S18 F-1 (the S17-recorded hygiene family): --trace-live sets this
+    // path-valued env to the placeholder "1" — finalize then writes to a
+    // literal file named "1" in the CWD. Rebind to the run's output
+    // directory EARLY; only the placeholder/empty binding is replaced, an
+    // operator-supplied real path always wins.
+    void rebind_placeholder(const std::string& real_path) {
+        std::lock_guard<std::mutex> lk(mu_);
+        if (out_path_ == "1" || out_path_.empty()) out_path_ = real_path;
+    }
+
     bool enabled() const {
         return enabled_;
     }

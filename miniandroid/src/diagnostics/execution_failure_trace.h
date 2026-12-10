@@ -75,6 +75,32 @@ public:
         uint32_t caller_pc = 0;  // PC of the invoke in the CALLER frame
     };
 
+    // S18 R2-1: a LOADING-stage failure row in the SAME JSONL schema.
+    // kind=LOAD_STAGE_FAIL, origin_tag=the boot stage name (load_apk /
+    // parse_dex / ... — the S125 BOOT-ORDER backbone), message=the stage's
+    // error detail (carried verbatim from the runtime's set_error),
+    // dex_path=the failing DEX entry when the stage is DEX-shaped (empty
+    // otherwise — never a fabricated artifact). class/method/pc stay
+    // empty/0: no DEX execution exists at a loading failure, and the row
+    // says so instead of inventing a Java exception identity.
+    void stage_event(const std::string& stage, const std::string& detail,
+                     const std::string& dex_artifact = std::string()) {
+        if (!enabled_) return;
+        std::lock_guard<std::mutex> lk(mu_);
+        counters_["LOAD_STAGE_FAIL"]++;
+        if (events_.size() >= kMaxEvents) {
+            dropped_++;
+            return;
+        }
+        Event e;
+        e.seq = ++seq_;
+        e.kind = "LOAD_STAGE_FAIL";
+        e.origin_tag = stage;
+        e.message = detail;
+        e.dex_path = dex_artifact;
+        events_.push_back(std::move(e));
+    }
+
     // kind: SYNTH_DEFERRED | SYNTH_DIRECT | ATHROW | PROPAGATE
     void event(const std::string& kind,
                const std::string& exception_class,

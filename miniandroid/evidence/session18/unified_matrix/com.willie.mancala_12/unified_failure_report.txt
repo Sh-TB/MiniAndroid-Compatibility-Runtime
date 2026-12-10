@@ -1,0 +1,110 @@
+MINIANDROID UNIFIED FAILURE REPORT (S18 Release 2)
+==============================================================================
+run dir : /tmp/s18_test/com.willie.mancala_12
+apk     : /home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk
+sha-256 : 827e9850e1eaf784e4b4dd4a3df7f11dfb323c61ada944cde96395bca56b4b41
+
+──────────────────────────────────────────────────────────────────────────────
+§1 LOADING-STAGE FAILURES  [NONE_OBSERVED]
+  (no loading-stage failures recorded)
+──────────────────────────────────────────────────────────────────────────────
+§2 DEX EXECUTION FAILURES  [RECORDED]
+  interpreter events: 5   loading failures: 0
+  #1 SYNTH_DEFERRED Landroid/content/pm/PackageManager$NameNotFoundException;
+     at Le/o;.c pc=32 dex=classes.dex
+     e.g0
+     chain: o;.c@22 <- j;.attachBaseContext@0
+  #2 SYNTH_DEFERRED Ljava/lang/NoSuchMethodException;
+     at Le/b0;.w pc=281 dex=classes.dex
+     Landroidx/appcompat/widget/ActionBarOverlayLayout;.makeOptionalFitsSystemWindows(...)
+     chain: b0;.w@0 <- b0;.h@7 <- j;.setContentView@6 <- MainActivity;.onCreate@0
+  #3 SYNTH_DEFERRED Ljava/lang/ClassNotFoundException;
+     at Lm2/f;.<clinit> pc=3 dex=classes.dex
+     kotlin.reflect.jvm.internal.ReflectionFactoryImpl
+     chain: f;.<clinit>@14 <- q;.a@20 <- b;.a@32 <- SavedStateHandleAttacher;.a@22
+  #4 SYNTH_DEFERRED Ljava/lang/NullPointerException;
+     at Le/b0;.H pc=335 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/view/KeyCharacterMap;.getKeyboardType' on a null object reference
+     chain: b0;.H@59 <- b0;.v@96 <- p;.run@0
+  #5 PROPAGATE Ljava/lang/NullPointerException;
+     at Lcom/willie/mancala/MainActivity;.onCreate pc=52 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/view/KeyCharacterMap;.getKeyboardType' on a null object reference
+──────────────────────────────────────────────────────────────────────────────
+§3 SOURCE-LEVEL CORRELATION  [CORRELATED]
+  anchor : Lcom/willie/mancala/MainActivity;.onCreate pc=52 (PROPAGATE)
+  defining dex: classes.dex [EXACT]
+  source line : 52 [APPROXIMATE]
+  source file : r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed [EXACT]
+  smali window (failure PC 0x34):
+      @0x0024  line 37   const-string p1, "Enter the number of pits each player has: "
+      @0x0026  line 39   invoke-virtual {p0, p1}, Lcom/willie/mancala/MainActivity;->s(Ljava/lang/String;)V
+      @0x0029  line 42   iget-object p1, p0, Lcom/willie/mancala/MainActivity;->w:Landroid/widget/EditText;
+      @0x002b  line 44   new-instance v0, Lg2/a;
+      @0x002d  line 46   invoke-direct {v0, p0}, Lg2/a;-><init>(Lcom/willie/mancala/MainActivity;)V
+      @0x0030  line 49   invoke-virtual {p1, v0}, Landroid/widget/TextView;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V  <== last success
+      @0x0033  line 52   return-void  <== FAILURE PC
+  decompiled (JADX, RECONSTRUCTED — NOT the original source):
+      
+                      @Override // e.j, androidx.activity.n, y.f, android.app.Activity
+                      public final void onCreate(Bundle bundle) {
+      /* 1 */             super.onCreate(bundle);
+      /* 7 */             setContentView(R.layout.activity_main);
+      /* 19 */            this.f1107v = (TextView) findViewById(R.id.outputText);
+      /* 30 */            this.f1108w = (EditText) findViewById(R.id.inputText);
+      /* 34 */            s("Type 'rule' to view the rules, 'info' to view the information, or 'exit' to quit and optionally start another game anytime.\n\n");
+      /* 39 */            s("Enter the number of pits each player has: ");
+      /* 49 */            this.f1108w.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: g2.a
+                              @Override // android.widget.TextView.OnEditorActionListener
+                              public final boolean onEditorAction(TextView textView, int i3, KeyEvent keyEvent) {
+      /* 3 */                     if (i3 != 6) {
+      /* 5 */                         int i4 = MainActivity.G;
+      /* 7 */                         if (keyEvent == null || keyEvent.getKeyCode() != 66) {
+      /* 2 */                             return false;
+                                      }
+                                  }
+      /* 19 */                    MainActivity mainActivity = this.f1641a;
+      /* 35 */                    String strReplaceAll = mainActivity.f1108w.getText().toString().replaceAll("\\s+$", "");
+      /* 50 */                    if (strReplaceAll == "") {
+      /* 52 */                        mainActivity.s("\n");
+                                  } else {
+      /* 57 */                        byte b = mainActivity.B;
+──────────────────────────────────────────────────────────────────────────────
+§4 RESOURCE-REQUEST RCA  [RECORDED]
+  requests: 1 total, 1 succeeded, 0 FAILED
+──────────────────────────────────────────────────────────────────────────────
+§5 RESOURCE IDENTITY (resid → name)  [NO_RESIDS]
+  no failing request carried a resid
+──────────────────────────────────────────────────────────────────────────────
+§6 CRASH FORENSICS (process-level)  [PRESENT]
+  crash.log present (8 lines)
+  DEX-family entries   : none
+  NATIVE-family entries: none
+    MiniAndroid Crash/Error Log
+    ============================
+    
+    Session: EXP-001-20261210-065425-0502
+    Generated: 2026-12-10 06:54:25 UTC
+    Total Errors: 0
+    
+    [No errors recorded]
+  law: crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law
+──────────────────────────────────────────────────────────────────────────────
+§7 EXTERNAL-TOOL INVENTORY (probe-validated)
+  jadx         INSTALLED  1.5.6
+  baksmali     INSTALLED  3.0.10 (jar set, --help rc=1)
+  androguard   INSTALLED  4.1.4
+  apktool      MISSING    
+  retrace      MISSING    
+  addr2line    INSTALLED  2
+  MISSING — actionable guidance:
+   * Apktool [MISSING]: Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).
+     install: Download the official jar + wrapper script from apktool.org; requires Java 8+.
+     official: https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)
+   * R8 Retrace [MISSING]: Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.
+     install: Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.
+     official: https://r8.googlesource.com/r8/ (retrace jar in the release zip)
+
+Accuracy laws preserved verbatim from the input instruments:
+EXACT / RECONSTRUCTED / APPROXIMATE / UNAVAILABLE for source
+locations; CONFIRMED_ROOT_CAUSE vs RANKED_HYPOTHESIS for RCA;
+correlation is never upgraded to a stronger claim.

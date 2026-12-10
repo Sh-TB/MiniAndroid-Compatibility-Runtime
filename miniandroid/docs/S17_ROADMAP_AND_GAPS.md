@@ -2,7 +2,40 @@
 (Release 1 delivered — see the honest status per item; Release 2 scope
 is committed, not open-ended. Labels per campaign law.)
 
-## Release 1 — DELIVERED (this session)
+## Release 2 — DELIVERED (S18; see evidence/session18/)
+
+| item | status | evidence |
+|---|---|---|
+| R2-1 APK-open / DEX-parse failure rows in the same JSONL schema | IMPLEMENTED + TESTED | `stage_event` (kind=LOAD_STAGE_FAIL) at the boot-stage boundary; mis-pathed-APK run in evidence/session18/loading_stage_fixture/ |
+| R2-2 Unified report generator | IMPLEMENTED + TESTED | `tools/extdiag/unified_failure_report.py` — §1 loading, §2 DEX events, §3 source correlation, §4 resource RCA (resource_rca.py reused verbatim), §5 resid→name, §6 crash forensics (DEX vs native kept apart), §7 tool inventory; 4-APK matrix in evidence/session18/unified_matrix/ |
+| R2-3 StackFrame.source_file populated | IMPLEMENTED + TESTED | frame construction reads ClassInfo.source_file (raw, placeholder downgraded downstream); 98/98 frames non-empty across the 4-APK matrix |
+| R2-4 Per-method DEX identity (multidex) | IMPLEMENTED + TESTED | `per_dex_names_` + `defining_dex_name_for`; live 2-DEX fixture (app DEX relocated to classes2.dex) answers classes2.dex on every event; 4-APK matrix answers classes.dex (no shift); D1 laws in the s18 focus test |
+| R2-5 Source-location matrix across all four pinned APKs | IMPLEMENTED + TESTED | unified_matrix/: AnotherMonitor line 253 [EXACT]; DroidTop UNAVAILABLE (R8 law); Mancala line 52 [APPROXIMATE] + r8-map-id file [EXACT]; CPU Stats line 33 [EXACT] |
+| R2-6 resid → resource-name correlation | IMPLEMENTED + TESTED | androguard ARSCParser join (installed + validated) — `0x7f060000 → @io.github.xtratter.droidtop:mipmap/ic_launcher [EXACT]` on the S16 gate2 evidence; apktool still MISSING with actionable guidance (never a blocker) |
+| R2-7 Kotlin @Metadata surface | NOT TAKEN (optional; no consumer yet) | — |
+| F-1 gfx_provenance placeholder binding | IMPLEMENTED + TESTED | `rebind_placeholder` on GfxProvenance + FileIoTrace + ResourceTrace (the same defect family); mis-pathed --trace-live run leaves NO stray "1" file, all artifacts in the run dir |
+
+S18 focus tests: `tests/s18_tracker_release2_laws_test.cpp`
+(18/18) + `tests/s16f_resource_trace_reliability_test.cpp` re-run
+(15/15, the edited header unchanged in behavior). Follow-ups recorded
+below under S18.
+
+## S18 follow-ups (minor, non-blocking)
+
+- S18-FU1 dormant-mirror drift: `dalvik_engine.cpp` (the DALVIK_SPLIT=0
+  fallback) has 1010 pre-existing compile errors on BOTH the S17 head
+  and the S18 tree (verified identical counts) — the monolith has
+  drifted since the split. The S18 mirror edits follow the repo sync law
+  and introduce zero new errors, but the fallback mode itself no longer
+  builds. Fix = regenerate the monolith from the split TUs or retire it;
+  NOT a release blocker (the default build is the split mode).
+- S18-FU2 multidex live evidence on a REAL multidex APK (e.g. Telegram,
+  LaunchActivity in classes3.dex) — the current corpus has none; the
+  2-DEX fixture is synthetic (real app DEX relocated to a secondary
+  slot). The mechanism is proven; the real-APK face awaits a corpus
+  APK with ≥2 DEX entries.
+
+## Release 1 — DELIVERED (S17)
 
 | item | status | evidence |
 |---|---|---|

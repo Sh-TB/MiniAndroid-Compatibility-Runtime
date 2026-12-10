@@ -1,0 +1,30 @@
+{
+ "binary": {
+  "path": "build/miniandroid",
+  "sha256": "35c3955de3e4cb86540b1feea73112e740247ec75dcc4fdf364ce7166820a9f2"
+ },
+ "apps": {
+  "org.anothermonitor_10": {
+   "path": "/home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk",
+   "sha256": "95fa902b33221488b3a76950bbe402cd4fe503727dcd54a5d3fa38b988c3bfb3"
+  },
+  "droidtop-v1.12": {
+   "path": "/home/z/my-project/MiniAndroid-Compatibility-Runtime/corpus/droidtop-v1.12.apk",
+   "sha256": "b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1"
+  },
+  "com.willie.mancala_12": {
+   "path": "/home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk",
+   "sha256": "827e9850e1eaf784e4b4dd4a3df7f11dfb323c61ada944cde96395bca56b4b41"
+  },
+  "jp.takke.cpustats_26": {
+   "path": "/home/z/my-project/download/s15_validation_apks/jp.takke.cpustats_26.apk",
+   "sha256": "56e916543f7cb36d0a02e942a9bebe68e22f0014f58ea622340f704463043543"
+  }
+ },
+ "traces": {
+  "droidtop-v1.12": {
+   "path": "evidence/session18/exec_trace_droidtop_s18.jsonl",
+   "sha256": "fe11ac3738b15132a598d395def00b39efbfe7ff2e747be3c21b8090da42237f"
+  }
+ }
+}

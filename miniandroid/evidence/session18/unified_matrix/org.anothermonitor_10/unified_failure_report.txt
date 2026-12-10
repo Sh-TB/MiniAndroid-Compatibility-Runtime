@@ -1,0 +1,135 @@
+MINIANDROID UNIFIED FAILURE REPORT (S18 Release 2)
+==============================================================================
+run dir : /tmp/s18_test/org.anothermonitor_10
+apk     : /home/z/my-project/download/s15_validation_apks/org.anothermonitor_10.apk
+sha-256 : 95fa902b33221488b3a76950bbe402cd4fe503727dcd54a5d3fa38b988c3bfb3
+
+──────────────────────────────────────────────────────────────────────────────
+§1 LOADING-STAGE FAILURES  [NONE_OBSERVED]
+  (no loading-stage failures recorded)
+──────────────────────────────────────────────────────────────────────────────
+§2 DEX EXECUTION FAILURES  [RECORDED]
+  interpreter events: 8   loading failures: 0
+  #1 SYNTH_DEFERRED Ljava/io/FileNotFoundException;
+     at Lorg/anothermonitor/ServiceReader;.read pc=8 dex=classes.dex
+     /proc/meminfo (open failed: EACCES — path is outside the Android app namespace)
+     chain: ServiceReader;.read@0 <- ServiceReader;.access$100@14 <- ServiceReader$1;.run@175 <- ServiceReader;.onCreate@14
+  #2 SYNTH_DEFERRED Ljava/lang/NullPointerException;
+     at Landroidx/core/app/NotificationCompat$BigTextStyle;.apply pc=23 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference
+     chain: NotificationCompat$BigTextStyle;.apply@6 <- NotificationCompatBuilder;.build@5 <- NotificationCompat$Builder;.build@411 <- ServiceReader;.onCreate@14
+  #3 PROPAGATE Ljava/lang/NullPointerException;
+     at Lorg/anothermonitor/ActivityMain;.onCreate pc=14 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/app/Notification$BigTextStyle;.bigText' on a null object reference
+     chain: ActivityMain;.onCreate@0
+  #4 SYNTH_DEFERRED Ljava/lang/NullPointerException;
+     at Lorg/anothermonitor/ActivityMain;.onCreate pc=719 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/view/View;.setOnKeyListener' on a null object reference
+     chain: ActivityMain;.onCreate@0
+  #5 SYNTH_DEFERRED Ljava/lang/NullPointerException;
+     at Lorg/anothermonitor/ActivityMain;.setIconRecording pc=34 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/widget/SeekBar;.setEnabled' on a null object reference
+     chain: ActivityMain;.setIconRecording@0 <- ActivityMain;.access$3300@79 <- ActivityMain$3;.onServiceConnected@13 <- ActivityMain;.onStart@0
+  #6 PROPAGATE Ljava/lang/NullPointerException;
+     at Lorg/anothermonitor/ActivityMain;.onCreate pc=723 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/widget/SeekBar;.setEnabled' on a null object reference
+  #7 SYNTH_DEFERRED Ljava/lang/IndexOutOfBoundsException;
+     at Lorg/anothermonitor/ActivityMain;.setTextLabelCPU pc=16 dex=classes.dex
+     Index: 0, Size: 0
+     chain: ActivityMain;.setTextLabelCPU@0 <- ActivityMain;.access$600@113 <- ActivityMain$1;.run@0
+  #8 PROPAGATE Ljava/lang/IndexOutOfBoundsException;
+     at Lorg/anothermonitor/ActivityMain;.onCreate pc=723 dex=classes.dex
+     Index: 0, Size: 0
+──────────────────────────────────────────────────────────────────────────────
+§3 SOURCE-LEVEL CORRELATION  [CORRELATED]
+  anchor : Lorg/anothermonitor/ActivityMain;.onCreate pc=14 (PROPAGATE)
+  defining dex: classes.dex [EXACT]
+  source line : 253 [EXACT]
+  source file : ActivityMain.java [EXACT]
+  smali window (failure PC 0xe):
+      @0x0000            move-object/from16 v0, p0
+      @0x0002            move-object/from16 v1, p1
+      @0x0004  line 252  invoke-super/range {p0 .. p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+      @0x0007  line 253  new-instance v2, Landroid/content/Intent;
+      @0x0009  line 253  const-class v3, Lorg/anothermonitor/ServiceReader;
+      @0x000b  line 253  invoke-direct {v2, v0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V  <== last success
+      @0x000e  line 253  invoke-virtual {v0, v2}, Lorg/anothermonitor/ActivityMain;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;  <== FAILURE PC
+      @0x0011  line 253  const v2, 0x7f0b001e
+      @0x0014  line 254  invoke-virtual {v0, v2}, Lorg/anothermonitor/ActivityMain;->setContentView(I)V
+      @0x0017  line 256  new-instance v2, Ljava/lang/StringBuilder;
+      @0x0019  line 256  invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+      @0x001c  line 256  const v3, 0x7f0c0023
+      @0x001f  line 256  invoke-virtual {v0, v3}, Lorg/anothermonitor/ActivityMain;->getString(I)Ljava/lang/String;
+  decompiled (JADX, RECONSTRUCTED — NOT the original source):
+                      /* JADX WARN: Code duplicated, block: B:95:0x071b  */
+                      @Override // android.app.Activity
+      /* 251 */       public void onCreate(Bundle bundle) {
+                          int i;
+                          int i2;
+──────────────────────────────────────────────────────────────────────────────
+§4 RESOURCE-REQUEST RCA  [RECORDED]
+  requests: 6 total, 6 succeeded, 0 FAILED
+──────────────────────────────────────────────────────────────────────────────
+§5 RESOURCE IDENTITY (resid → name)  [NO_RESIDS]
+  no failing request carried a resid
+──────────────────────────────────────────────────────────────────────────────
+§6 CRASH FORENSICS (process-level)  [PRESENT]
+  crash.log present (35 lines)
+  DEX-family entries   : ['EXC-UNCAUGHT-TOP']
+  NATIVE-family entries: none
+    MiniAndroid Crash/Error Log
+    ============================
+    
+    Session: EXP-001-20261210-065424-4294
+    Generated: 2026-12-10 06:54:25 UTC
+    Total Errors: 4
+    
+    --- Error #1 ---
+    Type: EXC-UNCAUGHT-TOP
+    Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/core/app/NotificationCompatBuilder;.build invoke_pc=0x6 depth=4
+    Context: .
+    Fatal: NO
+    Timestamp: 2026-12-10 06:54:24 UTC
+    
+    --- Error #2 ---
+    Type: EXC-UNCAUGHT-TOP
+    Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/core/app/NotificationCompat$Builder;.build invoke_pc=0x5 depth=3
+    Context: .
+    Fatal: NO
+    Timestamp: 2026-12-10 06:54:24 UTC
+    
+    --- Error #3 ---
+    Type: EXC-UNCAUGHT-TOP
+    Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/anothermonitor/ServiceReader;.onCreate invoke_pc=0x19b depth=2
+    Context: .
+    Fatal: NO
+    Timestamp: 2026-12-10 06:54:24 UTC
+    
+    --- Error #4 ---
+    Type: EXC-UNCAUGHT-TOP
+    Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at Lorg/anothermonitor/ActivityMain;.onCreate invoke_pc=0xe depth=1 [APP-BOUNDARY]
+    Context: .
+    Fatal: NO
+    Timestamp: 2026-12-10 06:54:24 UTC
+    
+  law: crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law
+──────────────────────────────────────────────────────────────────────────────
+§7 EXTERNAL-TOOL INVENTORY (probe-validated)
+  jadx         INSTALLED  1.5.6
+  baksmali     INSTALLED  3.0.10 (jar set, --help rc=1)
+  androguard   INSTALLED  4.1.4
+  apktool      MISSING    
+  retrace      MISSING    
+  addr2line    INSTALLED  2
+  MISSING — actionable guidance:
+   * Apktool [MISSING]: Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).
+     install: Download the official jar + wrapper script from apktool.org; requires Java 8+.
+     official: https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)
+   * R8 Retrace [MISSING]: Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.
+     install: Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.
+     official: https://r8.googlesource.com/r8/ (retrace jar in the release zip)
+
+Accuracy laws preserved verbatim from the input instruments:
+EXACT / RECONSTRUCTED / APPROXIMATE / UNAVAILABLE for source
+locations; CONFIRMED_ROOT_CAUSE vs RANKED_HYPOTHESIS for RCA;
+correlation is never upgraded to a stronger claim.

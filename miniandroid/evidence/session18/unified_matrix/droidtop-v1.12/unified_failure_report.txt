@@ -1,0 +1,123 @@
+MINIANDROID UNIFIED FAILURE REPORT (S18 Release 2)
+==============================================================================
+run dir : /tmp/s18_test/droidtop-v1.12
+apk     : /home/z/my-project/MiniAndroid-Compatibility-Runtime/corpus/droidtop-v1.12.apk
+sha-256 : b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1
+
+──────────────────────────────────────────────────────────────────────────────
+§1 LOADING-STAGE FAILURES  [NONE_OBSERVED]
+  (no loading-stage failures recorded)
+──────────────────────────────────────────────────────────────────────────────
+§2 DEX EXECUTION FAILURES  [RECORDED]
+  interpreter events: 15   loading failures: 0
+  #1 SYNTH_DEFERRED Ljava/lang/ClassNotFoundException;
+     at Lj/m;.<clinit> pc=3 dex=classes.dex
+     kotlin.reflect.jvm.internal.ReflectionFactoryImpl
+     chain: m;.<clinit>@9 <- y0;.<clinit>@0 <- MainActivity;.onCreate@0
+  #2 ATHROW Ljava/lang/NullPointerException;
+     at Lj/d;.b pc=11 dex=classes.dex
+     
+     chain: d;.b@125 <- MainActivity;.onCreate@0
+  #3 PROPAGATE Ljava/lang/NullPointerException;
+     at Lio/github/xtratter/droidtop/MainActivity;.onCreate pc=125 dex=classes.dex
+     
+     chain: MainActivity;.onCreate@0
+  #4 ATHROW Ljava/lang/NullPointerException;
+     at Lj/d;.b pc=11 dex=classes.dex
+     
+     chain: d;.b@157 <- MainActivity;.onCreate@0
+  #5 PROPAGATE Ljava/lang/NullPointerException;
+     at Lio/github/xtratter/droidtop/MainActivity;.onCreate pc=157 dex=classes.dex
+     
+     chain: MainActivity;.onCreate@0
+  #6 SYNTH_DEFERRED Ljava/lang/IllegalArgumentException;
+     at Lb/a;.valueOf pc=2 dex=classes.dex
+     No enum constant Lb/a;.
+     chain: a;.valueOf@11 <- y0;.a@70 <- MainActivity;.o@226 <- a0;.onClick@0
+  #7 PROPAGATE Ljava/lang/IllegalArgumentException;
+     at Lb/y0;.a pc=11 dex=classes.dex
+     No enum constant Lb/a;.
+     chain: y0;.a@70 <- MainActivity;.o@226 <- a0;.onClick@0
+  #8 SYNTH_DEFERRED Ljava/lang/NullPointerException;
+     at Lb/a0;.onClick pc=42 dex=classes.dex
+     Attempt to invoke virtual method 'Landroid/view/MenuInflater;.inflate' on a null object reference
+     chain: a0;.onClick@0
+──────────────────────────────────────────────────────────────────────────────
+§3 SOURCE-LEVEL CORRELATION  [CORRELATED]
+  anchor : Lio/github/xtratter/droidtop/MainActivity;.onCreate pc=196 (PROPAGATE)
+  defining dex: classes.dex [EXACT]
+  source line : None [UNAVAILABLE]
+  source file : None [UNAVAILABLE]
+  smali window (failure PC 0xc4):
+      @0x00b5            sput-object p1, Lc/g;->e:Lc/d;
+      @0x00b7            new-instance p1, Lb/h;
+      @0x00b9            const/16 v0, 0xc
+      @0x00bb            invoke-direct {p1, v0}, Lb/h;-><init>(I)V
+      @0x00be            sput-object p1, Lc/i;->a:Li/a;
+      @0x00c0            invoke-virtual {p0}, Lio/github/xtratter/droidtop/MainActivity;->h()V  <== last success
+      @0x00c3            return-void  <== FAILURE PC
+  decompiled (JADX, RECONSTRUCTED — NOT the original source):
+      
+                      @Override // android.app.Activity
+                      public final void onCreate(Bundle bundle) {
+                          Vibrator defaultVibrator;
+                          Object cVar;
+                          Object cVar2;
+                          C0048y0 c0048y0 = new C0048y0(this);
+                          this.f633a = c0048y0;
+                          int i2 = r1.f453a;
+                          if (!r1.f(this, c0048y0.g())) {
+                              C0048y0 c0048y1 = this.f633a;
+                              if (c0048y1 == null) {
+                                  j.d.g("prefs");
+                                  throw null;
+                              }
+                              r1.a(this, c0048y1.g());
+                          }
+                          setTheme(r1.f457e ? R.style.AppTheme_Light : R.style.AppTheme);
+                          super.onCreate(bundle);
+                          r1.H.clear();
+                          Context context = W0.f183a;
+                          W0.c(this);
+                          f fVar = g.f594a;
+                          SharedPreferences sharedPreferences = getSharedPreferences("prefs", 0);
+──────────────────────────────────────────────────────────────────────────────
+§4 RESOURCE-REQUEST RCA  [RECORDED]
+  requests: 5 total, 5 succeeded, 0 FAILED
+──────────────────────────────────────────────────────────────────────────────
+§5 RESOURCE IDENTITY (resid → name)  [NO_RESIDS]
+  no failing request carried a resid
+──────────────────────────────────────────────────────────────────────────────
+§6 CRASH FORENSICS (process-level)  [PRESENT]
+  crash.log present (8 lines)
+  DEX-family entries   : none
+  NATIVE-family entries: none
+    MiniAndroid Crash/Error Log
+    ============================
+    
+    Session: EXP-001-20261210-065426-4840
+    Generated: 2026-12-10 06:54:27 UTC
+    Total Errors: 0
+    
+    [No errors recorded]
+  law: crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law
+──────────────────────────────────────────────────────────────────────────────
+§7 EXTERNAL-TOOL INVENTORY (probe-validated)
+  jadx         INSTALLED  1.5.6
+  baksmali     INSTALLED  3.0.10 (jar set, --help rc=1)
+  androguard   INSTALLED  4.1.4
+  apktool      MISSING    
+  retrace      MISSING    
+  addr2line    INSTALLED  2
+  MISSING — actionable guidance:
+   * Apktool [MISSING]: Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).
+     install: Download the official jar + wrapper script from apktool.org; requires Java 8+.
+     official: https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)
+   * R8 Retrace [MISSING]: Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.
+     install: Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.
+     official: https://r8.googlesource.com/r8/ (retrace jar in the release zip)
+
+Accuracy laws preserved verbatim from the input instruments:
+EXACT / RECONSTRUCTED / APPROXIMATE / UNAVAILABLE for source
+locations; CONFIRMED_ROOT_CAUSE vs RANKED_HYPOTHESIS for RCA;
+correlation is never upgraded to a stronger claim.

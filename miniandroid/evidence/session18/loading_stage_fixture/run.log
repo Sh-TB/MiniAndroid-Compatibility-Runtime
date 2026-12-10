@@ -1,0 +1,25 @@
+[*] TRACE-LIVE enabled (bounded default preset: boot+gfx+provenance+file-io, failure-first)
+[*] Running APK: /nonexistent/path/app.apk
+[*] Output directory: /tmp/s18_test/mispathed
+[ROUTE] NO_PROFILE for stem=app — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[TRACE] 1 RUN_START state=apk=/nonexistent/path/app.apk result=PENDING
+[TRACE] 2 EXCEPTION state=nonfatal result=FAIL exc=[PARSE_ERROR] File not found: /nonexistent/path/app.apk cls=ApkParser m=parse [FRONTIER]
+[BOOT-ORDER] 1/7 stage=load_apk ok=0 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=10.543
+[TRACE] 3 RUN_END state=Execution failed result=FAIL [FRONTIER]
+
+=== Execution Result ===
+
+Status: FAILURE ❌
+
+Message: Execution failed
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 0
+Execution Time: 0ms
+Errors: 1
+Warnings: 0
+
+Report: /tmp/s18_test/mispathed/report.md

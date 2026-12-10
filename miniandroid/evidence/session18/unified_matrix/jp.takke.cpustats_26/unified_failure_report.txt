@@ -1,0 +1,97 @@
+MINIANDROID UNIFIED FAILURE REPORT (S18 Release 2)
+==============================================================================
+run dir : /tmp/s18_test/jp.takke.cpustats_26
+apk     : /home/z/my-project/download/s15_validation_apks/jp.takke.cpustats_26.apk
+sha-256 : 56e916543f7cb36d0a02e942a9bebe68e22f0014f58ea622340f704463043543
+
+──────────────────────────────────────────────────────────────────────────────
+§1 LOADING-STAGE FAILURES  [NONE_OBSERVED]
+  (no loading-stage failures recorded)
+──────────────────────────────────────────────────────────────────────────────
+§2 DEX EXECUTION FAILURES  [RECORDED]
+  interpreter events: 6   loading failures: 0
+  #1 SYNTH_DEFERRED Landroid/content/pm/PackageManager$NameNotFoundException;
+     at Le/o;.c pc=32 dex=classes.dex
+     androidx.appcompat.app.AppLocalesMetadataHolderService
+     chain: o;.c@22 <- i;.attachBaseContext@0
+  #2 SYNTH_DEFERRED Ljava/lang/NoSuchMethodException;
+     at Le/A;.w pc=276 dex=classes.dex
+     Landroidx/appcompat/widget/FitWindowsLinearLayout;.makeOptionalFitsSystemWindows(...)
+     chain: A;.w@0 <- A;.h@7 <- i;.setContentView@6 <- PreviewActivity;.onCreate@0
+  #3 SYNTH_DEFERRED Ljava/io/FileNotFoundException;
+     at LB/g;.e0 pc=6 dex=classes.dex
+     /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq (open failed: EACCES — path is outside the Android app namespace)
+     chain: g;.e0@26 <- g;.t0@166 <- PreviewActivity;.onCreate@0
+  #4 SYNTH_DEFERRED Ljava/io/FileNotFoundException;
+     at LB/g;.e0 pc=6 dex=classes.dex
+     /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq (open failed: EACCES — path is outside the Android app namespace)
+     chain: g;.e0@53 <- g;.t0@166 <- PreviewActivity;.onCreate@0
+  #5 SYNTH_DEFERRED Ljava/io/FileNotFoundException;
+     at LB/g;.e0 pc=6 dex=classes.dex
+     /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq (open failed: EACCES — path is outside the Android app namespace)
+     chain: g;.e0@80 <- g;.t0@166 <- PreviewActivity;.onCreate@0
+  #6 SYNTH_DEFERRED Ljava/lang/ClassNotFoundException;
+     at Lq0/h;.<clinit> pc=3 dex=classes.dex
+     kotlin.reflect.jvm.internal.ReflectionFactoryImpl
+     chain: h;.<clinit>@19 <- l;.c@20 <- e;.a@2 <- J;.b@47
+──────────────────────────────────────────────────────────────────────────────
+§3 SOURCE-LEVEL CORRELATION  [CORRELATED]
+  anchor : Le/o;.c pc=32 (SYNTH_DEFERRED)
+  defining dex: classes.dex [EXACT]
+  source line : 33 [EXACT]
+  source file : None [UNAVAILABLE]
+  smali window (failure PC 0x20):
+      @0x0013  line 20   const/16 v0, 0x280
+      @0x0015  line 22   invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+      @0x0018  line 25   move-result-object v1
+      @0x0019  line 26   new-instance v2, Landroid/content/ComponentName;
+      @0x001b  line 28   const-class v3, Landroidx/appcompat/app/AppLocalesMetadataHolderService;
+      @0x001d  line 30   invoke-direct {v2, p0, v3}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V  <== last success
+      @0x0020  line 33   invoke-virtual {v1, v2, v0}, Landroid/content/pm/PackageManager;->getServiceInfo(Landroid/content/ComponentName;I)Landroid/content/pm/ServiceInfo;  <== FAILURE PC
+      @0x0023  line 36   move-result-object p0
+      @0x0024  line 37   iget-object p0, p0, Landroid/content/pm/ServiceInfo;->metaData:Landroid/os/Bundle;
+      @0x0026  line 39   if-eqz p0, :cond_40
+      @0x0028  line 41   const-string v0, "autoStoreLocales"
+      @0x002a  line 43   invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;)Z
+      @0x002d  line 46   move-result p0
+  decompiled (JADX, RECONSTRUCTED — NOT the original source):
+──────────────────────────────────────────────────────────────────────────────
+§4 RESOURCE-REQUEST RCA  [RECORDED]
+  requests: 4 total, 4 succeeded, 0 FAILED
+──────────────────────────────────────────────────────────────────────────────
+§5 RESOURCE IDENTITY (resid → name)  [NO_RESIDS]
+  no failing request carried a resid
+──────────────────────────────────────────────────────────────────────────────
+§6 CRASH FORENSICS (process-level)  [PRESENT]
+  crash.log present (8 lines)
+  DEX-family entries   : none
+  NATIVE-family entries: none
+    MiniAndroid Crash/Error Log
+    ============================
+    
+    Session: EXP-001-20261210-065425-2988
+    Generated: 2026-12-10 06:54:26 UTC
+    Total Errors: 0
+    
+    [No errors recorded]
+  law: crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law
+──────────────────────────────────────────────────────────────────────────────
+§7 EXTERNAL-TOOL INVENTORY (probe-validated)
+  jadx         INSTALLED  1.5.6
+  baksmali     INSTALLED  3.0.10 (jar set, --help rc=1)
+  androguard   INSTALLED  4.1.4
+  apktool      MISSING    
+  retrace      MISSING    
+  addr2line    INSTALLED  2
+  MISSING — actionable guidance:
+   * Apktool [MISSING]: Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).
+     install: Download the official jar + wrapper script from apktool.org; requires Java 8+.
+     official: https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)
+   * R8 Retrace [MISSING]: Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.
+     install: Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.
+     official: https://r8.googlesource.com/r8/ (retrace jar in the release zip)
+
+Accuracy laws preserved verbatim from the input instruments:
+EXACT / RECONSTRUCTED / APPROXIMATE / UNAVAILABLE for source
+locations; CONFIRMED_ROOT_CAUSE vs RANKED_HYPOTHESIS for RCA;
+correlation is never upgraded to a stronger claim.

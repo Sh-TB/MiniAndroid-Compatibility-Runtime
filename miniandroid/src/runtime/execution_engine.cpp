@@ -201,8 +201,12 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     // work runs — app code writes files from onCreate onward (the render-stage
     // begin() missed every pre-capture write; empty-trace bug fixed).
     diagnostics::FileIoTrace::instance().begin();
+    diagnostics::FileIoTrace::instance().rebind_placeholder(
+        config.output_directory + "/file_io_trace.jsonl");  // S18 F-1
     // S16 §4.4: the correlated resource-request lifecycle trace.
     diagnostics::ResourceTrace::instance().begin();
+    diagnostics::ResourceTrace::instance().rebind_placeholder(
+        config.output_directory + "/resource_trace.jsonl");  // S18 F-1
     // S17 source-level diagnostics: the DEX exception-event trace
     // (failure-family only). The output path binds IMMEDIATELY (not only at
     // finalize) so an early loading-stage failure still flushes to the
@@ -234,6 +238,26 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
         std::cerr << "[BOOT-ORDER] " << boot_stage_no << "/7 stage=" << name
                   << " ok=" << (ok ? 1 : 0)
                   << " ms=" << ms << std::endl;
+        // S18 R2-1: the loading-stage failure row in the failure JSONL.
+        // A mis-pathed APK / corrupt DEX previously left
+        // execution_failure_trace.jsonl silent (the interpreter family
+        // never runs) — the mis-pathed-run evidence documented that face.
+        // The row reuses the SAME schema (kind=LOAD_STAGE_FAIL,
+        // origin_tag=stage): message carries the runtime's set_error
+        // detail verbatim; load_apk failures append the artifact path to
+        // the message (never into dex_path — an APK is not a DEX); DEX
+        // failures name the failing entry. No fabricated Java identity.
+        if (!ok) {
+            std::string detail = get_last_error();
+            std::string dex_artifact;
+            if (std::string(name) == "load_apk") {
+                detail += " (apk: " + path + ")";
+            } else if (std::string(name) == "parse_dex") {
+                dex_artifact = "classes.dex";
+            }
+            diagnostics::ExecutionFailureTrace::instance().stage_event(
+                name, detail, dex_artifact);
+        }
         // CONT-38 (R-NEW-547 evidence): per-stage RSS — attributes the
         // telegram boot bulk (~2GB pre-100K-insns) to its stage. Read-only
         // /proc/self/statm read (resident pages × page size), one line per
@@ -723,13 +747,16 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
         std::vector<std::string> sorted_dex_files = result.apk_info.dex_files;
         std::sort(sorted_dex_files.begin(), sorted_dex_files.end());
         std::vector<std::vector<uint8_t>> per_dex_raw;
+        std::vector<std::string> per_dex_names;  // S18 R2-4: slot-aligned names
         for (const auto& dex_name : sorted_dex_files) {
             auto raw = apk_parser_.extract_entry_cached(dex_name);
             if (!raw.empty()) {
                 per_dex_raw.push_back(std::move(raw));
+                per_dex_names.push_back(dex_name);  // stays index-aligned
             }
         }
         dalvik_engine_.set_per_dex_raw_data(std::move(per_dex_raw));
+        dalvik_engine_.set_per_dex_names(std::move(per_dex_names));
         // CONT-130 F-NEW-277 slice-2: wire the VSYNC-CONTINUITY keep-alive
         // hook — ONLY on the real-dalvik app path (GATE goldens and legacy
         // runs keep the pre-law cadence byte-exact; the tick is guarded by
@@ -3745,6 +3772,13 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
     renderer::VectorRefResolver img_resolver = image_ref_resolver();
     // S82-GFX §6: provenance instrument — env MINIANDROID_GFX_PROVENANCE=<json>
     diagnostics::GfxProvenance::instance().begin();
+    // S18 F-1: immediately un-placeholder the path (a --trace-live run
+    // reads "1" from the env; finalize would otherwise write a literal
+    // file named "1" in the CWD — the S17-recorded defect, reproduced and
+    // fixed here). Real operator paths always win (rebind is
+    // placeholder/empty-only).
+    diagnostics::GfxProvenance::instance().rebind_placeholder(
+        config.output_directory + "/gfx_provenance.json");
 
     // UNIFIED_011.2 IMAGE-RES-RENDER (§13/§14): populate the R-name → drawable
     // path map once per run from the APK's res/ entry list. Without this the

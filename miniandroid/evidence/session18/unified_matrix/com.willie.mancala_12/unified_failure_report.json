@@ -1,0 +1,674 @@
+{
+ "generator": "tools/extdiag/unified_failure_report.py (S18 R2-2)",
+ "run_dir": "/tmp/s18_test/com.willie.mancala_12",
+ "apk": {
+  "path": "/home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk",
+  "sha256": "827e9850e1eaf784e4b4dd4a3df7f11dfb323c61ada944cde96395bca56b4b41"
+ },
+ "dex_execution_failures": {
+  "status": "RECORDED",
+  "trace": "/tmp/s18_test/com.willie.mancala_12/execution_failure_trace.jsonl",
+  "summary": {
+   "kinds": {
+    "PROPAGATE": 1,
+    "SYNTH_DEFERRED": 4
+   },
+   "events": 5,
+   "dropped": 0
+  },
+  "counts": {
+   "loading_stage_failures": 0,
+   "interpreter_events": 5
+  },
+  "interpreter_events": [
+   {
+    "seq": 1,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "message": "e.g0",
+    "origin_tag": "F275-SVCINFO",
+    "class": "Le/o;",
+    "method": "c",
+    "method_descriptor": "(Landroid/content/Context;)Z",
+    "pc": 32,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x35 type=Landroid/content/pm/PackageManager$NameNotFoundException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Le/o;",
+      "method": "c",
+      "descriptor": "(Landroid/content/Context;)Z",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 22
+     },
+     {
+      "class": "Le/j;",
+      "method": "attachBaseContext",
+      "descriptor": "(Landroid/content/Context;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 2,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/NoSuchMethodException;",
+    "message": "Landroidx/appcompat/widget/ActionBarOverlayLayout;.makeOptionalFitsSystemWindows(...)",
+    "origin_tag": "F-NEW-219",
+    "class": "Le/b0;",
+    "method": "w",
+    "method_descriptor": "()V",
+    "pc": 281,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0x137 type=Ljava/lang/NoSuchMethodException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Le/b0;",
+      "method": "w",
+      "descriptor": "()V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 0
+     },
+     {
+      "class": "Le/b0;",
+      "method": "h",
+      "descriptor": "(I)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 7
+     },
+     {
+      "class": "Le/j;",
+      "method": "setContentView",
+      "descriptor": "(I)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 6
+     },
+     {
+      "class": "Lcom/willie/mancala/MainActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 3,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/ClassNotFoundException;",
+    "message": "kotlin.reflect.jvm.internal.ReflectionFactoryImpl",
+    "origin_tag": "R350-FORNAME",
+    "class": "Lm2/f;",
+    "method": "<clinit>",
+    "method_descriptor": "()V",
+    "pc": 3,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0xf type=Ljava/lang/ClassNotFoundException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lm2/f;",
+      "method": "<clinit>",
+      "descriptor": "()V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 14
+     },
+     {
+      "class": "Landroidx/activity/q;",
+      "method": "a",
+      "descriptor": "()Ljava/lang/Object;",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 20
+     },
+     {
+      "class": "Lh2/b;",
+      "method": "a",
+      "descriptor": "()Ljava/lang/Object;",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 32
+     },
+     {
+      "class": "Landroidx/lifecycle/SavedStateHandleAttacher;",
+      "method": "a",
+      "descriptor": "(Landroidx/lifecycle/r;Landroidx/lifecycle/l;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 22
+     },
+     {
+      "class": "Landroidx/lifecycle/s;",
+      "method": "a",
+      "descriptor": "(Landroidx/lifecycle/r;Landroidx/lifecycle/l;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 362
+     },
+     {
+      "class": "Landroidx/lifecycle/t;",
+      "method": "h",
+      "descriptor": "()V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 68
+     },
+     {
+      "class": "Landroidx/lifecycle/t;",
+      "method": "e",
+      "descriptor": "(Landroidx/lifecycle/m;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 14
+     },
+     {
+      "class": "Landroidx/lifecycle/t;",
+      "method": "d",
+      "descriptor": "(Landroidx/lifecycle/l;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 21
+     },
+     {
+      "class": "Landroidx/lifecycle/c0;",
+      "method": "a",
+      "descriptor": "(Landroid/app/Activity;Landroidx/lifecycle/l;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 9
+     },
+     {
+      "class": "Landroidx/lifecycle/f0$a;",
+      "method": "onActivityPostCreated",
+      "descriptor": "(Landroid/app/Activity;Landroid/os/Bundle;)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 4,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/view/KeyCharacterMap;.getKeyboardType' on a null object reference",
+    "origin_tag": "f141-null-recv",
+    "class": "Le/b0;",
+    "method": "H",
+    "method_descriptor": "(Le/a0;Landroid/view/KeyEvent;)Z",
+    "pc": 335,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Le/b0;",
+      "method": "H",
+      "descriptor": "(Le/a0;Landroid/view/KeyEvent;)Z",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 59
+     },
+     {
+      "class": "Le/b0;",
+      "method": "v",
+      "descriptor": "(I)V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 96
+     },
+     {
+      "class": "Le/p;",
+      "method": "run",
+      "descriptor": "()V",
+      "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 5,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/view/KeyCharacterMap;.getKeyboardType' on a null object reference",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lcom/willie/mancala/MainActivity;",
+    "method": "onCreate",
+    "method_descriptor": "",
+    "pc": 52,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": []
+   }
+  ]
+ },
+ "loading_stage_failures": {
+  "status": "NONE_OBSERVED",
+  "law": "kind=LOAD_STAGE_FAIL rows share the interpreter schema; empty class/method/pc mean no DEX execution existed at the failure (never fabricated)",
+  "events": []
+ },
+ "external_tools": {
+  "jadx": {
+   "state": "INSTALLED",
+   "version": "1.5.6",
+   "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+   "detail": "probe rc=0"
+  },
+  "baksmali": {
+   "state": "INSTALLED",
+   "version": "3.0.10 (jar set, --help rc=1)",
+   "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+   "detail": "validated per-invocation (jar classpath)"
+  },
+  "androguard": {
+   "state": "INSTALLED",
+   "version": "4.1.4",
+   "path": "/home/z/.venv/bin/androguard",
+   "detail": "probe rc=0"
+  },
+  "apktool": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+  },
+  "retrace": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+  },
+  "addr2line": {
+   "state": "INSTALLED",
+   "version": "2",
+   "path": "/usr/bin/addr2line",
+   "detail": "probe rc=0"
+  }
+ },
+ "missing_tools": [
+  {
+   "tool": "apktool",
+   "official_name": "Apktool",
+   "status": "MISSING",
+   "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+   "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+   "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+   "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+   "automatic_installation_supported": false
+  },
+  {
+   "tool": "retrace",
+   "official_name": "R8 Retrace",
+   "status": "MISSING",
+   "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+   "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+   "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+   "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+   "automatic_installation_supported": false
+  }
+ ],
+ "source_level_correlation": {
+  "status": "CORRELATED",
+  "runtime_event": {
+   "seq": 5,
+   "kind": "PROPAGATE",
+   "exception_class": "Ljava/lang/NullPointerException;",
+   "message": "Attempt to invoke virtual method 'Landroid/view/KeyCharacterMap;.getKeyboardType' on a null object reference",
+   "origin_tag": "app-boundary-uncaught",
+   "class": "Lcom/willie/mancala/MainActivity;",
+   "method": "onCreate",
+   "method_descriptor": "",
+   "pc": 52,
+   "handler_found": false,
+   "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+   "dex_path": "classes.dex",
+   "call_stack": []
+  },
+  "report": {
+   "apk": {
+    "path": "/home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk",
+    "sha256": "827e9850e1eaf784e4b4dd4a3df7f11dfb323c61ada944cde96395bca56b4b41"
+   },
+   "failure_event": {
+    "seq": 5,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/view/KeyCharacterMap;.getKeyboardType' on a null object reference",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lcom/willie/mancala/MainActivity;",
+    "method": "onCreate",
+    "method_descriptor": "",
+    "pc": 52,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": []
+   },
+   "runtime_claims": {
+    "class_descriptor": "Lcom/willie/mancala/MainActivity;",
+    "method": "onCreate",
+    "dex_pc": 52,
+    "stage": "PROPAGATE"
+   },
+   "external_tools": {
+    "inventory": {
+     "jadx": {
+      "state": "INSTALLED",
+      "version": "1.5.6",
+      "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "detail": "probe rc=0"
+     },
+     "baksmali": {
+      "state": "INSTALLED",
+      "version": "3.0.10 (jar set, --help rc=1)",
+      "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "detail": "validated per-invocation (jar classpath)"
+     },
+     "androguard": {
+      "state": "INSTALLED",
+      "version": "4.1.4",
+      "path": "/home/z/.venv/bin/androguard",
+      "detail": "probe rc=0"
+     },
+     "apktool": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+     },
+     "retrace": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+     },
+     "addr2line": {
+      "state": "INSTALLED",
+      "version": "2",
+      "path": "/usr/bin/addr2line",
+      "detail": "probe rc=0"
+     }
+    },
+    "baksmali": {
+     "command": [
+      "java",
+      "-cp",
+      "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "com.android.tools.smali.baksmali.Main",
+      "disassemble",
+      "evidence/session18/unified_matrix/com.willie.mancala_12/source_level/primary/_extracted/classes.dex",
+      "-o",
+      "evidence/session18/unified_matrix/com.willie.mancala_12/source_level/primary/smali",
+      "--code-offsets"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "3.0.10 (jar set, --help rc=1)",
+     "wall_s": 1.637
+    },
+    "jadx": {
+     "command": [
+      "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "--add-debug-lines",
+      "--no-res",
+      "--single-class",
+      "com.willie.mancala.MainActivity",
+      "-d",
+      "evidence/session18/unified_matrix/com.willie.mancala_12/source_level/primary/jadx",
+      "/home/z/my-project/download/s15_validation_apks/com.willie.mancala_12.apk"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "1.5.6",
+     "wall_s": 3.05
+    }
+   },
+   "unavailable_capabilities": [],
+   "missing_tools": [
+    {
+     "tool": "apktool",
+     "official_name": "Apktool",
+     "status": "MISSING",
+     "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+     "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+     "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+     "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+     "automatic_installation_supported": false
+    },
+    {
+     "tool": "retrace",
+     "official_name": "R8 Retrace",
+     "status": "MISSING",
+     "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+     "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+     "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+     "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+     "automatic_installation_supported": false
+    }
+   ],
+   "dex": {
+    "defining_dex": "classes.dex",
+    "accuracy": "EXACT",
+    "detail": "defining entry located by androguard class scan"
+   },
+   "smali": {
+    "method_header": ".method public final onCreate(Landroid/os/Bundle;)V",
+    "registers": 3,
+    "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+    "instruction_count": 22,
+    "failure_pc_hex": "0x34",
+    "anchor_is_exact_pc": false,
+    "anchor_instruction": {
+     "pc": 51,
+     "line": 52,
+     "text": "return-void"
+    },
+    "last_success_instruction": {
+     "pc": 48,
+     "line": 49,
+     "text": "invoke-virtual {p1, v0}, Landroid/widget/TextView;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V"
+    },
+    "window": [
+     {
+      "pc": 36,
+      "line": 37,
+      "text": "const-string p1, \"Enter the number of pits each player has: \""
+     },
+     {
+      "pc": 38,
+      "line": 39,
+      "text": "invoke-virtual {p0, p1}, Lcom/willie/mancala/MainActivity;->s(Ljava/lang/String;)V"
+     },
+     {
+      "pc": 41,
+      "line": 42,
+      "text": "iget-object p1, p0, Lcom/willie/mancala/MainActivity;->w:Landroid/widget/EditText;"
+     },
+     {
+      "pc": 43,
+      "line": 44,
+      "text": "new-instance v0, Lg2/a;"
+     },
+     {
+      "pc": 45,
+      "line": 46,
+      "text": "invoke-direct {v0, p0}, Lg2/a;-><init>(Lcom/willie/mancala/MainActivity;)V"
+     },
+     {
+      "pc": 48,
+      "line": 49,
+      "text": "invoke-virtual {p1, v0}, Landroid/widget/TextView;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V"
+     },
+     {
+      "pc": 51,
+      "line": 52,
+      "text": "return-void"
+     }
+    ],
+    "line_claim": {
+     "line": 52,
+     "accuracy": "APPROXIMATE",
+     "mechanism": "DEX debug_info_item .line (decoded by baksmali) covering the failing instruction"
+    },
+    "source_claim": {
+     "source_file": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+     "raw_source_directive": "r8-map-id-b8c8160b7f2f65214d84fe70144bd99b46f3b306f8b7c888fc47139bef1e68ed",
+     "accuracy": "EXACT",
+     "mechanism": "baksmali .source directive (DEX debug info)"
+    },
+    "tool": "baksmali (Google smali fork) --code-offsets"
+   },
+   "decompiled": {
+    "tool": "JADX",
+    "output_file": "evidence/session18/unified_matrix/com.willie.mancala_12/source_level/primary/jadx/sources/com/willie/mancala/MainActivity.java",
+    "accuracy": "RECONSTRUCTED",
+    "correlated_source_line": 52,
+    "method_excerpt": [
+     "",
+     "                @Override // e.j, androidx.activity.n, y.f, android.app.Activity",
+     "                public final void onCreate(Bundle bundle) {",
+     "/* 1 */             super.onCreate(bundle);",
+     "/* 7 */             setContentView(R.layout.activity_main);",
+     "/* 19 */            this.f1107v = (TextView) findViewById(R.id.outputText);",
+     "/* 30 */            this.f1108w = (EditText) findViewById(R.id.inputText);",
+     "/* 34 */            s(\"Type 'rule' to view the rules, 'info' to view the information, or 'exit' to quit and optionally start another game anytime.\\n\\n\");",
+     "/* 39 */            s(\"Enter the number of pits each player has: \");",
+     "/* 49 */            this.f1108w.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: g2.a",
+     "                        @Override // android.widget.TextView.OnEditorActionListener",
+     "                        public final boolean onEditorAction(TextView textView, int i3, KeyEvent keyEvent) {",
+     "/* 3 */                     if (i3 != 6) {",
+     "/* 5 */                         int i4 = MainActivity.G;",
+     "/* 7 */                         if (keyEvent == null || keyEvent.getKeyCode() != 66) {",
+     "/* 2 */                             return false;",
+     "                                }",
+     "                            }",
+     "/* 19 */                    MainActivity mainActivity = this.f1641a;",
+     "/* 35 */                    String strReplaceAll = mainActivity.f1108w.getText().toString().replaceAll(\"\\\\s+$\", \"\");",
+     "/* 50 */                    if (strReplaceAll == \"\") {",
+     "/* 52 */                        mainActivity.s(\"\\n\");",
+     "                            } else {",
+     "/* 57 */                        byte b = mainActivity.B;",
+     "/* 65 */                        if (b == -1) {",
+     "/* 75 */                            if (strReplaceAll.substring(0, 1).equalsIgnoreCase(\"y\")) {",
+     "/* 79 */                                mainActivity.s(\"Exiting the game...\\n\");",
+     "/* 82 */                                mainActivity.s(\"\\nDo you want to start another game? (y/n): \");",
+     "/* 85 */                                mainActivity.B = (byte) 3;",
+     "                                    } else {",
+     "/* 91 */                                mainActivity.s(\"Cancelled.\\n\");",
+     "/* 96 */                                mainActivity.B = mainActivity.C;",
+     "/* 98 */                                mainActivity.z();",
+     "                                    }",
+     "                                } else if (b == 0) {",
+     "/* 120 */                           mainActivity.s(\"\\n\" + strReplaceAll + \"\\n\");",
+     "/* 127 */                           if (!mainActivity.x(strReplaceAll)) {",
+     "                                        try {",
+     "/* 131 */                                   int i5 = Integer.parseInt(strReplaceAll);",
+     "/* 135 */                                   mainActivity.f1109x = i5;",
+     "/* 137 */                                   if (i5 > 0) {",
+     "/* 139 */                                       mainActivity.B = (byte) 1;",
+     "/* 143 */                                       mainActivity.s(\"Enter the number of seeds per pit: \");",
+     "                                            } else {",
+     "/* 148 */                                       mainActivity.s(\"Invalid input. Please enter a positive integer.\\n\");",
+     "                                            }",
+     "                                        } catch (NumberFormatException unused) {",
+     "/* 153 */                                   mainActivity.s(\"Invalid input. Please enter a positive integer.\\n\");",
+     "                                        }",
+     "                                    }",
+     "                                } else if (b == 1) {",
+     "/* 176 */                           mainActivity.s(\"\\n\" + strReplaceAll + \"\\n\");",
+     "/* 183 */                           if (!mainActivity.x(strReplaceAll)) {",
+     "                                        try {",
+     "/* 189 */                                   int i6 = Integer.parseInt(strReplaceAll);",
+     "/* 193 */                                   mainActivity.f1110y = i6;",
+     "/* 195 */                                   if (i6 <= 0 || i6 * mainActivity.f1109x > 999) {",
+     "/* 229 */                                       mainActivity.s(\"Invalid input. Please enter a positive integer between 1 and \" + (999 / mainActivity.f1109x) + \".\\n\");",
+     "                                            } else {",
+     "/* 203 */                                       mainActivity.B = (byte) 2;",
+     "/* 205 */                                       mainActivity.w();",
+     "                                            }",
+     "                                        } catch (NumberFormatException unused2) {",
+     "/* 252 */                                   mainActivity.s(\"Invalid input. Please enter a positive integer between 1 and \" + (999 / mainActivity.f1109x) + \".\\n\");",
+     "                                        }",
+     "                                    }",
+     "                                } else if (b == 2) {",
+     "/* 274 */                           mainActivity.s(\"\\n\" + strReplaceAll + \"\\n\");",
+     "/* 281 */                           if (!mainActivity.x(strReplaceAll)) {",
+     "                                        try {",
+     "/* 289 */                                   int i7 = Integer.parseInt(strReplaceAll) - 1;",
+     "/* 290 */                                   mainActivity.A = i7;",
+     "/* 292 */                                   if (i7 < 0 || i7 >= mainActivity.f1109x) {",
+     "/* 372 */                                       mainActivity.s(\"Invalid pit number. Try again.\\n\");",
+     "                                            } else {",
+     "/* 299 */                                       byte bV = mainActivity.v();",
+     "/* 307 */                                       mainActivity.D = mainActivity.t();",
+     "/* 309 */                                       mainActivity.y();",
+     "/* 314 */                                       if (mainActivity.D == 1) {",
+     "/* 316 */                                           mainActivity.u();",
+     "/* 321 */                                           mainActivity.s(\"Do you want to start another game? (y/n): \");",
+     "/* 324 */                                           mainActivity.B = (byte) 3;",
+     "                                                } else {",
+     "/* 327 */                                           if (bV == 0) {",
+     "/* 334 */                                               mainActivity.E = (byte) ((mainActivity.E + 1) % 2);",
+     "                                                    }",
+     "/* 366 */                                           mainActivity.s(\"Player \" + (mainActivity.E + 1) + \", choose a pit (1-\" + mainActivity.f1109x + \") : \");",
+     "                                                }",
+     "                                            }",
+     "                                        } catch (NumberFormatException unused3) {",
+     "/* 378 */                                   mainActivity.s(\"Invalid input. Please enter a pit number, 'exit', or 'rule'.\\n\");",
+     "                                        }",
+     "                                    }",
+     "                                } else if (b == 3) {",
+     "/* 399 */                           mainActivity.s(strReplaceAll + \"\\n\");",
+     "/* 406 */                           if (strReplaceAll.equalsIgnoreCase(\"y\")) {",
+     "/* 410 */                               mainActivity.s(\"\\nNew game started:\\n\");",
+     "/* 415 */                               mainActivity.s(\"Enter the number of pits each player has: \");",
+     "/* 418 */                               mainActivity.B = (byte) 0;",
+     "                                    } else if (strReplaceAll.equalsIgnoreCase(\"n\")) {",
+     "/* 429 */                               mainActivity.finish();",
+     "                                    } else {",
+     "/* 433 */                               mainActivity.s(\"\\nDo you want to start another game? (y/n): \");",
+     "                                    }",
+     "                                }",
+     "                            }",
+     "/* 438 */                   mainActivity.f1108w.setText(\"\");",
+     "/* 47 */                    return true;",
+     "                        }",
+     "                    });",
+     "                }",
+     "",
+     "                public final void s(String str) {"
+    ],
+    "note": "Decompiled code position is NOT the original source line; original lines (when debug info exists) appear in the smali .line claim above and as /* NNN */ comments in the excerpt (jadx --add-debug-lines)."
+   }
+  }
+ },
+ "resource_request_rca": {
+  "status": "RECORDED",
+  "counts": {
+   "requests": 1,
+   "succeeded": 1,
+   "failed": 0
+  },
+  "failed_requests": [],
+  "succeeded_request_ids": [
+   1
+  ]
+ },
+ "resource_identity": {
+  "status": "NO_RESIDS",
+  "resid_to_name": {},
+  "evidence": "no failing request carried a resid",
+  "note": "resolved through androguard's ARSC parser (the APK's own resource table); apktool would add only XML/manifest decode — its absence is reported in the tool section, never a blocker"
+ },
+ "crash_forensics": {
+  "present": true,
+  "path": "/tmp/s18_test/com.willie.mancala_12/crash.log",
+  "line_count": 8,
+  "entry_kinds_dex_family": [],
+  "entry_kinds_native_family": [],
+  "tail": [
+   "MiniAndroid Crash/Error Log",
+   "============================",
+   "",
+   "Session: EXP-001-20261210-065425-0502",
+   "Generated: 2026-12-10 06:54:25 UTC",
+   "Total Errors: 0",
+   "",
+   "[No errors recorded]"
+  ],
+  "law": "crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law"
+ }
+}

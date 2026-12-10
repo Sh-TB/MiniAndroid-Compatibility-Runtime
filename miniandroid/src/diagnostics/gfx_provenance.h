@@ -65,6 +65,17 @@ public:
         }
     }
 
+    // S18 F-1 (the S17-recorded hygiene item, one-line law): --trace-live
+    // sets this path-valued env to the placeholder "1"; a run whose
+    // finalize is reached then writes the provenance JSON to a literal
+    // file named "1" in the CWD (and an early-failed run loses the
+    // artifact entirely). Rebind to the run's output directory EARLY —
+    // but ONLY when the current binding is the placeholder or empty, so
+    // an operator-supplied real path always wins.
+    void rebind_placeholder(const std::string& real_path) {
+        if (out_path_ == "1" || out_path_.empty()) out_path_ = real_path;
+    }
+
     bool enabled() const { return enabled_; }
 
     // One record per image draw ATTEMPT anywhere in the pipeline.

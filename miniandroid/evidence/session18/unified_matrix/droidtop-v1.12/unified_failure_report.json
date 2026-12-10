@@ -1,0 +1,892 @@
+{
+ "generator": "tools/extdiag/unified_failure_report.py (S18 R2-2)",
+ "run_dir": "/tmp/s18_test/droidtop-v1.12",
+ "apk": {
+  "path": "/home/z/my-project/MiniAndroid-Compatibility-Runtime/corpus/droidtop-v1.12.apk",
+  "sha256": "b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1"
+ },
+ "dex_execution_failures": {
+  "status": "RECORDED",
+  "trace": "/tmp/s18_test/droidtop-v1.12/execution_failure_trace.jsonl",
+  "summary": {
+   "kinds": {
+    "ATHROW": 3,
+    "PROPAGATE": 7,
+    "SYNTH_DEFERRED": 5
+   },
+   "events": 15,
+   "dropped": 0
+  },
+  "counts": {
+   "loading_stage_failures": 0,
+   "interpreter_events": 15
+  },
+  "interpreter_events": [
+   {
+    "seq": 1,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/ClassNotFoundException;",
+    "message": "kotlin.reflect.jvm.internal.ReflectionFactoryImpl",
+    "origin_tag": "R350-FORNAME",
+    "class": "Lj/m;",
+    "method": "<clinit>",
+    "method_descriptor": "()V",
+    "pc": 3,
+    "handler_found": true,
+    "handler_desc": "deferred handler @0x0xe type=Ljava/lang/ClassNotFoundException;",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lj/m;",
+      "method": "<clinit>",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 9
+     },
+     {
+      "class": "Lb/y0;",
+      "method": "<clinit>",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 2,
+    "kind": "ATHROW",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "",
+    "origin_tag": "athrow",
+    "class": "Lj/d;",
+    "method": "b",
+    "method_descriptor": "(Ljava/lang/Object;)V",
+    "pc": 11,
+    "handler_found": false,
+    "handler_desc": "uncaught (frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lj/d;",
+      "method": "b",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 125
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 3,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "",
+    "origin_tag": "caught-at-caller",
+    "class": "Lio/github/xtratter/droidtop/MainActivity;",
+    "method": "onCreate",
+    "method_descriptor": "(Landroid/os/Bundle;)V",
+    "pc": 125,
+    "handler_found": true,
+    "handler_desc": "handler @0x0x85 type=<catch-all>",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 4,
+    "kind": "ATHROW",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "",
+    "origin_tag": "athrow",
+    "class": "Lj/d;",
+    "method": "b",
+    "method_descriptor": "(Ljava/lang/Object;)V",
+    "pc": 11,
+    "handler_found": false,
+    "handler_desc": "uncaught (frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lj/d;",
+      "method": "b",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 157
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 5,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "",
+    "origin_tag": "caught-at-caller",
+    "class": "Lio/github/xtratter/droidtop/MainActivity;",
+    "method": "onCreate",
+    "method_descriptor": "(Landroid/os/Bundle;)V",
+    "pc": 157,
+    "handler_found": true,
+    "handler_desc": "handler @0x0xa5 type=<catch-all>",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 6,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "message": "No enum constant Lb/a;.",
+    "origin_tag": "ENUM-VALUEOF",
+    "class": "Lb/a;",
+    "method": "valueOf",
+    "method_descriptor": "(Ljava/lang/String;)Lb/a;",
+    "pc": 2,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lb/a;",
+      "method": "valueOf",
+      "descriptor": "(Ljava/lang/String;)Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 11
+     },
+     {
+      "class": "Lb/y0;",
+      "method": "a",
+      "descriptor": "()Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 70
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "o",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 226
+     },
+     {
+      "class": "Lb/a0;",
+      "method": "onClick",
+      "descriptor": "(Landroid/view/View;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 7,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "message": "No enum constant Lb/a;.",
+    "origin_tag": "caught-at-caller",
+    "class": "Lb/y0;",
+    "method": "a",
+    "method_descriptor": "()Lb/a;",
+    "pc": 11,
+    "handler_found": true,
+    "handler_desc": "handler @0x0x10 type=<catch-all>",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lb/y0;",
+      "method": "a",
+      "descriptor": "()Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 70
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "o",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 226
+     },
+     {
+      "class": "Lb/a0;",
+      "method": "onClick",
+      "descriptor": "(Landroid/view/View;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 8,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/view/MenuInflater;.inflate' on a null object reference",
+    "origin_tag": "f141-null-recv",
+    "class": "Lb/a0;",
+    "method": "onClick",
+    "method_descriptor": "(Landroid/view/View;)V",
+    "pc": 42,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lb/a0;",
+      "method": "onClick",
+      "descriptor": "(Landroid/view/View;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 9,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/view/MenuInflater;.inflate' on a null object reference",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lio/github/xtratter/droidtop/MainActivity;",
+    "method": "onCreate",
+    "method_descriptor": "",
+    "pc": 196,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": []
+   },
+   {
+    "seq": 10,
+    "kind": "ATHROW",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "",
+    "origin_tag": "athrow",
+    "class": "Lj/d;",
+    "method": "b",
+    "method_descriptor": "(Ljava/lang/Object;)V",
+    "pc": 11,
+    "handler_found": false,
+    "handler_desc": "uncaught (frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lj/d;",
+      "method": "b",
+      "descriptor": "(Ljava/lang/Object;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 51
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "q",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 119
+     },
+     {
+      "class": "Lb/a0;",
+      "method": "onClick",
+      "descriptor": "(Landroid/view/View;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 11,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lio/github/xtratter/droidtop/MainActivity;",
+    "method": "onCreate",
+    "method_descriptor": "",
+    "pc": 196,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": []
+   },
+   {
+    "seq": 12,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "message": "No enum constant Lb/a;.",
+    "origin_tag": "ENUM-VALUEOF",
+    "class": "Lb/a;",
+    "method": "valueOf",
+    "method_descriptor": "(Ljava/lang/String;)Lb/a;",
+    "pc": 2,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lb/a;",
+      "method": "valueOf",
+      "descriptor": "(Ljava/lang/String;)Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 11
+     },
+     {
+      "class": "Lb/y0;",
+      "method": "a",
+      "descriptor": "()Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 70
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "o",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 12
+     },
+     {
+      "class": "Lb/a0;",
+      "method": "onClick",
+      "descriptor": "(Landroid/view/View;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 13,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "message": "No enum constant Lb/a;.",
+    "origin_tag": "caught-at-caller",
+    "class": "Lb/y0;",
+    "method": "a",
+    "method_descriptor": "()Lb/a;",
+    "pc": 11,
+    "handler_found": true,
+    "handler_desc": "handler @0x0x10 type=<catch-all>",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lb/y0;",
+      "method": "a",
+      "descriptor": "()Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 70
+     },
+     {
+      "class": "Lio/github/xtratter/droidtop/MainActivity;",
+      "method": "o",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 12
+     },
+     {
+      "class": "Lb/a0;",
+      "method": "onClick",
+      "descriptor": "(Landroid/view/View;)V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 14,
+    "kind": "SYNTH_DEFERRED",
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "message": "No enum constant Lb/a;.",
+    "origin_tag": "ENUM-VALUEOF",
+    "class": "Lb/a;",
+    "method": "valueOf",
+    "method_descriptor": "(Ljava/lang/String;)Lb/a;",
+    "pc": 2,
+    "handler_found": false,
+    "handler_desc": "uncaught (deferred frame unwind + propagate)",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lb/a;",
+      "method": "valueOf",
+      "descriptor": "(Ljava/lang/String;)Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 11
+     },
+     {
+      "class": "Lb/y0;",
+      "method": "a",
+      "descriptor": "()Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 40
+     },
+     {
+      "class": "Lb/V0;",
+      "method": "run",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 51
+     },
+     {
+      "class": "Lb/Q0;",
+      "method": "run",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   },
+   {
+    "seq": 15,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/IllegalArgumentException;",
+    "message": "No enum constant Lb/a;.",
+    "origin_tag": "caught-at-caller",
+    "class": "Lb/y0;",
+    "method": "a",
+    "method_descriptor": "()Lb/a;",
+    "pc": 11,
+    "handler_found": true,
+    "handler_desc": "handler @0x0x10 type=<catch-all>",
+    "dex_path": "classes.dex",
+    "call_stack": [
+     {
+      "class": "Lb/y0;",
+      "method": "a",
+      "descriptor": "()Lb/a;",
+      "source_file": "SourceFile",
+      "caller_pc": 40
+     },
+     {
+      "class": "Lb/V0;",
+      "method": "run",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 51
+     },
+     {
+      "class": "Lb/Q0;",
+      "method": "run",
+      "descriptor": "()V",
+      "source_file": "SourceFile",
+      "caller_pc": 0
+     }
+    ]
+   }
+  ]
+ },
+ "loading_stage_failures": {
+  "status": "NONE_OBSERVED",
+  "law": "kind=LOAD_STAGE_FAIL rows share the interpreter schema; empty class/method/pc mean no DEX execution existed at the failure (never fabricated)",
+  "events": []
+ },
+ "external_tools": {
+  "jadx": {
+   "state": "INSTALLED",
+   "version": "1.5.6",
+   "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+   "detail": "probe rc=0"
+  },
+  "baksmali": {
+   "state": "INSTALLED",
+   "version": "3.0.10 (jar set, --help rc=1)",
+   "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+   "detail": "validated per-invocation (jar classpath)"
+  },
+  "androguard": {
+   "state": "INSTALLED",
+   "version": "4.1.4",
+   "path": "/home/z/.venv/bin/androguard",
+   "detail": "probe rc=0"
+  },
+  "apktool": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+  },
+  "retrace": {
+   "state": "MISSING",
+   "version": null,
+   "path": null,
+   "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+  },
+  "addr2line": {
+   "state": "INSTALLED",
+   "version": "2",
+   "path": "/usr/bin/addr2line",
+   "detail": "probe rc=0"
+  }
+ },
+ "missing_tools": [
+  {
+   "tool": "apktool",
+   "official_name": "Apktool",
+   "status": "MISSING",
+   "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+   "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+   "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+   "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+   "automatic_installation_supported": false
+  },
+  {
+   "tool": "retrace",
+   "official_name": "R8 Retrace",
+   "status": "MISSING",
+   "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+   "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+   "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+   "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+   "automatic_installation_supported": false
+  }
+ ],
+ "source_level_correlation": {
+  "status": "CORRELATED",
+  "runtime_event": {
+   "seq": 9,
+   "kind": "PROPAGATE",
+   "exception_class": "Ljava/lang/NullPointerException;",
+   "message": "Attempt to invoke virtual method 'Landroid/view/MenuInflater;.inflate' on a null object reference",
+   "origin_tag": "app-boundary-uncaught",
+   "class": "Lio/github/xtratter/droidtop/MainActivity;",
+   "method": "onCreate",
+   "method_descriptor": "",
+   "pc": 196,
+   "handler_found": false,
+   "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+   "dex_path": "classes.dex",
+   "call_stack": []
+  },
+  "report": {
+   "apk": {
+    "path": "/home/z/my-project/MiniAndroid-Compatibility-Runtime/corpus/droidtop-v1.12.apk",
+    "sha256": "b9877c08009bd90abc80876fdf278209c281c5618773edd4230d02d9c235a3a1"
+   },
+   "failure_event": {
+    "seq": 9,
+    "kind": "PROPAGATE",
+    "exception_class": "Ljava/lang/NullPointerException;",
+    "message": "Attempt to invoke virtual method 'Landroid/view/MenuInflater;.inflate' on a null object reference",
+    "origin_tag": "app-boundary-uncaught",
+    "class": "Lio/github/xtratter/droidtop/MainActivity;",
+    "method": "onCreate",
+    "method_descriptor": "",
+    "pc": 196,
+    "handler_found": false,
+    "handler_desc": "APP BOUNDARY unwind (ART process-death law)",
+    "dex_path": "classes.dex",
+    "call_stack": []
+   },
+   "runtime_claims": {
+    "class_descriptor": "Lio/github/xtratter/droidtop/MainActivity;",
+    "method": "onCreate",
+    "dex_pc": 196,
+    "stage": "PROPAGATE"
+   },
+   "external_tools": {
+    "inventory": {
+     "jadx": {
+      "state": "INSTALLED",
+      "version": "1.5.6",
+      "path": "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "detail": "probe rc=0"
+     },
+     "baksmali": {
+      "state": "INSTALLED",
+      "version": "3.0.10 (jar set, --help rc=1)",
+      "path": "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "detail": "validated per-invocation (jar classpath)"
+     },
+     "androguard": {
+      "state": "INSTALLED",
+      "version": "4.1.4",
+      "path": "/home/z/.venv/bin/androguard",
+      "detail": "probe rc=0"
+     },
+     "apktool": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_APKTOOL"
+     },
+     "retrace": {
+      "state": "MISSING",
+      "version": null,
+      "path": null,
+      "detail": "executable not found on PATH or $MINIANDROID_RETRACE"
+     },
+     "addr2line": {
+      "state": "INSTALLED",
+      "version": "2",
+      "path": "/usr/bin/addr2line",
+      "detail": "probe rc=0"
+     }
+    },
+    "baksmali": {
+     "command": [
+      "java",
+      "-cp",
+      "/home/z/exttools/smali-baksmali-3.0.10.jar:/home/z/exttools/smali-dexlib2-3.0.10.jar:/home/z/exttools/smali-util-3.0.10.jar:/home/z/exttools/guava-31.1-android.jar:/home/z/exttools/jcommander-1.82.jar",
+      "com.android.tools.smali.baksmali.Main",
+      "disassemble",
+      "evidence/session18/unified_matrix/droidtop-v1.12/source_level/primary/_extracted/classes.dex",
+      "-o",
+      "evidence/session18/unified_matrix/droidtop-v1.12/source_level/primary/smali",
+      "--code-offsets"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "3.0.10 (jar set, --help rc=1)",
+     "wall_s": 0.795
+    },
+    "jadx": {
+     "command": [
+      "/home/z/exttools/jadx-1.5.6/bin/jadx",
+      "--add-debug-lines",
+      "--no-res",
+      "--single-class",
+      "io.github.xtratter.droidtop.MainActivity",
+      "-d",
+      "evidence/session18/unified_matrix/droidtop-v1.12/source_level/primary/jadx",
+      "/home/z/my-project/MiniAndroid-Compatibility-Runtime/corpus/droidtop-v1.12.apk"
+     ],
+     "rc": 0,
+     "status": "OK",
+     "version": "1.5.6",
+     "wall_s": 3.17
+    }
+   },
+   "unavailable_capabilities": [],
+   "missing_tools": [
+    {
+     "tool": "apktool",
+     "official_name": "Apktool",
+     "status": "MISSING",
+     "why_needed": "Resource-side correlation: the resolved resource name and configuration behind a failing resid (complements the runtime Resource Trace v2 pipeline stages).",
+     "capability_unavailable_without_it": "APK resource decoding (resources.arsc, XML, manifest)",
+     "official_download_or_docs": "https://apktool.org/ (https://bitbucket.org/iBotPeaches/apktool/downloads)",
+     "installation_instruction": "Download the official jar + wrapper script from apktool.org; requires Java 8+.",
+     "automatic_installation_supported": false
+    },
+    {
+     "tool": "retrace",
+     "official_name": "R8 Retrace",
+     "status": "MISSING",
+     "why_needed": "Recovering original names for obfuscated apps (e.g. R8-processed DroidTop) when the build's mapping.txt is available; without a mapping this capability is honestly UNAVAILABLE, never guessed.",
+     "capability_unavailable_without_it": "Deobfuscation of R8-minified stacks via mapping.txt",
+     "official_download_or_docs": "https://r8.googlesource.com/r8/ (retrace jar in the release zip)",
+     "installation_instruction": "Download the r8 release zip from the official r8.googlesource.com releases; run java -cp r8.jar com.android.tools.r8.Retrace.",
+     "automatic_installation_supported": false
+    }
+   ],
+   "dex": {
+    "defining_dex": "classes.dex",
+    "accuracy": "EXACT",
+    "detail": "defining entry located by androguard class scan"
+   },
+   "smali": {
+    "method_header": ".method public final onCreate(Landroid/os/Bundle;)V",
+    "registers": 6,
+    "source_file": "SourceFile",
+    "instruction_count": 99,
+    "failure_pc_hex": "0xc4",
+    "anchor_is_exact_pc": false,
+    "anchor_instruction": {
+     "pc": 195,
+     "line": null,
+     "text": "return-void"
+    },
+    "last_success_instruction": {
+     "pc": 192,
+     "line": null,
+     "text": "invoke-virtual {p0}, Lio/github/xtratter/droidtop/MainActivity;->h()V"
+    },
+    "window": [
+     {
+      "pc": 181,
+      "line": null,
+      "text": "sput-object p1, Lc/g;->e:Lc/d;"
+     },
+     {
+      "pc": 183,
+      "line": null,
+      "text": "new-instance p1, Lb/h;"
+     },
+     {
+      "pc": 185,
+      "line": null,
+      "text": "const/16 v0, 0xc"
+     },
+     {
+      "pc": 187,
+      "line": null,
+      "text": "invoke-direct {p1, v0}, Lb/h;-><init>(I)V"
+     },
+     {
+      "pc": 190,
+      "line": null,
+      "text": "sput-object p1, Lc/i;->a:Li/a;"
+     },
+     {
+      "pc": 192,
+      "line": null,
+      "text": "invoke-virtual {p0}, Lio/github/xtratter/droidtop/MainActivity;->h()V"
+     },
+     {
+      "pc": 195,
+      "line": null,
+      "text": "return-void"
+     }
+    ],
+    "line_claim": {
+     "line": null,
+     "accuracy": "UNAVAILABLE",
+     "mechanism": "the method carries no .line directives (debug info stripped or never emitted)"
+    },
+    "source_claim": {
+     "source_file": null,
+     "raw_source_directive": "SourceFile",
+     "accuracy": "UNAVAILABLE",
+     "mechanism": "baksmali .source directive carries only the R8 placeholder 'SourceFile' (minified build — real file name not retained)"
+    },
+    "tool": "baksmali (Google smali fork) --code-offsets"
+   },
+   "decompiled": {
+    "tool": "JADX",
+    "output_file": "evidence/session18/unified_matrix/droidtop-v1.12/source_level/primary/jadx/sources/io/github/xtratter/droidtop/MainActivity.java",
+    "accuracy": "RECONSTRUCTED",
+    "correlated_source_line": null,
+    "method_excerpt": [
+     "",
+     "                @Override // android.app.Activity",
+     "                public final void onCreate(Bundle bundle) {",
+     "                    Vibrator defaultVibrator;",
+     "                    Object cVar;",
+     "                    Object cVar2;",
+     "                    C0048y0 c0048y0 = new C0048y0(this);",
+     "                    this.f633a = c0048y0;",
+     "                    int i2 = r1.f453a;",
+     "                    if (!r1.f(this, c0048y0.g())) {",
+     "                        C0048y0 c0048y1 = this.f633a;",
+     "                        if (c0048y1 == null) {",
+     "                            j.d.g(\"prefs\");",
+     "                            throw null;",
+     "                        }",
+     "                        r1.a(this, c0048y1.g());",
+     "                    }",
+     "                    setTheme(r1.f457e ? R.style.AppTheme_Light : R.style.AppTheme);",
+     "                    super.onCreate(bundle);",
+     "                    r1.H.clear();",
+     "                    Context context = W0.f183a;",
+     "                    W0.c(this);",
+     "                    f fVar = g.f594a;",
+     "                    SharedPreferences sharedPreferences = getSharedPreferences(\"prefs\", 0);",
+     "                    j.d.d(sharedPreferences, \"getSharedPreferences(...)\");",
+     "                    Context applicationContext = getApplicationContext();",
+     "                    g.f595b = sharedPreferences;",
+     "                    if (Build.VERSION.SDK_INT >= 31) {",
+     "                        VibratorManager vibratorManagerC = AbstractC0041v.c(applicationContext.getSystemService(AbstractC0041v.d()));",
+     "                        defaultVibrator = vibratorManagerC != null ? vibratorManagerC.getDefaultVibrator() : null;",
+     "                    } else {",
+     "                        defaultVibrator = (Vibrator) applicationContext.getSystemService(Vibrator.class);",
+     "                    }",
+     "                    g.f596c = defaultVibrator;",
+     "                    try {",
+     "                        String string = sharedPreferences.getString(\"haptics\", null);",
+     "                        j.d.b(string);",
+     "                        cVar = f.valueOf(string);",
+     "                    } catch (Throwable th) {",
+     "                        cVar = new c(th);",
+     "                    }",
+     "                    if (cVar instanceof c) {",
+     "                        cVar = g.f594a;",
+     "                    }",
+     "                    g.f597d = (f) cVar;",
+     "                    try {",
+     "                        String string2 = sharedPreferences.getString(\"haptics_engine\", null);",
+     "                        j.d.b(string2);",
+     "                        cVar2 = c.d.valueOf(string2);",
+     "                    } catch (Throwable th2) {",
+     "                        cVar2 = new c(th2);",
+     "                    }",
+     "                    Object obj = c.d.f578a;",
+     "                    if (cVar2 instanceof c) {",
+     "                        cVar2 = obj;",
+     "                    }",
+     "                    g.f598e = (c.d) cVar2;",
+     "                    i.f604a = new C0014h(12);",
+     "                    h();",
+     "                }",
+     "",
+     "                @Override // android.app.Activity"
+    ],
+    "note": "Decompiled code position is NOT the original source line; original lines (when debug info exists) appear in the smali .line claim above and as /* NNN */ comments in the excerpt (jadx --add-debug-lines)."
+   }
+  }
+ },
+ "resource_request_rca": {
+  "status": "RECORDED",
+  "counts": {
+   "requests": 5,
+   "succeeded": 5,
+   "failed": 0
+  },
+  "failed_requests": [],
+  "succeeded_request_ids": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "resource_identity": {
+  "status": "NO_RESIDS",
+  "resid_to_name": {},
+  "evidence": "no failing request carried a resid",
+  "note": "resolved through androguard's ARSC parser (the APK's own resource table); apktool would add only XML/manifest decode — its absence is reported in the tool section, never a blocker"
+ },
+ "crash_forensics": {
+  "present": true,
+  "path": "/tmp/s18_test/droidtop-v1.12/crash.log",
+  "line_count": 8,
+  "entry_kinds_dex_family": [],
+  "entry_kinds_native_family": [],
+  "tail": [
+   "MiniAndroid Crash/Error Log",
+   "============================",
+   "",
+   "Session: EXP-001-20261210-065426-4840",
+   "Generated: 2026-12-10 06:54:27 UTC",
+   "Total Errors: 0",
+   "",
+   "[No errors recorded]"
+  ],
+  "law": "crash.log is the process-level forensics trail: DEX exception entries (EXC-*) cross-reference §2 (the same events, JSONL form); anything else is the NATIVE family and is reported UNSYMBOLIZED — native diagnostics stay separate from DEX diagnostics by law"
+ }
+}

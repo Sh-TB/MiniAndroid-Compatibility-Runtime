@@ -6161,7 +6161,11 @@ void DalvikExecutionEngine::note_exec_failure_event(
             current_class_, current_method_,
             stack.empty() ? std::string() : stack.front().proto,
             pc_, handler_found, handler_desc,
-            dex_report_ ? dex_report_->dex_path : std::string(), stack);
+            // S18 R2-4: the DEFINING DEX entry for the failing class (the
+            // multidex-true identity — classes2.dex+ apps previously always
+            // reported the primary dex_report_->dex_path). Frame snapshots
+            // carry their own class-relative identity below.
+            defining_dex_name_for(current_class_), stack);
 }
 
 // Raise a synthetic runtime exception following real Dalvik semantics as

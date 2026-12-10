@@ -6161,6 +6161,21 @@ bool DalvikExecutionEngine::execute_method_internal(
     frame.class_name = class_name;
     frame.method_name = method_name;
     frame.method_descriptor = descriptor;
+    // S18 R2-3: the DEX-declared source file for the class — populated from
+    // the ClassInfo the parser already carries (previously the field stayed
+    // empty and every failure-event frame reported source_file:""). The
+    // value is RAW: an R8-minified build declares the placeholder
+    // "SourceFile" here, and the external workflow (tools/extdiag) owns
+    // the placeholder downgrade + accuracy classification — the runtime
+    // records, never interprets.
+    if (dex_report_) {
+        auto sfi = class_info_index_.find(class_name);
+        if (sfi != class_info_index_.end() &&
+            sfi->second < dex_report_->classes.size()) {
+            frame.source_file =
+                dex_report_->classes[sfi->second].source_file;
+        }
+    }
     frame.code_offset = 0;
     frame.bytecode_length = bytecode.size();
     frame.registers_size = registers_size;
