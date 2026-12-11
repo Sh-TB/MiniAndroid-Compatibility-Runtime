@@ -1,0 +1,11 @@
+[PASS] s647_cpustats_runtime_law_test
+[PASS] s35_tracker_report_honesty_test
+[PASS] s36_layer_list_decode_test
+[PASS] s37_cpufreq_dynamic_law_test
+[PASS] s38_image_pipeline_law_test
+[PASS] s39_activity_title_law_test
+[PASS] s20_viewsize_family_law_test
+[PASS] s20_report_honesty_law_test
+[PASS] s20_stage_lifecycle_law_test
+[PASS] s130_laws_test
+BATTERY SUMMARY: total=10 passed=10 failed=0
