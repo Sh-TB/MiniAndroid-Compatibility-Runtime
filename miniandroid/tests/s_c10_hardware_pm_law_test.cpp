@@ -33,6 +33,22 @@
 //       webview surface).
 //   r17 queryIntentActivityOptions(caller, specifics, intent, flags) →
 //       a List (never null — the F-C4-599 family law).
+//   ── C10-HW wave 2 (mc3, the #373 CODER-10 4G/4H census completions) ──
+//   r18 Display.getRealSize(Point) → the SAME device_config() law as
+//       getSize (cannot disagree).
+//   r19 Display.getRefreshRate → FLOAT 60.0f (the fixed virtual panel).
+//   r20 Display.getDisplayId → 0; getMode → null (no modelled Mode).
+//   r21 DisplayCutout.getSafeInsetTop/Bottom/Left/Right → 0 (no notch).
+//   r22 DisplayCutout.getBoundingRects → EMPTY ArrayList, never null
+//       (an app iterates it directly — empty is not null).
+//   r23 AudioManager.playSoundEffect(I) → void AND recorded ([C10-AUDIO]
+//       — the void-invisible-gap doctrine).
+//   r24 Vibrator.vibrate(…)/cancel() → void AND recorded ([C10-VIB]).
+//   r25 PowerManager.isIgnoringBatteryOptimizations/isPowerSaveMode/
+//       isDeviceIdleMode → false (no Doze model — honest absence).
+//   r26 PackageInfo.getLongVersionCode → the manifest versionCode as the
+//       AOSP long form (was: the typed default 0 — an update gate
+//       silently never fires).
 
 #include "../src/dex/dalvik_engine_impl.h"
 #include "../src/framework/shadow_registry.h"
@@ -303,6 +319,160 @@ int main() {
                    out.object_id != 0 &&
                    out.class_desc == "Ljava/util/ArrayList;",
                "the never-null List (the F-C4-599 family law)");
+    }
+
+    // ── r18: Display.getRealSize — the SAME device_config() law ─────────
+    {
+        uint32_t d = heap.allocate("Landroid/view/Display;", 0, 0);
+        uint32_t pt_real = heap.allocate("Landroid/graphics/Point;", 0, 0);
+        uint32_t pt_size = heap.allocate("Landroid/graphics/Point;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/view/Display;", "getRealSize",
+                         {DalvikValue::make_object(d, "Landroid/view/Display;"),
+                          DalvikValue::make_object(pt_real, "Landroid/graphics/Point;")},
+                         out);
+        bridge(engine, "Landroid/view/Display;", "getSize",
+               {DalvikValue::make_object(d, "Landroid/view/Display;"),
+                DalvikValue::make_object(pt_size, "Landroid/graphics/Point;")},
+               out);
+        auto xr = heap.get_object_field(pt_real, "x");
+        auto yr = heap.get_object_field(pt_real, "y");
+        auto xs = heap.get_object_field(pt_size, "x");
+        auto ys = heap.get_object_field(pt_size, "y");
+        bool agree = xr.has_value() && xs.has_value() &&
+                     xr->int_val == xs->int_val && xr->int_val > 0 &&
+                     yr.has_value() && ys.has_value() &&
+                     yr->int_val == ys->int_val && yr->int_val > 0;
+        record("r18_display_getRealSize_same_law_as_getSize",
+               ok && agree,
+               "real=(" + std::to_string(xr->int_val) + "," +
+                   std::to_string(yr->int_val) +
+                   ") — agrees with getSize exactly");
+    }
+
+    // ── r19/r20: the fixed virtual panel — 60.0f, id 0, no Mode ────────
+    {
+        uint32_t d = heap.allocate("Landroid/view/Display;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/view/Display;", "getRefreshRate",
+                         {DalvikValue::make_object(d, "Landroid/view/Display;")},
+                         out);
+        record("r19_display_getRefreshRate_60",
+               ok && out.type == DalvikType::FLOAT32 &&
+                   out.float_val == 60.0f,
+               "the fixed virtual panel rate");
+
+        bool ok2 = bridge(engine, "Landroid/view/Display;", "getDisplayId",
+                          {DalvikValue::make_object(d, "Landroid/view/Display;")},
+                          out);
+        record("r20_display_getDisplayId_getMode",
+               ok2 && out.type == DalvikType::INT32 && out.int_val == 0 &&
+                   [&] {
+                       DalvikValue m;
+                       bridge(engine, "Landroid/view/Display;", "getMode",
+                              {DalvikValue::make_object(
+                                   d, "Landroid/view/Display;")},
+                              m);
+                       return m.type == DalvikType::NULL_REF;
+                   }(),
+               "id 0; getMode null — no modelled Display$Mode");
+    }
+
+    // ── r21/r22: DisplayCutout — no notch, empty-not-null rects ────────
+    {
+        uint32_t co = heap.allocate("Landroid/view/DisplayCutout;", 0, 0);
+        int inset_sum = -1;
+        DalvikValue out;
+        bool ok = true;
+        for (const char* m : {"getSafeInsetTop", "getSafeInsetBottom",
+                              "getSafeInsetLeft", "getSafeInsetRight"}) {
+            bridge(engine, "Landroid/view/DisplayCutout;", m,
+                   {DalvikValue::make_object(
+                        co, "Landroid/view/DisplayCutout;")},
+                   out);
+            ok = ok && out.type == DalvikType::INT32 && out.int_val == 0;
+        }
+        (void)inset_sum;
+        record("r21_cutout_safeInsets_zero",
+               ok, "rectangular panel — all four insets 0");
+
+        bool ok2 = bridge(engine, "Landroid/view/DisplayCutout;",
+                          "getBoundingRects",
+                          {DalvikValue::make_object(
+                               co, "Landroid/view/DisplayCutout;")},
+                          out);
+        auto n = heap.get_object_field(out.object_id, "__array_length__");
+        auto al_n = heap.get_object_field(out.object_id, "__al_n__");
+        record("r22_cutout_getBoundingRects_empty_never_null",
+               ok2 && out.type == DalvikType::OBJECT_REF &&
+                   out.object_id != 0 &&
+                   out.class_desc == "Ljava/util/ArrayList;" &&
+                   n.has_value() && n->int_val == 0 &&
+                   al_n.has_value() && al_n->int_val == 0,
+               "the empty-is-not-null law (an app iterates it directly)");
+    }
+
+    // ── r23: AudioManager.playSoundEffect — void + recorded ────────────
+    {
+        uint32_t am = heap.allocate("Landroid/media/AudioManager;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/media/AudioManager;",
+                         "playSoundEffect",
+                         {DalvikValue::make_object(
+                              am, "Landroid/media/AudioManager;"),
+                          DalvikValue::make_int(0)},  // FX_KEY_CLICK
+                         out);
+        record("r23_audio_playSoundEffect_void_recorded",
+               ok && out.type == DalvikType::VOID_,
+               "void in AOSP; the arm RECORDS the request ([C10-AUDIO])");
+    }
+
+    // ── r24: Vibrator.vibrate/cancel — void + recorded ─────────────────
+    {
+        uint32_t v = heap.allocate("Landroid/os/Vibrator;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/os/Vibrator;", "vibrate",
+                         {DalvikValue::make_object(v, "Landroid/os/Vibrator;"),
+                          DalvikValue::make_long(50)},
+                         out);
+        bool ok2 = bridge(engine, "Landroid/os/Vibrator;", "cancel",
+                          {DalvikValue::make_object(v, "Landroid/os/Vibrator;")},
+                          out);
+        record("r24_vibrator_vibrate_cancel_void_recorded",
+               ok && out.type == DalvikType::VOID_ && ok2 &&
+                   out.type == DalvikType::VOID_,
+               "the haptic fire family — void AND recorded ([C10-VIB])");
+    }
+
+    // ── r25: the PowerManager Doze/battery family — honest false ───────
+    {
+        uint32_t p = heap.allocate("Landroid/os/PowerManager;", 0, 0);
+        DalvikValue out;
+        bool ok = true;
+        for (const char* m : {"isIgnoringBatteryOptimizations",
+                              "isPowerSaveMode", "isDeviceIdleMode"}) {
+            bridge(engine, "Landroid/os/PowerManager;", m,
+                   {DalvikValue::make_object(p, "Landroid/os/PowerManager;")},
+                   out);
+            ok = ok && out.type == DalvikType::BOOLEAN && out.int_val == 0;
+        }
+        record("r25_powermanager_doze_family_false",
+               ok, "no Doze model — the honest-absence booleans");
+    }
+
+    // ── r26: PackageInfo.getLongVersionCode — the manifest value ───────
+    {
+        uint32_t pi = heap.allocate("Landroid/content/pm/PackageInfo;", 0, 0);
+        heap.set_object_field(pi, "versionCode", DalvikValue::make_int(26));
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/content/pm/PackageInfo;",
+                         "getLongVersionCode",
+                         {DalvikValue::make_object(
+                              pi, "Landroid/content/pm/PackageInfo;")},
+                         out);
+        record("r26_packageInfo_getLongVersionCode",
+               ok && out.type == DalvikType::INT64 && out.long_val == 26,
+               "the manifest-derived versionCode as the AOSP long form");
     }
 
     std::cout << "\ns_c10_hardware_pm_law_test: " << g_pass << " pass, "

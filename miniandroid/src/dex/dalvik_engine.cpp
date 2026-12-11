@@ -67786,6 +67786,14 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        // C10-HW wave 2 (mc3; split-TU mirror of the ui_graphics arm):
+        // the Doze/battery family — honest-absence false booleans.
+        if (method == "isIgnoringBatteryOptimizations" ||
+            method == "isPowerSaveMode" || method == "isDeviceIdleMode") {
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
     }
     if (class_name == "Landroid/os/PowerManager$WakeLock;") {
         // setReferenceCounted / acquire / release / setWorkSource: AOSP
@@ -75548,6 +75556,91 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── C10-HW wave 2 (mc3; split-TU mirror of the app_runtime arms): the
+    // Display family completions + DisplayCutout + AudioManager
+    // playSoundEffect + PackageInfo.getLongVersionCode (#373 4G/4H).
+    if (method == "getRealSize" && class_name == "Landroid/view/Display;" &&
+        args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF) {
+        uint32_t pt = args[1].object_id;
+        if (pt != 0) {
+            const auto& c10_cfg = resources::device_config();
+            heap_.set_object_field(pt, "x",
+                                   DalvikValue::make_int(c10_cfg.screenWidth));
+            heap_.set_object_field(pt, "y",
+                                   DalvikValue::make_int(c10_cfg.screenHeight));
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getRefreshRate" && class_name == "Landroid/view/Display;") {
+        result = DalvikValue::make_float(60.0f);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getDisplayId" && class_name == "Landroid/view/Display;") {
+        result = DalvikValue::make_int(0);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getMode" && class_name == "Landroid/view/Display;") {
+        result = DalvikValue::make_null();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (class_name == "Landroid/view/DisplayCutout;") {
+        if (method == "getSafeInsetTop" || method == "getSafeInsetBottom" ||
+            method == "getSafeInsetLeft" || method == "getSafeInsetRight") {
+            result = DalvikValue::make_int(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getBoundingRects") {
+            uint32_t list_id =
+                heap_.allocate("Ljava/util/ArrayList;", pc_, 0);
+            if (shadow_registry_ != nullptr) {
+                auto* cs = shadow_registry_->find_as<
+                    framework::CollectionShadow>();
+                if (cs) cs->get_or_create(list_id);
+            }
+            heap_.set_object_field(
+                list_id, "__array_length__", DalvikValue::make_int(0));
+            heap_.set_object_field(
+                list_id, "__al_n__", DalvikValue::make_int(0));
+            result = DalvikValue::make_object(
+                list_id, "Ljava/util/ArrayList;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    if (class_name == "Landroid/media/AudioManager;" &&
+        (method == "playSoundEffect" || method == "playSoundEffectAtVolume")) {
+        static thread_local uint64_t c10_pse_n = 0;
+        if (c10_pse_n++ < 8) {
+            int32_t eff = 0;
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                eff = args[1].int_val;
+            std::cerr << "[C10-AUDIO] playSoundEffect(" << eff
+                      << ") recorded (no audio hardware — honest void)"
+                      << std::endl;
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getLongVersionCode" &&
+        class_name == "Landroid/content/pm/PackageInfo;") {
+        int64_t vc = version_code_;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            auto f = heap_.get_object_field(args[0].object_id, "versionCode");
+            if (f.has_value() && f->type == DalvikType::INT32)
+                vc = f->int_val;
+        }
+        result = DalvikValue::make_long(vc);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
 
     // ── S87 §F-NEW-173: android.view.ViewConfiguration object law ────────
     // AOSP android.view.ViewConfiguration.get(Context) returns the per-
@@ -81234,6 +81327,22 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     if (class_name == "Landroid/os/Vibrator;" &&
         (method == "hasVibrator" || method == "hasAmplitudeControl")) {
         result = DalvikValue::make_bool(method == "hasVibrator");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // C10-HW wave 2 (mc3; split-TU mirror of the app_runtime arm): the
+    // Vibrator fire family — void AND recorded ([C10-VIB]).
+    if (class_name == "Landroid/os/Vibrator;" &&
+        (method == "vibrate" || method == "cancel")) {
+        static thread_local uint64_t c10_vib_n = 0;
+        if (c10_vib_n++ < 8)
+            std::cerr << "[C10-VIB] " << method
+                      << (method == "vibrate"
+                              ? "(…) — haptic request RECORDED (no "
+                                "actuator; honest void)"
+                              : "() — the cancel receipt")
+                      << std::endl;
+        result = DalvikValue::make_void();
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }

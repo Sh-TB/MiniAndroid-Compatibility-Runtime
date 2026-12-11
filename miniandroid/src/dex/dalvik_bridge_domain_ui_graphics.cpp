@@ -7760,6 +7760,19 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        // C10-HW wave 2 (#373 4G contract): the Doze/battery family — the
+        // virtual device runs on mains with no Doze model: no battery
+        // optimization exemption list (isIgnoringBatteryOptimizations
+        // false), no power-save mode (isPowerSaveMode false), never idle
+        // (isDeviceIdleMode false). Honest-absence booleans, consistent
+        // with the ENV-008 feature table (ramping.vibrator aside, no
+        // power-management hardware is advertised).
+        if (method == "isIgnoringBatteryOptimizations" ||
+            method == "isPowerSaveMode" || method == "isDeviceIdleMode") {
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
     }
     if (class_name == "Landroid/os/PowerManager$WakeLock;") {
         // setReferenceCounted / acquire / release / setWorkSource: AOSP

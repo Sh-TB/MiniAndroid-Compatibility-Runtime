@@ -11,6 +11,7 @@
 #include "dex/dalvik_bridge_frame.h"
 #include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+#include "shadow_app.h"  // C10-HW wave 2: CollectionShadow (the empty-list dual-store law)
 #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
 #include "shadow_threading.h"
 #include "shadow_activity.h"
@@ -528,6 +529,121 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     if (method == "getHeight" && class_name == "Landroid/view/Display;") {
         const auto& s20_cfg = resources::device_config();
         result = DalvikValue::make_int((int32_t)s20_cfg.screenHeight);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
+    // C10-HW wave 2 (mc3, from the #373 CODER-10 4G/4H census contracts —
+    // the Display family completions): the fixed virtual panel answers the
+    // SAME device_config() law as getMetrics/getSize (getRealSize feeds the
+    // Point out-param, never a divergent constant); the refresh rate is the
+    // fixed 60.0f of the virtual panel; getDisplayId 0; getMode null (no
+    // modelled android.util.Display$Mode — null rather than an invented
+    // one, the honest-absence doctrine).
+    // ────────────────────────────────────────────────────────────────────────
+    if (method == "getRealSize" && class_name == "Landroid/view/Display;" &&
+        args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF) {
+        // AOSP Display.getRealSize(Point outSize): the REAL display size,
+        // unreduced by system decor. The virtual panel IS the whole
+        // display — the same law as getSize (cannot disagree).
+        uint32_t pt = args[1].object_id;
+        if (pt != 0) {
+            const auto& c10_cfg = resources::device_config();
+            heap_.set_object_field(pt, "x",
+                                   DalvikValue::make_int(c10_cfg.screenWidth));
+            heap_.set_object_field(pt, "y",
+                                   DalvikValue::make_int(c10_cfg.screenHeight));
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getRefreshRate" && class_name == "Landroid/view/Display;") {
+        // The fixed virtual panel refresh rate (no dynamic refresh model).
+        result = DalvikValue::make_float(60.0f);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getDisplayId" && class_name == "Landroid/view/Display;") {
+        result = DalvikValue::make_int(0);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "getMode" && class_name == "Landroid/view/Display;") {
+        // No modelled Display$Mode — the honest null (AOSP callers
+        // null-guard; inventing a Mode would be a fabricated device).
+        result = DalvikValue::make_null();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // C10-HW wave 2 — DisplayCutout (#373 4G addendum contract): a
+    // rectangular virtual panel with NO notch: the safe insets are all 0
+    // and the bounding-rect list is EMPTY — never null (AOSP
+    // DisplayCutout.getBoundingRects(): a List the caller iterates
+    // directly; null would turn "no notch" into an NPE inside the app's
+    // own loop — the same "empty is not null" doctrine as getSensorList).
+    if (class_name == "Landroid/view/DisplayCutout;") {
+        if (method == "getSafeInsetTop" || method == "getSafeInsetBottom" ||
+            method == "getSafeInsetLeft" || method == "getSafeInsetRight") {
+            result = DalvikValue::make_int(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getBoundingRects") {
+            uint32_t list_id =
+                heap_.allocate("Ljava/util/ArrayList;", pc_, 0);
+            if (shadow_registry_ != nullptr) {
+                auto* cs = shadow_registry_->find_as<
+                    framework::CollectionShadow>();
+                if (cs) cs->get_or_create(list_id);
+            }
+            heap_.set_object_field(
+                list_id, "__array_length__", DalvikValue::make_int(0));
+            heap_.set_object_field(
+                list_id, "__al_n__", DalvikValue::make_int(0));
+            result = DalvikValue::make_object(
+                list_id, "Ljava/util/ArrayList;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // C10-HW wave 2 — AudioManager.playSoundEffect(I) (#373 4H, 63 corpus
+    // refs): void in AOSP, so the typed default already answered void —
+    // but with NO record that haptic/audio feedback was requested (the
+    // void-invisible-gap pattern from Vibrator.vibrate: "absence that
+    // looks like success is worse than absence that crashes"). The arm
+    // answers void AND records the request.
+    if (class_name == "Landroid/media/AudioManager;" &&
+        (method == "playSoundEffect" || method == "playSoundEffectAtVolume")) {
+        static thread_local uint64_t c10_pse_n = 0;
+        if (c10_pse_n++ < 8) {
+            int32_t eff = 0;
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                eff = args[1].int_val;
+            std::cerr << "[C10-AUDIO] playSoundEffect(" << eff
+                      << ") recorded (no audio hardware — honest void)"
+                      << std::endl;
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // C10-HW wave 2 — PackageInfo.getLongVersionCode() (#373 4G addendum):
+    // the manifest-derived versionCode served as the AOSP long form (the
+    // same field the getPackageInfo mint writes; was: the typed default 0
+    // — an update gate comparing installed < latest compares 0 < latest
+    // forever, a version check that silently never fires).
+    if (method == "getLongVersionCode" &&
+        class_name == "Landroid/content/pm/PackageInfo;") {
+        int64_t vc = version_code_;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            auto f = heap_.get_object_field(args[0].object_id, "versionCode");
+            if (f.has_value() && f->type == DalvikType::INT32)
+                vc = f->int_val;
+        }
+        result = DalvikValue::make_long(vc);
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
@@ -6348,6 +6464,28 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     if (class_name == "Landroid/os/Vibrator;" &&
         (method == "hasVibrator" || method == "hasAmplitudeControl")) {
         result = DalvikValue::make_bool(method == "hasVibrator");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // C10-HW wave 2 — the Vibrator fire family (#373 4G contract, 33+
+    // corpus refs): vibrate()/vibrate(long)/vibrate(long[],int)/
+    // vibrate(VibrationEffect[,AudioAttributes]) are VOID in AOSP — the
+    // request must be RECORDED (no actuator exists; inventing one would be
+    // a fabricated hardware operation — the vibrate-pattern arm answers
+    // void AND logs, exactly the lane's [C10-VIB] convention). cancel()
+    // likewise void. The void-invisible-gap doctrine: absence that looks
+    // like success is worse than absence that crashes.
+    if (class_name == "Landroid/os/Vibrator;" &&
+        (method == "vibrate" || method == "cancel")) {
+        static thread_local uint64_t c10_vib_n = 0;
+        if (c10_vib_n++ < 8)
+            std::cerr << "[C10-VIB] " << method
+                      << (method == "vibrate"
+                              ? "(…) — haptic request RECORDED (no "
+                                "actuator; honest void)"
+                              : "() — the cancel receipt")
+                      << std::endl;
+        result = DalvikValue::make_void();
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
