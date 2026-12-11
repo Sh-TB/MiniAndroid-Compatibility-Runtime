@@ -4959,6 +4959,33 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                             int32_t item_id = 0;
                             std::string title;
                             int32_t icon_res = 0;
+                            // ── F-NEW-877a (S41, #599): the AOSP
+                            // action-census attributes. MenuInflater.
+                            // parseMenu reads showAsAction (app: for the
+                            // appcompat menu XML, android: for framework
+                            // menus — INT_ENUM: 0 never, 1 ifRoom,
+                            // 2 always) and orderInCategory (INT) into
+                            // MenuItemImpl. Pre-877a these were DROPPED —
+                            // every item materialized as a toolbar action
+                            // cell (the S40 square-cell defect).
+                            int32_t show_as_action = 0;
+                            int32_t order_in_category = 0;
+                            if (const auto* a =
+                                    el.attr("showAsAction", "app"))
+                                if (a->value.is_int())
+                                    show_as_action =
+                                        (int32_t)a->value.data;
+                            if (show_as_action == 0)
+                                if (const auto* a =
+                                        el.attr("showAsAction", "android"))
+                                    if (a->value.is_int())
+                                        show_as_action =
+                                            (int32_t)a->value.data;
+                            if (const auto* a =
+                                    el.attr("orderInCategory"))
+                                if (a->value.is_int())
+                                    order_in_category =
+                                        (int32_t)a->value.data;
                             if (const auto* a = el.attr("id"))
                                 if (a->value.is_reference())
                                     item_id = (int32_t)a->value.ref_id;
@@ -4983,7 +5010,17 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                             if (const auto* a = el.attr("icon"))
                                 if (a->value.is_reference())
                                     icon_res = (int32_t)a->value.ref_id;
-                            ms->add_item(f_menu_oid, item_id, title, icon_res);
+                            ms->add_item(f_menu_oid, item_id, title,
+                                         icon_res, show_as_action,
+                                         order_in_category);
+                            if (f_items < 3)
+                                std::cerr
+                                    << "[ENG-116-877a] menu item id=0x"
+                                    << std::hex << item_id << std::dec
+                                    << " showAsAction=" << show_as_action
+                                    << " order=" << order_in_category
+                                    << " title=\"" << title << "\""
+                                    << std::endl;
                             ++f_items;
                         }
                         for (const auto& c : el.children) f_walk(c);

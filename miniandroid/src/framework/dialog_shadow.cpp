@@ -1033,8 +1033,21 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
             }
             return r;
         }
-        if (m == "setVisible" || m == "setShowAsAction" ||
-            m == "setOnMenuItemClickListener" || m == "setCheckable" ||
+        // ── F-NEW-877a (S41, #599): setVisible / setShowAsAction now
+        // STORE their state (previously accepted-and-dropped — the 877a
+        // action census and the 877b overflow-panel census read them;
+        // a hidden item must never materialize a toolbar cell or a panel
+        // row). The remaining setters stay accepted-but-unrendered (the
+        // honest subset: this app's panel items use id/title/visible only).
+        if (m == "setVisible") {
+            set_item_visible(recv, ctx.arg_as_int(0, 1) != 0);
+            return r;
+        }
+        if (m == "setShowAsAction") {
+            set_item_show_as_action(recv, ctx.arg_as_int(0, 0));
+            return r;
+        }
+        if (m == "setOnMenuItemClickListener" || m == "setCheckable" ||
             m == "setChecked" || m == "setAlphabeticShortcut") {
             return r;  // accepted, stored state not rendered (honest subset)
         }
@@ -1048,8 +1061,10 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
         int32_t item_id = 0;
         std::string title;
         int32_t icon_res = 0;
+        int32_t order = 0;  // F-NEW-877a: the AOSP ORDER arg (add's 3rd)
         if (ctx.args.size() >= 4) {
             item_id = ctx.arg_as_int(1, 0);
+            order = ctx.arg_as_int(2, 0);
             title = ctx.arg_as_string(3);
         } else if (!ctx.args.empty()) {
             const auto& a = ctx.args[0];
@@ -1062,7 +1077,8 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
                 title = ctx.arg_as_string(0);
             }
         }
-        uint32_t item = add_item(recv, item_id, title, icon_res);
+        uint32_t item = add_item(recv, item_id, title, icon_res,
+                                 /*show_as_action=*/0, order);
         r.ret_kind = CallResult::RetKind::OBJECT;
         r.object_id = item;
         r.object_class = "Landroidx/appcompat/view/menu/MenuItemImpl;";
@@ -1118,11 +1134,15 @@ const std::vector<MenuShadow::MenuEntry>* MenuShadow::items_for(
 }
 
 uint32_t MenuShadow::add_item(uint32_t menu_oid, int32_t item_id,
-                              const std::string& title, int32_t icon_res) {
+                              const std::string& title, int32_t icon_res,
+                              int32_t show_as_action,
+                              int32_t order_in_category) {
     MenuEntry e;
     e.item_id = item_id;
     e.title = title;
     e.icon_res = icon_res;
+    e.show_as_action = show_as_action;          // F-NEW-877a
+    e.order_in_category = order_in_category;    // F-NEW-877a
     if (heap_) {
         e.item_oid = heap_->allocate(
             "Landroidx/appcompat/view/menu/MenuItemImpl;");
@@ -1141,6 +1161,36 @@ const MenuShadow::MenuEntry* MenuShadow::entry_for_item(
     for (auto& e : it->second)
         if (e.item_oid == item_oid) return &e;
     return nullptr;
+}
+
+// ── F-NEW-877a: the MenuItem state mutators (ONE store, read by the
+// toolbar action-census synthesis and the overflow-panel census). A miss
+// (unknown item oid) is a silent no-op — AOSP would throw, but the bridge
+// contract here accepts-and-ignores unknown receivers.
+bool MenuShadow::set_item_visible(uint32_t item_oid, bool visible) {
+    auto own = item_owner_.find(item_oid);
+    if (own == item_owner_.end()) return false;
+    auto it = menus_.find(own->second);
+    if (it == menus_.end()) return false;
+    for (auto& e : it->second)
+        if (e.item_oid == item_oid) {
+            e.visible = visible;
+            return true;
+        }
+    return false;
+}
+
+bool MenuShadow::set_item_show_as_action(uint32_t item_oid, int32_t flags) {
+    auto own = item_owner_.find(item_oid);
+    if (own == item_owner_.end()) return false;
+    auto it = menus_.find(own->second);
+    if (it == menus_.end()) return false;
+    for (auto& e : it->second)
+        if (e.item_oid == item_oid) {
+            e.show_as_action = flags;
+            return true;
+        }
+    return false;
 }
 
 uint32_t MenuShadow::menu_for_item(uint32_t item_oid) const {

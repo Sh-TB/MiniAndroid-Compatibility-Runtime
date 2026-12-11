@@ -135,6 +135,7 @@ bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
 #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: AOSP framework ancestry law
 #include "../storage/sqlite_shadow.h"    // M3 F-ROOM-CHAIN: SQLite family shadow
 #include "../resources/resource_runtime.h"  // G10 FIX-G10-002: early classifier wiring
+#include "../resources/layout_inflater.h"  // F-NEW-877a: the density (density_context) for the 48dp cells
 #include "../resources/font_family.h"    // C9-16/C9-17 (CODER 9): font-family + weight law
 #include "../resources/plurals.h"        // C9-20 (CODER 9): CLDR plural-category law
 #include <png.h>                          // C9-7 (CODER 9): Bitmap.compress PNG encode
@@ -12761,7 +12762,8 @@ void DalvikExecutionEngine::vsync_keepalive_tick(uint64_t /*total_insns*/) {
 //      (node->menu_item_oid set — the tap dispatch law reads it).
 // The MenuInflater.inflate law (ui_graphics domain) feeds the SAME store
 // when the app inflates a menu XML into the minted menu object.
-void DalvikExecutionEngine::drain_options_menu() {
+void DalvikExecutionEngine::drain_options_menu(int screen_w, int screen_h,
+                                              float density) {
     if (shadow_registry_ == nullptr) return;
     auto* act = shadow_registry_->find_as<framework::ActivityShadow>();
     if (act == nullptr) return;
@@ -12773,18 +12775,11 @@ void DalvikExecutionEngine::drain_options_menu() {
     // find the FIRST appcompat Toolbar node in the tree (R8 builds inflate
     // it under Landroidx/appcompat/widget/Toolbar;)
     uint32_t tb_id = 0;
-    std::string tb_cls;
-    int tb_x = 0, tb_y = 0, tb_w = 0, tb_h = 0;
     for (const auto& [nid, nptr] : vs->all_nodes()) {
         if (!nptr) continue;
         if (nptr->class_desc.find("Toolbar;") != std::string::npos &&
             nptr->width > 0) {
             tb_id = nid;
-            tb_cls = nptr->class_desc;
-            tb_x = nptr->x;
-            tb_y = nptr->y;
-            tb_w = nptr->width;
-            tb_h = nptr->height;
             break;
         }
     }
@@ -12793,6 +12788,21 @@ void DalvikExecutionEngine::drain_options_menu() {
                              // burn before the toolbar geometry exists
     act->set_options_menu_drained();  // the honest once-flag, AFTER the
                                       // toolbar geometry exists
+
+    // F-NEW-877a/878: the drain is per-ACTIVITY (set_current_activity
+    // re-arms it) — the PREVIOUS activity's seat state is stale now
+    // (AOSP: each activity owns its own action bar; the menu closes on
+    // window change). Run-evidenced: the S41 journey's AboutActivity
+    // frames showed the PreviewActivity seats until this reset.
+    if (action_bar_.activity_id != 0 &&
+        action_bar_.activity_id != act->current_activity_id()) {
+        std::cerr << "[ENG-116-877a] activity switch o"
+                  << action_bar_.activity_id << " -> o"
+                  << act->current_activity_id()
+                  << " — the action-bar seats reset" << std::endl;
+        action_bar_ = ActionBarState{};
+        close_overflow_panel();
+    }
 
     auto& heap = get_heap();
     uint32_t menu_oid =
@@ -12819,52 +12829,290 @@ void DalvikExecutionEngine::drain_options_menu() {
               << " menu=o" << menu_oid << " dex_invoked=" << (invoked ? 1 : 0)
               << " items=" << item_count << std::endl;
     if (items == nullptr || items->empty()) return;
+    materialize_action_bar(menu_oid, tb_id, screen_w, screen_h, density);
+}
 
-    // 3: materialize the action rows on the toolbar's right edge
-    // (AOSP ActionMenuView order: items sit right-aligned, action-first)
-    // idempotent rebuild: clear PRIOR action rows (children carrying a
-    // menu_item_oid) before adding the fresh set — repeated drains (flag
-    // races, activity re-creates) must not accumulate rows (the children=31
-    // inflation bug).
-    {
-        auto& kids = vs->all_nodes().at(tb_id)->children;
-        for (auto it = kids.begin(); it != kids.end();) {
-            const auto* cn = vs->find_node(*it);
-            if (cn && cn->menu_item_oid != 0)
-                it = kids.erase(it);
-            else
-                ++it;
-        }
+// F-NEW-877a/878: the action-bar synthesis law (see the impl header).
+// The census + the AOSP seat geometry, stored as the overlay state.
+void DalvikExecutionEngine::materialize_action_bar(uint32_t menu_oid,
+                                                   uint32_t tb_id,
+                                                   int screen_w, int screen_h,
+                                                   float density) {
+    if (shadow_registry_ == nullptr) return;
+    auto* vs = shadow_registry_->find_as<framework::ViewShadow>();
+    auto* ms = shadow_registry_->find_as<framework::MenuShadow>();
+    auto* act = shadow_registry_->find_as<framework::ActivityShadow>();
+    if (vs == nullptr || ms == nullptr || act == nullptr) return;
+    const auto* tb_node = vs->find_node(tb_id);
+    if (tb_node == nullptr) return;
+    const int tb_x = tb_node->x;
+    const int tb_y = tb_node->y;
+    const int tb_w = tb_node->width;
+    const int tb_h = tb_node->height;
+    const auto* items = ms->items_for(menu_oid);
+    if (items == nullptr || items->empty()) return;
+
+    // ── F-NEW-877a (S41, #599): the showAsAction census ───────────────────────
+    // AOSP MenuBuilder.getActionItems/getNonActionItems: an item is an
+    // ACTION item iff visible && (showAsAction & (ifRoom|always)); the
+    // rest are overflow candidates. MenuBuilder orders items by
+    // (orderInCategory, insertion) — the AOSP order carried by
+    // Menu.add / orderInCategory (recovered knowledge #597 N36 + the
+    // S40 pin: the square-cell synthesis materialized ALL five items).
+    std::vector<const framework::MenuShadow::MenuEntry*> ordered;
+    ordered.reserve(items->size());
+    for (const auto& e : *items) ordered.push_back(&e);
+    std::stable_sort(ordered.begin(), ordered.end(),
+                     [](const framework::MenuShadow::MenuEntry* a,
+                        const framework::MenuShadow::MenuEntry* b) {
+                         return a->order_in_category <
+                                b->order_in_category;
+                     });
+    std::vector<const framework::MenuShadow::MenuEntry*> action_items;
+    std::vector<const framework::MenuShadow::MenuEntry*> overflow_items;
+    int hidden = 0;
+    for (const auto* e : ordered) {
+        if (!e->visible) { ++hidden; continue; }  // AOSP: no seat
+        if (e->show_as_action & 3)  // ifRoom(1) | always(2)
+            action_items.push_back(e);
+        else
+            overflow_items.push_back(e);
     }
+    std::cerr << "[ENG-116-877a] census items=" << items->size()
+              << " action=" << action_items.size()
+              << " overflow=" << overflow_items.size()
+              << " hidden=" << hidden << std::endl;
+
+    // The 48dp seat geometry (F-NEW-878: the AOSP ActionMenuPresenter
+    // structure — action seats + the kebab rightmost, right-aligned
+    // under the bar's right edge).
+    const float dens = density > 0.0f ? density : 2.625f;  // the default
+                                       // DensityContext profile
+    const int cell_w = (int)std::lround(48.0f * dens);  // 126px @ 2.625
+    action_bar_ = ActionBarState{};
+    action_bar_.menu_oid = menu_oid;
+    action_bar_.activity_id = act->current_activity_id();
+    action_bar_.tb_x = tb_x;
+    action_bar_.tb_y = tb_y;
+    action_bar_.tb_w = tb_w;
+    action_bar_.tb_h = tb_h;
+    // The seat tint follows the theme's textColorPrimary (the same
+    // L-S95-TXTCLR-1 resolution the toolbar title takes; white on this
+    // app's dark bar — run-evidenced).
+    auto tcp = resources::ResourceRuntime::instance().resolve_theme_attr_typed(
+        apk_path_, 0x01010036u, -1);
+    action_bar_.text_color =
+        (tcp.has_value() && (tcp->is_int() || tcp->is_color()))
+            ? (uint32_t)tcp->data
+            : 0xFFFFFFFFu;
+
+    int cx = tb_x + tb_w;  // right edge, walk leftwards
+    // The kebab affordance seat (rightmost, when overflow items exist)
+    if (!overflow_items.empty()) {
+        cx -= cell_w;
+        ActionSeat s;
+        s.is_affordance = true;
+        s.x = cx; s.y = tb_y; s.w = cell_w; s.h = tb_h;
+        action_bar_.seats.push_back(std::move(s));
+        std::cerr << "[ENG-116-877a] overflow affordance cell " << cell_w
+                  << "px at x=" << cx << std::endl;
+    }
+    // The action seats (AOSP ifRoom: only what FITS materializes — the
+    // rest join the overflow census). The cell label is the item TITLE
+    // (the framework-res icon table is the pinned S124 frontier — the
+    // recovered CS-9 659b degradation contract: unpainted icon →
+    // title-text cell), single line, clipped at the cell bounds (the
+    // F-NEW-877c draw clip law).
     int materialized = 0;
-    int btn_w = tb_h > 0 ? tb_h : 147;  // square-ish action buttons
-    int cx = tb_x + tb_w;               // right edge, walk leftwards
-    for (const auto& e : *items) {
-        cx -= btn_w;
-        if (cx < tb_x) break;  // toolbar overflow (no popup law yet — honest cap)
-        uint32_t row_oid =
-            heap.allocate("Landroid/widget/TextView;", pc_,
-                          call_stack_.empty() ? 0 : call_stack_.top().frame_id);
-        auto* n = vs->get_or_create_node(row_oid, "Landroid/widget/TextView;");
-        if (n == nullptr) continue;
-        n->text = e.title;
-        n->x = cx;
-        n->y = tb_y;
-        n->width = btn_w;
-        n->height = tb_h > 0 ? tb_h : 147;
-        // the render walk's child queue (R-NEW-436 law) consumes the
-        // MEASURED rect — synthetic rows must carry it or they enqueue 0x0
-        // and never draw (the children=6-but-nothing-visible face).
-        n->measured_left = n->x;
-        n->measured_top = n->y;
-        n->measured_width = n->width;
-        n->measured_height = n->height;
-        n->menu_item_oid = e.item_oid;
-        vs->add_child(tb_id, row_oid);
+    std::vector<const framework::MenuShadow::MenuEntry*> final_overflow;
+    for (const auto* e : action_items) {
+        if (cx - cell_w < tb_x) {          // AOSP ifRoom: no room → overflow
+            final_overflow.push_back(e);
+            continue;
+        }
+        cx -= cell_w;
+        ActionSeat s;
+        s.is_affordance = false;
+        s.item_oid = e->item_oid;
+        s.title = e->title;
+        s.x = cx; s.y = tb_y; s.w = cell_w; s.h = tb_h;
+        action_bar_.seats.push_back(std::move(s));
         materialized++;
     }
-    std::cerr << "[ENG-116] toolbar action rows materialized="
-              << materialized << " on toolbar=o" << tb_id << std::endl;
+    for (const auto* e : final_overflow)
+        overflow_items.push_back(e);  // ifRoom items that did not fit
+
+    // The overflow anchor (the panel builds from it on demand — 877b)
+    overflow_anchor_ = {menu_oid, tb_x, tb_y, tb_w, tb_h, screen_w,
+                        screen_h, dens};
+    // A new activity/menu seat always closes any stale panel (the panel
+    // belongs to ONE activity's menu — AOSP dismisses on window change).
+    close_overflow_panel();
+
+    std::cerr << "[ENG-116-877a] action-bar seats materialized="
+              << materialized << " affordance="
+              << (overflow_items.empty() ? 0 : 1)
+              << " overflow_census=" << overflow_items.size()
+              << " on toolbar=o" << tb_id << std::endl;
+}
+
+// The seat gesture gate (the AOSP window-overlay input law): a tap inside
+// a seat routes to the affordance toggle (877b) or the item dispatch.
+bool DalvikExecutionEngine::action_bar_route_tap(int x, int y) {
+    if (action_bar_.seats.empty()) return false;
+    for (const auto& s : action_bar_.seats) {
+        if (x < s.x || x >= s.x + s.w || y < s.y || y >= s.y + s.h)
+            continue;
+        if (s.is_affordance) {
+            std::cerr << "[ENG-116-877a] affordance seat tap (" << x << ","
+                      << y << ") — toggling the overflow panel"
+                      << std::endl;
+            toggle_overflow_panel(action_bar_.menu_oid);
+        } else {
+            std::cerr << "[ENG-116-877a] action seat tap item=o"
+                      << s.item_oid << " title=\"" << s.title << "\""
+                      << std::endl;
+            dispatch_options_menu_item(s.item_oid);
+        }
+        return true;  // the overlay owns the gesture
+    }
+    return false;
+}
+
+// ── F-NEW-877b (S41, #599): the overflow panel law ──────────────────────────────────
+// The affordance tap opens the panel; AOSP prepares the menu before EVERY
+// display (onPrepareOptionsMenu), then the census + geometry build. The
+// recovered constants (CS-9 #599 F-NEW-658-PANEL design + the S41 run
+// evidence): 48dp rows, 16dp horizontal / 8dp vertical plate padding, a
+// 4dp gap under the bar, right edge anchored under the affordance, the
+// plate on the light popup scheme (F2F2F2 plate, #202020 row text).
+void DalvikExecutionEngine::toggle_overflow_panel(uint32_t menu_oid) {
+    if (overflow_panel_.open && overflow_panel_.menu_oid == menu_oid) {
+        close_overflow_panel();
+        return;
+    }
+    auto* act = shadow_registry_
+                    ? shadow_registry_->find_as<framework::ActivityShadow>()
+                    : nullptr;
+    auto* ms = shadow_registry_
+                   ? shadow_registry_->find_as<framework::MenuShadow>()
+                   : nullptr;
+    if (act == nullptr || ms == nullptr) return;
+    // AOSP MenuBuilder.prepareMenu: onPrepareOptionsMenu runs before every
+    // display (visibility toggles land before the census reads them).
+    const std::string act_cls = act->current_activity_class();
+    if (!act_cls.empty()) {
+        std::vector<DalvikValue> args;
+        args.push_back(DalvikValue::make_object(
+            act->current_activity_id(), act_cls));
+        args.push_back(DalvikValue::make_object(
+            menu_oid, "Landroidx/appcompat/view/menu/MenuBuilder;"));
+        DalvikValue ret;
+        DalvikExecutionResult res;
+        const bool prepared =
+            try_recursive_invoke(act_cls, "onPrepareOptionsMenu", args,
+                                 ret, res);
+        std::cerr << "[ENG-116-877b] onPrepareOptionsMenu menu=o" << menu_oid
+                  << " dispatched=" << (prepared ? 1 : 0) << std::endl;
+    }
+    const auto* items = ms->items_for(menu_oid);
+    if (items == nullptr) return;
+    // The overflow census: VISIBLE never-items in AOSP menu order.
+    std::vector<const framework::MenuShadow::MenuEntry*> ordered;
+    for (const auto& e : *items) ordered.push_back(&e);
+    std::stable_sort(ordered.begin(), ordered.end(),
+                     [](const framework::MenuShadow::MenuEntry* a,
+                        const framework::MenuShadow::MenuEntry* b) {
+                         return a->order_in_category <
+                                b->order_in_category;
+                     });
+    std::vector<const framework::MenuShadow::MenuEntry*> rows;
+    for (const auto* e : ordered) {
+        if (!e->visible) continue;
+        if (e->show_as_action & 3) continue;  // action items never panel
+        rows.push_back(e);
+    }
+    if (rows.empty()) {  // AOSP never opens an empty panel
+        close_overflow_panel();
+        return;
+    }
+    const float dens = overflow_anchor_.density > 0.0f
+                           ? overflow_anchor_.density
+                           : 2.625f;
+    const int row_h = (int)std::lround(48.0f * dens);
+    const int pad_h = (int)std::lround(8.0f * dens);
+    const int pad_l = (int)std::lround(16.0f * dens);
+    const int gap = (int)std::lround(4.0f * dens);
+    const float text_px = 14.0f * dens;  // the engine default text size
+    float max_w = 0.0f;
+    for (const auto* e : rows) {
+        auto lay = fonts::layout_text(e->title, text_px, false,
+                                      1e9f, 1, fonts::FACE_SYSTEM);
+        if (!lay.lines.empty()) max_w = std::max(max_w, lay.lines[0].width);
+    }
+    const int plate_w = (int)std::lround(max_w) + 2 * pad_l;
+    const int plate_h = 2 * pad_h + (int)rows.size() * row_h;
+    int plate_x = overflow_anchor_.tb_x + overflow_anchor_.tb_w - plate_w;
+    if (plate_x < 0) plate_x = 0;
+    int plate_y =
+        overflow_anchor_.tb_y + overflow_anchor_.tb_h + gap;
+    const int scr_h = overflow_anchor_.screen_h > 0 ? overflow_anchor_.screen_h
+                                                   : 1920;
+    if (plate_y + plate_h > scr_h)
+        plate_y = std::max(0, scr_h - plate_h);
+    overflow_panel_ = OverflowPanelState{};
+    overflow_panel_.menu_oid = menu_oid;
+    overflow_panel_.activity_id = act->current_activity_id();
+    overflow_panel_.x = plate_x;
+    overflow_panel_.y = plate_y;
+    overflow_panel_.w = plate_w;
+    overflow_panel_.h = plate_h;
+    overflow_panel_.row_h = row_h;
+    overflow_panel_.text_px = text_px;
+    int ry = plate_y + pad_h;
+    for (const auto* e : rows) {
+        overflow_panel_.rows.push_back(
+            {e->item_oid, e->title, ry, ry + row_h});
+        ry += row_h;
+    }
+    overflow_panel_.open = true;
+    std::cerr << "[ENG-116-877b] overflow panel OPEN menu=o" << menu_oid
+              << " plate=(" << plate_x << "," << plate_y << " " << plate_w
+              << "x" << plate_h << ") rows=" << rows.size()
+              << " row_h=" << row_h << std::endl;
+}
+
+void DalvikExecutionEngine::close_overflow_panel() {
+    if (overflow_panel_.open)
+        std::cerr << "[ENG-116-877b] overflow panel CLOSED" << std::endl;
+    overflow_panel_.open = false;
+    overflow_panel_.rows.clear();
+}
+
+// AOSP popup-window gesture law: while the panel is open it owns the
+// touch — a row tap dispatches its item and dismisses; ANY other tap
+// dismisses (FLAG_WATCH_OUTSIDE_TOUCH). Consumed = the activity tree
+// never sees the gesture.
+bool DalvikExecutionEngine::overflow_panel_route_tap(int x, int y) {
+    if (!overflow_panel_.open) return false;
+    const auto& p = overflow_panel_;
+    if (x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h) {
+        for (const auto& r : p.rows) {
+            if (y >= r.y0 && y < r.y1) {
+                std::cerr << "[ENG-116-877b] panel row tap item=o"
+                          << r.item_oid << " title=\"" << r.title << "\""
+                          << std::endl;
+                dispatch_options_menu_item(r.item_oid);
+                close_overflow_panel();
+                return true;
+            }
+        }
+        return true;  // plate padding: consumed, no row
+    }
+    std::cerr << "[ENG-116-877b] outside tap (" << x << "," << y
+              << ") — panel dismissed" << std::endl;
+    close_overflow_panel();
+    return true;  // the outside-touch dismissal consumes the gesture
 }
 
 // AOSP: MenuItem click → onOptionsItemSelected(MenuItem) on the activity.

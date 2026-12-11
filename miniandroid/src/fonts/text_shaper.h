@@ -193,6 +193,16 @@ public:
               float x, float y_baseline, float size_px,
               const renderer::RGBA& color, bool bold = false,
               int face_idx = FACE_SYSTEM);
+    // ── F-NEW-877c (S41, #599): the AOSP drawChild child-bounds clip —
+    // the SAME law as the ViewRenderer's F-NEW-421 L1 (ink never paints
+    // outside the view's own box), exposed for the ENGINE draw-walk's
+    // text branch. Glyph pixels landing outside [cl_l, cl_r) x [cl_t, cl_b)
+    // are dropped (the S40 menu-overlap face: the re-measured full-text
+    // box let "Show Notification" paint 316px inside a 147px cell).
+    void draw(renderer::FrameBuffer& fb, const std::string& utf8,
+              float x, float y_baseline, float size_px,
+              const renderer::RGBA& color, bool bold, int face_idx,
+              int cl_l, int cl_t, int cl_r, int cl_b);
 
     // -----------------------------------------------------------------
     // App-provided font family (generic APK asset path — AOSP

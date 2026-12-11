@@ -6,6 +6,8 @@
 
 #include "text_shaper.h"
 
+#include <climits>
+
 #include "../diagnostics/file_io_trace.h"  // #371 PHASE B6 (ST-10): font-consumer provenance
 
 #include <ft2build.h>
@@ -1217,6 +1219,17 @@ static bool raster_glyph(FT_Face face, uint32_t gid, float size_px,
 void TextShaper::draw(renderer::FrameBuffer& fb, const std::string& utf8,
                       float x, float y_baseline, float size_px,
                       const renderer::RGBA& color, bool bold, int face_idx) {
+    draw(fb, utf8, x, y_baseline, size_px, color, bold, face_idx,
+         INT_MIN, INT_MIN, INT_MAX, INT_MAX);
+}
+
+// F-NEW-877c: the clipped variant — every glyph-pixel write passes the
+// box test (the F-NEW-421 L1 law, second site). clip = INT_MIN..INT_MAX
+// means unclipped (the legacy draw above).
+void TextShaper::draw(renderer::FrameBuffer& fb, const std::string& utf8,
+                      float x, float y_baseline, float size_px,
+                      const renderer::RGBA& color, bool bold, int face_idx,
+                      int cl_l, int cl_t, int cl_r, int cl_b) {
     const ShapedText& st = shape(utf8, size_px, bold, face_idx);
     if (getenv("MINIANDROID_S109_BITMAP")) {
         std::fprintf(stderr, "[S109-SHAPE] draw '%s' glyphs=%zu avail=%d at (%f,%f) size=%f color=(%d,%d,%d,%d)\n",
@@ -1262,6 +1275,10 @@ void TextShaper::draw(renderer::FrameBuffer& fb, const std::string& utf8,
                 for (int dy = 0; dy < dh; ++dy) {
                     int sy = (dy * r.h) / dh;
                     for (int dx = 0; dx < dw; ++dx) {
+                        // F-NEW-877c: the child-bounds clip.
+                        if (gx + dx < cl_l || gx + dx >= cl_r ||
+                            gy + dy < cl_t || gy + dy >= cl_b)
+                            continue;
                         int sx = (dx * r.w) / dw;
                         const uint8_t* p = &r.bgra[(sy * r.w + sx) * 4];
                         // FreeType CBDT: premultiplied BGRA.
@@ -1316,6 +1333,10 @@ void TextShaper::draw(renderer::FrameBuffer& fb, const std::string& utf8,
                 int gy = (int)std::lround(y_baseline - g.y_offset) - r.top;
                 for (int ry = 0; ry < r.h; ++ry) {
                     for (int rx = 0; rx < r.w; ++rx) {
+                        // F-NEW-877c: the child-bounds clip.
+                        if (gx + rx < cl_l || gx + rx >= cl_r ||
+                            gy + ry < cl_t || gy + ry >= cl_b)
+                            continue;
                         const uint8_t* p = &r.bgra[(ry * r.w + rx) * 4];
                         uint8_t a = p[3];
                         if (!a) continue;
@@ -1330,6 +1351,10 @@ void TextShaper::draw(renderer::FrameBuffer& fb, const std::string& utf8,
                 int gy = (int)std::lround(y_baseline - g.y_offset) - r.top;
                 for (int ry = 0; ry < r.h; ++ry) {
                     for (int rx = 0; rx < r.w; ++rx) {
+                        // F-NEW-877c: the child-bounds clip.
+                        if (gx + rx < cl_l || gx + rx >= cl_r ||
+                            gy + ry < cl_t || gy + ry >= cl_b)
+                            continue;
                         uint8_t a = r.alpha[(size_t)ry * r.w + rx];
                         if (!a) continue;
                         renderer::RGBA px = color;

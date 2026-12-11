@@ -424,6 +424,14 @@ public:
         // item — the tap dispatch routes to onOptionsItemSelected via
         // dispatch_options_menu_item (dalvik_engine_invoke.cpp).
         uint32_t menu_item_oid = 0;
+        // ── F-NEW-877a/b (S41, #599): the overflow seat. A toolbar child
+        // carrying overflow_menu_oid != 0 is the AOSP ActionMenuPresenter
+        // overflow affordance (the kebab): its tap OPENS the overflow panel
+        // (the click walk routes it to the engine's panel law), and the
+        // draw walk paints the standard 3-dot glyph (the framework-res
+        // ic_menu_moreoverflow table is the pinned S124 frontier — the
+        // kebab geometry law paints it instead).
+        uint32_t overflow_menu_oid = 0;
         std::string adapter_class;
         // ── F-NEW-650 (S235-1, #588 Games-g1 lane): AOSP ListView(Context,
         // AttributeSet) android:entries ctor law — the widget builds its

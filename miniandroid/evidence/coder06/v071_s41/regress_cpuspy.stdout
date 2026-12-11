@@ -1,0 +1,372 @@
+[*] TRACE-LIVE enabled (bounded default preset: boot+gfx+provenance+file-io, failure-first)
+[*] DUMP-VIEW-TREE enabled (view_tree.json after final capture)
+[*] MAX-SECONDS enabled (30 s wall-clock soft budget)
+[*] Running APK: /home/z/my-project/research/cpuspy_204.apk
+[*] Output directory: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s41/regress_cpuspy
+[ROUTE] NO_PROFILE for stem=cpuspy_204 — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[TRACE] 1 RUN_START state=apk=/home/z/my-project/research/cpuspy_204.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=11.0469
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$color; offset=0x42fd static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$color; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$drawable; offset=0x4303 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$drawable; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$id; offset=0x430e static_fields=15 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$id; with_defaults=15/15
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$layout; offset=0x435a static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$layout; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$menu; offset=0x4365 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$menu; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$mipmap; offset=0x436b static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$mipmap; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$string; offset=0x4376 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/bvalosek/cpuspy/R$style; offset=0x437c static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/bvalosek/cpuspy/R$style; with_defaults=1/1
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=0
+[BOOT-RSS] stage=parse_dex rss_mb=12.2383
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/research/cpuspy_204.apk named_ids=25 types=8
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=21
+[BOOT-RSS] stage=initialize_runtime rss_mb=20.2891
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=21
+[BOOT-RSS] stage=load_classes rss_mb=20.2891
+[TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
+[DATA-ROOT] fresh-data-per-run: reset com.zoffcc.applications.cpuspy (removed 0 entries)
+[DATA-ROOT] fresh-data-per-run: reset com.zoffcc.applications.cpuspy (removed 0 entries)
+[DATA-ROOT] context package = com.zoffcc.applications.cpuspy (data dir runtime/data/data/data/com.zoffcc.applications.cpuspy)
+[S123-ACTION-REG] activities=1 action_targets=1
+FONT_SOURCE apk=/home/z/my-project/research/cpuspy_204.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 67 entries (17 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'com.bvalosek.cpuspy.ui.HomeActivity'
+[ARSC-VALUES] apk=/home/z/my-project/research/cpuspy_204.apk strings=1 colors=1 dimens=0 bools=0 integers=0 raw=0 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "CPU Spy" (resid @0x7f070000)
+[A7b] icon @0x7f060000 -> res/BW.xml (448 bytes) DECODED 189x189 adaptive-icon->rgba rgba_bytes=142884 fnv1a=0xc4c22c37ad2115c6
+[EXP093-APP] Manifest declares Application class: Lcom/bvalosek/cpuspy/CpuSpyApp; (engine binds it post-DEX-inject)
+[BMF-RESOLVER] registering resolver EARLY (entries=14)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE-AUTO] runtime/data/data/app ok=1 install store absent — nothing to auto-index
+[C7-W8] install-store auto-index root=runtime/data packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] com.zoffcc.applications.cpuspy ok=1 components: a=1 s=0 r=0 p=0
+[R341-APP] instantiating Application Lcom/bvalosek/cpuspy/CpuSpyApp; obj#14 (post-DEX-inject, AOSP order)
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Application;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Application;.<init> caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.<init>
+[EXP062-INIT] Lcom/bvalosek/cpuspy/CpuStateMonitor; static_fields=3 with_defaults=3
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init> dex_report=YES
+[TRY-ENTRY] Ljava/util/ArrayList;.<init> dex_report=YES
+[TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
+[MEM] method_exit: Lcom/bvalosek/cpuspy/CpuStateMonitor;.<init> insns=8 RSS=37.9766 MB
+[R341-APP] <init> OK
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.attachBaseContext dex_report=YES
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate dex_report=YES
+[TRY-ENTRY] Landroid/app/Application;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Application;.onCreate caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Application;.onCreate method_id=6 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate
+[S71-ANCESTRY] re-dispatch Landroid/app/Application; as Landroid/content/Context; for .onCreate
+[S186I-STUB] Landroid/content/Context;.onCreate argc=1 caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.onCreate
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.loadOffsets dex_report=YES
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.getSharedPreferences dex_report=YES
+[F-NEW-801-PREFS-A] getString key=offsets handled_heap=0
+[TRY-ENTRY] Ljava/lang/String;.length dex_report=YES
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion dex_report=YES
+[TRY-ENTRY] Ljava/io/FileInputStream;.<init> dex_report=YES
+[REC-MISS] Ljava/io/FileInputStream;.<init> caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion
+[PATH-LAW] DENIED FileInputStream "/proc/version" → FileNotFoundException (AOSP contract)
+[SYNTH-EXC] STREAM-OPEN (deferred): Ljava/io/FileNotFoundException; (/proc/version (open failed: EACCES — path is outside the Android app namespace)) method=Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion pc=4 → deferred handler @0x0x20 type=Ljava/lang/Exception;
+[TRY-ENTRY] Landroid/util/Log;.e dex_report=YES
+[REC-MISS] Landroid/util/Log;.e caller=Lcom/bvalosek/cpuspy/CpuSpyApp;.updateKernelVersion
+LOG/e/CpuSpyApp: Problem reading kernel version file
+[R341-APP] onCreate OK ins=32
+[R341-APP] identity published to ActivityShadow
+[R341-APP] bound application obj#14 (Lcom/bvalosek/cpuspy/CpuSpyApp;)
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+[F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=21)
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.attachBaseContext dex_report=YES
+[F875-TITLE] activity Lcom/bvalosek/cpuspy/ui/HomeActivity; obj#21 title="CPU Spy" (ActivityInfo.loadLabel law)
+[U0113-ACTIVITY] activity heap object #21 (Lcom/bvalosek/cpuspy/ui/HomeActivity;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lcom/bvalosek/cpuspy/ui/HomeActivity;' id=21
+[TRY-ENTRY] Landroid/app/Activity;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=1 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP062-INIT] Lcom/bvalosek/cpuspy/R$layout; static_fields=2 with_defaults=2
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=onCreate pc=7 field=Lcom/bvalosek/cpuspy/R$layout;.home_layout value=2130968576
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.setContentView dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Lcom/bvalosek/cpuspy/ui/HomeActivity; args=1 arg0_kind=0 arg0_int=2130968576
+[U007-INFLATE] setContentView(layoutResId=0x7f040000)
+[S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
+[U007-INFLATE] root_id=22 views=12 strings=0 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=22 recorded for first-traversal attach+measure
+[TRY-ENTRY] Lcom/bvalosek/cpuspy/ui/HomeActivity;.getApplicationContext dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP062-INIT] Lcom/bvalosek/cpuspy/ui/HomeActivity; static_fields=2 with_defaults=2
+[CLASS_INIT] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=<clinit> bytecode_size=1
+[MEM] method_exit: Lcom/bvalosek/cpuspy/ui/HomeActivity;.<clinit> insns=1 RSS=38.2109 MB
+[CLASS_INIT] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=<clinit> result=OK engine=0x7ffca0a78cb8 storage_size=44
+[EXP062-INIT] Lcom/bvalosek/cpuspy/R$id; static_fields=15 with_defaults=15
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=0 field=Lcom/bvalosek/cpuspy/R$id;.ui_states_view value=2130903052
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903052
+[EXP088-B-DBG] findViewById: target=0x7f03000c content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f03000c) → view_id=26
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=10 field=Lcom/bvalosek/cpuspy/R$id;.ui_kernel_string value=2130903049
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903049
+[EXP088-B-DBG] findViewById: target=0x7f030009 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030009) → view_id=33
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=20 field=Lcom/bvalosek/cpuspy/R$id;.ui_additional_states value=2130903043
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903043
+[EXP088-B-DBG] findViewById: target=0x7f030003 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030003) → view_id=29
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=30 field=Lcom/bvalosek/cpuspy/R$id;.ui_header_additional_states value=2130903047
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903047
+[EXP088-B-DBG] findViewById: target=0x7f030007 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030007) → view_id=28
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=40 field=Lcom/bvalosek/cpuspy/R$id;.ui_header_total_state_time value=2130903048
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903048
+[EXP088-B-DBG] findViewById: target=0x7f030008 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f030008) → view_id=30
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=50 field=Lcom/bvalosek/cpuspy/R$id;.ui_states_warning value=2130903053
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903053
+[EXP088-B-DBG] findViewById: target=0x7f03000d content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f03000d) → view_id=27
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=findViews pc=60 field=Lcom/bvalosek/cpuspy/R$id;.ui_total_state_time value=2130903054
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903054
+[EXP088-B-DBG] findViewById: target=0x7f03000e content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f03000e) → view_id=31
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[EXP062-INIT] Lcom/bvalosek/cpuspy/R$string; static_fields=1 with_defaults=1
+[SGET] class=Lcom/bvalosek/cpuspy/ui/HomeActivity; method=onCreate pc=28 field=Lcom/bvalosek/cpuspy/R$string;.app_name value=2131165184
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[RES-F136] getString resid=0x7f070000 → "CPU Spy"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getIntent class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP057-INTENT] getIntent → intent_id=36 (synthetic)
+[REC-MISS] Landroid/content/Intent;.getBooleanExtra caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lcom/bvalosek/cpuspy/ui/HomeActivity; runtime_class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[G07-LIFECYCLE] Lcom/bvalosek/cpuspy/ui/HomeActivity;.onStart() dispatched via DEX engine (ok=0, instructions=0)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lcom/bvalosek/cpuspy/ui/HomeActivity; runtime_class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Landroid/app/Activity; runtime_class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[REC-MISS] Landroid/app/Activity;.onResume caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onResume method_id=3 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lcom/bvalosek/cpuspy/ui/HomeActivity;
+[S186I-STUB] Landroid/content/Context;.onResume argc=1 caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume
+[REC-MISS] Landroid/os/AsyncTask;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity$RefreshStateDataTask;.<init>
+[REC-MISS] Ljava/io/FileInputStream;.<init> caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+[PATH-LAW] DENIED FileInputStream "/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state" → FileNotFoundException (AOSP contract)
+[SYNTH-EXC] STREAM-OPEN (deferred): Ljava/io/FileNotFoundException; (/sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (open failed: EACCES — path is outside the Android app namespace)) method=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates pc=6 → deferred handler @0x0x4d type=Ljava/lang/Exception;
+[REC-MISS] Landroid/util/Log;.e caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates
+LOG/e/CpuStateMonitor: Problem opening time-in-states file
+[REC-MISS] Ljava/lang/Exception;.<init> caller=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuStateMonitorException;.<init>
+[THROW759-CTOR] Ljava/lang/Exception; obj=41 argc=2
+[EXCEPTION] method=Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates pc=88 exception=Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuStateMonitorException; msg="Problem opening time-in-states file" try_range=(no try covering pc) handler=NOT_FOUND msg="Problem opening time-in-states file"
+[EXCEPTION] no handler for Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuStateMonitorException; in Lcom/bvalosek/cpuspy/CpuStateMonitor;.updateStates — unwinding frame (propagate to caller)
+[EXC-PROPAGATE] Lcom/bvalosek/cpuspy/CpuStateMonitor$CpuStateMonitorException; caught at caller Lcom/bvalosek/cpuspy/ui/HomeActivity$RefreshStateDataTask;.doInBackground invoke_pc=10 handler=0x0xe type=Ljava/lang/Exception;
+[REC-MISS] Landroid/util/Log;.e caller=Lcom/bvalosek/cpuspy/ui/HomeActivity$RefreshStateDataTask;.doInBackground
+LOG/e/CpuSpy: Problem getting CPU states
+[REC-MISS] Landroid/util/Log;.d caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.log
+LOG/d/CpuSpy: finished data update
+[REC-MISS] Landroid/widget/LinearLayout;.removeAllViews caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S27-W5-ITER-MINT] it=o44 src=o16 live_n=0
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[S27-W5-ITER-MINT] it=o45 src=o43 live_n=0
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S27-W5-ITER-MINT] it=o47 src=o16 live_n=0
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getStates
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/List;.size caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[W15-C16] dest=4 lit=8 rf_size=11
+[REC-MISS] Landroid/widget/TextView;.setVisibility caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[P1-1-VIS] view=27 Landroid/widget/TextView; visibility 8 -> 0 (requestLayout raised)
+[REC-MISS] Landroid/widget/TextView;.setVisibility caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[P1-1-VIS] view=30 Landroid/widget/TextView; visibility 0 -> 8 (requestLayout raised)
+[REC-MISS] Landroid/widget/TextView;.setVisibility caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[P1-1-VIS] view=31 Landroid/widget/TextView; visibility 0 -> 8 (requestLayout raised)
+[REC-MISS] Landroid/widget/LinearLayout;.setVisibility caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[P1-1-VIS] view=26 Landroid/widget/LinearLayout; visibility 0 -> 8 (requestLayout raised)
+[REC-MISS] Ljava/util/List;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S27-W5-ITER-MINT] it=o48 src=o16 live_n=0
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.entrySet caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Set;.iterator caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lcom/bvalosek/cpuspy/CpuStateMonitor;.getTotalStateTime
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/Math;.floor caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.sToString
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[S18M-TEXT] setText view=o31 len=7 "0:00:00"
+[REC-MISS] Ljava/util/List;.size caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/widget/TextView;.setVisibility caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/widget/TextView;.setVisibility caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.updateView
+[S18M-TEXT] setText view=o33 len=0 ""
+[F104-ATASK] Lcom/bvalosek/cpuspy/ui/HomeActivity$RefreshStateDataTask; execute → doInBackground + onPostExecute dispatched
+[G07-LIFECYCLE] Lcom/bvalosek/cpuspy/ui/HomeActivity;.onResume() dispatched via DEX engine (ok=1, instructions=21)
+[EXP088-PHASE-B] ViewShadow found: 0x562f2c047100 clickables: 0
+[EXP088-PHASE-B] No views with click listeners found
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=17 nodes=14 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/ScrollView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=31
+[BOOT-RSS] stage=execute_application rss_mb=38.6445
+[REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/ScrollView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/ScrollView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.dispatchApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onApplyWindowInsets caller=Lcom/bvalosek/cpuspy/ui/HomeActivity;.onCreate
+[F384-ROOTINSETS] root=o22 cls=Landroid/widget/LinearLayout; insets=o56 dispatched=false
+[TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
+[CONT48-F1] eager R$ harvest: 8 classes, 25 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 4/25
+[ECR-ROOT] scalar content_view_id root=22
+[P0-1-ORDER] first-traversal attach wave root=22 attached=0 (attach strictly precedes measure)
+[TEXTSHAPER] READY primary=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bold=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf fallback=/usr/share/fonts/truetype/freefont/FreeSerif.ttf emoji=/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf(strike=109) monospace=/home/z/my-project/lane_int/miniandroid/build/../runtime/data/fonts/DroidSansMono.ttf cjk=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+FONT_RESOLUTION source=SYSTEM bold=1 (app did not request an app face)
+[V1-CONTENT-BOUNDS] root=22 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=22 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=23 class=Landroid/widget/ScrollView; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=24 class=Landroid/widget/LinearLayout; text="" children=9 depth=2 pos=(0,0) size=(1080x725)
+[EXP092-RENDER] node=25 class=Landroid/widget/TextView; text="Time In State" children=0 depth=3 pos=(0,0) size=(1080x66)
+[EXP092-RENDER] node=27 class=Landroid/widget/TextView; text="No states file found. Are you sure your phone is compatible?
+
+If you are running a custom ROM or kernel, try contacting its developer to inform him that the states file is not readable." children=0 depth=3 pos=(0,66) size=(1080x296)
+[EXP092-RENDER] node=32 class=Landroid/widget/TextView; text="Kernel Info" children=0 depth=3 pos=(0,362) size=(1080x66)
+[EXP092-RENDER] node=33 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(0,428) size=(1080x22)
+[EXP092-COPY] fb has 2068912 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2068912 non-white pixels
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=88
+[BOOT-RSS] stage=render_frame rss_mb=58.125
+[EXP061] View tree dumped: 12 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s41/regress_cpuspy/view_tree.json
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=269
+[BOOT-RSS] stage=capture_output rss_mb=66.2852
+[TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 8 classes, 25 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/25
+[ECR-ROOT] scalar content_view_id root=22
+[V1-CONTENT-BOUNDS] root=22 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=22 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=23 class=Landroid/widget/ScrollView; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=24 class=Landroid/widget/LinearLayout; text="" children=9 depth=2 pos=(0,0) size=(1080x725)
+[EXP092-RENDER] node=25 class=Landroid/widget/TextView; text="Time In State" children=0 depth=3 pos=(0,0) size=(1080x66)
+[EXP092-RENDER] node=27 class=Landroid/widget/TextView; text="No states file found. Are you sure your phone is compatible?
+
+If you are running a custom ROM or kernel, try contacting its developer to inform him that the states file is not readable." children=0 depth=3 pos=(0,66) size=(1080x296)
+[EXP092-RENDER] node=32 class=Landroid/widget/TextView; text="Kernel Info" children=0 depth=3 pos=(0,362) size=(1080x66)
+[EXP092-RENDER] node=33 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(0,428) size=(1080x22)
+[EXP092-COPY] fb has 2068912 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2068912 non-white pixels
+[EXP061] View tree dumped: 12 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s41/regress_cpuspy/view_tree.json
+[TRACE] 28 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+
+=== Execution Result ===
+
+Status: SUCCESS ✅
+
+Message: Execution completed successfully [F-NEW-200 stub-census: 103 IMPLEMENTED, 2 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 2
+Execution Time: 522ms
+Errors: 0
+Warnings: 0
+
+Screenshot: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s41/regress_cpuspy/screenshot.png
+Report: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s41/regress_cpuspy/report.md

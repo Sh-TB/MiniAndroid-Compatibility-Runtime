@@ -354,12 +354,106 @@ public:
     // ── ENG-116 (MW-008): the options-menu subsystem ──
     // Once-per-activity drain: mint the Menu object, dispatch the
     // app's onCreateOptionsMenu, then materialize the toolbar action
-    // rows (one node per item, node->menu_item_oid set). Fired from
+    // rows (F-NEW-877a: the showAsAction census — only ifRoom/always
+    // VISIBLE items as 48dp cells + the overflow affordance) or seat
+    // the items in the overflow panel census. Fired from
     // stage_render_frame_impl beside the dialog delivery drain.
-    void drain_options_menu();
+    // F-NEW-877a/878: screen + density feed the 48dp cell geometry and
+    // the panel anchor (passed from the caller's ExecutionConfig; the
+    // engine has no config of its own).
+    void drain_options_menu(int screen_w, int screen_h, float density);
+    // F-NEW-877a: the action-bar synthesis law — the census (visible &&
+    // showAsAction seats, AOSP menu order), the 48dp seats + the kebab
+    // affordance (F-NEW-878 parent-type LayoutParams), the overflow
+    // anchor. Split from drain_options_menu (the orchestration) so the
+    // law battery can drive it on a synthetic menu + toolbar without an
+    // APK (the drain's own menu is minted for the app's
+    // onCreateOptionsMenu to fill).
+    void materialize_action_bar(uint32_t menu_oid, uint32_t tb_id,
+                                int screen_w, int screen_h, float density);
+    // ── F-NEW-877a/878 (S41): the ACTION-BAR SEAT state. The seats are
+    // ENGINE STATE painted as a window-level overlay (AOSP hosts the
+    // action area in the decor's overlay layer — the ActionMenuView is
+    // NOT part of the activity's content tree), never ViewShadow tree
+    // children: the toolbar's DEX onLayout re-lays ITS children with the
+    // early-frame degenerate cursor (the #348 last-good-measure family —
+    // a pinned frontier), which shoved tree-hosted seats off-screen
+    // until the app's first gather settled the measure; run-evidenced
+    // (the S41 journey frames: seats visible at 828/954 while the
+    // title/nav were still off-screen). The overlay seats keep the
+    // AOSP geometry: 48dp cells right-aligned under the bar's right
+    // edge, the kebab affordance rightmost (F-NEW-878 — the AOSP
+    // ActionMenuPresenter structure: action seats + the overflow seat).
+    struct ActionSeat {
+        bool is_affordance = false;  // the kebab (overflow) seat
+        uint32_t item_oid = 0;       // the action seat's menu item
+        std::string title;           // the action seat label
+        int x = 0, y = 0, w = 0, h = 0;  // absolute seat rect
+    };
+    struct ActionBarState {
+        uint32_t menu_oid = 0;
+        uint32_t activity_id = 0;
+        int tb_x = 0, tb_y = 0, tb_w = 0, tb_h = 0;
+        std::vector<ActionSeat> seats;
+        uint32_t text_color = 0xFFFFFFFFu;  // textColorPrimary capture
+    } action_bar_;
+    const ActionBarState& action_bar() const { return action_bar_; }
+    // The seat gesture gate (the popup-window input law — same family as
+    // overflow_panel_route_tap): a tap inside a seat routes to the
+    // affordance toggle (877b) or the item dispatch; the activity tree
+    // never sees it. Returns true when consumed.
+    bool action_bar_route_tap(int x, int y);
     // Tap dispatch: invoke the app's onOptionsItemSelected(MenuItem)
     // for a toolbar action view's item (AOSP menu-item click law).
     bool dispatch_options_menu_item(uint32_t item_oid);
+
+    // ── F-NEW-877b (S41, #599): the overflow panel law ─────────────────
+    // AOSP hosts the options overflow in a MenuPopupWindow — a SEPARATE
+    // popup window layered over the activity, NOT part of the view tree
+    // (the recovered CS-9 #599 design + the Coder-4 N37 panel law: a
+    // white plate right-anchored under the bar, one row per VISIBLE
+    // never-item, row tap → onOptionsItemSelected, outside tap closes).
+    // The panel is therefore engine state painted as an overlay after
+    // the tree walk and routed BEFORE the touch dispatcher — exactly the
+    // separate-window contract. The geometry follows the recovered
+    // constants: 48dp rows (126px @ 2.625), 16dp/8dp plate padding, a
+    // 4dp gap under the bar, right edge anchored under the affordance.
+    struct OverflowPanelRow {
+        uint32_t item_oid = 0;
+        std::string title;
+        int y0 = 0, y1 = 0;          // absolute row band (tap routing)
+    };
+    struct OverflowPanelState {
+        bool open = false;
+        uint32_t menu_oid = 0;       // the MenuBuilder this panel shows
+        uint32_t activity_id = 0;    // the activity that owns the menu
+        int x = 0, y = 0, w = 0, h = 0;   // absolute plate rect
+        int row_h = 0;               // 48dp in px
+        float text_px = 0;           // 14sp in px (the engine default)
+        std::vector<OverflowPanelRow> rows;
+    };
+    // The overflow anchor recorded at drain time (the toolbar rect +
+    // screen metrics — the panel builds from it on demand).
+    struct {
+        uint32_t menu_oid = 0;
+        int tb_x = 0, tb_y = 0, tb_w = 0, tb_h = 0;
+        int screen_w = 0, screen_h = 0;
+        float density = 2.625f;
+    } overflow_anchor_ = {};
+    OverflowPanelState overflow_panel_;
+    bool overflow_panel_open() const { return overflow_panel_.open; }
+    const OverflowPanelState& overflow_panel() const {
+        return overflow_panel_;
+    }
+    // The affordance tap: toggle the panel (open runs the AOSP
+    // onPrepareOptionsMenu pass first — AOSP prepares before EVERY
+    // display), then census + geometry.
+    void toggle_overflow_panel(uint32_t menu_oid);
+    void close_overflow_panel();
+    // Gesture routing while open: a tap inside a row dispatches its
+    // item and closes; any other tap closes (outside-touch law).
+    // Returns true when the gesture was consumed by the panel.
+    bool overflow_panel_route_tap(int x, int y);
 
     // EXP-088+ Phase 1.2 (secondary-DEX injection): Inject ALL classes from
     // ALL secondary DEX files (per_dex_raw_data_[1..N-1]) into the merged

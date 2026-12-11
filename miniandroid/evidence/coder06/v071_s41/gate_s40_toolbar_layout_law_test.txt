@@ -1,0 +1,15 @@
+== s40_toolbar_layout_law (F-NEW-876, #599) ==
+  PASS  a1_dex_placement_survives_pass — nav (0,0), title (100,10) — pre-law the pass stacked the title to (0,147) below the bar
+  PASS  a1b_flag_still_dex — the frames remain DEX-authored (not re-assigned)
+  PASS  a2_fallback_child_still_stacks — fallback stacks at the content origin (contract unchanged)
+  PASS  a5_dex_placement_survives_pass_n2 — third pass — the authority does not decay
+  PASS  a3_preface_toolbar_at_y200 — the container task rect is (0,200) — non-origin
+  PASS  a3_non_origin_container_still_stacks — the RV-corpus guard: non-origin containers keep the absolute stack (renderer rebasing is the pinned frontier)
+  PASS  a4_half_frame_ignored — dex_layout_frame without laid_out stacks (never trust a half frame)
+  PASS  b1_add_builds_list — size() == 3 after three adds
+  PASS  b2_clear_empties — clear() → size() == 0
+  PASS  b3_no_resurrection_after_clear — add-after-clear → size() == 1 (pre-law: the stale F-036 mirror tail re-materialized and the list answered 4 — the Toolbar mTempViews drift)
+  PASS  b4_mirror_tail_nulled — __array_length__ == 1 and array[1] is the null end
+  PASS  b5_get0_is_post_clear_element — get(0) == the element added after the clear
+  PASS  b6_clear_refill_cycle_stable — clear → add ×2 → size 2 (the onLayout LEFT/RIGHT/CENTER triple-pass face)
+== 13 passed, 0 failed ==

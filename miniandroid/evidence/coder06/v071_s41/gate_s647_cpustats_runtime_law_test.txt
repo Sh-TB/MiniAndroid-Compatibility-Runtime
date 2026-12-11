@@ -1,0 +1,43 @@
+== s647_cpustats_runtime_law ==
+[DATA-ROOT] app data root = /tmp/s647_store
+[SYSFS-MODEL] virtual8: 8 cores, min 300000 max 2000000 kHz, deterministic virtual data (not host telemetry)
+  PASS  g3_root_dir_allowed — category=SYSFS_VIRTUAL host=/tmp/s647_store/sys/devices/system/cpu/
+  PASS  g3_core_count_8 — cpu[0-9] dirs = 8 (the virtual8 model, not the host's)
+  PASS  g3_cpu0_cur_freq — scaling_cur_freq(cpu0)=1400000 (1400000 expected)
+  PASS  g3_max_freq_all_cores — cpuinfo_max_freq(cpu7)=2000000
+  PASS  g3_min_freq — cpuinfo_min_freq=300000
+  PASS  g3_time_in_state — time_in_state[0]='300000 1200' (deterministic table)
+[NOTIFY] id=10 title="CPU Usage 1.4 GHz"
+  PASS  g1_notify_stores_row — id=10 → obj#7 (UsageUpdateService face)
+[NOTIFY] id=10
+  PASS  g1_notify_overwrites_id — id=10 → obj#8
+  PASS  g1_cancel_removes — id=10 erased
+[NOTIFY] id=20
+[NOTIFY] id=11
+  PASS  g1_cancel_all_clears — rows 20+11 cleared (stopResident face)
+[RCL-REG] list=o10 callback=o11 (the live-update channel)
+  PASS  g2_register_true — register(callback) → true
+[RCL-REG] list=o10 callback=o11 (the live-update channel)
+  PASS  g2_begin_broadcast_count — beginBroadcast()=1 (duplicate ignored — AOSP cookie law)
+  PASS  g2_get_broadcast_item — getBroadcastItem(0)=obj#11 (the app's IUsageUpdateCallback binder)
+  PASS  g2_outside_broadcast_null — getBroadcastItem after finishBroadcast → null (AOSP)
+[ROUTE-PROBE] domain-chain myLooper
+  PASS  f689_main_thread_looper — main face → the Looper singleton (current==main)
+[ROUTE-PROBE] domain-chain myLooper
+[F689-MYLOOPER] null (drained worker has no looper)
+  PASS  f689_worker_looper_null — drained worker (GatherThread body) → null → Dispatchers.Main must POST (the row-data crossing)
+[ROUTE-PROBE] domain-chain myLooper
+  PASS  f689_identity_restored — save/restore law leaves the main face intact
+  PASS  f866_threadshadow_present — the yielded-thread registry exists
+  PASS  f866_no_bodies_initial — empty registry reports no pending bodies
+  PASS  f866_earliest_wake_max — earliest wake on empty registry = INT64_MAX
+  PASS  f866_body_pending — a parked body is pending work
+  PASS  f866_earliest_wake_5000 — earliest parked wake = 5000 (the run-A park)
+  PASS  f866_not_due_early — poll-timeout before the wake returns nothing
+  PASS  f866_due_at_wake — the boundary at/after the wake resumes the body
+  PASS  f866_resumed_body_unregistered — the resumed body leaves the pending set
+  PASS  f868_shape_unknown_initial — unclassified before the first park
+  PASS  f868_sleep_first_sticky — classified sleep-first (bridge-only prefix)
+  PASS  f868_shape_not_rederived — classify() on a known body is a no-op (sticky law)
+  PASS  f868_work_first_classified — a work-first body keeps the unmodified resume cadence
+s647: 29/29

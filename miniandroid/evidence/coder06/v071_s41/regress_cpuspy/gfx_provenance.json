@@ -1,0 +1,49 @@
+{
+ "chain_law": "C7: FIRST_DIVERGENCE = first applicable bit=0 while all earlier applicable bits=1",
+ "drops": {
+  "events": 0,
+  "frames": 0
+ },
+ "events": [],
+ "frame_census": [
+  {
+   "frame": 0,
+   "nonwhite_px": 2068912,
+   "top_colors_rgb": [
+    1184274,
+    4855061,
+    1842204,
+    16764370,
+    16777215,
+    12487566,
+    13211290,
+    9329244
+   ],
+   "total_px": 2073600,
+   "unique_colors": 402
+  },
+  {
+   "frame": 1,
+   "nonwhite_px": 2068912,
+   "top_colors_rgb": [
+    1184274,
+    4855061,
+    1842204,
+    16764370,
+    16777215,
+    12487566,
+    13211290,
+    9329244
+   ],
+   "total_px": 2073600,
+   "unique_colors": 402
+  }
+ ],
+ "instrument": "MINIANDROID_GFX_PROVENANCE",
+ "screenshot": {
+  "SCREENSHOT_CAPTURED": true,
+  "nonwhite_px": 2068912,
+  "path": "/home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s41/regress_cpuspy/screenshot.png",
+  "unique_colors": 463
+ }
+}

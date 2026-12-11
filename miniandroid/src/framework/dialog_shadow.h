@@ -277,17 +277,38 @@ public:
         std::string title;       // resolved string
         int32_t icon_res = 0;    // android:icon resid (0 = none)
         bool enabled = true;
+        // ── F-NEW-877a (S41, #599): the AOSP action-census fields. AOSP
+        // MenuInflater.parseMenu reads android:showAsAction /
+        // app:showAsAction (INT_ENUM: 0 never, 1 ifRoom, 2 always —
+        // the withText/collapseActionView bits are display hints, not
+        // seats) and android:orderInCategory into MenuItemImpl; Menu.add
+        // carries (groupId, itemId, ORDER, title). MenuItem.setVisible /
+        // setShowAsAction mutate the SAME entry. The 877a toolbar
+        // synthesis and the 877b overflow-panel census read ONE store.
+        int32_t show_as_action = 0;   // AOSP showAsAction flags
+        int32_t order_in_category = 0; // android:orderInCategory / add() order
+        bool visible = true;          // MenuItem.setVisible state
     };
 
     // engine-side accessors (the row materializer + tap dispatch)
     const std::vector<MenuEntry>* items_for(uint32_t menu_oid) const;
-    // mint + register one item; returns the MenuItemImpl object id
+    // mint + register one item; returns the MenuItemImpl object id.
+    // F-NEW-877a: the action-census fields ride along (defaults = the
+    // pre-877a behavior for every existing caller).
     uint32_t add_item(uint32_t menu_oid, int32_t item_id,
-                      const std::string& title, int32_t icon_res);
+                      const std::string& title, int32_t icon_res,
+                      int32_t show_as_action = 0,
+                      int32_t order_in_category = 0);
     // resolve an item oid → its entry (nullptr when unknown)
     const MenuEntry* entry_for_item(uint32_t item_oid) const;
     // the menu a tap dispatch belongs to (0 when unknown)
     uint32_t menu_for_item(uint32_t item_oid) const;
+    // ── F-NEW-877a: the MenuItem.setVisible / setShowAsAction store laws
+    // (previously accepted-and-dropped — the S40 square-cell synthesis
+    // could not tell an ifRoom item from a never item, and a hidden item
+    // materialized anyway). Returns true when the item was found.
+    bool set_item_visible(uint32_t item_oid, bool visible);
+    bool set_item_show_as_action(uint32_t item_oid, int32_t flags);
 
 private:
     std::map<uint32_t, std::vector<MenuEntry>> menus_;

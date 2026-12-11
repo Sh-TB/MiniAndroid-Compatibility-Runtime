@@ -6197,6 +6197,138 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         }
     }
 
+    // ── F-NEW-879 (S41, #599): the Html.fromHtml text-content law ──────
+    // AOSP Html.fromHtml(String) parses HTML into a styled Spanned. The
+    // minimal CORRECT behavior for the text pipeline is the TEXT CONTENT:
+    // the tag-stripped, entity-decoded string (<br> and paragraph ends
+    // become newlines; every other tag — <a>/<b>/<pre>/… — is dropped,
+    // its inner text kept) returned as a non-null CharSequence. The
+    // styled-span presentation (bold faces, ClickableSpan links) is the
+    // recorded frontier — the same honest-subset posture as the S241
+    // String laws and the F-NEW-644 span no-ops. Pre-law: NO handler
+    // existed in this lane, the null return tripped the Kotlin @NotNull
+    // intrinsic ("fromHtml(...) must not be null", Lq0/d;.d pc=23) and
+    // killed CPU Stats' AboutActivity.onCreate mid-chain — the S41
+    // journey's first entry into the About face (the menu that opens it
+    // was the S40 frontier; the old-lineage CS-11 golden had its own
+    // about chain, never ported).
+    if (class_name == "Landroid/text/Html;" && method == "fromHtml" &&
+        !args.empty()) {
+        // static call: args[0] = the HTML source (a virtual-dispatch
+        // receiver slot would shift it to args[1] — accept either).
+        std::string html;
+        bool got = false;
+        for (const DalvikValue& cand : args) {
+            if (cand.type == DalvikType::STRING_REF) {
+                html = cand.string_val;
+                got = true;
+                break;
+            }
+            if (cand.type == DalvikType::OBJECT_REF && cand.object_id != 0 &&
+                heap_.has_object(cand.object_id)) {
+                auto fv = heap_.get_object_field(cand.object_id, "value");
+                if (!fv.has_value())
+                    fv = heap_.get_object_field(cand.object_id, "text");
+                if (fv.has_value() && fv->type == DalvikType::STRING_REF) {
+                    html = fv->string_val;
+                    got = true;
+                    break;
+                }
+            }
+        }
+        if (!got) {
+            // no string source: AOSP would return an empty Spanned for
+            // null input throws NPE — the Kotlin checkNotNull gate is the
+            // caller's; answer an EMPTY non-null span (honest subset).
+            result = DalvikValue::make_string("", 0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // The tag-strip + entity-decode pass (single scan, no regex).
+        std::string out;
+        out.reserve(html.size());
+        size_t i = 0;
+        while (i < html.size()) {
+            const char c = html[i];
+            if (c == '<') {
+                const size_t close = html.find('>', i);
+                if (close == std::string::npos) break;  // malformed tail
+                const std::string tag = html.substr(i + 1, close - i - 1);
+                // normalize: lowercase, trimmed
+                std::string t;
+                for (char ch : tag)
+                    if (!std::isspace(static_cast<unsigned char>(ch)))
+                        t += static_cast<char>(
+                            std::tolower(static_cast<unsigned char>(ch)));
+                if (t.rfind("br", 0) == 0)          // <br> <br/>
+                    out += '\n';
+                else if (t == "/p" || t.rfind("/p", 0) == 0)
+                    out += '\n';                     // paragraph end
+                // every other tag: dropped (inner text kept)
+                i = close + 1;
+                continue;
+            }
+            if (c == '&') {
+                const size_t semi = html.find(';', i);
+                if (semi != std::string::npos && semi - i <= 10) {
+                    const std::string ent = html.substr(i + 1, semi - i - 1);
+                    if (ent == "amp") out += '&';
+                    else if (ent == "lt") out += '<';
+                    else if (ent == "gt") out += '>';
+                    else if (ent == "quot") out += '"';
+                    else if (ent == "apos" || ent == "#39") out += '\'';
+                    else if (ent == "nbsp") out += ' ';
+                    else if (!ent.empty() && ent[0] == '#' &&
+                             ent.size() > 1) {
+                        // numeric entity &#NNN;
+                        long code = strtol(ent.c_str() + 1, nullptr, 10);
+                        if (code > 0 && code < 0x110000) {
+                            // UTF-8 encode
+                            if (code < 0x80) out += (char)code;
+                            else if (code < 0x800) {
+                                out += (char)(0xC0 | (code >> 6));
+                                out += (char)(0x80 | (code & 0x3F));
+                            } else {
+                                out += (char)(0xE0 | (code >> 12));
+                                out += (char)(0x80 | ((code >> 6) & 0x3F));
+                                out += (char)(0x80 | (code & 0x3F));
+                            }
+                        }
+                    } else {
+                        out += html.substr(i, semi - i + 1);  // unknown: keep
+                    }
+                    i = semi + 1;
+                    continue;
+                }
+            }
+            out += c;
+            ++i;
+        }
+        // collapse 3+ newlines, trim the edges (AOSP paragraph margins
+        // are presentation, not content)
+        std::string collapsed;
+        int nl = 0;
+        for (char ch : out) {
+            if (ch == '\n') {
+                if (++nl <= 2) collapsed += ch;
+            } else {
+                nl = 0;
+                collapsed += ch;
+            }
+        }
+        size_t b = collapsed.find_first_not_of(" \t\r\n");
+        size_t e = collapsed.find_last_not_of(" \t\r\n");
+        if (b == std::string::npos) collapsed.clear();
+        else collapsed = collapsed.substr(b, e - b + 1);
+        result = DalvikValue::make_string(collapsed, 0);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        std::cerr << "[F-NEW-879] Html.fromHtml chars=" << html.size()
+                  << " -> text chars=" << collapsed.size() << " \""
+                  << collapsed.substr(0, 48) << "\""
+                  << std::endl;
+        return true;
+    }
+
     // ── F-NEW-644 (#599 CS-3): SpannableStringBuilder joins the real
     // char-accumulation arm (the sb_value heap convention). The app
     // builds EVERY screen string through SpannableStringBuilder and

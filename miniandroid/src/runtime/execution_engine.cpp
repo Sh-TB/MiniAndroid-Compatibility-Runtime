@@ -1311,6 +1311,15 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                                         n->menu_item_oid)) {
                                     return true;
                                 }
+                                // ── F-NEW-877b (S41, #599): the overflow
+                                // affordance (the kebab seat) toggles the
+                                // overflow panel — the AOSP
+                                // ActionMenuPresenter overflow law.
+                                if (n->overflow_menu_oid != 0) {
+                                    dalvik_engine_.toggle_overflow_panel(
+                                        n->overflow_menu_oid);
+                                    return true;
+                                }
                                 const bool is_adapter =
                                     n->class_desc.find("AdapterView;") != std::string::npos ||
                                     n->class_desc.find("ListView;") != std::string::npos ||
@@ -3985,8 +3994,10 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
     dalvik_engine_.deliver_pending_dialog_callbacks();
     // ENG-116 (MW-008): the options-menu drain — the AOSP first-frame
     // invalidateOptionsMenu face, once per activity (see
-    // DalvikExecutionEngine::drain_options_menu).
-    dalvik_engine_.drain_options_menu();
+    // DalvikExecutionEngine::drain_options_menu). F-NEW-877a: the screen
+    // + density feed the 48dp cell geometry and the overflow-panel anchor.
+    dalvik_engine_.drain_options_menu(config.screen_width,
+                                      config.screen_height, config.density);
     // ── CONT-65 F-NEW-355: vsync display-tick law. One vsync per RENDERED
     // frame when no Choreographer callbacks are pending (with pending
     // callbacks take_due_callbacks owns this vsync's tick — no double
@@ -5302,9 +5313,19 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                             lx = (float)right - node->padding_right - ln.width;
                                         float above = li < lay.line_above.size()
                                                     ? lay.line_above[li] : lay.ascent;
+                                        // F-NEW-877c (S41, #599): the
+                                        // AOSP drawChild child-bounds clip
+                                        // (View.draw clips content to the
+                                        // view box — the F-NEW-421 L1 law,
+                                        // second site). The S40 overlap
+                                        // face: the re-measured full-text
+                                        // box painted 316px of "Show
+                                        // Notification" across three
+                                        // 147px cells.
                                         fonts::TextShaper::instance().draw(
-                                            fb, ln.text, lx, v + above, ts, tcol,
-                                            node->text_bold, face_idx);
+                                            fb, ln.text, lx, v + above, ts,
+                                            tcol, node->text_bold, face_idx,
+                                            left, top, right, bottom);
                                     }
                                     v += li < lay.line_boxes.size()
                                        ? lay.line_boxes[li] : lay.line_height;
@@ -6822,6 +6843,145 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 queue.push_back(*it);
                             }
                             }  // !children_pushed
+                        }
+
+                        // ── F-NEW-877a/878 (S41, #599): the ACTION-BAR
+                        // SEAT overlay. AOSP hosts the toolbar's action
+                        // area in the decor's overlay layer (the
+                        // ActionMenuView is NOT part of the activity's
+                        // content tree) — the seats paint from the engine
+                        // state at the AOSP geometry (48dp cells,
+                        // right-aligned; the kebab rightmost), immune to
+                        // the content tree's early-frame measure state
+                        // (the #348 last-good-measure frontier,
+                        // run-evidenced: the S41 journey frames show the
+                        // seats while the title/nav are still degenerate).
+                        if (!dalvik_engine_.action_bar().seats.empty()) {
+                            const auto& ab = dalvik_engine_.action_bar();
+                            for (const auto& s : ab.seats) {
+                                const int sl = std::max(0, s.x),
+                                          st = std::max(0, s.y);
+                                const int sr = std::min(
+                                    (int)fb.get_width(), s.x + s.w);
+                                const int sb = std::min(
+                                    (int)fb.get_height(), s.y + s.h);
+                                if (sr <= sl || sb <= st) continue;
+                                if (s.is_affordance) {
+                                    // The kebab glyph law: three 4dp dots
+                                    // on a 2dp gap, centered, tinted by
+                                    // the seat's textColorPrimary capture.
+                                    const int dot = (int)std::lround(
+                                        4.0f * config.density);
+                                    const int dot_gap = (int)std::lround(
+                                        2.0f * config.density);
+                                    const int scx = s.x + s.w / 2;
+                                    const int scy = s.y + s.h / 2;
+                                    const int total =
+                                        3 * dot + 2 * dot_gap;
+                                    renderer::RGBA kc{
+                                        uint8_t((ab.text_color >> 16) &
+                                                0xFF),
+                                        uint8_t((ab.text_color >> 8) &
+                                                0xFF),
+                                        uint8_t(ab.text_color & 0xFF),
+                                        uint8_t((ab.text_color >> 24) &
+                                                0xFF)};
+                                    for (int k = 0; k < 3; ++k) {
+                                        const int dy0 = scy - total / 2 +
+                                                        k * (dot + dot_gap);
+                                        const int dx0 = scx - dot / 2;
+                                        for (int py = 0; py < dot; ++py)
+                                            for (int px = 0; px < dot;
+                                                 ++px)
+                                                fb.set_pixel(dx0 + px,
+                                                             dy0 + py, kc);
+                                    }
+                                } else {
+                                    // The action-cell label: the item
+                                    // TITLE (the unpainted-icon
+                                    // degradation contract, recovered CS-9
+                                    // 659b), single line, left-aligned,
+                                    // CLIPPED at the cell bounds (the
+                                    // F-NEW-877c draw clip law).
+                                    const float ts =
+                                        14.0f * config.density;
+                                    auto lay = fonts::layout_text(
+                                        s.title, ts, false,
+                                        (float)s.w, 1, fonts::FACE_SYSTEM);
+                                    if (!lay.lines.empty()) {
+                                        const float block_h =
+                                            lay.block_height();
+                                        float v =
+                                            (float)s.y +
+                                            ((float)s.h - block_h) / 2.0f;
+                                        float above =
+                                            !lay.line_above.empty()
+                                                ? lay.line_above[0]
+                                                : lay.ascent;
+                                        renderer::RGBA tc{
+                                            uint8_t((ab.text_color >> 16) &
+                                                    0xFF),
+                                            uint8_t((ab.text_color >> 8) &
+                                                    0xFF),
+                                            uint8_t(ab.text_color & 0xFF),
+                                            uint8_t((ab.text_color >> 24) &
+                                                    0xFF)};
+                                        fonts::TextShaper::instance().draw(
+                                            fb, lay.lines[0].text,
+                                            (float)s.x, v + above, ts, tc,
+                                            false, fonts::FACE_SYSTEM, sl,
+                                            st, sr, sb);
+                                    }
+                                }
+                                frame_census_.app_draw_ops++;
+                            }
+                        }
+                        // ── F-NEW-877b (S41, #599): the overflow panel
+                        // overlay. AOSP hosts the options overflow in a
+                        // MenuPopupWindow — a SEPARATE popup window
+                        // layered over the activity, never part of the
+                        // view tree — so the panel paints AFTER the tree
+                        // walk, from the engine's panel state (the
+                        // recovered CS-9 #599 plate design: light plate
+                        // #F2F2F2, right-anchored under the bar, 48dp
+                        // rows, dark #202020 row text, single line).
+                        if (dalvik_engine_.overflow_panel_open()) {
+                            const auto& p = dalvik_engine_.overflow_panel();
+                            const int pl = std::max(0, p.x),
+                                      pt = std::max(0, p.y);
+                            const int prr = std::min((int)fb.get_width(),
+                                                    p.x + p.w),
+                                      pbb = std::min((int)fb.get_height(),
+                                                    p.y + p.h);
+                            const renderer::RGBA plate{242, 242, 242, 255};
+                            for (int yy = pt; yy < pbb; ++yy)
+                                for (int xx = pl; xx < prr; ++xx)
+                                    fb.set_pixel(xx, yy, plate);
+                            const int pad_l =
+                                (int)std::lround(16.0f * config.density);
+                            const float avail =
+                                (float)std::max(0, p.w - 2 * pad_l);
+                            const renderer::RGBA ink{32, 32, 32, 255};
+                            for (const auto& r : p.rows) {
+                                auto lay = fonts::layout_text(
+                                    r.title, p.text_px, false, avail, 1,
+                                    fonts::FACE_SYSTEM, 1.0f, 0.0f, true,
+                                    false, 3 /*ellipsize END*/);
+                                if (lay.lines.empty()) continue;
+                                const float block_h = lay.block_height();
+                                float v = (float)r.y0 +
+                                          ((float)(r.y1 - r.y0) - block_h) /
+                                              2.0f;
+                                float above =
+                                    !lay.line_above.empty() ? lay.line_above[0]
+                                                            : lay.ascent;
+                                fonts::TextShaper::instance().draw(
+                                    fb, lay.lines[0].text,
+                                    (float)(p.x + pad_l), v + above,
+                                    p.text_px, ink, false,
+                                    fonts::FACE_SYSTEM, pl, pt, prr, pbb);
+                            }
+                            frame_census_.app_draw_ops++;
                         }
 
                         // CAMPAIGN 013 (screen-level placeholder gate): if the
@@ -9537,6 +9697,26 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
                               << config.screen_height << std::endl;
                 }
             }
+            // ── F-NEW-877a/877b (S41, #599): the overlay gesture gate
+            // — the SAME law as stage_tap (the seats + the open panel
+            // own their touches before the activity tree; AOSP decor
+            // overlay + MenuPopupWindow input law).
+            if (dalvik_engine_.action_bar_route_tap((int)tpx, (int)tpy) ||
+                (dalvik_engine_.overflow_panel_open() &&
+                 dalvik_engine_.overflow_panel_route_tap((int)tpx,
+                                                         (int)tpy))) {
+                std::cerr << "[F117-TAP] frame " << k << " (" << tpx << ","
+                          << tpy << ") consumed by the action-bar/panel"
+                            " overlay"
+                          << std::endl;
+                hs->advance_virtual(50);  // the gesture window
+                if (!stage_render_frame(result, config)) {
+                    std::cerr << "[P1-6-RENDER] overlay-gesture render "
+                                 "FAILED"
+                              << std::endl;
+                }
+                continue;  // the dispatcher never sees the gesture
+            }
             auto down_rec = touch_dispatcher_->dispatch(
                 tap_root, {framework::TouchAction::DOWN, tpx, tpy});
             const uint32_t tap_target = down_rec.value("target_view_id", 0u);
@@ -11692,6 +11872,79 @@ bool ExecutionEngine::stage_tap(ExecutionResult& result,
     };
 
     for (const auto& [px, py] : config.tap_sequence) {
+        // ── F-NEW-877a/877b (S41, #599): the action-bar/panel gesture
+        // gate. The seats + the panel are WINDOW-LEVEL overlays (the AOSP
+        // decor overlay + MenuPopupWindow): they own their gestures
+        // BEFORE the activity tree — the dispatcher is bypassed for a
+        // tap inside a seat; while the panel is open it owns EVERY touch
+        // (a row tap dispatches its item and dismisses; any other tap
+        // dismisses and is consumed — FLAG_WATCH_OUTSIDE_TOUCH).
+        if (dalvik_engine_.action_bar_route_tap((int)px, (int)py)) {
+            nlohmann::json sr;
+            sr["gesture"] = "TAP";
+            sr["routed_by"] = "F-NEW-877a action-bar seat overlay";
+            manifest["events"].push_back(sr);
+            drain_quiescent(&all_drains);
+            if (!stage_render_frame(result, config)) {
+                std::cerr << "[P1-6-RENDER] seat-gesture render FAILED"
+                          << std::endl;
+            }
+            if (framebuffer_.size() == last_saved_fb.size() &&
+                framebuffer_ != last_saved_fb) {
+                std::string png_sha;
+                nlohmann::json f;
+                f["index"] = frame_index;
+                char name[32];
+                snprintf(name, sizeof name, "frame_%03d.png", frame_index);
+                f["file"] = name;
+                f["event"] = "action-bar seat gesture (F-NEW-877a)";
+                save_frame(frames_dir + "/" + name, &png_sha);
+                f["png_sha256"] = png_sha;
+                f["visible_texts"] = collect_texts();
+                manifest["frames"].push_back(f);
+                frame_index++;
+                last_saved_fb = framebuffer_;
+            }
+            continue;
+        }
+        if (dalvik_engine_.overflow_panel_open()) {
+            const bool consumed = dalvik_engine_.overflow_panel_route_tap(
+                (int)px, (int)py);
+            nlohmann::json pr;
+            pr["gesture"] = "TAP";
+            pr["routed_by"] = "F-NEW-877b overflow panel";
+            pr["consumed_by_panel"] = consumed;
+            pr["panel_open_after"] =
+                dalvik_engine_.overflow_panel_open();
+            manifest["events"].push_back(pr);
+            std::cerr << "[G06-TAP] panel-gate tap (" << px << "," << py
+                      << ") consumed=" << consumed << std::endl;
+            // The row dispatch may start an activity / post runnables —
+            // drain the one virtual queue (the same quiescence law as the
+            // normal UP path) before the evidence frame is captured.
+            drain_quiescent(&all_drains);
+            if (!stage_render_frame(result, config)) {
+                std::cerr << "[P1-6-RENDER] panel frame render FAILED"
+                          << std::endl;
+            }
+            if (framebuffer_.size() == last_saved_fb.size() &&
+                framebuffer_ != last_saved_fb) {
+                std::string png_sha;
+                nlohmann::json f;
+                f["index"] = frame_index;
+                char name[32];
+                snprintf(name, sizeof name, "frame_%03d.png", frame_index);
+                f["file"] = name;
+                f["event"] = "overflow panel gesture (F-NEW-877b)";
+                save_frame(frames_dir + "/" + name, &png_sha);
+                f["png_sha256"] = png_sha;
+                f["visible_texts"] = collect_texts();
+                manifest["frames"].push_back(f);
+                frame_index++;
+                last_saved_fb = framebuffer_;
+            }
+            continue;
+        }
         // ── t0: ACTION_DOWN ──────────────────────────────────────────────
         auto down_rec = touch_dispatcher_->dispatch(
             root_id, {framework::TouchAction::DOWN, px, py});
