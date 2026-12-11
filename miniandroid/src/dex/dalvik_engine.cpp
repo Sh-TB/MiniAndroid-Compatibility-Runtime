@@ -41687,6 +41687,10 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                           DalvikValue& result,
                                           ApiCallTrace::Status& status,
                                           uint32_t method_idx_hint) {
+    // ── W23-1 (mc2, PART 5): the deterministic execution tick (the
+    // monolith mirror of the app_runtime-domain law; one counter, one
+    // truth — see dalvik_engine_impl.h for the full law note).
+    ++det_insn_clock_;
     bridge_census_init();
     // F-NEW-752 diagnostic: the SECOND bridge_to_api entry — records the
     // io family calls that cross THIS entry (the invoke-virtual dispatch
@@ -83932,33 +83936,36 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     }
 
     // ────────────────────────────────────────────────────────────────────────
-    // EXP-043 Phase 3: System.currentTimeMillis() → long
+    // W23-1 (mc2, PART 5): System.currentTimeMillis() → the DETERMINISTIC
+    // VIRTUAL wall clock (the monolith mirror; was: the host system_clock
+    // — the dooz coin-flip contributor per the #573 W23 correction).
     // ────────────────────────────────────────────────────────────────────────
     if (method == "currentTimeMillis" &&
         class_name.find("System") != std::string::npos) {
         status = ApiCallTrace::Status::IMPLEMENTED;
-        auto now = std::chrono::system_clock::now();
-        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-            now.time_since_epoch()).count();
+        const int64_t w23_ms = kW23WallAnchorMs +
+            (int64_t)((det_insn_clock_ * (uint64_t)kW23NsPerTick) / 1000000ULL);
         DalvikValue v;
         v.type = DalvikType::INT64;
-        v.long_val = static_cast<int64_t>(ms);
+        v.long_val = w23_ms;
         result = v;
         return true;
     }
 
     // ────────────────────────────────────────────────────────────────────────
-    // EXP-043 Phase 3: System.nanoTime() → long
+    // W23-1 (mc2, PART 5): System.nanoTime() → the DETERMINISTIC VIRTUAL
+    // monotonic clock (the monolith mirror; was: the host
+    // high_resolution_clock — root source #1 of the dooz coin-flip per
+    // the #573 W23 correction). anchor + det_insn_clock_ × 400ns.
     // ────────────────────────────────────────────────────────────────────────
     if (method == "nanoTime" &&
         class_name.find("System") != std::string::npos) {
         status = ApiCallTrace::Status::IMPLEMENTED;
-        auto now = std::chrono::high_resolution_clock::now();
-        auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-            now.time_since_epoch()).count();
+        const int64_t w23_ns = kW23NanoAnchorNs +
+            (int64_t)(det_insn_clock_ * (uint64_t)kW23NsPerTick);
         DalvikValue v;
         v.type = DalvikType::INT64;
-        v.long_val = static_cast<int64_t>(ns);
+        v.long_val = w23_ns;
         result = v;
         return true;
     }

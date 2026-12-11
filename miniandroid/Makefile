@@ -608,6 +608,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s40_toolbar_layout_law_test \
 	s_c10_hardware_pm_law_test \
 	s41_options_menu_law_test \
+	w23_nano_family_test \
 	s254_version_identity_law_test s17_focus_laws_test \
 	s18_dimension_rounding_laws_test s18_weightsum_laws_test \
 	s18_text_layout_laws_test s18_sql_shadow_laws_test \
@@ -708,6 +709,11 @@ endef
 # mid-session. battery-seq builds, runs, and DELETES one binary at a time
 # over the full TEST_LAW list — the sequential battery path for this
 # container class (the all-green 75/75 run path).
+# W23-1 (mc2, PART 5): the deterministic-nano probe alias —
+# the exact command from the #573 W23 next-session queue.
+w23_nano_family: $(BUILDDIR)/tests/w23_nano_family_test
+	$(BUILDDIR)/tests/w23_nano_family_test
+
 battery-seq:
 	@failed=0; total=0; \
 	for t in $(TEST_LAW); do \

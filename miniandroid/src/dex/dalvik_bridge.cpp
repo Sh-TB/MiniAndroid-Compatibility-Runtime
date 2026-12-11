@@ -98,6 +98,12 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                           DalvikValue& result,
                                           ApiCallTrace::Status& status,
                                           uint32_t method_idx_hint) {
+    // ── W23-1 (mc2, PART 5): the deterministic execution tick — EVERY
+    // bridge dispatch advances the virtual clock, whichever domain the
+    // call routes to (the choke point every framework-visible call
+    // passes; see dalvik_engine_impl.h for the full law note).
+    // Monotonic: the counter never moves back.
+    ++det_insn_clock_;
     bridge_census_init();
     if (diag_env("MINIANDROID_BRIDGE_ROUTE")) {
         static thread_local uint64_t brc = 0;

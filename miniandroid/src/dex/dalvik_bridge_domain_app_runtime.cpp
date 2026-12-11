@@ -9544,33 +9544,47 @@ bool DalvikExecutionEngine::bridge_domain_app_runtime(
     }
 
     // ────────────────────────────────────────────────────────────────────────
-    // EXP-043 Phase 3: System.currentTimeMillis() → long
+    // EXP-043 Phase 3 → W23-1 (mc2, PART 5): System.currentTimeMillis()
+    // → the DETERMINISTIC VIRTUAL wall clock. Was: the HOST system_clock
+    // — one of the two host-clock leaks that made same-binary dooz runs
+    // ~50% coin flips (the #573 W23 correction). Now: the same
+    // det_insn_clock_ counter's wall shape (anchor 1600000000000ms +
+    // ticks×400ns → ms) — monotonic, deterministic, same execution ⇒
+    // same sequence.
     // ────────────────────────────────────────────────────────────────────────
     if (method == "currentTimeMillis" &&
         class_name.find("System") != std::string::npos) {
         status = ApiCallTrace::Status::IMPLEMENTED;
-        auto now = std::chrono::system_clock::now();
-        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-            now.time_since_epoch()).count();
+        const int64_t w23_ms = kW23WallAnchorMs +
+            (int64_t)((det_insn_clock_ * (uint64_t)kW23NsPerTick) / 1000000ULL);
         DalvikValue v;
         v.type = DalvikType::INT64;
-        v.long_val = static_cast<int64_t>(ms);
+        v.long_val = w23_ms;
         result = v;
         return true;
     }
 
     // ────────────────────────────────────────────────────────────────────────
-    // EXP-043 Phase 3: System.nanoTime() → long
+    // EXP-043 Phase 3 → W23-1 (mc2, PART 5): System.nanoTime() → the
+    // DETERMINISTIC VIRTUAL monotonic clock. Was: the HOST
+    // high_resolution_clock — ROOT SOURCE #1 of the dooz coin-flip
+    // (the #573 W23 correction: the kotlinx dispatcher workers branch
+    // on it; the same-binary good/bad log pair diverges exactly at the
+    // Lsr.run interleave where the BAD path wrote a real 1.79e18 host
+    // nanotime into Lsr.h). Now: anchor 1600000000000000000 +
+    // det_insn_clock_ × 400ns (the W23-recorded law, re-derived; the
+    // lane's fix attempt #1 with this shape reached 4/10 — the clock
+    // alone is necessary but not sufficient, the remaining candidates
+    // swept by the w23_nano_family gate + the dooz 10-cold gate).
     // ────────────────────────────────────────────────────────────────────────
     if (method == "nanoTime" &&
         class_name.find("System") != std::string::npos) {
         status = ApiCallTrace::Status::IMPLEMENTED;
-        auto now = std::chrono::high_resolution_clock::now();
-        auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
-            now.time_since_epoch()).count();
+        const int64_t w23_ns = kW23NanoAnchorNs +
+            (int64_t)(det_insn_clock_ * (uint64_t)kW23NsPerTick);
         DalvikValue v;
         v.type = DalvikType::INT64;
-        v.long_val = static_cast<int64_t>(ns);
+        v.long_val = w23_ns;
         result = v;
         return true;
     }

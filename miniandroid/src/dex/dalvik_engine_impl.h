@@ -1247,6 +1247,28 @@ public:
     int vsync_keepalive_enabled_ = -1;     // tri-state env verdict cache
     uint64_t vsync_tick_interval_ = 0;     // env-tunable cadence cache (256K default)
 
+    // ── W23-1 (mc2, PART 5 — re-derived from the #573 W23 correction
+    // record; the lane's own patch was never published): the
+    // DETERMINISTIC VIRTUAL CLOCK. The W23 falsification chain retracted
+    // the W22 first-bad bisect (a72afc56) — dooz is a ~50% run-to-run
+    // coin flip on IDENTICAL binaries; root source #1 (confirmed by the
+    // lane's fix experiment): System.nanoTime answered the HOST
+    // high_resolution_clock and the kotlinx dispatcher workers branch
+    // on it (the same-binary good/bad log pair diverges exactly at the
+    // Lsr.run interleave where the BAD path writes a real 1.79e18 host
+    // nanotime into Lsr.h). THE LAW: nanoTime answers anchor
+    // (1600000000000000000) + det_insn_clock_ × 400ns — a monotonic
+    // deterministic virtual clock; the counter advances on every bridge
+    // dispatch (the choke point every framework-visible call passes).
+    // Same execution ⇒ same clock sequence ⇒ the cross-engine
+    // determinism row the host clock could never pass (w23_nano_family
+    // W4/W5). currentTimeMillis answers the SAME counter's wall shape
+    // (anchor 1600000000000ms) — one counter, one truth.
+    uint64_t det_insn_clock_ = 0;              // deterministic bridge ticks
+    static constexpr int64_t kW23NanoAnchorNs = 1600000000000000000LL;
+    static constexpr int64_t kW23WallAnchorMs = 1600000000000LL;
+    static constexpr int64_t kW23NsPerTick = 400;  // 0.4µs per bridge tick
+
     
     // Configuration
     struct Config {
