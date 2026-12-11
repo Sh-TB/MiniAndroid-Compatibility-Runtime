@@ -440,11 +440,23 @@ CallResult DialogShadow::dispatch_builder(const CallContext& ctx, DialogWindow& 
         return CallResult::handled_object(dlg, "Landroid/app/AlertDialog;");
     }
     if (m == "show") {
-        // Builder.show() == create().show()
+        // F-NEW-886 (phase 10, the DroidTop #748 overlay-permission chain):
+        // Builder.show() == create().show() — AND RETURNS THE DIALOG. AOSP
+        // AlertDialog.Builder.show(): "Creates an AlertDialog with the
+        // arguments supplied to this builder and immediately shows it" —
+        // the declared return type is AlertDialog, non-null by contract.
+        // Was: the void answer from the Dialog.show() branch flowed NULL
+        // into kotlin Intrinsics checkNotNullParameter and killed the
+        // DroidTop overlay-permission click handler at the app boundary
+        // (MainActivity.q → Lj/d;.b NPE, no handler up to onCreate).
         uint32_t dlg = heap_ ? heap_->allocate("Landroid/app/AlertDialog;") : 0;
         win.dialog_obj_id = dlg;
         if (dlg != 0) owner_index_[dlg] = owner_index_[ctx.receiver_id];
-        return dispatch_dialog(ctx, win);
+        dispatch_dialog(ctx, win);   // the show() side-effects (decor tree,
+                                      // layout, onShow token) — its void
+                                      // result is superseded by the
+                                      // object-return law above
+        return CallResult::handled_object(dlg, "Landroid/app/AlertDialog;");
     }
     return CallResult::not_handled();
 }

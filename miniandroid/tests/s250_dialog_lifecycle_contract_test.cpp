@@ -125,6 +125,22 @@ int main() {
            "cancel() → onCancel THEN onDismiss, each once (AOSP two-message "
            "law)");
 
+    // F-NEW-886 (phase 10, the DroidTop #748 overlay-permission click
+    // chain): AOSP AlertDialog.Builder.show() RETURNS the shown AlertDialog
+    // ("Creates an AlertDialog with the arguments supplied to this builder
+    // and immediately shows it" — return type AlertDialog). Was: the void
+    // answer flowed null into kotlin Intrinsics checkNotNullParameter →
+    // NPE at the app boundary (MainActivity.q).
+    auto sr = ds.dispatch(dctx(10007, "show", 0,
+                                "Landroid/app/AlertDialog$Builder;"));
+    uint32_t sdlg = sr.handled ? sr.object_id : 0;
+    DialogWindow* sw = ds.window_by_obj(sdlg);
+    record("p10_builder_show_returns_dialog",
+           sr.handled && sdlg != 0 && sw && sw->showing,
+           "Builder.show() -> dialog obj#" + std::to_string(sdlg) +
+               ", showing=" +
+               (sw && sw->showing ? "true" : "false"));
+
     std::cout << "== " << g_pass << " passed / " << g_fail << " failed ==\n";
     return g_fail == 0 ? 0 : 1;
 }
