@@ -1347,6 +1347,50 @@ public:
         return val;
     }
     
+    // #762 (S294u, "two writers, one counter"): the ONE ArrayList slot
+    // law, at the choke point. Any writer that stores a NON-NULL value
+    // into the collection slot convention __al_i<N>__ must keep the
+    // __al_n__ counter >= N+1. The bridge add() path always did; the
+    // iput / set_object_field_raw bypass path (dalvik_opcodes.cpp iput
+    // sites, the dalvik_engine.cpp S134-mirror sites) did not — the
+    // measured face: 16 registrar slots filled, __al_n__=0, size()=0,
+    // addAll copied nothing, Opera Mini's discovery list stayed empty.
+    // Both Heap entry points route through here, so every present and
+    // future writer maintains the counter (one writer, one counter).
+    // Null stores never raise it (AOSP set(i,null) / remove semantics
+    // keep size); the counter can only grow to slot+1, never shrink —
+    // a shift-down store at k < n-1 leaves it untouched by construction.
+    void maintain_al_slot_law(HeapObject& obj, const std::string& key,
+                              const DalvikValue& value) {
+        // key shape: __al_i<digits>__
+        if (key.size() < 9 || key.compare(0, 6, "__al_i") != 0 ||
+            key.compare(key.size() - 2, 2, "__") != 0)
+            return;
+        uint64_t slot = 0;
+        bool digits = false;
+        for (size_t i = 6; i + 2 < key.size(); ++i) {
+            if (key[i] < '0' || key[i] > '9') return;
+            slot = slot * 10 +
+                   static_cast<uint64_t>(key[i] - '0');
+            digits = true;
+        }
+        if (!digits || slot > 1000000) return;
+        if (value.type == DalvikType::NULL_REF) return;
+        const DalvikValue n = obj.get_field("__al_n__");
+        int64_t cur = 0;
+        if (n.type == DalvikType::INT32 || n.type == DalvikType::SHORT ||
+            n.type == DalvikType::BYTE)
+            cur = n.int_val;
+        else if (n.type == DalvikType::INT64)
+            cur = n.long_val;
+        if (static_cast<int64_t>(slot) + 1 > cur) {
+            DalvikValue nv;
+            nv.type = DalvikType::INT32;
+            nv.int_val = static_cast<int32_t>(slot) + 1;
+            obj.set_field("__al_n__", nv);
+        }
+    }
+
     bool set_object_field(uint32_t object_id, const std::string& field_name, const DalvikValue& value) {
         auto it = objects_.find(object_id);
         if (it == objects_.end()) {
@@ -1364,6 +1408,7 @@ public:
                 key = qualified;
         }
         it->second.set_field(key, value);
+        maintain_al_slot_law(it->second, key, value);
         return true;
     }
 
@@ -1386,6 +1431,9 @@ public:
             return false;
         }
         it->second.set_field(key, value);
+        // #762: the raw/bypass writer is the failure face — route it
+        // through the same slot law as every other writer.
+        maintain_al_slot_law(it->second, key, value);
         return true;
     }
 

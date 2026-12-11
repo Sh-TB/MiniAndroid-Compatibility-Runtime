@@ -2720,6 +2720,22 @@ DalvikExecutionEngine::method_resolve_entry(uint32_t dex_index,
         // to resize(dex_index + 1) on a garbage index and allocated
         // gigabytes (the [NB] ttm18 backtrace: the same _M_default_append).
         if (dex_index >= dex_cap) {
+            // WAVE3 (TR-770-6, #769): the fixture-resolution starvation law
+            // — the byte-mirror of the dalvik_engine_core.cpp fix (the
+            // split-TU sync law). See that file for the full rationale: a
+            // unit fixture (no raw DEX, non-empty merged DexReport) now
+            // sizes cache lane 0 by the REPORT's method_ids.size() instead
+            // of starving to the <unknown> sentinel; LANE-B anti-bad_alloc
+            // law intact (report-table bound, garbage still sentinel).
+            const bool fixture_report_shaped =
+                (dex_cap == 0 && dex_report_ &&
+                 !dex_report_->method_ids.empty());
+            if (fixture_report_shaped && dex_index == 0) {
+                method_resolve_cache_.resize(1);
+                auto& per0 = method_resolve_cache_[0];
+                if (method_idx >= per0.size())
+                    per0.resize(dex_report_->method_ids.size());
+            } else {
             if (laneb_oob_n++ < 20)
                 std::cerr << "[LANE-B-OOB] method_resolve dex_index="
                           << dex_index << " >= dex_count=" << dex_cap
@@ -2733,6 +2749,7 @@ DalvikExecutionEngine::method_resolve_entry(uint32_t dex_index,
                 laneb_unknown_dex.filled = true;
             }
             return laneb_unknown_dex;
+            }
         }
         method_resolve_cache_.resize(dex_index + 1);
     }

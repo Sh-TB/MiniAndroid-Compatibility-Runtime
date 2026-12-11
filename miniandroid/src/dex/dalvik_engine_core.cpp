@@ -2463,6 +2463,31 @@ DalvikExecutionEngine::method_resolve_entry(uint32_t dex_index,
         // no resolve possible), which previously fell through to
         // resize(dex_index + 1) on a garbage index.
         if (dex_index >= dex_cap) {
+            // WAVE3 (TR-770-6, #769): the fixture-resolution starvation law.
+            // A unit fixture carries NO raw DEX (per_dex_raw_data_ empty)
+            // but a REAL merged DexReport (dex_report_->method_ids populated
+            // by execute_method's in-memory tables). Before this law the
+            // dex_cap == 0 branch answered the <unknown> sentinel for EVERY
+            // resolve, so every fixture invoke dispatched to
+            // <unknown>.<unknown> : <unknown> (proto ()V) and move-result
+            // read VOID — the r25/s234/s235/s236 failure family (every unit
+            // fixture since 2026-11-11 starved; the real-APK lane never saw
+            // it because raw DEX resolves through the raw path). When the
+            // report table exists, size cache lane 0 by the REPORT's
+            // method_ids.size() and let resolve_*_uncached's merged-report
+            // fallback answer. LANE-B anti-bad_alloc law INTACT: the lane
+            // capacity is bounded by the report table (never a DEX header),
+            // and a garbage dex_index/method_idx still receives the
+            // sentinel with the [LANE-B-OOB] diagnostic.
+            const bool fixture_report_shaped =
+                (dex_cap == 0 && dex_report_ &&
+                 !dex_report_->method_ids.empty());
+            if (fixture_report_shaped && dex_index == 0) {
+                method_resolve_cache_.resize(1);
+                auto& per0 = method_resolve_cache_[0];
+                if (method_idx >= per0.size())
+                    per0.resize(dex_report_->method_ids.size());
+            } else {
             if (laneb_oob_n++ < 20)
                 std::cerr << "[LANE-B-OOB] method_resolve dex_index="
                           << dex_index << " >= dex_count=" << dex_cap
@@ -2476,6 +2501,7 @@ DalvikExecutionEngine::method_resolve_entry(uint32_t dex_index,
                 laneb_unknown_dex.filled = true;
             }
             return laneb_unknown_dex;
+            }
         }
         method_resolve_cache_.resize(dex_index + 1);
     }

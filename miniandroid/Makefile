@@ -373,7 +373,7 @@ $(EXECUTABLE): $(LINK_CONF_STAMP)
 # every libGDX-family APK dies with "dlopen failed: ... invalid ELF
 # header" (the host libm.so is a GNU ld script, not an ELF). `all` builds
 # them so the anchor set can never go stale/missing again.
-.PHONY: all clean test test-core test-hostile test-law test-all run-battery check-source-parity run help version megabatch run-megabatch anchors laws130
+.PHONY: all clean test test-core test-hostile test-law test-all run-battery battery-seq check-source-parity run help version megabatch run-megabatch anchors laws130
 
 # Explicit default goal: rule order must not silently demote `all`.
 .DEFAULT_GOAL := all
@@ -597,6 +597,8 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s248_sqlite_cursor_contract_test s249_adapter_position_contract_test s250_dialog_lifecycle_contract_test s251_activity_result_contract_test s252_view_state_flags_contract_test s263_small_api_gaps_test \
 	s646_boolean_arg_law_test \
 	s647_cpustats_runtime_law_test \
+	s64_method_resolve_fixture_law_test \
+	s762_two_writers_law_test \
 	s35_tracker_report_honesty_test \
 	s36_layer_list_decode_test \
 	s37_cpufreq_dynamic_law_test \
@@ -695,6 +697,30 @@ done; \
 echo "BATTERY SUMMARY: total=$$total passed=$$((total-failed)) failed=$$failed"; \
 test $$failed -eq 0
 endef
+
+# WAVE3 (TR-770-6, #769) — the space law: N parallel test builds (each
+# ~110 MB) fill this container class's 9.9G overlay and links die
+# mid-session. battery-seq builds, runs, and DELETES one binary at a time
+# over the full TEST_LAW list — the sequential battery path for this
+# container class (the all-green 75/75 run path).
+battery-seq:
+	@failed=0; total=0; \
+	for t in $(TEST_LAW); do \
+		total=$$((total+1)); \
+		if $(MAKE) --no-print-directory build/tests/$$t > /dev/null 2>&1; then \
+			if timeout $(TEST_TIMEOUT) ./build/tests/$$t > build/tests/$$t.log 2>&1; then \
+				echo "[PASS] $$t"; \
+				rm -f build/tests/$$t build/tests/$$t.log; \
+			else \
+				rc=$$?; echo "[FAIL] $$t (rc=$$rc) — log: build/tests/$$t.log (kept)"; failed=$$((failed+1)); \
+				rm -f build/tests/$$t; \
+			fi; \
+		else \
+			echo "[BUILD-FAIL] $$t"; failed=$$((failed+1)); \
+		fi; \
+	done; \
+	echo "BATTERY-SEQ SUMMARY: total=$$total passed=$$((total-failed)) failed=$$failed"; \
+	test $$failed -eq 0
 
 run-battery:
 	@$(call RUN_BATTERY,$(TESTS))
