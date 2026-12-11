@@ -37601,7 +37601,739 @@
   "scripts/w21_4app_run.py",
   "scripts/w21_battery.py",
   "scripts/w32_issue_fetch.py",
-  "scripts/wave3_verify_r5.py"
+  "scripts/wave3_verify_r5.py",
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/api_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/exp031_5/traces/jp.takke.cpustats/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/gfx_provenance.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/api_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/exp031_5/traces/com.uberspot.a2048/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/api_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/exp031_5/traces/org.anothermonitor/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/api_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/exp031_5/traces/com.zoffcc.applications.cpuspy/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/api_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/exp031_5/traces/jp.takke.cpustats/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/api_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/exp031_5/traces/jp.takke.cpustats/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/api_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/exp031_5/traces/jp.takke.cpustats/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/exp031_5/traces/com.uberspot.a2048/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/gfx_provenance.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/exp031_5/traces/org.anothermonitor/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/gfx_provenance.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_anothermon/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/exp031_5/traces/com.zoffcc.applications.cpuspy/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/gfx_provenance.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_cpuspy/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/exp031_5/traces/com.uberspot.a2048/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/gfx_provenance.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/exp031_5/traces/org.anothermonitor/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/gfx_provenance.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_anothermon/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/exp031_5/traces/com.zoffcc.applications.cpuspy/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/gfx_provenance.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_cpuspy/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/exp031_5/traces/com.uberspot.a2048/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_anothermon/exp031_5/traces/org.anothermonitor/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_anothermon/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_anothermon/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_anothermon/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_anothermon/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_anothermon/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_anothermon/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_cpuspy/exp031_5/traces/com.zoffcc.applications.cpuspy/execution_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_cpuspy/file_io_trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_cpuspy/lifecycle_trace.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_cpuspy/report.md",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_cpuspy/stage_lifecycle.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_cpuspy/trace.jsonl",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_cpuspy/trace_summary.json",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/scripts/s37_composite.py",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/scripts/s37_disasm.py",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/scripts/s37_validation_battery.sh",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/scripts/s38_validation_battery.sh",
+   "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  }
  ],
  "machine_paths_maintained_records": [
   {
@@ -39021,6 +39753,54 @@
    "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/console.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/crash.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/crash.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/crash.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/crash.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/crash.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/crash.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/crash.log",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
   }
  ],
  "contradictory_evidence": [
@@ -39329,6 +40109,30 @@
    "reason": "recorded historical run output with unreconciled ownership-classifier verdict (blocker documented in #587 WP10; new runs must not reproduce this)",
    "owner": "evidence reconciliation (#587 WP6)",
    "expiry": "next classifier reconciliation wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/trace_summary.json",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/trace_summary.json",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/trace_summary.json",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/trace_summary.json",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "owner": "S21 governance repair",
+   "expiry": "externalization wave"
   }
  ]
 }

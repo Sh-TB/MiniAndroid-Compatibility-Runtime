@@ -127,12 +127,14 @@
   },
   "miniandroid": {
    "measured_at_adopted": 29470637,
-   "budget_bytes": 40356100,
+   "budget_bytes": 55726675,
    "headroom_bytes": 3668737,
    "review_trigger": "any tracked addition pushing the area over budget (S-SLIM re-adoption; growth beyond this fails the validator)",
    "measured_at_s_slim": 69883368,
    "measured_at_s19": 36687363,
-   "s19_amendment": "S19: −build_dev (32.9MB, externalized) −evidence (68.7MB, relocated) −40 raw logs; budget restored to the S-SLIM level — no growth claim"
+   "s19_amendment": "S19: −build_dev (32.9MB, externalized) −evidence (68.7MB, relocated) −40 raw logs; budget restored to the S-SLIM level — no growth claim",
+   "measured_at_s21": 50660614,
+   "s21_amendment": "S21: +13973251 bytes — the CODER-06 S34–S39 integration evidence (miniandroid/evidence/coder06; the raw per-call records the report-honesty law requires) after the pass-A redundancy shrink (−1 raw .ppm, −57 frame ticks, −9 byte-identical duplicates); budget re-measured with +10% headroom per the adoption convention; owner: the S21 integration review (#599/#745); expiry: the next evidence-consolidation wave"
   },
   "plugins": {
    "measured_at_adopted": 92344,

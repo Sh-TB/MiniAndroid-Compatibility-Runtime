@@ -473,6 +473,7 @@
   "evidence/head_smoke",
   "evidence/issue609_blockinger",
   "evidence/law001_abi_scope",
+  "evidence/lgeo_recovery",
   "evidence/render100",
   "evidence/render100/twoapp_phase1",
   "evidence/runtime_waves",
@@ -764,6 +765,8 @@
   "miniandroid/Makefile",
   "miniandroid/VERSION",
   "miniandroid/database",
+  "miniandroid/evidence",
+  "miniandroid/evidence/coder06",
   "miniandroid/golden",
   "miniandroid/runtime",
   "miniandroid/scripts",
@@ -867,10 +870,11 @@
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "evidence": {
-   "tracked_file_count": 8343,
-   "snapshot_sha256": "05ce2e02ca1bd9dc5aeab8c01e77ffa5ae4ff86a012d08dbf656a0218ea1633e",
+   "tracked_file_count": 8364,
+   "snapshot_sha256": "e9bcbefd93d6e084db70eba75859b5d28936608a0578a3a2572bafc0199847bf",
    "refreshed": "2026-12-10",
-   "refresh_reason": "S19 governance repair re-baseline: (a) the 63a08cee WIP-PRESERVATION re-tracking (+356 files, s106_fresh/s107_fresh/diff366/s151_trains/s113_fullgui/s114_bigfix/s109_webview/s112_html5/batch614/617/... evidence) had never been registered; (b) the S19 relocations brought evidence/render100 + evidence/campaign_20261204 + evidence/runtime_waves in and removed the 6 byte-identical download/ duplicates. Full ledger: docs/audit/PATH_AUDIT_20261210.md"
+   "refresh_reason": "S19 governance repair re-baseline: (a) the 63a08cee WIP-PRESERVATION re-tracking (+356 files, s106_fresh/s107_fresh/diff366/s151_trains/s113_fullgui/s114_bigfix/s109_webview/s112_html5/batch614/617/... evidence) had never been registered; (b) the S19 relocations brought evidence/render100 + evidence/campaign_20261204 + evidence/runtime_waves in and removed the 6 byte-identical download/ duplicates. Full ledger: docs/audit/PATH_AUDIT_20261210.md",
+   "s21_amendment": "8343 → 8364 children: the render100 wave closed (its 21 files return to the frozen count) + the lgeo_recovery wave excluded as the active registered wave; registered in wave_evidence_registered"
   },
   "docs/history": {
    "lifecycle": "frozen — no new files, no new directories",
@@ -880,11 +884,11 @@
   }
  },
  "wave_evidence_registered": {
-  "path": "evidence/render100",
-  "owner": "S19 governance repair (render100/TWOAPP campaign material relocation)",
-  "approved_in": "S19 governance repair (#770)",
-  "expected_classes": "md, log",
-  "note": "registered at repair time (S214 default-deny law); the twoapp divergence reports + phase-1 logs; the spy-reverify faces live in docs/evidence/canonical/ per the S84 law"
+  "path": "evidence/lgeo_recovery",
+  "owner": "S21 governance repair (#759 LAYOUT-GEOMETRY-001 preservation)",
+  "approved_in": "S21 integration review (this commit)",
+  "expected_classes": "md, patch, sha256",
+  "note": "the recovered #759 record (17-commit patch, SHA-256 verified vs the companion artifact, + RECOVERY.md + 5 reports; 632KB, promoted with the untracked-by-default doctrine review). The prior S19 render100 relocation is closed; its path is a stable approved_dir."
  },
  "run_output_routing": {
   "default": ".cache/<tool-or-suite>/<run-id>/ (gitignored, untracked)",
