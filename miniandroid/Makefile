@@ -606,6 +606,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s38_image_pipeline_law_test \
 	s39_activity_title_law_test \
 	s40_toolbar_layout_law_test \
+	s_c10_hardware_pm_law_test \
 	s254_version_identity_law_test s17_focus_laws_test \
 	s18_dimension_rounding_laws_test s18_weightsum_laws_test \
 	s18_text_layout_laws_test s18_sql_shadow_laws_test \

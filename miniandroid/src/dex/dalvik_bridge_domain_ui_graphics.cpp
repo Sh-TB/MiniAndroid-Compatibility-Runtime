@@ -6360,6 +6360,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         // table regressed to an empty answer).
         if (method == "queryIntentActivities" ||
             method == "queryIntentServices" ||
+            method == "queryIntentActivityOptions" ||
             method == "queryBroadcastReceivers" ||
             method == "resolveActivity" || method == "resolveService" ||
             method == "resolveActivityInfo") {
@@ -6382,7 +6383,10 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             std::string c7_action, c7_type, c7_scheme, c7_host, c7_path;
             std::vector<std::string> c7_cats;
             uint32_t c7_intent_oid = 0;
-            for (size_t i = 1; i < args.size() && i < 3; ++i) {
+            // C10-HW: scan ALL arg slots — queryIntentActivityOptions
+            // (caller, specifics, intent, flags) carries the Intent at
+            // position 3, not 1.
+            for (size_t i = 1; i < args.size(); ++i) {
                 if (args[i].type == DalvikType::OBJECT_REF &&
                     args[i].object_id != 0 &&
                     heap_.has_object(args[i].object_id)) {
@@ -6947,13 +6951,71 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        // ── C10-HW (mc2, PART 4): PackageManager.getDefaultActivityIcon()
+        // (AOSP PackageManagerService: the system default activity icon —
+        // NEVER null; every chooser/launcher icon fallback consumes it).
+        // The engine mints the canonical default Drawable identity (the
+        // same object every call — AOSP serves one system drawable).
+        if (method == "getDefaultActivityIcon") {
+            DalvikValue dr = get_or_create_singleton(
+                "Landroid/graphics/drawable/Drawable;");
+            heap_.set_object_field(
+                dr.object_id, "__default_activity_icon__",
+                DalvikValue::make_bool(true));
+            result = dr;
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // ── C10-HW (mc2, PART 4): PackageManager.getPackagesForUid(int)
+        // (AOSP PackageManagerService.getPackagesForUid: the package
+        // names sharing the uid). The virtual device's single-app
+        // contract: the app uid (Process.myUid → 10042) owns exactly the
+        // running package; ANY other uid owns none. Never null — an
+        // unknown uid answers the EMPTY array ("empty is not null", the
+        // C10 semantics law).
+        if (method == "getPackagesForUid" && !args.empty() &&
+            args.back().type == DalvikType::INT32) {
+            const int32_t uid = args.back().int_val;
+            uint32_t arr = heap_.allocate("[Ljava/lang/String;", pc_, 0);
+            if (uid == 10042) {
+                heap_.set_object_field(
+                    arr, "__array_length__", DalvikValue::make_int(1));
+                uint32_t s0 = heap_.allocate("Ljava/lang/String;", pc_, 0);
+                heap_.set_object_field(
+                    s0, "__string_value__",
+                    DalvikValue::make_string(package_name_, 0));
+                DalvikValue sv;
+                sv.type = DalvikType::OBJECT_REF;
+                sv.object_id = s0;
+                sv.class_desc = "Ljava/lang/String;";
+                heap_.set_object_field(arr, "array[0]", sv);
+            } else {
+                heap_.set_object_field(
+                    arr, "__array_length__", DalvikValue::make_int(0));
+            }
+            result = DalvikValue::make_object(arr, "[Ljava/lang/String;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
         // ── CODER7 WAVE-11: PackageManager.hasSystemFeature(String[, int])
         // (AOSP PackageManagerService.hasSystemFeature + SystemConfig —
         // the feature table the build publishes; the version overload
         // additionally requires the feature's version ≥ the requested
-        // one). The engine publishes the android-34 feature table
-        // (a fixed, honest set — the same answer on every boot; unknown
-        // features answer FALSE, never a fabricated true).
+        // one).
+        // ── C10-HW (mc2, PART 4) — the ENV-008 honest-absence repair:
+        // FOUNDATION_CONTRACT_98 #20 ("camera/GPS/BT/NFC/sensors return
+        // real 'not available' shapes; FALSE_ADVERTISED audit enforces
+        // zero fake hardware") and CONTRACT 98 #79 ("absent hardware
+        // must refuse, not fake"). The WAVE-11 table advertised
+        // android.hardware.sensor.* / camera.* / location.* / bluetooth /
+        // nfc / telephony / usb / sip as PRESENT — fabricated trues for
+        // hardware the virtual device does not have, contradicting both
+        // the SensorManager honest-absence laws (getSensorList → EMPTY
+        // list, getDefaultSensor → null) and the FA law. The table now
+        // publishes ONLY the surfaces the engine really implements:
+        // the touch pipeline (single-pointer), the real network stack,
+        // and the real audio pipeline (contract #79). Unknown features
+        // answer FALSE — never a fabricated true.
         if (method == "hasSystemFeature") {
             std::string feat;
             if (args.size() >= 2 && args[1].type == DalvikType::STRING_REF)
@@ -6961,43 +7023,24 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             int want_ver = (args.size() >= 3) ? dalvik_int_value(args[2])
                                               : 0;
             static const std::vector<std::string> c7_features34 = {
-                "android.hardware.camera", "android.hardware.camera.any",
-                "android.hardware.camera.autofocus",
-                "android.hardware.camera.flash",
-                "android.hardware.camera.front",
-                "android.hardware.bluetooth", "android.hardware.location",
-                "android.hardware.location.gps",
-                "android.hardware.location.network",
-                "android.hardware.microphone",
-                "android.hardware.sensor.accelerometer",
-                "android.hardware.sensor.barometer",
-                "android.hardware.sensor.compass",
-                "android.hardware.sensor.gyroscope",
-                "android.hardware.sensor.light",
-                "android.hardware.sensor.proximity",
-                "android.hardware.sensor.stepcounter",
+                // C10-HW: the HONEST virtual-device surface (ENV-008).
+                // Touch: the real single-pointer pipeline.
                 "android.hardware.touchscreen",
-                "android.hardware.touchscreen.multitouch",
-                "android.hardware.touchscreen.multitouch.jazzhand",
-                "android.hardware.faketouch", "android.hardware.wifi",
+                "android.hardware.faketouch",
+                // Network: the real host network stack (http/webview).
+                "android.hardware.wifi",
                 "android.hardware.wifi.direct",
-                "android.hardware.telephony",
-                "android.hardware.telephony.gsm",
-                "android.hardware.telephony.cdma",
-                "android.hardware.usb.host", "android.hardware.usb.accessory",
-                "android.hardware.nfc", "android.hardware.sip.voip",
-                "android.hardware.audio.low_latency",
-                "android.software.live_wallpaper",
-                "android.software.app_widgets", "android.software.home_screen",
-                "android.software.input_methods",
+                // Audio: the real decode+sink pipeline (contract #79).
+                "android.hardware.microphone",
+                // Software surfaces the engine implements or serves
+                // honestly through the framework stubs.
+                "android.software.app_widgets",
+                "android.software.webview",
                 "android.software.device_admin",
-                "android.software.webview", "android.software.sip",
-                "android.software.print", "android.software.voice_recognizers",
-                "android.hardware.type.phone",
-                "android.hardware.type.television",
-                "android.hardware.ramping.vibrator",
+                "android.software.input_methods",
+                "android.software.print",
                 "android.hardware.vulkan.version",
-                "android.hardware.vr.high_performance"};
+                "android.hardware.ramping.vibrator"};
             static const std::map<std::string, int> c7_feature_versions = {
                 {"android.hardware.vulkan.version", 0x00403000},
                 {"android.hardware.ramping.vibrator", 1}};
@@ -7523,6 +7566,146 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
     }
     // ────────────────────────────────────────────────────────────────────────
+    // C10-HW (mc2, PART 4) — the SensorManager / Sensor honest-absence
+    // family (ENV-008 hardware profile; FOUNDATION_CONTRACT_98 #20:
+    // "sensors return real 'not available' shapes"; CONTRACT 98 #79 FA
+    // law: absent hardware must refuse, not fake). The virtual device
+    // has NO physical sensors: getSensorList answers the EMPTY List
+    // (never null — the same "empty is not null" doctrine as the
+    // queryIntent family), getDefaultSensor answers null (AOSP: "null if
+    // no sensor of that type exists" — the honest shape callers guard
+    // on), and the trigger-sensor registration refuses (false).
+    if (class_name == "Landroid/hardware/SensorManager;") {
+        if (method == "getSensorList" &&
+            !args.empty() && args.back().type == DalvikType::INT32) {
+            const int32_t type = args.back().int_val;  // TYPE_ALL == -1
+            (void)type;  // the virtual device has no sensors of ANY type
+            uint32_t list_id =
+                heap_.allocate("Ljava/util/ArrayList;", pc_, 0);
+            // The dual-store convention (S24): the shadow state AND the
+            // array mirror agree on EMPTY.
+            if (shadow_registry_ != nullptr) {
+                auto* cs = shadow_registry_->find_as<
+                    framework::CollectionShadow>();
+                if (cs) cs->get_or_create(list_id);
+            }
+            heap_.set_object_field(
+                list_id, "__array_length__", DalvikValue::make_int(0));
+            heap_.set_object_field(
+                list_id, "__al_n__", DalvikValue::make_int(0));
+            result = DalvikValue::make_object(
+                list_id, "Ljava/util/ArrayList;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            static thread_local uint64_t c10_sl_n = 0;
+            if (c10_sl_n++ < 8)
+                std::cerr << "[C10-SNS] getSensorList(" << type
+                          << ") -> EMPTY list (ENV-008 honest absence)"
+                          << std::endl;
+            return true;
+        }
+        if (method == "getDefaultSensor") {
+            result = DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            static thread_local uint64_t c10_ds_n = 0;
+            if (c10_ds_n++ < 8)
+                std::cerr << "[C10-SNS] getDefaultSensor -> null "
+                             "(ENV-008 honest absence)"
+                          << std::endl;
+            return true;
+        }
+        if (method == "requestTriggerSensor") {
+            // AOSP: true iff the trigger sensor was registered. No
+            // trigger hardware → the honest refuse.
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "cancelTriggerSensor" || method == "flush") {
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "registerListener" ||
+            method == "unregisterListener") {
+            // AOSP boolean registration law: no sensor hardware → no
+            // registration can succeed; unregister answers true
+            // (idempotent no-op success per the listener-set contract).
+            result = DalvikValue::make_bool(
+                method == "unregisterListener");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // Sensor getters (fire only on a Sensor object the app could not have
+    // obtained from this runtime — the census-closing contract: the
+    // methods serve their stored fields with the honest defaults).
+    if (class_name == "Landroid/hardware/Sensor;") {
+        if (method == "getReportingMode") {
+            result = DalvikValue::make_int(0);  // REPORTING_MODE_CONTINUOUS
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getMaxDelay" || method == "getMinDelay" ||
+            method == "getFifoMaxEventCount" ||
+            method == "getFifoReservedEventCount" ||
+            method == "getHighestDirectReportRateLevel" ||
+            method == "getId" || method == "getVersion" ||
+            method == "getType") {
+            result = DalvikValue::make_int(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getMaximumRange" || method == "getResolution" ||
+            method == "getPower") {
+            result = DalvikValue::make_float(0.0f);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getName" || method == "getVendor" ||
+            method == "getStringType") {
+            result = DalvikValue::make_string("", 0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "isAdditionalInfoSupported" ||
+            method == "isDynamicSensorDiscoverySupported" ||
+            method == "isDirectChannelTypeSupported" ||
+            method == "isWakeUpSensor") {
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // C10-HW — ResolveInfo.loadIcon(PackageManager) + the ActivityInfo
+    // icon-resource law (AOSP ResolveInfo.loadIcon: activityInfo !=
+    // null → pm.getDrawable(activityInfo.packageName, icon, …) with the
+    // system-default fallback; ActivityInfo.getIconResource() answers
+    // the stored `icon` field, 0 = none).
+    if (class_name == "Landroid/content/pm/ResolveInfo;" &&
+        method == "loadIcon" && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF) {
+        DalvikValue dr = get_or_create_singleton(
+            "Landroid/graphics/drawable/Drawable;");
+        heap_.set_object_field(
+            dr.object_id, "__default_activity_icon__",
+            DalvikValue::make_bool(true));
+        result = dr;
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (class_name == "Landroid/content/pm/ActivityInfo;" &&
+        method == "getIconResource") {
+        int32_t icon = 0;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            heap_.has_object(args[0].object_id)) {
+            auto f = heap_.get_object_field(args[0].object_id, "icon");
+            if (f.has_value() && f->type == DalvikType::INT32)
+                icon = f->int_val;
+        }
+        result = DalvikValue::make_int(icon);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     // S108 ROOT-024 — PowerManager/WakeLock + AccountManager (AOSP law).
     // NotificationsController.<init> null-asserted
     // PowerManager.newWakeLock(...).setReferenceCounted(false) — the

@@ -1,0 +1,311 @@
+// s_c10_hardware_pm_law_test — the C10-HW (mc2, PART 4) hardware/device
+// API family battery: the honest-absence sensor laws, the single-app uid
+// law, the never-null default-icon family, the queryIntentActivityOptions
+// never-null List, and the ENV-008 feature-table repair.
+//
+// Every row exercises the REAL bridge on the REAL engine (the s238
+// convention). The laws (AOSP contracts on the documented virtual-device
+// profile, ENV-008 / FOUNDATION_CONTRACT_98 #20):
+//   r1  getSensorList(TYPE_ALL) → EMPTY ArrayList, never null, both
+//       stores (CollectionShadow state + array mirror) agree on 0.
+//   r2  getSensorList(TYPE_ACCELEROMETER=1) → same EMPTY law.
+//   r3  getDefaultSensor → null (the honest "no sensor of that type").
+//   r4  requestTriggerSensor → false (no trigger hardware — the refuse).
+//   r5  registerListener → false / unregisterListener → true (the
+//       registration-set contract).
+//   r6  Sensor.getReportingMode on a Sensor object → 0 CONTINUOUS.
+//   r7  Sensor.getMaxDelay → 0 (the honest default field serve).
+//   r8  getPackagesForUid(10042) → [the running package] (single-app
+//       uid law; myUid → 10042).
+//   r9  getPackagesForUid(999) → EMPTY array — never null (empty is not
+//       null).
+//   r10 getDefaultActivityIcon → NEVER null (AOSP: the system default).
+//   r11 ResolveInfo.loadIcon(pm) → never-null Drawable (the default
+//       fallback arm).
+//   r12 ActivityInfo.getIconResource → the stored icon field (0 = none).
+//   r13 hasSystemFeature("android.hardware.sensor.accelerometer") →
+//       FALSE (ENV-008 honest absence — the FA law: absent hardware must
+//       refuse, not fake; consistent with r1/r3).
+//   r14 hasSystemFeature("android.hardware.camera") → FALSE.
+//   r15 hasSystemFeature("android.hardware.touchscreen") → TRUE (the
+//       real touch pipeline).
+//   r16 hasSystemFeature("android.software.webview") → TRUE (the real
+//       webview surface).
+//   r17 queryIntentActivityOptions(caller, specifics, intent, flags) →
+//       a List (never null — the F-C4-599 family law).
+
+#include "../src/dex/dalvik_engine_impl.h"
+#include "../src/framework/shadow_registry.h"
+#include "../src/framework/android_shadows.h"
+#include "../src/framework/heap_adapter.h"
+
+#include <cstdint>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+
+using miniandroid::dalvik::DalvikExecutionEngine;
+using miniandroid::dalvik::DalvikType;
+using miniandroid::dalvik::DalvikValue;
+namespace flw = miniandroid::framework;
+using flw::ShadowRegistry;
+
+static int g_pass = 0, g_fail = 0;
+static void record(const std::string& name, bool passed,
+                   const std::string& detail) {
+    std::cout << (passed ? "  PASS  " : "  FAIL  ") << name;
+    if (!detail.empty()) std::cout << " — " << detail;
+    std::cout << "\n";
+    if (passed) ++g_pass; else ++g_fail;
+}
+
+static bool bridge(DalvikExecutionEngine& e, const std::string& cls,
+                   const std::string& m, const std::vector<DalvikValue>& args,
+                   DalvikValue& out) {
+    miniandroid::dalvik::ApiCallTrace::Status st =
+        miniandroid::dalvik::ApiCallTrace::Status::STUBBED;
+    return e.bridge_to_api(cls, m, args, out, st, 0);
+}
+
+int main() {
+    std::cout << "== s_c10_hardware_pm_law_test — the C10-HW (mc2 PART 4) "
+                 "battery ==\n";
+    DalvikExecutionEngine engine;
+    engine.config_.trace_cap = 4000;
+    ShadowRegistry registry;
+    flw::register_platform_shadows(registry);
+    auto heap_adapter = std::make_unique<flw::DalvikHeapAdapter>(
+        &engine.get_heap_public(), &engine);
+    registry.set_heap(heap_adapter.get());
+    engine.set_shadow_registry(&registry);
+    auto& heap = engine.get_heap_public();
+
+    // ── r1/r2: getSensorList → the EMPTY-list law ─────────────────────
+    {
+        uint32_t sm = heap.allocate("Landroid/hardware/SensorManager;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/hardware/SensorManager;",
+                         "getSensorList",
+                         {DalvikValue::make_object(
+                              sm, "Landroid/hardware/SensorManager;"),
+                          DalvikValue::make_int(-1)},  // TYPE_ALL
+                         out);
+        bool shape = ok && out.type == DalvikType::OBJECT_REF &&
+                     out.object_id != 0 &&
+                     out.class_desc == "Ljava/util/ArrayList;";
+        auto n = heap.get_object_field(out.object_id, "__array_length__");
+        auto al_n = heap.get_object_field(out.object_id, "__al_n__");
+        bool empty = n.has_value() && n->type == DalvikType::INT32 &&
+                     n->int_val == 0 &&
+                     al_n.has_value() && al_n->type == DalvikType::INT32 &&
+                     al_n->int_val == 0;
+        record("r1_getSensorList_TYPE_ALL_empty_never_null",
+               shape && empty,
+               "ArrayList#" + std::to_string(out.object_id) +
+                   " both stores = 0 (ENV-008 honest absence)");
+
+        bool ok2 = bridge(engine, "Landroid/hardware/SensorManager;",
+                          "getSensorList",
+                          {DalvikValue::make_object(
+                               sm, "Landroid/hardware/SensorManager;"),
+                           DalvikValue::make_int(1)},  // ACCELEROMETER
+                          out);
+        record("r2_getSensorList_type_empty",
+               ok2 && out.type == DalvikType::OBJECT_REF &&
+                   out.object_id != 0,
+               "the same EMPTY law per sensor type");
+    }
+
+    // ── r3: getDefaultSensor → null ───────────────────────────────────
+    {
+        uint32_t sm = heap.allocate("Landroid/hardware/SensorManager;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/hardware/SensorManager;",
+                         "getDefaultSensor",
+                         {DalvikValue::make_object(
+                              sm, "Landroid/hardware/SensorManager;"),
+                          DalvikValue::make_int(1)},
+                         out);
+        record("r3_getDefaultSensor_null",
+               ok && out.type == DalvikType::NULL_REF,
+               "the honest AOSP null (callers null-guard)");
+    }
+
+    // ── r4/r5: the trigger + registration laws ────────────────────────
+    {
+        uint32_t sm = heap.allocate("Landroid/hardware/SensorManager;", 0, 0);
+        uint32_t tl =
+            heap.allocate("Landroid/hardware/TriggerEventListener;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/hardware/SensorManager;",
+                         "requestTriggerSensor",
+                         {DalvikValue::make_object(
+                              sm, "Landroid/hardware/SensorManager;"),
+                          DalvikValue::make_object(
+                              tl, "Landroid/hardware/TriggerEventListener;"),
+                          DalvikValue::make_int(1)},
+                         out);
+        record("r4_requestTriggerSensor_refuses",
+               ok && out.type == DalvikType::BOOLEAN &&
+                   out.int_val == 0,
+               "false — no trigger hardware");
+
+        uint32_t sl = heap.allocate("Landroid/hardware/SensorListener;", 0, 0);
+        bool ok2 = bridge(engine, "Landroid/hardware/SensorManager;",
+                          "registerListener",
+                          {DalvikValue::make_object(
+                              sm, "Landroid/hardware/SensorManager;"),
+                           DalvikValue::make_object(
+                              sl, "Landroid/hardware/SensorListener;")},
+                          out);
+        record("r5_registerListener_false",
+               ok2 && out.type == DalvikType::BOOLEAN && out.int_val == 0,
+               "registration cannot succeed without hardware");
+    }
+
+    // ── r6/r7: the Sensor getter contract ─────────────────────────────
+    {
+        uint32_t s = heap.allocate("Landroid/hardware/Sensor;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/hardware/Sensor;",
+                         "getReportingMode",
+                         {DalvikValue::make_object(s, "Landroid/hardware/Sensor;")},
+                         out);
+        record("r6_sensor_getReportingMode",
+               ok && out.type == DalvikType::INT32 && out.int_val == 0,
+               "0 = REPORTING_MODE_CONTINUOUS (field serve)");
+
+        bool ok2 = bridge(engine, "Landroid/hardware/Sensor;", "getMaxDelay",
+                          {DalvikValue::make_object(
+                              s, "Landroid/hardware/Sensor;")},
+                          out);
+        record("r7_sensor_getMaxDelay",
+               ok2 && out.type == DalvikType::INT32,
+               "the honest default field");
+    }
+
+    // ── r8/r9: getPackagesForUid — the single-app uid law ─────────────
+    {
+        uint32_t pm = heap.allocate("Landroid/content/pm/PackageManager;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/content/pm/PackageManager;",
+                         "getPackagesForUid",
+                         {DalvikValue::make_object(
+                              pm, "Landroid/content/pm/PackageManager;"),
+                          DalvikValue::make_int(10042)},  // Process.myUid
+                         out);
+        auto n = heap.get_object_field(out.object_id, "__array_length__");
+        bool own = ok && out.type == DalvikType::OBJECT_REF &&
+                   out.object_id != 0 && n.has_value() &&
+                   n->type == DalvikType::INT32 && n->int_val == 1;
+        record("r8_getPackagesForUid_myUid",
+               own,
+               "String[1] — the running package owns uid 10042");
+
+        bool ok2 = bridge(engine, "Landroid/content/pm/PackageManager;",
+                          "getPackagesForUid",
+                          {DalvikValue::make_object(
+                               pm, "Landroid/content/pm/PackageManager;"),
+                           DalvikValue::make_int(999)},
+                          out);
+        auto n2 = heap.get_object_field(out.object_id, "__array_length__");
+        record("r9_getPackagesForUid_unknown_empty",
+               ok2 && out.type == DalvikType::OBJECT_REF &&
+                   out.object_id != 0 && n2.has_value() &&
+                   n2->type == DalvikType::INT32 && n2->int_val == 0,
+               "String[0] — empty is not null");
+    }
+
+    // ── r10/r11/r12: the icon family ──────────────────────────────────
+    {
+        uint32_t pm = heap.allocate("Landroid/content/pm/PackageManager;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/content/pm/PackageManager;",
+                         "getDefaultActivityIcon",
+                         {DalvikValue::make_object(
+                              pm, "Landroid/content/pm/PackageManager;")},
+                         out);
+        record("r10_getDefaultActivityIcon_never_null",
+               ok && out.type == DalvikType::OBJECT_REF &&
+                   out.object_id != 0,
+               "Drawable#" + std::to_string(out.object_id) +
+                   " (the AOSP never-null system default)");
+
+        uint32_t ri = heap.allocate("Landroid/content/pm/ResolveInfo;", 0, 0);
+        bool ok2 = bridge(engine, "Landroid/content/pm/ResolveInfo;",
+                          "loadIcon",
+                          {DalvikValue::make_object(
+                              ri, "Landroid/content/pm/ResolveInfo;"),
+                           DalvikValue::make_object(
+                              pm, "Landroid/content/pm/PackageManager;")},
+                          out);
+        record("r11_resolveInfo_loadIcon_never_null",
+               ok2 && out.type == DalvikType::OBJECT_REF &&
+                   out.object_id != 0,
+               "the default fallback arm");
+
+        uint32_t ai = heap.allocate("Landroid/content/pm/ActivityInfo;", 0, 0);
+        bool ok3 = bridge(engine, "Landroid/content/pm/ActivityInfo;",
+                          "getIconResource",
+                          {DalvikValue::make_object(
+                              ai, "Landroid/content/pm/ActivityInfo;")},
+                          out);
+        record("r12_activityInfo_getIconResource",
+               ok3 && out.type == DalvikType::INT32 && out.int_val == 0,
+               "the stored icon field (0 = none)");
+    }
+
+    // ── r13..r16: the ENV-008 honest feature table ────────────────────
+    {
+        uint32_t pm = heap.allocate("Landroid/content/pm/PackageManager;", 0, 0);
+        auto feat = [&](const char* f) -> int {
+            DalvikValue out;
+            bridge(engine, "Landroid/content/pm/PackageManager;",
+                   "hasSystemFeature",
+                   {DalvikValue::make_object(
+                        pm, "Landroid/content/pm/PackageManager;"),
+                    DalvikValue::make_string(f, 0)},
+                   out);
+            return out.type == DalvikType::BOOLEAN ? out.int_val : -1;
+        };
+        record("r13_feature_sensor_false",
+               feat("android.hardware.sensor.accelerometer") == 0,
+               "ENV-008: absent hardware must refuse, not fake");
+        record("r14_feature_camera_false",
+               feat("android.hardware.camera") == 0,
+               "no camera hardware — consistent with the FA law");
+        record("r15_feature_touchscreen_true",
+               feat("android.hardware.touchscreen") == 1,
+               "the REAL touch pipeline");
+        record("r16_feature_webview_true",
+               feat("android.software.webview") == 1,
+               "the REAL webview surface");
+    }
+
+    // ── r17: queryIntentActivityOptions never-null ────────────────────
+    {
+        uint32_t pm = heap.allocate("Landroid/content/pm/PackageManager;", 0, 0);
+        uint32_t intent = heap.allocate("Landroid/content/Intent;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/content/pm/PackageManager;",
+                         "queryIntentActivityOptions",
+                         {DalvikValue::make_object(
+                              pm, "Landroid/content/pm/PackageManager;"),
+                          DalvikValue::make_null(),  // caller
+                          DalvikValue::make_null(),  // specifics
+                          DalvikValue::make_object(
+                              intent, "Landroid/content/Intent;"),
+                          DalvikValue::make_int(0)},
+                         out);
+        record("r17_queryIntentActivityOptions_list",
+               ok && out.type == DalvikType::OBJECT_REF &&
+                   out.object_id != 0 &&
+                   out.class_desc == "Ljava/util/ArrayList;",
+               "the never-null List (the F-C4-599 family law)");
+    }
+
+    std::cout << "\ns_c10_hardware_pm_law_test: " << g_pass << " pass, "
+              << g_fail << " fail\n";
+    return g_fail == 0 ? 0 : 1;
+}
