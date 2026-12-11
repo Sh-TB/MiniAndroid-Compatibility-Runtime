@@ -8,7 +8,7 @@
 > deleted without classification first; duplicates are merged only after
 > duplication is proven (S52 policy §7).
 
-Snapshot: 2783 tracked `.md` files — 2340 KEEP (knowledge/process), 226 HISTORY (era records), 209 EVIDENCE (compact, cited), plus 4820 tracked `.json` (indexes/fixtures/oracles — classified below).
+Snapshot: 2784 tracked `.md` files — 2341 KEEP (knowledge/process), 226 HISTORY (era records), 209 EVIDENCE (compact, cited), plus 4821 tracked `.json` (indexes/fixtures/oracles — classified below).
 
 ## 1. Status legend
 
@@ -281,7 +281,7 @@ Concurrency → Compose
 
 | Subsystem | .md files |
 |---|---|
-| runtime general / project infra | 1803 |
+| runtime general / project infra | 1804 |
 | game compatibility | 427 |
 | runtime bugs (root registry) | 117 |
 | Dooz | 112 |

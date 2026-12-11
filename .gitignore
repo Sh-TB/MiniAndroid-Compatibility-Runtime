@@ -16,11 +16,16 @@
 # =============================================================================
 
 # --- build outputs (any naming convention, any depth) -----------------------
+# S20: docs/build/ is a TRACKED KNOWLEDGE area (HELPER_SOURCE_LIST,
+# MINGW_DEBS_LEDGER, S20_BUILD_REPORT) — the bare `build*/` pattern below
+# silently ignored its NEW files (the S19 wave force-added past the rule;
+# this negation fixes the rule instead of force-adding forever).
 miniandroid/build*/
 build*/
 build-*/
 /build_*/
 /build-*/
+!docs/build/
 *.o
 *.d
 *.obj

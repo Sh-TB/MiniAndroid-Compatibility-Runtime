@@ -383,21 +383,73 @@
     "evidence/batch617_minos/report.md",
     "evidence/runtime_waves/session18/appcampaign/S19_RUNTIME_AND_PERF.md"
    ],
-   "root_cause_status": "identified",
-   "regression_law": "S27-W5-COPY-FALLTHROUGH (the collection-copy law) — the wave-4 fix target",
+   "root_cause_status": "fixed",
+   "regression_law": "S27-W5-COPY-FALLTHROUGH (the collection-copy law) + the S20 VIEW-SIZE family (Display.getWidth/getHeight + Resources.getDimension answer resources::device_config() — commit 25bcad01, law test s20_viewsize_family_law_test 10/10)",
    "acceptance_command": "re-run: ZERO DRIFT vs the batch617 baseline must hold; after the copy-law fix the nextInt(0) IAE must be gone + the maze must generate",
-   "owner": "wave-4 queue (the S27-W5 copy law — THE priority target)",
-   "next_action": "P0 wave-4: the view-size family (Display/View getWidth/getHeight + Resources.getDimension must answer laid-out geometry) — then re-run this acceptance",
+   "owner": "main coder (S20)",
+   "next_action": "A/B on the natural caller PENDING: the Minos APK is external-cache-only (f-droid.net unreachable from this environment; sha af769233… pinned in EXTERNAL_APK_PINS.md) — re-fetch per the pin, verify SHA, then re-run the TR-617 acceptance: rc=1 → 0 with the maze geometry live",
    "before_after": {
     "before": "batch617 baseline",
-    "after": "S19 A/B: identical signature (rc=1, 2 events, nextInt(0) IAE pc=33) on the F-W4-COPY build — the copy law is correct but inert here (source truly empty); zero drift on the 4-APK matrix"
+    "after": "the view-size family LAWS landed (Display.getWidth/getHeight + Resources.getDimension from device_config; s20_viewsize_family_law_test 10/10 on the real engine; 4-APK matrix ZERO DRIFT) — the Minos live A/B awaits the pinned APK re-fetch"
    },
-   "status": "OBSERVED",
+   "status": "PARTIAL",
    "linked_records": [],
    "tracker_contribution": {
-    "by": "main coder (S19)",
-    "what": "record seeded with the refined S27-W5 root cause",
-    "evidence": "the stress5 report chain"
+    "by": "main coder (S20)",
+    "what": "the refined view-size root record + the S20 laws that close the identified gap at the bridge level",
+    "evidence": "commit 25bcad01 + miniandroid/tests/s20_viewsize_family_law_test.cpp (10/10) + the zero-drift 4-APK matrix"
+   }
+  },
+  {
+   "id": "TR-770-3",
+   "issue_url": "https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/770",
+   "issue_id": 770,
+   "app": {
+    "package": "(runtime-wide; not app-specific)",
+    "version": "runtime v0.0.7.1 lineage, commit de66721e/25bcad01",
+    "apk_sha256": "n/a (instrument work; per-app identities in the linked matrix)"
+   },
+   "runtime_commit": "de66721e + 25bcad01 (main @ s20)",
+   "command": "./build/miniandroid run --package <pkg> -o <out> --data-root <root> (any APK; the artifacts this record covers appear in every run)",
+   "environment": "Linux x86_64, CPU-first software rendering; 2-core/3.9GB container (build -j1 for heavy TUs)",
+   "first_failing_stage": "APK_OPEN",
+   "last_successful_stage": "APK_OPEN (the nomanifest fixture: file + central directory passed; the manifest face is inside the load family; stage_lifecycle.json now names MANIFEST_DECODE precisely)",
+   "failure_boundary": {
+    "exception_class": "(per-run; the frontier now attaches the primary exception verbatim)",
+    "method": "(per-run)",
+    "descriptor": "S20 §2: the 18-stage execution lifecycle (PASSED/FAILED/NOT_REACHED/PARTIAL/BLOCKED/UNKNOWN; NOT_REACHED names its blocker) + the failure frontier (last confirmed success / first confirmed failure / first missing expected / failure class / next diagnostic action) — emitted per run as stage_lifecycle.json + the report's Execution Stages table and Failure Frontier section",
+    "dex_pc": 0,
+    "dex": "(per-run)"
+   },
+   "classification": "runtime-defect",
+   "evidence_quality": "EXACT",
+   "evidence": [
+    "miniandroid/src/diagnostics/execution_lifecycle.h",
+    "miniandroid/tests/s20_stage_lifecycle_law_test.cpp",
+    "miniandroid/tests/s20_report_honesty_law_test.cpp",
+    "miniandroid/tests/s20_viewsize_family_law_test.cpp"
+   ],
+   "root_cause_status": "fixed",
+   "regression_law": "the S20 law tests: s20_stage_lifecycle 25/25 + s20_report_honesty 23/23 + s20_viewsize_family 10/10 + the 4-APK zero-drift matrix (Mancala 3, CPU Stats 3, AnotherMonitor 4, DroidTop 13)",
+   "acceptance_command": "cd miniandroid && make -j1 build/tests/s20_stage_lifecycle_law_test build/tests/s20_report_honesty_law_test build/tests/s20_viewsize_family_law_test && ./build/tests/s20_stage_lifecycle_law_test && ./build/tests/s20_report_honesty_law_test && ./build/tests/s20_viewsize_family_law_test",
+   "owner": "main coder (S20)",
+   "next_action": "wave-2 candidates recorded in the S20 backlog (docs/diagnostics/S20_BACKLOG.md): the #762 fifth-path investigation (needs the Opera Mini APK), the #759 patch integration (needs artifact access), tracing integration (§2.2 focused tracing)",
+   "before_after": {
+    "before": "report.md collapsed PARTIAL SUCCESS→FAILURE; no repro table; no stages; systematic 0ms/0B metrics; screenshot double-blocks; 'APK FAILED TO LOAD' with no explanation; the post-onCreate pending count could wrap to SIZE_MAX (F-NEW-867)",
+    "after": "report.md carries Reproducibility + 18-stage table + Failure Frontier + the §D checklist + real metrics + deduped screenshots; stage_lifecycle.json per run; the nomanifest fixture answers the full chain (last=ZIP_INSPECTION, first-fail=MANIFEST_DECODE, next action)"
+   },
+   "status": "TESTED",
+   "linked_records": [
+    "TR-599-1",
+    "TR-720-1",
+    "TR-748-1",
+    "TR-766-1",
+    "TR-617-2"
+   ],
+   "tracker_contribution": {
+    "by": "main coder (S20)",
+    "what": "the §2.1/§2.3 instruments + the CODER-05 T1/T2 and CODER-06 S35 acceptance criteria implemented in main (their branches were never pushed)",
+    "evidence": "commits de66721e + 25bcad01 + this record"
    }
   }
  ]
