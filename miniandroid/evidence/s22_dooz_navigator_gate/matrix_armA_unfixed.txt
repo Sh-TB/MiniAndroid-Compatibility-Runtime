@@ -1,0 +1,7 @@
+dooz r1 rc=1 face=d602648e8e401895 nav_ise=13
+dooz r2 rc=1 face=d602648e8e401895 nav_ise=13
+dooz r3 rc=1 face=d602648e8e401895 nav_ise=13
+mancala r1 rc=0 face=570c9781ad590837 nav_ise=0
+cpustats r1 rc=0 face=dcd3aba92be9562c nav_ise=0
+anothermon r1 rc=1 face=9548d3eb28ce163e nav_ise=0
+droidtop r1 rc=1 face= nav_ise=0

@@ -374,6 +374,21 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                         : pairs[i].second);
             uint32_t set = heap_.allocate("Ljava/util/ArrayList;", pc_, 0);
             heap_.set_object_field(set, "array", DalvikValue::make_object(arr, "[Ljava/lang/Object;"));
+            // ── F-NEW-878 (#573): the S27-W5 dual-store law — the S24
+            // list-family iterator claims this ArrayList-classed receiver
+            // and reads __al_n__/__al_i<k>__; without the slot fields the
+            // minted cursor sees live_n=0 and every iteration walks an
+            // empty set (the androidx.startup discovery family). Store BOTH
+            // conventions; the wrapper shape stays for the F-NEW-510 hop.
+            heap_.set_object_field(
+                set, "__al_n__",
+                DalvikValue::make_int((int)pairs.size()));
+            for (size_t i = 0; i < pairs.size(); ++i)
+                heap_.set_object_field(
+                    set, "__al_i" + std::to_string(i) + "__",
+                    method == "keySet"
+                        ? DalvikValue::make_string(pairs[i].first, 0)
+                        : pairs[i].second);
             result = DalvikValue::make_object(set, "Ljava/util/ArrayList;");
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;

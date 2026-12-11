@@ -9226,6 +9226,28 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                 heap_.set_object_field(
                     set, "array",
                     DalvikValue::make_object(arr, "[Ljava/lang/Object;"));
+                // ── F-NEW-878 (#573 dooz Navigator-attach gate): the S27-W5
+                // dual-store law. The S24 list-family iterator claims
+                // ArrayList-classed receivers and reads __al_n__/__al_i<k>__,
+                // while this law materialized ONLY the EXP-093 wrapper shape
+                // (the `array` REF field + backing array) — the wrapper
+                // carries no slot fields, so the minted cursor saw live_n=0,
+                // hasNext answered false, and the androidx.startup
+                // AppInitializer discovery loop iterated ZERO initializers
+                // (dooz: ProcessLifecycleInitializer/EmojiCompat/
+                // ProfileInstallerInitializer never discovered → the compose
+                // process-lifecycle environment never initialized → the
+                // Navigator-attach ISE → the app-boundary death, face
+                // d602648e). Store BOTH conventions: every key ALSO lands in
+                // __al_i<k>__ + __al_n__ (the wrapper shape stays for the
+                // F-NEW-510 shadow hop and every other consumer).
+                heap_.set_object_field(
+                    set, "__al_n__",
+                    DalvikValue::make_int((int)keys.size()));
+                for (size_t i = 0; i < keys.size(); ++i)
+                    heap_.set_object_field(
+                        set, "__al_i" + std::to_string(i) + "__",
+                        DalvikValue::make_string(keys[i], 0));
                 result = DalvikValue::make_object(set, "Ljava/util/ArrayList;");
             } else if (method == "isEmpty") {
                 result = DalvikValue::make_bool(keys.empty());

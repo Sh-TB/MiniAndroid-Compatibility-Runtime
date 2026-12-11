@@ -4944,6 +4944,36 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 mk_entry(kv.first, 0, kv.second, true);
             }
         }
+        // ── F-NEW-878b (#573 dooz Navigator-attach gate): the S27-W5
+        // dual-store law, shadow side. The values() view is
+        // ArrayList-classed, and the engine's S24 list-family iterator
+        // claims ArrayList-classed receivers BY RUNTIME CLASS — reading
+        // the heap slot store (__al_n__/__al_i<k>__), not this shadow's
+        // view_elements. Without the heap slots the minted cursor saw
+        // live_n=0 and every values() iteration walked EMPTY (dooz: the
+        // NavHost back-stack values loop → the Navigator never constructed
+        // → ry0.b answered the Navigator-attach ISE → app-boundary death,
+        // face d602648e). Store BOTH: the shadow view_elements stay, and
+        // every element also lands in __al_i<k>__ + __al_n__ (string
+        // elems as STRING_REF, object elems as OBJECT_REF, ints as
+        // INT32 — the same typed-fidelity law as elements).
+        heap_->set_object_int_field(view_id, "__al_n__",
+                                    (int32_t)dst->view_elements.size());
+        for (size_t i878 = 0; i878 < dst->view_elements.size(); ++i878) {
+            const auto& ve878 = dst->view_elements[i878];
+            const std::string slot878 =
+                "__al_i" + std::to_string(i878) + "__";
+            if (ve878.kind == 2)
+                heap_->set_object_ref_field(view_id, slot878, 0, "",
+                                           ve878.string_val, true);
+            else if (ve878.kind == 3)
+                heap_->set_object_int_field(view_id, slot878,
+                                             ve878.int_val);
+            else if (ve878.object_id != 0)
+                heap_->set_object_ref_field(view_id, slot878,
+                                            ve878.object_id,
+                                            "Ljava/lang/Object;", "", false);
+        }
         return CallResult::handled_object(
             view_id, m == "values" ? "Ljava/util/Collection;"
                                    : "Ljava/util/Set;");

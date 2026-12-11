@@ -1,0 +1,15 @@
+== s878_keyset_dual_store_law_test — F-NEW-878 (#573: the keySet wrapper must be iterable by the S24 protocol) ==
+  PASS  b0_keyset_handled — obj#3
+  PASS  b1_dual_store_count — __al_n__=3 (expected 3)
+  PASS  b2_slot_elements — androidx.emoji2.text.EmojiCompatInitializer | androidx.lifecycle.ProcessLifecycleInitializer | androidx.profileinstaller.ProfileInstallerInitializer
+  PASS  b3_wrapper_shape_preserved — array REF present, backing len=3
+  PASS  b4_iterator_walk — hasNext x3 T, post-exhaust F elems=androidx.emoji2.text.EmojiCompatInitializer | androidx.lifecycle.ProcessLifecycleInitializer | androidx.profileinstaller.ProfileInstallerInitializer
+  PASS  c1_contains_key_hit — hit answers true
+  PASS  c2_contains_key_miss — absent key answers false
+  PASS  z1_empty_bundle_zero_stored — __al_n__=0 (expected 0)
+  PASS  z2_empty_iter_exhausts — hasNext=false on the empty cursor
+  PASS  v1_contentvalues_dual_store — __al_n__=2 (expected 2)
+  PASS  v2_contentvalues_slot_elems — title | pkg
+  PASS  v3_contentvalues_wrapper_kept — the F-NEW-510 hop shape survives
+
+== 12 passed / 0 failed ==

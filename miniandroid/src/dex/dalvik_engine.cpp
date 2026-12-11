@@ -50398,6 +50398,17 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                         : pairs[i].second);
             uint32_t set = heap_.allocate("Ljava/util/ArrayList;", pc_, 0);
             heap_.set_object_field(set, "array", DalvikValue::make_object(arr, "[Ljava/lang/Object;"));
+            // ── F-NEW-878 (#573): the S27-W5 dual-store law (split-TU sync
+            // with dalvik_bridge_domain_android_core.cpp — the S24 list-family
+            // iterator reads __al_n__/__al_i<k>__).
+            heap_.set_object_field(
+                set, "__al_n__", DalvikValue::make_int((int)pairs.size()));
+            for (size_t i = 0; i < pairs.size(); ++i)
+                heap_.set_object_field(
+                    set, "__al_i" + std::to_string(i) + "__",
+                    method == "keySet"
+                        ? DalvikValue::make_string(pairs[i].first, 0)
+                        : pairs[i].second);
             result = DalvikValue::make_object(set, "Ljava/util/ArrayList;");
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -98328,6 +98339,16 @@ measure_cm_done:;
                 heap_.set_object_field(
                     set, "array",
                     DalvikValue::make_object(arr, "[Ljava/lang/Object;"));
+                // ── F-NEW-878 (#573): the S27-W5 dual-store law (split-TU
+                // sync with dalvik_bridge_domain_io_lang.cpp — the S24
+                // list-family iterator reads __al_n__/__al_i<k>__).
+                heap_.set_object_field(
+                    set, "__al_n__",
+                    DalvikValue::make_int((int)keys.size()));
+                for (size_t i = 0; i < keys.size(); ++i)
+                    heap_.set_object_field(
+                        set, "__al_i" + std::to_string(i) + "__",
+                        DalvikValue::make_string(keys[i], 0));
                 result = DalvikValue::make_object(set, "Ljava/util/ArrayList;");
             } else if (method == "isEmpty") {
                 result = DalvikValue::make_bool(keys.empty());

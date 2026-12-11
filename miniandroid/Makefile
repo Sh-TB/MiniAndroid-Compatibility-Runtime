@@ -599,6 +599,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s647_cpustats_runtime_law_test \
 	s64_method_resolve_fixture_law_test \
 	s762_two_writers_law_test \
+	s878_keyset_dual_store_law_test \
 	s35_tracker_report_honesty_test \
 	s36_layer_list_decode_test \
 	s37_cpufreq_dynamic_law_test \
