@@ -12184,6 +12184,46 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         // the correct law (invalidate must NOT schedule measure/layout).
         return CallResult::handled_void();
     }
+    // ── S28: AOSP ViewStub.inflate() law ────────────────────────────────
+    // Real Android (API 34 ViewStub.replaceSelfWithRoot): inflate() reads
+    // the stub's android:layout resource, inflates it INTO the stub's parent
+    // at the stub's position, removes the stub, and returns the inflated
+    // root (never null — a stub without android:layout throws
+    // IllegalArgumentException on real Android; here the honest law is
+    // handled_null so the app's own NPE path stays observable). Live kill
+    // this closes: anothermonitor ActivityMain.onCreate pc=1778 —
+    // ViewStub.inflate answered STUBBED null → mLWelcome null →
+    // LinearLayout.getLayoutParams NPE → 4 app-boundary escapes (the
+    // debugger's method_scope.py chain, S28 acceptance).
+    if (m == "inflate" && ctx.receiver_id != 0) {
+        auto* stub_node = find_node(ctx.receiver_id);
+        if (stub_node && !stub_node->class_desc.empty() &&
+            stub_node->class_desc.find("ViewStub") != std::string::npos) {
+            const uint32_t layout_resid = stub_node->stub_layout_resid;
+            const uint32_t stub_id = ctx.receiver_id;
+            const uint32_t parent_id = stub_node->parent_id;
+            if (layout_resid == 0) {
+                return CallResult::handled_null();
+            }
+            auto& rt = resources::ResourceRuntime::instance();
+            resources::InflateStats st;
+            uint32_t root_id = rt.inflater().inflate_layout_resid(
+                this, layout_resid, st, parent_id);
+            if (root_id == 0) return CallResult::handled_null();
+            if (parent_id != 0) {
+                // replaceSelfWithRoot: parent.children[stub] = root
+                remove_child(parent_id, stub_id);
+                auto* pn = find_node(parent_id);
+                if (pn) {
+                    pn->children.push_back(root_id);
+                    auto* rn = find_node(root_id);
+                    if (rn) rn->parent_id = parent_id;
+                }
+                detach_from_parent(stub_id);
+            }
+            return CallResult::handled_object(root_id, "Landroid/view/View;");
+        }
+    }
     if (m == "getLayoutParams") {
         // ── ROOT-055 (S112): AOSP View.getLayoutParams law ────────────
         // After LayoutInflater.inflate / ViewGroup.addView a View's

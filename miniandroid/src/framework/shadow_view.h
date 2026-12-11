@@ -94,6 +94,13 @@ public:
         uint32_t parent_id = 0;
         std::vector<uint32_t> children;
         int32_t android_view_id = 0;     // View.getId() value
+        // S28 ViewStub.inflate law: the stub's android:layout resource id,
+        // captured at inflation time (0 = not a stub / not declared).
+        // ViewStub.inflate() re-inflates THIS layout into the stub's parent
+        // (AOSP ViewStub.replaceSelfWithRoot law) — a stub with no stored
+        // layout inflates to null exactly like a stub with no android:layout
+        // attr throws on real Android.
+        uint32_t stub_layout_resid = 0;
         std::string class_desc;
         // F-NEW-309: the inflation-time generated LayoutParams — the
         // parent container's OWN LayoutParams subclass, constructed by its
@@ -858,6 +865,24 @@ public:
         // This is a heuristic — if the class isn't one of the known
         // non-View types, we try ViewShadow dispatch and return
         // not_handled if the method isn't a View method.
+        // S28 (same wave, same shape): ViewPropertyAnimator is served by
+        // ViewShadow's fluent-property arm (animate()/setDuration/…), but
+        // its descriptor contains no "View;" substring and the Landroid/
+        // catch-all refuses it → nobody claimed the class → every chained
+        // call after View.animate() answered STUBBED null and the app NPE'd
+        // one link further down (live: anothermonitor pc=1833 setDuration).
+        if (class_name == "Landroid/view/ViewPropertyAnimator;") {
+            return true;
+        }
+        // S28: ViewStub is a real View (AOSP ViewStub extends View) but its
+        // descriptor ends "ViewStub;" — the "View;" substring test misses
+        // it and the Landroid/ catch-all then refuses it, so NO shadow
+        // claimed the class and ViewStub.inflate() fell to the typed-default
+        // null (live kill: anothermonitor pc=1778 chain). Claim it here so
+        // ViewShadow::dispatch's inflate arm can serve the stub law.
+        if (class_name == "Landroid/view/ViewStub;") {
+            return true;
+        }
         if (class_name.find("View;") != std::string::npos ||
             class_name == "Landroid/widget/TextView;" ||
             class_name == "Landroid/widget/EditText;" ||

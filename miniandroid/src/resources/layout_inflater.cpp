@@ -1342,6 +1342,38 @@ uint32_t LayoutInflater::inflate_element(framework::ViewShadow* views, const Axm
     Attrs a;
     apply_element_attrs(*node, el, a, stats);
 
+    // ── S28 ViewStub.inflate law (capture) ─────────────────────────────
+    // AOSP ViewStub: the <ViewStub android:layout="@layout/x"> tag carries
+    // the REAL layout to inflate lazily. The inflater keeps the stub as a
+    // leaf; ViewStub.inflate() (the bridge arm) re-inflates that layout and
+    // replaces the stub in its parent. Without capturing android:layout the
+    // stub can never satisfy its contract and every app calling
+    // stub.inflate().getLayoutParams() NPEs (live kill: anothermonitor
+    // ActivityMain.onCreate pc=1778 — mLWelcome null because
+    // ViewStub.inflate answered STUBBED null, TR-classified in S28).
+    if (class_desc == "Landroid/view/ViewStub;") {
+        const AxmlAttribute* sla = el.attr("layout", "android");
+        if (sla) {
+            if (sla->value.is_reference()) {
+                node->stub_layout_resid = sla->value.ref_id;
+            } else {
+                std::string sv = !sla->raw_value.empty() ? sla->raw_value
+                                                         : sla->value.string_value;
+                if (sv.rfind("@layout/", 0) == 0) {
+                    if (auto lid = arsc_.find_id("", "layout", sv.substr(8)))
+                        node->stub_layout_resid = *lid;
+                }
+            }
+            static const bool stub_diag =
+                std::getenv("MINIANDROID_STUB_DIAG") != nullptr;
+            if (stub_diag) {
+                std::cerr << "[STUB-CAPTURE] view=" << view_id
+                          << " layout_resid=0x" << std::hex
+                          << node->stub_layout_resid << std::dec << std::endl;
+            }
+        }
+    }
+
     // android:id
     const AxmlAttribute* ida = el.attr("id");
     if (ida) {
