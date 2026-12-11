@@ -498,6 +498,9 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // plus the java.util.Iterator law (heap iterator objects materialize
     // with the INTERFACE name as their class — fields `__it_src__` and
     // `__it_pos__` walk the source list's slots).
+    // S27-P0: the mirror tail-erase bound (see the TAIL-SLOT law in
+    // s24_mirror_to_array).
+    static constexpr int32_t kS24TailErase = 32;
     {
         const bool s24_list_family =
             class_name == "Ljava/util/ArrayList;" ||
@@ -571,14 +574,36 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                         w5_sz = w5_st->elements.size();
                     else if (w5_mlen > 0)
                         w5_sz = static_cast<size_t>(w5_mlen);
+                    else if (w5_len.has_value()) {
+                        // ── S27-P0 (TR-617-3, the #762 fifth-path kin): a
+                        // PRESENT __array_length__ IS the authoritative
+                        // array-view length — even when it is 0. The old
+                        // law fell through to the array[i] probe here and
+                        // RESURRECTED stale mirror tail slots: a drained
+                        // queue (remove(0) → __al_n__=0, mirror wrote
+                        // __array_length__=0 but the tail array[i] writes
+                        // were skipped — the loop ran 0 times) kept
+                        // re-materializing its own removed elements on
+                        // every entry (live evidence: EventBus.post
+                        // eventQueue o655 — 24,999 resurrection receipts,
+                        // the F084 infinite-loop kill at :goto_1e, Minos
+                        // rc=1). A present length field says the mirror
+                        // was MATERIALIZED under the dual-store doctrine;
+                        // its count is the truth. Only an ABSENT length
+                        // field (a raw array mirror) falls to the probe.
+                        w5_sz = 0;
+                    }
                     else {
                         // no length field — probe the mirror slots
                         for (int32_t i = 0; i < 256; ++i) {
-                            if (!heap_.get_object_field(
-                                    s24_obj,
-                                    "array[" + std::to_string(i) + "]")
-                                    .has_value())
-                                break;
+                            auto pv = heap_.get_object_field(
+                                s24_obj,
+                                "array[" + std::to_string(i) + "]");
+                            // S27-P0: a NULL mirror slot is an ERASED
+                            // element (the mirror tail-erase law below
+                            // nulls stale slots) — treat as the end, the
+                            // same as an absent slot.
+                            if (!pv.has_value() || pv->is_null) break;
                             w5_sz = static_cast<size_t>(i) + 1;
                         }
                     }
@@ -954,6 +979,79 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                         s24_obj, "array[" + std::to_string(i) + "]",
                         v.has_value() ? *v : DalvikValue::make_null());
                 }
+                // ── S27-P0 (TR-617-3): the mirror's TAIL-SLOT law. The
+                // original loop stopped at n — after a shrink (remove/
+                // clear) the stale array[i>n) slots SURVIVED, and the
+                // entry dual-sync's array-probe resurrected them (the
+                // EventBus.post drain storm: 24,999 resurrections on the
+                // live o655). NULL the stale tail (the heap has no field
+                // erase; a null mirror slot now ends the probe — see the
+                // probe's null-break law). Bounded by kS24TailErase: a
+                // list that shrank nulls at most the slots it once owned
+                // in this pass; the bound stops at the first slot that
+                // was already absent (huge shrinks converge in ≤2 passes
+                // and never scan unboundedly).
+                for (int32_t i = n; i < n + kS24TailErase; ++i) {
+                    auto stale = heap_.get_object_field(
+                        s24_obj, "array[" + std::to_string(i) + "]");
+                    if (!stale.has_value()) break;
+                    heap_.set_object_field(
+                        s24_obj, "array[" + std::to_string(i) + "]",
+                        DalvikValue::make_null());
+                }
+            };
+            // ── S27-P0 (TR-617-3, the #762 fifth-path kin): the REVERSE
+            // dual-sync. The "ONE element, BOTH conventions" doctrine
+            // (S27-W5) ran ONE-WAY: the entry materialized shadow→slots,
+            // but every slot-store MUTATION (add/remove/set/clear) left
+            // the CollectionShadow store STALE. A list whose elements
+            // first landed shadow-side (the live eventQueue face) drained
+            // its slots fine, but the next entry re-materialized the
+            // shadow's stale elements back — the queue never emptied.
+            // AOSP law: remove/clear mutate THE list — every store that
+            // mirrors it must change with it. Slot mutations now sync
+            // the shadow: rebuild kinds/values from the live slots.
+            auto s24_sync_shadow = [&]() {
+                if (!shadow_registry_) return;
+                auto* csh = shadow_registry_->find_as<
+                    framework::CollectionShadow>();
+                if (!csh) return;
+                auto* st = csh->get_or_create(s24_obj, /*is_map=*/false);
+                if (!st || st->is_map) return;
+                const int32_t n = s24_count();
+                // Only sync when the shadow previously HELD elements for
+                // this object (a slot-only list must not mint shadow
+                // state the shadow arms never wrote — the conservative
+                // direction of the dual-store doctrine).
+                if (st->elements.empty() && st->elem_kinds.empty() &&
+                    st->elem_strings.empty() && st->elem_ints.empty() &&
+                    n > 0)
+                    return;
+                st->elements.assign(n, 0);
+                st->elem_kinds.assign(n, 0);
+                st->elem_strings.clear();
+                st->elem_ints.clear();
+                for (int32_t i = 0; i < n; ++i) {
+                    auto v = heap_.get_object_field(s24_obj,
+                                                    s24_slot_name(i));
+                    if (!v.has_value()) continue;
+                    if (v->type == DalvikType::OBJECT_REF) {
+                        st->elements[i] = v->object_id;
+                        st->elem_kinds[i] = 1;
+                    } else if (v->type == DalvikType::STRING_REF) {
+                        st->elem_strings.resize(std::max<size_t>(
+                            st->elem_strings.size(),
+                            static_cast<size_t>(i) + 1));
+                        st->elem_strings[i] = std::string(v->string_val);
+                        st->elem_kinds[i] = 2;
+                    } else if (v->type == DalvikType::INT32) {
+                        st->elem_ints.resize(std::max<size_t>(
+                            st->elem_ints.size(),
+                            static_cast<size_t>(i) + 1));
+                        st->elem_ints[i] = v->int_val;
+                        st->elem_kinds[i] = 3;
+                    }
+                }
             };
             // F-NEW-751 — CopyOnWriteArrayList.addIfAbsent law (twoapp
             // DroidTop ground truth). AOSP CopyOnWriteArrayList (OpenJDK
@@ -1011,6 +1109,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n751 + 1));
                     s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                 }
                 result = DalvikValue::make_int(f751_present ? 0 : 1);
                 status = ApiCallTrace::Status::IMPLEMENTED;
@@ -1058,12 +1157,14 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n + 1));
                     s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                     result = DalvikValue::make_void();
                 } else if (args.size() >= 2) {
                     heap_.set_object_field(s24_obj, s24_slot_name(n), args[1]);
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n + 1));
                     s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                     result = DalvikValue::make_int(1);  // boolean add
                 } else {
                     result = DalvikValue::make_int(1);
@@ -1089,6 +1190,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 heap_.set_object_field(s24_obj, "__al_n__",
                                        DalvikValue::make_int(0));
                 s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                 result = DalvikValue::make_void();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
@@ -1120,6 +1222,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                                   s24_slot_name(idx));
                 heap_.set_object_field(s24_obj, s24_slot_name(idx), args[2]);
                 s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                 result = old.has_value() ? *old : DalvikValue::make_null();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
@@ -1167,6 +1270,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n - 1));
                     s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                     result = old.has_value() ? *old
                                              : DalvikValue::make_null();
                     status = ApiCallTrace::Status::IMPLEMENTED;
@@ -1190,6 +1294,13 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                                DalvikValue::make_null());
                         heap_.set_object_field(s24_obj, "__al_n__",
                                                DalvikValue::make_int(n - 1));
+                        // S27-P0: remove(Object) shrank the slots but
+                        // never synced EITHER mirror (R3 repro face) —
+                        // the stale shadow/array views resurrected the
+                        // element at the next entry. Same law as the
+                        // indexed arm: both stores follow the mutation.
+                        s24_mirror_to_array();   // s24_sync_mirror
+                        s24_sync_shadow();      // S27-P0 reverse dual-sync
                         result = DalvikValue::make_int(1);
                         status = ApiCallTrace::Status::IMPLEMENTED;
                         return true;
@@ -1251,6 +1362,13 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 heap_.set_object_field(s24_obj, s24_slot_name(n), args[1]);
                 heap_.set_object_field(s24_obj, "__al_n__",
                                        DalvikValue::make_int(n + 1));
+                // S27-P0 (TR-617-3 family, #670 o477): the deque/queue
+                // add-aliases mutate the slot store — the same dual-store
+                // law as the indexed-add arm: BOTH stores follow the
+                // mutation or a later entry re-materializes a stale
+                // mirror/shadow and the queue never empties.
+                s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                 if (method == "push") result = DalvikValue::make_void();
                 else result = DalvikValue::make_int(1);
                 status = ApiCallTrace::Status::IMPLEMENTED;
@@ -1301,6 +1419,13 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                        DalvikValue::make_null());
                 heap_.set_object_field(s24_obj, "__al_n__",
                                        DalvikValue::make_int(n - 1));
+                // S27-P0 (#670 o477): the deque remove-aliases (pop/
+                // removeFirst/pollFirst/removeLast/pollLast) shrink the
+                // slot store — BOTH stores must follow (same law as the
+                // indexed remove arm) or the entry dual-sync resurrects
+                // the drained elements and the queue never empties.
+                s24_mirror_to_array();   // s24_sync_mirror
+                s24_sync_shadow();       // S27-P0 reverse dual-sync
                 result = old.has_value() ? *old : DalvikValue::make_null();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
@@ -1346,6 +1471,12 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                            DalvikValue::make_null());
                     heap_.set_object_field(s24_obj, "__al_n__",
                                            DalvikValue::make_int(n - 1));
+                    // S27-P0 (#670 o477): the queue poll/remove arm is a
+                    // MUTATION — BOTH stores follow it (same dual-store
+                    // law as the other arms; a queue drained via poll
+                    // must read empty on the next entry).
+                    s24_mirror_to_array();   // s24_sync_mirror
+                    s24_sync_shadow();       // S27-P0 reverse dual-sync
                 }
                 result = slot.has_value() ? *slot : DalvikValue::make_null();
                 status = ApiCallTrace::Status::IMPLEMENTED;

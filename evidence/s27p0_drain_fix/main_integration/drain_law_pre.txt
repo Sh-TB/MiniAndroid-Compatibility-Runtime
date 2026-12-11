@@ -1,0 +1,47 @@
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 3 elements (F-036 mirror) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 1 elements (shadow) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 1 elements (shadow) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 2 elements (shadow) into the S24 slot store
+[S27-W5-DUAL-SYNC] recv=o1 materialized 2 elements (shadow) into the S24 slot store
+== s27p0_eventbus_drain_law_test — the TR-617-3 storm repro ==
+  PASS  R1 shadow-backed drain terminates — iters=0 (elements=2; pre-fix the loop resurrects removed elements)
+  PASS  R1a slot store empty after drain — __al_n__=0
+  PASS  R1b shadow store empty after drain — shadow_n=0
+  PASS  R1c mirror length empty after drain — __array_length__=(unset)
+  FAIL  R2 slot-built drain still exact — iters=100 (3 elements)
+  FAIL  R3 remove(Object) drains shadow store — isEmpty=0
+  FAIL  R4 clear() drains the shadow store — shadow_n=2
+
+4 PASS, 3 FAIL

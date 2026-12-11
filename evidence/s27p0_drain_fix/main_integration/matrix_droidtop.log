@@ -1,0 +1,807 @@
+[EVIDENCE TRIM 12347 -> 400+400 lines — the rc/face verdict rows kept; identical middle elided]
+
+=== HEAD ===
+[*] BOOT-TRACE enabled (S135 runtime event backbone)
+[*] MAX-SECONDS enabled (60 s wall-clock soft budget)
+[*] INSTALLED-PACKAGE MODE: io.github.xtratter.droidtop
+[*] codePath: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk
+[*] Running APK: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk
+[*] Output directory: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/droidtop_final
+[ROUTE] NO_PROFILE for stem=io.github.xtratter.droidtop — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[DATA-ROOT] app data root = /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop
+[DEVICE-CLOCK] boot_base=58600ms (device=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop)
+[TRACE] 1 RUN_START state=apk=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=1
+[BOOT-RSS] stage=load_apk rss_mb=12.2773
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=6
+[BOOT-RSS] stage=parse_dex rss_mb=13.6211
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk named_ids=340 types=9
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=27
+[BOOT-RSS] stage=initialize_runtime rss_mb=22.3008
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=28
+[BOOT-RSS] stage=load_classes rss_mb=22.3008
+[TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
+[DATA-ROOT] fresh-data-per-run: reset io.github.xtratter.droidtop (removed 8 entries)
+[DATA-ROOT] fresh-data-per-run: reset io.github.xtratter.droidtop (removed 8 entries)
+[DATA-ROOT] context package = io.github.xtratter.droidtop (data dir /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/data/io.github.xtratter.droidtop)
+[S123-ACTION-REG] activities=1 action_targets=1
+FONT_SOURCE apk=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 296 entries (246 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'io.github.xtratter.droidtop.MainActivity'
+[ARSC-VALUES] apk=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/app/io.github.xtratter.droidtop/base.apk strings=295 colors=3 dimens=0 bools=0 integers=0 raw=0 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "DroidTop" (resid @0x7f080017)
+[A7b] icon @0x7f060000 -> res/E4.xml (548 bytes) DECODED 189x189 adaptive-icon->rgba rgba_bytes=142884 fnv1a=0x377f4f24b307621a
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=29)
+[S1-PROVIDER] manifest providers transferred: 1
+[S1-PROVIDER]   rikka.shizuku.ShizukuProvider
+[C7-STORE] base.apk ok=1 pkg=io.github.xtratter.droidtop cache=WARM
+[C7-STORE-AUTO] /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop/data/app ok=1 packages=1 apks=1 cold=0 warm=1 failed=0
+[C7-W8] install-store auto-index root=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_droidtop packages=1 cold=0 warm=1 failed=0
+[C7-STORE-OWN] io.github.xtratter.droidtop ok=1 components: a=1 s=2 r=0 p=1
+[R341-APP] default Application bound: obj#14
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.<init> dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.<init> caller=Lrikka/shizuku/ShizukuProvider;.<init>
+[S186I-STUB] Landroid/content/ContentProvider;.<init> argc=1 caller=Lrikka/shizuku/ShizukuProvider;.<init>
+[MEM] method_exit: Lrikka/shizuku/ShizukuProvider;.<init> insns=2 RSS=28.1641 MB
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.attachInfo dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.attachInfo dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.attachInfo caller=Lrikka/shizuku/ShizukuProvider;.attachInfo
+[F-NEW-471-RES-GAP] super-call Landroid/content/ContentProvider;.attachInfo method_id=70 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lrikka/shizuku/ShizukuProvider;.attachInfo
+[S186I-STUB] Landroid/content/ContentProvider;.attachInfo argc=3 caller=Lrikka/shizuku/ShizukuProvider;.attachInfo
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.onCreate dex_report=YES
+[F817-LIVE-PROBE] class=Ld/f; field=a
+[SGET] class=Lrikka/shizuku/ShizukuProvider; method=onCreate pc=0 field=Ld/f;.a value=0
+[TRY-ENTRY] Lrikka/shizuku/ShizukuProvider;.getContext dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.getContext dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.getContext caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/content/ContentProvider;.getContext dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.getContext caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/app/Application;.getPackageName dex_report=YES
+[REC-MISS] Landroid/app/Application;.getPackageName caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/content/Context;.getPackageName dex_report=YES
+[REC-MISS] Landroid/content/Context;.getPackageName caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S71-ANCESTRY] re-dispatch Landroid/app/Application; as Landroid/content/Context; for .getPackageName
+[CLASS_INIT] class=Lr/g; method=<clinit> bytecode_size=46
+[TRY-ENTRY] Lr/g;.<clinit> dex_report=YES
+[TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
+[TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
+[R354-FORNAME] "android.os.ServiceManager" -> framework registry Landroid/os/ServiceManager;
+[TRY-ENTRY] Ljava/lang/Class;.getMethod dex_report=YES
+[REC-MISS] Ljava/lang/Class;.getMethod caller=Lr/g;.<clinit>
+[CLASS_INIT] class=Lr/g; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=38
+[SGET] class=Lrikka/shizuku/ShizukuProvider; method=onCreate pc=13 field=Lr/g;.a obj_id=17
+[TRY-ENTRY] Ljava/util/HashMap;.get dex_report=YES
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=17 caller=Lrikka/shizuku/ShizukuProvider;.onCreate pc=17
+[SGET] class=Lrikka/shizuku/ShizukuProvider; method=onCreate pc=26 field=Lr/g;.b obj_id=21
+[TRY-ENTRY] Ljava/lang/reflect/Method;.invoke dex_report=YES
+[REC-MISS] Ljava/lang/reflect/Method;.invoke caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[F526-SM] getService('activity') -> oid=23 (never-null law)
+[TRY-ENTRY] Ljava/util/HashMap;.put dex_report=YES
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=17 caller=Lrikka/shizuku/ShizukuProvider;.onCreate pc=52
+[TRY-ENTRY] Landroid/os/Parcel;.obtain dex_report=YES
+[REC-MISS] Landroid/os/Parcel;.obtain caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/os/Parcel;.obtain dex_report=YES
+[REC-MISS] Landroid/os/Parcel;.obtain caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[TRY-ENTRY] Landroid/os/Parcel;.writeInterfaceToken dex_report=YES
+[REC-MISS] Landroid/os/Parcel;.writeInterfaceToken caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S186I-STUB] Landroid/os/Parcel;.writeInterfaceToken argc=2 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.writeInt caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/IBinder;.transact caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[F696-ARM-SEEN] class=Landroid/os/Binder; method=transact argc=5 self=o23
+[S186I-STUB] Landroid/os/Binder;.transact argc=5 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.readException caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S186I-STUB] Landroid/os/Parcel;.readException argc=1 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.readStrongBinder caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[S186I-STUB] Landroid/os/Parcel;.readStrongBinder argc=1 caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.recycle caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/os/Parcel;.recycle caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+[REC-MISS] Landroid/util/Log;.d caller=Lrikka/shizuku/ShizukuProvider;.onCreate
+LOG/d/ShizukuProvider: Initialize Sui: false
+[S1-PROVIDER] installed rikka.shizuku.ShizukuProvider obj#15 attachInfo+onCreate OK
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lio/github/xtratter/droidtop/MainActivity;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+[F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=27)
+[REC-MISS] Ljava/util/HashSet;.<init> caller=Lio/github/xtratter/droidtop/MainActivity;.<init>
+[CLASS_INIT] class=Le/p; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Le/p; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=41
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=<init> pc=13 field=Le/p;.a obj_id=29
+[REC-MISS] Landroid/widget/BaseAdapter;.<init> caller=Lb/l0;.<init>
+[CLASS_INIT] class=Le/o; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Le/o; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=42
+[SGET] class=Lb/l0; method=<init> pc=5 field=Le/o;.a obj_id=31
+[M3-LONG-PUT] field=Lb/l0;.b caller=Lb/l0;.<init> value=100
+[CLASS_INIT] class=Lb/r0; method=<clinit> bytecode_size=37
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/r0;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/r0;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/r0;.<clinit>
+[CLASS_INIT] class=Lb/r0; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=46
+[SGET] class=Lb/l0; method=<init> pc=13 field=Lb/r0;.a obj_id=32
+[CLASS_INIT] class=Ld/g; method=<clinit> bytecode_size=17
+[CLASS_INIT] class=Ld/g; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=48
+[SGET] class=Ld/d; method=<init> pc=5 field=Ld/g;.b obj_id=38
+[F875-TITLE] activity Lio/github/xtratter/droidtop/MainActivity; obj#27 title="DroidTop" (ActivityInfo.loadLabel law)
+[U0113-ACTIVITY] activity heap object #27 (Lio/github/xtratter/droidtop/MainActivity;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lio/github/xtratter/droidtop/MainActivity;' id=27
+[S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
+[CLASS_INIT] class=Lb/y0; method=<clinit> bytecode_size=252
+[CLASS_INIT] class=Lj/m; method=<clinit> bytecode_size=25
+[R350-FORNAME] "kotlin.reflect.jvm.internal.ReflectionFactoryImpl" → ClassNotFoundException
+[SYNTH-EXC] R350-FORNAME (deferred): Ljava/lang/ClassNotFoundException; (kotlin.reflect.jvm.internal.ReflectionFactoryImpl) method=Lj/m;.<clinit> pc=3 → deferred handler @0x0xe type=Ljava/lang/ClassNotFoundException;
+[CLASS_INIT] class=Lj/m; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=49
+[SGET] class=Lb/y0; method=<clinit> pc=9 field=Lj/m;.a obj_id=43
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/y0;.<clinit>
+[CLASS_INIT] class=Lb/y0; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=50
+[CLASS_INIT] class=Lj/d; method=<clinit> bytecode_size=6
+[CLASS_INIT] class=Lj/d; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=51
+[REC-MISS] Landroid/app/Activity;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/y0;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Application;.getSharedPreferences caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lb/y0;.<init>
+[W15-C16] dest=2 lit=2000 rf_size=6
+[W15-C16] dest=3 lit=12 rf_size=6
+[CLASS_INIT] class=Lb/p1; method=<clinit> bytecode_size=95
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p1;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lb/p1;.<init>
+[CLASS_INIT] class=Lb/p1; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=58
+[SGET] class=Lb/y0; method=<init> pc=102 field=Lb/p1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/y0;.<init>
+[SGET] class=Lb/y0; method=<init> pc=107 field=Lb/p1;.b obj_id=85
+[W15-C16] dest=2 lit=85 rf_size=6
+[W15-C16] dest=2 lit=63 rf_size=6
+[W15-C16] dest=2 lit=100 rf_size=6
+[W15-C16] dest=2 lit=184 rf_size=6
+[W15-C16] dest=1 lit=160 rf_size=6
+[EXP062-INIT] Lb/r1; static_fields=35 with_defaults=15
+[CLASS_INIT] class=Lb/r1; method=<clinit> bytecode_size=149
+[W15-C16] dest=1 lit=-14249 rf_size=4
+[REC-MISS] Landroid/graphics/Typeface;.create caller=Lb/r1;.<clinit>
+[SGET] class=Lb/r1; method=<clinit> pc=107 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[F817-LIVE-PROBE] class=Landroid/graphics/Typeface; field=DEFAULT
+[F-NEW-294] synthesized Typeface.DEFAULT family=sans-serif style=0 oid=103
+[SGET] class=Lb/r1; method=<clinit> pc=113 field=Landroid/graphics/Typeface;.DEFAULT obj_id=103
+[REC-MISS] Landroid/graphics/Typeface;.create caller=Lb/d;.b
+[SGET] class=Lb/r1; method=<clinit> pc=130 field=Landroid/graphics/Typeface;.DEFAULT obj_id=103
+[REC-MISS] Ljava/util/HashSet;.<init> caller=Lb/r1;.<clinit>
+[CLASS_INIT] class=Lb/r1; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=92
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=7 field=Lb/r1;.a value=-5715974
+[SGET] class=Lb/y0; method=g pc=0 field=Lb/y0;.x obj_id=66
+[F-NEW-801-PREFS-A] getString key=theme handled_heap=0
+[REC-MISS] Ljava/lang/Enum;.valueOf caller=Lb/p1;.valueOf
+[SGET] class=Lb/y0; method=g pc=24 field=Lb/p1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/y0;.g
+[SGET] class=Lb/y0; method=g pc=29 field=Lb/p1;.c obj_id=77
+[SGET] class=Lb/r1; method=f pc=5 field=Lb/r1;.F obj_id=0
+[SGET] class=Lb/y0; method=g pc=0 field=Lb/y0;.x obj_id=66
+[F-NEW-801-PREFS-A] getString key=theme handled_heap=0
+[REC-MISS] Ljava/lang/Enum;.valueOf caller=Lb/p1;.valueOf
+[SGET] class=Lb/y0; method=g pc=24 field=Lb/p1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/y0;.g
+[SGET] class=Lb/y0; method=g pc=29 field=Lb/p1;.c obj_id=77
+[SGET] class=Lb/r1; method=a pc=11 field=Lb/p1;.c obj_id=77
+[SGET] class=Lb/r1; method=m pc=5 field=Lb/p1;.c obj_id=77
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lb/r1;.m
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lb/r1;.m
+[REC-MISS] Landroid/content/Context;.getResources caller=Lb/r1;.m
+[REC-MISS] Landroid/content/Context;.getResources caller=Lb/r1;.m
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lb/r1;.m
+[SGET] class=Lb/r1; method=m pc=29 field=Lb/p1;.e obj_id=79
+[SGET] class=Lb/r1; method=a pc=17 field=Lb/p1;.d obj_id=78
+[SGET] class=Lb/r1; method=m pc=5 field=Lb/p1;.c obj_id=77
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lb/r1;.m
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lb/r1;.m
+[REC-MISS] Landroid/content/Context;.getResources caller=Lb/r1;.m
+[REC-MISS] Landroid/content/Context;.getResources caller=Lb/r1;.m
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lb/r1;.m
+[SGET] class=Lb/r1; method=m pc=29 field=Lb/p1;.e obj_id=79
+[SGET] class=Lb/r1; method=a pc=32 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[EXP062-INIT] Lb/L; static_fields=11 with_defaults=11
+[CLASS_INIT] class=Lb/L; method=<clinit> bytecode_size=31
+[CLASS_INIT] class=Lb/L; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=103
+[REC-MISS] Landroid/app/Activity;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/y0;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Application;.getSharedPreferences caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lb/y0;.<init>
+[SGET] class=Lb/y0; method=<init> pc=102 field=Lb/p1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/y0;.<init>
+[SGET] class=Lb/y0; method=<init> pc=107 field=Lb/p1;.b obj_id=85
+[SGET] class=Lb/r1; method=a pc=152 field=Lb/y0;.x obj_id=66
+[F-NEW-801-PREFS-A] getBoolean key=translucent handled_heap=0
+[REC-MISS] Ljava/lang/Boolean;.valueOf caller=Lb/w0;.b
+[REC-MISS] Ljava/lang/Boolean;.booleanValue caller=Lb/r1;.a
+[SGET] class=Lb/r1; method=a pc=170 field=Lb/p1;.f obj_id=81
+[SGET] class=Lb/r1; method=a pc=179 field=Lb/r1;.e value=0
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/r1;.a
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/r1;.a
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/r1;.a
+[REC-MISS] Ljava/lang/Enum;.ordinal caller=Lb/r1;.a
+[REC-MISS] Ljava/lang/Enum;.ordinal caller=Lb/r1;.a
+[REC-MISS] Landroid/app/Activity;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/ContextWrapper;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[REC-MISS] Landroid/content/Context;.getColor caller=Lb/r1;.a
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Lio/github/xtratter/droidtop/MainActivity; as Landroid/app/Activity; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .getColor
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getColor class=Lio/github/xtratter/droidtop/MainActivity;
+[S186I-STUB] Landroid/content/Context;.getColor argc=2 caller=Lb/r1;.a
+[SGET] class=Lb/r1; method=a pc=623 field=Lb/r1;.a value=0
+[SGET] class=Lb/r1; method=a pc=625 field=Lb/r1;.c value=0
+[SGET] class=Lb/r1; method=a pc=627 field=Lb/r1;.b value=0
+[SGET] class=Lb/r1; method=p pc=0 field=Lb/r1;.e value=0
+[SGET] class=Lb/r1; method=p pc=39 field=Lb/r1;.d value=1493172224
+[SGET] class=Lb/r1; method=p pc=41 field=Lb/r1;.a value=0
+[SGET] class=Lb/r1; method=p pc=52 field=Lb/r1;.d value=1493172224
+[SGET] class=Lb/r1; method=p pc=63 field=Lb/r1;.d value=1493172224
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=38 field=Lb/r1;.e value=0
+[REC-MISS] Landroid/app/Activity;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/ContextWrapper;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[REC-MISS] Landroid/content/Context;.setTheme caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTheme class=Lio/github/xtratter/droidtop/MainActivity;
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=11 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lio/github/xtratter/droidtop/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=54 field=Lb/r1;.H obj_id=105
+[REC-MISS] Ljava/util/HashSet;.clear caller=Lio/github/xtratter/droidtop/MainActivity;.onCreate
+[CLASS_INIT] class=Lb/W0; method=<clinit> bytecode_size=33
+[REC-MISS] Landroid/os/Looper;.getMainLooper caller=Lb/W0;.<clinit>
+[BRIDGE-TID] Landroid/os/Looper;.getMainLooper static=1 shadow=YES
+[REC-MISS] Landroid/os/Handler;.<init> caller=Lb/W0;.<clinit>
+[REC-MISS] Ljava/util/concurrent/CopyOnWriteArrayList;.<init> caller=Lb/W0;.<clinit>
+[CLASS_INIT] class=Lb/W0; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=111
+[F817-LIVE-PROBE] class=Lb/W0; field=a
+[SGET-MISS] key=Lb/W0;.a storage_size=111 same_class_keys=4 engine=0x7ffe7f8e8fc8 first=Lb/W0;.g
+[SGET-MISS]   landed: Lb/L;.a
+[SGET-MISS]   landed: Lj/m;.a
+[SGET-MISS]   landed: Lr/g;.a
+[SGET-MISS]   landed: Lorg/telegram/messenger/ApplicationLoader;.applicationContext
+[SGET-MISS]   landed: Lb/r1;.a
+[SGET-MISS]   landed: Lb/r0;.a
+[SGET-MISS]   landed: Le/o;.a
+[SGET-MISS]   landed: Ld/f;.a
+[SGET-MISS]   landed: Le/p;.a
+[SGET-MISS]   landed: Lj/d;.a
+[SGET] class=Lio/github/xtratter/droidtop/MainActivity; method=onCreate pc=59 field=Lb/W0;.a obj_id=0
+[SGET] class=Lb/W0; method=c pc=0 field=Lb/W0;.a obj_id=0
+[REC-MISS] Landroid/app/Activity;.getApplicationContext caller=Lb/W0;.c
+[REC-MISS] Landroid/content/ContextWrapper;.getApplicationContext caller=Lb/W0;.c
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/W0;.c
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/W0;.c
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lio/github/xtratter/droidtop/MainActivity;
+[SGET] class=Lb/W0; method=c pc=13 field=Lb/W0;.a obj_id=14
+[REC-MISS] Landroid/app/Application;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lb/y0;.<init>
+[REC-MISS] Landroid/app/Application;.getSharedPreferences caller=Lb/y0;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lb/y0;.<init>
+[SGET] class=Lb/y0; method=<init> pc=102 field=Lb/p1;.b obj_id=85
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lb/y0;.<init>
+[SGET] class=Lb/y0; method=<init> pc=107 field=Lb/p1;.b obj_id=85
+[CLASS_INIT] class=Lb/D0; method=<clinit> bytecode_size=10
+[REC-MISS] Ljava/util/regex/Pattern;.compile caller=Lj/l;.<init>
+[CLASS_INIT] class=Lb/D0; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=114
+[F817-LIVE-PROBE] class=Landroid/system/OsConstants; field=_SC_PAGESIZE
+[SGET] class=Lb/W0; method=c pc=24 field=Landroid/system/OsConstants;._SC_PAGESIZE value=39
+[REC-MISS] Landroid/system/Os;.sysconf caller=Lb/W0;.c
+[F-NEW-817-SYSCONF] name=39 -> 4096
+[F817-LIVE-PROBE] class=Landroid/system/OsConstants; field=_SC_CLK_TCK
+[SGET] class=Lb/W0; method=c pc=30 field=Landroid/system/OsConstants;._SC_CLK_TCK value=40
+[REC-MISS] Landroid/system/Os;.sysconf caller=Lb/W0;.c
+[F-NEW-817-SYSCONF] name=40 -> 100
+[M3-LONG-PUT] field=Lb/D0;.a caller=Lb/D0;.<init> value=4096
+[M3-LONG-PUT] field=Lb/D0;.b caller=Lb/D0;.<init> value=100
+[CLASS_INIT] class=Le/q; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Le/q; method=<clinit> result=OK engine=0x7ffe7f8e8fc8 storage_size=117
+[SGET] class=Lb/D0; method=<init> pc=32 field=Le/q;.a obj_id=169
+[REC-MISS] Ljava/lang/Runtime;.getRuntime caller=Lb/D0;.<init>
+[REC-MISS] Ljava/lang/Runtime;.availableProcessors caller=Lb/D0;.<init>
+[REC-MISS] Landroid/os/HandlerThread;.<init> caller=Lb/W0;.c
+[F-NEW-750] law-reached method=<init>
+[REC-MISS] Landroid/os/HandlerThread;.start caller=Lb/W0;.c
+[REC-MISS] Ljava/lang/Thread;.start caller=Lb/W0;.c
+[F-NEW-750] law-reached method=start
+[REC-MISS] Landroid/os/HandlerThread;.getLooper caller=Lb/W0;.c
+[F-NEW-750] law-reached method=getLooper
+[REC-MISS] Landroid/os/Handler;.<init> caller=Lb/W0;.c
+[CLASS_INIT] class=Lc/g; method=<clinit> bytecode_size=21
+
+=== [MIDDLE ELIDED 11547 lines] ===
+
+=== TAIL ===
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21119 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21803 caller=Lb/U0;.run pc=315
+[EXP090-DRAIN] Runnable id=21797 invoked
+[QUEUE] Runnable id=139 dequeued (ready_at=58600ms <= now=58600ms virtual, thread=main)
+[EXP090-DRAIN] Invoking Runnable id=139 class=Lb/V0;
+[SYNTH-EXC] ENUM-VALUEOF (deferred): Ljava/lang/IllegalArgumentException; (No enum constant Lb/a;.) method=Lb/a;.valueOf pc=2 → uncaught (deferred frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/IllegalArgumentException; caught at caller Lb/y0;.a invoke_pc=11 handler=0x0x10 type=<catch-all>
+[EXP071-READLINE] line="/proc/stat:cpu 480670 480687 480761 481403 480673 480671 480675 480681" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/stat:cpu0 447749 447766 447840 448482 447752 447750 447754 447760" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/stat:cpu1 452452 452469 452543 453185 452455 452453 452457 452463" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/stat:cpu2 457155 457172 457246 457888 457158 457156 457160 457166" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/stat:cpu3 461858 461875 461949 462591 461861 461859 461863 461869" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/meminfo:MemTotal:        3987120 kB" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/meminfo:MemFree:         1904664 kB" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/meminfo:MemAvailable:    2322884 kB" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/loadavg:0.38 0.23 0.09 2/518 31840" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/uptime:98120.12 98120.34" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/1/stat:1 (init) S 101 101 0 0 -1 4194560 800 0 0 0 3050 1505 0 0 20 0 5 0 900 10485760 1280 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/88/stat:88 (kworker/0:2) S 108 108 0 0 -1 4194560 800 0 0 0 120 40 0 0 20 0 7 0 900 2097152 256 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/89/stat:89 (zygote64) S 109 109 0 0 -1 4194560 800 0 0 0 3050 1505 0 0 20 0 8 0 900 4294967296 10240 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/101/stat:101 (system_server) S 121 121 0 0 -1 4194560 800 0 0 0 8910 4435 0 0 20 0 5 0 900 5368709120 30720 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/253/stat:253 (surfaceflinger) S 113 113 0 0 -1 4194560 800 0 0 0 3050 1505 0 0 20 0 7 0 900 1073741824 5120 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/277/stat:277 (com.android.launcher3) S 137 137 0 0 -1 4194560 800 0 0 0 3050 1505 0 0 20 0 6 0 900 5368709120 12800 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/312/stat:312 (com.android.systemui) S 132 132 0 0 -1 4194560 800 0 0 0 5980 2970 0 0 20 0 6 0 900 5368709120 15360 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="/proc/429/stat:429 (io.github.xtratter.droidtop) S 129 129 0 0 -1 4194560 800 0 0 0 5980 2970 0 0 20 0 8 0 900 5368709120 11520 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" asset=__proc__:sh#0
+[EXP071-READLINE] line="" asset=__proc__:sh#0
+[EXP071-READLINE] line="__DROIDTOP_62__" asset=__proc__:sh#0
+[R339-SVC] getSystemService("activity") → Landroid/app/ActivityManager; (shadow layer, caller=Lb/V0;.run)
+[PROGRESS] 2200000 total instructions executed (currently in Lj/d;.e PC=97/97) RSS=107 MB
+[STR] substring(11,70) of "/proc/stat:cpu 480670 480687 480761 4814" → "cpu 480670 480687 480761 481403 480673 4"
+[STR] substring(11,71) of "/proc/stat:cpu0 447749 447766 447840 448" → "cpu0 447749 447766 447840 448482 447752 "
+[STR] substring(11,71) of "/proc/stat:cpu1 452452 452469 452543 453" → "cpu1 452452 452469 452543 453185 452455 "
+[STR] substring(11,71) of "/proc/stat:cpu2 457155 457172 457246 457" → "cpu2 457155 457172 457246 457888 457158 "
+[STR] substring(11,71) of "/proc/stat:cpu3 461858 461875 461949 462" → "cpu3 461858 461875 461949 462591 461861 "
+[STR] substring(14,41) of "/proc/meminfo:MemTotal:        3987120 k" → "MemTotal:        3987120 kB"
+[STR] substring(14,41) of "/proc/meminfo:MemFree:         1904664 k" → "MemFree:         1904664 kB"
+[STR] substring(14,41) of "/proc/meminfo:MemAvailable:    2322884 k" → "MemAvailable:    2322884 kB"
+[STR] substring(14,40) of "/proc/loadavg:0.38 0.23 0.09 2/518 31840" → "0.38 0.23 0.09 2/518 31840"
+[STR] substring(13,30) of "/proc/uptime:98120.12 98120.34" → "98120.12 98120.34"
+[STR] substring(0,8) of "98120.12 98120.34" → "98120.12"
+[F104-REGEX] regex error for "[\x00-\x20]*[+-]?(NaN|Infinity|((((\p{Digit}+)(\.)?((\p{Digi": Invalid range in '{}' in regular expression
+[STR] subSequence(0,3) of "cpu 480670 480687 480761 481403 480673 4" -> "cpu"
+[STR] subSequence(4,10) of "cpu 480670 480687 480761 481403 480673 4" -> "480670"
+[STR] subSequence(11,17) of "cpu 480670 480687 480761 481403 480673 4" -> "480687"
+[STR] subSequence(18,24) of "cpu 480670 480687 480761 481403 480673 4" -> "480761"
+[STR] subSequence(25,31) of "cpu 480670 480687 480761 481403 480673 4" -> "481403"
+[STR] subSequence(32,38) of "cpu 480670 480687 480761 481403 480673 4" -> "480673"
+[STR] subSequence(39,45) of "cpu 480670 480687 480761 481403 480673 4" -> "480671"
+[STR] subSequence(46,52) of "cpu 480670 480687 480761 481403 480673 4" -> "480675"
+[STR] subSequence(53,59) of "cpu 480670 480687 480761 481403 480673 4" -> "480681"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21842 caller=Lb/V0;.run pc=917
+[STR] substring(3,3) of "cpu" → ""
+[STR] subSequence(0,4) of "cpu0 447749 447766 447840 448482 447752 " -> "cpu0"
+[STR] subSequence(5,11) of "cpu0 447749 447766 447840 448482 447752 " -> "447749"
+[STR] subSequence(12,18) of "cpu0 447749 447766 447840 448482 447752 " -> "447766"
+[STR] subSequence(19,25) of "cpu0 447749 447766 447840 448482 447752 " -> "447840"
+[STR] subSequence(26,32) of "cpu0 447749 447766 447840 448482 447752 " -> "448482"
+[STR] subSequence(33,39) of "cpu0 447749 447766 447840 448482 447752 " -> "447752"
+[STR] subSequence(40,46) of "cpu0 447749 447766 447840 448482 447752 " -> "447750"
+[STR] subSequence(47,53) of "cpu0 447749 447766 447840 448482 447752 " -> "447754"
+[STR] subSequence(54,60) of "cpu0 447749 447766 447840 448482 447752 " -> "447760"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21842 caller=Lb/V0;.run pc=917
+[STR] substring(3,4) of "cpu0" → "0"
+[STR] subSequence(0,4) of "cpu1 452452 452469 452543 453185 452455 " -> "cpu1"
+[STR] subSequence(5,11) of "cpu1 452452 452469 452543 453185 452455 " -> "452452"
+[STR] subSequence(12,18) of "cpu1 452452 452469 452543 453185 452455 " -> "452469"
+[STR] subSequence(19,25) of "cpu1 452452 452469 452543 453185 452455 " -> "452543"
+[STR] subSequence(26,32) of "cpu1 452452 452469 452543 453185 452455 " -> "453185"
+[STR] subSequence(33,39) of "cpu1 452452 452469 452543 453185 452455 " -> "452455"
+[STR] subSequence(40,46) of "cpu1 452452 452469 452543 453185 452455 " -> "452453"
+[STR] subSequence(47,53) of "cpu1 452452 452469 452543 453185 452455 " -> "452457"
+[STR] subSequence(54,60) of "cpu1 452452 452469 452543 453185 452455 " -> "452463"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21842 caller=Lb/V0;.run pc=917
+[STR] substring(3,4) of "cpu1" → "1"
+[STR] subSequence(0,4) of "cpu2 457155 457172 457246 457888 457158 " -> "cpu2"
+[STR] subSequence(5,11) of "cpu2 457155 457172 457246 457888 457158 " -> "457155"
+[STR] subSequence(12,18) of "cpu2 457155 457172 457246 457888 457158 " -> "457172"
+[STR] subSequence(19,25) of "cpu2 457155 457172 457246 457888 457158 " -> "457246"
+[STR] subSequence(26,32) of "cpu2 457155 457172 457246 457888 457158 " -> "457888"
+[STR] subSequence(33,39) of "cpu2 457155 457172 457246 457888 457158 " -> "457158"
+[STR] subSequence(40,46) of "cpu2 457155 457172 457246 457888 457158 " -> "457156"
+[STR] subSequence(47,53) of "cpu2 457155 457172 457246 457888 457158 " -> "457160"
+[STR] subSequence(54,60) of "cpu2 457155 457172 457246 457888 457158 " -> "457166"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21842 caller=Lb/V0;.run pc=917
+[STR] substring(3,4) of "cpu2" → "2"
+[STR] subSequence(0,4) of "cpu3 461858 461875 461949 462591 461861 " -> "cpu3"
+[STR] subSequence(5,11) of "cpu3 461858 461875 461949 462591 461861 " -> "461858"
+[STR] subSequence(12,18) of "cpu3 461858 461875 461949 462591 461861 " -> "461875"
+[STR] subSequence(19,25) of "cpu3 461858 461875 461949 462591 461861 " -> "461949"
+[STR] subSequence(26,32) of "cpu3 461858 461875 461949 462591 461861 " -> "462591"
+[STR] subSequence(33,39) of "cpu3 461858 461875 461949 462591 461861 " -> "461861"
+[STR] subSequence(40,46) of "cpu3 461858 461875 461949 462591 461861 " -> "461859"
+[STR] subSequence(47,53) of "cpu3 461858 461875 461949 462591 461861 " -> "461863"
+[STR] subSequence(54,60) of "cpu3 461858 461875 461949 462591 461861 " -> "461869"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21842 caller=Lb/V0;.run pc=917
+[STR] substring(3,4) of "cpu3" → "3"
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21842 caller=Lb/D0;.d pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21158 caller=Lb/D0;.d pc=13
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21974 caller=Lb/V0;.run pc=1050
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=170 caller=Lb/V0;.run pc=1071
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21842 caller=Lb/D0;.d pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21158 caller=Lb/D0;.d pc=13
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21974 caller=Lb/V0;.run pc=1050
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=170 caller=Lb/V0;.run pc=1071
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21842 caller=Lb/D0;.d pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21158 caller=Lb/D0;.d pc=13
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21974 caller=Lb/V0;.run pc=1050
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=170 caller=Lb/V0;.run pc=1071
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21842 caller=Lb/D0;.d pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21158 caller=Lb/D0;.d pc=13
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21974 caller=Lb/V0;.run pc=1050
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=170 caller=Lb/V0;.run pc=1071
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21842 caller=Lb/D0;.d pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21158 caller=Lb/D0;.d pc=13
+[STR] substring(9,27) of "MemTotal:        3987120 kB" → "        3987120 kB"
+[STR] subSequence(8,18) of "        3987120 kB" -> "3987120 kB"
+[STR] substring(0,7) of "3987120 kB" → "3987120"
+[STR] substring(0,8) of "MemTotal:        3987120 kB" → "MemTotal"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21989 caller=Lb/V0;.run pc=1176
+[STR] substring(8,27) of "MemFree:         1904664 kB" → "         1904664 kB"
+[STR] subSequence(9,19) of "         1904664 kB" -> "1904664 kB"
+[STR] substring(0,7) of "1904664 kB" → "1904664"
+[STR] substring(0,7) of "MemFree:         1904664 kB" → "MemFree"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21989 caller=Lb/V0;.run pc=1176
+[STR] substring(13,27) of "MemAvailable:    2322884 kB" → "    2322884 kB"
+[STR] subSequence(4,14) of "    2322884 kB" -> "2322884 kB"
+[STR] substring(0,7) of "2322884 kB" → "2322884"
+[STR] substring(0,12) of "MemAvailable:    2322884 kB" → "MemAvailable"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=21989 caller=Lb/V0;.run pc=1176
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21989 caller=Lb/V0;.run pc=1184
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21989 caller=Lb/V0;.run pc=1202
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21989 caller=Lb/V0;.run pc=1220
+[STR] subSequence(0,4) of "0.38 0.23 0.09 2/518 31840" -> "0.38"
+[STR] subSequence(5,9) of "0.38 0.23 0.09 2/518 31840" -> "0.23"
+[STR] subSequence(10,14) of "0.38 0.23 0.09 2/518 31840" -> "0.09"
+[STR] subSequence(15,20) of "0.38 0.23 0.09 2/518 31840" -> "2/518"
+[STR] subSequence(21,26) of "0.38 0.23 0.09 2/518 31840" -> "31840"
+[STR] substring(0,1) of "2/518" → "2"
+[STR] subSequence(0,4) of "0.38 0.23 0.09 2/518 31840" -> "0.38"
+[STR] subSequence(5,9) of "0.38 0.23 0.09 2/518 31840" -> "0.23"
+[STR] subSequence(10,14) of "0.38 0.23 0.09 2/518 31840" -> "0.09"
+[STR] subSequence(15,20) of "0.38 0.23 0.09 2/518 31840" -> "2/518"
+[STR] subSequence(21,26) of "0.38 0.23 0.09 2/518 31840" -> "31840"
+[F104-REGEX] regex error for "[\x00-\x20]*[+-]?(NaN|Infinity|((((\p{Digit}+)(\.)?((\p{Digi": Invalid range in '{}' in regular expression
+[F104-REGEX] regex error for "[\x00-\x20]*[+-]?(NaN|Infinity|((((\p{Digit}+)(\.)?((\p{Digi": Invalid range in '{}' in regular expression
+[F104-REGEX] regex error for "[\x00-\x20]*[+-]?(NaN|Infinity|((((\p{Digit}+)(\.)?((\p{Digi": Invalid range in '{}' in regular expression
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/V0;.run pc=2145
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/L;.r pc=0
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/V0;.run pc=2323
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=22025 caller=Lb/V0;.run pc=2333
+[STR] substring(16,20) of "/proc/1/stat:1 (init) S 101 101 0 0 -1 4" → "init"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[STR] substring(18,29) of "/proc/88/stat:88 (kworker/0:2) S 108 108" → "kworker/0:2"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[STR] substring(18,26) of "/proc/89/stat:89 (zygote64) S 109 109 0 " → "zygote64"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[STR] substring(20,33) of "/proc/101/stat:101 (system_server) S 121" → "system_server"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[STR] substring(20,34) of "/proc/253/stat:253 (surfaceflinger) S 11" → "surfaceflinger"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[STR] substring(20,41) of "/proc/277/stat:277 (com.android.launcher" → "com.android.launcher3"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[STR] substring(20,40) of "/proc/312/stat:312 (com.android.systemui" → "com.android.systemui"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[STR] substring(20,47) of "/proc/429/stat:429 (io.github.xtratter.d" → "io.github.xtratter.droidtop"
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22027 caller=Lb/V0;.run pc=2871
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21343 caller=Lb/V0;.run pc=2880
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21989 caller=Lb/V0;.run pc=2984
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21989 caller=Lb/V0;.run pc=3001
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/V0;.run pc=3174
+[EXP071-READLINE] line="USER PID PPID VSZ RSS WCHAN ADDR S NAME" asset=__proc__:sh#0
+[EXP071-READLINE] line="u0_a1   101  10  981204 143220 0 0 S system_server" asset=__proc__:sh#0
+[EXP071-READLINE] line="u0_a7   312 101 871040  61204 0 0 S com.android.systemui" asset=__proc__:sh#0
+[EXP071-READLINE] line="u0_a9   429 101 744316  38872 0 0 S io.github.xtratter.droidtop" asset=__proc__:sh#0
+[EXP071-READLINE] line="root    1    0  100900  9104 0 0 S init" asset=__proc__:sh#0
+[EXP071-READLINE] line="root    88   2  0      0    0 0 S kworker/0:2" asset=__proc__:sh#0
+[EXP071-READLINE] line="" asset=__proc__:sh#0
+[EXP071-READLINE] line="__DROIDTOP_63__" asset=__proc__:sh#0
+[STR] concat("USER PID PPID VSZ RSS WCHAN ADDR", "
+")
+[STR] concat("u0_a1   101  10  981204 143220 0", "
+")
+[STR] concat("u0_a7   312 101 871040  61204 0 ", "
+")
+[STR] concat("u0_a9   429 101 744316  38872 0 ", "
+")
+[STR] concat("root    1    0  100900  9104 0 0", "
+")
+[STR] concat("root    88   2  0      0    0 0 ", "
+")
+[STR] concat("", "
+")
+[STR] subSequence(0,39) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> "USER PID PPID VSZ RSS WCHAN ADDR S NAME"
+[STR] subSequence(0,39) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME" -> "USER PID PPID VSZ RSS WCHAN ADDR S NAME"
+[STR] subSequence(0,4) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME" -> "USER"
+[STR] subSequence(5,8) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME" -> "PID"
+[STR] subSequence(9,39) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME" -> "PPID VSZ RSS WCHAN ADDR S NAME"
+[STR] subSequence(40,90) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> "u0_a1   101  10  981204 143220 0 0 S sys"
+[STR] subSequence(0,50) of "u0_a1   101  10  981204 143220 0 0 S sys" -> "u0_a1   101  10  981204 143220 0 0 S sys"
+[STR] subSequence(0,5) of "u0_a1   101  10  981204 143220 0 0 S sys" -> "u0_a1"
+[STR] subSequence(8,11) of "u0_a1   101  10  981204 143220 0 0 S sys" -> "101"
+[STR] subSequence(13,50) of "u0_a1   101  10  981204 143220 0 0 S sys" -> "10  981204 143220 0 0 S system_server"
+[STR] subSequence(91,147) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> "u0_a7   312 101 871040  61204 0 0 S com."
+[STR] subSequence(0,56) of "u0_a7   312 101 871040  61204 0 0 S com." -> "u0_a7   312 101 871040  61204 0 0 S com."
+[STR] subSequence(0,5) of "u0_a7   312 101 871040  61204 0 0 S com." -> "u0_a7"
+[STR] subSequence(8,11) of "u0_a7   312 101 871040  61204 0 0 S com." -> "312"
+[STR] subSequence(12,56) of "u0_a7   312 101 871040  61204 0 0 S com." -> "101 871040  61204 0 0 S com.android.syst"
+[STR] subSequence(148,211) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> "u0_a9   429 101 744316  38872 0 0 S io.g"
+[STR] subSequence(0,63) of "u0_a9   429 101 744316  38872 0 0 S io.g" -> "u0_a9   429 101 744316  38872 0 0 S io.g"
+[STR] subSequence(0,5) of "u0_a9   429 101 744316  38872 0 0 S io.g" -> "u0_a9"
+[STR] subSequence(8,11) of "u0_a9   429 101 744316  38872 0 0 S io.g" -> "429"
+[STR] subSequence(12,63) of "u0_a9   429 101 744316  38872 0 0 S io.g" -> "101 744316  38872 0 0 S io.github.xtratt"
+[STR] subSequence(212,251) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> "root    1    0  100900  9104 0 0 S init"
+[STR] subSequence(0,39) of "root    1    0  100900  9104 0 0 S init" -> "root    1    0  100900  9104 0 0 S init"
+[STR] subSequence(0,4) of "root    1    0  100900  9104 0 0 S init" -> "root"
+[STR] subSequence(8,9) of "root    1    0  100900  9104 0 0 S init" -> "1"
+[STR] subSequence(13,39) of "root    1    0  100900  9104 0 0 S init" -> "0  100900  9104 0 0 S init"
+[STR] subSequence(252,297) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> "root    88   2  0      0    0 0 S kworke"
+[STR] subSequence(0,45) of "root    88   2  0      0    0 0 S kworke" -> "root    88   2  0      0    0 0 S kworke"
+[STR] subSequence(0,4) of "root    88   2  0      0    0 0 S kworke" -> "root"
+[STR] subSequence(8,10) of "root    88   2  0      0    0 0 S kworke" -> "88"
+[STR] subSequence(13,45) of "root    88   2  0      0    0 0 S kworke" -> "2  0      0    0 0 S kworker/0:2"
+[STR] subSequence(298,298) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> ""
+[STR] subSequence(0,0) of "" -> ""
+[STR] subSequence(299,299) of "USER PID PPID VSZ RSS WCHAN ADDR S NAME
+" -> ""
+[STR] subSequence(0,0) of "" -> ""
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=168 caller=Lb/D0;.a pc=203
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=168 caller=Lb/D0;.a pc=225
+[STR] substring(0,9) of "kworker/0:2" → "kworker/0"
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=138 caller=Lb/V0;.run pc=3368
+[STR] substring(21,21) of "com.android.launcher3" → ""
+[STR] concat("com.android.launcher3", "")
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=138 caller=Lb/V0;.run pc=3368
+[STR] substring(20,20) of "com.android.systemui" → ""
+[STR] concat("com.android.systemui", "")
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=138 caller=Lb/V0;.run pc=3368
+[STR] substring(27,27) of "io.github.xtratter.droidtop" → ""
+[STR] concat("io.github.xtratter.droidtop", "")
+[QUEUE] Runnable id=22481 enqueued (delay=0ms, ready_at=58600ms virtual, queue_depth=1)
+[QUEUE] Runnable id=139 enqueued (delay=2000ms, ready_at=60600ms virtual, queue_depth=2)
+[EXP090-DRAIN] Runnable id=139 invoked
+[QUEUE] Runnable id=22481 dequeued (ready_at=58600ms <= now=58600ms virtual, thread=main)
+[EXP090-DRAIN] Invoking Runnable id=22481 class=Lb/U0;
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=21803 caller=Lb/U0;.run pc=280
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=22487 caller=Lb/U0;.run pc=315
+[EXP090-DRAIN] Runnable id=22481 invoked
+[F866-DRAIN] plain-run drain-to-deadline: 60 runnable(s) fired, 0 parked body resume(s), virtual_now=58600ms (start=0ms, deadline=60000ms, queue_left=1, parked_left=no)
+[TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=820
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=820 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=820 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=823 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=824 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=825 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=826 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=827 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=828 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=829 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=830 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=831 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-RENDER] node=1120 class=Lc/b; text="" children=1 depth=1 pos=(0,0) size=(0x0)
+[C013-LEAFCHK] Lc/b; children=1 own_content=0 img_resid=0 bg=0x0 vis=0 w=0 h=0
+[UC009-DRAW] dispatchDraw-contract view expanded to parent rect 1080x1920
+[C013-ONDRAW] view=1120 class=Lc/b; dispatched=YES ops=0
+[C013-ONDRAW] view=1120 class=Lc/b; dispatched=YES ops=0
+[C013-CUSTOMVIEW] unrendered custom view RECORDED (not painted): Lc/b; at (0,0 1080x1920)
+[EXP092-RENDER] node=821 class=Landroid/widget/ListView; text="" children=0 depth=2 pos=(0,0) size=(0x0)
+[DIALOG-RENDER] toast box 173x56 text="Theme: Light"
+[DIALOG-LAYOUT] frame=(80,752 920x416) items=0 title="" msg_lines=1
+[R394-LAYOUT] decor nodes bounded frame=(80,752 920x416) buttons=0
+[DIALOG-RENDER] window obj=608 frame=(80,752 920x416) items=0 painted
+[DIALOG-LAYOUT] frame=(80,824 920x272) items=0 title="" msg_lines=1
+[R394-LAYOUT] decor nodes bounded frame=(80,824 920x272) buttons=0
+[DIALOG-RENDER] window obj=703 frame=(80,824 920x272) items=0 painted
+[DIALOG-LAYOUT] frame=(80,752 920x416) items=0 title="" msg_lines=1
+[R394-LAYOUT] decor nodes bounded frame=(80,752 920x416) buttons=0
+[DIALOG-RENDER] window obj=717 frame=(80,752 920x416) items=0 painted
+[EXP092-COPY] fb has 1690880 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 1690880 non-white pixels
+[TRACE] 27 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scalar content_view_id root=820
+[EXT01-WINBG] windowBackground=@0xff000000 rgb(0,0,0)
+[V1-CONTENT-BOUNDS] root=820 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=820 class=Landroid/widget/FrameLayout; text="" children=3 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=823 class=Landroid/widget/LinearLayout; text="" children=2 depth=1 pos=(0,0) size=(1080x326)
+[EXP092-RENDER] node=824 class=Landroid/widget/LinearLayout; text="" children=7 depth=2 pos=(32,0) size=(1016x168)
+[EXP092-RENDER] node=825 class=Landroid/widget/TextView; text="DroidTop" children=0 depth=3 pos=(85,50) size=(249x68)
+[EXP092-RENDER] node=826 class=Landroid/widget/TextView; text="" children=0 depth=3 pos=(360,50) size=(52x68)
+[EXP092-RENDER] node=827 class=Landroid/view/View; text="" children=0 depth=3 pos=(412,82) size=(156x3)
+[EXP092-RENDER] node=828 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(568,26) size=(116x116)
+[EXP092-RENDER] node=829 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(684,26) size=(116x116)
+[EXP092-RENDER] node=830 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(800,26) size=(116x116)
+[EXP092-RENDER] node=831 class=Landroid/widget/ImageButton; text="" children=0 depth=3 pos=(916,26) size=(116x116)
+[EXP092-RENDER] node=1120 class=Lc/b; text="" children=1 depth=1 pos=(0,0) size=(0x0)
+[C013-LEAFCHK] Lc/b; children=1 own_content=0 img_resid=0 bg=0x0 vis=0 w=0 h=0
+[UC009-DRAW] dispatchDraw-contract view expanded to parent rect 1080x1920
+[C013-ONDRAW] view=1120 class=Lc/b; dispatched=YES ops=0
+[C013-ONDRAW] view=1120 class=Lc/b; dispatched=YES ops=0
+[C013-CUSTOMVIEW] unrendered custom view RECORDED (not painted): Lc/b; at (0,0 1080x1920)
+[EXP092-RENDER] node=821 class=Landroid/widget/ListView; text="" children=0 depth=2 pos=(0,0) size=(0x0)
+[DIALOG-RENDER] toast box 173x56 text="Theme: Light"
+[DIALOG-LAYOUT] frame=(80,752 920x416) items=0 title="" msg_lines=1
+[R394-LAYOUT] decor nodes bounded frame=(80,752 920x416) buttons=0
+[DIALOG-RENDER] window obj=608 frame=(80,752 920x416) items=0 painted
+[DIALOG-LAYOUT] frame=(80,824 920x272) items=0 title="" msg_lines=1
+[R394-LAYOUT] decor nodes bounded frame=(80,824 920x272) buttons=0
+[DIALOG-RENDER] window obj=703 frame=(80,824 920x272) items=0 painted
+[DIALOG-LAYOUT] frame=(80,752 920x416) items=0 title="" msg_lines=1
+[R394-LAYOUT] decor nodes bounded frame=(80,752 920x416) buttons=0
+[DIALOG-RENDER] window obj=717 frame=(80,752 920x416) items=0 painted
+[EXP092-COPY] fb has 1690880 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 1690880 non-white pixels
+[TRACE] 34 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+[TRACE] 36 RUN_END state=Execution completed successfully [F-016 exception-honesty: 1 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 410056 IMPLEMENTED, 395 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] result=FAIL rf=CLASSIC_CANVAS [FRONTIER]
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Execution completed successfully [F-016 exception-honesty: 1 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 410056 IMPLEMENTED, 395 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 3
+Execution Time: 4969ms
+Errors: 0
+Warnings: 1
+
+Screenshot: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/droidtop_final/screenshot.png
+Report: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/droidtop_final/report.md
+[DEVICE-CLOCK] persist=117200ms (prev=58600)

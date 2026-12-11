@@ -10,7 +10,7 @@
    "exceptions are exact-path, owned, justified, expiring; no blanket folder/extension grandfathering",
    "approved_dirs is the adoption inventory, not a growth license: growth requires registry amendment in review"
   ],
-  "s19_amendment": "2026-12-10: approved_dirs +12 −0 (dissolved: ); frozen evidence re-baselined; wave = evidence/render100"
+  "s19_amendment": "2026-12-10: approved_dirs +12 \u22120 (dissolved: ); frozen evidence re-baselined; wave = evidence/render100"
  },
  "top_level": {
   ".agent": {
@@ -25,7 +25,7 @@
   },
   ".github": {
    "owner": "release engineering",
-   "purpose": "CI + templates (workflow files currently blocked by PAT scope — see docs/ci/)",
+   "purpose": "CI + templates (workflow files currently blocked by PAT scope \u2014 see docs/ci/)",
    "allowed_artifact_classes": "ci, docs",
    "lifecycle": "maintained",
    "tracked_files": 1,
@@ -35,7 +35,7 @@
   },
   ".gitignore": {
    "owner": "release engineering",
-   "purpose": "undocumented — fails default-deny review",
+   "purpose": "undocumented \u2014 fails default-deny review",
    "allowed_artifact_classes": "unknown",
    "lifecycle": "unregistered",
    "tracked_files": 1,
@@ -45,7 +45,7 @@
   },
   "CONSTITUTION_V2.md": {
    "owner": "release engineering",
-   "purpose": "undocumented — fails default-deny review",
+   "purpose": "undocumented \u2014 fails default-deny review",
    "allowed_artifact_classes": "unknown",
    "lifecycle": "unregistered",
    "tracked_files": 1,
@@ -55,7 +55,7 @@
   },
   "LICENSE": {
    "owner": "release engineering",
-   "purpose": "undocumented — fails default-deny review",
+   "purpose": "undocumented \u2014 fails default-deny review",
    "allowed_artifact_classes": "unknown",
    "lifecycle": "unregistered",
    "tracked_files": 1,
@@ -65,7 +65,7 @@
   },
   "README.md": {
    "owner": "release engineering",
-   "purpose": "undocumented — fails default-deny review",
+   "purpose": "undocumented \u2014 fails default-deny review",
    "allowed_artifact_classes": "unknown",
    "lifecycle": "unregistered",
    "tracked_files": 1,
@@ -235,7 +235,7 @@
   },
   "root_registry.json": {
    "owner": "release engineering",
-   "purpose": "undocumented — fails default-deny review",
+   "purpose": "undocumented \u2014 fails default-deny review",
    "allowed_artifact_classes": "unknown",
    "lifecycle": "unregistered",
    "tracked_files": 1,
@@ -605,6 +605,7 @@
   "evidence/s232/runs/s232_opensudoku",
   "evidence/s234",
   "evidence/s235",
+  "evidence/s27p0_drain_fix",
   "evidence/s57",
   "evidence/s58",
   "evidence/s59",
@@ -828,67 +829,66 @@
  ],
  "frozen_snapshot": {
   "audit": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 2,
    "snapshot_sha256": "cd2e2dc1d9bbb286264d4a324a5cbcd9310311f568b49b8294c5b7f357969e68",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "campaigns": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 1,
    "snapshot_sha256": "15f0d3f22f3e38dd750503f1c0dc7b3d6b66db55cbadcaf8b7cf31b053bef713",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "reports": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 64,
    "snapshot_sha256": "4d6e1f18b5c2fb2ea645cc3a4f12befd8d7cb863ec95ef3350727ff67a401d78",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "research": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 1,
    "snapshot_sha256": "30d3991323670736d10ed6c493f937a9c5f54f4574ad7b8ac812ab58186a8cbf",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "hc_provenance": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 15,
    "snapshot_sha256": "59b7f172d0aae204be67daca4f107827480029449c0a7f917b3a1ca8854ff48f",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "probe_store": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 15,
    "snapshot_sha256": "f7bf5fac5bffdd6033bd9bad8c745eac34abf352ee67d8cfa55095381fc0d8a9",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "plugins": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 5,
    "snapshot_sha256": "6e39722faaab3145751953a75c313ca42e2d1396770e19ffea74b259289b9159",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   },
   "evidence": {
-   "tracked_file_count": 8364,
-   "snapshot_sha256": "e9bcbefd93d6e084db70eba75859b5d28936608a0578a3a2572bafc0199847bf",
-   "refreshed": "2026-12-10",
-   "refresh_reason": "S19 governance repair re-baseline: (a) the 63a08cee WIP-PRESERVATION re-tracking (+356 files, s106_fresh/s107_fresh/diff366/s151_trains/s113_fullgui/s114_bigfix/s109_webview/s112_html5/batch614/617/... evidence) had never been registered; (b) the S19 relocations brought evidence/render100 + evidence/campaign_20261204 + evidence/runtime_waves in and removed the 6 byte-identical download/ duplicates. Full ledger: docs/audit/PATH_AUDIT_20261210.md",
-   "s21_amendment": "8343 → 8364 children: the render100 wave closed (its 21 files return to the frozen count) + the lgeo_recovery wave excluded as the active registered wave; registered in wave_evidence_registered"
+   "tracked_file_count": 8373,
+   "snapshot_sha256": "de0bbde49b082b221fba37e4738cc9c1bc7251ea3646e728bb8baa32e9179668",
+   "refreshed": "2026-12-11",
+   "refresh_reason": "S27-P0 drain-fix main integration (issues #617/#670/#762/#770): the active-wave exclusion moves from evidence/lgeo_recovery (its 9 files fold into the frozen area \u2014 8364+9) to evidence/s27p0_drain_fix (the recovered + integrated drain-fix evidence, 21 files); amendment documented per the S21 governance-repair convention."
   },
   "docs/history": {
-   "lifecycle": "frozen — no new files, no new directories",
+   "lifecycle": "frozen \u2014 no new files, no new directories",
    "tracked_file_count": 139,
    "snapshot_sha256": "1bd105ae0947101c25fb2689fe6f0da5368aa94fbcb2db799429d8673ca51b65",
    "basis": "sorted git ls-files list at adoption S229 (#587 S213/S214; owner-approved in the #587 closeout thread)"
   }
  },
  "wave_evidence_registered": {
-  "path": "evidence/lgeo_recovery",
-  "owner": "S21 governance repair (#759 LAYOUT-GEOMETRY-001 preservation)",
-  "approved_in": "S21 integration review (this commit)",
-  "expected_classes": "md, patch, sha256",
-  "note": "the recovered #759 record (17-commit patch, SHA-256 verified vs the companion artifact, + RECOVERY.md + 5 reports; 632KB, promoted with the untracked-by-default doctrine review). The prior S19 render100 relocation is closed; its path is a stable approved_dir."
+  "path": "evidence/s27p0_drain_fix",
+  "owner": "main-coder S27-P0 drain-fix integration (#617/#670 family fix)",
+  "approved_in": "this commit (issue-archaeology mission: recovered from the #770 publication chain, sha256-verified, integrated on 782c4bc7)",
+  "expected_classes": "md, log (head/tail trimmed), png, jsonl, json",
+  "note": "the original tracker-lane session evidence (s27p0_drain_fix.patch commit 1e20fb92) + the MAIN_INTEGRATION.md verification record + the main-line A/B run logs (Minos/DeltaChat/matrix/battery). The prior evidence/lgeo_recovery wave is closed; its path stays a stable approved_dir."
  },
  "run_output_routing": {
   "default": ".cache/<tool-or-suite>/<run-id>/ (gitignored, untracked)",
@@ -936,7 +936,7 @@
   "owner": "S230 forgotten-items completion wave (#587)",
   "approved_in": "#587 user instruction: forgotten items executed (S230)",
   "expected_classes": "md, json, tsv, tsv.gz",
-  "note": "registered at wave start (S214 default-deny law; files exist only after registration step — validator order enforced going forward)"
+  "note": "registered at wave start (S214 default-deny law; files exist only after registration step \u2014 validator order enforced going forward)"
  },
  "frozen_snapshot_amendments": [
   {
@@ -985,7 +985,7 @@
    "area": "evidence",
    "date": "2026-11-14",
    "wave": "S235 (#588 runtime-lane integration F-NEW-639..650)",
-   "reason": "evidence/s235 registered as the new wave evidence area (the lane-law battery record + six-pin record with the sandbox-boundary control-binary proof); wave exclusion switched from evidence/s234; snapshot count+sha re-baselined with the s234 wave files back inside and the s235 wave files outside; the six-pin rerun on binary f0ba2e12 regenerated the s207 run children IN PLACE (reports + gate JSON + store churn tracked; the two GL faces moved at the SANDBOX RECYCLE boundary — reproduced byte-exact on the laws-free control binary, see S235_LANE_INTEGRATION.json — and the rerun's bouncy/ttt captures were deliberately NOT promoted: ttt is 3x3.3MB uninitialized-noise; the tracked s207 screenshots remain the pin-era faces pending the S235-2 GL re-pin wave)",
+   "reason": "evidence/s235 registered as the new wave evidence area (the lane-law battery record + six-pin record with the sandbox-boundary control-binary proof); wave exclusion switched from evidence/s234; snapshot count+sha re-baselined with the s234 wave files back inside and the s235 wave files outside; the six-pin rerun on binary f0ba2e12 regenerated the s207 run children IN PLACE (reports + gate JSON + store churn tracked; the two GL faces moved at the SANDBOX RECYCLE boundary \u2014 reproduced byte-exact on the laws-free control binary, see S235_LANE_INTEGRATION.json \u2014 and the rerun's bouncy/ttt captures were deliberately NOT promoted: ttt is 3x3.3MB uninitialized-noise; the tracked s207 screenshots remain the pin-era faces pending the S235-2 GL re-pin wave)",
    "ledger": "evidence/s235/S235_LANE_INTEGRATION.json"
   },
   {
@@ -994,6 +994,11 @@
    "wave": "S19 (#770 governance repair)",
    "reason": "registered the 63a08cee recovery re-tracking (+356 files) that caused the undocumented frozen-snapshot drift (6351 vs 5995), plus the render100/campaign_20261204/runtime_waves relocations and the S19 wave evidence (the S19_RUNTIME_AND_PERF report)",
    "ledger": "docs/audit/PATH_AUDIT_20261210.md + evidence/s203/ROOT_RESIDUE_LEDGER.md"
+  },
+  {
+   "change": "register evidence/s27p0_drain_fix (the S27-P0 drain-fix session evidence + MAIN_INTEGRATION verification artifacts \u2014 recovered from the #770 publication chain and integrated on main 782c4bc7; issues #617/#670/#762/#770)",
+   "owner": "main-coder",
+   "date": "2026-12-11"
   }
  ],
  "wave_evidence_registered_s226": {
@@ -1008,12 +1013,12 @@
   "owner": "release engineering (#587 S213/S214 closeout)",
   "approved_in": "#587 closeout comment (S229 wave)",
   "expected_classes": "md, json, tsv, csv",
-  "note": "registered BEFORE creation — the S214 approval process demonstrated on this wave's own evidence"
+  "note": "registered BEFORE creation \u2014 the S214 approval process demonstrated on this wave's own evidence"
  },
  "wave_evidence_registered_s232": {
   "path": "evidence/s232",
   "owner": "S232 W23-census-probe integration wave (#591 reconciliation)",
-  "approved_in": "#591 W23 body Phase 4: 'adoptable on the main line independently of my W-laws' — operator integration per the master directive §5",
+  "approved_in": "#591 W23 body Phase 4: 'adoptable on the main line independently of my W-laws' \u2014 operator integration per the master directive \u00a75",
   "expected_classes": "json, md, tsv",
   "note": "registered at wave start (S214 default-deny law); probe-only hunk applied verbatim (sha256 f35901eba4c247cb...), six-pin gate ALL HOLD on 0672ecac127664fa recorded in evidence/s207/runs/S207_GATE.json; wave 2 added the report-sanity fix ledgers (dedupe 717->0, sha 913->0, run-id 220->15)"
  },

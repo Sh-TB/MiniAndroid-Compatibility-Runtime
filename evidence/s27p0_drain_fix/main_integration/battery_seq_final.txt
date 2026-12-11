@@ -1,0 +1,3 @@
+BATTERY-SEQ (final binary, DALVIK_SPLIT=1): total=80 passed=80 failed=0
+Command: make -C miniandroid battery-seq
+Run: 2026-12-11 (this session, after the queue-arm sync)

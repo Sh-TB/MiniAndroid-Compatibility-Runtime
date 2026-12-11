@@ -1,0 +1,607 @@
+[EVIDENCE TRIM 51974 -> 300+300 lines: the full substance is the refill-count census below; identical middle lines elided]
+
+=== HEAD (first 300) ===
+[*] MAX-SECONDS enabled (280 s wall-clock soft budget)
+[*] Running APK: /home/z/my-project/download/mission_apks/deltachat.apk
+[*] Output directory: /home/z/my-project/evidence_main/mission_prefix/deltachat_post2
+[ROUTE] NO_PROFILE for stem=deltachat — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[DATA-ROOT] app data root = /home/z/my-project/evidence_main/mission_prefix/store_deltachat
+[DEVICE-CLOCK] boot_base=0ms (device=/home/z/my-project/evidence_main/mission_prefix/store_deltachat)
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=81
+[BOOT-RSS] stage=load_apk rss_mb=79.4883
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$anim; offset=0x62a2d1 static_fields=24 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$anim; with_defaults=24/24
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$attr; offset=0x62a34a static_fields=284 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$attr; with_defaults=284/284
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$bool; offset=0x62a8d8 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$bool; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$color; offset=0x62a8e3 static_fields=83 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$color; with_defaults=83/83
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$dimen; offset=0x62aa83 static_fields=117 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$dimen; with_defaults=117/117
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$drawable; offset=0x62accd static_fields=96 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$drawable; with_defaults=96/96
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$id; offset=0x62aeae static_fields=142 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$id; with_defaults=142/142
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$integer; offset=0x62b176 static_fields=5 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$integer; with_defaults=5/5
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$interpolator; offset=0x62b190 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$interpolator; with_defaults=7/7
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$layout; offset=0x62b1b4 static_fields=39 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$layout; with_defaults=39/39
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$string; offset=0x62b278 static_fields=29 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$string; with_defaults=29/29
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$style; offset=0x62b30a static_fields=349 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$style; with_defaults=349/349
+[EXP062-SV] parse_static_values for Lcom/davemorrissey/labs/subscaleview/R$styleable; offset=0x62b9dd static_fields=493 with_defaults=0
+[EXP062-SV-DONE] Lcom/davemorrissey/labs/subscaleview/R$styleable; with_defaults=493/493
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=273
+[BOOT-RSS] stage=parse_dex rss_mb=125.52
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/download/mission_apks/deltachat.apk named_ids=8944 types=20
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=406
+[BOOT-RSS] stage=initialize_runtime rss_mb=246.262
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=422
+[BOOT-RSS] stage=load_classes rss_mb=246.262
+[DATA-ROOT] fresh-data-per-run: reset chat.delta (removed 11 entries)
+[DATA-ROOT] fresh-data-per-run: reset chat.delta (removed 11 entries)
+[DATA-ROOT] context package = chat.delta (data dir /home/z/my-project/evidence_main/mission_prefix/store_deltachat/data/data/chat.delta)
+[S123-ACTION-REG] activities=38 action_targets=7
+[TEXTSHAPER] READY primary=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bold=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf fallback=/usr/share/fonts/truetype/freefont/FreeSerif.ttf emoji=/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf(strike=109) monospace=/home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/build/../runtime/data/fonts/DroidSansMono.ttf cjk=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+[TEXTSHAPER] app font registered idx=6 bold=0 source=assets/fonts/Roboto-Light.ttf
+[TEXTSHAPER] app font registered idx=7 bold=0 source=res/RV.ttf
+FONT_SOURCE apk=/home/z/my-project/download/mission_apks/deltachat.apk font_files=2 registered=2 first=assets/fonts/Roboto-Light.ttf
+[EXP068] Built class→superclass map: 6311 entries (6268 from APK + 43 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 2 DEX files for 'org.thoughtcrime.securesms.ConversationListActivity'
+[ARSC-VALUES] apk=/home/z/my-project/download/mission_apks/deltachat.apk strings=1195 colors=615 dimens=972 bools=9 integers=78 raw=18 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "Delta Chat" (resid @0x7f13004e)
+[A7b] icon @0x7f100000 -> res/BW.xml (548 bytes) DECODED 216x216 adaptive-icon->rgba rgba_bytes=186624 fnv1a=0xc835d9d23bb55639
+[EXP093-APP] Manifest declares Application class: Lorg/thoughtcrime/securesms/ApplicationContext; (engine binds it post-DEX-inject)
+[BMF-RESOLVER] registering resolver EARLY (entries=2577)
+[S1-PROVIDER] manifest providers transferred: 3
+[S1-PROVIDER]   androidx.core.content.FileProvider
+[S1-PROVIDER]   org.thoughtcrime.securesms.connect.AttachmentsContentProvider
+[S1-PROVIDER]   androidx.startup.InitializationProvider
+[C7-STORE-AUTO] /home/z/my-project/evidence_main/mission_prefix/store_deltachat/data/app ok=1 packages=0 apks=0 cold=0 warm=0 failed=0
+[C7-W8] install-store auto-index root=/home/z/my-project/evidence_main/mission_prefix/store_deltachat packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] chat.delta ok=1 components: a=38 s=19 r=17 p=3
+[EXP088-MD-INJECT] Injected 543 classes from secondary DEX files (0 duplicates skipped) — total classes now: 6811
+[EXP095-HIER] superclass map extended by 543 secondary-DEX classes (total 6854)
+[S102-IFACE-CLOSURE] declared-interfaces index extended by 306 secondary-DEX classes (total 2479)
+[F087-MD-ANN] class-annotation index extended by 0 secondary-DEX classes (total 160)
+[R341-APP] instantiating Application Lorg/thoughtcrime/securesms/ApplicationContext; obj#14 (post-DEX-inject, AOSP order)
+[TRY-ENTRY] Lorg/thoughtcrime/securesms/ApplicationContext;.<init> dex_report=YES
+[F-NEW-188c/W14] resolved real FM class = Ll11;
+[TRY-ENTRY] Landroid/app/Application;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Application;.<init> caller=Lorg/thoughtcrime/securesms/ApplicationContext;.<init>
+[MEM] method_exit: Lorg/thoughtcrime/securesms/ApplicationContext;.<init> insns=2 RSS=270.156 MB
+[R341-APP] <init> OK
+[TRY-ENTRY] Lorg/thoughtcrime/securesms/ApplicationContext;.attachBaseContext dex_report=YES
+[TRY-ENTRY] Landroidx/core/content/FileProvider;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.<init> dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.<init> caller=Landroidx/core/content/FileProvider;.<init>
+[S186I-STUB] Landroid/content/ContentProvider;.<init> argc=1 caller=Landroidx/core/content/FileProvider;.<init>
+[371-MD] ProviderInfo androidx.core.content.FileProvider metaData entries=2
+[TRY-ENTRY] Landroidx/core/content/FileProvider;.attachInfo dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.attachInfo dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.attachInfo caller=Landroidx/core/content/FileProvider;.attachInfo
+[F-NEW-471-RES-GAP] super-call Landroid/content/ContentProvider;.attachInfo method_id=1210 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Landroidx/core/content/FileProvider;.attachInfo
+[S186I-STUB] Landroid/content/ContentProvider;.attachInfo argc=3 caller=Landroidx/core/content/FileProvider;.attachInfo
+[TRY-ENTRY] Ljava/lang/String;.trim dex_report=YES
+[TRY-ENTRY] Ljava/lang/String;.isEmpty dex_report=YES
+[TRY-ENTRY] Ljava/lang/String;.split dex_report=YES
+[CLASS_INIT] class=Landroidx/core/content/FileProvider; method=<clinit> bytecode_size=27
+[TRY-ENTRY] Landroidx/core/content/FileProvider;.<clinit> dex_report=YES
+[TRY-ENTRY] Ljava/io/File;.<init> dex_report=YES
+[R347-FILE-CTOR] argc=2 path="/" caller=Landroidx/core/content/FileProvider;.<clinit> a1t=5("/")
+[TRY-ENTRY] Ljava/util/HashMap;.<init> dex_report=YES
+[CLASS_INIT] class=Landroidx/core/content/FileProvider; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=38
+[SGET] class=Landroidx/core/content/FileProvider; method=attachInfo pc=42 field=Landroidx/core/content/FileProvider;.q obj_id=22
+[TRY-ENTRY] Ljava/util/HashMap;.remove dex_report=YES
+[F089-REMOVE] map=22 cls=Ljava/util/HashMap; key="chat.delta.fileprovider" obj_entries=0 str_entries=0 caller=Ljava/util/HashMap;.remove
+[TRY-ENTRY] Landroidx/core/content/FileProvider;.onCreate dex_report=YES
+[S1-PROVIDER] installed androidx.core.content.FileProvider obj#15 attachInfo+onCreate OK
+[TRY-ENTRY] Lorg/thoughtcrime/securesms/connect/AttachmentsContentProvider;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/content/ContentProvider;.<init> dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.<init> caller=Lorg/thoughtcrime/securesms/connect/AttachmentsContentProvider;.<init>
+[S186I-STUB] Landroid/content/ContentProvider;.<init> argc=1 caller=Lorg/thoughtcrime/securesms/connect/AttachmentsContentProvider;.<init>
+[371-MD] ProviderInfo org.thoughtcrime.securesms.connect.AttachmentsContentProvider metaData entries=1
+[TRY-ENTRY] Lorg/thoughtcrime/securesms/connect/AttachmentsContentProvider;.attachInfo dex_report=YES
+[TRY-ENTRY] Lorg/thoughtcrime/securesms/connect/AttachmentsContentProvider;.onCreate dex_report=YES
+[S1-PROVIDER] installed org.thoughtcrime.securesms.connect.AttachmentsContentProvider obj#23 attachInfo+onCreate OK
+[TRY-ENTRY] Landroidx/startup/InitializationProvider;.<init> dex_report=YES
+[REC-MISS] Landroid/content/ContentProvider;.<init> caller=Landroidx/startup/InitializationProvider;.<init>
+[S186I-STUB] Landroid/content/ContentProvider;.<init> argc=1 caller=Landroidx/startup/InitializationProvider;.<init>
+[371-MD] ProviderInfo androidx.startup.InitializationProvider metaData entries=4
+[REC-MISS] Landroid/content/ContentProvider;.getContext caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/content/ContentProvider;.getContext caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/app/Application;.getApplicationContext caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Landroidx/startup/InitializationProvider;.onCreate
+[CLASS_INIT] class=Lmb; method=<clinit> bytecode_size=45
+[EXP062-INIT] Low0; static_fields=7 with_defaults=7
+[CLASS_INIT] class=Low0; method=<clinit> bytecode_size=1
+[MEM] method_exit: Low0;.<clinit> insns=1 RSS=283.781 MB
+[CLASS_INIT] class=Low0; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=46
+[M3-LONG-PUT] field=Led1;.b caller=Led1;.<init> value=-9223372036854775807
+[M3-LONG-PUT] field=Led1;.b caller=Led1;.<init> value=-9223372036854775807
+[CLASS_INIT] class=Lv93; method=<clinit> bytecode_size=9
+[CLASS_INIT] class=Lv93; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=50
+[CLASS_INIT] class=Lmb; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=51
+[F817-LIVE-PROBE] class=Lmb; field=p
+[SGET-MISS] key=Lmb;.p storage_size=51 same_class_keys=5 engine=0x7ffe9f6bc4d8 first=Lmb;.v
+[SGET-MISS]   landed: Landroidx/core/content/FileProvider;.p
+[SGET-MISS]   landed: Low0;.p
+[SGET] class=Lmb; method=D pc=0 field=Lmb;.p obj_id=0
+[SGET] class=Lmb; method=D pc=4 field=Lmb;.q obj_id=29
+[SGET] class=Lmb; method=D pc=7 field=Lmb;.p obj_id=0
+[REC-MISS] Landroid/app/Application;.getApplicationContext caller=Lmb;.<init>
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Lmb;.<init>
+[REC-MISS] Ljava/util/HashSet;.<init> caller=Lmb;.<init>
+[SGET] class=Lmb; method=D pc=26 field=Lmb;.p obj_id=35
+[CLASS_INIT] class=Lym3; method=<clinit> bytecode_size=220
+[W15-C16] dest=0 lit=45 rf_size=3
+[CLASS_INIT] class=Lym3; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=68
+[W15-C16] dest=1 lit=127 rf_size=3
+[REC-MISS] Landroid/os/Trace;.beginSection caller=Landroidx/startup/InitializationProvider;.onCreate
+[S186I-STUB] Landroid/os/Trace;.beginSection argc=1 caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/app/Application;.getPackageName caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/content/Context;.getPackageName caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Ljava/lang/Class;.getName caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/content/ComponentName;.<init> caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/app/Application;.getPackageManager caller=Landroidx/startup/InitializationProvider;.onCreate
+[REC-MISS] Landroid/content/Context;.getPackageManager caller=Landroidx/startup/InitializationProvider;.onCreate
+[W15-C16] dest=3 lit=128 rf_size=6
+[REC-MISS] Landroid/content/pm/PackageManager;.getProviderInfo caller=Landroidx/startup/InitializationProvider;.onCreate
+[F273-PROVINFO] androidx.startup.InitializationProvider metaData entries=4
+[REC-MISS] Landroid/app/Application;.getString caller=Lmb;.u
+[REC-MISS] Landroid/content/Context;.getString caller=Lmb;.u
+[EXP093-APPSTR] HIT! class=Lorg/thoughtcrime/securesms/ApplicationContext; args=2 arg0_type=7_obj=14 arg1_type=1_int=2131951691
+[CTX-F136] getString(resid=0x7f13004b, fargs=0) → "androidx.startup"
+[REC-MISS] Ljava/util/HashSet;.<init> caller=Lmb;.u
+[REC-MISS] Landroid/os/Bundle;.keySet caller=Lmb;.u
+[REC-MISS] Landroid/os/BaseBundle;.keySet caller=Lmb;.u
+[REC-MISS] Ljava/util/Set;.iterator caller=Lmb;.u
+[S27-W5-ITER-MINT] it=o62 src=o61 live_n=4
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Landroid/os/Bundle;.getString caller=Lmb;.u
+[REC-MISS] Landroid/os/BaseBundle;.getString caller=Lmb;.u
+[EXP093-BUNDLE] getString class=Landroid/os/Bundle; key="androidx.profileinstaller.ProfileInstallerInitializer" bundle_id=58 has_obj=1
+[R350-FORNAME] "androidx.profileinstaller.ProfileInstallerInitializer" -> Landroidx/profileinstaller/ProfileInstallerInitializer; (initialized=0)
+[REC-MISS] Ljava/lang/Class;.isAssignableFrom caller=Lmb;.u
+[REC-MISS] Ljava/util/HashSet;.add caller=Lmb;.u
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Landroid/os/Bundle;.getString caller=Lmb;.u
+[REC-MISS] Landroid/os/BaseBundle;.getString caller=Lmb;.u
+[EXP093-BUNDLE] getString class=Landroid/os/Bundle; key="androidx.lifecycle.ProcessLifecycleInitializer" bundle_id=58 has_obj=1
+[R350-FORNAME] "androidx.lifecycle.ProcessLifecycleInitializer" -> Landroidx/lifecycle/ProcessLifecycleInitializer; (initialized=0)
+[REC-MISS] Ljava/lang/Class;.isAssignableFrom caller=Lmb;.u
+[REC-MISS] Ljava/util/HashSet;.add caller=Lmb;.u
+[REC-MISS] Ljava/lang/Class;.equals caller=Lmb;.u
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Landroid/os/Bundle;.getString caller=Lmb;.u
+[REC-MISS] Landroid/os/BaseBundle;.getString caller=Lmb;.u
+[EXP093-BUNDLE] getString class=Landroid/os/Bundle; key="androidx.work.WorkManagerInitializer" bundle_id=58 has_obj=1
+[R350-FORNAME] "androidx.work.WorkManagerInitializer" -> Landroidx/work/WorkManagerInitializer; (initialized=0)
+[REC-MISS] Ljava/lang/Class;.isAssignableFrom caller=Lmb;.u
+[REC-MISS] Ljava/util/HashSet;.add caller=Lmb;.u
+[REC-MISS] Ljava/lang/Class;.equals caller=Lmb;.u
+[REC-MISS] Ljava/lang/Class;.equals caller=Lmb;.u
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Landroid/os/Bundle;.getString caller=Lmb;.u
+[REC-MISS] Landroid/os/BaseBundle;.getString caller=Lmb;.u
+[EXP093-BUNDLE] getString class=Landroid/os/Bundle; key="androidx.emoji2.text.EmojiCompatInitializer" bundle_id=58 has_obj=1
+[R350-FORNAME] "androidx.emoji2.text.EmojiCompatInitializer" -> Landroidx/emoji2/text/EmojiCompatInitializer; (initialized=0)
+[REC-MISS] Ljava/lang/Class;.isAssignableFrom caller=Lmb;.u
+[REC-MISS] Ljava/util/HashSet;.add caller=Lmb;.u
+[REC-MISS] Ljava/lang/Class;.equals caller=Lmb;.u
+[REC-MISS] Ljava/lang/Class;.equals caller=Lmb;.u
+[REC-MISS] Ljava/lang/Class;.equals caller=Lmb;.u
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/HashSet;.iterator caller=Lmb;.u
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[SGET] class=Lym3; method=v pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[W15-C16] dest=1 lit=29 rf_size=7
+[REC-MISS] Landroid/os/Trace;.isEnabled caller=La63;.c
+[S186I-STUB] Landroid/os/Trace;.isEnabled argc=0 caller=La63;.c
+[REC-MISS] Ljava/util/HashSet;.contains caller=Lmb;.w
+[REC-MISS] Ljava/util/HashSet;.add caller=Lmb;.w
+[REC-MISS] Ljava/lang/Class;.getDeclaredConstructor caller=Lmb;.w
+[F106-CTOR] getDeclaredConstructor Landroidx/profileinstaller/ProfileInstallerInitializer; params=[] → ctor#69 mods=0x10001 (()V) caller=Lmb;.w
+[REC-MISS] Ljava/lang/reflect/Constructor;.newInstance caller=Lmb;.w
+[F817-LIVE-PROBE] class=Ljava/util/Collections; field=EMPTY_LIST
+[R-NEW-397] synthesized Collections.EMPTY_LIST obj#71
+[SGET] class=Landroidx/profileinstaller/ProfileInstallerInitializer; method=a pc=0 field=Ljava/util/Collections;.EMPTY_LIST obj_id=71
+[REC-MISS] Ljava/util/List;.isEmpty caller=Lmb;.w
+[SGET] class=Landroidx/profileinstaller/ProfileInstallerInitializer; method=b pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[W15-C16] dest=1 lit=24 rf_size=4
+[REC-MISS] Landroid/app/Application;.getApplicationContext caller=Landroidx/profileinstaller/ProfileInstallerInitializer;.b
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Landroidx/profileinstaller/ProfileInstallerInitializer;.b
+[REC-MISS] Landroid/view/Choreographer;.getInstance caller=Landroidx/profileinstaller/ProfileInstallerInitializer;.b
+[REC-MISS] Landroid/view/Choreographer;.postFrameCallback caller=Landroidx/profileinstaller/ProfileInstallerInitializer;.b
+[CHOREO] postFrameCallback cb=73 class=Lv7; delay=0ms ready_at=1000000000ns pending=1
+[REC-MISS] Ljava/util/HashSet;.remove caller=Lmb;.w
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=37 caller=Lmb;.w pc=102
+[REC-MISS] Landroid/os/Trace;.endSection caller=Lmb;.w
+[S186I-STUB] Landroid/os/Trace;.endSection argc=0 caller=Lmb;.w
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lmb;.u
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lmb;.u
+[SGET] class=Lym3; method=v pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[W15-C16] dest=1 lit=29 rf_size=7
+[REC-MISS] Landroid/os/Trace;.isEnabled caller=La63;.c
+[S186I-STUB] Landroid/os/Trace;.isEnabled argc=0 caller=La63;.c
+[REC-MISS] Ljava/util/HashSet;.contains caller=Lmb;.w
+[REC-MISS] Ljava/util/HashSet;.add caller=Lmb;.w
+[REC-MISS] Ljava/lang/Class;.getDeclaredConstructor caller=Lmb;.w
+[F106-CTOR] getDeclaredConstructor Landroidx/lifecycle/ProcessLifecycleInitializer; params=[] → ctor#75 mods=0x10001 (()V) caller=Lmb;.w
+[REC-MISS] Ljava/lang/reflect/Constructor;.newInstance caller=Lmb;.w
+[CLASS_INIT] class=Llr0; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Llr0; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=70
+[SGET] class=Landroidx/lifecycle/ProcessLifecycleInitializer; method=a pc=0 field=Llr0;.l obj_id=77
+[REC-MISS] Landroid/app/Application;.getClass caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Ljava/lang/Object;.getClass caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[SGET] class=Lmb; method=D pc=0 field=Lmb;.p obj_id=35
+[SGET] class=Lmb; method=D pc=26 field=Lmb;.p obj_id=35
+[REC-MISS] Ljava/lang/Object;.getClass caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Ljava/util/HashSet;.contains caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Ljava/lang/Class;.equals caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[CLASS_INIT] class=Lyg1; method=<clinit> bytecode_size=9
+[REC-MISS] Ljava/util/concurrent/atomic/AtomicBoolean;.<init> caller=Lyg1;.<clinit>
+[CLASS_INIT] class=Lyg1; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=71
+[SGET] class=Landroidx/lifecycle/ProcessLifecycleInitializer; method=b pc=22 field=Lyg1;.a obj_id=80
+[REC-MISS] Ljava/util/concurrent/atomic/AtomicBoolean;.getAndSet caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Landroid/app/Application;.getApplicationContext caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Landroid/content/Context;.getApplicationContext caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Landroid/app/Application;.getClass caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Ljava/lang/Object;.getClass caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Landroid/app/Application;.registerActivityLifecycleCallbacks caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[REC-MISS] Landroid/app/Application;.registerActivityLifecycleCallbacks caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[S71-ANCESTRY] re-dispatch Lorg/thoughtcrime/securesms/ApplicationContext; as Landroid/app/Application; for .registerActivityLifecycleCallbacks
+[S71-ANCESTRY] re-dispatch Landroid/app/Application; as Landroid/content/Context; for .registerActivityLifecycleCallbacks
+[S186I-STUB] Landroid/content/Context;.registerActivityLifecycleCallbacks argc=2 caller=Landroidx/lifecycle/ProcessLifecycleInitializer;.b
+[CLASS_INIT] class=Lac2; method=<clinit> bytecode_size=8
+[REC-MISS] Ljava/util/concurrent/atomic/AtomicReference;.<init> caller=Lnf;.<init>
+[REC-MISS] Ljava/util/WeakHashMap;.<init> caller=Lvo2;.<init>
+[CLASS_INIT] class=Lug1; method=<clinit> bytecode_size=66
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lug1;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lug1;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lug1;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lug1;.<clinit>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lug1;.<clinit>
+[CLASS_INIT] class=Lug1; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=77
+[SGET] class=Lnf; method=<init> pc=16 field=Lug1;.m obj_id=89
+[REC-MISS] Ljava/lang/ref/WeakReference;.<init> caller=Lnf;.<init>
+[CLASS_INIT] class=Lsx2; method=<clinit> bytecode_size=17
+[CLASS_INIT] class=Lqc; method=<clinit> bytecode_size=75
+[REC-MISS] Ljava/lang/Class;.getDeclaredField caller=Lqc;.<clinit>
+[R337-REFLECT] Class(Lsun/misc/Unsafe;).getDeclaredField("theUnsafe") type=Ljava/lang/Object; instance [synthetic-auto] -> Field obj#98
+[REC-MISS] Ljava/lang/reflect/Field;.setAccessible caller=Lqc;.<clinit>
+[REC-MISS] Ljava/lang/reflect/Field;.get caller=Lqc;.<clinit>
+[R337-REFLECT] Field.get(theUnsafe) -> Unsafe obj#99
+[CLASS_INIT] class=Lqc; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=78
+[SGET] class=Lsx2; method=<clinit> pc=0 field=Lqc;.a obj_id=99
+[REC-MISS] Ljava/lang/Class;.getDeclaredField caller=Lsx2;.<clinit>
+[R337-REFLECT] Class(Lsx2;).getDeclaredField("_state$volatile") type=Ljava/lang/Object; instance -> Field obj#101
+[REC-MISS] Lsun/misc/Unsafe;.objectFieldOffset caller=Lsx2;.<clinit>
+[R337-UNSAFE] objectFieldOffset Lsx2;._state$volatile -> 16 caller=Lsx2;.<clinit>
+[CLASS_INIT] class=Lsx2; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=79
+
+=== [MIDDLE ELIDED: 51374 lines] ===
+
+=== TAIL (last 300) ===
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[F513-GETVALUE] resid=0x7f0800d2 datatype=0x3 -> resolved
+[F527-HMAP] Ljava/util/WeakHashMap;.get argc=2 recv_oid=1135 caller=Lck2;.e pc=3
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDrawable class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDrawable class=Landroid/app/Activity;
+[RES] getDrawable resid=0x7f0800d2 name= path=res/hq.xml
+[RES] C9-3 vector intrinsic 63x63 (density 420) for res/hq.xml
+[S27-W1] vector rasterize SKIPPED res/hq.xml paths=1 skip=
+[CLASS_INIT] class=Lnm0; method=<clinit> bytecode_size=22
+[CLASS_INIT] class=Lnm0; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=513
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.getResources method_id=767 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Ls8;.getResources
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[F513-GETVALUE] resid=0xffffffff datatype=0xffffffff -> NOT_FOUND
+[F513-GETVALUE] non-app-package id 0xffffffff → zero-state TypedValue (upstream leak / framework-res unmodeled — no throw)
+[F527-HMAP] Ljava/util/WeakHashMap;.get argc=2 recv_oid=1135 caller=Lck2;.e pc=3
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDrawable class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDrawable class=Landroid/app/Activity;
+[RES] getDrawable resid=0xffffffff name= path=<none>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Lorg/thoughtcrime/securesms/ConversationListActivity; recv_oid=991 act_oid=991)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getOnBackInvokedDispatcher class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[F023-PARENTLINK] getDecorView: activity view=991 linked under decor view=1559
+[MEM] method_exit: Landroidx/appcompat/widget/FitWindowsFrameLayout;.<init> insns=2 RSS=316.98 MB
+[DEFAULT-MEASURE] class=Landroidx/appcompat/widget/FitWindowsFrameLayout; view=1561 node=FOUND overrides_onMeasure=0 flag=1
+[W2-ATTR] framework attr 0x01010059 DEFERRED-BY-CONTRACT (no theme value, no framework default)
+[DEFAULT-MEASURE] class=Landroidx/appcompat/widget/ContentFrameLayout; view=1563 node=FOUND overrides_onMeasure=1 flag=0
+[TAG-ENTRY] bridge_to_api Lorg/thoughtcrime/securesms/ConversationListActivity;.obtainStyledAttributes argc=5 caller=Landroidx/appcompat/widget/ViewStubCompat;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=obtainStyledAttributes class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[F-NEW-175] obtainStyledAttributes attrs=3 theme-backed (apk=/home/z/my-project/download/mission_apks/deltachat.apk)
+[C013-HIER] setId dispatched via superclass chain: Landroidx/appcompat/widget/ViewStubCompat; -> Landroid/view/View; (declared=Landroidx/appcompat/widget/ViewStubCompat; receiver=Landroidx/appcompat/widget/ViewStubCompat;)
+[F-NEW-471-RES-GAP] super-call Landroid/view/View;.setVisibility method_id=4473 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Landroidx/appcompat/widget/ViewStubCompat;.setVisibility
+[P1-1-VIS] view=1566 Landroidx/appcompat/widget/ViewStubCompat; visibility 0 -> 8 (requestLayout raised)
+[DEFAULT-MEASURE] class=Landroidx/appcompat/widget/ViewStubCompat; view=1566 node=FOUND overrides_onMeasure=1 flag=0
+[EXP062-INIT] Lke3; static_fields=7 with_defaults=3
+[CLASS_INIT] class=Lke3; method=<clinit> bytecode_size=92
+[CLASS_INIT] class=Lke3; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=519
+[TAG-ENTRY] bridge_to_api Landroidx/appcompat/widget/FitWindowsFrameLayout;.getTag argc=2 caller=Lbe3;.k
+[TAG-PROBE] bridge_to_api entered Landroidx/appcompat/widget/FitWindowsFrameLayout;.getTag argc=2
+[C013-HIER] setOnApplyWindowInsetsListener dispatched via superclass chain: Landroidx/appcompat/widget/FitWindowsFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/FitWindowsFrameLayout; receiver=Landroidx/appcompat/widget/FitWindowsFrameLayout;)
+[EXP088-B-ENTER] bridge_to_api: Landroidx/appcompat/widget/FitWindowsFrameLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f0a0406 search_root=619
+[EXP088-B-VS] NOT FOUND
+[C013-HIER] findViewById dispatched via superclass chain: Landroidx/appcompat/widget/FitWindowsFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/FitWindowsFrameLayout; receiver=Landroidx/appcompat/widget/FitWindowsFrameLayout;)
+[CLASS_INIT] class=Lzf3; method=<clinit> bytecode_size=12
+[CLASS_INIT] class=Lzf3; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=520
+[F817-LIVE-PROBE] class=Lzf3; field=a
+[F-NEW-219] NOT-RESOLVED Landroidx/appcompat/widget/FitWindowsFrameLayout;.makeOptionalFitsSystemWindows(...) → NoSuchMethodException caller=Ls9;.y
+[SYNTH-EXC] F-NEW-219 (deferred): Ljava/lang/NoSuchMethodException; (Landroidx/appcompat/widget/FitWindowsFrameLayout;.makeOptionalFitsSystemWindows(...)) method=Ls9;.y pc=275 → deferred handler @0x0x131 type=Ljava/lang/NoSuchMethodException;
+LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+[EXP088-B-ENTER] bridge_to_api: Landroidx/appcompat/widget/FitWindowsFrameLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f0a0036 search_root=619
+[EXP088-B-VS] FOUND view_id=1563
+[C013-HIER] findViewById dispatched via superclass chain: Landroidx/appcompat/widget/FitWindowsFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/FitWindowsFrameLayout; receiver=Landroidx/appcompat/widget/FitWindowsFrameLayout;)
+[EXP088-B-ENTER] bridge_to_api: Landroid/view/Window;.findViewById args=2 shadow=YES
+[R416-WINDOW-FVBI] target=0x1020002 root=1559 -> view=0
+[R005-DECOR] Window.setContentView: view=1561 linked under decor=1559 (activity=991)
+[F-NEW-220] CONTENT-PARENT-REUSED node=1563 (subDecor's own ContentFrameLayout; android.R.id.content id-swap law)
+[F165-CONTENT] activity content root=1561
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getTitle class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-ENTER] bridge_to_api: Landroidx/appcompat/widget/FitWindowsFrameLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x1020002 receiver=619 → FOUND view_id=1563 (receiver subtree)
+[C013-HIER] findViewById dispatched via superclass chain: Landroidx/appcompat/widget/FitWindowsFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/FitWindowsFrameLayout; receiver=Landroidx/appcompat/widget/FitWindowsFrameLayout;)
+[F023-PARENTLINK] getDecorView: activity view=991 linked under decor view=1559
+[C013-HIER] isLaidOut dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[TAG-ENTRY] bridge_to_api Lorg/thoughtcrime/securesms/ConversationListActivity;.obtainStyledAttributes argc=2 caller=Ls9;.y
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=obtainStyledAttributes class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[F-NEW-175] obtainStyledAttributes attrs=127 theme-backed (apk=/home/z/my-project/download/mission_apks/deltachat.apk)
+[F-CSW-4] TypedArray.getValue[122] type=0x1 data=0x0
+[F-CSW-4] TypedArray.getValue[123] type=0x1 data=0x0
+[F-CSW-4] TypedArray.getValue[120] type=0x1 data=0x0
+[F-CSW-4] TypedArray.getValue[121] type=0x1 data=0x0
+[C013-HIER] requestLayout dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F023-PARENTLINK] getDecorView: activity view=991 linked under decor view=1559
+[QUEUE] Runnable id=1122 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=2, source=Landroid/view/View;.postOnAnimation)
+[EXP088-B-ENTER] bridge_to_api: Landroid/view/Window;.findViewById args=2 shadow=YES
+[R416-WINDOW-FVBI] target=0x7f0a040b root=1559 -> view=0
+[EXP088-B-ENTER] bridge_to_api: Landroid/view/Window;.findViewById args=2 shadow=YES
+[R416-WINDOW-FVBI] target=0x7f0a03bc root=1559 -> view=0
+[QUEUE] Runnable id=1122 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[EXP090-DRAIN] Invoking Runnable id=1122 class=Lf9;
+[EXP090-DRAIN] Runnable id=1122 invoked
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lorg/thoughtcrime/securesms/ConversationListActivity; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Ls8; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lx01; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Landroid/app/Activity; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onStart method_id=806 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lx01;.onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[SYNTH-EXC] iput-null-recv: Ljava/lang/NullPointerException; (Attempt to write to field 'Lo11;.g:Z' on a null object reference) method=Lx01;.onStart pc=30 → uncaught (frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/NullPointerException; uncaught at caller <unknown>.<unknown> invoke_pc=0 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[G07-LIFECYCLE] Lorg/thoughtcrime/securesms/ConversationListActivity;.onStart() dispatched via DEX engine (ok=1, instructions=26)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lorg/thoughtcrime/securesms/ConversationListActivity; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lkk; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lx01; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Landroid/app/Activity; runtime_class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onResume method_id=804 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lx01;.onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[C013-HIER] onResume dispatched via superclass chain: Lorg/thoughtcrime/securesms/ConversationListActivity; -> Lh72; (declared=Landroid/app/Activity; receiver=Lorg/thoughtcrime/securesms/ConversationListActivity;)
+[THROW759-CTOR] Ljava/lang/IllegalStateException; obj=1586 argc=2
+[EXCEPTION] method=Lse;.k pc=5 exception=Ljava/lang/IllegalStateException; msg="FragmentManager has not been attached to a host." try_range=(none) handler=NOT_FOUND msg="FragmentManager has not been attached to a host."
+[EXCEPTION] no handler for Ljava/lang/IllegalStateException; in Lse;.k — unwinding frame (propagate to caller)
+[EXC-PROPAGATE] Ljava/lang/IllegalStateException; uncaught at caller <unknown>.<unknown> invoke_pc=0 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[G07-LIFECYCLE] Lorg/thoughtcrime/securesms/ConversationListActivity;.onResume() dispatched via DEX engine (ok=1, instructions=32)
+[EXP088-PHASE-B] ViewShadow found: 0x5597bbec2f80 clickables: 0
+[EXP088-PHASE-B] No views with click listeners found
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=6811 nodes=11 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[F-NEW-471-RES-GAP] super-call Landroid/widget/FrameLayout;.onAttachedToWindow method_id=5352 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Landroidx/appcompat/widget/ContentFrameLayout;.onAttachedToWindow
+[UC009-ATTACH] onAttachedToWindow dispatched view=1563 class=Landroidx/appcompat/widget/ContentFrameLayout;
+[UC009-ATTACH] attach dispatch complete ok=true
+[F100-STATE] pump entry: pending_cb=0 queue_size=1
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=1 DEFERRED-UI-PENDING (earliest ready_at=5873ms — launch frame is provisional; cross-check with --frames time-driven capture)
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=1591
+[BOOT-RSS] stage=execute_application rss_mb=316.98
+[F384-ROOTINSETS] root=o1561 cls=Landroidx/appcompat/widget/FitWindowsFrameLayout; insets=o1587 dispatched=false
+[CONT48-F1] eager R$ harvest: 13 classes, 1177 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 94/1177
+[ECR-ROOT] scalar content_view_id root=1561
+[EXT01-WINBG] windowBackground=@0xffffffff rgb(255,255,255)
+[C013-HIER] getContext dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.getResources method_id=767 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Ls8;.getResources
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F-NEW-471-RES-GAP] super-call Landroid/widget/FrameLayout;.onMeasure method_id=5363 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[S109-VG-MEASURE] Landroid/widget/FrameLayout; obj#1563 spec=1080x1920 children_measured=0 -> 1080x1920
+[C013-HIER] getMeasuredWidth dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F714-MSPEC] makeMeasureSpec → 1073742904 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[DEX-MEASURE] Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure spec_w=1073742904 (0x40000438) spec_h=1073743744 (0x40000780) -> 1080x1920 
+[C013-HIER] setMeasuredDimension dispatched via superclass chain: Landroidx/appcompat/widget/ViewStubCompat; -> Landroid/view/View; (declared=Landroidx/appcompat/widget/ViewStubCompat; receiver=Landroidx/appcompat/widget/ViewStubCompat;)
+[DEX-MEASURE] Landroidx/appcompat/widget/ViewStubCompat;.onMeasure spec_w=1073742904 (0x40000438) spec_h=-2147481728 (0x80000780) -> 0x0 
+[V1-CONTENT-BOUNDS] root=1561 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=1561 class=Landroidx/appcompat/widget/FitWindowsFrameLayout; text="" children=2 depth=0 pos=(0,0) size=(1080x1920)
+[LIFEWIN-OPEN] Landroidx/appcompat/widget/FitWindowsFrameLayout; view=1561
+[LIFEWIN-CLOSE] Landroidx/appcompat/widget/FitWindowsFrameLayout; view=1561 dispatched=NO
+[F096-LIFECYCLE] Landroidx/appcompat/widget/FitWindowsFrameLayout; view=1561 rect=(0,0 1080x1920) dispatched=NO
+[C013-LEAFCHK] Landroidx/appcompat/widget/FitWindowsFrameLayout; children=2 own_content=0 img_resid=0 bg=0x0 vis=0 w=1080 h=1920
+[EXP092-RENDER] node=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[LIFEWIN-OPEN] Landroidx/appcompat/widget/ContentFrameLayout; view=1563
+[C013-HIER] getContext dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.getResources method_id=767 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Ls8;.getResources
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F-NEW-471-RES-GAP] super-call Landroid/widget/FrameLayout;.onMeasure method_id=5363 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[S109-VG-MEASURE] Landroid/widget/FrameLayout; obj#1563 spec=1080x1920 children_measured=0 -> 1080x1920
+[C013-HIER] getMeasuredWidth dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F714-MSPEC] makeMeasureSpec → 1073742904 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[LIFEWIN-CLOSE] Landroidx/appcompat/widget/ContentFrameLayout; view=1563 dispatched=YES
+[F096-LIFECYCLE] Landroidx/appcompat/widget/ContentFrameLayout; view=1563 rect=(0,0 1080x1920) dispatched=YES
+[C013-LEAFCHK] Landroidx/appcompat/widget/ContentFrameLayout; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=1080 h=1920
+[C013-ONDRAW] view=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; dispatched=NO ops=0
+[C013-ONDRAW] view=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; dispatched=NO ops=0
+[C013-CUSTOMVIEW] unrendered custom view RECORDED (not painted): Landroidx/appcompat/widget/ContentFrameLayout; at (0,0 1080x1920)
+[EXP092-COPY] fb has 0 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 0 non-white pixels
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=1653
+[BOOT-RSS] stage=render_frame rss_mb=324.906
+[F100-STATE] pump entry: pending_cb=0 queue_size=1
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=1 DEFERRED-UI-PENDING (earliest ready_at=5873ms — launch frame is provisional; cross-check with --frames time-driven capture)
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=1784
+[BOOT-RSS] stage=capture_output rss_mb=324.906
+[QUEUE] Runnable id=1516 dequeued (ready_at=5873ms <= now=5873ms virtual, thread=main)
+[EXP090-DRAIN] Invoking Runnable id=1516 class=Lz8;
+[F-C4-593] Executor task id=1593 enqueued on thread o1594 (delay=0ms)
+[EXP090-DRAIN] Runnable id=1516 invoked
+[QUEUE] Runnable id=1593 dequeued (ready_at=5873ms <= now=5873ms virtual, thread=o1594)
+[EXP090-DRAIN] Invoking Runnable id=1593 class=Lz8;
+[R347-FILE-CTOR] argc=2 path="/data/app/chat.delta/base.apk" caller=Li00;.F a1t=5("/data/app/chat.delta/base.apk")
+[R347-FILE] getName path="/data/app/chat.delta/base.apk" -> "base.apk"
+[R347-FILE-CTOR] argc=3 path="/data/data/chat.delta/files/profileinstaller_profileWrittenFor_lastUpdateTime.dat" caller=Li00;.F a1t=7(o1599) a2t=5("profileinstaller_profileWrittenFor_lastUpdateTime.dat")
+[FILE-META] exists path="/data/data/chat.delta/files/profileinstaller_profileWrittenFor_lastUpdateTime.dat" -> ABSENT
+LOG/d/ProfileInstaller: Installing profile for chat.delta
+[R347-FILE-CTOR] argc=3 path="/data/misc/profiles/cur/0/chat.delta" caller=Li00;.F a1t=5("/data/misc/profiles/cur/0") a2t=5("chat.delta")
+[R347-FILE-CTOR] argc=3 path="/data/misc/profiles/cur/0/chat.delta/primary.prof" caller=Li00;.F a1t=7(o1603) a2t=5("primary.prof")
+[FILE-META] exists path="/data/misc/profiles/cur/0/chat.delta/primary.prof" -> ABSENT
+[PATH-LAW] DENIED createNewFile "/data/misc/profiles/cur/0/chat.delta/primary.prof" (outside the Android app namespace)
+[MEM] method_exit: Lww0;.l insns=1 RSS=324.906 MB
+[CLASS_INIT] class=Lsc2; method=<clinit> bytecode_size=18
+[CLASS_INIT] class=Ll1; method=<clinit> bytecode_size=98
+[F516-L1] Logger.getLogger('l1') -> oid=1608 (never-null law)
+[CLASS_INIT] class=Ll1; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=525
+[CLASS_INIT] class=Lsc2; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=528
+[ASSET-FD] openFd assets/dexopt/baseline.prof fd=3 off=384 (lfh=325) len=3482
+[R347-FILE-CTOR] argc=3 path="/data/misc/profiles/ref//chat.delta" caller=Lsc2;.c a1t=5("/data/misc/profiles/ref/") a2t=5("chat.delta")
+[R347-FILE-CTOR] argc=3 path="/data/misc/profiles/ref//chat.delta/primary.prof" caller=Lsc2;.c a1t=7(o1623) a2t=5("primary.prof")
+[PATH-LAW] DENIED File.length "/data/misc/profiles/ref//chat.delta/primary.prof" (outside the Android app namespace)
+[FILE-META] exists path="/data/misc/profiles/ref//chat.delta/primary.prof" -> ABSENT
+[R347-FILE-CTOR] argc=3 path="/data/misc/profiles/cur/0//chat.delta" caller=Lsc2;.c a1t=5("/data/misc/profiles/cur/0/") a2t=5("chat.delta")
+[R347-FILE-CTOR] argc=3 path="/data/misc/profiles/cur/0//chat.delta/primary.prof" caller=Lsc2;.c a1t=7(o1625) a2t=5("primary.prof")
+[PATH-LAW] DENIED File.length "/data/misc/profiles/cur/0//chat.delta/primary.prof" (outside the Android app namespace)
+[FILE-META] exists path="/data/misc/profiles/cur/0//chat.delta/primary.prof" -> ABSENT
+[R347-FILE-CTOR] argc=3 path="/data/data/chat.delta/files/profileInstalled" caller=Lsc2;.c a1t=7(o1599) a2t=5("profileInstalled")
+[FILE-META] exists path="/data/data/chat.delta/files/profileInstalled" -> ABSENT
+[LOAD-WRITE] stream=o1630 path="/home/z/my-project/evidence_main/mission_prefix/store_deltachat/data/data/chat.delta/files/profileInstalled" append=0 ok=1 caller=Lrc2;.b
+[CLASS_INIT] class=Lk1; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Lk1; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=529
+[CLASS_INIT] class=Lh1; method=<clinit> bytecode_size=9
+[CLASS_INIT] class=Lh1; method=<clinit> result=OK engine=0x7ffe9f6bc4d8 storage_size=530
+[EXP090-DRAIN] Runnable id=1593 invoked
+[F866-DRAIN] plain-run drain-to-deadline: 2 runnable(s) fired, 0 parked body resume(s), virtual_now=5873ms (start=0ms, deadline=280000ms, queue_left=0, parked_left=no)
+[CONT48-F1] eager R$ harvest: 13 classes, 1177 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/1177
+[ECR-ROOT] scalar content_view_id root=1561
+[EXT01-WINBG] windowBackground=@0xffffffff rgb(255,255,255)
+[C013-HIER] getContext dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.getResources method_id=767 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Ls8;.getResources
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F-NEW-471-RES-GAP] super-call Landroid/widget/FrameLayout;.onMeasure method_id=5363 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[S109-VG-MEASURE] Landroid/widget/FrameLayout; obj#1563 spec=1080x1920 children_measured=0 -> 1080x1920
+[C013-HIER] getMeasuredWidth dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F714-MSPEC] makeMeasureSpec → 1073742904 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[DEX-MEASURE] Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure spec_w=1073742904 (0x40000438) spec_h=1073743744 (0x40000780) -> 1080x1920 
+[C013-HIER] setMeasuredDimension dispatched via superclass chain: Landroidx/appcompat/widget/ViewStubCompat; -> Landroid/view/View; (declared=Landroidx/appcompat/widget/ViewStubCompat; receiver=Landroidx/appcompat/widget/ViewStubCompat;)
+[DEX-MEASURE] Landroidx/appcompat/widget/ViewStubCompat;.onMeasure spec_w=1073742904 (0x40000438) spec_h=-2147481728 (0x80000780) -> 0x0 
+[V1-CONTENT-BOUNDS] root=1561 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=1561 class=Landroidx/appcompat/widget/FitWindowsFrameLayout; text="" children=2 depth=0 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Landroidx/appcompat/widget/FitWindowsFrameLayout; children=2 own_content=0 img_resid=0 bg=0x0 vis=0 w=1080 h=1920
+[EXP092-RENDER] node=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Landroidx/appcompat/widget/ContentFrameLayout; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=1080 h=1920
+[C013-ONDRAW] view=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; dispatched=NO ops=0
+[C013-ONDRAW] view=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; dispatched=NO ops=0
+[C013-CUSTOMVIEW] unrendered custom view RECORDED (not painted): Landroidx/appcompat/widget/ContentFrameLayout; at (0,0 1080x1920)
+[EXP092-COPY] fb has 0 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 0 non-white pixels
+[CONT48-F1] eager R$ harvest: 13 classes, 1177 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/1177
+[ECR-ROOT] scalar content_view_id root=1561
+[EXT01-WINBG] windowBackground=@0xffffffff rgb(255,255,255)
+[C013-HIER] getContext dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.getResources method_id=767 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Ls8;.getResources
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lorg/thoughtcrime/securesms/ConversationListActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F714-MSPEC] getMode → 1073741824 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[F-NEW-471-RES-GAP] super-call Landroid/widget/FrameLayout;.onMeasure method_id=5363 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[S109-VG-MEASURE] Landroid/widget/FrameLayout; obj#1563 spec=1080x1920 children_measured=0 -> 1080x1920
+[C013-HIER] getMeasuredWidth dispatched via superclass chain: Landroidx/appcompat/widget/ContentFrameLayout; -> Landroid/widget/FrameLayout; (declared=Landroidx/appcompat/widget/ContentFrameLayout; receiver=Landroidx/appcompat/widget/ContentFrameLayout;)
+[F714-MSPEC] makeMeasureSpec → 1073742904 caller=Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure
+[DEX-MEASURE] Landroidx/appcompat/widget/ContentFrameLayout;.onMeasure spec_w=1073742904 (0x40000438) spec_h=1073743744 (0x40000780) -> 1080x1920 
+[C013-HIER] setMeasuredDimension dispatched via superclass chain: Landroidx/appcompat/widget/ViewStubCompat; -> Landroid/view/View; (declared=Landroidx/appcompat/widget/ViewStubCompat; receiver=Landroidx/appcompat/widget/ViewStubCompat;)
+[DEX-MEASURE] Landroidx/appcompat/widget/ViewStubCompat;.onMeasure spec_w=1073742904 (0x40000438) spec_h=-2147481728 (0x80000780) -> 0x0 
+[V1-CONTENT-BOUNDS] root=1561 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=1561 class=Landroidx/appcompat/widget/FitWindowsFrameLayout; text="" children=2 depth=0 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Landroidx/appcompat/widget/FitWindowsFrameLayout; children=2 own_content=0 img_resid=0 bg=0x0 vis=0 w=1080 h=1920
+[EXP092-RENDER] node=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Landroidx/appcompat/widget/ContentFrameLayout; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=1080 h=1920
+[C013-ONDRAW] view=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; dispatched=NO ops=0
+[C013-ONDRAW] view=1563 class=Landroidx/appcompat/widget/ContentFrameLayout; dispatched=NO ops=0
+[C013-CUSTOMVIEW] unrendered custom view RECORDED (not painted): Landroidx/appcompat/widget/ContentFrameLayout; at (0,0 1080x1920)
+[EXP092-COPY] fb has 0 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 0 non-white pixels
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Partial execution completed [F-016 exception-honesty: 4 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 54767 IMPLEMENTED, 100 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] [F-NEW-233 frame truth: verdict=DEFAULT_BACKGROUND_ONLY, first_missing_stage=APP_DRAW_OPS — SUCCESS requires authoritative app content]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 3
+Execution Time: 2038ms
+Errors: 3
+Warnings: 2
+
+Screenshot: /home/z/my-project/evidence_main/mission_prefix/deltachat_post2/screenshot.png
+Report: /home/z/my-project/evidence_main/mission_prefix/deltachat_post2/report.md
+[DEVICE-CLOCK] persist=5873ms (prev=0)

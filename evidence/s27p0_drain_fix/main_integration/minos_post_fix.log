@@ -1,0 +1,1517 @@
+[*] MAX-SECONDS enabled (90 s wall-clock soft budget)
+[*] FRAME-SEQUENCE enabled (4 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] frame delay: 300ms virtual
+[*] Running APK: /home/z/my-project/download/mission_apks/de.tcrass.minos_10004.apk
+[*] Output directory: /home/z/my-project/evidence_main/mission_prefix/minos_final_1
+[ROUTE] NO_PROFILE for stem=de — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=1
+[BOOT-RSS] stage=load_apk rss_mb=12.043
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$anim; offset=0x14768 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$anim; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$color; offset=0x14773 static_fields=6 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$color; with_defaults=6/6
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$dimen; offset=0x14792 static_fields=3 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$dimen; with_defaults=3/3
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$drawable; offset=0x147a2 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$drawable; with_defaults=4/4
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$id; offset=0x147b7 static_fields=5 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$id; with_defaults=5/5
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$layout; offset=0x147d1 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$layout; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$menu; offset=0x147dc static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$menu; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$raw; offset=0x147e2 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$raw; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$string; offset=0x147ed static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$string; with_defaults=4/4
+[EXP062-SV] parse_static_values for Lde/tcrass/minos/R$style; offset=0x14802 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lde/tcrass/minos/R$style; with_defaults=1/1
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=4
+[BOOT-RSS] stage=parse_dex rss_mb=12.8125
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/download/mission_apks/de.tcrass.minos_10004.apk named_ids=30 types=10
+[S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=24
+[BOOT-RSS] stage=initialize_runtime rss_mb=20.9219
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=24
+[BOOT-RSS] stage=load_classes rss_mb=20.9219
+[DATA-ROOT] fresh-data-per-run: reset de.tcrass.minos (removed 7 entries)
+[DATA-ROOT] fresh-data-per-run: reset de.tcrass.minos (removed 7 entries)
+[DATA-ROOT] context package = de.tcrass.minos (data dir runtime/data/data/data/de.tcrass.minos)
+[S123-ACTION-REG] activities=1 action_targets=2
+FONT_SOURCE apk=/home/z/my-project/download/mission_apks/de.tcrass.minos_10004.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 144 entries (94 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'de.tcrass.minos.MainActivity'
+[ARSC-VALUES] apk=/home/z/my-project/download/mission_apks/de.tcrass.minos_10004.apk strings=4 colors=6 dimens=3 bools=0 integers=0 raw=2 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "Minos" (resid @0x7f090002)
+[A7b] icon @0x7f040003 -> res/drawable-xxhdpi-v4/ic_launcher.png (1555 bytes) DECODED 144x144 palette→rgba rgba_bytes=82944 fnv1a=0xc81fed024c171770
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=29)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE-AUTO] runtime/data/data/app ok=1 install store absent — nothing to auto-index
+[C7-W8] install-store auto-index root=runtime/data packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] de.tcrass.minos ok=1 components: a=1 s=0 r=0 p=0
+[R341-APP] default Application bound: obj#14
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[TRY-ENTRY] Lde/tcrass/minos/MainActivity;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lde/tcrass/minos/MainActivity;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+[F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=15)
+[MEM] method_exit: Lde/tcrass/minos/MainActivity;.<init> insns=10 RSS=39.0078 MB
+[TRY-ENTRY] Lde/tcrass/minos/MainActivity;.attachBaseContext dex_report=YES
+[F875-TITLE] activity Lde/tcrass/minos/MainActivity; obj#15 title="Minos" (ActivityInfo.loadLabel law)
+[U0113-ACTIVITY] activity heap object #15 (Lde/tcrass/minos/MainActivity;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lde/tcrass/minos/MainActivity;' id=15
+[TRY-ENTRY] Landroid/app/Activity;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lde/tcrass/minos/MainActivity;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=3 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP062-INIT] Lde/tcrass/minos/MainActivity; static_fields=4 with_defaults=3
+[CLASS_INIT] class=Lde/tcrass/minos/MainActivity; method=<clinit> bytecode_size=9
+[TRY-ENTRY] Lde/tcrass/minos/MainActivity;.<clinit> dex_report=YES
+[TRY-ENTRY] Ljava/lang/Class;.getSimpleName dex_report=YES
+[REC-MISS] Ljava/lang/Class;.getSimpleName caller=Lde/tcrass/minos/MainActivity;.<clinit>
+[MEM] method_exit: Lde/tcrass/minos/MainActivity;.<clinit> insns=5 RSS=39.0078 MB
+[CLASS_INIT] class=Lde/tcrass/minos/MainActivity; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=41
+[SGET] class=Lde/tcrass/minos/MainActivity; method=onCreate pc=3 field=Lde/tcrass/minos/MainActivity;.TAG obj_id=0
+[TRY-ENTRY] Landroid/util/Log;.i dex_report=YES
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/MainActivity;.onCreate
+LOG/i/MainActivity: onCreate
+[TRY-ENTRY] Lde/tcrass/minos/MainActivity;.setContentView dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Lde/tcrass/minos/MainActivity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Lde/tcrass/minos/MainActivity; args=1 arg0_kind=0 arg0_int=2131099648
+[U007-INFLATE] setContentView(layoutResId=0x7f060000)
+[U007-INFLATE] root_id=17 views=2 strings=0 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=17 recorded for first-traversal attach+measure
+[TRY-ENTRY] Lde/tcrass/minos/MainActivity;.findViewById dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131034114
+[EXP088-B-DBG] findViewById: target=0x7f050002 content_view_id=11 registry=YES
+[EXP088-B] findViewById(0x7f050002) → view_id=18
+[CLASS_INIT] class=Lde/tcrass/minos/view/DisplayUtils; method=<clinit> bytecode_size=9
+[TRY-ENTRY] Lde/tcrass/minos/view/DisplayUtils;.<clinit> dex_report=YES
+[TRY-ENTRY] Ljava/lang/Class;.getSimpleName dex_report=YES
+[REC-MISS] Ljava/lang/Class;.getSimpleName caller=Lde/tcrass/minos/view/DisplayUtils;.<clinit>
+[CLASS_INIT] class=Lde/tcrass/minos/view/DisplayUtils; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=42
+[TRY-ENTRY] Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation dex_report=YES
+[TRY-ENTRY] Lde/tcrass/minos/view/DisplayUtils;.getDisplay dex_report=YES
+[TRY-ENTRY] Lde/tcrass/minos/view/DisplayUtils;.getWindowManager dex_report=YES
+[TRY-ENTRY] Lde/tcrass/minos/MainActivity;.getSystemService dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.getSystemService dex_report=YES
+[REC-MISS] Landroid/app/Activity;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[TRY-ENTRY] Landroid/content/ContextWrapper;.getSystemService dex_report=YES
+[REC-MISS] Landroid/content/ContextWrapper;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[TRY-ENTRY] Landroid/content/Context;.getSystemService dex_report=YES
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[TRY-ENTRY] Landroid/content/Context;.getSystemService dex_report=YES
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=window caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[R339-SVC] getSystemService("window") → Landroid/view/WindowManager; (shadow layer, caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager)
+[TRY-ENTRY] Landroid/view/WindowManager;.getDefaultDisplay dex_report=YES
+[REC-MISS] Landroid/view/WindowManager;.getDefaultDisplay caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplay
+[REC-MISS] Landroid/app/Activity;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/ContextWrapper;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=window caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[R339-SVC] getSystemService("window") → Landroid/view/WindowManager; (shadow layer, caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager)
+[REC-MISS] Landroid/view/WindowManager;.getDefaultDisplay caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplay
+[REC-MISS] Landroid/view/Display;.getWidth caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/view/Display;.getHeight caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/graphics/Point;.<init> caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[S186I-STUB] Landroid/graphics/Point;.<init> argc=3 caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/view/Display;.getRotation caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[W15-C16] dest=3 lit=8 rf_size=10
+[W15-C16] dest=4 lit=9 rf_size=10
+[SGET] class=Lde/tcrass/minos/view/DisplayUtils; method=getCurrentScreenOrientation pc=62 field=Lde/tcrass/minos/view/DisplayUtils;.TAG obj_id=0
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+LOG/i/DisplayUtils: => screenOrientation: 1
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Lde/tcrass/minos/MainActivity; as Landroid/app/Activity; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S186I-STUB] Landroid/content/Context;.setRequestedOrientation argc=2 caller=Lde/tcrass/minos/MainActivity;.onCreate
+[CLASS_INIT] class=Lde/tcrass/minos/model/SettingsFormData; method=<clinit> bytecode_size=8
+[MEM] method_exit: Lde/tcrass/minos/model/SettingsFormData$1;.<init> insns=2 RSS=39.0078 MB
+[CLASS_INIT] class=Lde/tcrass/minos/model/SettingsFormData; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=43
+[REC-MISS] Landroid/app/Activity;.onPostCreate caller=Lde/tcrass/minos/MainActivity;.onPostCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onPostCreate method_id=7 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/MainActivity;.onPostCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onPostCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onPostCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPostCreate class=Lde/tcrass/minos/MainActivity;
+[S186I-STUB] Landroid/content/Context;.onPostCreate argc=2 caller=Lde/tcrass/minos/MainActivity;.onPostCreate
+[SGET] class=Lde/tcrass/minos/MainActivity; method=onPostCreate pc=3 field=Lde/tcrass/minos/MainActivity;.TAG obj_id=0
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/MainActivity;.onPostCreate
+LOG/i/MainActivity: onPostCreate
+[SGET] class=Lde/tcrass/minos/MainActivity; method=createGame pc=0 field=Lde/tcrass/minos/MainActivity;.TAG obj_id=0
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/MainActivity;.createGame
+LOG/i/MainActivity: createGame
+[REC-MISS] Landroid/app/Activity;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/ContextWrapper;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=window caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[R339-SVC] getSystemService("window") → Landroid/view/WindowManager; (shadow layer, caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager)
+[REC-MISS] Landroid/view/WindowManager;.getDefaultDisplay caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplay
+[REC-MISS] Landroid/app/Activity;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/ContextWrapper;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=window caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[R339-SVC] getSystemService("window") → Landroid/view/WindowManager; (shadow layer, caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager)
+[REC-MISS] Landroid/view/WindowManager;.getDefaultDisplay caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplay
+[REC-MISS] Landroid/view/Display;.getWidth caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/view/Display;.getHeight caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/graphics/Point;.<init> caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[S186I-STUB] Landroid/graphics/Point;.<init> argc=3 caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/view/Display;.getRotation caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[W15-C16] dest=3 lit=8 rf_size=10
+[W15-C16] dest=4 lit=9 rf_size=10
+[SGET] class=Lde/tcrass/minos/view/DisplayUtils; method=getCurrentScreenOrientation pc=62 field=Lde/tcrass/minos/view/DisplayUtils;.TAG obj_id=0
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+LOG/i/DisplayUtils: => screenOrientation: 1
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Lde/tcrass/minos/MainActivity; as Landroid/app/Activity; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S186I-STUB] Landroid/content/Context;.setRequestedOrientation argc=2 caller=Lde/tcrass/minos/MainActivity;.createGame
+[REC-MISS] Landroid/app/Activity;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/ContextWrapper;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=window caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[R339-SVC] getSystemService("window") → Landroid/view/WindowManager; (shadow layer, caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager)
+[REC-MISS] Landroid/view/WindowManager;.getDefaultDisplay caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplay
+[REC-MISS] Landroid/app/Activity;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/ContextWrapper;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=window caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[R339-SVC] getSystemService("window") → Landroid/view/WindowManager; (shadow layer, caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager)
+[REC-MISS] Landroid/view/WindowManager;.getDefaultDisplay caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplay
+[REC-MISS] Landroid/view/Display;.getWidth caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/view/Display;.getHeight caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/graphics/Point;.<init> caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[S186I-STUB] Landroid/graphics/Point;.<init> argc=3 caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplaySize
+[REC-MISS] Landroid/view/Display;.getRotation caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[W15-C16] dest=3 lit=8 rf_size=10
+[W15-C16] dest=4 lit=9 rf_size=10
+[SGET] class=Lde/tcrass/minos/view/DisplayUtils; method=getCurrentScreenOrientation pc=62 field=Lde/tcrass/minos/view/DisplayUtils;.TAG obj_id=0
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/view/DisplayUtils;.getCurrentScreenOrientation
+LOG/i/DisplayUtils: => screenOrientation: 1
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Lde/tcrass/minos/MainActivity; as Landroid/app/Activity; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .setRequestedOrientation
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setRequestedOrientation class=Lde/tcrass/minos/MainActivity;
+[S186I-STUB] Landroid/content/Context;.setRequestedOrientation argc=2 caller=Lde/tcrass/minos/MainActivity;.createGame
+[REC-MISS] Landroid/widget/FrameLayout;.post caller=Lde/tcrass/minos/MainActivity;.createGame
+[QUEUE] Runnable id=30 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=1, source=View.post)
+[QUEUE] Runnable id=30 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[EXP090-DRAIN] Invoking Runnable id=30 class=Lde/tcrass/minos/MainActivity$3;
+[SGET] class=Lde/tcrass/minos/MainActivity; method=access$000 pc=0 field=Lde/tcrass/minos/MainActivity;.TAG obj_id=0
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/MainActivity$3;.run
+LOG/i/MainActivity: Creating game...
+[EXP062-INIT] Lde/tcrass/minos/model/factory/GameMetrics; static_fields=4 with_defaults=4
+[CLASS_INIT] class=Lde/tcrass/minos/model/factory/GameMetrics; method=<clinit> bytecode_size=22
+[REC-MISS] Ljava/lang/Math;.log caller=Lde/tcrass/minos/model/factory/GameMetrics;.<clinit>
+[REC-MISS] Ljava/lang/Math;.log caller=Lde/tcrass/minos/model/factory/GameMetrics;.<clinit>
+[SGET] class=Lde/tcrass/minos/model/factory/GameMetrics; method=<clinit> pc=16 field=Lde/tcrass/minos/model/factory/GameMetrics;.LOG2 value=1060205080
+[CLASS_INIT] class=Lde/tcrass/minos/model/factory/GameMetrics; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=47
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Class;.getSimpleName caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[W15-C16] dest=2 lit=40 rf_size=15
+[REC-MISS] Landroid/widget/FrameLayout;.getResources caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/ViewGroup;.getResources caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getResources caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getResources caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/content/res/Resources;.getDimension caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[RES] getDimension resid=0x7f030002 → 2px (ARSC/type-table)
+[REC-MISS] Landroid/widget/FrameLayout;.getWidth caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/ViewGroup;.getWidth caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getWidth caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getWidth caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/widget/FrameLayout;.getHeight caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/ViewGroup;.getHeight caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getHeight caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getHeight caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/widget/FrameLayout;.getContext caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/ViewGroup;.getContext caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getContext caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Landroid/view/View;.getContext caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[V6-CTX-FALLBACK] view=obj#18 cls=Landroid/widget/FrameLayout; ctor-context MISSING — falling back to activity context obj#15 (events=1)
+[REC-MISS] Landroid/app/Activity;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/ContextWrapper;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[REC-MISS] Landroid/content/Context;.getSystemService caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=window caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager
+[R339-SVC] getSystemService("window") → Landroid/view/WindowManager; (shadow layer, caller=Lde/tcrass/minos/view/DisplayUtils;.getWindowManager)
+[REC-MISS] Landroid/view/WindowManager;.getDefaultDisplay caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplay
+[REC-MISS] Landroid/util/DisplayMetrics;.<init> caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplayMetrics
+[S186I-STUB] Landroid/util/DisplayMetrics;.<init> argc=1 caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplayMetrics
+[REC-MISS] Landroid/view/Display;.getMetrics caller=Lde/tcrass/minos/view/DisplayUtils;.getDisplayMetrics
+[REC-MISS] Ljava/lang/Math;.min caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Math;.max caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Math;.floor caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Math;.floor caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Math;.floor caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Math;.floor caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Math;.min caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Integer;.valueOf caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Integer;.valueOf caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Integer;.valueOf caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Integer;.valueOf caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[REC-MISS] Ljava/lang/Integer;.valueOf caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+[EXP093-STRFMT] String.format("ctor: containerWidth=%s, containerHeight=%s, cols=%s, rows=%s, cellSize=%s", n=5) → "ctor: containerWidth=0, containerHeight=0, cols=6, rows=6, cellSize=-1"
+[REC-MISS] Landroid/util/Log;.i caller=Lde/tcrass/minos/model/factory/GameMetrics;.<init>
+LOG/i/GameMetrics: ctor: containerWidth=0, containerHeight=0, cols=6, rows=6, cellSize=-1
+[CLASS_INIT] class=Lde/tcrass/minos/model/factory/GameFactory; method=<clinit> bytecode_size=9
+[REC-MISS] Ljava/lang/Class;.getSimpleName caller=Lde/tcrass/minos/model/factory/GameFactory;.<clinit>
+[CLASS_INIT] class=Lde/tcrass/minos/model/factory/GameFactory; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=48
+[CLASS_INIT] class=Lde/tcrass/minos/model/Game; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Lde/tcrass/minos/model/Game; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=49
+[CLASS_INIT] class=Lde/tcrass/minos/model/Maze; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Lde/tcrass/minos/model/Maze; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=50
+[CLASS_INIT] class=Lde/tcrass/minos/model/Cell; method=<clinit> bytecode_size=15
+[REC-MISS] Ljava/util/Random;.<init> caller=Lde/tcrass/minos/model/Cell;.<clinit>
+[S186I-STUB] Ljava/util/Random;.<init> argc=1 caller=Lde/tcrass/minos/model/Cell;.<clinit>
+[CLASS_INIT] class=Lde/tcrass/minos/model/Cell; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=52
+[W15-C16] dest=0 lit=15 rf_size=4
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/Maze;.<init>
+[CLASS_INIT] class=Lde/tcrass/minos/model/Player; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Lde/tcrass/minos/model/Player; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=53
+[CLASS_INIT] class=Lde/tcrass/minos/model/GameState; method=<clinit> bytecode_size=88
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/GameState;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/GameState;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/GameState;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/GameState;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/GameState;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/GameState;.<init>
+[SGET] class=Lde/tcrass/minos/model/GameState; method=<clinit> pc=63 field=Lde/tcrass/minos/model/GameState;.NASCENT obj_id=86
+[SGET] class=Lde/tcrass/minos/model/GameState; method=<clinit> pc=67 field=Lde/tcrass/minos/model/GameState;.READY obj_id=87
+[SGET] class=Lde/tcrass/minos/model/GameState; method=<clinit> pc=71 field=Lde/tcrass/minos/model/GameState;.PLAYING obj_id=88
+[SGET] class=Lde/tcrass/minos/model/GameState; method=<clinit> pc=75 field=Lde/tcrass/minos/model/GameState;.PAUSED obj_id=89
+[SGET] class=Lde/tcrass/minos/model/GameState; method=<clinit> pc=79 field=Lde/tcrass/minos/model/GameState;.FINISHED obj_id=90
+[CLASS_INIT] class=Lde/tcrass/minos/model/GameState; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=60
+[SGET] class=Lde/tcrass/minos/model/Game; method=<init> pc=22 field=Lde/tcrass/minos/model/GameState;.NASCENT obj_id=86
+[SGET] class=Lde/tcrass/minos/model/Game; method=<init> pc=3 field=Lde/tcrass/minos/model/GameState;.NASCENT obj_id=86
+[CLASS_INIT] class=Lde/tcrass/minos/model/factory/MazeFactory; method=<clinit> bytecode_size=8
+[REC-MISS] Ljava/util/Random;.<init> caller=Lde/tcrass/minos/model/factory/MazeFactory;.<clinit>
+[S186I-STUB] Ljava/util/Random;.<init> argc=1 caller=Lde/tcrass/minos/model/factory/MazeFactory;.<clinit>
+[CLASS_INIT] class=Lde/tcrass/minos/model/factory/MazeFactory; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=61
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.add caller=Lde/tcrass/minos/model/Maze;.createCells
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/Maze;.<init>
+[REC-MISS] Ljava/util/ArrayDeque;.<init> caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[SGET] class=Lde/tcrass/minos/model/factory/MazeFactory; method=createMaze pc=27 field=Lde/tcrass/minos/model/factory/MazeFactory;.random obj_id=93
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/Random;.nextInt caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[EXP062-INIT] Lde/tcrass/minos/model/Direction; static_fields=6 with_defaults=2
+[CLASS_INIT] class=Lde/tcrass/minos/model/Direction; method=<clinit> bytecode_size=60
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/Direction;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/Direction;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/Direction;.<init>
+[REC-MISS] Ljava/lang/Enum;.<init> caller=Lde/tcrass/minos/model/Direction;.<init>
+[SGET] class=Lde/tcrass/minos/model/Direction; method=<clinit> pc=43 field=Lde/tcrass/minos/model/Direction;.NORTH obj_id=135
+[SGET] class=Lde/tcrass/minos/model/Direction; method=<clinit> pc=47 field=Lde/tcrass/minos/model/Direction;.EAST obj_id=136
+[SGET] class=Lde/tcrass/minos/model/Direction; method=<clinit> pc=51 field=Lde/tcrass/minos/model/Direction;.SOUTH obj_id=137
+[CLASS_INIT] class=Lde/tcrass/minos/model/Direction; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=67
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[CLASS_INIT] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> bytecode_size=52
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> pc=9 field=Lde/tcrass/minos/model/Direction;.NORTH obj_id=135
+[SGET] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> pc=18 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> pc=20 field=Lde/tcrass/minos/model/Direction;.EAST obj_id=136
+[SGET] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> pc=29 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> pc=31 field=Lde/tcrass/minos/model/Direction;.SOUTH obj_id=137
+[SGET] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> pc=40 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> pc=42 field=Lde/tcrass/minos/model/Direction;.WEST obj_id=138
+[CLASS_INIT] class=Lde/tcrass/minos/model/Maze$2; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=68
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=134 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=134 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=134 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=134 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S27-W5-ITER-MINT] it=o145 src=o143 live_n=3
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=134 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=134 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=134 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=134 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=134 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[SGET] class=Lde/tcrass/minos/model/factory/MazeFactory; method=createMaze pc=75 field=Lde/tcrass/minos/model/factory/MazeFactory;.random obj_id=93
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/Random;.nextInt caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Deque;.push caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/Arrays;.asList caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/List;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=153 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=153 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=153 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S27-W5-ITER-MINT] it=o157 src=o155 live_n=2
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=153 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Map;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F089-REMOVE] map=153 cls=Ljava/util/HashMap; key="obj:135" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=153 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Map;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=153 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=153 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[SGET] class=Lde/tcrass/minos/model/factory/MazeFactory; method=createMaze pc=75 field=Lde/tcrass/minos/model/factory/MazeFactory;.random obj_id=93
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/Random;.nextInt caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Deque;.push caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/Arrays;.asList caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/List;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=165 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=165 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=165 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=165 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S27-W5-ITER-MINT] it=o169 src=o167 live_n=3
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=165 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=165 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Map;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F089-REMOVE] map=165 cls=Ljava/util/HashMap; key="obj:136" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=165 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=165 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=165 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[SGET] class=Lde/tcrass/minos/model/factory/MazeFactory; method=createMaze pc=75 field=Lde/tcrass/minos/model/factory/MazeFactory;.random obj_id=93
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/Random;.nextInt caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Deque;.push caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/Arrays;.asList caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/List;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=177 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=177 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=177 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=177 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=177 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S27-W5-ITER-MINT] it=o181 src=o179 live_n=4
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=177 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=177 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Map;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F089-REMOVE] map=177 cls=Ljava/util/HashMap; key="obj:136" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=177 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Map;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F089-REMOVE] map=177 cls=Ljava/util/HashMap; key="obj:137" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=177 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=177 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=177 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[SGET] class=Lde/tcrass/minos/model/factory/MazeFactory; method=createMaze pc=75 field=Lde/tcrass/minos/model/factory/MazeFactory;.random obj_id=93
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/Random;.nextInt caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Deque;.push caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/Arrays;.asList caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/List;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[SGET] class=Lde/tcrass/minos/model/Direction; method=values pc=0 field=Lde/tcrass/minos/model/Direction;.$VALUES obj_id=139
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=189 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[SGET] class=Lde/tcrass/minos/model/Maze; method=getNeighbour pc=6 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=189 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[SGET] class=Lde/tcrass/minos/model/Maze; method=hasNeighbour pc=0 field=Lde/tcrass/minos/model/Maze$2;.$SwitchMap$de$tcrass$minos$model$Direction obj_id=142
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=189 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Map;.put caller=Lde/tcrass/minos/model/Maze;.getNeighbours
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=189 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=189 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[S27-W5-ITER-MINT] it=o193 src=o191 live_n=4
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=189 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=189 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Map;.remove caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F089-REMOVE] map=189 cls=Ljava/util/HashMap; key="obj:136" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=189 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=189 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours
+[REC-MISS] Ljava/util/Map;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=189 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[REC-MISS] Ljava/util/Map;.keySet caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=189 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[REC-MISS] Ljava/util/List;.size caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/Random;.nextInt caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] Ljava/util/Deque;.push caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Maze;.getNeighbour
+[REC-MISS] Ljava/util/List;.get caller=Lde/tcrass/minos/model/Maze;.getCell
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] Ljava/util/Arrays;.asList caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[REC-MISS] Ljava/util/List;.indexOf caller=Lde/tcrass/minos/model/Direction;.getOpposite
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[REC-MISS] L[Lde/tcrass/minos/model/Direction;;.clone caller=Lde/tcrass/minos/model/Direction;.values
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=201 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=201 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=201 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=201 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o205 src=o203 live_n=3
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=201 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=201 cls=Ljava/util/HashMap; key="obj:135" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=201 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=201 cls=Ljava/util/HashMap; key="obj:136" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=201 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=201 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=201 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=213 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=213 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=213 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=213 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o217 src=o215 live_n=3
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=213 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=213 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=213 cls=Ljava/util/HashMap; key="obj:136" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=213 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=213 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=213 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=225 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=225 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=225 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=225 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o229 src=o227 live_n=3
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=225 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=225 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=225 cls=Ljava/util/HashMap; key="obj:136" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=225 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=225 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=225 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=237 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=237 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=237 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=237 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=237 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o241 src=o239 live_n=4
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=237 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=237 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=237 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=237 cls=Ljava/util/HashMap; key="obj:137" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=237 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=237 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=237 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=249 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=249 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=249 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=249 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o253 src=o251 live_n=3
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=249 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=249 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=249 cls=Ljava/util/HashMap; key="obj:136" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=249 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=249 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=249 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=261 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=261 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=261 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=261 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o265 src=o263 live_n=3
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=261 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=261 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=261 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=261 cls=Ljava/util/HashMap; key="obj:137" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=261 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=261 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=273 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=273 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=273 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=273 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=273 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o277 src=o275 live_n=4
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=273 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=273 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=273 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=273 cls=Ljava/util/HashMap; key="obj:137" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=273 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=273 cls=Ljava/util/HashMap; key="obj:138" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=273 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=273 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=285 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=285 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=285 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=285 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=285 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o289 src=o287 live_n=4
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=285 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=285 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=285 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=285 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=285 cls=Ljava/util/HashMap; key="obj:138" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=285 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=285 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=297 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=297 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=297 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=297 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=297 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o301 src=o299 live_n=4
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=297 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=297 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=297 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=297 cls=Ljava/util/HashMap; key="obj:137" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=297 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=297 cls=Ljava/util/HashMap; key="obj:138" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=297 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=297 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=309 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=309 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=309 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=309 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=309 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o313 src=o311 live_n=4
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=309 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=309 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=309 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=309 cls=Ljava/util/HashMap; key="obj:137" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=309 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=309 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=309 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=321 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=321 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=321 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=321 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=321 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[S27-W5-ITER-MINT] it=o325 src=o323 live_n=4
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=321 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=321 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=321 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=321 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=321 cls=Ljava/util/HashMap; key="obj:138" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=321 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=321 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=333 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=333 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=333 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=333 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=333 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=333 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=333 cls=Ljava/util/HashMap; key="obj:135" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=333 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=333 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=333 cls=Ljava/util/HashMap; key="obj:137" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=333 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=333 cls=Ljava/util/HashMap; key="obj:138" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=333 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=333 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=345 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=345 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=345 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=345 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=345 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=345 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=345 cls=Ljava/util/HashMap; key="obj:137" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=345 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=345 cls=Ljava/util/HashMap; key="obj:138" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=345 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=345 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=357 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=357 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=357 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=357 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=357 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=357 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=357 cls=Ljava/util/HashMap; key="obj:137" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=357 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=357 cls=Ljava/util/HashMap; key="obj:138" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=357 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=357 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=369 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=369 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=369 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=369 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=369 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=369 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=369 cls=Ljava/util/HashMap; key="obj:137" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=369 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=369 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=369 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=381 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=381 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=381 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=381 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=381 cls=Ljava/util/HashMap; key="obj:137" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=381 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=381 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=381 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=393 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=393 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=393 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=393 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=393 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=393 cls=Ljava/util/HashMap; key="obj:136" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=393 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=393 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=393 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=393 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=405 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=405 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=405 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=405 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=405 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=405 cls=Ljava/util/HashMap; key="obj:136" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=405 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=405 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=405 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=405 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=417 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=417 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=417 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=417 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=417 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=417 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=417 cls=Ljava/util/HashMap; key="obj:135" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=417 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=417 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=417 cls=Ljava/util/HashMap; key="obj:137" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=417 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=417 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=417 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=429 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=429 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=429 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=429 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=429 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=429 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=429 cls=Ljava/util/HashMap; key="obj:135" obj_entries=4 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=429 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=429 cls=Ljava/util/HashMap; key="obj:136" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=429 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=429 cls=Ljava/util/HashMap; key="obj:137" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=429 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=429 cls=Ljava/util/HashMap; key="obj:138" obj_entries=1 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=429 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=434 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=434 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=434 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=434 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=434 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=434 cls=Ljava/util/HashMap; key="obj:135" obj_entries=3 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=434 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=434 cls=Ljava/util/HashMap; key="obj:137" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=434 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=434 cls=Ljava/util/HashMap; key="obj:138" obj_entries=1 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=434 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=439 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=439 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=439 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=439 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F089-REMOVE] map=439 cls=Ljava/util/HashMap; key="obj:135" obj_entries=2 str_entries=0 caller=Ljava/util/HashMap;.remove
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=439 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=439 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=444 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=444 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=444 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=444 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=444 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=444 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=444 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=444 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=449 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=449 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=449 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=449 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=449 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=449 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=449 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=449 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=449 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=449 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=454 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=454 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=454 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=454 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=454 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=454 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=454 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=454 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=454 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=454 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=454 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=466 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=466 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=466 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=466 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=466 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=466 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=466 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=466 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=466 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=466 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=471 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=471 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=471 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=471 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=471 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=471 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=471 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=471 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=476 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=476 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=476 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=476 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=476 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=476 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=476 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=476 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=481 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=481 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=481 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=481 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=481 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=481 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=481 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=481 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=481 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=493 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=493 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=493 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=493 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=493 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=493 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=498 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=498 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=498 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=498 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=498 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=498 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=498 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=498 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=498 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=498 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=503 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=503 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=503 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=503 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=503 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=503 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=503 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=503 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=508 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=508 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=508 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=508 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=508 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=508 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=508 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=508 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=508 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=520 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=520 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=520 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=520 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=520 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=520 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=520 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=520 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=520 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=532 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=532 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=532 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=532 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=532 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=532 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=532 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=532 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=532 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=532 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=532 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=544 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=544 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=544 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=544 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=544 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=544 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=544 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=544 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=544 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=544 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=544 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=556 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=556 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=556 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=556 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=556 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=556 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=556 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=556 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=556 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=556 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=556 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=568 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=568 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=568 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=568 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=568 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=568 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=568 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=568 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=568 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=580 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=580 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=580 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=580 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=580 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=580 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=580 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=580 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=580 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=592 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=592 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=592 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=592 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=592 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=592 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=592 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=604 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=604 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=604 caller=Lde/tcrass/minos/model/Maze;.getNeighbours pc=21
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=604 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=6
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=604 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=604 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=604 caller=Lde/tcrass/minos/model/factory/MazeFactory;.getUnvisitedNeighbours pc=29
+[F527-HMAP] Ljava/util/HashMap;.size argc=1 recv_oid=604 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=60
+[F527-HMAP] Ljava/util/HashMap;.keySet argc=1 recv_oid=604 caller=Lde/tcrass/minos/model/factory/MazeFactory;.createMaze pc=68
+LOG/i/MainActivity: createGameView
+[EXP062-INIT] Lde/tcrass/minos/view/render/GameRenderer; static_fields=3 with_defaults=2
+[CLASS_INIT] class=Lde/tcrass/minos/view/render/GameRenderer; method=<clinit> bytecode_size=9
+[CLASS_INIT] class=Lde/tcrass/minos/view/render/GameRenderer; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=71
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020002 -> 0xffff6600
+[F298-SETCOLOR] recv=619 cls=Landroid/graphics/Paint; color=0xffff6600 caller=Lde/tcrass/minos/view/render/GameRenderer;.<init> pc=32
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020000 -> 0xff3333ff
+[F298-SETCOLOR] recv=621 cls=Landroid/graphics/Paint; color=0xff3333ff caller=Lde/tcrass/minos/view/render/GameRenderer;.<init> pc=75
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020003 -> 0x80000000
+[F298-SETCOLOR] recv=623 cls=Landroid/graphics/Paint; color=0x80000000 caller=Lde/tcrass/minos/view/render/GameRenderer;.<init> pc=103
+[LP-INIT] bridged Landroid/widget/FrameLayout$LayoutParams;.<init> argc=4
+[EXP095-ADDVIEW-LP] child=616 w=-2 h=-2 gravity=0x11 margins=(0,0,0,0) weight=0 parent_class=Lde/tcrass/minos/view/GameView; via=setLayoutParams
+[F-NEW-322] setLayoutParams view=616 lp_obj=624 class=Landroid/widget/FrameLayout$LayoutParams; (-2x-2)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020001 -> 0xff000000
+[EXP095-BG] view=616 color=0xff000000
+[EXP062-ADDVIEW-TRACE] invoke-virtual addView argc=3 this_id=18 this_class=Landroid/widget/FrameLayout; child_type=7 child_id=616 child_class=Lde/tcrass/minos/view/GameView; a2=t1/v0 caller=Lde/tcrass/minos/MainActivity;.createGameView pc=80
+[EXP061-ADDVIEW] parent=18 parent_class=Landroid/widget/FrameLayout; child=616
+LOG/d/MainActivity: starting createMazeAnimation
+[S186I-STUB] Lde/tcrass/minos/view/GameView;.startAnimation argc=2 caller=Lde/tcrass/minos/MainActivity;.createGameView
+[CLASS_INIT] class=Lde/tcrass/minos/controller/GameController; method=<clinit> bytecode_size=9
+[CLASS_INIT] class=Lde/tcrass/minos/controller/GameController; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=74
+[F713P-GSS] receiver=Lde/tcrass/minos/MainActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=vibrator caller=Lde/tcrass/minos/controller/GameController;.<init>
+[R339-SVC] getSystemService("vibrator") → Landroid/os/Vibrator; (shadow layer, caller=Lde/tcrass/minos/controller/GameController;.<init>)
+[R400-MEDIA] MediaPlayer.create → non-null PREPARED player obj_id=629 caller=Lde/tcrass/minos/controller/GameController;.<init>
+[R400-MEDIA] MediaPlayer.create → non-null PREPARED player obj_id=630 caller=Lde/tcrass/minos/controller/GameController;.<init>
+[CLASS_INIT] class=Lde/tcrass/minos/controller/GameController$1; method=<clinit> bytecode_size=41
+[CLASS_INIT] class=Lde/tcrass/minos/controller/GameController$1; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=75
+[R400-MEDIA] MediaPlayer.start obj_id=629 state 2→STARTED
+[S186I-STUB] Landroid/os/Vibrator;.vibrate argc=2 caller=Lde/tcrass/minos/controller/GameController;.performGameStartedFeedback
+[EXP062-INIT] Lorg/greenrobot/eventbus/EventBus; static_fields=4 with_defaults=2
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/EventBus; method=<clinit> bytecode_size=15
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/EventBusBuilder; method=<clinit> bytecode_size=7
+[EXECUTOR] newCachedThreadPool → ThreadPoolExecutor obj=634 core=1
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/EventBusBuilder; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=78
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/EventBus; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=79
+[F817-LIVE-PROBE] class=Lorg/greenrobot/eventbus/EventBus; field=defaultInstance
+[SGET-MISS] key=Lorg/greenrobot/eventbus/EventBus;.defaultInstance storage_size=79 same_class_keys=3 engine=0x7ffd4e6b5038 first=Lorg/greenrobot/eventbus/EventBus;.eventTypesCache
+[C8-MONITOR] monitor-enter on class-token/no-heap monitor — not tracked (caller=Lorg/greenrobot/eventbus/EventBus;.getDefault)
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/android/AndroidLogger; method=<clinit> bytecode_size=13
+[R350-FORNAME-BOOTSTRAP] "android.util.Log" → framework classpath class token
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/android/AndroidLogger; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=81
+[SGET] class=Lorg/greenrobot/eventbus/android/AndroidLogger; method=isAndroidLogAvailable pc=0 field=Lorg/greenrobot/eventbus/android/AndroidLogger;.ANDROID_LOG_AVAILABLE value=1
+[BRIDGE-TID] Landroid/os/Looper;.getMainLooper static=1 shadow=YES
+[SGET] class=Lorg/greenrobot/eventbus/android/AndroidLogger; method=isAndroidLogAvailable pc=0 field=Lorg/greenrobot/eventbus/android/AndroidLogger;.ANDROID_LOG_AVAILABLE value=1
+[BRIDGE-TID] Landroid/os/Looper;.getMainLooper static=1 shadow=YES
+[EXP062-INIT] Lorg/greenrobot/eventbus/SubscriberMethodFinder; static_fields=6 with_defaults=6
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/SubscriberMethodFinder; method=<clinit> bytecode_size=13
+[CLASS_INIT] class=Lorg/greenrobot/eventbus/SubscriberMethodFinder; method=<clinit> result=OK engine=0x7ffd4e6b5038 storage_size=87
+[IGET-MISS-DIAG] asked="Lorg/greenrobot/eventbus/EventBusBuilder;->strictMethodVerification" obj#633 cls=Lorg/greenrobot/eventbus/EventBusBuilder; keys: executorService eventInheritance Lorg/greenrobot/eventbus/EventBusBuilder;->eventInheritance sendNoSubscriberEvent Lorg/greenrobot/eventbus/EventBusBuilder;->sendSubscriberExceptionEvent Lorg/greenrobot/eventbus/EventBusBuilder;->executorService caller=Lorg/greenrobot/eventbus/EventBus;.<init>
+[IGET-MISS-DIAG] asked="Lorg/greenrobot/eventbus/EventBusBuilder;->ignoreGeneratedIndex" obj#633 cls=Lorg/greenrobot/eventbus/EventBusBuilder; keys: executorService eventInheritance Lorg/greenrobot/eventbus/EventBusBuilder;->eventInheritance sendNoSubscriberEvent Lorg/greenrobot/eventbus/EventBusBuilder;->sendSubscriberExceptionEvent Lorg/greenrobot/eventbus/EventBusBuilder;->executorService caller=Lorg/greenrobot/eventbus/EventBus;.<init>
+[IGET-MISS-DIAG] asked="Lorg/greenrobot/eventbus/EventBusBuilder;->throwSubscriberException" obj#633 cls=Lorg/greenrobot/eventbus/EventBusBuilder; keys: executorService eventInheritance Lorg/greenrobot/eventbus/EventBusBuilder;->eventInheritance sendNoSubscriberEvent Lorg/greenrobot/eventbus/EventBusBuilder;->sendSubscriberExceptionEvent Lorg/greenrobot/eventbus/EventBusBuilder;->executorService caller=Lorg/greenrobot/eventbus/EventBus;.<init>
+[IGET-MISS-DIAG] asked="Lorg/greenrobot/eventbus/EventBus$PostingThreadState;->isPosting" obj#654 cls=Lorg/greenrobot/eventbus/EventBus$PostingThreadState; keys: eventQueue Lorg/greenrobot/eventbus/EventBus$PostingThreadState;->eventQueue caller=Lorg/greenrobot/eventbus/EventBus;.post
+[ROUTE-PROBE] domain-chain myLooper
+[IGET-MISS-DIAG] asked="Lorg/greenrobot/eventbus/EventBus$PostingThreadState;->canceled" obj#654 cls=Lorg/greenrobot/eventbus/EventBus$PostingThreadState; keys: isPosting isMainThread Lorg/greenrobot/eventbus/EventBus$PostingThreadState;->isMainThread Lorg/greenrobot/eventbus/EventBus$PostingThreadState;->isPosting eventQueue Lorg/greenrobot/eventbus/EventBus$PostingThreadState;->eventQueue caller=Lorg/greenrobot/eventbus/EventBus;.post
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=635 caller=Lorg/greenrobot/eventbus/EventBus;.lookupAllEventTypes pc=5
+[F-NEW-190] getInterfaces(Lde/tcrass/minos/event/GameStateChangedEvent;) -> 0 interfaces
+[F-NEW-190] getInterfaces(Ljava/lang/Object;) -> 0 interfaces
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=635 caller=Lorg/greenrobot/eventbus/EventBus;.lookupAllEventTypes pc=38
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=640 caller=Lorg/greenrobot/eventbus/EventBus;.postSingleEventForEventType pc=3
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=640 caller=Lorg/greenrobot/eventbus/EventBus;.postSingleEventForEventType pc=3
+[F817-LIVE-PROBE] class=Ljava/util/logging/Level; field=FINE
+[SGET-MISS] key=Ljava/util/logging/Level;.FINE storage_size=87 same_class_keys=0 engine=0x7ffd4e6b5038
+[F817-LIVE-PROBE] class=Ljava/util/logging/Level; field=OFF
+[SGET-MISS] key=Ljava/util/logging/Level;.OFF storage_size=88 same_class_keys=1 engine=0x7ffd4e6b5038 first=Ljava/util/logging/Level;.FINE
+[F-NEW-225d] if-eq a=Lde/tcrass/minos/event/GameStateChangedEvent; b=Lorg/greenrobot/eventbus/NoSubscriberEvent; taken=NO caller=Lorg/greenrobot/eventbus/EventBus;.postSingleEvent
+[F-NEW-225d] if-eq a=Lde/tcrass/minos/event/GameStateChangedEvent; b=Lorg/greenrobot/eventbus/SubscriberExceptionEvent; taken=NO caller=Lorg/greenrobot/eventbus/EventBus;.postSingleEvent
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=635 caller=Lorg/greenrobot/eventbus/EventBus;.lookupAllEventTypes pc=5
+[F-NEW-190] getInterfaces(Lorg/greenrobot/eventbus/NoSubscriberEvent;) -> 0 interfaces
+[F-NEW-190] getInterfaces(Ljava/lang/Object;) -> 0 interfaces
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=635 caller=Lorg/greenrobot/eventbus/EventBus;.lookupAllEventTypes pc=38
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=640 caller=Lorg/greenrobot/eventbus/EventBus;.postSingleEventForEventType pc=3
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=640 caller=Lorg/greenrobot/eventbus/EventBus;.postSingleEventForEventType pc=3
+[F-NEW-225d] if-eq a=Lorg/greenrobot/eventbus/NoSubscriberEvent; b=Lorg/greenrobot/eventbus/NoSubscriberEvent; taken=YES caller=Lorg/greenrobot/eventbus/EventBus;.postSingleEvent
+[EXP090-DRAIN] Runnable id=30 invoked
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lde/tcrass/minos/MainActivity; runtime_class=Lde/tcrass/minos/MainActivity;
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Landroid/app/Activity; runtime_class=Lde/tcrass/minos/MainActivity;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onStart method_id=12 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/MainActivity;.onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Lde/tcrass/minos/MainActivity;
+[S186I-STUB] Landroid/content/Context;.onStart argc=1 caller=Lde/tcrass/minos/MainActivity;.onStart
+LOG/i/MainActivity: onStart
+[G07-LIFECYCLE] Lde/tcrass/minos/MainActivity;.onStart() dispatched via DEX engine (ok=1, instructions=5)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lde/tcrass/minos/MainActivity; runtime_class=Lde/tcrass/minos/MainActivity;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Landroid/app/Activity; runtime_class=Lde/tcrass/minos/MainActivity;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onResume method_id=10 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/MainActivity;.onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lde/tcrass/minos/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Lde/tcrass/minos/MainActivity;
+[S186I-STUB] Landroid/content/Context;.onResume argc=1 caller=Lde/tcrass/minos/MainActivity;.onResume
+LOG/i/MainActivity: onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getClass class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getClass class=Landroid/app/Activity;
+[F527-HMAP] Ljava/util/concurrent/ConcurrentHashMap;.get argc=2 recv_oid=651 caller=Lorg/greenrobot/eventbus/SubscriberMethodFinder;.findSubscriberMethods pc=2
+[F-NEW-190] getDeclaredMethods(Lde/tcrass/minos/MainActivity;) -> 31 methods
+[R-NEW-464] getParameterTypes((Landroid/view/Menu;)Z) -> 1 params
+[R-NEW-464] getParameterTypes((Lde/tcrass/minos/event/GameSettingsChangedEvent;)V) -> 1 params
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=671 caller=Lorg/greenrobot/eventbus/SubscriberMethodFinder$FindState;.checkAdd pc=2
+[S186I-STUB] Lorg/greenrobot/eventbus/Subscribe;.threadMode argc=1 caller=Lorg/greenrobot/eventbus/SubscriberMethodFinder;.findUsingReflectionInSingleClass
+[S186I-STUB] Lorg/greenrobot/eventbus/Subscribe;.priority argc=1 caller=Lorg/greenrobot/eventbus/SubscriberMethodFinder;.findUsingReflectionInSingleClass
+[S186I-STUB] Lorg/greenrobot/eventbus/Subscribe;.sticky argc=1 caller=Lorg/greenrobot/eventbus/SubscriberMethodFinder;.findUsingReflectionInSingleClass
+[R-NEW-464] getParameterTypes((Landroid/view/MenuItem;)Z) -> 1 params
+[R-NEW-464] getParameterTypes((Landroid/os/Bundle;)V) -> 1 params
+[F527-HMAP] Ljava/util/concurrent/ConcurrentHashMap;.put argc=3 recv_oid=651 caller=Lorg/greenrobot/eventbus/SubscriberMethodFinder;.findSubscriberMethods pc=32
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=640 caller=Lorg/greenrobot/eventbus/EventBus;.subscribe pc=9
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=640 caller=Lorg/greenrobot/eventbus/EventBus;.subscribe pc=24
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=641 caller=Lorg/greenrobot/eventbus/EventBus;.subscribe pc=66
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=641 caller=Lorg/greenrobot/eventbus/EventBus;.subscribe pc=81
+[G07-LIFECYCLE] Lde/tcrass/minos/MainActivity;.onResume() dispatched via DEX engine (ok=1, instructions=643)
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=94 nodes=4 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=96
+[BOOT-RSS] stage=execute_application rss_mb=42.2031
+[F384-ROOTINSETS] root=o17 cls=Landroid/widget/LinearLayout; insets=o720 dispatched=false
+[CONT48-F1] eager R$ harvest: 10 classes, 30 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 6/30
+[IMG-RES-RENDER] populated resource_drawable_paths_: 0/30 R-names matched to APK drawable assets
+[ECR-ROOT] scalar content_view_id root=17
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[P0-1-ORDER] first-traversal attach wave root=17 attached=0 (attach strictly precedes measure)
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=17 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=18 class=Landroid/widget/FrameLayout; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=616 class=Lde/tcrass/minos/view/GameView; text="" children=0 depth=2 pos=(0,0) size=(1080x1920)
+[LIFEWIN-OPEN] Lde/tcrass/minos/view/GameView; view=616
+[LIFEWIN-CLOSE] Lde/tcrass/minos/view/GameView; view=616 dispatched=NO
+[F096-LIFECYCLE] Lde/tcrass/minos/view/GameView; view=616 rect=(0,0 1080x1920) dispatched=NO
+[C013-LEAFCHK] Lde/tcrass/minos/view/GameView; children=0 own_content=0 img_resid=0 bg=0xff000000 vis=0 w=1080 h=1920
+[F-NEW-471-RES-GAP] super-call Landroid/view/View;.onDraw method_id=110 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/view/GameView;.onDraw
+LOG/d/GameRenderer: render
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020004 -> 0xff3333ff
+[F298-SETCOLOR] recv=724 cls=Landroid/graphics/Paint; color=0xff3333ff caller=Lde/tcrass/minos/view/render/GameRenderer;.renderPlayer pc=37
+[C013-ONDRAW] view=616 class=Lde/tcrass/minos/view/GameView; dispatched=YES ops=81
+[C013-CUSTOMVIEW] onDraw replayed 81 ops (rp=81) for Lde/tcrass/minos/view/GameView; at (0,0 1080x1920)
+[EXP092-COPY] fb has 2073600 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2073600 non-white pixels
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=143
+[BOOT-RSS] stage=render_frame rss_mb=58.3711
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=278
+[BOOT-RSS] stage=capture_output rss_mb=66.1602
+[F645-REBATE] frame-sequence wall rebate +120000 ms (session deadline shifted)
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 10 classes, 30 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/30
+[ECR-ROOT] scalar content_view_id root=17
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=17 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=18 class=Landroid/widget/FrameLayout; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=616 class=Lde/tcrass/minos/view/GameView; text="" children=0 depth=2 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Lde/tcrass/minos/view/GameView; children=0 own_content=0 img_resid=0 bg=0xff000000 vis=0 w=1080 h=1920
+[F-NEW-471-RES-GAP] super-call Landroid/view/View;.onDraw method_id=110 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/view/GameView;.onDraw
+LOG/d/GameRenderer: render
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020004 -> 0xff3333ff
+[F298-SETCOLOR] recv=728 cls=Landroid/graphics/Paint; color=0xff3333ff caller=Lde/tcrass/minos/view/render/GameRenderer;.renderPlayer pc=37
+[C013-ONDRAW] view=616 class=Lde/tcrass/minos/view/GameView; dispatched=YES ops=81
+[C013-CUSTOMVIEW] onDraw replayed 81 ops (rp=81) for Lde/tcrass/minos/view/GameView; at (0,0 1080x1920)
+[EXP092-COPY] fb has 2073600 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2073600 non-white pixels
+[FRAME-SEQ] frame_1: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 10 classes, 30 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/30
+[ECR-ROOT] scalar content_view_id root=17
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=17 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=18 class=Landroid/widget/FrameLayout; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=616 class=Lde/tcrass/minos/view/GameView; text="" children=0 depth=2 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Lde/tcrass/minos/view/GameView; children=0 own_content=0 img_resid=0 bg=0xff000000 vis=0 w=1080 h=1920
+[F-NEW-471-RES-GAP] super-call Landroid/view/View;.onDraw method_id=110 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/view/GameView;.onDraw
+LOG/d/GameRenderer: render
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020004 -> 0xff3333ff
+[F298-SETCOLOR] recv=732 cls=Landroid/graphics/Paint; color=0xff3333ff caller=Lde/tcrass/minos/view/render/GameRenderer;.renderPlayer pc=37
+[C013-ONDRAW] view=616 class=Lde/tcrass/minos/view/GameView; dispatched=YES ops=81
+[C013-CUSTOMVIEW] onDraw replayed 81 ops (rp=81) for Lde/tcrass/minos/view/GameView; at (0,0 1080x1920)
+[EXP092-COPY] fb has 2073600 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2073600 non-white pixels
+[FRAME-SEQ] frame_2: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[CONT48-F1] eager R$ harvest: 10 classes, 30 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/30
+[ECR-ROOT] scalar content_view_id root=17
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=17 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=18 class=Landroid/widget/FrameLayout; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=616 class=Lde/tcrass/minos/view/GameView; text="" children=0 depth=2 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Lde/tcrass/minos/view/GameView; children=0 own_content=0 img_resid=0 bg=0xff000000 vis=0 w=1080 h=1920
+[F-NEW-471-RES-GAP] super-call Landroid/view/View;.onDraw method_id=110 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/view/GameView;.onDraw
+LOG/d/GameRenderer: render
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020004 -> 0xff3333ff
+[F298-SETCOLOR] recv=736 cls=Landroid/graphics/Paint; color=0xff3333ff caller=Lde/tcrass/minos/view/render/GameRenderer;.renderPlayer pc=37
+[C013-ONDRAW] view=616 class=Lde/tcrass/minos/view/GameView; dispatched=YES ops=81
+[C013-CUSTOMVIEW] onDraw replayed 81 ops (rp=81) for Lde/tcrass/minos/view/GameView; at (0,0 1080x1920)
+[EXP092-COPY] fb has 2073600 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2073600 non-white pixels
+[FRAME-SEQ] frame_3: runnables_fired=0, diff_px=0
+[FRAME-SEQ] done: runnables_fired=0 frames=4 dir=/home/z/my-project/evidence_main/mission_prefix/minos_final_1/frames
+[CONT48-F1] eager R$ harvest: 10 classes, 30 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/30
+[ECR-ROOT] scalar content_view_id root=17
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=17 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=18 class=Landroid/widget/FrameLayout; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=616 class=Lde/tcrass/minos/view/GameView; text="" children=0 depth=2 pos=(0,0) size=(1080x1920)
+[C013-LEAFCHK] Lde/tcrass/minos/view/GameView; children=0 own_content=0 img_resid=0 bg=0xff000000 vis=0 w=1080 h=1920
+[F-NEW-471-RES-GAP] super-call Landroid/view/View;.onDraw method_id=110 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lde/tcrass/minos/view/GameView;.onDraw
+LOG/d/GameRenderer: render
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lde/tcrass/minos/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[RES] getColor resid=0x7f020004 -> 0xff3333ff
+[F298-SETCOLOR] recv=740 cls=Landroid/graphics/Paint; color=0xff3333ff caller=Lde/tcrass/minos/view/render/GameRenderer;.renderPlayer pc=37
+[C013-ONDRAW] view=616 class=Lde/tcrass/minos/view/GameView; dispatched=YES ops=81
+[C013-CUSTOMVIEW] onDraw replayed 81 ops (rp=81) for Lde/tcrass/minos/view/GameView; at (0,0 1080x1920)
+[EXP092-COPY] fb has 2073600 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2073600 non-white pixels
+
+=== Execution Result ===
+
+Status: SUCCESS ✅
+
+Message: Execution completed successfully [F-NEW-200 stub-census: 8010 IMPLEMENTED, 17 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 5
+Execution Time: 1019ms
+Errors: 0
+Warnings: 0
+
+Screenshot: /home/z/my-project/evidence_main/mission_prefix/minos_final_1/screenshot.png
+Report: /home/z/my-project/evidence_main/mission_prefix/minos_final_1/report.md

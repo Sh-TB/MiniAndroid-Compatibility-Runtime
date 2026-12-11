@@ -1,0 +1,1875 @@
+[*] BOOT-TRACE enabled (S135 runtime event backbone)
+[*] MAX-SECONDS enabled (60 s wall-clock soft budget)
+[*] INSTALLED-PACKAGE MODE: org.anothermonitor
+[*] codePath: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/app/org.anothermonitor/base.apk
+[*] Running APK: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/app/org.anothermonitor/base.apk
+[*] Output directory: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/anothermon_final
+[ROUTE] NO_PROFILE for stem=org.anothermonitor — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[DATA-ROOT] app data root = /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon
+[DEVICE-CLOCK] boot_base=4000ms (device=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon)
+[TRACE] 1 RUN_START state=apk=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/app/org.anothermonitor/base.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=3
+[BOOT-RSS] stage=load_apk rss_mb=13.9727
+[EXP062-SV] parse_static_values for Landroidx/activity/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/activity/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/activity/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/activity/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/activity/R$id; offset=0x1a7f17 static_fields=67 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$id; with_defaults=67/67
+[EXP062-SV] parse_static_values for Landroidx/activity/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/activity/R$layout; offset=0x1a806d static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$layout; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/activity/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/activity/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/activity/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/activity/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$anim; offset=0x1a8113 static_fields=24 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$anim; with_defaults=24/24
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$attr; offset=0x1a818c static_fields=278 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$attr; with_defaults=278/278
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$bool; offset=0x1a86fc static_fields=3 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$bool; with_defaults=3/3
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$color; offset=0x1a870c static_fields=84 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$color; with_defaults=84/84
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$dimen; offset=0x1a88b1 static_fields=117 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$dimen; with_defaults=117/117
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$drawable; offset=0x1a8afb static_fields=108 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$drawable; with_defaults=108/108
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$id; offset=0x1a8d18 static_fields=142 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$id; with_defaults=142/142
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$integer; offset=0x1a8fe0 static_fields=5 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$integer; with_defaults=5/5
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$interpolator; offset=0x1a8ffa static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$interpolator; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$layout; offset=0x1a901e static_fields=39 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$layout; with_defaults=39/39
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$string; offset=0x1a90e2 static_fields=29 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$string; with_defaults=29/29
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$style; offset=0x1a9174 static_fields=349 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$style; with_defaults=349/349
+[EXP062-SV] parse_static_values for Landroidx/appcompat/R$styleable; offset=0x1a9847 static_fields=467 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/R$styleable; with_defaults=467/467
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$drawable; offset=0x1a9c4e static_fields=13 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$drawable; with_defaults=13/13
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$id; offset=0x1a7f17 static_fields=67 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$id; with_defaults=67/67
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$layout; offset=0x1a806d static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$layout; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/appcompat/resources/R$styleable; offset=0x1a9c90 static_fields=62 with_defaults=0
+[EXP062-SV-DONE] Landroidx/appcompat/resources/R$styleable; with_defaults=62/62
+[EXP062-SV] parse_static_values for Landroidx/core/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/core/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/core/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/core/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/core/R$id; offset=0x1a7f17 static_fields=67 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$id; with_defaults=67/67
+[EXP062-SV] parse_static_values for Landroidx/core/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/core/R$layout; offset=0x1a806d static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$layout; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/core/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/core/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/core/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/core/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/customview/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/customview/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/customview/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/customview/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/customview/R$id; offset=0x1aa580 static_fields=28 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$id; with_defaults=28/28
+[EXP062-SV] parse_static_values for Landroidx/customview/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/customview/R$layout; offset=0x1aa60d static_fields=6 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$layout; with_defaults=6/6
+[EXP062-SV] parse_static_values for Landroidx/customview/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/customview/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/customview/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/customview/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$id; offset=0x1aa580 static_fields=28 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$id; with_defaults=28/28
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$layout; offset=0x1aa60d static_fields=6 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$layout; with_defaults=6/6
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/drawerlayout/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/drawerlayout/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$id; offset=0x1a7f17 static_fields=67 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$id; with_defaults=67/67
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$layout; offset=0x1a806d static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$layout; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/fragment/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/fragment/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/loader/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/loader/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/loader/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/loader/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/loader/R$id; offset=0x1aa580 static_fields=28 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$id; with_defaults=28/28
+[EXP062-SV] parse_static_values for Landroidx/loader/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/loader/R$layout; offset=0x1aa60d static_fields=6 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$layout; with_defaults=6/6
+[EXP062-SV] parse_static_values for Landroidx/loader/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/loader/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/loader/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/loader/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$id; offset=0x1a7f17 static_fields=67 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$id; with_defaults=67/67
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$layout; offset=0x1a806d static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$layout; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$id; offset=0x1a7f17 static_fields=67 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$id; with_defaults=67/67
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$layout; offset=0x1a806d static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$layout; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/vectordrawable/animated/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/vectordrawable/animated/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$attr; offset=0x1a7e19 static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$attr; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$color; offset=0x1a7e56 static_fields=4 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$color; with_defaults=4/4
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$dimen; offset=0x1a7e6b static_fields=22 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$dimen; with_defaults=22/22
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$drawable; offset=0x1a7eda static_fields=12 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$drawable; with_defaults=12/12
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$id; offset=0x1aa580 static_fields=28 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$id; with_defaults=28/28
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$integer; offset=0x1a8067 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$integer; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$layout; offset=0x1aa60d static_fields=6 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$layout; with_defaults=6/6
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$string; offset=0x1a8091 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$string; with_defaults=1/1
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$style; offset=0x1a8097 static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$style; with_defaults=7/7
+[EXP062-SV] parse_static_values for Landroidx/viewpager/R$styleable; offset=0x1a80bb static_fields=38 with_defaults=0
+[EXP062-SV-DONE] Landroidx/viewpager/R$styleable; with_defaults=38/38
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$anim; offset=0x1aa8ef static_fields=28 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$anim; with_defaults=28/28
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$array; offset=0x1aa97c static_fields=3 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$array; with_defaults=3/3
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$attr; offset=0x1a818c static_fields=278 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$attr; with_defaults=278/278
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$bool; offset=0x1a86fc static_fields=3 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$bool; with_defaults=3/3
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$color; offset=0x1aa98c static_fields=316 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$color; with_defaults=316/316
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$dimen; offset=0x1a88b1 static_fields=117 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$dimen; with_defaults=117/117
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$drawable; offset=0x1aafba static_fields=145 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$drawable; with_defaults=145/145
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$id; offset=0x1ab291 static_fields=254 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$id; with_defaults=254/254
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$integer; offset=0x1a8fe0 static_fields=5 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$integer; with_defaults=5/5
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$interpolator; offset=0x1a8ffa static_fields=7 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$interpolator; with_defaults=7/7
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$layout; offset=0x1ab789 static_fields=52 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$layout; with_defaults=52/52
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$string; offset=0x1ab88e static_fields=118 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$string; with_defaults=118/118
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$style; offset=0x1abadd static_fields=368 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$style; with_defaults=368/368
+[EXP062-SV] parse_static_values for Lorg/anothermonitor/R$styleable; offset=0x1a9847 static_fields=467 with_defaults=0
+[EXP062-SV-DONE] Lorg/anothermonitor/R$styleable; with_defaults=467/467
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=53
+[BOOT-RSS] stage=parse_dex rss_mb=27.6484
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/app/org.anothermonitor/base.apk named_ids=1694 types=13
+[S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=79
+[BOOT-RSS] stage=initialize_runtime rss_mb=42.5156
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=84
+[BOOT-RSS] stage=load_classes rss_mb=42.5156
+[TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
+[DATA-ROOT] fresh-data-per-run: reset org.anothermonitor (removed 8 entries)
+[DATA-ROOT] fresh-data-per-run: reset org.anothermonitor (removed 8 entries)
+[DATA-ROOT] context package = org.anothermonitor (data dir /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/data/org.anothermonitor)
+[S123-ACTION-REG] activities=4 action_targets=1
+FONT_SOURCE apk=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/app/org.anothermonitor/base.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 1434 entries (1395 from APK + 39 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'org.anothermonitor.ActivityMain'
+[ARSC-VALUES] apk=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/app/org.anothermonitor/base.apk strings=118 colors=283 dimens=102 bools=3 integers=5 raw=0 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "AnotherMonitor" (resid @0x7f0c0023)
+[A7b] icon @0x7f07006d -> res/drawable-xxhdpi-v4/icon.png (8513 bytes) DECODED 144x144 palette→rgba rgba_bytes=82944 fnv1a=0x4d94a735309e6293
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=611)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE] base.apk ok=1 pkg=org.anothermonitor cache=WARM
+[C7-STORE-AUTO] /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon/data/app ok=1 packages=1 apks=1 cold=0 warm=1 failed=0
+[C7-W8] install-store auto-index root=/home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/store_anothermon packages=1 cold=0 warm=1 failed=0
+[C7-STORE-OWN] org.anothermonitor ok=1 components: a=4 s=1 r=0 p=0
+[R341-APP] default Application bound: obj#14
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lorg/anothermonitor/ActivityMain;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[W15-C16] dest=0 lit=200 rf_size=3
+[TRY-ENTRY] Ljava/text/DecimalFormat;.<init> dex_report=YES
+[REC-MISS] Ljava/text/DecimalFormat;.<init> caller=Lorg/anothermonitor/ActivityMain;.<init>
+[S186I-STUB] Ljava/text/DecimalFormat;.<init> argc=2 caller=Lorg/anothermonitor/ActivityMain;.<init>
+[TRY-ENTRY] Ljava/text/DecimalFormat;.<init> dex_report=YES
+[REC-MISS] Ljava/text/DecimalFormat;.<init> caller=Lorg/anothermonitor/ActivityMain;.<init>
+[S186I-STUB] Ljava/text/DecimalFormat;.<init> argc=2 caller=Lorg/anothermonitor/ActivityMain;.<init>
+[TRY-ENTRY] Ljava/text/DecimalFormat;.<init> dex_report=YES
+[REC-MISS] Ljava/text/DecimalFormat;.<init> caller=Lorg/anothermonitor/ActivityMain;.<init>
+[S186I-STUB] Ljava/text/DecimalFormat;.<init> argc=2 caller=Lorg/anothermonitor/ActivityMain;.<init>
+[TRY-ENTRY] Landroid/os/Handler;.<init> dex_report=YES
+[REC-MISS] Landroid/os/Handler;.<init> caller=Lorg/anothermonitor/ActivityMain;.<init>
+[TRY-ENTRY] Landroid/os/Handler;.<init> dex_report=YES
+[REC-MISS] Landroid/os/Handler;.<init> caller=Lorg/anothermonitor/ActivityMain;.<init>
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain$1;.<init> dex_report=YES
+[MEM] method_exit: Lorg/anothermonitor/ActivityMain$1;.<init> insns=3 RSS=67.9336 MB
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain$2;.<init> dex_report=YES
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain$3;.<init> dex_report=YES
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain$4;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/content/BroadcastReceiver;.<init> dex_report=YES
+[REC-MISS] Landroid/content/BroadcastReceiver;.<init> caller=Lorg/anothermonitor/ActivityMain$4;.<init>
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain$5;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/content/BroadcastReceiver;.<init> dex_report=YES
+[REC-MISS] Landroid/content/BroadcastReceiver;.<init> caller=Lorg/anothermonitor/ActivityMain$5;.<init>
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain$6;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/content/BroadcastReceiver;.<init> dex_report=YES
+[REC-MISS] Landroid/content/BroadcastReceiver;.<init> caller=Lorg/anothermonitor/ActivityMain$6;.<init>
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain;.attachBaseContext dex_report=YES
+[F875-TITLE] activity Lorg/anothermonitor/ActivityMain; obj#15 title="AnotherMonitor" (ActivityInfo.loadLabel law)
+[U0113-ACTIVITY] activity heap object #15 (Lorg/anothermonitor/ActivityMain;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lorg/anothermonitor/ActivityMain;' id=15
+[TRY-ENTRY] Landroid/app/Activity;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[TRY-ENTRY] Landroid/content/Intent;.<init> dex_report=YES
+[REC-MISS] Landroid/content/Intent;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S123-ICTOR2] Intent.<init> recv=27 args=2 a0k6 a1k6="Lorg/anothermonitor/ServiceReader;"
+[S123-ICTOR] intent_ctor args=2 arg1_kind=6 arg1_class=Lorg/anothermonitor/ServiceReader; arg1_id=28
+[TRY-ENTRY] Lorg/anothermonitor/ActivityMain;.startService dex_report=YES
+[REC-MISS] Landroid/app/Service;.<init> caller=Lorg/anothermonitor/ServiceReader;.<init>
+[W15-C16] dest=0 lit=2000 rf_size=4
+[REC-MISS] Ljava/lang/Thread;.<init> caller=Lorg/anothermonitor/ServiceReader;.<init>
+[REC-MISS] Landroid/content/BroadcastReceiver;.<init> caller=Lorg/anothermonitor/ServiceReader$2;.<init>
+[REC-MISS] Landroid/content/BroadcastReceiver;.<init> caller=Lorg/anothermonitor/ServiceReader$3;.<init>
+[REC-MISS] Landroid/content/BroadcastReceiver;.<init> caller=Lorg/anothermonitor/ServiceReader$4;.<init>
+[REC-MISS] Landroid/os/Process;.myPid caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[C8-PROC] myPid → 1 (serialized single-process law)
+[F713P-GSS] receiver=Lorg/anothermonitor/ServiceReader; argc=2 arg1_type=5 arg1_desc= arg1_str=activity caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[R339-SVC] getSystemService("activity") → Landroid/app/ActivityManager; (shadow layer, caller=Lorg/anothermonitor/ServiceReader;.onCreate)
+[REC-MISS] Landroid/app/ActivityManager;.getProcessMemoryInfo caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Landroid/app/ActivityManager$MemoryInfo;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S186I-STUB] Landroid/app/ActivityManager$MemoryInfo;.<init> argc=1 caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0023 → "AnotherMonitor"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[W15-C16] dest=3 lit=1000 rf_size=14
+[F-NEW-801-PREFS-A] getInt key=intervalRead handled_heap=0
+[F-NEW-801-PREFS-A] getInt key=intervalUpdate handled_heap=0
+[F-NEW-801-PREFS-A] getInt key=intervalWidth handled_heap=0
+[REC-MISS] Ljava/lang/Thread;.start caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[THREAD-START] thread_oid=31 runnable_oid=30 → pending inline run (deterministic law)
+[REC-MISS] Ljava/lang/Thread;.currentThread caller=Lorg/anothermonitor/ServiceReader$1;.run
+[BRIDGE-TID] Ljava/lang/Thread;.currentThread static=1 shadow=YES
+[THREAD-ID] currentThread -> obj=31 (class=Ljava/lang/Thread;, drained-body identity))
+[EXP062-INIT] Lorg/anothermonitor/ServiceReader; static_fields=1 with_defaults=1
+[MEM] method_exit: Lorg/anothermonitor/ServiceReader;.access$000 insns=2 RSS=67.9336 MB
+[REC-MISS] Ljava/io/FileReader;.<init> caller=Lorg/anothermonitor/ServiceReader;.read
+[PATH-LAW] DENIED FileInputStream "/proc/meminfo" → FileNotFoundException (AOSP contract)
+[SYNTH-EXC] STREAM-OPEN (deferred): Ljava/io/FileNotFoundException; (/proc/meminfo (open failed: EACCES — path is outside the Android app namespace)) method=Lorg/anothermonitor/ServiceReader;.read pc=8 → deferred handler @0x0x510 type=Ljava/lang/Exception;
+[REC-MISS] Ljava/io/FileNotFoundException;.printStackTrace caller=Lorg/anothermonitor/ServiceReader;.read
+[REC-MISS] Ljava/lang/Exception;.printStackTrace caller=Lorg/anothermonitor/ServiceReader;.read
+[S186I-STUB] Ljava/io/FileNotFoundException;.printStackTrace argc=1 caller=Lorg/anothermonitor/ServiceReader;.read
+[REC-MISS] Ljava/lang/Thread;.sleep caller=Lorg/anothermonitor/ServiceReader$1;.run
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/anothermonitor/ServiceReader$1;.run
+[F868-SHAPE] thread o31 cls=Lorg/anothermonitor/ServiceReader$1; classified SLEEP-first at first park (app_invoke_seen=0)
+[THREAD-START] drained oid=30 cls=Lorg/anothermonitor/ServiceReader$1; → REAL DEX run() executed
+[REC-MISS] Landroid/content/IntentFilter;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Landroid/content/IntentFilter;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Landroid/content/IntentFilter;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[F713P-GSS] receiver=Lorg/anothermonitor/ServiceReader; argc=2 arg1_type=5 arg1_desc= arg1_str=notification caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[R339-SVC] getSystemService("notification") → Landroid/app/NotificationManager; (shadow layer, caller=Lorg/anothermonitor/ServiceReader;.onCreate)
+[SGET] class=Lorg/anothermonitor/ServiceReader; method=onCreate pc=224 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[W15-C16] dest=8 lit=26 rf_size=14
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0023 → "AnotherMonitor"
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0038 → "AnotherMonitor is reading values"
+[REC-MISS] Landroid/app/NotificationChannel;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S186I-STUB] Landroid/app/NotificationChannel;.<init> argc=4 caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Landroid/app/NotificationChannel;.setDescription caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S186I-STUB] Landroid/app/NotificationChannel;.setDescription argc=2 caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Landroid/app/NotificationManager;.createNotificationChannel caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[F-C4-599] createNotificationChannel recorded o60 for org.anothermonitor
+[REC-MISS] Landroid/app/TaskStackBuilder;.create caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[C7-TSB] create -> obj=61
+[REC-MISS] Landroid/content/Intent;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S123-ICTOR2] Intent.<init> recv=62 args=2 a0k6 a1k6="Lorg/anothermonitor/ActivityMain;"
+[S123-ICTOR] intent_ctor args=2 arg1_kind=6 arg1_class=Lorg/anothermonitor/ActivityMain; arg1_id=63
+[REC-MISS] Landroid/app/TaskStackBuilder;.addNextIntentWithParentStack caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[REC-MISS] Landroid/app/TaskStackBuilder;.getPendingIntent caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[PENDING-INTENT] record ACTIVITY rc=0 intent=64 flags=0x8000000 -> obj=65 (AMS record law: non-null, identity cached)
+[REC-MISS] Landroid/content/Intent;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S123-ICTOR2] Intent.<init> recv=66 args=1 a0k5="actionRecord"
+[REC-MISS] Landroid/app/PendingIntent;.getBroadcast caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[PENDING-INTENT] record BROADCAST rc=0 intent=66 flags=0x8000000 -> obj=67 (AMS record law: non-null, identity cached)
+[REC-MISS] Landroid/content/Intent;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S123-ICTOR2] Intent.<init> recv=68 args=1 a0k5="actionStop"
+[REC-MISS] Landroid/app/PendingIntent;.getBroadcast caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[PENDING-INTENT] record BROADCAST rc=0 intent=68 flags=0x8000000 -> obj=69 (AMS record law: non-null, identity cached)
+[REC-MISS] Landroid/content/Intent;.<init> caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[S123-ICTOR2] Intent.<init> recv=70 args=1 a0k5="actionClose"
+[REC-MISS] Landroid/app/PendingIntent;.getBroadcast caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[PENDING-INTENT] record BROADCAST rc=0 intent=70 flags=0x8000000 -> obj=71 (AMS record law: non-null, identity cached)
+[EXP062-INIT] Landroidx/core/app/NotificationCompat$Builder; static_fields=1 with_defaults=1
+[REC-MISS] Landroid/app/Notification;.<init> caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
+[REC-MISS] Ljava/lang/System;.currentTimeMillis caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.<init> value=1796987590215
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0023 → "AnotherMonitor"
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[W15-C16] dest=1 lit=5120 rf_size=3
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c003a → "Reading values in the background"
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[W15-C16] dest=1 lit=5120 rf_size=3
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[BITMAP-FACTORY] C9-23 identity c9:c3bc67eff8eba5cb:res/drawable-xxhdpi-v4/icon.png:d480->420:s1:c3:scaled
+[BITMAP-FACTORY] decoded res/drawable-xxhdpi-v4/icon.png -> Bitmap obj=80 (126x126 src=144x144 sample=1 density=480->420 SCALED mime=image/png)
+[SGET] class=Landroidx/core/app/NotificationCompat$Builder; method=reduceLargeIconSize pc=2 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[W15-C16] dest=1 lit=27 rf_size=11
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.setWhen value=0
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c003a → "Reading values in the background"
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[W15-C16] dest=1 lit=5120 rf_size=3
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0033 → "Record"
+[EXP062-INIT] Landroidx/core/app/NotificationCompat$Action; static_fields=13 with_defaults=13
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=1 caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0031 → "Close"
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=1 caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=1 caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=19 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setWhen caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSmallIcon caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setTicker caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setVibrate caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setLights caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setOngoing caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setOnlyAlertOnce caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setAutoCancel caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setDefaults caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentTitle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentText caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentInfo caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentIntent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setDeleteIntent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setFullScreenIntent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setLargeIcon caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mNumber" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setNumber caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mProgressMax" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mProgress" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mProgressIndeterminate" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setProgress caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=208 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=223 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setSubText caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mUseChronometer" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setUsesChronometer caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setPriority caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S27-W5-ITER-MINT] it=o93 src=o73 live_n=2
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.<init> argc=4 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=95 key="android.support.allowGeneratedReplies" has_obj=1
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=79 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putInt caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=95 key="android.support.action.semanticAction" has_obj=1
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=101 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setSemanticAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setSemanticAction argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=95 key="android.support.action.showsUserInterface" has_obj=1
+[REC-MISS] Landroid/app/Notification$Action$Builder;.addExtras caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.addExtras argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Action$Builder;.build caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.build argc=1 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Builder;.addAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.<init> argc=4 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=97 key="android.support.allowGeneratedReplies" has_obj=1
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=79 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putInt caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=97 key="android.support.action.semanticAction" has_obj=1
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setSemanticAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setSemanticAction argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=97 key="android.support.action.showsUserInterface" has_obj=1
+[REC-MISS] Landroid/app/Notification$Action$Builder;.addExtras caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.addExtras argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Action$Builder;.build caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.build argc=1 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Builder;.addAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=281 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=349 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setShowWhen caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=362 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=401 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setLocalOnly caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setGroup caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mGroupSummary" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setGroupSummary caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSortKey caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=434 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setCategory caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setColor caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setVisibility caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setPublicVersion caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSound caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S27-W5-ITER-MINT] it=o98 src=o76 live_n=0
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Landroid/app/Notification$Builder;.setExtras caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setRemoteInputHistory caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setBadgeIconType caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setShortcutId caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mTimeout" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setTimeoutAfter caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setGroupAlertBehavior caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mColorizedSet" obj#72 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSound caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setDefaults caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setLights caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setVibrate caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompat$BigTextStyle; method=apply pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$BigTextStyle;.<init> caller=Landroidx/core/app/NotificationCompat$BigTextStyle;.apply
+[REC-MISS] Landroid/app/Notification$BigTextStyle;.setBigContentTitle caller=Landroidx/core/app/NotificationCompat$BigTextStyle;.apply
+[REC-MISS] Landroid/app/Notification$BigTextStyle;.bigText caller=Landroidx/core/app/NotificationCompat$BigTextStyle;.apply
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=buildInternal pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.build caller=Landroidx/core/app/NotificationCompatBuilder;.buildInternal
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=build pc=38 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=build pc=54 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=build pc=74 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[EXP062-INIT] Landroidx/core/app/NotificationCompat; static_fields=76 with_defaults=76
+[SGET] class=Landroidx/core/app/NotificationCompat; method=getExtras pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification;.<init> caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
+[REC-MISS] Ljava/lang/System;.currentTimeMillis caller=Landroidx/core/app/NotificationCompat$Builder;.<init>
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.<init> value=1796987590219
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0023 → "AnotherMonitor"
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c003c → "Recording values in the background"
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c003b → "AnotherMonitor is recording values"
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[BITMAP-FACTORY] C9-23 identity c9:5c9285b659e8337d:res/drawable-xhdpi-v4/icon_recording.png:d320->420:s1:c3:scaled
+[BITMAP-FACTORY] decoded res/drawable-xhdpi-v4/icon_recording.png -> Bitmap obj=109 (126x126 src=96x96 sample=1 density=320->420 SCALED mime=image/png)
+[SGET] class=Landroidx/core/app/NotificationCompat$Builder; method=reduceLargeIconSize pc=2 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[M3-LONG-PUT] field=Landroid/app/Notification;.when caller=Landroidx/core/app/NotificationCompat$Builder;.setWhen value=0
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c003c → "Recording values in the background"
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0037 → "Stop and save"
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=1 caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .getString
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .getString
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ServiceReader;.onCreate
+[RES-F136] getString resid=0x7f0c0031 → "Close"
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=1 caller=Landroidx/core/app/NotificationCompat$Action;.<init>
+[REC-MISS] Ljava/lang/CharSequence;.length caller=Landroidx/core/app/NotificationCompat$Builder;.limitCharSequenceLength
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=1 caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=19 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setWhen caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSmallIcon caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setTicker caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setVibrate caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setLights caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setOngoing caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setOnlyAlertOnce caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setAutoCancel caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setDefaults caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentTitle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentText caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentInfo caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setContentIntent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setDeleteIntent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setFullScreenIntent caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setLargeIcon caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mNumber" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setNumber caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mProgressMax" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mProgress" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mProgressIndeterminate" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setProgress caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=208 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=223 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setSubText caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mUseChronometer" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setUsesChronometer caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setPriority caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S27-W5-ITER-MINT] it=o122 src=o102 live_n=2
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.<init> argc=4 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=124 key="android.support.allowGeneratedReplies" has_obj=1
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=79 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putInt caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=124 key="android.support.action.semanticAction" has_obj=1
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=101 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setSemanticAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setSemanticAction argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=124 key="android.support.action.showsUserInterface" has_obj=1
+[REC-MISS] Landroid/app/Notification$Action$Builder;.addExtras caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.addExtras argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Action$Builder;.build caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.build argc=1 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Builder;.addAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.<init> argc=4 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.<init> caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/os/Bundle;.<init> argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=126 key="android.support.allowGeneratedReplies" has_obj=1
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=addAction pc=79 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setAllowGeneratedReplies argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putInt caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=126 key="android.support.action.semanticAction" has_obj=1
+[REC-MISS] Landroid/app/Notification$Action$Builder;.setSemanticAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.setSemanticAction argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/os/Bundle;.putBoolean caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[EXP093-BUNDLE] putString/putInt/putBoolean/putLong class=Landroid/os/Bundle; bundle_id=126 key="android.support.action.showsUserInterface" has_obj=1
+[REC-MISS] Landroid/app/Notification$Action$Builder;.addExtras caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.addExtras argc=2 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Action$Builder;.build caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[S186I-STUB] Landroid/app/Notification$Action$Builder;.build argc=1 caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Landroid/app/Notification$Builder;.addAction caller=Landroidx/core/app/NotificationCompatBuilder;.addAction
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=281 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=349 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setShowWhen caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=362 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=401 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setLocalOnly caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setGroup caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mGroupSummary" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setGroupSummary caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSortKey caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=<init> pc=434 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.setCategory caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setColor caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setVisibility caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setPublicVersion caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSound caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S27-W5-ITER-MINT] it=o127 src=o105 live_n=0
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Landroid/app/Notification$Builder;.setExtras caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setRemoteInputHistory caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setBadgeIconType caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setShortcutId caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mTimeout" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setTimeoutAfter caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setGroupAlertBehavior caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[IGET-MISS-DIAG] asked="Landroidx/core/app/NotificationCompat$Builder;->mColorizedSet" obj#101 cls=Landroidx/core/app/NotificationCompat$Builder; keys: Landroidx/core/app/NotificationCompat$Builder;->mStyle mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mContentIntent Landroidx/core/app/NotificationCompat$Builder;->mLargeIcon Landroidx/core/app/NotificationCompat$Builder;->mBadgeIcon mStyle caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setSound caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setDefaults caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setLights caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[REC-MISS] Landroid/app/Notification$Builder;.setVibrate caller=Landroidx/core/app/NotificationCompatBuilder;.<init>
+[SGET] class=Landroidx/core/app/NotificationCompat$BigTextStyle; method=apply pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$BigTextStyle;.<init> caller=Landroidx/core/app/NotificationCompat$BigTextStyle;.apply
+[REC-MISS] Landroid/app/Notification$BigTextStyle;.setBigContentTitle caller=Landroidx/core/app/NotificationCompat$BigTextStyle;.apply
+[REC-MISS] Landroid/app/Notification$BigTextStyle;.bigText caller=Landroidx/core/app/NotificationCompat$BigTextStyle;.apply
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=buildInternal pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Notification$Builder;.build caller=Landroidx/core/app/NotificationCompatBuilder;.buildInternal
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=build pc=38 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=build pc=54 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompatBuilder; method=build pc=74 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Landroidx/core/app/NotificationCompat; method=getExtras pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131427358
+[U007-INFLATE] setContentView(layoutResId=0x7f0b001e)
+[V4-TAG] unknown short tag <merge> not in DEX — generic View leaf (evidence recorded, not silent)
+[REC-MISS] Landroid/view/TextureView;.<init> caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[REC-MISS] Ljava/text/DecimalFormat;.<init> caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[S186I-STUB] Ljava/text/DecimalFormat;.<init> argc=2 caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[REC-MISS] Landroid/content/res/Resources;.getDisplayMetrics caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[REC-MISS] Landroid/content/res/Resources;.getString caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[RES-F136] getString resid=0x7f0c002d → "Read interval:"
+[REC-MISS] Landroid/content/res/Resources;.getString caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[RES-F136] getString resid=0x7f0c002e → "Update interval:"
+[REC-MISS] Landroid/content/res/Resources;.getString caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[RES-F136] getString resid=0x7f0c002f → "Graph interval width:"
+[REC-MISS] Ljava/lang/Math;.ceil caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[REC-MISS] Ljava/lang/Math;.ceil caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[REC-MISS] Ljava/lang/Math;.ceil caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[REC-MISS] Ljava/lang/Math;.ceil caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[REC-MISS] Ljava/lang/Math;.ceil caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[REC-MISS] Ljava/lang/Math;.ceil caller=Lorg/anothermonitor/ViewGraphic;.<init>
+[DEFAULT-MEASURE] class=Lorg/anothermonitor/ViewGraphic; view=193 node=FOUND overrides_onMeasure=0 flag=1
+[U007-INFLATE] root_id=131 views=80 strings=16 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=131 recorded for first-traversal attach+measure
+[C013-HIER] setContentView dispatched via superclass chain: Lorg/anothermonitor/ActivityMain; -> Landroid/app/Activity; (declared=Lorg/anothermonitor/ActivityMain; receiver=Lorg/anothermonitor/ActivityMain;)
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[RES-F136] getString resid=0x7f0c0023 → "AnotherMonitor"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getSharedPreferences class=Landroid/app/Activity;
+[F-NEW-801-PREFS-A] getInt key=intervalRead handled_heap=0
+[F-NEW-801-PREFS-A] getInt key=intervalUpdate handled_heap=0
+[F-NEW-801-PREFS-A] getInt key=intervalWidth handled_heap=0
+[F-NEW-801-PREFS-A] getBoolean key=cpuTotalD handled_heap=0
+[F-NEW-801-PREFS-A] getBoolean key=cpuAMD handled_heap=0
+[F-NEW-801-PREFS-A] getBoolean key=memUsedD handled_heap=0
+[F-NEW-801-PREFS-A] getBoolean key=memAvailableD handled_heap=0
+[F-NEW-801-PREFS-A] getBoolean key=memFreeD handled_heap=0
+[F-NEW-801-PREFS-A] getBoolean key=cachedD handled_heap=0
+[F-NEW-801-PREFS-A] getBoolean key=thresholdD handled_heap=0
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/res/Resources;.getDisplayMetrics caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[REC-MISS] Landroid/content/res/Resources;.getDisplayMetrics caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/content/res/Resources;.getIdentifier caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[R357-GETID] getIdentifier("status_bar_height", "dimen") -> 0x0
+[REC-MISS] Landroid/content/res/Resources;.getDimensionPixelSize caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[RES] getDimensionPixelSize resid=0x0 → 24px (default 24px — not resolved)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230777
+[EXP088-B-DBG] findViewById: target=0x7f080039 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080039) → view_id=210
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230721
+[EXP088-B-DBG] findViewById: target=0x7f080001 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080001) → view_id=193
+[F-NEW-801-PREFS-A] getInt key=graphicMode handled_heap=0
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230727
+[EXP088-B-DBG] findViewById: target=0x7f080007 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080007) → view_id=164
+[REC-MISS] Landroid/widget/ToggleButton;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=164 class=Landroid/widget/Button; listener_id=219 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$7;
+[C013-HIER] setOnClickListener dispatched via superclass chain: Landroid/widget/ToggleButton; -> Landroid/widget/Button; (declared=Landroid/widget/ToggleButton; receiver=Landroid/widget/ToggleButton;)
+[REC-MISS] Landroid/widget/ToggleButton;.setChecked caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[C013-HIER] setChecked dispatched via superclass chain: Landroid/widget/ToggleButton; -> Landroid/widget/Button; (declared=Landroid/widget/ToggleButton; receiver=Landroid/widget/ToggleButton;)
+[F-NEW-801-PREFS-A] getInt key=processesMode handled_heap=0
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230729
+[EXP088-B-DBG] findViewById: target=0x7f080009 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080009) → view_id=145
+[REC-MISS] Landroid/widget/Button;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=145 class=Landroid/widget/Button; listener_id=220 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$8;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[RES-F136] getString resid=0x7f0c0067 → "Memory"
+[REC-MISS] Landroid/widget/Button;.setText caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S18M-TEXT] setText view=o145 len=6 "Memory"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230771
+[EXP088-B-DBG] findViewById: target=0x7f080033 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080033) → view_id=133
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230757
+[EXP088-B-DBG] findViewById: target=0x7f080025 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080025) → view_id=197
+[SGET] class=Lorg/anothermonitor/ActivityMain; method=onCreate pc=381 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Lorg/anothermonitor/ActivityMain; recv_oid=15 act_oid=15)
+[REC-MISS] Landroid/view/Window;.getDecorView caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[F023-PARENTLINK] getDecorView: activity view=15 linked under decor view=223
+[REC-MISS] Landroid/view/View;.setSystemUiVisibility caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S186I-STUB] Landroid/view/View;.setSystemUiVisibility argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/ViewConfiguration;.get caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=get class=Landroid/app/Activity;
+[REC-MISS] Landroid/view/ViewConfiguration;.hasPermanentMenuKey caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/KeyCharacterMap;.deviceHasKey caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.getPaddingTop caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.getPaddingBottom caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.getPaddingLeft caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.getPaddingRight caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.setPadding caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230765
+[EXP088-B-DBG] findViewById: target=0x7f08002d content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08002d) → view_id=132
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230750
+[EXP088-B-DBG] findViewById: target=0x7f08001e content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08001e) → view_id=136
+[REC-MISS] Landroid/widget/ImageView;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=136 class=Landroid/widget/ImageView; listener_id=225 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$9;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230751
+[EXP088-B-DBG] findViewById: target=0x7f08001f content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08001f) → view_id=135
+[REC-MISS] Landroid/widget/ImageView;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=135 class=Landroid/widget/ImageView; listener_id=226 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$10;
+[REC-MISS] Landroid/widget/ImageView;.setOnLongClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getLayoutInflater class=Landroid/app/Activity;
+[C013-HIER] getLayoutInflater dispatched via superclass chain: Lorg/anothermonitor/ActivityMain; -> Landroid/app/Activity; (declared=Lorg/anothermonitor/ActivityMain; receiver=Lorg/anothermonitor/ActivityMain;)
+[REC-MISS] Landroid/view/LayoutInflater;.inflate caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.setFocusableInTouchMode caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/PopupWindow;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/PopupWindow;.setAnimationStyle caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/graphics/drawable/BitmapDrawable;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S186I-STUB] Landroid/graphics/drawable/BitmapDrawable;.<init> argc=1 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/PopupWindow;.setBackgroundDrawable caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/PopupWindow;.getContentView caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.setOnKeyListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/ViewGroup;.setOnKeyListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnKeyListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnKeyListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f080026 receiver=e5 → FOUND view_id=230 (receiver subtree)
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/ViewGroup;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=230 class=Landroid/widget/LinearLayout; listener_id=242 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$13;
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f08001d receiver=e5 → FOUND view_id=233 (receiver subtree)
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/ViewGroup;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=233 class=Landroid/widget/LinearLayout; listener_id=243 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$14;
+[REC-MISS] Landroid/widget/LinearLayout;.findViewById caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-ENTER] bridge_to_api: Landroid/widget/LinearLayout;.findViewById args=2 shadow=YES
+[EXP088-B-VS] findViewById: target=0x7f080023 receiver=e5 → FOUND view_id=236 (receiver subtree)
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/ViewGroup;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/View;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=236 class=Landroid/widget/LinearLayout; listener_id=244 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$15;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230766
+[EXP088-B-DBG] findViewById: target=0x7f08002e content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08002e) → view_id=159
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230753
+[EXP088-B-DBG] findViewById: target=0x7f080021 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080021) → view_id=146
+[REC-MISS] Landroid/widget/LinearLayout;.setTag caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-ENTRY] bridge_to_api Landroid/widget/LinearLayout;.setTag argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-PROBE] bridge_to_api entered Landroid/widget/LinearLayout;.setTag argc=2
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=146 class=Landroid/widget/LinearLayout; listener_id=245 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$16;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230752
+[EXP088-B-DBG] findViewById: target=0x7f080020 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080020) → view_id=150
+[REC-MISS] Landroid/widget/LinearLayout;.setTag caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-ENTRY] bridge_to_api Landroid/widget/LinearLayout;.setTag argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-PROBE] bridge_to_api entered Landroid/widget/LinearLayout;.setTag argc=2
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=150 class=Landroid/widget/LinearLayout; listener_id=246 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$17;
+[REC-MISS] Landroid/widget/LinearLayout;.getChildAt caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.getChildAt caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/os/Process;.myPid caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[C8-PROC] myPid → 1 (serialized single-process law)
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S18M-TEXT] setText view=o155 len=6 "Pid: 1"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230762
+[EXP088-B-DBG] findViewById: target=0x7f08002a content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08002a) → view_id=165
+[REC-MISS] Landroid/widget/LinearLayout;.setTag caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-ENTRY] bridge_to_api Landroid/widget/LinearLayout;.setTag argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-PROBE] bridge_to_api entered Landroid/widget/LinearLayout;.setTag argc=2
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=165 class=Landroid/widget/LinearLayout; listener_id=248 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$18;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230760
+[EXP088-B-DBG] findViewById: target=0x7f080028 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080028) → view_id=170
+[REC-MISS] Landroid/widget/LinearLayout;.setTag caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-ENTRY] bridge_to_api Landroid/widget/LinearLayout;.setTag argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-PROBE] bridge_to_api entered Landroid/widget/LinearLayout;.setTag argc=2
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=170 class=Landroid/widget/LinearLayout; listener_id=249 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$19;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230761
+[EXP088-B-DBG] findViewById: target=0x7f080029 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080029) → view_id=175
+[REC-MISS] Landroid/widget/LinearLayout;.setTag caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-ENTRY] bridge_to_api Landroid/widget/LinearLayout;.setTag argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-PROBE] bridge_to_api entered Landroid/widget/LinearLayout;.setTag argc=2
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=175 class=Landroid/widget/LinearLayout; listener_id=250 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$20;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230754
+[EXP088-B-DBG] findViewById: target=0x7f080022 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080022) → view_id=180
+[REC-MISS] Landroid/widget/LinearLayout;.setTag caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-ENTRY] bridge_to_api Landroid/widget/LinearLayout;.setTag argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-PROBE] bridge_to_api entered Landroid/widget/LinearLayout;.setTag argc=2
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=180 class=Landroid/widget/LinearLayout; listener_id=251 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$21;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230770
+[EXP088-B-DBG] findViewById: target=0x7f080032 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080032) → view_id=185
+[REC-MISS] Landroid/widget/LinearLayout;.setTag caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-ENTRY] bridge_to_api Landroid/widget/LinearLayout;.setTag argc=2 caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[TAG-PROBE] bridge_to_api entered Landroid/widget/LinearLayout;.setTag argc=2
+[REC-MISS] Landroid/widget/LinearLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=185 class=Landroid/widget/LinearLayout; listener_id=252 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$22;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230785
+[EXP088-B-DBG] findViewById: target=0x7f080041 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080041) → view_id=149
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230784
+[EXP088-B-DBG] findViewById: target=0x7f080040 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080040) → view_id=157
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230801
+[EXP088-B-DBG] findViewById: target=0x7f080051 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080051) → view_id=158
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230798
+[EXP088-B-DBG] findViewById: target=0x7f08004e content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08004e) → view_id=163
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230799
+[EXP088-B-DBG] findViewById: target=0x7f08004f content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08004f) → view_id=168
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230800
+[EXP088-B-DBG] findViewById: target=0x7f080050 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080050) → view_id=169
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230794
+[EXP088-B-DBG] findViewById: target=0x7f08004a content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08004a) → view_id=173
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230795
+[EXP088-B-DBG] findViewById: target=0x7f08004b content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08004b) → view_id=174
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230796
+[EXP088-B-DBG] findViewById: target=0x7f08004c content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08004c) → view_id=178
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230797
+[EXP088-B-DBG] findViewById: target=0x7f08004d content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08004d) → view_id=179
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230786
+[EXP088-B-DBG] findViewById: target=0x7f080042 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080042) → view_id=183
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230787
+[EXP088-B-DBG] findViewById: target=0x7f080043 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080043) → view_id=184
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230804
+[EXP088-B-DBG] findViewById: target=0x7f080054 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080054) → view_id=188
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230805
+[EXP088-B-DBG] findViewById: target=0x7f080055 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080055) → view_id=189
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230768
+[EXP088-B-DBG] findViewById: target=0x7f080030 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080030) → view_id=199
+[REC-MISS] Landroid/widget/FrameLayout;.getViewTreeObserver caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/ViewTreeObserver;.addOnGlobalLayoutListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/FrameLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=197 class=Landroid/widget/FrameLayout; listener_id=254 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$24;
+[REC-MISS] Landroid/widget/FrameLayout;.setOnLongClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/view/ViewTreeObserver;.addOnGlobalLayoutListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230722
+[EXP088-B-DBG] findViewById: target=0x7f080002 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080002) → view_id=160
+[REC-MISS] Landroid/widget/Button;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=160 class=Landroid/widget/Button; listener_id=258 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$28;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230731
+[EXP088-B-DBG] findViewById: target=0x7f08000b content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08000b) → view_id=144
+[REC-MISS] Landroid/widget/Button;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=144 class=Landroid/widget/Button; listener_id=259 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$29;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230791
+[EXP088-B-DBG] findViewById: target=0x7f080047 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080047) → view_id=205
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[RES-F136] getString resid=0x7f0c002d → "Read interval:"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/text/DecimalFormat;.format caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S18M-TEXT] setText view=o205 len=21 "Read interval: null s"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230792
+[EXP088-B-DBG] findViewById: target=0x7f080048 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080048) → view_id=207
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[RES-F136] getString resid=0x7f0c002e → "Update interval:"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/text/DecimalFormat;.format caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S18M-TEXT] setText view=o207 len=23 "Update interval: null s"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230793
+[EXP088-B-DBG] findViewById: target=0x7f080049 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080049) → view_id=209
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[RES-F136] getString resid=0x7f0c002f → "Graph interval width:"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[S18M-TEXT] setText view=o209 len=26 "Graph interval width: 1 dp"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230775
+[EXP088-B-DBG] findViewById: target=0x7f080037 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080037) → view_id=206
+[REC-MISS] Landroid/widget/SeekBar;.setProgress caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/SeekBar;.setOnSeekBarChangeListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230776
+[EXP088-B-DBG] findViewById: target=0x7f080038 content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f080038) → view_id=208
+[REC-MISS] Landroid/widget/SeekBar;.setProgress caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/SeekBar;.setOnSeekBarChangeListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/SeekBar;.setProgress caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/widget/SeekBar;.setOnSeekBarChangeListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230764
+[EXP088-B-DBG] findViewById: target=0x7f08002c content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08002c) → view_id=202
+[REC-MISS] Landroid/widget/FrameLayout;.setOnClickListener caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[EXP060-LISTENER] setOnClickListener view_id=202 class=Landroid/widget/FrameLayout; listener_id=269 listener_class_at_reg=Lorg/anothermonitor/ActivityMain$33;
+[SGET] class=Lorg/anothermonitor/ActivityMain; method=onCreate pc=1582 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=checkSelfPermission class=Landroid/app/Activity;
+[EXP093-PERM] checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") → DENIED
+[EXP062-INIT] Landroidx/core/content/ContextCompat; static_fields=3 with_defaults=1
+[CLASS_INIT] class=Landroidx/core/content/ContextCompat; method=<clinit> bytecode_size=8
+[CLASS_INIT] class=Landroidx/core/content/ContextCompat; method=<clinit> result=OK engine=0x7ffc2e413fd8 storage_size=130
+[F817-LIVE-PROBE] class=Landroidx/core/app/ActivityCompat; field=sDelegate
+[SGET-MISS] key=Landroidx/core/app/ActivityCompat;.sDelegate storage_size=130 same_class_keys=0 engine=0x7ffc2e413fd8
+[SGET] class=Landroidx/core/app/ActivityCompat; method=requestPermissions pc=0 field=Landroidx/core/app/ActivityCompat;.sDelegate obj_id=0
+[SGET] class=Landroidx/core/app/ActivityCompat; method=requestPermissions pc=11 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[REC-MISS] Landroid/app/Activity;.requestPermissions caller=Landroidx/core/app/ActivityCompat;.requestPermissions
+[REC-MISS] Landroid/app/Activity;.requestPermissions caller=Landroidx/core/app/ActivityCompat;.requestPermissions
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestPermissions class=Landroid/app/Activity;
+[EXP093-PERM] requestPermissions(requestCode=1) → auto-granted (headless mode)
+[EXP093-PERM] onRequestPermissionsResult dispatched on Lorg/anothermonitor/ActivityMain;
+[F-NEW-801-PREFS-A] getBoolean key=firstTime handled_heap=0
+[REC-MISS] Landroid/content/SharedPreferences;.edit caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/util/TimeZone;.getTimeZone caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/util/Calendar;.getInstance caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Ljava/util/Calendar;.getTimeInMillis caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putLong caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.apply caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[PREFS] Saved AnotherMonitorPrefs.xml (2 entries, atomic, escaped)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230813
+[EXP088-B-DBG] findViewById: target=0x7f08005d content_view_id=83 registry=YES
+[EXP088-B] findViewById(0x7f08005d) → view_id=211
+[REC-MISS] Landroid/view/ViewStub;.inflate caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[SGET] class=Lorg/anothermonitor/ActivityMain; method=onCreate pc=1766 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[F447-NPE] app-caller null-recv NPE parity: Landroid/widget/LinearLayout;.getLayoutParams caller=Lorg/anothermonitor/ActivityMain;.onCreate
+[SYNTH-EXC] f141-null-recv (deferred): Ljava/lang/NullPointerException; (Attempt to invoke virtual method 'Landroid/widget/LinearLayout;.getLayoutParams' on a null object reference) method=Lorg/anothermonitor/ActivityMain;.onCreate pc=1778 → uncaught (deferred frame unwind + propagate)
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lorg/anothermonitor/ActivityMain; runtime_class=Lorg/anothermonitor/ActivityMain;
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Landroid/app/Activity; runtime_class=Lorg/anothermonitor/ActivityMain;
+[REC-MISS] Landroid/app/Activity;.onStart caller=Lorg/anothermonitor/ActivityMain;.onStart
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onStart method_id=113 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/anothermonitor/ActivityMain;.onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/Intent;.<init> caller=Lorg/anothermonitor/ActivityMain;.onStart
+[S123-ICTOR2] Intent.<init> recv=276 args=2 a0k6 a1k6="Lorg/anothermonitor/ServiceReader;"
+[S123-ICTOR] intent_ctor args=2 arg1_kind=6 arg1_class=Lorg/anothermonitor/ServiceReader; arg1_id=28
+[REC-MISS] Landroid/os/Binder;.<init> caller=Lorg/anothermonitor/ServiceReader$ServiceReaderDataBinder;.<init>
+[F696-ARM-SEEN] class=Landroid/os/Binder; method=<init> argc=1 self=o277
+[REC-MISS] Landroid/content/IntentFilter;.<init> caller=Lorg/anothermonitor/ActivityMain;.onStart
+[REC-MISS] Landroid/content/IntentFilter;.<init> caller=Lorg/anothermonitor/ActivityMain;.onStart
+[REC-MISS] Landroid/content/IntentFilter;.<init> caller=Lorg/anothermonitor/ActivityMain;.onStart
+[G07-LIFECYCLE] Lorg/anothermonitor/ActivityMain;.onStart() dispatched via DEX engine (ok=1, instructions=23)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lorg/anothermonitor/ActivityMain; runtime_class=Lorg/anothermonitor/ActivityMain;
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Landroid/app/Activity; runtime_class=Lorg/anothermonitor/ActivityMain;
+[REC-MISS] Landroid/app/Activity;.onResume caller=Lorg/anothermonitor/ActivityMain;.onResume
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onResume method_id=111 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/anothermonitor/ActivityMain;.onResume
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onResume class=Landroid/app/Activity;
+[REC-MISS] Landroid/os/Handler;.removeCallbacks caller=Lorg/anothermonitor/ActivityMain;.onResume
+[QUEUE] removeCallbacks(runnable=21) removed 0 entries
+[REC-MISS] Landroid/os/Handler;.post caller=Lorg/anothermonitor/ActivityMain;.onResume
+[QUEUE] Runnable id=21 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=1)
+[G07-LIFECYCLE] Lorg/anothermonitor/ActivityMain;.onResume() dispatched via DEX engine (ok=1, instructions=8)
+[REC-MISS] Landroid/widget/SeekBar;.setEnabled caller=Lorg/anothermonitor/ActivityMain;.setIconRecording
+[REC-MISS] Landroid/widget/Button;.setEnabled caller=Lorg/anothermonitor/ActivityMain;.setIconRecording
+[REC-MISS] Landroid/widget/ImageView;.setImageResource caller=Lorg/anothermonitor/ActivityMain;.setIconRecording
+[EXP067-SETIMAGE] view_id=135 resid=0x7f070065
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lorg/anothermonitor/ActivityMain$3;.onServiceConnected
+[REC-MISS] Ljava/text/DecimalFormat;.format caller=Lorg/anothermonitor/ActivityMain$3;.onServiceConnected
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain$3;.onServiceConnected
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lorg/anothermonitor/ActivityMain$3;.onServiceConnected
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lorg/anothermonitor/ActivityMain$3;.onServiceConnected
+[REC-MISS] Landroid/widget/TextView;.setText caller=Lorg/anothermonitor/ActivityMain$3;.onServiceConnected
+[S18M-TEXT] setText view=o163 len=6 "nullkB"
+[REC-MISS] Landroid/content/SharedPreferences;.edit caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.apply caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[PREFS] Saved AnotherMonitorPrefs.xml (9 entries, atomic, escaped)
+[REC-MISS] Landroid/widget/LinearLayout;.getChildAt caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/widget/ImageView;.setImageResource caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[EXP067-SETIMAGE] view_id=147 resid=0x7f070077
+[REC-MISS] Landroid/os/Handler;.post caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=2)
+[REC-MISS] Landroid/content/SharedPreferences;.edit caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.apply caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[PREFS] Saved AnotherMonitorPrefs.xml (9 entries, atomic, escaped)
+[REC-MISS] Landroid/widget/LinearLayout;.getChildAt caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/widget/ImageView;.setImageResource caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[EXP067-SETIMAGE] view_id=151 resid=0x7f070077
+[REC-MISS] Landroid/os/Handler;.post caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=3)
+[REC-MISS] Landroid/content/SharedPreferences;.edit caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putBoolean caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.apply caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[PREFS] Saved AnotherMonitorPrefs.xml (9 entries, atomic, escaped)
+[REC-MISS] Landroid/widget/LinearLayout;.getChildAt caller=Lorg/anothermonitor/ActivityMain;.switchParameter
+[EXP067-SETIMAGE] view_id=166 resid=0x7f070077
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=4)
+[PREFS] Saved AnotherMonitorPrefs.xml (9 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=171 resid=0x7f070077
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=5)
+[PREFS] Saved AnotherMonitorPrefs.xml (9 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=176 resid=0x7f070076
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=6)
+[PREFS] Saved AnotherMonitorPrefs.xml (9 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=181 resid=0x7f070076
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=7)
+[PREFS] Saved AnotherMonitorPrefs.xml (9 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=186 resid=0x7f070077
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=8)
+[QUEUE] Runnable id=21 removed (was at depth=0)
+[QUEUE] removeCallbacks(runnable=21) removed 1 entries
+[QUEUE] Runnable id=21 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=8)
+[SGET] class=Lorg/anothermonitor/ActivityMain$3; method=onServiceConnected pc=305 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[F-W3-SVC] flushed 1 deferred service connection(s) at the looper drain
+[EXP088-PHASE-B] ViewShadow found: 0x55a90557f590 clickables: 18
+[EXP088-PHASE-B] clickable view_id=236 class=Landroid/widget/LinearLayout; listener_id=244
+[EXP088-PHASE-B] clickable view_id=233 class=Landroid/widget/LinearLayout; listener_id=243
+[EXP088-PHASE-B] clickable view_id=230 class=Landroid/widget/LinearLayout; listener_id=242
+[EXP088-PHASE-B] clickable view_id=202 class=Landroid/widget/FrameLayout; listener_id=269
+[EXP088-PHASE-B] clickable view_id=197 class=Landroid/widget/FrameLayout; listener_id=254
+[EXP088-PHASE-B] clickable view_id=185 class=Landroid/widget/LinearLayout; listener_id=252
+[EXP088-PHASE-B] clickable view_id=180 class=Landroid/widget/LinearLayout; listener_id=251
+[EXP088-PHASE-B] clickable view_id=175 class=Landroid/widget/LinearLayout; listener_id=250
+[EXP088-PHASE-B] clickable view_id=170 class=Landroid/widget/LinearLayout; listener_id=249
+[EXP088-PHASE-B] clickable view_id=165 class=Landroid/widget/LinearLayout; listener_id=248
+[EXP088-PHASE-B] clickable view_id=164 class=Landroid/widget/ToggleButton; listener_id=219
+[EXP088-PHASE-B] clickable view_id=160 class=Landroid/widget/Button; listener_id=258
+[EXP088-PHASE-B] clickable view_id=150 class=Landroid/widget/LinearLayout; listener_id=246
+[EXP088-PHASE-B] clickable view_id=146 class=Landroid/widget/LinearLayout; listener_id=245
+[EXP088-PHASE-B] clickable view_id=145 class=Landroid/widget/Button; listener_id=220
+[EXP088-PHASE-B] clickable view_id=144 class=Landroid/widget/Button; listener_id=259
+[EXP088-PHASE-B] clickable view_id=136 class=Landroid/widget/ImageView; listener_id=225
+[EXP088-PHASE-B] clickable view_id=135 class=Landroid/widget/ImageView; listener_id=226
+[EXP088-PHASE-B] dispatching click on view_id=236
+[UI-EVENT] event=CLICK view_object=236 view_class=Landroid/widget/LinearLayout; listener=244 listener_class=Lorg/anothermonitor/ActivityMain$15;
+[FRAGMENT-LIFECYCLE] method=onDestroy declared_in=Lorg/anothermonitor/ServiceReader; runtime_class=Lorg/anothermonitor/ServiceReader;
+[C8-THREAD] interrupt t31 woken=0 caller=Lorg/anothermonitor/ServiceReader;.onDestroy
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .notify
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .notify
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=finish class=Landroid/app/Activity;
+[C013-HIER] finish dispatched via superclass chain: Lorg/anothermonitor/ActivityMain; -> Landroid/app/Activity; (declared=Lorg/anothermonitor/ActivityMain; receiver=Lorg/anothermonitor/ActivityMain;)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$15;
+[EXP088-PHASE-B] dispatch_click(236) → OK
+[EXP088-PHASE-B] dispatching click on view_id=233
+[UI-EVENT] event=CLICK view_object=233 view_class=Landroid/widget/LinearLayout; listener=243 listener_class=Lorg/anothermonitor/ActivityMain$14;
+[S18M-POPUPWIN] dismiss popup=o239 -> showing=0
+[S123-ICTOR2] Intent.<init> recv=284 args=2 a0k6 a1k6="Lorg/anothermonitor/ActivityAbout;"
+[S123-ICTOR] intent_ctor args=2 arg1_kind=6 arg1_class=Lorg/anothermonitor/ActivityAbout; arg1_id=285
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=startActivity class=Landroid/app/Activity;
+[S123-SA] startActivity intent_id=284 action="" component="Lorg/anothermonitor/ActivityAbout;"
+[INTENT] startActivity called → Lorg/anothermonitor/ActivityAbout;
+[C013-HIER] startActivity dispatched via superclass chain: Lorg/anothermonitor/ActivityMain; -> Landroid/app/Activity; (declared=Lorg/anothermonitor/ActivityMain; receiver=Lorg/anothermonitor/ActivityMain;)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$14;
+[EXP088-PHASE-B] dispatch_click(233) → OK
+[EXP088-PHASE-B] dispatching click on view_id=230
+[UI-EVENT] event=CLICK view_object=230 view_class=Landroid/widget/LinearLayout; listener=242 listener_class=Lorg/anothermonitor/ActivityMain$13;
+[S18M-POPUPWIN] dismiss popup=o239 -> showing=0
+[S123-ICTOR2] Intent.<init> recv=286 args=2 a0k6 a1k6="Lorg/anothermonitor/ActivityHelp;"
+[S123-ICTOR] intent_ctor args=2 arg1_kind=6 arg1_class=Lorg/anothermonitor/ActivityHelp; arg1_id=287
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=startActivity class=Landroid/app/Activity;
+[S123-SA] startActivity intent_id=286 action="" component="Lorg/anothermonitor/ActivityHelp;"
+[INTENT] startActivity called → Lorg/anothermonitor/ActivityHelp;
+[C013-HIER] startActivity dispatched via superclass chain: Lorg/anothermonitor/ActivityMain; -> Landroid/app/Activity; (declared=Lorg/anothermonitor/ActivityMain; receiver=Lorg/anothermonitor/ActivityMain;)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$13;
+[EXP088-PHASE-B] dispatch_click(230) → OK
+[EXP088-PHASE-B] dispatching click on view_id=202
+[UI-EVENT] event=CLICK view_object=202 view_class=Landroid/widget/FrameLayout; listener=269 listener_class=Lorg/anothermonitor/ActivityMain$33;
+[ANIM] ValueAnimator.ofInt -> animator obj=289
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=9)
+[QUEUE] Runnable id=21 removed (was at depth=7)
+[QUEUE] removeCallbacks(runnable=21) removed 1 entries
+[QUEUE] Runnable id=21 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=9)
+[PREFS] Saved AnotherMonitorPrefs.xml (12 entries, atomic, escaped)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$33;
+[EXP088-PHASE-B] dispatch_click(202) → OK
+[EXP088-PHASE-B] dispatching click on view_id=197
+[UI-EVENT] event=CLICK view_object=197 view_class=Landroid/widget/FrameLayout; listener=254 listener_class=Lorg/anothermonitor/ActivityMain$24;
+[ANIM] ValueAnimator.ofInt -> animator obj=292
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$24;
+[EXP088-PHASE-B] dispatch_click(197) → OK
+[EXP088-PHASE-B] dispatching click on view_id=185
+[UI-EVENT] event=CLICK view_object=185 view_class=Landroid/widget/LinearLayout; listener=252 listener_class=Lorg/anothermonitor/ActivityMain$22;
+[PREFS] Saved AnotherMonitorPrefs.xml (12 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=186 resid=0x7f070076
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=10)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$22;
+[EXP088-PHASE-B] dispatch_click(185) → OK
+[EXP088-PHASE-B] dispatching click on view_id=180
+[UI-EVENT] event=CLICK view_object=180 view_class=Landroid/widget/LinearLayout; listener=251 listener_class=Lorg/anothermonitor/ActivityMain$21;
+[PREFS] Saved AnotherMonitorPrefs.xml (12 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=181 resid=0x7f070077
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=11)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$21;
+[EXP088-PHASE-B] dispatch_click(180) → OK
+[EXP088-PHASE-B] dispatching click on view_id=175
+[UI-EVENT] event=CLICK view_object=175 view_class=Landroid/widget/LinearLayout; listener=250 listener_class=Lorg/anothermonitor/ActivityMain$20;
+[PREFS] Saved AnotherMonitorPrefs.xml (12 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=176 resid=0x7f070077
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=12)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$20;
+[EXP088-PHASE-B] dispatch_click(175) → OK
+[EXP088-PHASE-B] dispatching click on view_id=170
+[UI-EVENT] event=CLICK view_object=170 view_class=Landroid/widget/LinearLayout; listener=249 listener_class=Lorg/anothermonitor/ActivityMain$19;
+[PREFS] Saved AnotherMonitorPrefs.xml (12 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=171 resid=0x7f070076
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=13)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$19;
+[EXP088-PHASE-B] dispatch_click(170) → OK
+[EXP088-PHASE-B] dispatching click on view_id=165
+[UI-EVENT] event=CLICK view_object=165 view_class=Landroid/widget/LinearLayout; listener=248 listener_class=Lorg/anothermonitor/ActivityMain$18;
+[PREFS] Saved AnotherMonitorPrefs.xml (12 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=166 resid=0x7f070076
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=14)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$18;
+[EXP088-PHASE-B] dispatch_click(165) → OK
+[EXP088-PHASE-B] dispatching click on view_id=164
+[UI-EVENT] event=CLICK view_object=164 view_class=Landroid/widget/ToggleButton; listener=219 listener_class=Lorg/anothermonitor/ActivityMain$7;
+[PREFS] Saved AnotherMonitorPrefs.xml (13 entries, atomic, escaped)
+[C013-HIER] setChecked dispatched via superclass chain: Landroid/widget/ToggleButton; -> Landroid/widget/Button; (declared=Landroid/widget/ToggleButton; receiver=Landroid/widget/ToggleButton;)
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=15)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$7;
+[EXP088-PHASE-B] dispatch_click(164) → OK
+[EXP088-PHASE-B] dispatching click on view_id=160
+[UI-EVENT] event=CLICK view_object=160 view_class=Landroid/widget/Button; listener=258 listener_class=Lorg/anothermonitor/ActivityMain$28;
+[S123-ICTOR2] Intent.<init> recv=294 args=2 a0k6 a1k6="Lorg/anothermonitor/ActivityProcesses;"
+[S123-ICTOR] intent_ctor args=2 arg1_kind=6 arg1_class=Lorg/anothermonitor/ActivityProcesses; arg1_id=295
+[F723-PUTEXTRA] intent=294 key="listSelected" val_kind=7 caller=Lorg/anothermonitor/ActivityMain$28;.onClick pc=19
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=startActivityForResult class=Landroid/app/Activity;
+[S123-SA] startActivityForResult intent_id=294 action="" component="Lorg/anothermonitor/ActivityProcesses;"
+[INTENT] startActivityForResult called → Lorg/anothermonitor/ActivityProcesses;
+[C013-HIER] startActivityForResult dispatched via superclass chain: Lorg/anothermonitor/ActivityMain; -> Landroid/app/Activity; (declared=Lorg/anothermonitor/ActivityMain; receiver=Lorg/anothermonitor/ActivityMain;)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$28;
+[EXP088-PHASE-B] dispatch_click(160) → OK
+[EXP088-PHASE-B] dispatching click on view_id=150
+[UI-EVENT] event=CLICK view_object=150 view_class=Landroid/widget/LinearLayout; listener=246 listener_class=Lorg/anothermonitor/ActivityMain$17;
+[PREFS] Saved AnotherMonitorPrefs.xml (13 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=151 resid=0x7f070076
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=16)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$17;
+[EXP088-PHASE-B] dispatch_click(150) → OK
+[EXP088-PHASE-B] dispatching click on view_id=146
+[UI-EVENT] event=CLICK view_object=146 view_class=Landroid/widget/LinearLayout; listener=245 listener_class=Lorg/anothermonitor/ActivityMain$16;
+[PREFS] Saved AnotherMonitorPrefs.xml (13 entries, atomic, escaped)
+[EXP067-SETIMAGE] view_id=147 resid=0x7f070076
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=17)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$16;
+[EXP088-PHASE-B] dispatch_click(146) → OK
+[EXP088-PHASE-B] dispatching click on view_id=145
+[UI-EVENT] event=CLICK view_object=145 view_class=Landroid/widget/Button; listener=220 listener_class=Lorg/anothermonitor/ActivityMain$8;
+[PREFS] Saved AnotherMonitorPrefs.xml (14 entries, atomic, escaped)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getString class=Landroid/app/Activity;
+[F-NEW-752H] getString forward Context→Resources caller=Lorg/anothermonitor/ActivityMain$8;.onClick
+[RES-F136] getString resid=0x7f0c0043 → "CPU Usage"
+[S18M-TEXT] setText view=o145 len=9 "CPU Usage"
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=18)
+[QUEUE] Runnable id=21 removed (was at depth=8)
+[QUEUE] removeCallbacks(runnable=21) removed 1 entries
+[QUEUE] Runnable id=21 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=18)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$8;
+[EXP088-PHASE-B] dispatch_click(145) → OK
+[EXP088-PHASE-B] dispatching click on view_id=144
+[UI-EVENT] event=CLICK view_object=144 view_class=Landroid/widget/Button; listener=259 listener_class=Lorg/anothermonitor/ActivityMain$29;
+[SYNTH-EXC] f141-null-recv (deferred): Ljava/lang/NullPointerException; (Attempt to invoke interface method 'Ljava/util/List;.clear' on a null object reference) method=Lorg/anothermonitor/ActivityMain$29;.onClick pc=6 → uncaught (deferred frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/NullPointerException; uncaught at caller Lorg/anothermonitor/ActivityMain;.onCreate invoke_pc=1782 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$29;
+[EXP088-PHASE-B] dispatch_click(144) → OK
+[EXP088-PHASE-B] dispatching click on view_id=136
+[UI-EVENT] event=CLICK view_object=136 view_class=Landroid/widget/ImageView; listener=225 listener_class=Lorg/anothermonitor/ActivityMain$9;
+[SGET] class=Lorg/anothermonitor/ActivityMain$9; method=onClick pc=12 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[S18M-POPUPWIN] showAtLocation popup=o239 -> showing=1
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$9;
+[EXP088-PHASE-B] dispatch_click(136) → OK
+[EXP088-PHASE-B] dispatching click on view_id=135
+[UI-EVENT] event=CLICK view_object=135 view_class=Landroid/widget/ImageView; listener=226 listener_class=Lorg/anothermonitor/ActivityMain$10;
+[SGET] class=Lorg/anothermonitor/ServiceReader; method=startRecord pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[S71-ANCESTRY] re-dispatch Lorg/anothermonitor/ServiceReader; as Landroid/app/Service; for .checkSelfPermission
+[S71-ANCESTRY] re-dispatch Landroid/app/Service; as Landroid/content/Context; for .checkSelfPermission
+[EXP093-PERM] checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") → GRANTED
+[S123-ICTOR2] Intent.<init> recv=298 args=1 a0k5="actionSetIconRecord"
+[EXP067-SETIMAGE] view_id=135 resid=0x7f070066
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=19)
+[UI-EVENT] event=CLICK result=DISPATCHED listener=Lorg/anothermonitor/ActivityMain$10;
+[EXP088-PHASE-B] dispatch_click(135) → OK
+[EXP088-PHASE-B] No LoginActivity created after clicking all views
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=21 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[EXP090-DRAIN2] Iteration 0 drained 19 runnables
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=299 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o299 body completed → TERMINATED
+[THREAD-START] drained oid=299 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=300 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o300 body completed → TERMINATED
+[THREAD-START] drained oid=300 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=301 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o301 body completed → TERMINATED
+[THREAD-START] drained oid=301 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=302 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o302 body completed → TERMINATED
+[THREAD-START] drained oid=302 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=303 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o303 body completed → TERMINATED
+[THREAD-START] drained oid=303 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=304 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o304 body completed → TERMINATED
+[THREAD-START] drained oid=304 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=305 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o305 body completed → TERMINATED
+[THREAD-START] drained oid=305 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=306 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o306 body completed → TERMINATED
+[THREAD-START] drained oid=306 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=307 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o307 body completed → TERMINATED
+[THREAD-START] drained oid=307 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=308 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o308 body completed → TERMINATED
+[THREAD-START] drained oid=308 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=309 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o309 body completed → TERMINATED
+[THREAD-START] drained oid=309 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[THREAD-START] thread_oid=310 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o310 body completed → TERMINATED
+[THREAD-START] drained oid=310 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o311 body completed → TERMINATED
+[THREAD-START] drained oid=311 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o312 body completed → TERMINATED
+[THREAD-START] drained oid=312 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o313 body completed → TERMINATED
+[THREAD-START] drained oid=313 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o314 body completed → TERMINATED
+[THREAD-START] drained oid=314 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o315 body completed → TERMINATED
+[THREAD-START] drained oid=315 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[EXP090-DRAIN] Invoking Runnable id=21 class=Lorg/anothermonitor/ActivityMain$1;
+[QUEUE] Runnable id=21 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1)
+[QUEUE] Runnable id=22 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=2)
+[SYNTH-EXC] s24-list-get-oob (deferred): Ljava/lang/IndexOutOfBoundsException; (Index: 0, Size: 0) method=Lorg/anothermonitor/ActivityMain;.setTextLabelCPU pc=16 → uncaught (deferred frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/IndexOutOfBoundsException; uncaught at caller Lorg/anothermonitor/ActivityMain;.onCreate invoke_pc=1782 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[EXP090-DRAIN] Runnable id=21 invoked
+[EXP090-DRAIN2] Runnable id=21 invoked
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o320 body completed → TERMINATED
+[THREAD-START] drained oid=320 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[QUEUE] Runnable id=22 dequeued (ready_at=0ms <= now=0ms virtual, thread=main)
+[EXP090-DRAIN2] Iteration 1 drained 1 runnables
+[EXP090-DRAIN] Invoking Runnable id=22 class=Lorg/anothermonitor/ActivityMain$2;
+[C013-HIER] start dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[THREAD-LIFE] thread o321 body completed → TERMINATED
+[THREAD-START] drained oid=321 cls=Lorg/anothermonitor/ActivityMain$2$1; (self-run law) → REAL DEX run() executed
+[EXP090-DRAIN] Runnable id=22 invoked
+[EXP090-DRAIN2] Runnable id=22 invoked
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=1395 nodes=102 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=1
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=1 DEFERRED-UI-PENDING (earliest ready_at=500ms — launch frame is provisional; cross-check with --frames time-driven capture)
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=165
+[BOOT-RSS] stage=execute_application rss_mb=68.8594
+[F384-ROOTINSETS] root=o131 cls=Landroid/widget/FrameLayout; insets=o322 dispatched=false
+[TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
+[CONT48-F1] eager R$ harvest: 127 classes, 1694 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 143/1694
+[IMG-RES-RENDER] populated resource_drawable_paths_: 0/1694 R-names matched to APK drawable assets
+[ECR-ROOT] scalar content_view_id root=131
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[P0-1-ORDER] first-traversal attach wave root=131 attached=0 (attach strictly precedes measure)
+[TEXTSHAPER] READY primary=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bold=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf fallback=/usr/share/fonts/truetype/freefont/FreeSerif.ttf emoji=/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf(strike=109) monospace=/home/z/my-project/MiniAndroid-Compatibility-Runtime/miniandroid/build/../runtime/data/fonts/DroidSansMono.ttf cjk=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+FONT_RESOLUTION source=SYSTEM bold=0 (app did not request an app face)
+[V1-CONTENT-BOUNDS] root=131 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=131 class=Landroid/widget/FrameLayout; text="" children=6 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=132 class=Landroid/widget/LinearLayout; text="" children=3 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=133 class=Landroid/widget/LinearLayout; text="" children=3 depth=2 pos=(0,0) size=(1080x187)
+[EXP092-RENDER] node=134 class=Landroid/widget/TextView; text="AnotherMonitor" children=0 depth=3 pos=(53,24) size=(780x158)
+[EXP092-RENDER] node=135 class=Landroid/widget/ImageView; text="" children=0 depth=3 pos=(833,29) size=(105x147)
+[EXP092-RENDER] node=136 class=Landroid/widget/ImageView; text="" children=0 depth=3 pos=(938,29) size=(142x147)
+[EXP092-RENDER] node=137 class=Landroid/widget/FrameLayout; text="" children=0 depth=2 pos=(0,187) size=(1080x5)
+[EXP092-RENDER] node=138 class=Landroid/widget/LinearLayout; text="" children=2 depth=2 pos=(0,192) size=(1080x1728)
+[EXP092-RENDER] node=139 class=Landroid/widget/FrameLayout; text="" children=3 depth=3 pos=(0,192) size=(540x1728)
+[EXP092-RENDER] node=140 class=Landroid/widget/ScrollView; text="" children=1 depth=4 pos=(0,192) size=(540x1728)
+[EXP092-RENDER] node=141 class=Landroid/widget/LinearLayout; text="" children=11 depth=5 pos=(0,192) size=(540x976)
+[EXP092-RENDER] node=142 class=Landroid/widget/LinearLayout; text="" children=3 depth=6 pos=(0,231) size=(540x118)
+[EXP092-RENDER] node=143 class=Landroid/widget/TextView; text="Processes" children=0 depth=7 pos=(0,231) size=(304x68)
+[EXP092-RENDER] node=145 class=Landroid/widget/Button; text="CPU Usage" children=0 depth=7 pos=(304,231) size=(236x89)
+[EXP092-RENDER] node=146 class=Landroid/widget/LinearLayout; text="" children=3 depth=6 pos=(0,362) size=(540x49)
+[EXP092-RENDER] node=147 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(0,362) size=(39x39)
+[EXP092-RENDER] node=148 class=Landroid/widget/TextView; text="Total CPU usage" children=0 depth=7 pos=(39,362) size=(447x49)
+[EXP092-RENDER] node=149 class=Landroid/widget/TextView; text="-%" children=0 depth=7 pos=(486,362) size=(54x49)
+[EXP092-RENDER] node=150 class=Landroid/widget/LinearLayout; text="" children=4 depth=6 pos=(0,411) size=(540x90)
+[EXP092-RENDER] node=151 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(0,411) size=(39x39)
+[EXP092-RENDER] node=152 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(65,411) size=(79x79)
+[EXP092-RENDER] node=153 class=Landroid/widget/LinearLayout; text="" children=2 depth=7 pos=(144,411) size=(252x90)
+[EXP092-RENDER] node=154 class=Landroid/widget/TextView; text="AnotherMonitor" children=0 depth=8 pos=(144,411) size=(252x49)
+[EXP092-RENDER] node=155 class=Landroid/widget/TextView; text="Pid: 1" children=0 depth=8 pos=(144,460) size=(252x41)
+[EXP092-RENDER] node=156 class=Landroid/widget/LinearLayout; text="" children=2 depth=7 pos=(396,411) size=(144x49)
+[EXP092-RENDER] node=157 class=Landroid/widget/TextView; text="-%" children=0 depth=8 pos=(396,411) size=(144x49)
+[EXP092-RENDER] node=158 class=Landroid/widget/TextView; text="" children=0 depth=8 pos=(396,460) size=(0x0)
+[EXP092-RENDER] node=159 class=Landroid/widget/LinearLayout; text="" children=0 depth=6 pos=(0,501) size=(540x0)
+[EXP092-RENDER] node=160 class=Landroid/widget/Button; text="Choose other process(es)" children=0 depth=6 pos=(66,533) size=(408x207)
+[EXP092-RENDER] node=161 class=Landroid/widget/LinearLayout; text="" children=3 depth=6 pos=(0,779) size=(540x89)
+[EXP092-RENDER] node=162 class=Landroid/widget/TextView; text="Memory" children=0 depth=7 pos=(0,779) size=(207x68)
+[EXP092-RENDER] node=163 class=Landroid/widget/TextView; text="nullkB" children=0 depth=7 pos=(207,779) size=(176x68)
+[EXP092-RENDER] node=164 class=Landroid/widget/ToggleButton; text="" children=0 depth=7 pos=(396,779) size=(144x89)
+[EXP092-RENDER] node=165 class=Landroid/widget/LinearLayout; text="" children=4 depth=6 pos=(0,881) size=(540x49)
+[EXP092-RENDER] node=166 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(0,881) size=(39x39)
+[EXP092-RENDER] node=167 class=Landroid/widget/TextView; text="Mem used" children=0 depth=7 pos=(39,881) size=(501x49)
+[EXP092-RENDER] node=168 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,881) size=(0x0)
+[EXP092-RENDER] node=169 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,881) size=(0x0)
+[EXP092-RENDER] node=170 class=Landroid/widget/LinearLayout; text="" children=4 depth=6 pos=(0,930) size=(540x49)
+[EXP092-RENDER] node=171 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(0,930) size=(39x39)
+[EXP092-RENDER] node=172 class=Landroid/widget/TextView; text="Mem available" children=0 depth=7 pos=(39,930) size=(501x49)
+[EXP092-RENDER] node=173 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,930) size=(0x0)
+[EXP092-RENDER] node=174 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,930) size=(0x0)
+[EXP092-RENDER] node=175 class=Landroid/widget/LinearLayout; text="" children=4 depth=6 pos=(0,979) size=(540x49)
+[EXP092-RENDER] node=176 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(0,979) size=(39x39)
+[EXP092-RENDER] node=177 class=Landroid/widget/TextView; text="MemFree" children=0 depth=7 pos=(39,979) size=(501x49)
+[EXP092-RENDER] node=178 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,979) size=(0x0)
+[EXP092-RENDER] node=179 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,979) size=(0x0)
+[EXP092-RENDER] node=180 class=Landroid/widget/LinearLayout; text="" children=4 depth=6 pos=(0,1028) size=(540x49)
+[EXP092-RENDER] node=181 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(0,1028) size=(39x39)
+[EXP092-RENDER] node=182 class=Landroid/widget/TextView; text="Cached" children=0 depth=7 pos=(39,1028) size=(501x49)
+[EXP092-RENDER] node=183 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,1028) size=(0x0)
+[EXP092-RENDER] node=184 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,1028) size=(0x0)
+[EXP092-RENDER] node=185 class=Landroid/widget/LinearLayout; text="" children=4 depth=6 pos=(0,1077) size=(540x91)
+[EXP092-RENDER] node=186 class=Landroid/widget/ImageView; text="" children=0 depth=7 pos=(0,1077) size=(39x39)
+[EXP092-RENDER] node=187 class=Landroid/widget/TextView; text="Threshold" children=0 depth=7 pos=(39,1077) size=(501x49)
+[EXP092-RENDER] node=188 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,1077) size=(0x0)
+[EXP092-RENDER] node=189 class=Landroid/widget/TextView; text="" children=0 depth=7 pos=(540,1077) size=(0x0)
+[EXP092-RENDER] node=190 class=Landroid/widget/FrameLayout; text="" children=0 depth=4 pos=(0,192) size=(540x13)
+[EXP092-RENDER] node=191 class=Landroid/widget/FrameLayout; text="" children=0 depth=4 pos=(0,1878) size=(540x42)
+[EXP092-RENDER] node=192 class=Landroid/widget/FrameLayout; text="" children=3 depth=3 pos=(540,192) size=(540x1728)
+[EXP092-RENDER] node=193 class=Lorg/anothermonitor/ViewGraphic; text="" children=0 depth=4 pos=(540,192) size=(540x1728)
+[LIFEWIN-OPEN] Lorg/anothermonitor/ViewGraphic; view=193
+[LIFEWIN-CLOSE] Lorg/anothermonitor/ViewGraphic; view=193 dispatched=NO
+[F096-LIFECYCLE] Lorg/anothermonitor/ViewGraphic; view=193 rect=(540,192 540x1728) dispatched=NO
+[C013-LEAFCHK] Lorg/anothermonitor/ViewGraphic; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=540 h=1728
+[C013-ONDRAW] view=193 class=Lorg/anothermonitor/ViewGraphic; dispatched=NO ops=0
+[C013-ONDRAW] view=193 class=Lorg/anothermonitor/ViewGraphic; dispatched=NO ops=0
+[C013-CUSTOMVIEW] unrendered custom view RECORDED (not painted): Lorg/anothermonitor/ViewGraphic; at (540,192 540x1728)
+[EXP092-RENDER] node=197 class=Landroid/widget/FrameLayout; text="" children=0 depth=4 pos=(540,192) size=(540x1728)
+[EXP092-RENDER] node=198 class=Landroid/widget/FrameLayout; text="" children=0 depth=4 pos=(540,192) size=(540x13)
+[EXP092-RENDER] node=199 class=Landroid/widget/FrameLayout; text="" children=1 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=200 class=Landroid/widget/LinearLayout; text="" children=3 depth=2 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=201 class=Landroid/widget/FrameLayout; text="" children=0 depth=3 pos=(0,0) size=(1080x5)
+[EXP092-RENDER] node=202 class=Landroid/widget/FrameLayout; text="" children=1 depth=3 pos=(0,5) size=(1080x131)
+[EXP092-RENDER] node=203 class=Landroid/widget/ImageView; text="" children=0 depth=4 pos=(474,5) size=(131x131)
+[EXP092-RENDER] node=204 class=Landroid/widget/LinearLayout; text="" children=6 depth=3 pos=(0,136) size=(1080x1784)
+[EXP092-RENDER] node=205 class=Landroid/widget/TextView; text="Read interval: null s" children=0 depth=4 pos=(92,175) size=(358x44)
+[EXP092-RENDER] node=206 class=Landroid/widget/SeekBar; text="" children=0 depth=4 pos=(92,219) size=(896x0)
+[EXP092-RENDER] node=207 class=Landroid/widget/TextView; text="Update interval: null s" children=0 depth=4 pos=(92,219) size=(398x44)
+[EXP092-RENDER] node=208 class=Landroid/widget/SeekBar; text="" children=0 depth=4 pos=(92,263) size=(896x0)
+[EXP092-RENDER] node=209 class=Landroid/widget/TextView; text="Graph interval width: 1 dp" children=0 depth=4 pos=(92,263) size=(473x44)
+[EXP092-RENDER] node=210 class=Landroid/widget/SeekBar; text="" children=0 depth=4 pos=(92,307) size=(896x79)
+[EXP092-RENDER] node=211 class=Landroid/view/ViewStub; text="" children=0 depth=1 pos=(146,1828) size=(788x0)
+[EXP092-RENDER] node=212 class=Landroid/view/ViewStub; text="" children=0 depth=1 pos=(146,1828) size=(788x0)
+[EXP092-RENDER] node=213 class=Landroid/view/ViewStub; text="" children=0 depth=1 pos=(146,1828) size=(788x0)
+[EXP092-COPY] fb has 2066599 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2066599 non-white pixels
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=234
+[BOOT-RSS] stage=render_frame rss_mb=89.9609
+[F100-STATE] pump entry: pending_cb=0 queue_size=1
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=1 DEFERRED-UI-PENDING (earliest ready_at=500ms — launch frame is provisional; cross-check with --frames time-driven capture)
+[TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=377
+[BOOT-RSS] stage=capture_output rss_mb=96.2695
+[FRAGMENT-LIFECYCLE] method=onPause declared_in=Lorg/anothermonitor/ActivityMain; runtime_class=Lorg/anothermonitor/ActivityMain;
+[FRAGMENT-LIFECYCLE] method=onPause declared_in=Landroid/app/Activity; runtime_class=Lorg/anothermonitor/ActivityMain;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onPause method_id=110 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/anothermonitor/ActivityMain;.onPause
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onPause class=Landroid/app/Activity;
+[C013-HIER] interrupt dispatched via superclass chain: Lorg/anothermonitor/ActivityMain$2$1; -> Ljava/lang/Thread; (declared=Lorg/anothermonitor/ActivityMain$2$1; receiver=Lorg/anothermonitor/ActivityMain$2$1;)
+[QUEUE] Runnable id=21 removed (was at depth=0)
+[QUEUE] removeCallbacks(runnable=21) removed 1 entries
+[G08-LIFECYCLE] {"class":"Lorg/anothermonitor/ActivityMain;","dispatched":true,"instructions":10,"method":"onPause"}
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[G08-LIFECYCLE] {"class":"Lorg/anothermonitor/ActivityProcesses;","dispatched":true,"instructions":14,"method":"<init>"} (F-118 constructor law)
+[F875-TITLE] G08 activity Lorg/anothermonitor/ActivityProcesses; obj#325 title="AnotherMonitor" (ActivityInfo.loadLabel law)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131427362
+[U007-INFLATE] setContentView(layoutResId=0x7f0b0022)
+[V4-TAG] unknown short tag <merge> not in DEX — generic View leaf (evidence recorded, not silent)
+[U007-INFLATE] root_id=329 views=9 strings=3 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=329 recorded for first-traversal attach+measure
+[C013-HIER] setContentView dispatched via superclass chain: Lorg/anothermonitor/ActivityProcesses; -> Landroid/app/Activity; (declared=Lorg/anothermonitor/ActivityProcesses; receiver=Lorg/anothermonitor/ActivityProcesses;)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230904
+[EXP088-B-DBG] findViewById: target=0x7f0800b8 content_view_id=149 registry=YES
+[EXP088-B] findViewById(0x7f0800b8) → view_id=335
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230730
+[EXP088-B-DBG] findViewById: target=0x7f08000a content_view_id=149 registry=YES
+[EXP088-B] findViewById(0x7f08000a) → view_id=333
+[SGET] class=Lorg/anothermonitor/ActivityProcesses; method=onCreate pc=39 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+[R357-GETID] getIdentifier("status_bar_height", "dimen") -> 0x0
+[RES] getDimensionPixelSize resid=0x0 → 24px (default 24px — not resolved)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Lorg/anothermonitor/ActivityProcesses; recv_oid=325 act_oid=325)
+[F023-PARENTLINK] getDecorView: activity view=325 linked under decor view=339
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=get class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131230772
+[EXP088-B-DBG] findViewById: target=0x7f080034 content_view_id=149 registry=YES
+[EXP088-B] findViewById(0x7f080034) → view_id=331
+[C013-HIER] getPaddingLeft dispatched via superclass chain: Landroid/widget/RelativeLayout; -> Landroid/view/ViewGroup; (declared=Landroid/widget/RelativeLayout; receiver=Landroid/widget/RelativeLayout;)
+[C013-HIER] getPaddingTop dispatched via superclass chain: Landroid/widget/RelativeLayout; -> Landroid/view/ViewGroup; (declared=Landroid/widget/RelativeLayout; receiver=Landroid/widget/RelativeLayout;)
+[C013-HIER] getPaddingRight dispatched via superclass chain: Landroid/widget/RelativeLayout; -> Landroid/view/ViewGroup; (declared=Landroid/widget/RelativeLayout; receiver=Landroid/widget/RelativeLayout;)
+[C013-HIER] getPaddingBottom dispatched via superclass chain: Landroid/widget/RelativeLayout; -> Landroid/view/ViewGroup; (declared=Landroid/widget/RelativeLayout; receiver=Landroid/widget/RelativeLayout;)
+[C013-HIER] setPadding dispatched via superclass chain: Landroid/widget/RelativeLayout; -> Landroid/view/ViewGroup; (declared=Landroid/widget/RelativeLayout; receiver=Landroid/widget/RelativeLayout;)
+[EXP057-BRIDGE] bridge_to_api called class=Landroid/os/Bundle; method=isEmpty args_size=1 arg0_type=7 arg0_obj=294 caller=Lorg/anothermonitor/ActivityProcesses;.onCreate
+[LOGIN-BRANCH] isEmpty called receiver_type=7 receiver_obj=294 (caller=Lorg/anothermonitor/ActivityProcesses;.onCreate)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getPackageManager class=Landroid/app/Activity;
+[SGET] class=Lorg/anothermonitor/ActivityProcesses; method=onCreate pc=321 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[SGET] class=Lcom/jaredrummler/android/processes/AndroidProcesses; method=getRunningAppProcessInfo pc=0 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[EXP062-INIT] Lcom/jaredrummler/android/processes/AndroidProcesses; static_fields=3 with_defaults=2
+[R347-FILE-CTOR] argc=2 path="/proc" caller=Lcom/jaredrummler/android/processes/AndroidProcesses;.getRunningAppProcesses a1t=5("/proc")
+[PATH-LAW] DENIED File.listFiles "/proc" (outside the Android app namespace)
+[SYNTH-EXC] ARR-LEN-NULL (deferred): Ljava/lang/NullPointerException; (Attempt to get length of null array) method=Lcom/jaredrummler/android/processes/AndroidProcesses;.getRunningAppProcesses pc=16 → uncaught (deferred frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/NullPointerException; uncaught at caller Lorg/anothermonitor/ActivityMain;.onCreate invoke_pc=1782 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[G08-LIFECYCLE] {"class":"Lorg/anothermonitor/ActivityProcesses;","dispatched":true,"instructions":99,"method":"onCreate"}
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lorg/anothermonitor/ActivityProcesses; runtime_class=Lorg/anothermonitor/ActivityProcesses;
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Landroid/app/Activity; runtime_class=Lorg/anothermonitor/ActivityProcesses;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onStart method_id=113 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/anothermonitor/ActivityProcesses;.onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onStart
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStart class=Landroid/app/Activity;
+[G08-LIFECYCLE] {"class":"Lorg/anothermonitor/ActivityProcesses;","dispatched":true,"instructions":7,"method":"onStart"}
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lorg/anothermonitor/ActivityProcesses; runtime_class=Lorg/anothermonitor/ActivityProcesses;
+[G08-LIFECYCLE] {"class":"Lorg/anothermonitor/ActivityProcesses;","dispatched":false,"instructions":0,"method":"onResume"}
+[FRAGMENT-LIFECYCLE] method=onStop declared_in=Lorg/anothermonitor/ActivityMain; runtime_class=Lorg/anothermonitor/ActivityMain;
+[FRAGMENT-LIFECYCLE] method=onStop declared_in=Landroid/app/Activity; runtime_class=Lorg/anothermonitor/ActivityMain;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onStop method_id=114 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/anothermonitor/ActivityMain;.onStop
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStop class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStop class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onStop
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStop class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onStop
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onStop class=Landroid/app/Activity;
+[QUEUE] removeCallbacks(runnable=21) removed 0 entries
+[G08-LIFECYCLE] {"class":"Lorg/anothermonitor/ActivityMain;","dispatched":true,"instructions":7,"method":"onStop"}
+[G08-LAUNCH] launched Lorg/anothermonitor/ActivityProcesses; (stack depth now 1, B view root 329)
+[FRAGMENT-LIFECYCLE] method=onDestroy declared_in=Lorg/anothermonitor/ActivityMain; runtime_class=Lorg/anothermonitor/ActivityMain;
+[FRAGMENT-LIFECYCLE] method=onDestroy declared_in=Landroid/app/Activity; runtime_class=Lorg/anothermonitor/ActivityMain;
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onDestroy method_id=108 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/anothermonitor/ActivityMain;.onDestroy
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onDestroy class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onDestroy class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .onDestroy
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onDestroy class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .onDestroy
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onDestroy class=Landroid/app/Activity;
+[QUEUE] removeCallbacks(runnable=21) removed 0 entries
+[S18M-POPUPWIN] dismiss popup=o239 -> showing=0
+[SYNTH-EXC] SVC-UNBIND (deferred): Ljava/lang/IllegalArgumentException; (Service not registered: connection not bound) method=Lorg/anothermonitor/ActivityMain;.onDestroy pc=53 → uncaught (deferred frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/IllegalArgumentException; uncaught at caller Lorg/anothermonitor/ActivityMain;.onCreate invoke_pc=1782 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[G07-FINISH] beneath-finisher onDestroy: Lorg/anothermonitor/ActivityMain; (ok=1)
+[G07-FINISH] beneath-finisher cascade complete — top Lorg/anothermonitor/ActivityProcesses; stays RESUMED, no restore
+[BRIDGE-TID] Ljava/lang/Thread;.currentThread static=1 shadow=YES
+[THREAD-ID] currentThread -> obj=31 (class=Ljava/lang/Thread;, drained-body identity))
+[THREAD-LIFE] thread o31 body completed → TERMINATED
+[THREAD-START] drained oid=30 cls=Lorg/anothermonitor/ServiceReader$1; → REAL DEX run() executed
+[F866-DRAIN] plain-run drain-to-deadline: 0 runnable(s) fired, 1 parked body resume(s), virtual_now=1000ms (start=0ms, deadline=60000ms, queue_left=0, parked_left=no)
+[TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 127 classes, 1694 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/1694
+[ECR-ROOT] scalar content_view_id root=329
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[P0-1-ORDER] first-traversal attach wave root=329 attached=0 (attach strictly precedes measure)
+[V1-CONTENT-BOUNDS] root=329 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=329 class=Landroid/widget/FrameLayout; text="" children=2 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=330 class=Landroid/widget/LinearLayout; text="" children=4 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=331 class=Landroid/widget/RelativeLayout; text="" children=2 depth=2 pos=(0,0) size=(1080x235)
+[EXP092-RENDER] node=332 class=Landroid/widget/TextView; text="Processes" children=0 depth=3 pos=(53,24) size=(281x158)
+[EXP092-RENDER] node=333 class=Landroid/widget/Button; text="OK" children=0 depth=3 pos=(711,37) size=(337x174)
+[EXP092-RENDER] node=334 class=Landroid/widget/FrameLayout; text="" children=0 depth=2 pos=(0,235) size=(1080x5)
+[EXP092-RENDER] node=335 class=Landroid/widget/ListView; text="" children=0 depth=2 pos=(0,240) size=(1080x1680)
+[EXP092-COPY] fb has 2070388 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2070388 non-white pixels
+[F384-ROOTINSETS] root=o329 cls=Landroid/widget/FrameLayout; insets=o346 dispatched=false
+[TRACE] 27 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 127 classes, 1694 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/1694
+[ECR-ROOT] scalar content_view_id root=329
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[V1-CONTENT-BOUNDS] root=329 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=329 class=Landroid/widget/FrameLayout; text="" children=2 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=330 class=Landroid/widget/LinearLayout; text="" children=4 depth=1 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=331 class=Landroid/widget/RelativeLayout; text="" children=2 depth=2 pos=(0,0) size=(1080x235)
+[EXP092-RENDER] node=332 class=Landroid/widget/TextView; text="Processes" children=0 depth=3 pos=(53,24) size=(281x158)
+[EXP092-RENDER] node=333 class=Landroid/widget/Button; text="OK" children=0 depth=3 pos=(711,37) size=(337x174)
+[EXP092-RENDER] node=334 class=Landroid/widget/FrameLayout; text="" children=0 depth=2 pos=(0,235) size=(1080x5)
+[EXP092-RENDER] node=335 class=Landroid/widget/ListView; text="" children=0 depth=2 pos=(0,240) size=(1080x1680)
+[EXP092-COPY] fb has 2070388 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 2070388 non-white pixels
+[TRACE] 34 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+[TRACE] 36 RUN_END state=Execution completed successfully [F-016 exception-honesty: 4 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1217 IMPLEMENTED, 82 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] result=FAIL rf=CLASSIC_CANVAS [FRONTIER]
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Execution completed successfully [F-016 exception-honesty: 4 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1217 IMPLEMENTED, 82 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 3
+Execution Time: 620ms
+Errors: 0
+Warnings: 1
+
+Screenshot: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/anothermon_final/screenshot.png
+Report: /home/z/my-project/evidence_main/mission_prefix/matrix_drainfix/anothermon_final/report.md
+[DEVICE-CLOCK] persist=5000ms (prev=4000)

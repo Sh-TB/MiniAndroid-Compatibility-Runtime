@@ -615,6 +615,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s20_stage_lifecycle_law_test \
 	s20_report_honesty_law_test \
 	s20_viewsize_family_law_test \
+	s27p0_eventbus_drain_law_test \
 	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test \
 	t9_meminfo_law_test t9_anim_exec_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
