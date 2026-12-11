@@ -38,30 +38,40 @@
   {
    "path": "miniandroid/evidence/coder06/v071_integration_s21/cpustats_dynamic_s39_int.png",
    "bytes": 147131,
-   "reason": "the S34–S39 run screenshots — full-frame 1080×1920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
+   "reason": "the S34\u2013S39 run screenshots \u2014 full-frame 1080\u00d71920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_integration_s21/cpustats_static_INT.png",
    "bytes": 153175,
-   "reason": "the S34–S39 run screenshots — full-frame 1080×1920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
+   "reason": "the S34\u2013S39 run screenshots \u2014 full-frame 1080\u00d71920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_integration_s21/cpustats_static_MAIN.png",
    "bytes": 136423,
-   "reason": "the S34–S39 run screenshots — full-frame 1080×1920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
+   "reason": "the S34\u2013S39 run screenshots \u2014 full-frame 1080\u00d71920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/screenshot.png",
    "bytes": 149817,
-   "reason": "the S34–S39 run screenshots — full-frame 1080×1920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
+   "reason": "the S34\u2013S39 run screenshots \u2014 full-frame 1080\u00d71920 evidence faces; the runtime screenshot law (no downscaling of the framebuffer truth)",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/run_l_screenshot_fixed.png",
+   "owner": "mc2 integration (S40, #599/#745)",
+   "evidence_claim_id": "F-NEW-876 run L \u2014 the S40 fixed-frame VLM pixel proof (title VISIBLE in the toolbar)",
+   "reason_class": "pixel-exact",
+   "reason": "the S40 law's canonical settled-frame screenshot (1080x1920, the no-downscale evidence law); the VLM-verified title-visibility proof and the integration A/B reference face; lossy conversion forbidden (byte-exact frame identity is the regression anchor)",
+   "source_sha256": "cef4e0507737306ceb5bf5e7af2599bd1153fdae4159650a5563c915b66ef6ae",
+   "measured_bytes": 160011,
+   "expiry": "2027-06-30"
   }
  ]
 }

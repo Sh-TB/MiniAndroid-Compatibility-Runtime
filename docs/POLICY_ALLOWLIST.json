@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "law": "CONSTITUTION_V2.md §172.5 + tools/policy_validator.py",
+  "law": "CONSTITUTION_V2.md \u00a7172.5 + tools/policy_validator.py",
   "generated": "2026-11-13",
   "rules": [
    "per-entry allowlist for explicitly marked historical records (recorded literals of their generating session)",
@@ -27960,7 +27960,7 @@
   },
   {
    "path": "evidence/s229_s213_s214/clean_clone_residue.md",
-   "reason": "historical record of the S229 clean-clone no-residue test — legitimately quotes the session path it proves absent from the build outputs (§172.5 self-reference class, same as tests/path_ownership_gate_test.py)",
+   "reason": "historical record of the S229 clean-clone no-residue test \u2014 legitimately quotes the session path it proves absent from the build outputs (\u00a7172.5 self-reference class, same as tests/path_ownership_gate_test.py)",
    "owner": "S230 wave (#587 forgotten-items completion)",
    "expiry": "#386 externalization wave"
   },
@@ -27978,7 +27978,7 @@
   },
   {
    "path": "scripts/s230_fetch_issues.py",
-   "reason": "S230 issue-fetch tool; absolute fallback removed in the same commit — recorded literal retained in history only",
+   "reason": "S230 issue-fetch tool; absolute fallback removed in the same commit \u2014 recorded literal retained in history only",
    "owner": "S230 wave (#587/#586 receipt)",
    "expiry": "#386 externalization wave"
   },
@@ -38333,6 +38333,150 @@
    "reason": "recorded literal of the generating session in a historical one-off script/report (not a runtime dependency)",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/exp031_5/traces/com.uberspot.a2048/execution_summary.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/file_io_trace.jsonl",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/gfx_provenance.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/lifecycle_trace.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/report.md",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/stage_lifecycle.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/trace.jsonl",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/trace_summary.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/exp031_5/traces/org.anothermonitor/execution_summary.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/file_io_trace.jsonl",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/gfx_provenance.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/lifecycle_trace.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/report.md",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/stage_lifecycle.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/trace.jsonl",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_anothermon/trace_summary.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/exp031_5/traces/com.zoffcc.applications.cpuspy/execution_summary.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/file_io_trace.jsonl",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/gfx_provenance.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/lifecycle_trace.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/report.md",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/stage_lifecycle.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/trace.jsonl",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_cpuspy/trace_summary.json",
+   "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
   }
  ],
  "machine_paths_maintained_records": [
@@ -38496,7 +38640,7 @@
   },
   {
    "path": "evidence/s207/runs/s207_ttt1/screenshot.png",
-   "purpose": "ttt ×3 determinism run 1 of 3 — byte-identical to run 0 BY CLAIM",
+   "purpose": "ttt \u00d73 determinism run 1 of 3 \u2014 byte-identical to run 0 BY CLAIM",
    "claim": "byte-identical across runs = the determinism evidence itself",
    "owner": "release engineering (#770 S19)",
    "source_sha256": "(the byte-identity IS the claim; see run reports)",
@@ -38504,7 +38648,7 @@
   },
   {
    "path": "evidence/s207/runs/s207_ttt2/screenshot.png",
-   "purpose": "ttt ×3 determinism run 2 of 3 — byte-identical to run 0 BY CLAIM",
+   "purpose": "ttt \u00d73 determinism run 2 of 3 \u2014 byte-identical to run 0 BY CLAIM",
    "claim": "byte-identical across runs = the determinism evidence itself",
    "owner": "release engineering (#770 S19)",
    "source_sha256": "(the byte-identity IS the claim; see run reports)",
@@ -38512,7 +38656,7 @@
   },
   {
    "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r2/screenshot.png",
-   "purpose": "frozenbubble ×2 determinism run 1 of 2 (1,212,260 B)",
+   "purpose": "frozenbubble \u00d72 determinism run 1 of 2 (1,212,260 B)",
    "claim": "byte-identical across runs = the determinism evidence itself",
    "owner": "release engineering (#770 S19)",
    "source_sha256": "(the byte-identity IS the claim; see run reports)",
@@ -38520,7 +38664,7 @@
   },
   {
    "path": "evidence/runtime_waves/w21/frozenbubble_11_fixed_r3/screenshot.png",
-   "purpose": "frozenbubble ×2 determinism run 2 of 2 — byte-identical BY CLAIM",
+   "purpose": "frozenbubble \u00d72 determinism run 2 of 2 \u2014 byte-identical BY CLAIM",
    "claim": "byte-identical across runs = the determinism evidence itself",
    "owner": "release engineering (#770 S19)",
    "source_sha256": "(the byte-identity IS the claim; see run reports)",
@@ -38542,7 +38686,7 @@
   },
   {
    "path": "upstream/s43/ui_android_src/androidMain/androidx/compose/ui/platform/AndroidComposeView.android.kt",
-   "reason": "recorded pinned-upstream content: the s43 snapshot carries two source layouts (ui_android_src vs ui_android) — recorded upstream payload",
+   "reason": "recorded pinned-upstream content: the s43 snapshot carries two source layouts (ui_android_src vs ui_android) \u2014 recorded upstream payload",
    "owner": "deps",
    "expiry": "externalization wave (#386)"
   },
@@ -38572,7 +38716,7 @@
   },
   {
    "path": "evidence/s214/c7_w5_w11_rebased_on_main.patch",
-   "note": "the s214 rebase of the s212 patch — both referenced by their wave reports",
+   "note": "the s214 rebase of the s212 patch \u2014 both referenced by their wave reports",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 canonical-image audit wave"
   },
@@ -39636,169 +39780,169 @@
   },
   {
    "path": "evidence/runtime_waves/s22/anchor_notepad_data/data/data/com.farmerbb.notepad/databases/notepad.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/a_notepad_data/data/data/com.farmerbb.notepad/databases/notepad.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/baseline/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/cache.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/baseline/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/database.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/baseline/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/i_com.farmerbb.notepad_122_data/data/data/com.farmerbb.notepad/databases/notepad.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/i_org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/np_data/data/data/com.farmerbb.notepad/databases/notepad.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/s23/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/t0/reg_notepad_data/data/data/com.farmerbb.notepad/databases/notepad.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w20/runtime_perf/com.farmerbb.notepad_122_data/data/data/com.farmerbb.notepad/databases/notepad.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w20/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/cache.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w20/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/database.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w20/runtime_perf/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w21/gprof/io.github.herrerad85.tallybook_94/dr/data/data/io.github.herrerad85.tallybook/databases/cache.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w21/gprof/io.github.herrerad85.tallybook_94/dr/data/data/io.github.herrerad85.tallybook/databases/database.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w21/runtime_perf/com.farmerbb.notepad_122_data/data/data/com.farmerbb.notepad/databases/notepad.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w21/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/cache.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w21/runtime_perf/io.github.herrerad85.tallybook_94_data/data/data/io.github.herrerad85.tallybook/databases/database.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "evidence/runtime_waves/w21/runtime_perf/org.blockinger.game_14_data/data/data/org.blockinger.game/databases/highscores.db",
-   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ — same bytes, same run record)",
+   "reason": "recorded run-state snapshot (the app data/data tree captured by the w20/w21/s22/s23/t0 perf+validation runs; the runtime_waves relocation moved it from miniandroid/evidence/ \u2014 same bytes, same run record)",
    "owner": "release engineering (#770 S19)",
    "expiry": "S84 evidence audit wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/console.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s34/run_a_model/crash.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/crash.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/regress_anothermon/crash.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/regress_cpuspy/crash.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/run_b_repro/crash.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/run_c_frames/crash.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/run_d_fixed/crash.log",
-   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) — crash/console receipts of the S34–S39 runs",
+   "reason": "raw run-log class inside a registered evidence family (miniandroid/evidence/coder06, S21 review) \u2014 crash/console receipts of the S34\u2013S39 runs",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   }
@@ -40112,27 +40256,33 @@
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s35/regress_a2048/trace_summary.json",
-   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT \u2014 pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s37/regress_a2048/trace_summary.json",
-   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT \u2014 pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s38/regress_a2048/trace_summary.json",
-   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT \u2014 pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
   },
   {
    "path": "miniandroid/evidence/coder06/v071_s39/regress_a2048/trace_summary.json",
-   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT — pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
+   "reason": "the known a2048 classifier face: classic-canvas draw path, app_draw_ops=0 with REAL_APP_CONTENT \u2014 pre-existing CODER-06 evidence face, allowlisted pending the classifier reconciliation",
    "owner": "S21 governance repair",
    "expiry": "externalization wave"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/trace_summary.json",
+   "reason": "the known a2048 classifier face (app_draw_ops=0 with REAL_APP_CONTENT verdict) \u2014 the same family allowlisted in the S21 governance repair; the a2048 ownership-classifier reconciliation is a documented open item",
+   "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
   }
  ]
 }
