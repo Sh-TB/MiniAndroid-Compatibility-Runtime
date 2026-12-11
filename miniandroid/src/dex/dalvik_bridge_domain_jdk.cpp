@@ -498,9 +498,9 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // plus the java.util.Iterator law (heap iterator objects materialize
     // with the INTERFACE name as their class — fields `__it_src__` and
     // `__it_pos__` walk the source list's slots).
-    // S27-P0: the mirror tail-erase bound (see the TAIL-SLOT law in
-    // s24_mirror_to_array).
-    static constexpr int32_t kS24TailErase = 32;
+    // S27-P0 → F-NEW-876b (S40): the mirror tail-erase is now bounded by
+    // the recorded old length (see the TAIL-SLOT law in
+    // s24_mirror_to_array) — the earlier kS24TailErase constant is retired.
     {
         const bool s24_list_family =
             class_name == "Ljava/util/ArrayList;" ||
@@ -638,7 +638,24 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                 auto mv = heap_.get_object_field(
                                     s24_obj,
                                     "array[" + std::to_string(i) + "]");
-                                if (!mv.has_value()) break;
+                                // F-NEW-876b (S40): a NULL mirror slot is the
+                                // end of the mirror — s24_mirror_to_array
+                                // nulls the stale tail on shrink, so a null
+                                // here means "no element at i", never "the
+                                // list continues" (the resurrection bug the
+                                // mirror-tail law closes). make_null() lands
+                                // as NULL_REF; an explicit null object ref
+                                // (object_id 0) is the same truth. A list
+                                // that LEGITIMATELY holds null elements
+                                // carries a positive __array_length__ and
+                                // takes the w5_mlen path above — this probe
+                                // is the last resort for length-less legacy
+                                // mirrors.
+                                if (!mv.has_value() ||
+                                    mv->type == DalvikType::NULL_REF ||
+                                    (mv->type == DalvikType::OBJECT_REF &&
+                                     mv->object_id == 0))
+                                    break;
                                 v5 = *mv;
                             }
                             heap_.set_object_field(
@@ -970,6 +987,23 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             // array view before this mirror).
             auto s24_mirror_to_array = [&]() {
                 const int32_t n = s24_count();
+                // ── F-NEW-876b (S40, #599): the mirror-tail law. clear() /
+                // remove() shrink the list; the array[i] mirror entries
+                // beyond the NEW length must be nulled, or the W5
+                // materialization probe (the F-036 fallback below) reads the
+                // stale tail after a clear() and RESURRECTS the cleared
+                // elements — the appcompat Toolbar mTempViews case: onLayout
+                // clears + refills the temp list per gravity pass
+                // (LEFT/RIGHT/CENTER), the resurrection doubled the list
+                // each pass, and the third pass re-laid the menu children
+                // past the toolbar width (x=1080..3285, off-screen).
+                int32_t s24_old_len = 0;
+                {
+                    auto ol = heap_.get_object_field(s24_obj,
+                                                     "__array_length__");
+                    if (ol.has_value() && ol->type == DalvikType::INT32)
+                        s24_old_len = ol->int_val;
+                }
                 heap_.set_object_field(s24_obj, "__array_length__",
                                        DalvikValue::make_int(n));
                 for (int32_t i = 0; i < n; ++i) {
@@ -979,26 +1013,21 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                         s24_obj, "array[" + std::to_string(i) + "]",
                         v.has_value() ? *v : DalvikValue::make_null());
                 }
-                // ── S27-P0 (TR-617-3): the mirror's TAIL-SLOT law. The
-                // original loop stopped at n — after a shrink (remove/
-                // clear) the stale array[i>n) slots SURVIVED, and the
-                // entry dual-sync's array-probe resurrected them (the
-                // EventBus.post drain storm: 24,999 resurrections on the
-                // live o655). NULL the stale tail (the heap has no field
-                // erase; a null mirror slot now ends the probe — see the
-                // probe's null-break law). Bounded by kS24TailErase: a
-                // list that shrank nulls at most the slots it once owned
-                // in this pass; the bound stops at the first slot that
-                // was already absent (huge shrinks converge in ≤2 passes
-                // and never scan unboundedly).
-                for (int32_t i = n; i < n + kS24TailErase; ++i) {
-                    auto stale = heap_.get_object_field(
-                        s24_obj, "array[" + std::to_string(i) + "]");
-                    if (!stale.has_value()) break;
+                // ── the mirror's TAIL-SLOT law (two authors, one merged
+                // law). F-NEW-876b (S40, #599): null [n, s24_old_len) —
+                // every slot the mirror once owned (the appcompat Toolbar
+                // mTempViews resurrection: clear() left the stale tail,
+                // the W5 probe re-read it, the three gravity passes
+                // doubled the list and drifted the menu cursors
+                // off-screen). S27-P0 (TR-617-3): the same stale tail was
+                // the EventBus.post drain storm (24,999 resurrections on
+                // the live o655) — the merged exact bound replaces the
+                // earlier kS24TailErase convergence loop; the probe's
+                // null-break law (F-NEW-876b, above) ends both faces.
+                for (int32_t i = n; i < s24_old_len; ++i)
                     heap_.set_object_field(
                         s24_obj, "array[" + std::to_string(i) + "]",
                         DalvikValue::make_null());
-                }
             };
             // ── S27-P0 (TR-617-3, the #762 fifth-path kin): the REVERSE
             // dual-sync. The "ONE element, BOTH conventions" doctrine

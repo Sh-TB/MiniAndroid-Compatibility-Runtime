@@ -1,0 +1,9 @@
+s40_toolbar_layout_law_test rc=0 == 13 passed, 0 failed ==
+s39_activity_title_law_test rc=0 ALL PASS: 12 passed, 0 failed
+s38_image_pipeline_law_test rc=0 ALL PASS (14/14)
+s37_cpufreq_dynamic_law_test rc=0 6 passed, 0 failed
+s36_layer_list_decode_test rc=0 s36 layer-list decode law: 8 pass, 0 fail
+s35_tracker_report_honesty_test rc=0 s35: 16/16
+s20_report_honesty_law_test rc=0 29 passed, 0 failed
+s20_viewsize_family_law_test rc=0 10 passed, 0 failed
+s647_cpustats_runtime_law_test rc=0 s647: 29/29

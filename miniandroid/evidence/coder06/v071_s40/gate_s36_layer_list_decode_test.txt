@@ -1,0 +1,9 @@
+PASS LL1 layer-list composites (ok/10x10/rgba) 10x10 layer-list->rgba
+PASS LL2 bottom-plate item fills inset rect argb=ffe02020
+PASS LL3 document order: later item paints over (yellow over blue) argb=ffe0c020
+PASS LL4 gravity right|bottom + right/bottom insets argb=ff20c040
+PASS LL5 gravity anchors at intrinsic size (never stretched) right-of-glyph=ffe02020
+PASS LL6 top inset honored (nothing above y=4 except the plate) 
+PASS LL7 composite opaque where painted 
+PASS SEL1 selector first-match law unchanged (red, not green) 10x10 first-item
+s36 layer-list decode law: 8 pass, 0 fail

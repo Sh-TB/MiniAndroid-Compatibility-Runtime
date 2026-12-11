@@ -1,0 +1,27 @@
+{
+  "deadline_ms": 45000,
+  "looper_virtual_ms_end": 1000,
+  "looper_virtual_ms_start": 0,
+  "parked_bodies_left": 0,
+  "parked_bodies_resumed": 1,
+  "queue_left": 0,
+  "runnables_fired": 0,
+  "stage": "F-NEW-866 plain-run drain-to-deadline",
+  "visible_texts": [
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Processes",
+      "view_id": 339
+    },
+    {
+      "class": "Landroid/widget/Button;",
+      "text": "OK",
+      "view_id": 340
+    },
+    {
+      "class": "Landroid/widget/TextView;",
+      "text": "Ouch! There was some problem when retrieving the system processes.",
+      "view_id": 344
+    }
+  ]
+}

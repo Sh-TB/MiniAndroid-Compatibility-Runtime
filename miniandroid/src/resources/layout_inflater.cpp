@@ -6089,6 +6089,52 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
             int y = ct;
             for (uint32_t cid : kids) {
                 auto* cn = views->find_node(cid);
+                // ── F-NEW-876 (S40, #599): the DEX-onLayout authority law.
+                // AOSP ViewRootImpl.performLayout → View.layout dispatches
+                // the container's OVERRIDDEN onLayout — its child.layout()
+                // calls (through the ViewShadow layout store,
+                // dex_layout_frame == true, F-NEW-762 PARENT-LOCAL
+                // convention: (0,0) = the container's top-left, padding
+                // NOT included) are the placement authority for its
+                // children. The generic vertical stack is the FALLBACK for
+                // containers the runtime emulates; running it over a live
+                // DEX frame every pass overwrote the appcompat Toolbar's
+                // own placement (title at (100,10,335,137) → stacked at
+                // (0,147,1080,147) below the bar, menu at y=294/441/…,
+                // covered by the sibling ScrollView — the S39 F-NEW-876
+                // frontier). Guard 1: only a LIVE DEX frame (written since
+                // the last pass — the Task walk clears the flag on every
+                // node it assigns) defers; fallback-placed children stack
+                // as before. Guard 2: the DEX frame is parent-local while
+                // the stack writes window-absolute frames; they coincide
+                // ONLY when the container itself sits at the window
+                // origin (t.left/t.top — the container's own task rect,
+                // NOT the padded content box) — preserve exactly there
+                // (the toolbar case). A non-origin container (RecyclerView
+                // mid-screen) keeps today's stack-and-clobber behavior
+                // until the renderer-side parent-origin rebasing law (the
+                // pinned frontier; the RV corpus renders correctly
+                // through the absolute stack today — do NOT regress it).
+                if (cn->dex_layout_frame && cn->laid_out &&
+                    t.left == 0 && t.top == 0) {
+                    static const bool f876_diag =
+                        std::getenv("MINIANDROID_F876_DIAG") != nullptr;
+                    if (f876_diag) {
+                        static thread_local uint64_t f876_n = 0;
+                        if (f876_n < 32) {
+                            f876_n++;
+                            fprintf(stderr,
+                                    "[F876-PRESERVE] child=%u %s keeps DEX "
+                                    "frame (%d,%d %dx%d) — generic stack "
+                                    "skipped (container %u at origin)\n",
+                                    cid, cn->class_desc.c_str(),
+                                    cn->measured_left, cn->measured_top,
+                                    cn->measured_width, cn->measured_height,
+                                    n->view_id);
+                        }
+                    }
+                    continue;  // the DEX frame stands
+                }
                 // TRAIN-58 (S144) the Lt4; frame law — R-NEW-347 ONE-STORE
                 // read: a wrap/unset-lp child of a generic (R8-mangled,
                 // framework-unresolved) ViewGroup sizes from its DEX measure

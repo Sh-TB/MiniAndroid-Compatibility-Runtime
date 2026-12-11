@@ -1,0 +1,796 @@
+[*] TRACE-LIVE enabled (bounded default preset: boot+gfx+provenance+file-io, failure-first)
+[*] DUMP-VIEW-TREE enabled (view_tree.json after final capture)
+[*] MAX-SECONDS enabled (30 s wall-clock soft budget)
+[*] Running APK: /home/z/my-project/research/a2048.apk
+[*] Output directory: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s40/regress_a2048
+[ROUTE] NO_PROFILE for stem=a2048 — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[TRACE] 1 RUN_START state=apk=/home/z/my-project/research/a2048.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=2
+[BOOT-RSS] stage=load_apk rss_mb=13.0352
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$dimen; offset=0x172643 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$dimen; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$drawable; offset=0x17264e static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$drawable; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$id; offset=0x172654 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$id; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$layout; offset=0x17265a static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$layout; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$menu; offset=0x172660 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$menu; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$string; offset=0x172666 static_fields=20 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$string; with_defaults=20/20
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$style; offset=0x1726cb static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$style; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lcom/uberspot/a2048/R$xml; offset=0x1726d6 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lcom/uberspot/a2048/R$xml; with_defaults=2/2
+[EXP062-SV] parse_static_values for Lde/cketti/library/changelog/R$string; offset=0x1726e1 static_fields=16 with_defaults=0
+[EXP062-SV-DONE] Lde/cketti/library/changelog/R$string; with_defaults=16/16
+[EXP062-SV] parse_static_values for Lde/cketti/library/changelog/R$xml; offset=0x1726d6 static_fields=2 with_defaults=0
+[EXP062-SV-DONE] Lde/cketti/library/changelog/R$xml; with_defaults=2/2
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=37
+[BOOT-RSS] stage=parse_dex rss_mb=22.1445
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/research/a2048.apk named_ids=30 types=8
+[S124-FWRES] framework-res table NOT FOUND (degrading to generated attr-default table)
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=60
+[BOOT-RSS] stage=initialize_runtime rss_mb=32.7461
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=63
+[BOOT-RSS] stage=load_classes rss_mb=32.7461
+[TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
+[DATA-ROOT] fresh-data-per-run: reset com.uberspot.a2048 (removed 0 entries)
+[DATA-ROOT] fresh-data-per-run: reset com.uberspot.a2048 (removed 0 entries)
+[DATA-ROOT] context package = com.uberspot.a2048 (data dir runtime/data/data/data/com.uberspot.a2048)
+[S123-ACTION-REG] activities=1 action_targets=1
+FONT_SOURCE apk=/home/z/my-project/research/a2048.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 1219 entries (1169 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'com.uberspot.a2048.MainActivity'
+[ARSC-VALUES] apk=/home/z/my-project/research/a2048.apk strings=20 colors=0 dimens=2 bools=0 integers=0 raw=0 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "2048" (resid @0x7f050001)
+[A7b] icon @0x7f020000 -> res/drawable-xxhdpi-v4/ic_launcher.png (6100 bytes) DECODED 144x144 rgba rgba_bytes=82944 fnv1a=0x7406bb6d7e9f8701
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=51)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE-AUTO] runtime/data/data/app ok=1 install store absent — nothing to auto-index
+[C7-W8] install-store auto-index root=runtime/data packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] com.uberspot.a2048 ok=1 components: a=1 s=0 r=0 p=0
+[R341-APP] default Application bound: obj#14
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lcom/uberspot/a2048/MainActivity;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lcom/uberspot/a2048/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+[F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=15)
+[MEM] method_exit: Lcom/uberspot/a2048/MainActivity;.<init> insns=2 RSS=37.1523 MB
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.attachBaseContext dex_report=YES
+[F875-TITLE] activity Lcom/uberspot/a2048/MainActivity; obj#15 title="2048" (ActivityInfo.loadLabel law)
+[U0113-ACTIVITY] activity heap object #15 (Lcom/uberspot/a2048/MainActivity;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lcom/uberspot/a2048/MainActivity;' id=15
+[TRY-ENTRY] Landroid/app/Activity;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=46 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.requestWindowFeature dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[S71-ANCESTRY] re-dispatch Lcom/uberspot/a2048/MainActivity; as Landroid/app/Activity; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Lcom/uberspot/a2048/MainActivity;
+[S186I-STUB] Landroid/content/Context;.requestWindowFeature argc=2 caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[SGET] class=Lcom/uberspot/a2048/MainActivity; method=onCreate pc=11 field=Landroid/os/Build$VERSION;.SDK_INT value=35
+[W15-C16] dest=8 lit=11 rf_size=13
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.getWindow dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Lcom/uberspot/a2048/MainActivity; recv_oid=15 act_oid=15)
+[TRY-ENTRY] Landroid/view/Window;.setFlags dex_report=YES
+[REC-MISS] Landroid/view/Window;.setFlags caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[EXP062-INIT] Lcom/uberspot/a2048/MainActivity; static_fields=5 with_defaults=5
+[CLASS_INIT] class=Lcom/uberspot/a2048/MainActivity; method=<clinit> bytecode_size=4
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.<clinit> dex_report=YES
+[CLASS_INIT] class=Lcom/uberspot/a2048/MainActivity; method=<clinit> result=OK engine=0x7fff83dea178 storage_size=42
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.isFullScreen dex_report=YES
+[TRY-ENTRY] Landroid/preference/PreferenceManager;.getDefaultSharedPreferences dex_report=YES
+[REC-MISS] Landroid/preference/PreferenceManager;.getDefaultSharedPreferences caller=Lcom/uberspot/a2048/MainActivity;.isFullScreen
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDefaultSharedPreferences class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDefaultSharedPreferences class=Landroid/app/Activity;
+[SGET] class=Lcom/uberspot/a2048/MainActivity; method=isFullScreen pc=6 field=Lcom/uberspot/a2048/MainActivity;.DEF_FULLSCREEN value=1
+[F-NEW-801-PREFS-A] getBoolean key=is_fullscreen_pref handled_heap=0
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.applyFullScreen dex_report=YES
+[W15-C16] dest=1 lit=1024 rf_size=4
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.getWindow dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Lcom/uberspot/a2048/MainActivity; recv_oid=15 act_oid=15)
+[TRY-ENTRY] Landroid/view/Window;.clearFlags dex_report=YES
+[REC-MISS] Landroid/view/Window;.clearFlags caller=Lcom/uberspot/a2048/MainActivity;.applyFullScreen
+[S186I-STUB] Landroid/view/Window;.clearFlags argc=2 caller=Lcom/uberspot/a2048/MainActivity;.applyFullScreen
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.getContentResolver dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getContentResolver class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getContentResolver class=Landroid/app/Activity;
+[TRY-ENTRY] Landroid/provider/Settings$System;.getInt dex_report=YES
+[REC-MISS] Landroid/provider/Settings$System;.getInt caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[S186I-STUB] Landroid/provider/Settings$System;.getInt argc=2 caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.getResources dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[TRY-ENTRY] Landroid/content/res/Resources;.getConfiguration dex_report=YES
+[REC-MISS] Landroid/content/res/Resources;.getConfiguration caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[TRY-ENTRY] Lcom/uberspot/a2048/MainActivity;.setContentView dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Lcom/uberspot/a2048/MainActivity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Lcom/uberspot/a2048/MainActivity; args=1 arg0_kind=0 arg0_int=2130903040
+[U007-INFLATE] setContentView(layoutResId=0x7f030000)
+[U007-INFLATE] root_id=22 views=2 strings=0 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=22 recorded for first-traversal attach+measure
+[EXP062-INIT] Lde/cketti/library/changelog/ChangeLog; static_fields=4 with_defaults=4
+[TRY-ENTRY] Lde/cketti/library/changelog/ChangeLog;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/preference/PreferenceManager;.getDefaultSharedPreferences dex_report=YES
+[REC-MISS] Landroid/preference/PreferenceManager;.getDefaultSharedPreferences caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDefaultSharedPreferences class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDefaultSharedPreferences class=Landroid/app/Activity;
+[F-NEW-801-PREFS-A] getInt key=ckChangeLog_last_version_code handled_heap=0
+[REC-MISS] Landroid/app/Activity;.getPackageManager caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getPackageManager caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[REC-MISS] Landroid/content/Context;.getPackageManager caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[REC-MISS] Landroid/content/Context;.getPackageManager caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getPackageManager class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getPackageManager class=Landroid/app/Activity;
+[REC-MISS] Landroid/app/Activity;.getPackageName caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getPackageName caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[REC-MISS] Landroid/content/Context;.getPackageName caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[REC-MISS] Landroid/content/Context;.getPackageName caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getPackageName class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getPackageName class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/pm/PackageManager;.getPackageInfo caller=Lde/cketti/library/changelog/ChangeLog;.<init>
+[REC-MISS] Landroid/webkit/WebView;.<init> caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[EXP062-INIT] Lde/cketti/library/changelog/R$string; static_fields=16 with_defaults=16
+[SGET] class=Lde/cketti/library/changelog/ChangeLog; method=getLog pc=26 field=Lde/cketti/library/changelog/R$string;.changelog_version_format value=2131034118
+[REC-MISS] Landroid/content/res/Resources;.getString caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[RES-F136] getString resid=0x7f050006 → "Version %s"
+[EXP062-INIT] Lde/cketti/library/changelog/R$xml; static_fields=2 with_defaults=2
+[SGET] class=Lde/cketti/library/changelog/ChangeLog; method=getMasterChangeLog pc=0 field=Lde/cketti/library/changelog/R$xml;.changelog_master value=2130968577
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/res/Resources;.getXml caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[F-CSW-3] getXml typed attr seq: 18 tags, obj#31
+[371-XML] xml_parser_for_resid resid=0x7f040001 -> res/xml/changelog_master.xml (1247 text bytes) obj#31
+[REC-MISS] Landroid/util/SparseArray;.<init> caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[F-NEW-334] SparseArray law: <init> recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <changelog>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/lang/Integer;.parseInt caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[PARSE] Ljava/lang/Integer;.parseInt("23", radix 10) → 23
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Added Esperanto and Dutch (thx R"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Fix bug with floating windows (t"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Landroid/util/SparseArray;.put caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[F-NEW-334] SparseArray law: put recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/lang/Integer;.parseInt caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[PARSE] Ljava/lang/Integer;.parseInt("22", radix 10) → 22
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Limit undo button to last 50 sta"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Landroid/util/SparseArray;.put caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[F-NEW-334] SparseArray law: put recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/lang/Integer;.parseInt caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[PARSE] Ljava/lang/Integer;.parseInt("21", radix 10) → 21
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Added changelog in app
+    "
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Landroid/util/SparseArray;.put caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[F-NEW-334] SparseArray law: put recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/lang/Integer;.parseInt caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[PARSE] Ljava/lang/Integer;.parseInt("20", radix 10) → 20
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Added undo button (thx to fragge"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Landroid/util/SparseArray;.put caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[F-NEW-334] SparseArray law: put recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/lang/Integer;.parseInt caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[PARSE] Ljava/lang/Integer;.parseInt("19", radix 10) → 19
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Rebuilt apk with new build tools"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Landroid/util/SparseArray;.put caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[F-NEW-334] SparseArray law: put recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/lang/Integer;.parseInt caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[PARSE] Ljava/lang/Integer;.parseInt("18", radix 10) → 18
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Added German, Spanish, Polish, S"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Added experimental night mode bu"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Minor optimizations to responsiv"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Landroid/util/SparseArray;.put caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[F-NEW-334] SparseArray law: put recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/lang/Integer;.parseInt caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[PARSE] Ljava/lang/Integer;.parseInt("18", radix 10) → 18
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → START_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → TEXT "Added greek and french app trans"
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getText caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <change>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[XML-PULL] next → END_TAG <release>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Landroid/util/SparseArray;.put caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[F-NEW-334] SparseArray law: put recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.parseReleaseTag
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → END_TAG <changelog>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → END_DOCUMENT
+[REC-MISS] Landroid/content/res/XmlResourceParser;.close caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[S186I-STUB] Lorg/xmlpull/v1/XmlPullParser;.close argc=1 caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[SGET] class=Lde/cketti/library/changelog/ChangeLog; method=getLocalizedChangeLog pc=0 field=Lde/cketti/library/changelog/R$xml;.changelog value=2130968576
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/res/Resources;.getXml caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[F-CSW-3] getXml typed attr seq: 1 tags, obj#47
+[371-XML] xml_parser_for_resid resid=0x7f040000 -> res/xml/changelog.xml (14 text bytes) obj#47
+[REC-MISS] Landroid/util/SparseArray;.<init> caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[F-NEW-334] SparseArray law: <init> recv=48 caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getEventType caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → START_TAG <changelog>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.getName caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → END_TAG <changelog>
+[REC-MISS] Lorg/xmlpull/v1/XmlPullParser;.next caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLog
+[XML-PULL] next → END_DOCUMENT
+[REC-MISS] Landroid/content/res/XmlResourceParser;.close caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[S186I-STUB] Lorg/xmlpull/v1/XmlPullParser;.close argc=1 caller=Lde/cketti/library/changelog/ChangeLog;.readChangeLogFromResource
+[REC-MISS] Landroid/util/SparseArray;.size caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[F-NEW-334] SparseArray law: size recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.size caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[F-NEW-334] SparseArray law: size recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.keyAt caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[F-NEW-334] SparseArray law: keyAt recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[F-NEW-334] SparseArray law: get recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[F-NEW-334] SparseArray law: get recv=48 caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.keyAt caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[F-NEW-334] SparseArray law: keyAt recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[F-NEW-334] SparseArray law: get recv=32 caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.keyAt caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.keyAt caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.keyAt caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.keyAt caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Landroid/util/SparseArray;.get caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/List;.add caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/Collections;.sort caller=Lde/cketti/library/changelog/ChangeLog;.getChangeLog
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S27-W5-ITER-MINT] it=o51 src=o49 live_n=6
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[EXP093-STRFMT] String.format("Version %s", n=1) → "Version 1.91"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S27-W5-ITER-MINT] it=o53 src=o45 live_n=1
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[EXP093-STRFMT] String.format("Version %s", n=1) → "Version 1.96"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S27-W5-ITER-MINT] it=o55 src=o41 live_n=1
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.hasNext recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S24-W2-IFACE-DIAG] declared=Ljava/util/Iterator;.next recv_class=Ljava/util/Iterator;
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[EXP093-STRFMT] String.format("Version %s", n=1) → "Version 2.0"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S27-W5-ITER-MINT] it=o57 src=o39 live_n=1
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[EXP093-STRFMT] String.format("Version %s", n=1) → "Version 2.05"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S27-W5-ITER-MINT] it=o59 src=o37 live_n=1
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[EXP093-STRFMT] String.format("Version %s", n=1) → "Version 2.06"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S27-W5-ITER-MINT] it=o61 src=o35 live_n=1
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[EXP093-STRFMT] String.format("Version %s", n=1) → "Version 2.08"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/List;.iterator caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[S27-W5-ITER-MINT] it=o63 src=o33 live_n=2
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.next caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/util/Iterator;.hasNext caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lde/cketti/library/changelog/ChangeLog;.getLog
+[REC-MISS] Landroid/webkit/WebView;.loadDataWithBaseURL caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[WV-CLS] registered elem=58 ctx2d=59 grad=63 style=0
+[WV-ENGINE] parsed: nodes(doc)=0 inline scripts, 0 external scripts, title=""
+[WV-ENGINE] css rules=3
+[WV-CONSOLE] [SMOKE] canvas ok
+[WV-CONSOLE] [SMOKE] ctx ok
+[WV-CONSOLE] [SMOKE] grad ok
+[WV-CONSOLE] [SMOKE] addColorStop ok
+[WV-CONSOLE] [SMOKE] fillStyle ok
+[WV-CONSOLE] [SMOKE] classList ok
+[WV-CONSOLE] [SMOKE] style ok
+[WV-CONSOLE] [SMOKE] setTimeout ok
+[WV-CONSOLE] [SMOKE] rAF ok
+[WV-CONSOLE] [SMOKE] raf-typeof ok
+[WV-CONSOLE] [SMOKE] raf-window-typeof ok
+[WV-CONSOLE] [SMOKE] raf-direct ok
+[WV-CONSOLE] [SMOKE] localStorage ok
+[WV-DOC] getElementById MISS: "game"
+[WV-CONSOLE] [SMOKE] getElementById ok
+[WV-CONSOLE] [SMOKE] body ok
+[WV-AUDIO] AudioContext ctor entered
+[WV-CONSOLE] [SMOKE] AudioContext ok
+[WV-CONSOLE] [SMOKE] Intl ok
+[WV-CONSOLE] [SMOKE] URL ok
+[WV-CONSOLE] [SMOKE] btoa ok
+[WV-CONSOLE] [WV-SMOKE] all ok
+[WV-ENGINE] scripts executed=0 js_errors=0 draw_calls=0 raf_pending=2 timers=1 script_ms=0
+[WV-LOAD] loadData → engine ok: view=o29 base=assets/_loaddata_.html bytes=405
+[F085-WV] loadData: webview=o29 mime=text/html bytes=405 text_chars=0
+[REC-MISS] Landroid/app/AlertDialog$Builder;.<init> caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[DIALOG] new Builder window obj=64 idx=0
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[SGET] class=Lde/cketti/library/changelog/ChangeLog; method=getDialog pc=35 field=Lde/cketti/library/changelog/R$string;.changelog_full_title value=2131034114
+[REC-MISS] Landroid/content/res/Resources;.getString caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[RES-F136] getString resid=0x7f050002 → "Change Log"
+[REC-MISS] Landroid/app/AlertDialog$Builder;.setTitle caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/app/AlertDialog$Builder;.setView caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/app/AlertDialog$Builder;.setCancelable caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/content/Context;.getResources caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[SGET] class=Lde/cketti/library/changelog/ChangeLog; method=getDialog pc=60 field=Lde/cketti/library/changelog/R$string;.changelog_ok_button value=2131034115
+[REC-MISS] Landroid/content/res/Resources;.getString caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[RES-F136] getString resid=0x7f050003 → "OK"
+[REC-MISS] Landroid/app/AlertDialog$Builder;.setPositiveButton caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[REC-MISS] Landroid/app/AlertDialog$Builder;.create caller=Lde/cketti/library/changelog/ChangeLog;.getDialog
+[DIALOG] create() -> dialog obj=66 title="Change Log"
+[REC-MISS] Landroid/app/AlertDialog;.show caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[DIALOG-DECOR] built decor tree root_id=700000 rows=3
+[DIALOG-LAYOUT] frame=(80,688 920x544) items=0 title="Change Log" msg_lines=1
+[R394-LAYOUT] decor nodes bounded frame=(80,688 920x544) buttons=1
+[DIALOG] show() obj=66 decor_root=700000 items=0
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131296256
+[EXP088-B-DBG] findViewById: target=0x7f090000 content_view_id=16 registry=YES
+[EXP088-B] findViewById(0x7f090000) → view_id=23
+[REC-MISS] Landroid/webkit/WebView;.getSettings caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[F085-WV] getSettings: webview=o23 -> settings=o67
+[REC-MISS] Landroid/webkit/WebSettings;.setJavaScriptEnabled caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebSettings;.setDomStorageEnabled caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebSettings;.setDatabaseEnabled caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[F817-LIVE-PROBE] class=Landroid/webkit/WebSettings$RenderPriority; field=HIGH
+[SGET-MISS] key=Landroid/webkit/WebSettings$RenderPriority;.HIGH storage_size=64 same_class_keys=0 engine=0x7fff83dea178
+[SGET] class=Lcom/uberspot/a2048/MainActivity; method=onCreate pc=115 field=Landroid/webkit/WebSettings$RenderPriority;.HIGH obj_id=0
+[REC-MISS] Landroid/webkit/WebSettings;.setRenderPriority caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getFilesDir class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getFilesDir class=Landroid/app/Activity;
+[R347-FILE] getParentFile path="/data/data/com.uberspot.a2048/files" -> File o70
+[R347-FILE] getPath path="/data/data/com.uberspot.a2048" -> "/data/data/com.uberspot.a2048"
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebSettings;.setDatabasePath caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebView;.loadUrl caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[WV-CLS] registered elem=58 ctx2d=59 grad=63 style=64
+[WV-ENGINE] parsed: nodes(doc)=0 inline scripts, 11 external scripts, title=""
+[WV-RES] #1 type=style status=200 bytes=22220 src=apk-asset consumer=stylesheet url=style/main.css
+[WV-CSS] external style/main.css rules=155
+[WV-ENGINE] css rules=155
+[WV-CONSOLE] [SMOKE] canvas ok
+[WV-CONSOLE] [SMOKE] ctx ok
+[WV-CONSOLE] [SMOKE] grad ok
+[WV-CONSOLE] [SMOKE] addColorStop ok
+[WV-CONSOLE] [SMOKE] fillStyle ok
+[WV-CONSOLE] [SMOKE] classList ok
+[WV-CONSOLE] [SMOKE] style ok
+[WV-CONSOLE] [SMOKE] setTimeout ok
+[WV-CONSOLE] [SMOKE] rAF ok
+[WV-CONSOLE] [SMOKE] raf-typeof ok
+[WV-CONSOLE] [SMOKE] raf-window-typeof ok
+[WV-CONSOLE] [SMOKE] raf-direct ok
+[WV-CONSOLE] [SMOKE] localStorage ok
+[WV-DOC] getElementById MISS: "game"
+[WV-CONSOLE] [SMOKE] getElementById ok
+[WV-CONSOLE] [SMOKE] body ok
+[WV-AUDIO] AudioContext ctor entered
+[WV-CONSOLE] [SMOKE] AudioContext ok
+[WV-CONSOLE] [SMOKE] Intl ok
+[WV-CONSOLE] [SMOKE] URL ok
+[WV-CONSOLE] [SMOKE] btoa ok
+[WV-CONSOLE] [WV-SMOKE] all ok
+[WV-RES] #2 type=script status=200 bytes=220 src=apk-asset consumer=script-exec url=js/bind_polyfill.js
+[WV-RES] #3 type=script status=200 bytes=1794 src=apk-asset consumer=script-exec url=js/classlist_polyfill.js
+[WV-RES] #4 type=script status=200 bytes=890 src=apk-asset consumer=script-exec url=js/animframe_polyfill.js
+[WV-RES] #5 type=script status=200 bytes=4656 src=apk-asset consumer=script-exec url=js/keyboard_input_manager.js
+[WV-RES] #6 type=script status=200 bytes=5024 src=apk-asset consumer=script-exec url=js/html_actuator.js
+[WV-RES] #7 type=script status=200 bytes=2526 src=apk-asset consumer=script-exec url=js/grid.js
+[WV-RES] #8 type=script status=200 bytes=594 src=apk-asset consumer=script-exec url=js/tile.js
+[WV-RES] #9 type=script status=200 bytes=3493 src=apk-asset consumer=script-exec url=js/local_storage_manager.js
+[WV-RES] #10 type=script status=200 bytes=9276 src=apk-asset consumer=script-exec url=js/game_manager.js
+[WV-RES] #11 type=script status=200 bytes=197 src=apk-asset consumer=script-exec url=js/application.js
+[WV-RES] #12 type=script status=200 bytes=583 src=apk-asset consumer=script-exec url=js/nightmode.js
+[WV-ENGINE] scripts executed=11 js_errors=0 draw_calls=0 raf_pending=3 timers=1 script_ms=1
+[WV-LOAD] loadUrl → engine ok: view=o23 doc=assets/2048/index.html bytes=3487
+[F085-WV] loadUrl/postUrl: webview=o23 url="file:///android_asset/2048/index.html"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplication class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplication class=Landroid/app/Activity;
+[REC-MISS] Landroid/widget/Toast;.makeText caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[TOAST] makeText obj=71 text="" resid=2131034120
+[REC-MISS] Landroid/widget/Toast;.show caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[TOAST] show() text=""
+[REC-MISS] Landroid/webkit/WebView;.setOnTouchListener caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getApplicationContext class=Lcom/uberspot/a2048/MainActivity;
+[REC-MISS] Landroid/widget/Toast;.makeText caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[TOAST] makeText obj=73 text="" resid=2131034119
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lcom/uberspot/a2048/MainActivity; runtime_class=Lcom/uberspot/a2048/MainActivity;
+[G07-LIFECYCLE] Lcom/uberspot/a2048/MainActivity;.onStart() dispatched via DEX engine (ok=0, instructions=0)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lcom/uberspot/a2048/MainActivity; runtime_class=Lcom/uberspot/a2048/MainActivity;
+[G07-LIFECYCLE] Lcom/uberspot/a2048/MainActivity;.onResume() dispatched via DEX engine (ok=0, instructions=0)
+[EXP088-PHASE-B] ViewShadow found: 0x5648347350f0 clickables: 1
+[EXP088-PHASE-B] clickable view_id=700003 class=Landroid/widget/Button; listener_id=65
+[EXP088-PHASE-B] dispatching click on view_id=700003
+[UI-EVENT] event=DIALOG_CLICK dialog_obj=66 which=-1 listener=65
+[REC-MISS] Landroid/preference/PreferenceManager;.getDefaultSharedPreferences caller=Lde/cketti/library/changelog/ChangeLog;.updateVersionInPreferences
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDefaultSharedPreferences class=Lcom/uberspot/a2048/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getDefaultSharedPreferences class=Landroid/app/Activity;
+[REC-MISS] Landroid/content/SharedPreferences;.edit caller=Lde/cketti/library/changelog/ChangeLog;.updateVersionInPreferences
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.putInt caller=Lde/cketti/library/changelog/ChangeLog;.updateVersionInPreferences
+[REC-MISS] Landroid/content/SharedPreferences$Editor;.commit caller=Lde/cketti/library/changelog/ChangeLog;.updateVersionInPreferences
+[PREFS] Saved com.uberspot.a2048_preferences.xml (2 entries, atomic, escaped)
+[UI-EVENT] event=DIALOG_CLICK result=DISPATCHED
+[DIALOG] dismiss_dialog(obj=66)
+[EXP088-PHASE-B] dispatch_click(700003) → OK
+[EXP088-PHASE-B] No LoginActivity created after clicking all views
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=1169 nodes=7 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebView;.onAttachedToWindow caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebView;.onAttachedToWindow caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/TextView;.onAttachedToWindow caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onAttachedToWindow caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/Button;.onAttachedToWindow caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=2 pending_cb=0 queue_size=0
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=114
+[BOOT-RSS] stage=execute_application rss_mb=56.2773
+[REC-MISS] Landroid/widget/LinearLayout;.dispatchApplyWindowInsets caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/widget/LinearLayout;.onApplyWindowInsets caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebView;.dispatchApplyWindowInsets caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[REC-MISS] Landroid/webkit/WebView;.onApplyWindowInsets caller=Lcom/uberspot/a2048/MainActivity;.onCreate
+[F384-ROOTINSETS] root=o22 cls=Landroid/widget/LinearLayout; insets=o75 dispatched=false
+[TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
+[CONT48-F1] eager R$ harvest: 11 classes, 30 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 1/30
+[IMG-RES-RENDER] populated resource_drawable_paths_: 0/30 R-names matched to APK drawable assets
+[ECR-ROOT] scalar content_view_id root=22
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[P0-1-ORDER] first-traversal attach wave root=22 attached=0 (attach strictly precedes measure)
+[V1-CONTENT-BOUNDS] root=22 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=22 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=23 class=Landroid/webkit/WebView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[WV-CSS] viewport=1080 active_rules=87
+[TEXTSHAPER] READY primary=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bold=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf fallback=/usr/share/fonts/truetype/freefont/FreeSerif.ttf emoji=/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf(strike=109) monospace=/home/z/my-project/lane_int/miniandroid/build/../runtime/data/fonts/DroidSansMono.ttf cjk=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+FONT_RESOLUTION source=SYSTEM bold=1 (app did not request an app face)
+[WV-RENDER] webview surface blitted: view=o23 rect=0,0 1080x1920
+[EXP092-COPY] fb has 268608 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 268608 non-white pixels
+[TRACE] 13 RENDER_OK state=nonwhite=268608 total=2073600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 16 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=194
+[BOOT-RSS] stage=render_frame rss_mb=83.6406
+[EXP061] View tree dumped: 2 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s40/regress_a2048/view_tree.json
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[TRACE] 19 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=364
+[BOOT-RSS] stage=capture_output rss_mb=91.4297
+[TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 11 classes, 30 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/30
+[ECR-ROOT] scalar content_view_id root=22
+[EXT01-WINBG] windowBackground=@0xff303030 rgb(48,48,48)
+[V1-CONTENT-BOUNDS] root=22 rect=(0,0,1080,1920)
+[EXP092-RENDER] node=22 class=Landroid/widget/LinearLayout; text="" children=1 depth=0 pos=(0,0) size=(1080x1920)
+[EXP092-RENDER] node=23 class=Landroid/webkit/WebView; text="" children=0 depth=1 pos=(0,0) size=(1080x1920)
+[WV-RENDER] webview surface blitted: view=o23 rect=0,0 1080x1920
+[EXP092-COPY] fb has 268608 non-white pixels out of 2073600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 268608 non-white pixels
+[TRACE] 23 RENDER_OK state=nonwhite=268608 total=2073600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 26 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[EXP061] View tree dumped: 2 nodes to /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s40/regress_a2048/view_tree.json
+[TRACE] 28 FRAME_ANALYSIS state=REAL_APP_CONTENT result=OK rf=CLASSIC_CANVAS
+
+=== Execution Result ===
+
+Status: SUCCESS ✅
+
+Message: Execution completed successfully [F-NEW-200 stub-census: 420 IMPLEMENTED, 5 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 0
+Frames Rendered: 2
+Execution Time: 592ms
+Errors: 0
+Warnings: 0
+
+Screenshot: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s40/regress_a2048/screenshot.png
+Report: /home/z/my-project/lane_int/miniandroid/evidence/coder06/v071_s40/regress_a2048/report.md

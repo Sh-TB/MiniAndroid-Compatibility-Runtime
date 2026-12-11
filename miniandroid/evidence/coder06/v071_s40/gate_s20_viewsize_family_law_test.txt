@@ -1,0 +1,14 @@
+PASS V1a getWidth = 1080 (default device law) 
+PASS V1b getHeight = 1920 
+PASS V3a getSize fills Point from device_config 
+PASS V3b Point.x == 1080, Point.y == 1920 
+PASS V2a getWidth follows override → 720 
+PASS V2b getHeight follows override → 1280 
+[RES] getDimension resid=0x7f060001 → 0px (0.0 — not resolved)
+PASS V4a getDimension fires (IMPLEMENTED, FLOAT return) 
+PASS V4b unresolved resid → honest 0.0f 
+[C9-10] DisplayMetrics <- device_config(): density=2.625 dpi=420 1080x1920
+PASS V5a getMetrics fills DisplayMetrics 
+PASS V5b widthPixels=1080 heightPixels=1920 density=2.625 
+
+10 passed, 0 failed

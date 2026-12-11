@@ -1,0 +1,20 @@
+== s39_activity_title_law (F-NEW-875, #599) ==
+  PASS  m1_preview_activity_label_resid — label_resid=0x7f0e003e
+  PASS  m2_config_activity_label_resid — captured
+  PASS  m3_about_activity_label_resid — captured
+  PASS  m4_application_label_resid — application_label_resid=0x7f0e001d
+  PASS  m5_unlabeled_activity_defaults_zero — 0/empty/empty — the fallback tail applies
+[EXP068] Built class→superclass map: 52 entries (2 from APK + 50 framework) — LinearLayout present: YES
+  PASS  setup_shadows_present — ActivityShadow + ViewShadow registered
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getTitle class=Landroid/app/Activity;
+  PASS  a1_gettitle_default_empty — getTitle() -> ""
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getTitle class=Landroid/app/Activity;
+  PASS  a2_loadlabel_store_serves_gettitle — getTitle() -> "CPU Stats"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setTitle class=Landroid/app/Activity;
+  PASS  a3_settitle_overwrites — stored title "CPU Stats (updated)"
+  PASS  a4_per_object_keying — act1 "CPU Stats (updated)" act2 "About"
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getTitle class=Landroid/app/Activity;
+[C013-HIER] getTitle dispatched via superclass chain: Le/i; -> Landroid/app/Activity; (declared=Le/i; receiver=Le/i;)
+  PASS  v1_nonnode_routes_to_activityshadow — getTitle() -> "Routed Title" (C013: Le/i -> Activity)
+  PASS  v2_webview_node_title_unchanged — getTitle() -> "Fixture Page"
+ALL PASS: 12 passed, 0 failed

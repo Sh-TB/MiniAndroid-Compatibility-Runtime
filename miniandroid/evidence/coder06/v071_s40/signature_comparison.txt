@@ -1,0 +1,24 @@
+--- regress_anothermon
+  activity: SAME  new='org.anothermonitor.ActivityMain' base='org.anothermonitor.ActivityMain'
+  apk_package: SAME  new='org.anothermonitor' base='org.anothermonitor'
+  events_total: SAME  new=36 base=36
+  events_retained: SAME  new=36 base=36
+  first_divergence: SAME  new=None base=None
+  first_failure_event: DRIFT  new={'cls': '', 'event': 'RUN_END', 'exception': '', 'method': '', 'seq': 36, 'stage': None, 'state': 'Execution completed successfully [F-016 exception-honesty: 3 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1318 IMPLEMENTED, 84 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]'} base={'cls': '', 'event': 'RUN_END', 'exception': '', 'method': '', 'seq': 36, 'stage': None, 'state': 'Execution completed successfully [F-016 exception-honesty: 3 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1393 IMPLEMENTED, 94 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]'}
+  failure_chain: SAME  new=5 events, base=5 events
+--- regress_cpuspy
+  activity: SAME  new='com.bvalosek.cpuspy.ui.HomeActivity' base='com.bvalosek.cpuspy.ui.HomeActivity'
+  apk_package: SAME  new='com.zoffcc.applications.cpuspy' base='com.zoffcc.applications.cpuspy'
+  events_total: SAME  new=30 base=30
+  events_retained: SAME  new=30 base=30
+  first_divergence: SAME  new=None base=None
+  first_failure_event: SAME  new=None base=None
+  failure_chain: SAME  new=2 events, base=2 events
+--- regress_a2048
+  activity: SAME  new='com.uberspot.a2048.MainActivity' base='com.uberspot.a2048.MainActivity'
+  apk_package: SAME  new='com.uberspot.a2048' base='com.uberspot.a2048'
+  events_total: SAME  new=30 base=30
+  events_retained: SAME  new=30 base=30
+  first_divergence: SAME  new={'actual': 'app_ops=0', 'expected': 'DRAW confirmed (boot contract)', 'last_successful_stage': 'LAYOUT', 'next_required_stage': 'FRAME', 'source': 'stage-machine-derivation', 'stage': 'DRAW'} base={'actual': 'app_ops=0', 'expected': 'DRAW confirmed (boot contract)', 'last_successful_stage': 'LAYOUT', 'next_required_stage': 'FRAME', 'source': 'stage-machine-derivation', 'stage': 'DRAW'}
+  first_failure_event: SAME  new=None base=None
+  failure_chain: SAME  new=1 events, base=1 events
