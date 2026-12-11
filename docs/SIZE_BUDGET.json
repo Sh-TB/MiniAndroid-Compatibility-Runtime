@@ -5,7 +5,7 @@
   "adopted": "S229 (#587 S213/S214; owner-approved in the #587 closeout thread)",
   "rule": "tracked path-summed bytes per top-level area; exceeding budget fails the validator unless a reviewed per-area exception records the reason+expiry; budgets were set at adoption with 10% headroom",
   "s_slim_readopted": "2026-11-23",
-  "s_slim_note": "budgets re-measured post-cleanup with +10% headroom; the evidence area is frozen — further growth requires a registry amendment",
+  "s_slim_note": "budgets re-measured post-cleanup with +10% headroom; the evidence area is frozen \u2014 further growth requires a registry amendment",
   "s19_amendment": "2026-12-10: areas re-measured after the S19 governance-repair relocations (docs/audit/PATH_AUDIT_20261210.md); every changed budget carries its per-area reason; no area was raised without a documented relocation"
  },
  "areas": {
@@ -88,7 +88,7 @@
    "review_trigger": "any tracked addition pushing the area over budget (S-SLIM re-adoption; growth beyond this fails the validator)",
    "measured_at_s_slim": 106444690,
    "measured_at_s19": 227167878,
-   "s19_amendment": "S19: +runtime_waves (68.7MB relocated from miniandroid/) +render100 +campaign_20261204 −download duplicates; budget re-set at the post-relocation census +10% headroom"
+   "s19_amendment": "S19: +runtime_waves (68.7MB relocated from miniandroid/) +render100 +campaign_20261204 \u2212download duplicates; budget re-set at the post-relocation census +10% headroom"
   },
   "examples": {
    "measured_at_adopted": 14293,
@@ -127,14 +127,15 @@
   },
   "miniandroid": {
    "measured_at_adopted": 29470637,
-   "budget_bytes": 55726675,
+   "budget_bytes": 72161896,
    "headroom_bytes": 3668737,
    "review_trigger": "any tracked addition pushing the area over budget (S-SLIM re-adoption; growth beyond this fails the validator)",
    "measured_at_s_slim": 69883368,
    "measured_at_s19": 36687363,
-   "s19_amendment": "S19: −build_dev (32.9MB, externalized) −evidence (68.7MB, relocated) −40 raw logs; budget restored to the S-SLIM level — no growth claim",
+   "s19_amendment": "S19: \u2212build_dev (32.9MB, externalized) \u2212evidence (68.7MB, relocated) \u221240 raw logs; budget restored to the S-SLIM level \u2014 no growth claim",
    "measured_at_s21": 50660614,
-   "s21_amendment": "S21: +13973251 bytes — the CODER-06 S34–S39 integration evidence (miniandroid/evidence/coder06; the raw per-call records the report-honesty law requires) after the pass-A redundancy shrink (−1 raw .ppm, −57 frame ticks, −9 byte-identical duplicates); budget re-measured with +10% headroom per the adoption convention; owner: the S21 integration review (#599/#745); expiry: the next evidence-consolidation wave"
+   "s21_amendment": "S21: +13973251 bytes \u2014 the CODER-06 S34\u2013S39 integration evidence (miniandroid/evidence/coder06; the raw per-call records the report-honesty law requires) after the pass-A redundancy shrink (\u22121 raw .ppm, \u221257 frame ticks, \u22129 byte-identical duplicates); budget re-measured with +10% headroom per the adoption convention; owner: the S21 integration review (#599/#745); expiry: the next evidence-consolidation wave",
+   "mc2_amendment": "S40+S41+C10 integration (mc2, 2026-12-11): the coder-06 v071_s40/s41 evidence payloads (the law-test receipts, journey frames, regression baselines \u2014 the provenance record) grew the area 50.66MB -> 65.60MB. Amended to measured + 10% headroom per the S21 adoption convention; reason=provenance-evidence retention, owner=mc2 integration, expiry=2027-06-30"
   },
   "plugins": {
    "measured_at_adopted": 92344,
@@ -185,7 +186,7 @@
    "review_trigger": "any tracked addition pushing the area over budget (S-SLIM re-adoption; growth beyond this fails the validator)",
    "measured_at_s_slim": 11998806,
    "measured_at_s19": 13082818,
-   "s19_amendment": "S19: −publication_queue −patches −preserved-untracked −loose handoff mds (all relocated to their owning areas); under budget"
+   "s19_amendment": "S19: \u2212publication_queue \u2212patches \u2212preserved-untracked \u2212loose handoff mds (all relocated to their owning areas); under budget"
   },
   "tests": {
    "measured_at_adopted": 53510,
@@ -201,7 +202,7 @@
    "review_trigger": "any tracked addition pushing the area over budget",
    "measured_at_s_slim": 503560,
    "measured_at_s19": 545697,
-   "s19_amendment": "S19: −mdebs (57MB externalized with the pinned fetch recipe; see docs/build/MINGW_DEBS_LEDGER.md)"
+   "s19_amendment": "S19: \u2212mdebs (57MB externalized with the pinned fetch recipe; see docs/build/MINGW_DEBS_LEDGER.md)"
   },
   "upstream": {
    "measured_at_adopted": 24570928,

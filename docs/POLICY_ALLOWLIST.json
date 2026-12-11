@@ -38477,6 +38477,150 @@
    "reason": "historical coder-06 S40 lane regression record (the lane sandbox's absolute paths recorded verbatim in run JSON/trace output; not a runtime dependency)",
    "owner": "mc2 integration (S40)",
    "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/exp031_5/traces/com.uberspot.a2048/execution_summary.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/file_io_trace.jsonl",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/gfx_provenance.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/lifecycle_trace.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/report.md",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/stage_lifecycle.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/trace.jsonl",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/trace_summary.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/exp031_5/traces/org.anothermonitor/execution_summary.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/file_io_trace.jsonl",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/gfx_provenance.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/lifecycle_trace.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/report.md",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/stage_lifecycle.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/trace.jsonl",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_anothermon/trace_summary.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/exp031_5/traces/com.zoffcc.applications.cpuspy/execution_summary.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/file_io_trace.jsonl",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/gfx_provenance.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/lifecycle_trace.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/report.md",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/stage_lifecycle.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/trace.jsonl",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_cpuspy/trace_summary.json",
+   "reason": "historical coder-06 S41 lane regression record (absolute lane paths recorded verbatim in run output; not a runtime dependency)",
+   "owner": "mc2 integration (S41)",
+   "expiry": "2027-06-30"
   }
  ],
  "machine_paths_maintained_records": [
@@ -40282,6 +40426,12 @@
    "path": "miniandroid/evidence/coder06/v071_s40/regress_a2048/trace_summary.json",
    "reason": "the known a2048 classifier face (app_draw_ops=0 with REAL_APP_CONTENT verdict) \u2014 the same family allowlisted in the S21 governance repair; the a2048 ownership-classifier reconciliation is a documented open item",
    "owner": "mc2 integration (S40)",
+   "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/coder06/v071_s41/regress_a2048/trace_summary.json",
+   "reason": "the known a2048 classifier face (app_draw_ops=0 with REAL_APP_CONTENT verdict) \u2014 the same family allowlisted in the S21/S40 repairs",
+   "owner": "mc2 integration (S41)",
    "expiry": "2027-06-30"
   }
  ]
