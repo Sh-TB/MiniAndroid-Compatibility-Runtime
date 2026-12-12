@@ -82,3 +82,18 @@ paths (`haptics`/`haptics_engine` prefs probing), not boundary failures.
 Evidence files: this directory (the pre-fix failure, the post-fix runs ×2, the CPU Stats
 journey log + About frame). Machine-readable session evidence outside the repo:
 `evidence_main/phase10/` (fresh 12-issue API audit + the four_app run dirs).
+
+## Governance note (mc4, 2026-12-12 — the policy-gate repair)
+
+The four raw console logs originally committed with this wave
+(`cpustats_s41_journey_public_main.log`, `droidtop_interact_fixed{,_rerun}.log`,
+`droidtop_interact_prefix.log`) were REMOVED in the governance repair commit:
+the policy validator's FORBIDDEN_CLASS "raw log/output residue" law (§172.5)
+fails on them. The run receipts they carried are preserved in (a) this README's
+command/evidence tables, (b) the tracked click-test report JSONs and PNGs, and
+(c) the original issue receipt: #748 comment 7632782375. The over-threshold
+About-face PNG (200,332 B) received its narrow per-file IMAGE_EXCEPTIONS entry
+(pixel-exact-provenance: the 8-processor cpuinfo text the evidence exists to
+show; a JPEG derivative would blur it). policy_validator after repair: 0
+violations. Found by the mc4 session's pre-push gate — the phase-10 claim of
+"0 violations" was evidently made before these evidence files were staged.

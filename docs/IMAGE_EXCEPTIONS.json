@@ -72,6 +72,16 @@
    "source_sha256": "cef4e0507737306ceb5bf5e7af2599bd1153fdae4159650a5563c915b66ef6ae",
    "measured_bytes": 160011,
    "expiry": "2027-06-30"
+  },
+  {
+   "path": "miniandroid/evidence/phase10/droidtop_f886/cpustats_about_public_main_frame009.png",
+   "owner": "mc4 governance repair (MISSION 11, the pre-push policy gate)",
+   "evidence_claim_id": "F-NEW-886 / PHASE 10 four-app campaign \u2014 the CPU Stats About-face frame-009 proof (Version 2.2.2 [r26] + the 8-processor cpuinfo dump rendered)",
+   "reason_class": "pixel-exact",
+   "reason": "the About-face journey frame (1080x1920, the no-downscale evidence law); the VLM-verified About-screen completion proof; the fine cpuinfo text the evidence exists to show would blur under a JPEG derivative; byte-exact frame identity is the cross-session determinism anchor",
+   "source_sha256": "f4f0829a25c45333b68439fb48766c5c136b8cce5874e01163204990d491abff",
+   "measured_bytes": 200332,
+   "expiry": "2027-06-30"
   }
  ]
 }
