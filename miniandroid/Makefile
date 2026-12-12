@@ -141,6 +141,10 @@ DALVIK_SPLIT_PARTS = dex/dalvik_engine_core.cpp dex/dalvik_engine_invoke.cpp \
 	dex/dalvik_bridge_domain_android_core.cpp \
 	dex/dalvik_bridge_domain_ui_graphics.cpp \
 	dex/dalvik_bridge_domain_app_runtime.cpp \
+	dex/dalvik_bridge_domain_app_runtime_p1.cpp \
+	dex/dalvik_bridge_domain_app_runtime_p2.cpp \
+	dex/dalvik_bridge_domain_app_runtime_p3.cpp \
+	dex/dalvik_bridge_domain_app_runtime_p4.cpp \
 	dex/dalvik_bridge_domain_io_lang.cpp
 ifeq ($(DALVIK_SPLIT),0)
 CORE_SOURCES := $(filter-out $(addprefix $(SRCDIR)/,$(DALVIK_SPLIT_PARTS)),$(CORE_SOURCES))

@@ -14,6 +14,10 @@ src/dex/dalvik_bridge_domain_jdk.cpp
 src/dex/dalvik_bridge_domain_android_core.cpp
 src/dex/dalvik_bridge_domain_ui_graphics.cpp
 src/dex/dalvik_bridge_domain_app_runtime.cpp
+src/dex/dalvik_bridge_domain_app_runtime_p1.cpp
+src/dex/dalvik_bridge_domain_app_runtime_p2.cpp
+src/dex/dalvik_bridge_domain_app_runtime_p3.cpp
+src/dex/dalvik_bridge_domain_app_runtime_p4.cpp
 src/dex/dalvik_bridge_domain_io_lang.cpp
 src/dex/dalvik_engine_tail.cpp
 src/dex/c7_package_index.cpp

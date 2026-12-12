@@ -189,6 +189,11 @@ struct DalvikBridgeFrame {
     DalvikValue& result;
     ApiCallTrace::Status& status;
     uint32_t method_idx_hint;
+    // W54 (MISSION 12): the app_runtime part-protocol flag — set by the
+    // four domain-give-up sites (the original mid-body function-level
+    // `return false`s) so the domain coordinator stops the remaining
+    // parts: the exact single-function semantics preserved.
+    bool appr_stop_domain = false;
 };
 
 // ── Windows cross-build portability helpers (TWOAPP-8 P4) ──────────────

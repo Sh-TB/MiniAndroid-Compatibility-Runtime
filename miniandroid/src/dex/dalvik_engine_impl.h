@@ -3334,6 +3334,12 @@ private:
   bool bridge_domain_android_core(DalvikBridgeFrame& fr);
   bool bridge_domain_ui_graphics(DalvikBridgeFrame& fr);
   bool bridge_domain_app_runtime(DalvikBridgeFrame& fr);
+    // W54 (MISSION 12): the four sequential verbatim scan-range parts
+    // of bridge_domain_app_runtime (dalvik_bridge_domain_app_runtime_p1..p4.cpp).
+  bool bridge_app_runtime_p1(DalvikBridgeFrame& fr);
+  bool bridge_app_runtime_p2(DalvikBridgeFrame& fr);
+  bool bridge_app_runtime_p3(DalvikBridgeFrame& fr);
+  bool bridge_app_runtime_p4(DalvikBridgeFrame& fr);
   bool bridge_domain_io_lang(DalvikBridgeFrame& fr);
 };
 
