@@ -85,6 +85,17 @@ struct TextLayoutLine {
     std::string text;    // logical-order UTF-8 of the line (trimmed of the
                          // wrapping space)
     float width = 0.0f;  // shaped advance width in px
+    // F-NEW-887 (S44 re-derivation, #599): the SOURCE ANCHOR — a pure
+    // metadata range [src_start, src_end) of this line within the
+    // ORIGINAL layout_text input (UTF-8 byte offsets, trailing wrap
+    // spaces excluded). Nothing in the measure/layout consumes it; the
+    // styled-span draw aligns each word of the line BACK to the source
+    // through it (framework/styled_spans.h split_styled_runs — the
+    // verify-and-degrade word-align law). Spans reference the same
+    // source coordinates, so a span whose range overlaps [src_start,
+    // src_end) styles this line's runs.
+    size_t src_start = 0;
+    size_t src_end = 0;
 };
 
 struct TextLayout {

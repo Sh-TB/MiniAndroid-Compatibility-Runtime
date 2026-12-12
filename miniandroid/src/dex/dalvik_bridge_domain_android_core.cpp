@@ -10,6 +10,7 @@
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
 #include "../resources/res_id.h"  // S16 #767 (IWYU): DensityContext + complex-dimension laws
+#include "../framework/styled_spans.h"  // F-NEW-887 (S44): the shared span law
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
 #include "shadow_threading.h"
@@ -6197,21 +6198,27 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         }
     }
 
-    // ── F-NEW-879 (S41, #599): the Html.fromHtml text-content law ──────
-    // AOSP Html.fromHtml(String) parses HTML into a styled Spanned. The
-    // minimal CORRECT behavior for the text pipeline is the TEXT CONTENT:
-    // the tag-stripped, entity-decoded string (<br> and paragraph ends
-    // become newlines; every other tag — <a>/<b>/<pre>/… — is dropped,
-    // its inner text kept) returned as a non-null CharSequence. The
-    // styled-span presentation (bold faces, ClickableSpan links) is the
-    // recorded frontier — the same honest-subset posture as the S241
-    // String laws and the F-NEW-644 span no-ops. Pre-law: NO handler
-    // existed in this lane, the null return tripped the Kotlin @NotNull
-    // intrinsic ("fromHtml(...) must not be null", Lq0/d;.d pc=23) and
-    // killed CPU Stats' AboutActivity.onCreate mid-chain — the S41
-    // journey's first entry into the About face (the menu that opens it
-    // was the S40 frontier; the old-lineage CS-11 golden had its own
-    // about chain, never ported).
+    // ── F-NEW-879 (S41, #599) + F-NEW-887 (S44 re-derivation, #599) ────
+    // AOSP Html.fromHtml(String) parses HTML into a styled Spanned.
+    // F-NEW-879 (S41) established the TEXT-CONTENT law: the tag-stripped,
+    // entity-decoded string (<br> and paragraph ends become newlines; every
+    // other tag — <a>/<b>/<pre>/… — is dropped, its inner text kept) as a
+    // non-null CharSequence — the S41 face that let CPU Stats' AboutActivity
+    // live at all (pre-law the null return tripped the Kotlin @NotNull
+    // intrinsic "fromHtml(...) must not be null" at Lq0/d;.d pc=23).
+    // F-NEW-887 (S44 re-derivation — the lane's bundle add0850d… was never
+    // reachable; the published spec in #599 comment 7632796564 governs)
+    // extends the SAME content law with the styled-span presentation:
+    // the answer is now a STYLED heap Spanned object — the text content
+    // byte-identical, plus the __span_records__ wire (framework/
+    // styled_spans.h): <b>/<strong> BOLD, <pre>/<tt>/<code> MONOSPACE (the
+    // G32 DroidSansMono face), <a href> LINK+URL, <u> UNDERLINE — context
+    // stack per family, auto-close at EOF, offset remap through the
+    // collapse/trim (all in miniandroid::text::parse_html_styled). The
+    // paint side (setText capture onto the ViewNode + the word-boundary
+    // run draw + the theme textColorLink ink) lives in the shadow and the
+    // engine draw path. Honest subset unchanged: italic records have NO
+    // face; the per-span MEASURE is not modeled — the clip protects.
     if (class_name == "Landroid/text/Html;" && method == "fromHtml" &&
         !args.empty()) {
         // static call: args[0] = the HTML source (a virtual-dispatch
@@ -6244,88 +6251,70 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
-        // The tag-strip + entity-decode pass (single scan, no regex).
-        std::string out;
-        out.reserve(html.size());
-        size_t i = 0;
-        while (i < html.size()) {
-            const char c = html[i];
-            if (c == '<') {
-                const size_t close = html.find('>', i);
-                if (close == std::string::npos) break;  // malformed tail
-                const std::string tag = html.substr(i + 1, close - i - 1);
-                // normalize: lowercase, trimmed
-                std::string t;
-                for (char ch : tag)
-                    if (!std::isspace(static_cast<unsigned char>(ch)))
-                        t += static_cast<char>(
-                            std::tolower(static_cast<unsigned char>(ch)));
-                if (t.rfind("br", 0) == 0)          // <br> <br/>
-                    out += '\n';
-                else if (t == "/p" || t.rfind("/p", 0) == 0)
-                    out += '\n';                     // paragraph end
-                // every other tag: dropped (inner text kept)
-                i = close + 1;
-                continue;
-            }
-            if (c == '&') {
-                const size_t semi = html.find(';', i);
-                if (semi != std::string::npos && semi - i <= 10) {
-                    const std::string ent = html.substr(i + 1, semi - i - 1);
-                    if (ent == "amp") out += '&';
-                    else if (ent == "lt") out += '<';
-                    else if (ent == "gt") out += '>';
-                    else if (ent == "quot") out += '"';
-                    else if (ent == "apos" || ent == "#39") out += '\'';
-                    else if (ent == "nbsp") out += ' ';
-                    else if (!ent.empty() && ent[0] == '#' &&
-                             ent.size() > 1) {
-                        // numeric entity &#NNN;
-                        long code = strtol(ent.c_str() + 1, nullptr, 10);
-                        if (code > 0 && code < 0x110000) {
-                            // UTF-8 encode
-                            if (code < 0x80) out += (char)code;
-                            else if (code < 0x800) {
-                                out += (char)(0xC0 | (code >> 6));
-                                out += (char)(0x80 | (code & 0x3F));
-                            } else {
-                                out += (char)(0xE0 | (code >> 12));
-                                out += (char)(0x80 | ((code >> 6) & 0x3F));
-                                out += (char)(0x80 | (code & 0x3F));
-                            }
-                        }
-                    } else {
-                        out += html.substr(i, semi - i + 1);  // unknown: keep
-                    }
-                    i = semi + 1;
-                    continue;
-                }
-            }
-            out += c;
-            ++i;
-        }
-        // collapse 3+ newlines, trim the edges (AOSP paragraph margins
-        // are presentation, not content)
-        std::string collapsed;
-        int nl = 0;
-        for (char ch : out) {
-            if (ch == '\n') {
-                if (++nl <= 2) collapsed += ch;
-            } else {
-                nl = 0;
-                collapsed += ch;
+        // F-NEW-887: the whole content law (tag strip + entity decode +
+        // collapse + trim — byte-identical to the F-NEW-879 scan below in
+        // law) + the style-range recording live in the shared pure
+        // parser (framework/styled_spans.h) so the bridge, the shadow,
+        // the draw and the consumer test all pin ONE law.
+        std::vector<miniandroid::text::StyledSpan> spans;
+        const std::string collapsed =
+            miniandroid::text::parse_html_styled(html, &spans);
+        // The answer is the styled heap Spanned (AOSP returns a
+        // SpannedString). The text rides the canonical CharSequence fields
+        // (value + the sb_value/__string_value__ aliases every existing
+        // consumer — setText extraction, SSB.append, String.valueOf —
+        // already reads); the style records ride __span_records__
+        // (the wire format in styled_spans.h) for the setText capture.
+        uint32_t spanned_id =
+            heap_.allocate("Landroid/text/SpannedString;", pc_, 0);
+        {
+            DalvikValue tv = DalvikValue::make_string(collapsed, 0);
+            heap_.set_object_field(spanned_id, "value", tv);
+            heap_.set_object_field(spanned_id, "text", tv);
+            heap_.set_object_field(spanned_id, "sb_value", tv);
+            heap_.set_object_field(spanned_id, "__string_value__", tv);
+            if (!spans.empty()) {
+                DalvikValue sv = DalvikValue::make_string(
+                    miniandroid::text::format_span_records(spans), 0);
+                heap_.set_object_field(spanned_id, "__span_records__", sv);
             }
         }
-        size_t b = collapsed.find_first_not_of(" \t\r\n");
-        size_t e = collapsed.find_last_not_of(" \t\r\n");
-        if (b == std::string::npos) collapsed.clear();
-        else collapsed = collapsed.substr(b, e - b + 1);
-        result = DalvikValue::make_string(collapsed, 0);
+        result = DalvikValue::make_object(spanned_id,
+                                           "Landroid/text/SpannedString;");
         status = ApiCallTrace::Status::IMPLEMENTED;
         std::cerr << "[F-NEW-879] Html.fromHtml chars=" << html.size()
                   << " -> text chars=" << collapsed.size() << " \""
                   << collapsed.substr(0, 48) << "\""
-                  << std::endl;
+                  << " [F-NEW-887] spans=" << spans.size()
+                  << " obj#" << spanned_id << std::endl;
+        return true;
+    }
+
+    // ── F-NEW-887 (S44): the Spanned-family toString law ──────────────
+    // A SpannedString/SpannableString/SpannableStringBuilder stringifies
+    // to its content (CharSequence.toString), NOT the Object identity
+    // print. The fromHtml answer is now a heap object — every consumer
+    // that concatenates or logs it must see the text.
+    if ((class_name == "Landroid/text/SpannedString;" ||
+         class_name == "Landroid/text/SpannableString;" ||
+         class_name == "Landroid/text/SpannableStringBuilder;") &&
+        method == "toString") {
+        uint32_t self = (!args.empty() &&
+                         args[0].type == DalvikType::OBJECT_REF)
+                            ? args[0].object_id : 0;
+        std::string text;
+        if (self != 0 && heap_.has_object(self)) {
+            for (const char* fn : {"sb_value", "value", "__string_value__",
+                                   "text"}) {
+                auto fv = heap_.get_object_field(self, fn);
+                if (fv.has_value() && fv->type == DalvikType::STRING_REF) {
+                    text = fv->string_val;
+                    break;
+                }
+            }
+        }
+        result = DalvikValue::make_string(text, 0);
+        status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
 
@@ -6335,13 +6324,123 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
     // setText's the result; on the stub face every append answered "" and
     // the TextViewShadow extraction read empty text — the empty-text
     // kill. AOSP: the buffer content law is IDENTICAL to
-    // StringBuilder's; the styling-span family below are HONEST no-ops
-    // (the software renderer draws the base text at its normal size —
-    // the styled-span presentation frontier stays recorded, not a
-    // content loss).
+    // StringBuilder's.
+    // ── F-NEW-887 (S44 re-derivation): setSpan/removeSpan/clearSpans on
+    // the SPANNABLE family replace the old honest no-op — the span
+    // object's class identity maps to a paint record
+    // (miniandroid::text::span_object_to_record: StyleSpan style 1/3 →
+    // BOLD, TypefaceSpan monospace → MONO, URLSpan mURL → LINK+url,
+    // UnderlineSpan → UNDERLINE; StyleSpan style 2 → the recorded
+    // no-face ITALIC) and rides the receiver's __span_records__ field
+    // (the setText capture reads it). StringBuilder/StringBuffer keep the
+    // plain no-op — they carry no span semantics in AOSP.
     if (class_name == "Ljava/lang/StringBuilder;" ||
         class_name == "Ljava/lang/StringBuffer;" ||
         class_name == "Landroid/text/SpannableStringBuilder;") {
+        const bool f887_spannable =
+            class_name == "Landroid/text/SpannableStringBuilder;";
+        if (f887_spannable && method == "setSpan" && args.size() >= 4) {
+            // setSpan(Object what, int start, int end, int flags) — the
+            // receiver is args[0] (invoke-virtual convention).
+            uint32_t sb_id = args[0].type == DalvikType::OBJECT_REF
+                                 ? args[0].object_id : 0;
+            const DalvikValue& what = args[1];
+            if (sb_id != 0 && heap_.has_object(sb_id) &&
+                what.type == DalvikType::OBJECT_REF &&
+                heap_.has_object(what.object_id)) {
+                auto* tok = heap_.get(what.object_id);
+                const std::string span_desc =
+                    tok ? tok->class_descriptor : std::string();
+                auto int_field = [&](const char* fn) -> std::optional<int32_t> {
+                    auto fv = heap_.get_object_field(what.object_id, fn);
+                    if (fv.has_value() && fv->type == DalvikType::INT32)
+                        return fv->int_val;
+                    return std::nullopt;
+                };
+                auto str_field = [&](const char* fn) -> std::optional<std::string> {
+                    auto fv = heap_.get_object_field(what.object_id, fn);
+                    if (fv.has_value() && fv->type == DalvikType::STRING_REF)
+                        return fv->string_val;
+                    return std::nullopt;
+                };
+                uint32_t s_start = args[2].type == DalvikType::INT32
+                                       ? (uint32_t)args[2].int_val : 0;
+                uint32_t s_end = args[3].type == DalvikType::INT32
+                                     ? (uint32_t)args[3].int_val : 0;
+                auto rec = miniandroid::text::span_object_to_record(
+                    span_desc, what.object_id, s_start, s_end, int_field,
+                    str_field);
+                if (rec.has_value()) {
+                    std::string cur;
+                    if (heap_.get_object_field(sb_id, "__span_records__")
+                            .has_value()) {
+                        auto wv = heap_.get_object_field(
+                            sb_id, "__span_records__");
+                        if (wv.has_value() &&
+                            wv->type == DalvikType::STRING_REF)
+                            cur = wv->string_val;
+                    }
+                    // A StyleSpan style 3 (BOLD_ITALIC) yields BOTH the
+                    // bold record and the honest no-face italic record.
+                    std::vector<miniandroid::text::StyledSpan> existing;
+                    miniandroid::text::parse_span_records(cur, &existing);
+                    existing.push_back(*rec);
+                    if (rec->kind == miniandroid::text::SPAN_BOLD) {
+                        auto st = int_field("mStyle");
+                        if (!st.has_value()) st = int_field("style");
+                        if (st.has_value() && (*st & 2)) {
+                            miniandroid::text::StyledSpan ital = *rec;
+                            ital.kind = miniandroid::text::SPAN_ITALIC;
+                            existing.push_back(ital);
+                        }
+                    }
+                    DalvikValue sv = DalvikValue::make_string(
+                        miniandroid::text::format_span_records(existing), 0);
+                    heap_.set_object_field(sb_id, "__span_records__", sv);
+                    std::cerr << "[F-NEW-887] SSB.setSpan obj#" << sb_id
+                              << " " << span_desc << " [" << s_start << ","
+                              << s_end << ") -> kind="
+                              << (int)rec->kind << std::endl;
+                } else {
+                    std::cerr << "[F-NEW-887] SSB.setSpan obj#" << sb_id
+                              << " " << span_desc
+                              << " -> no paint record (honest no-op)"
+                              << std::endl;
+                }
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (f887_spannable && method == "removeSpan" && args.size() >= 2) {
+            uint32_t sb_id = args[0].type == DalvikType::OBJECT_REF
+                                 ? args[0].object_id : 0;
+            uint32_t what = args[1].type == DalvikType::OBJECT_REF
+                                ? args[1].object_id : 0;
+            if (sb_id != 0 && what != 0 && heap_.has_object(sb_id)) {
+                std::string cur;
+                auto wv = heap_.get_object_field(sb_id, "__span_records__");
+                if (wv.has_value() && wv->type == DalvikType::STRING_REF)
+                    cur = wv->string_val;
+                miniandroid::text::remove_span_records_by_oid(&cur, what);
+                DalvikValue sv = DalvikValue::make_string(cur, 0);
+                heap_.set_object_field(sb_id, "__span_records__", sv);
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (f887_spannable && method == "clearSpans") {
+            uint32_t sb_id = args[0].type == DalvikType::OBJECT_REF
+                                 ? args[0].object_id : 0;
+            if (sb_id != 0 && heap_.has_object(sb_id)) {
+                DalvikValue sv = DalvikValue::make_string("", 0);
+                heap_.set_object_field(sb_id, "__span_records__", sv);
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
         if (method == "setSpan" || method == "removeSpan" ||
             method == "clearSpans") {
             status = ApiCallTrace::Status::IMPLEMENTED;
@@ -8734,6 +8833,39 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 n_s18m->text += payload_s18m;
             else
                 n_s18m->text = payload_s18m;
+            // F-NEW-887 (S44 re-derivation, #599): THIS bridge-level
+            // setText is the path the CPU Stats About text actually takes
+            // (the bridge claims TextView-family calls before the
+            // ViewShadow) — capture the styled span records with the SAME
+            // replace semantics as the shadow-side law (a styled Spanned
+            // payload captures its records; a plain string clears them;
+            // append leaves the existing records alone — appended styled
+            // text is flattened by the sb_value content law, recorded as
+            // the honest boundary).
+            if (method == "setText") {
+                n_s18m->styled_spans.clear();
+                if (pv_s18m.type == DalvikType::OBJECT_REF &&
+                    pv_s18m.object_id != 0 &&
+                    heap_.has_object(pv_s18m.object_id)) {
+                    auto wv_887 = heap_.get_object_field(
+                        pv_s18m.object_id, "__span_records__");
+                    if (wv_887.has_value() &&
+                        wv_887->type == DalvikType::STRING_REF &&
+                        !wv_887->string_val.empty()) {
+                        std::vector<text::StyledSpan> recs_887;
+                        if (text::parse_span_records(wv_887->string_val,
+                                                     &recs_887) &&
+                            !recs_887.empty()) {
+                            n_s18m->styled_spans = std::move(recs_887);
+                            std::cerr << "[F-NEW-887] bridge setText "
+                                         "captured "
+                                      << n_s18m->styled_spans.size()
+                                      << " styled span(s) onto view=o"
+                                      << recv << std::endl;
+                        }
+                    }
+                }
+            }
             // AOSP append/setText resets the transformation memo; the
             // engine's measured-geometry law re-measures on the next
             // frame pass (wrap_content height grows with the text).

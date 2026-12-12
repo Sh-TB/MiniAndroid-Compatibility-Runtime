@@ -130,6 +130,7 @@ CORE_SOURCES := $(shell grep -v '^\#' core_sources.manifest)
 # brace-depth-2 boundaries; see scripts/w4_split.py + checkpoint comments).
 # DALVIK_SPLIT=1 (default) builds the split TUs; DALVIK_SPLIT=0 restores the
 # original monolithic fallback (file kept in the repo, one-command switch).
+#
 # A split-mode stamp forces the affected objects to rebuild on a flip (make
 # tracks timestamps, not manifest/flag changes).
 DALVIK_SPLIT ?= 1
@@ -613,6 +614,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s40_toolbar_layout_law_test \
 	s_c10_hardware_pm_law_test \
 	s41_options_menu_law_test \
+	s44_styled_span_law_test \
 	w23_nano_family_test \
 	s254_version_identity_law_test s17_focus_laws_test \
 	s18_dimension_rounding_laws_test s18_weightsum_laws_test \

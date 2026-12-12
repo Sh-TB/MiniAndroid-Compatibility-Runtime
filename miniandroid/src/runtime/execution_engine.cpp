@@ -5348,6 +5348,80 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 // gravity in charge.
                                 hg = renderer::resolve_paragraph_alignment(
                                     node->text_alignment, hg);
+                                // ── F-NEW-887 (S44 re-derivation, #599): the ──
+                                // styled-span ink. When the node carries
+                                // captured span records (setText from a
+                                // styled Spanned) the paint splits each line
+                                // at WORD boundaries, aligns each word back
+                                // to the source through the TextLayoutLine::src
+                                // anchor (verify-and-degrade), and paints
+                                // each run with its own face/weight/color.
+                                // The link ink resolves through the REAL
+                                // theme (AOSP themes_material.xml:
+                                // textColorLink 0x0101009b = ?attr/
+                                // colorAccent 0x01010435) + the underline
+                                // bar; an explicit setLinkTextColor wins.
+                                // Honest subset: ITALIC records have no face;
+                                // the per-span MEASURE is not modeled (the
+                                // run advance is the shaped width of what
+                                // is painted — the F-NEW-877c clip protects).
+                                const bool f887_styled =
+                                    !node->styled_spans.empty() &&
+                                    f822_ink_text == &node->text;
+                                uint32_t f887_link_color = node->link_text_color;
+                                if (f887_styled && !f887_link_color) {
+                                    // F-NEW-887 (S44): the link ink law.
+                                    // (a) an explicit setLinkTextColor wins
+                                    // (already in f887_link_color);
+                                    // (b) the theme's android:textColorLink
+                                    //     (0x0101009b) if the app defines it;
+                                    // (c) themes_material.xml ALIASES
+                                    //     textColorLink=?attr/colorAccent —
+                                    //     so on a miss, colorAccent's
+                                    //     resolution (0x01010435: the app
+                                    //     theme override, else the generated
+                                    //     framework table dark=0xFF80CBC4 /
+                                    //     light=0xFF009688) is the link ink;
+                                    // (d) the legacy AOSP default blue.
+                                    static std::optional<resources::ResValue>
+                                        lv_cached;
+                                    static bool lv_probed = false;
+                                    if (!lv_probed) {
+                                        lv_cached = resources::ResourceRuntime::
+                                            instance()
+                                                .resolve_theme_attr_typed(
+                                                    result.apk_info.apk_path,
+                                                    0x0101009bu /*textColorLink*/,
+                                                    -1);
+                                        if (!lv_cached.has_value()) {
+                                            lv_cached = resources::
+                                                ResourceRuntime::instance()
+                                                    .resolve_theme_attr_typed(
+                                                        result.apk_info.apk_path,
+                                                        0x01010435u /*colorAccent*/,
+                                                        -1);
+                                        }
+                                        lv_probed = true;
+                                        if (std::getenv(
+                                                "MINIANDROID_F887_DIAG")) {
+                                            std::cerr
+                                                << "[F887-LINK] textColorLink "
+                                                   "resolved: "
+                                                << (lv_cached.has_value()
+                                                        ? "HIT"
+                                                        : "MISS -> legacy")
+                                                << std::endl;
+                                        }
+                                    }
+                                    if (lv_cached.has_value() &&
+                                        (lv_cached->is_int() ||
+                                         lv_cached->is_color())) {
+                                        f887_link_color =
+                                            (uint32_t)lv_cached->data;
+                                    }
+                                    if (!f887_link_color)
+                                        f887_link_color = 0xFF0000EEu;  // legacy AOSP default
+                                }
                                 for (size_t li = 0; li < lay.lines.size(); ++li) {
                                     const auto& ln = lay.lines[li];
                                     if (!ln.text.empty()) {
@@ -5358,19 +5432,101 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                             lx = (float)right - node->padding_right - ln.width;
                                         float above = li < lay.line_above.size()
                                                     ? lay.line_above[li] : lay.ascent;
-                                        // F-NEW-877c (S41, #599): the
-                                        // AOSP drawChild child-bounds clip
-                                        // (View.draw clips content to the
-                                        // view box — the F-NEW-421 L1 law,
-                                        // second site). The S40 overlap
-                                        // face: the re-measured full-text
-                                        // box painted 316px of "Show
-                                        // Notification" across three
-                                        // 147px cells.
-                                        fonts::TextShaper::instance().draw(
-                                            fb, ln.text, lx, v + above, ts,
-                                            tcol, node->text_bold, face_idx,
-                                            left, top, right, bottom);
+                                        // F-NEW-887: the styled run paint —
+                                        // only when a span actually overlaps
+                                        // this line's source range (zero
+                                        // overlap = the exact base draw:
+                                        // the zero-drift contract).
+                                        bool f887_painted_styled = false;
+                                        if (f887_styled) {
+                                            std::vector<text::StyledRun> runs;
+                                            text::split_styled_runs(
+                                                ln.text, *f822_ink_text,
+                                                ln.src_start, ln.src_end,
+                                                node->styled_spans, &runs);
+                                            if (!runs.empty()) {
+                                                f887_painted_styled = true;
+                                                float pen = lx;
+                                                for (const auto& run : runs) {
+                                                    const std::string rt =
+                                                        ln.text.substr(run.off, run.len);
+                                                    if (rt.empty()) continue;
+                                                    const bool run_bold =
+                                                        node->text_bold || run.bold;
+                                                    int run_face = face_idx;
+                                                    if (run.mono)
+                                                        run_face = fonts::
+                                                            TextShaper::instance()
+                                                                .resolve_family(
+                                                                    "monospace",
+                                                                    run_bold);
+                                                    renderer::RGBA run_col = tcol;
+                                                    if (run.link)
+                                                        run_col = renderer::RGBA{
+                                                            uint8_t((f887_link_color >> 16) & 0xFF),
+                                                            uint8_t((f887_link_color >> 8) & 0xFF),
+                                                            uint8_t(f887_link_color & 0xFF),
+                                                            uint8_t((f887_link_color >> 24) & 0xFF)};
+                                                    // F-NEW-877c (S41, #599): the
+                                                    // AOSP drawChild child-bounds
+                                                    // clip — the run draws under
+                                                    // the SAME bounds law as the
+                                                    // base draw (the S40 overlap
+                                                    // face).
+                                                    fonts::TextShaper::instance().draw(
+                                                        fb, rt, pen, v + above, ts,
+                                                        run_col, run_bold,
+                                                        run_face,
+                                                        left, top, right, bottom);
+                                                    // The underline bar — AOSP
+                                                    // UnderlineSpan paints a rule
+                                                    // under the run; URLSpan
+                                                    // (updateDrawState) implies
+                                                    // it for links. A 2px bar at
+                                                    // the baseline +1 (the G36
+                                                    // underline-position
+                                                    // approximation), clipped to
+                                                    // the view box.
+                                                    if (run.underline || run.link) {
+                                                        const float rw = fonts::
+                                                            TextShaper::instance()
+                                                                .shape(rt, ts,
+                                                                       run_bold,
+                                                                       run_face)
+                                                                .width;
+                                                        int uy0 = int(v + above + 1.0f);
+                                                        int uy1 = uy0 + 2;
+                                                        int ux0 = std::max(int(pen), left);
+                                                        int ux1 = std::min(int(pen + rw), right);
+                                                        for (int uy = uy0; uy < uy1 && uy < bottom; ++uy) {
+                                                            if (uy < top) continue;
+                                                            for (int ux = ux0; ux < ux1; ++ux) {
+                                                                fb.set_pixel(ux, uy, run_col);
+                                                            }
+                                                        }
+                                                    }
+                                                    pen += fonts::TextShaper::instance()
+                                                               .shape(rt, ts, run_bold,
+                                                                      run_face)
+                                                               .width;
+                                                }
+                                            }
+                                        }
+                                        if (!f887_painted_styled) {
+                                            // F-NEW-877c (S41, #599): the
+                                            // AOSP drawChild child-bounds clip
+                                            // (View.draw clips content to the
+                                            // view box — the F-NEW-421 L1 law,
+                                            // second site). The S40 overlap
+                                            // face: the re-measured full-text
+                                            // box painted 316px of "Show
+                                            // Notification" across three
+                                            // 147px cells.
+                                            fonts::TextShaper::instance().draw(
+                                                fb, ln.text, lx, v + above, ts,
+                                                tcol, node->text_bold, face_idx,
+                                                left, top, right, bottom);
+                                        }
                                     }
                                     v += li < lay.line_boxes.size()
                                        ? lay.line_boxes[li] : lay.line_height;

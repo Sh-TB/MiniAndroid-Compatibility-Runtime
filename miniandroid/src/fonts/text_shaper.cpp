@@ -1429,6 +1429,13 @@ TextLayout layout_text(const std::string& utf8, float size_px, bool bold,
         // Trailing spaces trimmed for measurement (same wrap law).
         while (!seg.empty() && seg.back() == ' ') seg.pop_back();
         out.lines.push_back({seg, line_width(seg)});
+        // F-NEW-887 (S44): the single-line source anchor — the kept
+        // segment's range in the ORIGINAL input (the dropped tail beyond
+        // the explicit '\n' is excluded; the ellipsis policy below may
+        // still rewrite the text — the word-align draw then verifies and
+        // degrades each word honestly).
+        out.lines.back().src_start = i;
+        out.lines.back().src_end = i + seg.size();
         if (j != std::string::npos) dropped = true;
         capped = j != std::string::npos;
     }
@@ -1439,25 +1446,43 @@ TextLayout layout_text(const std::string& utf8, float size_px, bool bold,
                                                    : utf8.substr(i, j - i);
         // Greedy word wrap within seg.
         std::string line, word;
+        // F-NEW-887 (S44): the source-anchor tracking — word_src_* is the
+        // current word's byte range in utf8, line_src_* the accumulating
+        // line's. Pure metadata: never affects a decision, the wrap law,
+        // or any width.
+        size_t word_src_start = i, word_src_end = i;
+        size_t line_src_start = i, line_src_end = i;
         auto flush_word = [&]() {
             if (word.empty()) return;
             std::string probe = line.empty() ? word : (line + ' ' + word);
             if (max_width_px > 0 && !line.empty() &&
                 line_width(probe) > max_width_px) {
                 out.lines.push_back({line, line_width(line)});
+                out.lines.back().src_start = line_src_start;
+                out.lines.back().src_end = line_src_end;
                 if (max_lines > 0 && (int)out.lines.size() >= max_lines) {
                     line.clear(); word.clear(); capped = true; dropped = true;
                     return;
                 }
                 line = word;
+                line_src_start = word_src_start;
+                line_src_end = word_src_end;
             } else {
+                if (line.empty()) line_src_start = word_src_start;
                 line = probe;
+                line_src_end = word_src_end;
             }
             word.clear();
         };
-        for (char c : seg) {
-            if (c == ' ') flush_word();
-            else word += c;
+        for (size_t k = 0; k < seg.size(); ++k) {
+            const char c = seg[k];
+            if (c == ' ') {
+                flush_word();
+            } else {
+                if (word.empty()) word_src_start = i + k;
+                word += c;
+                word_src_end = i + k + 1;
+            }
             if (capped) break;
         }
         if (capped) break;
@@ -1467,7 +1492,11 @@ TextLayout layout_text(const std::string& utf8, float size_px, bool bold,
         // then emitted an EXTRA EMPTY line (lines.size() == max_lines + 1),
         // violating the AOSP StaticLayout law lines.size() <= maxLines.
         // Push only when the cap was NOT reached in this segment.
-        if (!capped) out.lines.push_back({line, line_width(line)});
+        if (!capped) {
+            out.lines.push_back({line, line_width(line)});
+            out.lines.back().src_start = line_src_start;
+            out.lines.back().src_end = line_src_end;
+        }
         if (max_lines > 0 && (int)out.lines.size() >= max_lines) {
             // MG-073: max_lines hit at a segment boundary. Text is dropped
             // only when more segments (explicit '\n' parts) remain.

@@ -11776,6 +11776,13 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
     }
     if (m == "setText") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
+        // F-NEW-887 (S44 re-derivation, #599): setText REPLACE semantics —
+        // every plain (string/int) setText clears the styled-span records;
+        // a STYLED Spanned arg (Html.fromHtml's answer / an SSB after
+        // setSpan) captures its text AND its __span_records__ records onto
+        // the ViewNode for the draw path (the records' byte ranges index
+        // the extracted text itself).
+        n->styled_spans.clear();
         // EXP-091: Log ALL setText calls for diagnostics
         std::string text_val = ctx.arg_as_string(0);
         std::cerr << "[EXP091-SETTEXT] view_id=" << ctx.receiver_id
@@ -11816,6 +11823,27 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                 n->text = "[resid:0x" + std::to_string(ctx.args[0].int_val) + "]";
             }
         } else if (!ctx.args.empty() && ctx.args[0].kind == CallContext::Arg::Kind::OBJECT) {
+            // F-NEW-887: does this arg carry styled-span records? (the
+            // capture is tried BEFORE the text extraction branches — a
+            // styled Spanned carries both its text and the records.)
+            if (heap_ && ctx.args[0].object_id != 0 &&
+                heap_->has_object(ctx.args[0].object_id)) {
+                std::string wire;
+                if (heap_->get_object_string_field(ctx.args[0].object_id,
+                                                   "__span_records__",
+                                                   wire) &&
+                    !wire.empty()) {
+                    std::vector<text::StyledSpan> recs;
+                    if (text::parse_span_records(wire, &recs) &&
+                        !recs.empty()) {
+                        n->styled_spans = std::move(recs);
+                        std::cerr << "[F-NEW-887] setText captured "
+                                  << n->styled_spans.size()
+                                  << " styled span(s) onto view#"
+                                  << ctx.receiver_id << std::endl;
+                    }
+                }
+            }
             // EXP-091: For OBJECT_REF args, try string_val first (may be populated
             // by dalvik_value_to_arg), then try resolving from the heap.
             if (!ctx.args[0].string_val.empty()) {

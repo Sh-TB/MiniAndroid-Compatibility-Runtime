@@ -10,6 +10,7 @@
 
 #include "shadow_types.h"
 #include "adapter_scrap_bin.h"  // F-S231-A: RecycleBin scrap contract (re-export)
+#include "styled_spans.h"  // F-NEW-887 (S44): the styled-span records
 
 #include <chrono>
 #include <deque>
@@ -120,6 +121,15 @@ public:
         // before this field `contentDescription` had ZERO hits in the whole
         // runtime: never captured on ViewNode, never exported in view_tree).
         std::string content_desc;
+        // F-NEW-887 (S44 re-derivation, #599): the styled-span records
+        // captured by TextView.setText when the CharSequence is a STYLED
+        // Spanned (Html.fromHtml's answer, or an SSB after setSpan).
+        // Byte ranges index this node's `text` (UTF-8). REPLACE semantics:
+        // every plain (non-styled) setText clears them — the draw path
+        // paints them word-aligned with their own face/weight/color
+        // (runtime/execution_engine.cpp) and the theme link ink resolves
+        // textColorLink (0x0101009b) -> colorAccent (0x01010435).
+        std::vector<text::StyledSpan> styled_spans;
         // EXP-071: Context — set during View creation (constructor receives Context).
         // When getContext() is called on this View, return this object_id.
         // In real Android, Views store the Context passed to their constructor.
