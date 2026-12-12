@@ -9054,6 +9054,51 @@ void ViewShadow::detach_from_parent(uint32_t view_id) {
     layout_dirty = true;
 }
 
+// ── #676 (S83-CONTENT-CHILD; re-derived 2026-12-12 from the lane's
+// published spec — their local commit de67485d was never published, and
+// the defect shape is still live at the S83 lazy materialization site:
+// the content parent gets linked UNDER the inflated root, the inverted
+// tree). AOSP PhoneWindow.installDecor builds:
+//     DecorView → android.R.id.content (FrameLayout) → inflated root
+// so findViewById(android.R.id.content).getChildAt(0) IS the app's
+// content root — the common AOSP idiom the simplestopwatch face NPE'd
+// on (child0.setBackgroundColor → null receiver). Re-link the pair the
+// AOSP way: the content parent takes the inflated root's place in the
+// tree (inheriting the root's old parent), and the root becomes the
+// content parent's child.
+//   • no-op without a content root (setContentView never ran — the
+//     pre-setContentView Compose lookups keep the legacy link shape);
+//   • idempotent (the already-correct shape returns early; add_child
+//     dedupes edges);
+//   • one stable object (the content node identity never changes).
+void ViewShadow::apply_content_parent_child_law(uint32_t content_id) {
+    if (content_id == 0) return;
+    auto* act_shadow =
+        registry_ ? registry_->find_as<ActivityShadow>() : nullptr;
+    const uint32_t root_id =
+        act_shadow ? act_shadow->content_view_id() : 0;
+    if (root_id == 0 || root_id == content_id) return;  // no content root
+    auto* content = find_node(content_id);
+    auto* root = find_node(root_id);
+    if (!content || !root) return;
+    if (root->parent_id == content_id) return;  // already the AOSP shape
+    // Take the content parent out of wherever it is (also breaks the
+    // inverted 'content under root' edge).
+    if (content->parent_id != 0)
+        remove_child(content->parent_id, content_id);
+    // The content parent inherits the root's old place in the tree...
+    const uint32_t old_parent = root->parent_id;
+    if (old_parent != 0) {
+        remove_child(old_parent, root_id);
+        add_child(old_parent, content_id);
+    }
+    // ...and the inflated root becomes the content parent's child.
+    add_child(content_id, root_id);
+    std::cerr << "[S83-CONTENT-CHILD] relinked content=" << content_id
+              << " (parent=" << old_parent << ") -> root=" << root_id
+              << std::endl;
+}
+
 uint32_t ViewShadow::find_by_android_id(uint32_t root_id, int32_t android_id) const {
     // BFS
     std::vector<uint32_t> frontier = {root_id};
@@ -10381,6 +10426,10 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                           << ", one-stable-object law)" << std::endl;
                 if (search_root != 0)
                     window_content_nodes_[search_root] = existing;
+                // #676 (S83-CONTENT-CHILD): enforce the AOSP DecorView →
+                // content → root shape on the reused node too (the lazy
+                // materialization may have linked it under the root).
+                apply_content_parent_child_law(existing);
                 return CallResult::handled_object(
                     existing, real_view_class(this, existing, content_cls));
             }
@@ -10395,6 +10444,14 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                           << search_root << " (single stable object)"
                           << std::endl;
             }
+            // #676 (S83-CONTENT-CHILD): re-link the AOSP PhoneWindow
+            // installDecor shape — DecorView → content parent → inflated
+            // root (the legacy link above stays for the no-setContentView
+            // case; the law is a no-op then). Pre-law the content parent
+            // was a CHILD of the root: getChildAt(0) answered null and the
+            // simplestopwatch child0.setBackgroundColor NPE killed
+            // onCreate (issue #676).
+            apply_content_parent_child_law(content_id);
             return CallResult::handled_object(content_id, content_cls);
         }
         std::cerr << "[EXP088-B-VS] NOT FOUND" << std::endl;

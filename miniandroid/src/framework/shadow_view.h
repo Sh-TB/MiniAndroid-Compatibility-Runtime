@@ -1147,6 +1147,12 @@ public:
     // (mContentParent.removeAllViews()). Objects survive (the app may hold
     // references); the window subtree no longer reaches them.
     void detach_from_parent(uint32_t view_id);
+    // ── #676 (S83-CONTENT-CHILD; the AOSP window content-parent shape law)
+    // Re-link the content parent (content_id) and the inflated content
+    // root the AOSP PhoneWindow.installDecor way: DecorView → content
+    // parent → inflated root. No-op without a content root
+    // (setContentView never ran); idempotent; one stable object.
+    void apply_content_parent_child_law(uint32_t content_id);
 
     // DFS search for a descendant with the given Android view_id.
     // Returns 0 if not found.
