@@ -5101,8 +5101,75 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     const int fr = int(std::lround(right)) - btn_inset;
                                     const int fb2 = int(std::lround(bottom)) - btn_inset;
                                     if (fr > fl && fb2 > ft) {
-                                        const renderer::RGBA face{0x6F, 0xA8, 0xDC, 0xFF};
-                                        const renderer::RGBA edge{0x50, 0x7F, 0xAB, 0xFF};
+                                        // F-LGEO-16 (the lgeo S21 recovery
+                                        // queue's lead runtime item, #759):
+                                        // the default Button face is
+                                        // THEME-RESOLVED — ?android:attr/
+                                        // colorButtonNormal (public.xml
+                                        // 0x0101042b) through the app theme
+                                        // (app override wins; the resolution
+                                        // follows the F-NEW-887 link-ink
+                                        // pattern: static once-per-run probe).
+                                        // On a theme MISS the recorded
+                                        // approximation stays: the cached
+                                        // AOSP law files do not carry
+                                        // btn_default_material_dark
+                                        // (FRAMEWORK_ATTR_PROVENANCE.md
+                                        // resolves it ->None), so a
+                                        // framework-default constant would be
+                                        // invention; the pre-law face was
+                                        // the measured theme-blind defect
+                                        // (a bright light-blue button on a
+                                        // #303030 window — the lgeo probe's
+                                        // 439/434 evidence).
+                                        static std::optional<resources::ResValue>
+                                            lgeo16_cbn;
+                                        static bool lgeo16_probed = false;
+                                        if (!lgeo16_probed) {
+                                            lgeo16_probed = true;
+                                            lgeo16_cbn = resources::
+                                                ResourceRuntime::instance()
+                                                    .resolve_theme_attr_typed(
+                                                        result.apk_info.apk_path,
+                                                        0x0101042bu /*colorButtonNormal*/,
+                                                        -1);
+                                            if (std::getenv(
+                                                    "MINIANDROID_LGEO16_DIAG")) {
+                                                std::cerr
+                                                    << "[LGEO16-BTN] colorButtonNormal "
+                                                       "resolved: "
+                                                    << (lgeo16_cbn.has_value()
+                                                            ? "HIT"
+                                                            : "MISS -> recorded "
+                                                               "fallback")
+                                                    << std::endl;
+                                            }
+                                        }
+                                        renderer::RGBA face{0x6F, 0xA8, 0xDC,
+                                                            0xFF};
+                                        // the unthemed pair stays byte-ident
+                                        // (zero-drift for themes without
+                                        // colorButtonNormal); on a HIT the
+                                        // edge derives from the resolved face
+                                        // (the same ~0.75 darkening the
+                                        // pre-law pair encoded).
+                                        renderer::RGBA edge{0x50, 0x7F, 0xAB,
+                                                            0xFF};
+                                        if (lgeo16_cbn.has_value() &&
+                                            (lgeo16_cbn->is_int() ||
+                                             lgeo16_cbn->is_color())) {
+                                            const uint32_t c =
+                                                (uint32_t)lgeo16_cbn->data;
+                                            face = renderer::RGBA{
+                                                uint8_t((c >> 16) & 0xFF),
+                                                uint8_t((c >> 8) & 0xFF),
+                                                uint8_t(c & 0xFF),
+                                                uint8_t((c >> 24) & 0xFF)};
+                                            edge = renderer::RGBA{
+                                                uint8_t((face.r * 3) / 4),
+                                                uint8_t((face.g * 3) / 4),
+                                                uint8_t((face.b * 3) / 4), 0xFF};
+                                        }
                                         canvas.draw_rect(fl, ft, fr, fb2, face);
                                         // 1px stroke on the four edges of
                                         // the inset face (AOSP btn_default
