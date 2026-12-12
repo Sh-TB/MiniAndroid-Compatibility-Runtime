@@ -27,7 +27,7 @@ Output JSON schema (issue_intel.v1):
     stale_open: [...], acceptance_gaps: [{issue, unchecked}] }
 
 The GitHub token is read from GH_TOKEN / GITHUB_TOKEN or
-/home/z/my-project/.github_token (never an argument, never printed).
+the workspace-local .github_token two levels above this tool (never an argument, never printed).
 """
 import argparse
 import json
@@ -54,12 +54,13 @@ def token():
     tok = (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
            or "").strip()
     if not tok:
-        p = "/home/z/my-project/.github_token"
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "..", ".github_token")
         if os.path.exists(p):
             tok = open(p).read().strip()
     if not tok:
         print("issue_intel: no GitHub token (GH_TOKEN / "
-              "/home/z/my-project/.github_token)", file=sys.stderr)
+              "workspace .github_token)", file=sys.stderr)
         sys.exit(2)
     return tok
 
