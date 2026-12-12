@@ -131,6 +131,18 @@ CORE_SOURCES := $(shell grep -v '^\#' core_sources.manifest)
 # DALVIK_SPLIT=1 (default) builds the split TUs; DALVIK_SPLIT=0 restores the
 # original monolithic fallback (file kept in the repo, one-command switch).
 #
+# *** #770 GOVERNANCE DECISION (2026-12-12, freeze-and-document):          ***
+# *** DALVIK_SPLIT=0 is KNOWN-BROKEN. The monolith does NOT compile: 1011  ***
+# *** pre-existing errors since >=S22 (first error: DalvikType::FLOAT at   ***
+# *** dalvik_engine.cpp:34953; evidence: #770 comment 7632069323 + the      ***
+# *** preserved build_logs/s22_mono_build.log — identical signature on      ***
+# *** canonical main). It is NOT a buildable fallback: no gate, CI or        ***
+# *** release path consumes the monolith build, and compile parity is NOT   ***
+# *** guaranteed. The split/monolith SYNC law is reclassified as SOURCE     ***
+# *** MIRROR ONLY: lanes keep mirroring their laws into the dormant         ***
+# *** monolith at source level (anchor-asserted, unchanged), but nobody may ***
+# *** cite the monolith build as a gate, a fallback or a recovery path.    ***
+#
 # A split-mode stamp forces the affected objects to rebuild on a flip (make
 # tracks timestamps, not manifest/flag changes).
 DALVIK_SPLIT ?= 1
@@ -766,8 +778,10 @@ DORMANT_SOURCES = src/dex/api_dispatcher.cpp src/dex/exception_system.cpp \
 	src/dex/execution_guard.cpp src/dex/execution_observatory.cpp \
 	src/renderer/view_renderer.cpp src/resources/real_layout.cpp
 # ISSUE-612 WAVE-4: in split mode (default) the original monolith is the
-# documented fallback kept in the repo but not linked; in DALVIK_SPLIT=0 mode
-# the split parts are dormant instead. Exactly one classification per mode.
+# KNOWN-BROKEN dormant mirror kept in the repo but not linked (the #770
+# freeze-and-document notice at the DALVIK_SPLIT definition above — source
+# mirror only, no compile parity); in DALVIK_SPLIT=0 mode the split parts are
+# dormant instead. Exactly one classification per mode.
 ifeq ($(DALVIK_SPLIT),1)
 DORMANT_SOURCES += src/dex/dalvik_engine.cpp
 else

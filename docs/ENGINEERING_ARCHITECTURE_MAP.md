@@ -14,6 +14,17 @@
 | View animation execution | NONE wired (until F7 seams) — pure math lives in `anim_exec_law.h` | — | T9-M02 investigation: startAnimation has no law, no per-frame transform, no elapsed branch |
 | DeviceMetrics | `res_config override_device_screen()` + `MINIANDROID_SCREEN` env; two hardcoded arms (opcodes, engine_tail) read `device_config` | S222 materialize arm's 1080x1920 literal is bypassed when override set | T9-M03 13/13 + 720x1280 frame-size receipt |
 
+**#770 governance — the monolith fallback is KNOWN-BROKEN (freeze-and-document, decided 2026-12-12):**
+`make DALVIK_SPLIT=0` does NOT compile: 1011 pre-existing errors since >=S22 (first:
+`DalvikType::FLOAT` at `dalvik_engine.cpp:34953`; full evidence: issue #770 comment
+7632069323 and the preserved `build_logs/s22_mono_build.log`, identical signature on
+canonical main). It is not a buildable fallback — no gate, CI or release path consumes
+the monolith build. The split/monolith sync law is **source mirror only**: lanes keep
+mirroring law text into the dormant `dalvik_engine.cpp` (anchor-asserted), but compile
+parity is NOT guaranteed and the monolith build must not be cited as a gate, a
+fallback, or a recovery path. Repair campaigns against the 1011 errors are
+explicitly deprioritized (#770 standing instruction).
+
 **Split-TU constraint:** the monolithic engine TU exceeds the COFF limit on Windows —
 `build_windows.sh` must use the split TU set (`DALVIK_SPLIT_PARTS`, Makefile:137). Splitter
 corruption pattern seen once: a stray de-static edit at interpreter.cpp:190 (TWOAPP-8, restored).
