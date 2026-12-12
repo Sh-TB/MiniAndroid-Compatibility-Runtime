@@ -9063,6 +9063,19 @@ bool DalvikExecutionEngine::advance_fragments_to_started(
         if (vs && as && as->content_view_id() != 0 && r.container != 0) {
             container_node = vs->find_by_android_id(as->content_view_id(),
                                                     (int32_t)r.container);
+            // W45 / F-NEW-889: window-level lookup — the container id
+            // resolves against the window (AOSP: the transaction's
+            // mContainerId goes through findViewById on the ACTIVITY, a
+            // decor-wide search). The named R-NEW-441b window-wide scan
+            // replaces the full-node scan that used to run implicitly
+            // inside find_by_android_id on the same rooted miss (the
+            // appcompat sub-decor containers live outside the recorded
+            // content subtree). Scan placement preserves the recorded
+            // order: implicit-scan-first, direct content-root check last.
+            if (container_node == 0) {
+                container_node =
+                    vs->find_window_wide_by_android_id((int32_t)r.container);
+            }
             if (container_node == 0 &&
                 as->content_view_id() == r.container) {
                 container_node = as->content_view_id();

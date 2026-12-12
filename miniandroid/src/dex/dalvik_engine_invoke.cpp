@@ -1201,8 +1201,8 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     // MainActivity.h the null c made `if-eqz c, +07fh` skip
     // ListView.setAdapter FOREVER — the adapter-binding divergence. The
     // arm mirrors the appcompat findViewById arm verbatim (the ctx build
-    // + the ActivityShadow dispatch — find_by_android_id + the R-NEW-441b
-    // full-scan fallback); the class is forced to the plain-Activity
+    // + the ActivityShadow dispatch — find_by_android_id + the W45/
+    // F-NEW-889 named window-wide scan fallback); the class is forced to the plain-Activity
     // descriptor so the shadow's Activity channel matches.
     // ────────────────────────────────────────────────────────────────────
     if (declaring_class == "Landroid/app/Activity;" &&

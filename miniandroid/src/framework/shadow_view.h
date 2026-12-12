@@ -1165,8 +1165,16 @@ public:
     void apply_content_parent_child_law(uint32_t content_id);
 
     // DFS search for a descendant with the given Android view_id.
-    // Returns 0 if not found.
+    // Returns 0 if not found. W45 / F-NEW-889: the PURE receiver-subtree
+    // law (AOSP View.findViewById) — no cross-tree fallback.
     uint32_t find_by_android_id(uint32_t root_id, int32_t android_id) const;
+    // W45 / F-NEW-889 (the findViewById one-law): the R-NEW-441b
+    // full-node scan as its own NAMED window-level primitive — AOSP
+    // DecorView/Activity/Window findViewById walk the whole decor, so
+    // window-level lookups fall back to every attached node when the
+    // rooted BFS misses. Never called for a plain View receiver (that
+    // would violate AOSP receiver-subtree isolation).
+    uint32_t find_window_wide_by_android_id(int32_t android_id) const;
     // F-NEW-220 CONTENT-PARENT REUSE LAW: the appcompat subDecor carries
     // its own ContentFrameLayout (action_bar_activity_content) and the
     // delegate's id-swap makes THAT frame android.R.id.content. Returns

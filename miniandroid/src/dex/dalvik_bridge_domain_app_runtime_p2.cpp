@@ -2890,6 +2890,16 @@ bool DalvikExecutionEngine::bridge_app_runtime_p2(DalvikBridgeFrame& fr) {
                 // ────────────────────────────────────────────────────────
                 uint32_t content_parent = vs->find_by_android_id(r005_decor,
                                                                  0x01020002);
+                // W45 / F-NEW-889: window-level lookup — the named
+                // R-NEW-441b window-wide scan replaces the full-node scan
+                // that used to run implicitly inside find_by_android_id
+                // on the same decor-rooted miss (the id-swapped
+                // ContentFrameLayout may live outside the recorded decor
+                // subtree during early install).
+                if (content_parent == 0) {
+                    content_parent =
+                        vs->find_window_wide_by_android_id(0x01020002);
+                }
                 // ────────────────────────────────────────────────────────
                 // F-NEW-220 CONTENT-PARENT REUSE LAW (AOSP
                 // AppCompatDelegateImpl.createSubDecor): the appcompat
@@ -3122,6 +3132,15 @@ bool DalvikExecutionEngine::bridge_app_runtime_p2(DalvikBridgeFrame& fr) {
                 if (cv != 0)
                     wf_found = vs->find_by_android_id(cv, wf_target);
             }
+            // W45 / F-NEW-889 (the findViewById one-law): AOSP
+            // Window.findViewById is a DECOR-WIDE search — both rooted
+            // misses fall to the named R-NEW-441b window-wide scan (the
+            // same full-node scan that used to run implicitly inside
+            // find_by_android_id; the Window arm is a window-level
+            // consumer by definition).
+            if (wf_found == 0) {
+                wf_found = vs->find_window_wide_by_android_id(wf_target);
+            }
             // ── CONT-68 (F-NEW-366): the android.R.id.content IDENTITY law
             // (AOSP PhoneWindow.installContent): the decor ALWAYS carries
             // DecorView → mContentParent (android.R.id.content) → app
@@ -3156,6 +3175,14 @@ bool DalvikExecutionEngine::bridge_app_runtime_p2(DalvikBridgeFrame& fr) {
                 if (wf_cv != 0 && wf_cv != wf_root && vs2) {
                     uint32_t wrap = vs2->find_by_android_id(wf_root,
                                                             0x01020002u);
+                    // W45 / F-NEW-889: window-level lookup — the wrapper
+                    // search falls to the named window-wide scan on the
+                    // decor-rooted miss (same nodes the implicit primitive
+                    // scan used to see; idempotence preserved).
+                    if (wrap == 0) {
+                        wrap = vs2->find_window_wide_by_android_id(
+                            0x01020002u);
+                    }
                     if (wrap == 0) {
                         wrap = heap_.allocate(
                             "Landroid/widget/FrameLayout;", pc_,

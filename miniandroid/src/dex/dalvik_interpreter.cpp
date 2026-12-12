@@ -4446,6 +4446,94 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                          "LifecycleOwner o" << act_obj_llo
                                       << " from " << current_class_ << "."
                                       << current_method_ << std::endl;
+                        } else if (local_name == "LayoutDirection") {
+                            // ── W23-3 / W50 (MISSION 14, 2026-12-13): the
+                            // LocalLayoutDirection provider law — the dooz
+                            // FLAT-face root cause (#573 W23 step 3). The
+                            // virtual-clock tree's composition reads
+                            // LocalLayoutDirection AFTER LocalContext/
+                            // LocalConfiguration/LocalLifecycleOwner are
+                            // contained (each has a provider law) — this one
+                            // had NONE, so the accessor threw honestly, the
+                            // compose chain unwound through Lbp;.b →
+                            // Lur1;.getValue → Lnb0;.n's catch-all retry
+                            // loop (three try-blocks, every retry re-read
+                            // → re-threw), the composition NEVER completed,
+                            // app_draw_ops=0, and the window painted the
+                            // flat face (the golden-era run — face a0fae907,
+                            // s188_w15 evidence — reached 1468 draw ops with
+                            // ZERO ISE events: the divergence is this
+                            // provider, not the worker interleaving).
+                            // AOSP law (AbstractComposeView.setContent's
+                            // content wrapper): LocalLayoutDirection is
+                            // installed WITH the S22/S23-W1 family; the
+                            // default view direction is LTR.
+                            // IDENTITY LAW: the app's own enum (R8-renamed
+                            // — dooz: Lnk0;) is initialized by <clinit>
+                            // BEFORE the read (measured: line 994 vs the
+                            // throw at 2701); its sput landed the Ltr
+                            // constant under "<class>.Ltr" in
+                            // static_field_storage_ — the SAME table the
+                            // sget law and the values()/valueOf() enum arm
+                            // consult, so == comparisons against the app's
+                            // own LayoutDirection.Ltr are IDENTITY-
+                            // COHERENT. If no app enum has initialized,
+                            // mint the androidx-named constant through the
+                            // same table (the F817/enum-arm convention).
+                            const std::string ld_andr =
+                                "Landroidx/compose/ui/unit/LayoutDirection;";
+                            // Deterministic pick (the table is unordered —
+                            // iteration order varies run-to-run, and a
+                            // coin-flipped enum pick would break the W23
+                            // determinism law): collect, sort, take the
+                            // first. "Ltr" is a LayoutDirection-specific
+                            // constant name; a multi-hit is pathological
+                            // but stays deterministic.
+                            std::vector<std::string> ld_hits;
+                            for (const auto& ld_ent : static_field_storage_) {
+                                if (ld_ent.first.size() > 4 &&
+                                    ld_ent.first.compare(
+                                        ld_ent.first.size() - 4, 4,
+                                        ".Ltr") == 0 &&
+                                    ld_ent.second.type ==
+                                        DalvikType::OBJECT_REF &&
+                                    ld_ent.second.object_id != 0) {
+                                    ld_hits.push_back(ld_ent.first);
+                                }
+                            }
+                            std::string ld_key;
+                            if (!ld_hits.empty()) {
+                                std::sort(ld_hits.begin(), ld_hits.end());
+                                ld_key = ld_hits.front();
+                                lc_val = static_field_storage_[ld_key];
+                            }
+                            if (ld_key.empty()) {
+                                ld_key = ld_andr + ".Ltr";
+                                auto it_ld = static_field_storage_.find(
+                                    ld_key);
+                                if (it_ld != static_field_storage_.end()) {
+                                    lc_val = it_ld->second;
+                                } else {
+                                    const uint32_t ld_id =
+                                        heap_.allocate(ld_andr, pc_, 0);
+                                    heap_.set_object_field(
+                                        ld_id, "ordinal",
+                                        DalvikValue::make_int(0));
+                                    heap_.set_object_field(
+                                        ld_id, "enum_name",
+                                        DalvikValue::make_string("Ltr", 0));
+                                    lc_val = DalvikValue::make_object(
+                                        ld_id, ld_andr);
+                                    static_field_storage_[ld_key] = lc_val;
+                                }
+                            }
+                            provided = true;
+                            std::cerr << "[W23-3-LD-PROVIDE] "
+                                         "LocalLayoutDirection accessor "
+                                         "throw contained — returning Ltr ("
+                                      << ld_key << ") from "
+                                      << current_class_ << "."
+                                      << current_method_ << std::endl;
                         }
                         if (provided) {
                         // The execute_return_object contract (halted_ +

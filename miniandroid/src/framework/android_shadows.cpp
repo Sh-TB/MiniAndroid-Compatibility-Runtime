@@ -7907,6 +7907,14 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                     list_activity_list_id_ =
                         vs->find_by_android_id(root, (int32_t)0x0102000A);
                 }
+                // W45 / F-NEW-889: window-level lookup — the rooted miss
+                // falls to the named window-wide scan (R-NEW-441b; the
+                // appcompat delegate roots), same behavior the implicit
+                // primitive scan used to provide.
+                if (list_activity_list_id_ == 0) {
+                    list_activity_list_id_ =
+                        vs->find_window_wide_by_android_id(0x0102000A);
+                }
             }
         }
         if (list_activity_list_id_ == 0) return CallResult::handled_null();
@@ -7930,6 +7938,12 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                     list_activity_list_id_ =
                         vs->find_by_android_id(content_view_id_,
                                                (int32_t)0x0102000A);
+                }
+                // W45 / F-NEW-889: window-level lookup — same named
+                // fallback as getListView above.
+                if (list_activity_list_id_ == 0) {
+                    list_activity_list_id_ =
+                        vs->find_window_wide_by_android_id(0x0102000A);
                 }
             }
         }
@@ -7959,6 +7973,15 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
         // EXP-088 Phase B FIX: Search the ViewShadow tree from content_view_id_
         // to find the view with the matching android:id.
         int32_t target_id = ctx.arg_as_int(0, 0);
+        // ── W45 / F-NEW-889 (the NO_ID law, ROOT-056's Activity mirror):
+        // AOSP View.findViewById answers null for id <= 0 (an unset id is
+        // NO_ID=-1, never 0) — the Activity channel delegates to the same
+        // traversal, so it must share the guard. Pre-law the content BFS
+        // matched the first node with an UNSET android_view_id for id 0
+        // (w45_findview_law_test row G3 caught it).
+        if (target_id <= 0) {
+            return CallResult::handled_null();
+        }
         std::cerr << "[EXP088-B-DBG] findViewById: target=0x" << std::hex << target_id
                   << " content_view_id=" << content_view_id_
                   << " registry=" << (registry_ ? "YES" : "NO")
@@ -7975,6 +7998,21 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                         found, real_view_class(view_shadow, found,
                                                "Landroid/view/View;"));
                 } else {
+                    // ── W45 / F-NEW-889 (the findViewById one-law):
+                    // AOSP Activity.findViewById DELEGATES to the window
+                    // (Activity.java: getWindow().findViewById(id)) — a
+                    // DECOR-WIDE search. The rooted content BFS missed, so
+                    // the named window-level fallback applies (R-NEW-441b;
+                    // the opencalc v53 contract). Content-root-first order
+                    // preserves the recorded behavior exactly (the full
+                    // scan used to run implicitly INSIDE the rooted call
+                    // on the same miss).
+                    found = view_shadow->find_window_wide_by_android_id(target_id);
+                    if (found != 0) {
+                        return CallResult::handled_object(
+                            found, real_view_class(view_shadow, found,
+                                                   "Landroid/view/View;"));
+                    }
                     std::cerr << "[EXP088-B-DBG] find_by_android_id returned 0" << std::endl;
                 }
             } else {
@@ -9100,7 +9138,17 @@ void ViewShadow::apply_content_parent_child_law(uint32_t content_id) {
 }
 
 uint32_t ViewShadow::find_by_android_id(uint32_t root_id, int32_t android_id) const {
-    // BFS
+    // BFS — the PURE receiver-subtree law (W45 / F-NEW-889, 2026-12-13):
+    // AOSP View.findViewById(id) searches THE RECEIVER'S SUBTREE only.
+    // The R-NEW-441b full-node scan that used to live here (the opencalc
+    // v53 fix) is a WINDOW-LEVEL fallback in AOSP terms — DecorView/
+    // Activity/Window findViewById walk the whole decor — and it now
+    // lives in its own named primitive (find_window_wide_by_android_id)
+    // called ONLY from the window-level lookups. A plain View receiver
+    // can no longer steal a node from outside its subtree (the identity
+    // hazard the W45 census named: the same logical call answered by
+    // different arms could return different objects; receiver isolation
+    // restores the one-law guarantee).
     std::vector<uint32_t> frontier = {root_id};
     while (!frontier.empty()) {
         std::vector<uint32_t> next;
@@ -9112,18 +9160,23 @@ uint32_t ViewShadow::find_by_android_id(uint32_t root_id, int32_t android_id) co
         }
         frontier = std::move(next);
     }
-    // R-NEW-441b (S132): AOSP View.findViewById root law — an appcompat
-    // delegate app installs content via Window.setContentView +
-    // content.addView (R005-DECOR + S83-CONTENT), so the Activity content
-    // root may be unset (0) while the tree lives under the S83
-    // android.R.id.content node. When the rooted BFS misses (root 0 or
-    // the target lives outside the recorded subtree), fall back to the
-    // full-node scan — AOSP DecorView.findViewById walks the WHOLE decor
-    // hierarchy, and the app's own findViewById(R.id.resultDisplay) at
-    // click time must answer the live view (opencalculator v53: the tap's
-    // PerformClick ran keyDigitPadMappingToDisplay but its
-    // findViewById(resultDisplay) answered null → no setText → no state
-    // change; with the fallback the same tap mutates the display).
+    return 0;
+}
+
+uint32_t ViewShadow::find_window_wide_by_android_id(
+    int32_t android_id) const {
+    // R-NEW-441b (S132) — the full-node scan, now the NAMED window-level
+    // fallback (W45 / F-NEW-889): AOSP DecorView.findViewById walks the
+    // WHOLE decor hierarchy, and Activity.findViewById DELEGATES to the
+    // window (Activity.java: getWindow().findViewById) — so a window-
+    // level lookup whose rooted BFS missed must still see every attached
+    // node. The opencalc v53 evidence stays honored (the app's own
+    // findViewById(R.id.resultDisplay) at click time must answer the
+    // live view when the appcompat delegate left the Activity content
+    // root unset); only the CALLERS change: window-level lookups
+    // (ActivityShadow findViewById/getListView, the S122 Window arm,
+    // the R005-DECOR content-parent law, the fragment container law),
+    // never a plain View receiver.
     for (const auto& [id, node_ptr] : nodes_) {
         if (node_ptr && node_ptr->android_view_id == android_id &&
             node_ptr->parent_id != 0) {
@@ -10298,6 +10351,14 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         // root (legacy compat for receivers that are unattached nodes or
         // views inflated outside the content tree), (3) the S83 lazy
         // android.R.id.content materialization below.
+        // W45 / F-NEW-889 (the findViewById one-law): a View receiver
+        // NEVER falls back to a cross-tree scan — the R-NEW-441b full
+        // node scan no longer runs implicitly inside find_by_android_id,
+        // so a receiver whose subtree and the window content root both
+        // miss answers NULL (AOSP receiver isolation — the old implicit
+        // scan could steal a node from anywhere in the window, an
+        // identity hazard when the same logical lookup also ran through
+        // a window-level arm with a different, decor-wide answer).
         uint32_t found = 0;
         uint32_t search_root = ctx.receiver_id;
         if (registry_) {

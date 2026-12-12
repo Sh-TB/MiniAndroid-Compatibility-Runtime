@@ -911,6 +911,62 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
         return true;
     }
 
+    // ── #374 / C10-HW (MISSION 14, 2026-12-13): the Rect/RectF COPY-CONSTR-
+    // UCTOR + no-arg law — re-derived from the hardware coder's published
+    // spec (#374 comment 7612190530; their local commit 9c67d31d was never
+    // pushed, HTTP 403 — the same re-derivation doctrine as F-NEW-887).
+    // AOSP android.graphics.RectF/Rect constructors:
+    //   RectF()                       → (0,0,0,0)
+    //   RectF(RectF src)              → copies the 4 float fields
+    //   RectF(Rect r)                 → copies the int fields as floats
+    //   Rect()                        → (0,0,0,0)
+    //   Rect(Rect r)                  → copies the 4 int fields
+    //   Rect(RectF r)                 → (int) TRUNCATION of each float
+    // (RectF.java / Rect.java, AOSP frameworks/base.) Pre-law the 4-arg
+    // F-NEW-169b law above only matched args.size() >= 5, so `new RectF(src)`
+    // produced an object with NO geometry fields — every reader
+    // (width/height/centerX/intersect/drawRect) silently computed with
+    // zeros: the silent-wrong-answer class (nothing errors, the app just
+    // computes garbage). Honest divergence: AOSP NPEs on a null src; the
+    // engine stores zeros (fabricating a throw here would invent a crash
+    // the DEX may not guard — recorded in the acceptance receipt).
+    if (method == "<init>" &&
+        (class_name == "Landroid/graphics/RectF;" ||
+         class_name == "Landroid/graphics/Rect;") && args.size() <= 2) {
+        const uint32_t self = args[0].object_id;
+        const uint32_t src =
+            (args.size() == 2 && args[1].type == DalvikType::OBJECT_REF)
+                ? args[1].object_id : 0;
+        // Field reader on the SOURCE object: type-flexible (a RectF src
+        // carries FLOAT32 fields; a Rect src carries INT32; a missing
+        // field reads as 0 — the F-NEW-169b uninitialized face).
+        auto src_num = [&](const char* f) -> float {
+            if (src == 0) return 0.f;
+            auto v = heap_.get_object_field(src, f);
+            if (!v.has_value()) return 0.f;
+            if (v->type == DalvikType::FLOAT32) return v->float_val;
+            if (v->type == DalvikType::INT32) return (float)v->int_val;
+            return 0.f;
+        };
+        const bool is_rectf = class_name == "Landroid/graphics/RectF;";
+        auto store_f = [&](const char* f, float value) {
+            heap_.set_object_field(
+                self, f,
+                is_rectf ? DalvikValue::make_float(value)
+                         : DalvikValue::make_int((int32_t)value));
+        };
+        // Rect(RectF) truncates toward zero (AOSP `(int)` cast); the
+        // int32 cast of a negative float truncates toward zero in C++ —
+        // identical semantics to the AOSP (int) conversion.
+        store_f("left",   src_num("left"));
+        store_f("top",    src_num("top"));
+        store_f("right",  src_num("right"));
+        store_f("bottom", src_num("bottom"));
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+
     // ── C9-10: the metric sites below feed from c9_fill_display_metrics
     // (namespace-scope helper above) — ONE device-profile law for every
     // DisplayMetrics surface.

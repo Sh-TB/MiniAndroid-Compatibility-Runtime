@@ -123,6 +123,148 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
     }
 
+    // ── #374 / C10-HW (MISSION 14, 2026-12-13): the Rect/RectF INTERSECTION
+    // law — re-derived from the hardware coder's published spec (#374
+    // comment 7612190530; local commit 9c67d31d never pushed, HTTP 403).
+    // AOSP RectF.java / Rect.java (frameworks/base):
+    //   public boolean intersect(float left, float top, float right,
+    //                             float bottom) {
+    //     if (this.left < right && left < this.right &&
+    //         this.top < bottom && top < this.bottom) {
+    //       if (this.left < left)   this.left = left;
+    //       if (this.top < top)     this.top = top;
+    //       if (this.right > right) this.right = right;
+    //       if (this.bottom > bottom) this.bottom = bottom;
+    //       return true;
+    //     }
+    //     return false;
+    //   }
+    //   public boolean intersect(RectF r)  { return intersect(r.left, ...); }
+    //   public static boolean intersects(RectF a, RectF b) {
+    //     return a.intersect(b);   // NOTE: mutates a — the AOSP oddity,
+    //   }                          // documented in Rect.java as-is.
+    // THE NEGATIVE LAW (the mission requirement): on NO overlap the
+    // receiver is left UNTOUCHED and false is answered — the strict-
+    // inequality chain never writes. Touching edges (this.left == right)
+    // are NO overlap. A zero-size rect at the origin still INTERSECTS a
+    // rect straddling it (AOSP never checks left < right) — pinned in the
+    // law test. Pre-law there was NO handler: intersect answered the
+    // typed default 0/false with no geometry effect — every collision
+    // test silently said "no hit".
+    if (method == "intersect" &&
+        (class_name == "Landroid/graphics/Rect;" ||
+         class_name == "Landroid/graphics/RectF;") &&
+        (args.size() == 2 || args.size() >= 5)) {
+        const bool is_rectf = class_name == "Landroid/graphics/RectF;";
+        const uint32_t recv =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        if (recv != 0) {
+            // The operand scalars: either the 4-scalar overload
+            // (args[1..4]) or the rect-object overload (read the other
+            // object's fields — type-flexible, same reader law as the
+            // width/height family).
+            const uint32_t other =
+                (args.size() == 2 && args[1].type == DalvikType::OBJECT_REF)
+                    ? args[1].object_id : 0;
+            auto num_arg = [&](size_t i) -> float {
+                const DalvikValue& v = args[i];
+                if (v.type == DalvikType::FLOAT32) return v.float_val;
+                if (v.type == DalvikType::INT32) return (float)v.int_val;
+                return 0.f;
+            };
+            auto other_num = [&](const char* f) -> float {
+                if (other == 0) return 0.f;
+                auto v = heap_.get_object_field(other, f);
+                if (!v.has_value()) return 0.f;
+                if (v->type == DalvikType::FLOAT32) return v->float_val;
+                if (v->type == DalvikType::INT32) return (float)v->int_val;
+                return 0.f;
+            };
+            float l, t, r, b;
+            if (args.size() == 2) {
+                l = other_num("left");  t = other_num("top");
+                r = other_num("right"); b = other_num("bottom");
+            } else {
+                l = num_arg(1); t = num_arg(2); r = num_arg(3); b = num_arg(4);
+            }
+            auto self_num = [&](const char* f) -> float {
+                auto v = heap_.get_object_field(recv, f);
+                if (!v.has_value()) return 0.f;
+                if (v->type == DalvikType::FLOAT32) return v->float_val;
+                if (v->type == DalvikType::INT32) return (float)v->int_val;
+                return 0.f;
+            };
+            const float sl = self_num("left"),  st = self_num("top"),
+                        sr = self_num("right"), sb = self_num("bottom");
+            if (sl < r && l < sr && st < b && t < sb) {
+                auto store_f = [&](const char* f, float value) {
+                    heap_.set_object_field(
+                        recv, f,
+                        is_rectf ? DalvikValue::make_float(value)
+                                 : DalvikValue::make_int((int32_t)value));
+                };
+                if (sl < l) store_f("left", l);
+                if (st < t) store_f("top", t);
+                if (sr > r) store_f("right", r);
+                if (sb > b) store_f("bottom", b);
+                result = DalvikValue::make_int(1);
+            } else {
+                // NO OVERLAP → the receiver keeps its geometry verbatim.
+                result = DalvikValue::make_int(0);
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ── #374 / C10-HW (MISSION 14): the STATIC intersects(RectF a, RectF b)
+    // / intersects(Rect a, Rect b) law. AOSP answers `a.intersect(b)` —
+    // the FIRST operand is the receiver of the delegated instance call
+    // and IS mutated on overlap (the documented AOSP oddity; the second
+    // operand is never touched). Static invokes arrive with NO receiver:
+    // args[0] = a, args[1] = b (the F-NEW-495 static-arg law).
+    if (method == "intersects" &&
+        (class_name == "Landroid/graphics/Rect;" ||
+         class_name == "Landroid/graphics/RectF;") &&
+        args.size() >= 2 &&
+        args[0].type == DalvikType::OBJECT_REF &&
+        args[1].type == DalvikType::OBJECT_REF) {
+        const bool is_rectf = class_name == "Landroid/graphics/RectF;";
+        const uint32_t a_id = args[0].object_id;
+        const uint32_t b_id = args[1].object_id;
+        if (a_id != 0 && b_id != 0) {
+            auto num_of = [&](uint32_t obj, const char* f) -> float {
+                auto v = heap_.get_object_field(obj, f);
+                if (!v.has_value()) return 0.f;
+                if (v->type == DalvikType::FLOAT32) return v->float_val;
+                if (v->type == DalvikType::INT32) return (float)v->int_val;
+                return 0.f;
+            };
+            const float bl = num_of(b_id, "left"),  bt = num_of(b_id, "top"),
+                        br = num_of(b_id, "right"), bb = num_of(b_id, "bottom");
+            const float al = num_of(a_id, "left"),  at = num_of(a_id, "top"),
+                        ar = num_of(a_id, "right"), ab = num_of(a_id, "bottom");
+            if (al < br && bl < ar && at < bb && bt < ab) {
+                auto store_f = [&](const char* f, float value) {
+                    heap_.set_object_field(
+                        a_id, f,
+                        is_rectf ? DalvikValue::make_float(value)
+                                 : DalvikValue::make_int((int32_t)value));
+                };
+                if (al < bl) store_f("left", bl);
+                if (at < bt) store_f("top", bt);
+                if (ar > br) store_f("right", br);
+                if (ab > bb) store_f("bottom", bb);
+                result = DalvikValue::make_int(1);
+            } else {
+                result = DalvikValue::make_int(0);
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
     // ────────────────────────────────────────────────────────────────────
     // S82-GFX F-NEW-158: programmatic background family (AOSP View.java
     // mBackground swap law). Fixture ladder evidence (l0/l4):
@@ -15094,9 +15236,13 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                     if (gv_id == 0 && args.size() >= 1) {
                         if (auto* vs = shadow_registry_->find_as<
                                 framework::ViewShadow>()) {
-                            // rooted-BFS misses → the R-NEW-441b full-node
-                            // scan covers the appcompat delegate roots.
-                            gv_id = vs->find_by_android_id(0, 0x0102000A);
+                            // W45 / F-NEW-889: window-level lookup — the
+                            // named R-NEW-441b full-node scan covers the
+                            // appcompat delegate roots (this arm always
+                            // meant the whole window; the old root-0 call
+                            // reached the same scan implicitly).
+                            gv_id = vs->find_window_wide_by_android_id(
+                                0x0102000A);
                         }
                     }
                 }

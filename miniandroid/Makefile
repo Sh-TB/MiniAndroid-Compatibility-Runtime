@@ -627,6 +627,8 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s_c10_hardware_pm_law_test \
 	s41_options_menu_law_test \
 	s44_styled_span_law_test \
+	w45_findview_law_test \
+	s271_rect_intersect_law_test \
 	w23_nano_family_test \
 	s254_version_identity_law_test s17_focus_laws_test \
 	s18_dimension_rounding_laws_test s18_weightsum_laws_test \

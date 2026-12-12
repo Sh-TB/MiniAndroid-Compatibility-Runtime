@@ -265,7 +265,8 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     // apps' findViewById fell to a null stub and MainActivity.h skipped
     // ListView.setAdapter (`if-eqz c, +07fh`). Gate = semantic
     // (is_subclass_of on the DEX chain); body = the ActivityShadow channel
-    // (find_by_android_id + the R-NEW-441b full-scan fallback).
+    // (find_by_android_id + the W45/F-NEW-889 named window-wide scan
+    // fallback — the one-law primitive).
     // ────────────────────────────────────────────────────────────────────────
     if (method == "findViewById" && args_raw.size() >= 2 &&
         args_raw[1].type == DalvikType::INT32 &&
