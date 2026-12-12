@@ -75628,6 +75628,92 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── mc4 C10 4I (monolith mirror of the app_runtime arm — the split-TU
+    // sync law): the AudioManager STREAM-VOLUME family. Full law text +
+    // rationale in dalvik_bridge_domain_app_runtime.cpp (the active TU).
+    if (class_name == "Landroid/media/AudioManager;" &&
+        (method == "getStreamVolume" || method == "getStreamMaxVolume" ||
+         method == "setStreamVolume" || method == "adjustStreamVolume")) {
+        auto stream_max = [](int32_t s) -> int32_t {
+            switch (s) {
+                case 0: return 5;   // STREAM_VOICE_CALL
+                case 1: return 7;   // STREAM_SYSTEM
+                case 2: return 7;   // STREAM_RING
+                case 3: return 15;  // STREAM_MUSIC
+                case 4: return 7;   // STREAM_ALARM
+                case 5: return 5;   // STREAM_NOTIFICATION
+                case 6: return 7;   // STREAM_BLUETOOTH_SCO
+                case 7: return 7;   // STREAM_SYSTEM_ENFORCED
+                case 8: return 15;  // STREAM_DTMF
+                case 9: return 15;  // STREAM_TTS
+                default: return 0;
+            }
+        };
+        int32_t stream = 0;
+        if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+            stream = args[1].int_val;
+        const int32_t mx = stream_max(stream);
+        const std::string key = "__stream_vol_" + std::to_string(stream) + "__";
+        DalvikValue asv = get_or_create_singleton("Landroid/media/AudioService;");
+        uint32_t as_id = (asv.type == DalvikType::OBJECT_REF) ? asv.object_id : 0;
+        int32_t cur = (mx * 7) / 10;  // the ~70% seed
+        if (as_id != 0 && heap_.has_object(as_id)) {
+            auto f = heap_.get_object_field(as_id, key);
+            if (f.has_value() && f->type == DalvikType::INT32)
+                cur = f->int_val;
+        }
+        static thread_local uint64_t c10_vol_n = 0;
+        if (method == "getStreamMaxVolume") {
+            if (c10_vol_n++ < 8)
+                std::cerr << "[C10-AUDIO] getStreamMaxVolume(" << stream
+                          << ") -> " << mx << " (AOSP ladder)" << std::endl;
+            result = DalvikValue::make_int(mx);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getStreamVolume") {
+            if (c10_vol_n++ < 8)
+                std::cerr << "[C10-AUDIO] getStreamVolume(" << stream
+                          << ") -> " << cur << "/" << mx << std::endl;
+            result = DalvikValue::make_int(cur);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setStreamVolume") {
+            int32_t idx = cur;
+            if (args.size() >= 3 && args[2].type == DalvikType::INT32)
+                idx = args[2].int_val;
+            if (idx < 0) idx = 0;
+            if (idx > mx) idx = mx;
+            if (as_id != 0)
+                heap_.set_object_field(as_id, key, DalvikValue::make_int(idx));
+            if (c10_vol_n++ < 8)
+                std::cerr << "[C10-AUDIO] setStreamVolume(" << stream << ", "
+                          << idx << ") clamped+recorded (max " << mx << ")"
+                          << std::endl;
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // adjustStreamVolume(stream, direction, flags) — step by exactly one
+        int32_t dir = 0;
+        if (args.size() >= 3 && args[2].type == DalvikType::INT32)
+            dir = args[2].int_val;
+        int32_t idx = cur;
+        if (dir > 0 && idx < mx)
+            ++idx;
+        else if (dir < 0 && idx > 0)
+            --idx;
+        if (as_id != 0)
+            heap_.set_object_field(as_id, key, DalvikValue::make_int(idx));
+        if (c10_vol_n++ < 8)
+            std::cerr << "[C10-AUDIO] adjustStreamVolume(" << stream << ", "
+                      << dir << ") -> " << idx << "/" << mx
+                      << " (step-by-one)" << std::endl;
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (method == "getLongVersionCode" &&
         class_name == "Landroid/content/pm/PackageInfo;") {
         int64_t vc = version_code_;
@@ -83632,6 +83718,113 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
         if (method == "isActiveNetworkMetered") {
             result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // ── mc4 C10 4I (monolith mirror — the split-TU sync law): the
+        // legacy NetworkInfo family. Full law text in the app_runtime TU.
+        if (method == "getActiveNetworkInfo" || method == "getNetworkInfo") {
+            int32_t want_type = 1;
+            if (method == "getNetworkInfo" && args.size() >= 2 &&
+                args[1].type == DalvikType::INT32)
+                want_type = args[1].int_val;
+            static thread_local uint64_t c10_ni_n = 0;
+            if (want_type != 1) {
+                if (c10_ni_n++ < 8)
+                    std::cerr << "[C10-NET] " << method << "(" << want_type
+                              << ") -> null (no such network on this device"
+                                 " — honest absence)"
+                              << std::endl;
+                result = DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            DalvikValue niv =
+                get_or_create_singleton("Landroid/net/NetworkInfo;");
+            uint32_t ni =
+                (niv.type == DalvikType::OBJECT_REF) ? niv.object_id : 0;
+            if (ni != 0 && heap_.has_object(ni)) {
+                auto seeded = heap_.get_object_field(ni, "__ni_seeded__");
+                if (!seeded.has_value()) {
+                    heap_.set_object_field(ni, "__ni_seeded__",
+                                           DalvikValue::make_int(1));
+                    heap_.set_object_field(ni, "networkType",
+                                           DalvikValue::make_int(1));
+                    heap_.set_object_field(ni, "subType",
+                                           DalvikValue::make_int(0));
+                    heap_.set_object_field(ni, "typeName",
+                                           DalvikValue::make_string("WIFI", 0));
+                    heap_.set_object_field(
+                        ni, "subTypeName", DalvikValue::make_string("", 0));
+                    heap_.set_object_field(
+                        ni, "state",
+                        DalvikValue::make_string("CONNECTED", 0));
+                    heap_.set_object_field(
+                        ni, "detailedState",
+                        DalvikValue::make_string("CONNECTED", 0));
+                    heap_.set_object_field(ni, "isConnected",
+                                           DalvikValue::make_bool(true));
+                    heap_.set_object_field(ni, "isAvailable",
+                                           DalvikValue::make_bool(true));
+                    heap_.set_object_field(ni, "isRoaming",
+                                           DalvikValue::make_bool(false));
+                }
+            }
+            if (c10_ni_n++ < 8)
+                std::cerr << "[C10-NET] " << method << "(" << want_type
+                          << ") -> NetworkInfo(WIFI, CONNECTED) o" << ni
+                          << std::endl;
+            result = DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ── mc4 C10 4I (monolith mirror): the NetworkInfo getter family.
+    if (class_name == "Landroid/net/NetworkInfo;") {
+        if (method == "isConnected" || method == "isAvailable" ||
+            method == "isConnectedOrConnecting") {
+            result = DalvikValue::make_bool(true);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "isRoaming") {
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getType") {
+            result = DalvikValue::make_int(1);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getSubtype") {
+            result = DalvikValue::make_int(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getTypeName") {
+            result = DalvikValue::make_string("WIFI", 0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getSubtypeName" || method == "getReason") {
+            result = DalvikValue::make_string("", 0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getExtraInfo") {
+            result = DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getState" || method == "getDetailedState") {
+            const char* cls = (method == "getState")
+                                  ? "Landroid/net/NetworkInfo$State;"
+                                  : "Landroid/net/NetworkInfo$DetailedState;";
+            uint32_t st = heap_.allocate(cls, pc_, 0);
+            heap_.set_object_field(st, "name",
+                                   DalvikValue::make_string("CONNECTED", 0));
+            result = DalvikValue::make_object(st, cls);
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }

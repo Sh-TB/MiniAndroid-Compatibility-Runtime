@@ -475,6 +475,244 @@ int main() {
                "the manifest-derived versionCode as the AOSP long form");
     }
 
+    // ── mc4 C10 4I (#373 CODER-10 wave, re-derived): the AudioManager
+    // stream-volume family + the legacy NetworkInfo family ─────────────
+    // r27: getStreamMaxVolume — the AOSP per-stream ladder.
+    {
+        uint32_t am = heap.allocate("Landroid/media/AudioManager;", 0, 0);
+        auto max_of = [&](int32_t s) -> int32_t {
+            DalvikValue out;
+            bridge(engine, "Landroid/media/AudioManager;",
+                   "getStreamMaxVolume",
+                   {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                    DalvikValue::make_int(s)},
+                   out);
+            return (out.type == DalvikType::INT32) ? out.int_val : -1;
+        };
+        bool ok = max_of(3) == 15 && max_of(2) == 7 && max_of(4) == 7 &&
+                  max_of(0) == 5 && max_of(1) == 7 && max_of(5) == 5 &&
+                  max_of(6) == 7 && max_of(8) == 15 && max_of(99) == 0;
+        record("r27_audio_getStreamMaxVolume_ladder",
+               ok,
+               "MUSIC 15, RING 7, ALARM 7, VOICE_CALL 5, SYSTEM 7, "
+               "NOTIFICATION 5, BT_SCO 7, DTMF 15; unknown stream 0");
+    }
+    // r28: getStreamVolume — the ~70% seed on a fresh engine.
+    {
+        uint32_t am = heap.allocate("Landroid/media/AudioManager;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/media/AudioManager;",
+                         "getStreamVolume",
+                         {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                          DalvikValue::make_int(3)},  // MUSIC
+                         out);
+        record("r28_audio_getStreamVolume_70pct_seed",
+               ok && out.type == DalvikType::INT32 && out.int_val == 10,
+               "MUSIC seeds at (15*7)/10 = 10 — a slider divides by max, "
+               "not zero");
+    }
+    // r29: setStreamVolume clamps to [0, max] (99 → 15, -5 → 0).
+    {
+        uint32_t am = heap.allocate("Landroid/media/AudioManager;", 0, 0);
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/media/AudioManager;",
+                         "setStreamVolume",
+                         {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                          DalvikValue::make_int(3), DalvikValue::make_int(99),
+                          DalvikValue::make_int(0)},
+                         out);
+        ok = ok && out.type == DalvikType::VOID_;
+        int32_t after_high = 0;
+        bridge(engine, "Landroid/media/AudioManager;", "getStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3)},
+               out);
+        after_high = out.int_val;
+        bool ok2 = bridge(engine, "Landroid/media/AudioManager;",
+                          "setStreamVolume",
+                          {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                           DalvikValue::make_int(3), DalvikValue::make_int(-5),
+                           DalvikValue::make_int(0)},
+                          out);
+        bridge(engine, "Landroid/media/AudioManager;", "getStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3)},
+               out);
+        record("r29_audio_setStreamVolume_clamps",
+               ok && after_high == 15 && ok2 && out.int_val == 0,
+               "99 clamps to max 15; -5 clamps to 0 (AOSP bounds)");
+    }
+    // r30: adjustStreamVolume steps by EXACTLY ONE; boundary holds at max.
+    // (Self-contained start: setStreamVolume(10) first — the AudioService
+    // state is per-engine global BY LAW, so a block must define its own
+    // start index rather than assume the seed.)
+    {
+        uint32_t am = heap.allocate("Landroid/media/AudioManager;", 0, 0);
+        DalvikValue out;
+        bridge(engine, "Landroid/media/AudioManager;", "setStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3), DalvikValue::make_int(10),
+                DalvikValue::make_int(0)},
+               out);
+        // from 10, LOWER twice → 8
+        for (int i = 0; i < 2; ++i)
+            bridge(engine, "Landroid/media/AudioManager;",
+                   "adjustStreamVolume",
+                   {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                    DalvikValue::make_int(3), DalvikValue::make_int(-1),
+                    DalvikValue::make_int(0)},
+                   out);
+        bridge(engine, "Landroid/media/AudioManager;", "getStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3)},
+               out);
+        int32_t after_lower = out.int_val;
+        // RAISE once → 9 (step-by-one, not straight to max)
+        bridge(engine, "Landroid/media/AudioManager;",
+               "adjustStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3), DalvikValue::make_int(1),
+                DalvikValue::make_int(0)},
+               out);
+        bridge(engine, "Landroid/media/AudioManager;", "getStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3)},
+               out);
+        int32_t after_raise = out.int_val;
+        // saturate to max, then RAISE stays at max
+        bridge(engine, "Landroid/media/AudioManager;", "setStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3), DalvikValue::make_int(15),
+                DalvikValue::make_int(0)},
+               out);
+        bridge(engine, "Landroid/media/AudioManager;",
+               "adjustStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3), DalvikValue::make_int(1),
+                DalvikValue::make_int(0)},
+               out);
+        bridge(engine, "Landroid/media/AudioManager;", "getStreamVolume",
+               {DalvikValue::make_object(am, "Landroid/media/AudioManager;"),
+                DalvikValue::make_int(3)},
+               out);
+        int32_t at_bound = out.int_val;
+        record("r30_audio_adjustStreamVolume_step_by_one",
+               after_lower == 8 && after_raise == 9 && at_bound == 15,
+               "ADJUST_LOWER x2 → 8; ADJUST_RAISE → 9 (exactly one); "
+               "at max RAISE holds 15");
+    }
+    // r31: getActiveNetworkInfo — NetworkInfo(WIFI, CONNECTED), non-null.
+    {
+        uint32_t cm = heap.allocate("Landroid/net/ConnectivityManager;", 0, 0);
+        DalvikValue cmv =
+            DalvikValue::make_object(cm, "Landroid/net/ConnectivityManager;");
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/net/ConnectivityManager;",
+                         "getActiveNetworkInfo", {cmv}, out);
+        bool non_null = ok && out.type == DalvikType::OBJECT_REF &&
+                        out.object_id != 0;
+        uint32_t ni = out.object_id;
+        DalvikValue conn;
+        bool ok2 = bridge(engine, "Landroid/net/NetworkInfo;", "isConnected",
+                          {DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;")},
+                          conn);
+        DalvikValue ty;
+        bool ok3 = bridge(engine, "Landroid/net/NetworkInfo;", "getType",
+                          {DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;")},
+                          ty);
+        record("r31_getActiveNetworkInfo_wifi_connected",
+               non_null && ok2 && conn.type == DalvikType::BOOLEAN &&
+                   conn.int_val == 1 && ok3 && ty.int_val == 1,
+               "non-null NetworkInfo; isConnected true; type WIFI — "
+               "the first ni.isConnected() no longer NPEs");
+    }
+    // r32: getNetworkInfo(I) — the AOSP exact-arm: WIFI exists, MOBILE
+    // is honest null.
+    {
+        uint32_t cm = heap.allocate("Landroid/net/ConnectivityManager;", 0, 0);
+        DalvikValue cmv =
+            DalvikValue::make_object(cm, "Landroid/net/ConnectivityManager;");
+        DalvikValue out;
+        bool ok = bridge(engine, "Landroid/net/ConnectivityManager;",
+                         "getNetworkInfo",
+                         {cmv, DalvikValue::make_int(1)},  // TYPE_WIFI
+                         out);
+        bool wifi_ok = ok && out.type == DalvikType::OBJECT_REF &&
+                       out.object_id != 0;
+        DalvikValue out2;
+        bridge(engine, "Landroid/net/ConnectivityManager;", "getNetworkInfo",
+               {cmv, DalvikValue::make_int(0)},  // TYPE_MOBILE
+               out2);
+        bool mobile_null = out2.type == DalvikType::NULL_REF ||
+                           (out2.type == DalvikType::OBJECT_REF &&
+                            out2.object_id == 0);
+        record("r32_getNetworkInfo_aosp_exact_arm",
+               wifi_ok && mobile_null,
+               "getNetworkInfo(WIFI) → the object; getNetworkInfo(MOBILE) → "
+               "null (no such network — honest absence, consistent with "
+               "getAllNetworks' single-network law)");
+    }
+    // r33: the NetworkInfo getter contract — consistent fields.
+    {
+        uint32_t cm = heap.allocate("Landroid/net/ConnectivityManager;", 0, 0);
+        DalvikValue out;
+        bridge(engine, "Landroid/net/ConnectivityManager;",
+               "getActiveNetworkInfo",
+               {DalvikValue::make_object(
+                   cm, "Landroid/net/ConnectivityManager;")},
+               out);
+        uint32_t ni = out.object_id;
+        auto b = [&](const char* m) -> int {
+            DalvikValue o;
+            bridge(engine, "Landroid/net/NetworkInfo;", m,
+                   {DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;")}, o);
+            return (o.type == DalvikType::BOOLEAN) ? o.int_val : -1;
+        };
+        DalvikValue tn;
+        bridge(engine, "Landroid/net/NetworkInfo;", "getTypeName",
+               {DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;")}, tn);
+        DalvikValue roam;
+        bridge(engine, "Landroid/net/NetworkInfo;", "isRoaming",
+               {DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;")}, roam);
+        bool ok = b("isAvailable") == 1 && b("isConnectedOrConnecting") == 1 &&
+                  tn.type == DalvikType::STRING_REF &&
+                  std::string(tn.string_val) == "WIFI" &&
+                  roam.type == DalvikType::BOOLEAN && roam.int_val == 0;
+        record("r33_networkinfo_getter_contract",
+               ok,
+               "isAvailable/isConnectedOrConnecting true, getTypeName "
+               "\"WIFI\", isRoaming false — consistent with the fields");
+    }
+    // r34: getState/getDetailedState — CONNECTED-named enum objects.
+    {
+        uint32_t cm = heap.allocate("Landroid/net/ConnectivityManager;", 0, 0);
+        DalvikValue out;
+        bridge(engine, "Landroid/net/ConnectivityManager;",
+               "getActiveNetworkInfo",
+               {DalvikValue::make_object(
+                   cm, "Landroid/net/ConnectivityManager;")},
+               out);
+        uint32_t ni = out.object_id;
+        DalvikValue st;
+        bool ok = bridge(engine, "Landroid/net/NetworkInfo;", "getState",
+                         {DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;")},
+                         st);
+        bool has_name = false;
+        if (ok && st.type == DalvikType::OBJECT_REF && st.object_id != 0) {
+            auto f = heap.get_object_field(st.object_id, "name");
+            has_name = f.has_value() &&
+                       std::string(f->string_val) == "CONNECTED";
+        }
+        DalvikValue ds;
+        bridge(engine, "Landroid/net/NetworkInfo;", "getDetailedState",
+               {DalvikValue::make_object(ni, "Landroid/net/NetworkInfo;")}, ds);
+        record("r34_networkinfo_state_enums",
+               has_name && ds.type == DalvikType::OBJECT_REF &&
+                   ds.object_id != 0,
+               "CONNECTED-named State/DetailedState objects (enum identity "
+               "vs DEX constant = the recorded honest frontier)");
+    }
+
     std::cout << "\ns_c10_hardware_pm_law_test: " << g_pass << " pass, "
               << g_fail << " fail\n";
     return g_fail == 0 ? 0 : 1;
