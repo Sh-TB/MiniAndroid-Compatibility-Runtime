@@ -26,6 +26,7 @@
 #include "../diagnostics/trace_overlay.h"   // S135: visual runtime boot/trace logger
 // EXP-086 Phase 3 (B1 FIX): PNGWriter for direct PNG output
 #include "../renderer/software_renderer.h"
+#include "../renderer/text_ink_laws.h"  // F-NEW-822 (#757): paragraph-alignment ink law
 #include "../renderer/gif_decoder.h"
 #include "../fonts/text_shaper.h"
 #include "../resources/resource_runtime.h"
@@ -5190,7 +5191,30 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                               << top << " " << w << "x" << h << std::endl;
                                 }
                             }
-                            if (!node->text.empty() && !node_invisible && !webview_painted) {
+                            // F-NEW-822 (#757, re-derived 2026-12-12):
+                            // AOSP TextView.onDraw hint ink law — when the
+                            // view has NO text set it shows its HINT; the
+                            // hint renders in mHintTextColor when the app
+                            // called setHintTextColor EXPLICITLY.
+                            // Provenance-gated (hint_text_color != 0 = an
+                            // explicit runtime call): apps that never call
+                            // it keep the exact previous render (zero
+                            // drift). Mirrors the landed view_renderer
+                            // law (f2fcbea39) so the two paths cannot drift.
+                            const bool f822_showing_hint =
+                                node->text.empty() && !node->hint.empty() &&
+                                node->hint_text_color != 0;
+                            // Zero-drift gate (the Mancala control-app catch,
+                            // 2026-12-12): paint the hint ONLY under the
+                            // provenance gate (explicit setHintTextColor) —
+                            // a hint WITHOUT the explicit color keeps the
+                            // pre-law nothing-painted face. Text ink is
+                            // unchanged: only non-empty text draws.
+                            const std::string* f822_ink_text =
+                                !node->text.empty() ? &node->text
+                                : (f822_showing_hint ? &node->hint : nullptr);
+                            if (f822_ink_text && !f822_ink_text->empty() &&
+                                !node_invisible && !webview_painted) {
                                 // S81: opt-in text-draw trace (visual root-cause
                                 // workflow §43 LOCATE step)
                                 static const bool s_text_trace =
@@ -5199,7 +5223,7 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     std::cerr << "[S81-TEXT] class=" << node->class_desc
                                               << " at(" << left << "," << top
                                               << ") wh(" << w << "," << h
-                                              << ") text=\"" << node->text.substr(0, 60)
+                                              << ") text=\"" << f822_ink_text->substr(0, 60)
                                               << "\"" << std::endl;
                                 float ts = node->text_size_px > 0
                                          ? node->text_size_px
@@ -5215,7 +5239,7 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 int hpad = node->padding_left + node->padding_right;
                                 float avail = (float)std::max(0, w - hpad);
                                 auto lay = fonts::layout_text(
-                                    node->text, ts, node->text_bold, avail,
+                                    *f822_ink_text, ts, node->text_bold, avail,
                                     node->num_lines, face_idx,
                                     node->line_spacing_mult,
                                     node->line_spacing_add_px,
@@ -5227,7 +5251,18 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 // L-S95-TXTCLR-1), then the legacy grey.
                                 uint32_t tc = node->text_color;
                                 renderer::RGBA tcol;
-                                if (tc != 0) {
+                                if (f822_showing_hint) {
+                                    // F-NEW-822 hint ink: non-zero by the
+                                    // provenance gate above; the hint paints
+                                    // in the app-requested color (AOSP
+                                    // mHintTextColor law).
+                                    tc = node->hint_text_color;
+                                    tcol = renderer::RGBA{
+                                        uint8_t((tc >> 16) & 0xFF),
+                                        uint8_t((tc >> 8) & 0xFF),
+                                        uint8_t(tc & 0xFF),
+                                        uint8_t((tc >> 24) & 0xFF)};
+                                } else if (tc != 0) {
                                     tcol = renderer::RGBA{
                                         uint8_t((tc >> 16) & 0xFF),
                                         uint8_t((tc >> 8) & 0xFF),
@@ -5303,6 +5338,16 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     v = (float)(top + h) - node->padding_bottom
                                        - block_h;
                                 int hg = node->text_gravity & 0x7;
+                                // F-NEW-822 (#757, re-derived 2026-12-12):
+                                // the AOSP setTextAlignment ink law — the
+                                // paragraph alignment OVERRIDES horizontal
+                                // gravity for the glyph run (the stored
+                                // text_alignment finally reaches the pixels;
+                                // pre-law it was dead state with zero
+                                // readers). INHERIT/GRAVITY/unset leave
+                                // gravity in charge.
+                                hg = renderer::resolve_paragraph_alignment(
+                                    node->text_alignment, hg);
                                 for (size_t li = 0; li < lay.lines.size(); ++li) {
                                     const auto& ln = lay.lines[li];
                                     if (!ln.text.empty()) {
