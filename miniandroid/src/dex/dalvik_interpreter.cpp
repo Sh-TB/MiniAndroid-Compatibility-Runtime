@@ -4651,6 +4651,73 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                       << ld_key << ") from "
                                       << current_class_ << "."
                                       << current_method_ << std::endl;
+                        } else if (local_name == "HapticFeedback") {
+                            // ── W23-4 (MISSION 17, 2026-12-14): the
+                            // LocalHapticFeedback provider law — the dooz
+                            // W23 ladder's next rung after F-896 opened the
+                            // composition machinery (the M16/M17 frontier:
+                            // RUN_END DEFAULT_BACKGROUND_ONLY,
+                            // first_missing_stage=APP_DRAW_OPS, the run
+                            // killed by THIS local's uncaught ISE — 28
+                            // throws per run, the dominant blocker; the
+                            // earlier rungs Context/Configuration/
+                            // LifecycleOwner/LayoutDirection are all
+                            // contained). AOSP law (Compose
+                            // AndroidComposeView, ViewTreeOwners install):
+                            // LocalHapticFeedback is installed with the
+                            // view's composition as
+                            // `ViewHapticFeedback(view)` — an implementer
+                            // of androidx.compose.ui.platform
+                            // .HapticFeedback whose performHapticFeedback
+                            // delegates to View.performHapticFeedback
+                            // (which answers false/no-ops on hardware
+                            // without a vibrator — the honest-absence
+                            // policy). Provider value: ONE deterministic
+                            // interface object minted under the AOSP name
+                            // (app-agnostic — the R8-renamed per-APK
+                            // interface — dooz Lpd0; — is never named
+                            // here); the consumer's
+                            // performHapticFeedback(HapticFeedbackType)
+                            // invoke-interface on it REC-MISSes to the
+                            // bridge and answers the typed-void no-op —
+                            // exactly the AOSP contract for a device with
+                            // no vibration hardware. Singleton law: one
+                            // object per runtime, found back via the
+                            // static_field_storage_ table so repeated
+                            // accessor throws answer the SAME identity
+                            // (deterministic; the app's caching of
+                            // .current reads stays coherent).
+                            const std::string hf_cls =
+                                "Landroidx/compose/ui/platform/"
+                                "HapticFeedback;";
+                            const std::string hf_key =
+                                hf_cls + ".__w23_default__";
+                            auto it_hf = static_field_storage_.find(hf_key);
+                            if (it_hf != static_field_storage_.end() &&
+                                it_hf->second.type ==
+                                    DalvikType::OBJECT_REF &&
+                                it_hf->second.object_id != 0 &&
+                                heap_.has_object(it_hf->second.object_id)) {
+                                lc_val = it_hf->second;
+                            } else {
+                                const uint32_t hf_id =
+                                    heap_.allocate(hf_cls, pc_, 0);
+                                lc_val = DalvikValue::make_object(hf_id,
+                                                                  hf_cls);
+                                static_field_storage_[hf_key] = lc_val;
+                            }
+                            provided = true;
+                            std::cerr << "[W23-4-HF-PROVIDE] "
+                                         "LocalHapticFeedback accessor "
+                                         "throw contained — returning the "
+                                         "no-op HapticFeedback o"
+                                      << (lc_val.type ==
+                                                  DalvikType::OBJECT_REF
+                                              ? lc_val.object_id
+                                              : 0)
+                                      << " (" << hf_cls
+                                      << ") from " << current_class_ << "."
+                                      << current_method_ << std::endl;
                         }
                         if (provided) {
                         // F-NEW-896 (MC16c / #573): record the provided
