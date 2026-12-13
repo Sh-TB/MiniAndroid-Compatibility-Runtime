@@ -2160,7 +2160,49 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     std::cerr << "[R-INVOKE] entering execute_invoke_static pc="
                               << pc_ << std::endl;
                 }
-                success = execute_invoke_static(pc_, trace, result);
+                {
+                    // F-NEW-896 (MC16c / #573): capture the invoke pc BEFORE
+                    // the call (execute_invoke_static advances pc_ internally)
+                    // — the post-return arming check needs the NEXT
+                    // instruction's position (35c invoke-static = 3 units).
+                    // A pending live BEFORE this call is stale (it survived
+                    // from an earlier containment whose consumption window
+                    // closed) — clear it so the post-call check attributes
+                    // the pending to THIS callee only.
+                    const uint32_t f896_inv_pc = pc_;
+                    if (f896_pending_active_) {
+                        f896_pending_active_ = false;
+                        f896_armed_frame_.clear();
+                    }
+                    success = execute_invoke_static(pc_, trace, result);
+                    if (f896_pending_active_ && !halted_) {
+                        // A CompositionLocal containment provided inside the
+                        // callee and HALT_RETURNed its frame. THIS frame (the
+                        // invoke's caller) is the dead-throw site only if the
+                        // instruction right after the invoke is a THROW —
+                        // the R8 dead-code shape (no move-result: the helper
+                        // is Nothing-returning). Arm or disarm.
+                        const uint32_t f896_next = f896_inv_pc + 3;
+                        const bool f896_next_is_throw =
+                            f896_next < bytecode_.size() &&
+                            (bytecode_[f896_next] & 0xFF) == 0x27;
+                        if (f896_next_is_throw) {
+                            f896_armed_frame_ =
+                                current_class_ + "." + current_method_;
+                            std::cerr
+                                << "[F896-ARM] dead-throw shape confirmed at "
+                                << f896_armed_frame_ << " pc=" << f896_next
+                                << " (contained helper "
+                                << f896_pending_frame_ << ")" << std::endl;
+                        } else {
+                            // Not the dead-throw shape — the containment was
+                            // at the correct level (or the caller uses the
+                            // return normally); the pending dies.
+                            f896_pending_active_ = false;
+                            f896_armed_frame_.clear();
+                        }
+                    }
+                }
                 trace.opcode_name = "invoke-static";
                 break;
             case Opcode::INVOKE_INTERFACE:
@@ -4068,6 +4110,48 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                 trace.opcode_name = "throw";
                 uint8_t vAA = (bytecode_[pc_] >> 8) & 0xFF;
                 DalvikValue exc = get_register(vAA);
+                // ── F-NEW-896 (MC16c / #573): the R8 dead-throw consumption
+                // law. When a CompositionLocal containment provided a value
+                // by HALT_RETURNing a Nothing-helper's frame (see the
+                // containment's pending-set), the caller's dead
+                // `throw vStale` (armed at the invoke return — the next
+                // instruction after the invoke IS a throw, no move-result)
+                // is LIVE on our engine and would fire the f141 throw-null
+                // NPE here. Consume it: the ACCESSOR frame answers the
+                // provided value instead.
+                if (f896_pending_active_) {
+                    static thread_local const bool f896_kill =
+                        [] {
+                            const char* e =
+                                std::getenv("MINIANDROID_F896_DEADTHROW");
+                            return e && *e == '0';
+                        }();
+                    const std::string f896_cur_frame =
+                        current_class_ + "." + current_method_;
+                    if (!f896_kill && !f896_armed_frame_.empty() &&
+                        f896_armed_frame_ == f896_cur_frame &&
+                        f141_is_null_receiver(exc)) {
+                        std::cerr
+                            << "[F896-DEADTHROW] R8 dead-throw consumed at "
+                            << f896_cur_frame << " pc=" << pc_
+                            << " — accessor answers the provided value from "
+                            << f896_pending_frame_ << std::endl;
+                        trace.status =
+                            InstructionTrace::Status::HALT_RETURN;
+                        trace.return_value = f896_pending_value_;
+                        last_invoke_return_ = f896_pending_value_;
+                        halted_ = true;
+                        halted_on_return_ = true;
+                        f896_pending_active_ = false;
+                        f896_armed_frame_.clear();
+                        break;
+                    }
+                    // Any other throw while a pending is live: the dead-
+                    // throw shape did not materialize at this site — the
+                    // pending dies (honest one-shot).
+                    f896_pending_active_ = false;
+                    f896_armed_frame_.clear();
+                }
                 // W11 (Coder-4) session probe: dump the register shape at
                 // every athrow when env-gated — the NC Room census family
                 // ("throw null" with a NON-EMPTY exc_class in THROW-SITE)
@@ -4569,6 +4653,20 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                       << current_method_ << std::endl;
                         }
                         if (provided) {
+                        // F-NEW-896 (MC16c / #573): record the provided
+                        // value for the R8 dead-throw consumption — when
+                        // the contained frame is a Nothing-returning helper
+                        // invoked in the accessor's dead-throw pattern
+                        // (invoke-static + throw vStale, no move-result),
+                        // the INVOKE_STATIC return site confirms the shape
+                        // (next instruction IS the throw) and the accessor
+                        // frame answers this value (see the THROW handler's
+                        // consume law + the arming check).
+                        f896_pending_active_ = true;
+                        f896_pending_value_ = lc_val;
+                        f896_pending_frame_ =
+                            current_class_ + "." + current_method_;
+                        f896_armed_frame_.clear();
                         // The execute_return_object contract (halted_ +
                         // halted_on_return_ end the frame with
                         // trace.return_value — EXP-055 store semantics).

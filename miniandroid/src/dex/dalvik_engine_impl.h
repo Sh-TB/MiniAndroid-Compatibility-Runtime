@@ -2506,6 +2506,38 @@ public:
     // invoke result — live face: the raw key hashCode inside Lbw0;.d).
     bool soft_stopped_no_return_ = false;
     std::string halt_reason_;
+    // ── F-NEW-896 (MC16c / #573): the R8 DEAD-THROW CONSUMPTION law.
+    // The value-chain root cause of the dooz flat face (bytecode-pinned,
+    // 2026-12-13): the R8-merged CompositionLocal default-value accessor
+    // (dooz: Lh5;.a) ends every not-present arm with
+    //   const-string "<LocalName>" / invoke-static <helper>.b /
+    //   throw vStale
+    // where the helper (dooz: Lbp;.b — the Kotlin Nothing-returning ISE
+    // builder) constructs "CompositionLocal <LocalName> not present" and
+    // THROWS INTERNALLY (pc=28) — so the trailing `throw vStale` is R8
+    // DEAD CODE on real ART (no move-result ever follows the invoke).
+    // Our CompositionLocal containment (S22-LC-PROVIDE / S23-W1 / T279 /
+    // W23-3) fires inside the helper's THROW handler and HALT_RETURNs the
+    // HELPER's frame with the provided value — which makes the caller's
+    // dead `throw vStale` LIVE on our engine: vStale was never written
+    // (no move-result), reads as the null shape, and the f141 throw-null
+    // law raises "NullPointerException: throw null" at the ACCESSOR's pc
+    // (dooz: Lh5;.a pc=23, the exact recorded blocker) — that NPE matches
+    // no CompositionLocal message, unwinds through the compose retry
+    // loop, and the composition dies (the flat face).
+    // THE LAW: when a containment provides, record the value + the throw
+    // generation; the IMMEDIATELY FOLLOWING throw execution (generation
+    // +1 — the dead-throw is the very next instruction after the helper
+    // frame returns, no other throw can interleave) in a DIFFERENT frame
+    // with a NULL-SHAPE register is the dead-throw: the ACCESSOR frame
+    // answers the provided value (HALT_RETURN) — the containment's true
+    // semantic level. Any other shape at generation+1 clears the pending
+    // (consume-or-clear, one-shot). Kill-switch:
+    // MINIANDROID_F896_DEADTHROW=0 restores the pre-law behavior.
+    bool f896_pending_active_ = false;
+    DalvikValue f896_pending_value_{};
+    std::string f896_pending_frame_;   // contained frame "class.method"
+    std::string f896_armed_frame_;     // confirmed dead-throw caller frame
     // T61 (S145): scripted-tap wall rebate accumulator (see rebate_wall_ms).
     int64_t wall_rebate_ms_ = 0;
     // S154 AWAIT-UP GATE state (see awaitup_gate_begin above).
