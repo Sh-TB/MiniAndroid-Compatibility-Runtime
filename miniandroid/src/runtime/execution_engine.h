@@ -519,6 +519,21 @@ public:
         }
     };
     FrameRenderCensus frame_census_;
+    // ── M17 (#617 run-level gate): the launch-frame TRUTH-DOWNGRADE
+    // marker. The 21-P0-2 law downgrades SUCCESS→PARTIAL_SUCCESS when the
+    // FIRST capture's analysis lacks app content — but the launch frame
+    // is PROVISIONAL by construction (F-NEW-232: pre-content launch
+    // capture at ~300ms, before the first virtual tick paints). The
+    // settled-frame upgrade law (stage_capture_output, final_pass)
+    // restores SUCCESS when the FINAL analysis proves REAL_APP_CONTENT
+    // and this marker names the launch-frame downgrade as the sole
+    // cause. The F-016 exception-honesty law applies AFTER and
+    // re-downgrades independently (exception-caused PARTIALs stay).
+    bool frame_truth_downgraded_ = false;
+    // M17: the settled-frame upgrade APPLIED marker (the status_message
+    // re-assertion at the run tail — the final-status block erases
+    // decorations, same placement law as F-016/F-NEW-200/F-NEW-233).
+    bool settled_upgrade_applied_ = false;
     // P0-6: pre-walk framebuffer snapshot — pixels identical to this baseline
     // after the walk were NOT produced by this draw pass (system chrome /
     // pipeline fills) and can never masquerade as app content.

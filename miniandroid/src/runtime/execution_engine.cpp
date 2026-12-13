@@ -670,6 +670,19 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
                 "--frames time-driven capture]";
         }
     }
+    // ── M17 (#617 run-level gate): the settled-frame upgrade NOTE — the
+    // same placement law (the final-status block above OVERWRITES
+    // status_message; the upgrade annotation appended during the final
+    // capture must be re-asserted here so a SUCCESS run always names the
+    // provisional launch frame it upgraded from — never a bare
+    // "completed successfully" over a launch-frame blank verdict).
+    if (settled_upgrade_applied_ &&
+        result.status == ExecutionStatus::SUCCESS) {
+        result.status_message +=
+            " [settled-frame upgrade: the launch-frame verdict was "
+            "provisional (F-NEW-232); the final analysis proves "
+            "REAL_APP_CONTENT — the 21-P0-2 downgrade is restored]";
+    }
 
     // Copy metrics
     result.metrics = trace_engine_.get_metrics();
@@ -8408,6 +8421,7 @@ bool ExecutionEngine::stage_capture_output( ExecutionResult& result, const Execu
             if (config.execution_mode == ExecutionMode::REAL_DALVIK &&
                 !frame_has_app_content && result.status == ExecutionStatus::SUCCESS) {
                 result.status = ExecutionStatus::PARTIAL_SUCCESS;
+                frame_truth_downgraded_ = true;  // M17: the settled-frame upgrade's marker
                 result.status_message +=
                     " [21-P0 frame truth: verdict=" + verdict +
                     (first_missing ? (", first_missing_stage=" + std::string(first_missing)) : "") +
@@ -8427,6 +8441,53 @@ bool ExecutionEngine::stage_capture_output( ExecutionResult& result, const Execu
                 trace_engine_.warning("ExecutionEngine", "stage_capture_output",
                                       "Status downgraded SUCCESS->PARTIAL_SUCCESS: verdict=" +
                                       verdict);
+            }
+            // ────────────────────────────────────────────────────────────────
+            // M17 (#617 run-level gate) — THE SETTLED-FRAME UPGRADE LAW.
+            // The 21-P0-2 downgrade above fires at the FIRST capture — the
+            // launch frame at ~300ms — which is PROVISIONAL by construction
+            // (F-NEW-232): on AOSP the first PRESENTED frame follows the
+            // first traversal WITH content (ViewRootImpl does not present a
+            // blank frame); the runtime's launch capture precedes the first
+            // virtual tick, so a launch verdict of DEFAULT_BACKGROUND_ONLY
+            // is a pipeline artifact, not an app truth. When the FINAL
+            // capture (the run's settled state — every frame stage, every
+            // interaction) proves REAL_APP_CONTENT, the downgrade is
+            // RESTORED: SUCCESS, with the upgrade recorded in the message
+            // (the final-status block erases decorations, so the note is
+            // re-asserted here). SCOPE: only the frame-truth downgrade
+            // (frame_truth_downgraded_ names the cause); errors-count and
+            // the F-016 exception-honesty law (applied AFTER this, at the
+            // run tail) keep their own downgrades — an exception-caused
+            // PARTIAL stays PARTIAL (honest).
+            // Measured witness (minos, the #617 3-games gate): the launch
+            // capture at 303ms analyzed DEFAULT_BACKGROUND_ONLY (the maze
+            // paints on the first 400ms tick), every settled frame is
+            // REAL_APP_CONTENT (the maze face 19127e69/7892816e, the drag
+            // repaint), yet the run reported rc=1 'Partial execution' —
+            // the recorded RUN_END frontier, closed by this law.
+            // ────────────────────────────────────────────────────────────────
+            if (final_pass && frame_has_app_content &&
+                frame_truth_downgraded_ &&
+                result.status == ExecutionStatus::PARTIAL_SUCCESS &&
+                result.metrics.errors_count == 0) {
+                result.status = ExecutionStatus::SUCCESS;
+                frame_truth_downgraded_ = false;
+                settled_upgrade_applied_ = true;
+                result.status_message +=
+                    " [settled-frame upgrade: the launch-frame verdict was "
+                    "provisional (F-NEW-232); the final analysis proves "
+                    "REAL_APP_CONTENT — the 21-P0-2 downgrade is restored]";
+                trace_engine_.info("ExecutionEngine", "stage_capture_output",
+                                   "Settled-frame upgrade: PARTIAL_SUCCESS->SUCCESS "
+                                   "(launch-frame downgrade was provisional; final "
+                                   "verdict=REAL_APP_CONTENT)");
+                // The lifecycle stage follows the settled truth (the launch
+                // frame's PARTIAL named the provisional artifact).
+                diagnostics::ExecutionLifecycle::instance().pass(
+                    diagnostics::ExecutionLifecycle::FIRST_VISIBLE_FRAME,
+                    "settled-frame upgrade: final analysis REAL_APP_CONTENT "
+                    "(the launch frame was provisional — F-NEW-232)");
             }
 
             // S135 §10: TWO screenshots — the authoritative PNG above stays
