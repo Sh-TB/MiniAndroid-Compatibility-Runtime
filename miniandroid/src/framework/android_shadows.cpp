@@ -12364,6 +12364,47 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
             return CallResult::handled_int(pn->padding_right);
         return CallResult::handled_int(pn->padding_bottom);
     }
+    if (m == "startAnimation" || m == "setAnimation" ||
+        m == "clearAnimation") {
+        // ── F-NEW-895 (MC16b / #617): AOSP View animation attachment ──
+        // startAnimation(animation) attaches the animation to THIS view
+        // (mCurrentAnimation) and schedules the traversal that drives it
+        // (View.java: start → setStartTime(now) + setAnimation +
+        // invalidate). setAnimation attaches without restarting the
+        // clock; clearAnimation detaches. The lifecycle drain at the
+        // frame boundary (ExecutionEngine::
+        // drain_view_animation_lifecycle) fires the app's REAL
+        // AnimationListener.onAnimationStart/onAnimationEnd through the
+        // DEX invoke path when the frame clock crosses the boundaries —
+        // previously the call fell through to the S186I typed-default
+        // stub, the listener was never stored, and every animation-
+        // gated app state machine (Minos createMazeAnimation → PLAYING)
+        // stalled forever.
+        if (m == "clearAnimation") {
+            clear_view_animation(ctx.receiver_id);
+            return CallResult::handled_void();
+        }
+        uint32_t anim_oid = 0;
+        if (!ctx.args.empty() &&
+            ctx.args[0].kind == CallContext::Arg::Kind::OBJECT)
+            anim_oid = ctx.args[0].object_id;
+        if (anim_oid == 0) {
+            // AOSP throws NPE on a null animation — the honest law keeps
+            // the app's own exception path observable via handled_null.
+            return CallResult::handled_void();
+        }
+        int64_t now_ms = 0;
+        if (registry_) {
+            if (auto* hs = registry_->find_as<HandlerShadow>())
+                now_ms = hs->virtual_now_ms();
+        }
+        record_view_animation(ctx.receiver_id, anim_oid, now_ms);
+        if (std::getenv("MINIANDROID_PROBE"))
+            std::cerr << "[F895-ATTACH] View." << m
+                      << " view=" << ctx.receiver_id << " anim=o" << anim_oid
+                      << " at t=" << now_ms << "ms" << std::endl;
+        return CallResult::handled_void();
+    }
     if (m == "requestLayout") {
         // S106 (MG-115) FIX — AOSP View.requestLayout() law (View.java
         // L20000+: requestLayout -> mPrivateFlags |= PFLAG_FORCE_LAYOUT ->

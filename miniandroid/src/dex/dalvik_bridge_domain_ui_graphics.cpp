@@ -12,6 +12,7 @@
 #include "../resources/resource_runtime.h"  // S16 #767 (IWYU): ResourceRuntime + the arsc chain (deep user)
 #include "../framework/shadow_registry.h"  // S13 split: shadow_registry_->find_as (direct, was carrier)
 #include "dex/anim_state_law.h"  // T9-M01: Animation state pure law
+#include <functional>  // F-NEW-895: the loadAnimation XML walk
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
 #include "shadow_threading.h"
 #include "shadow_activity.h"
@@ -6288,6 +6289,99 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         uint32_t aid = heap_.allocate("Landroid/view/animation/Animation;", 0, 0);
         heap_.set_object_field(aid, "__anim_duration__",
                                DalvikValue::make_int(300));
+        // ── F-NEW-895 (MC16b / #617): AOSP loadAnimation PARSES the XML ──
+        // The returned Animation carries the XML's android:duration/
+        // startOffset/fillAfter (AnimationUtils.java: createAnimationFromXml
+        // → AttributeSet attrs → a.loadDuration/...). For a <set>, the
+        // effective lifecycle duration is when the LAST child completes:
+        // max(child.startOffset + child.duration) (AnimationSet.
+        // getTransformation runs children; hasEnded = ALL children ended).
+        // Store through the anim_state_law field names so getDuration()/
+        // hasEnded() and the F-895 lifecycle drain read ONE state.
+        {
+            int64_t xml_dur = -1, xml_off = 0;
+            bool xml_fill = false, have_xml = false;
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32 &&
+                !apk_path_.empty()) {
+                const uint32_t resid = (uint32_t)args[1].int_val;
+                auto& rt = resources::ResourceRuntime::instance();
+                if (rt.ensure_loaded(apk_path_)) {
+                    auto entry_list = rt.apk().list_entries_cached("res/");
+                    std::vector<std::string> paths;
+                    paths.reserve(entry_list.size());
+                    for (const auto& e : entry_list) paths.push_back(e.name);
+                    if (auto path = rt.arsc().apk_path_for(resid, paths)) {
+                        std::vector<uint8_t> xml =
+                            rt.apk().extract_entry_cached(*path);
+                        if (!xml.empty()) {
+                            resources::AxmlParser ax;
+                            if (ax.parse(xml)) {
+                                int64_t max_end = -1;
+                                std::function<void(const resources::
+                                                      AxmlElement*)>
+                                    walk = [&](const resources::AxmlElement*
+                                                   el) {
+                                        int64_t d = -1, o = 0;
+                                        if (const auto* da =
+                                                el->attr("duration", "")) {
+                                            if (da->value.is_int())
+                                                d = (int64_t)
+                                                    da->value.data;
+                                        }
+                                        if (const auto* oa =
+                                                el->attr("startOffset", "")) {
+                                            if (oa->value.is_int())
+                                                o = (int64_t)
+                                                    oa->value.data;
+                                        }
+                                        if (d >= 0 &&
+                                            o + d > max_end)
+                                            max_end = o + d;
+                                        if (el == &ax.root()) {
+                                            if (const auto* fa =
+                                                    el->attr("fillAfter",
+                                                             "")) {
+                                                if (fa->value.is_bool())
+                                                    xml_fill =
+                                                        fa->value.data !=
+                                                        0;
+                                            }
+                                        }
+                                        for (const auto& c : el->children)
+                                            walk(&c);
+                                    };
+                                walk(&ax.root());
+                                if (max_end >= 0) {
+                                    xml_dur = max_end;
+                                    xml_off = 0;  // folded into max_end
+                                    have_xml = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (have_xml) {
+                heap_.set_object_field(
+                    aid, "__anim_duration_ms__",
+                    DalvikValue::make_long(xml_dur));
+                heap_.set_object_field(
+                    aid, "__anim_start_offset_ms__",
+                    DalvikValue::make_long(xml_off));
+                heap_.set_object_field(aid, "__anim_fill_after__",
+                                       DalvikValue::make_bool(xml_fill));
+                if (std::getenv("MINIANDROID_PROBE"))
+                    std::cerr << "[F895-LOAD] loadAnimation duration="
+                              << xml_dur << "ms fillAfter="
+                              << (xml_fill ? 1 : 0) << std::endl;
+            } else {
+                // AOSP Animation() default mDuration = 300 (the engine's
+                // documented stand-in when the XML is unreadable).
+                heap_.set_object_field(
+                    aid, "__anim_duration_ms__",
+                    DalvikValue::make_long(300));
+            }
+        }
         result = DalvikValue::make_object(aid,
                                           "Landroid/view/animation/Animation;");
         status = ApiCallTrace::Status::IMPLEMENTED;
@@ -6387,11 +6481,28 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        // ── F-NEW-895 (MC16b / #617): AOSP Animation.setAnimationListener
+        // STORES the listener (Animation.java: mListener = listener) —
+        // previously a silent void no-op, so the lifecycle drain had
+        // nothing to invoke and every animation-gated app state machine
+        // (Minos createMazeAnimation → PLAYING) stalled forever.
+        if (method == "setAnimationListener" && anim_oid != 0 &&
+            args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF) {
+            heap_.set_object_field(anim_oid, "__anim_listener__", args[1]);
+            if (std::getenv("MINIANDROID_PROBE"))
+                std::cerr << "[F895-LISTENER] stored anim=o" << anim_oid
+                          << " listener=o" << args[1].object_id
+                          << " type=" << (int)args[1].type << std::endl;
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
         if (method == "setInterpolator" || method == "setRepeatMode" ||
             method == "setZAdjustment" ||
             method == "setBackgroundColor" || method == "setDetachWallpaper"||
             method == "reset" ||
-            method == "setAnimationListener" || method == "initialize" ||
+            method == "initialize" ||
             method == "restrictDuration" || method == "scaleCurrentDuration" ||
             method == "setRepeatable" || method == "setAllowRunAsynchronously") {
             result = DalvikValue::make_void();

@@ -1171,6 +1171,81 @@ public:
         return !pending_unattached_posts_.empty();
     }
 
+    // ── F-NEW-895 (MC16b / #617): the view-tween-animation ATTACHMENT
+    // registry ─────────────────────────────────────────────────────────
+    // AOSP View.startAnimation(Animation) (View.java):
+    //     public void startAnimation(Animation animation) {
+    //         animation.setStartTime(AnimationUtils.currentAnimationTimeMillis());
+    //         setAnimation(animation);   // mCurrentAnimation = animation
+    //         invalidateParentCaches();
+    //         invalidate(true);          // schedules the traversal that
+    //                                     // runs getTransformation per frame
+    //     }
+    // The FIRST traversal calls Animation.getTransformation(now) →
+    // fireAnimationStart (AnimationListener.onAnimationStart); when
+    // elapsed >= startOffset + duration the final getTransformation
+    // returns false → ViewRootImpl unschedules →
+    // fireAnimationEnd (AnimationListener.onAnimationEnd) and
+    // mCurrentAnimation clears. Observable contract: a listener attached
+    // via Animation.setAnimationListener before startAnimation receives
+    // onAnimationStart on the animation's first frame and onAnimationEnd
+    // at the frame where startOffset + duration elapses on the frame
+    // clock. Minos (de.tcrass.minos, #617's third acceptance gate):
+    // MainActivity.createGameView → gameContainer.startAnimation(
+    // AnimationUtils.loadAnimation(R.anim.create_maze)) with
+    // MainActivity$4 as the listener; the animation NEVER completed
+    // (startAnimation fell to the S186I stub, setAnimationListener stored
+    // nothing) → the game never left its create-maze-animation state →
+    // GameController.handleDrag's getState()==PLAYING gate swallowed
+    // every consumed swipe → the repaint gate blocked (M16 evidence:
+    // mc16_617_minos/m3_drag_up — swipe DISPATCHED/consumed=true, zero
+    // "Dragging to..." logs, faces byte-identical across boot/tap/drag).
+    struct ActiveViewAnim {
+        uint32_t view_id = 0;    // the ViewNode the animation attached to
+        uint32_t anim_oid = 0;   // the Animation heap object
+        int64_t start_ms = 0;   // virtual-clock time of startAnimation
+    };
+    void record_view_animation(uint32_t view_id, uint32_t anim_oid,
+                               int64_t start_ms) {
+        for (auto& a : active_view_anims_) {
+            if (a.view_id == view_id) {  // AOSP: one animation per view
+                a.anim_oid = anim_oid;
+                a.start_ms = start_ms;
+                return;
+            }
+        }
+        active_view_anims_.push_back({view_id, anim_oid, start_ms});
+    }
+    void clear_view_animation(uint32_t view_id) {
+        active_view_anims_.erase(
+            std::remove_if(active_view_anims_.begin(),
+                           active_view_anims_.end(),
+                           [view_id](const ActiveViewAnim& a) {
+                               return a.view_id == view_id;
+                           }),
+            active_view_anims_.end());
+    }
+    void finish_view_animation(uint32_t anim_oid) {
+        active_view_anims_.erase(
+            std::remove_if(active_view_anims_.begin(),
+                           active_view_anims_.end(),
+                           [anim_oid](const ActiveViewAnim& a) {
+                               return a.anim_oid == anim_oid;
+                           }),
+            active_view_anims_.end());
+    }
+    bool has_view_animations() const { return !active_view_anims_.empty(); }
+    const std::vector<ActiveViewAnim>& view_animations() const {
+        return active_view_anims_;
+    }
+
+private:
+    // F-NEW-895: attached (view, animation, start_ms) triples; the
+    // engine's frame-entry lifecycle drain (ExecutionEngine::
+    // drain_view_animation_lifecycle) reads this registry, then the
+    // duration/startOffset/listener state from the Animation heap object.
+    std::vector<ActiveViewAnim> active_view_anims_;
+
 private:
     // F-NEW-890: the RunQueue/HandlerActionQueue model — FIFO of
     // (runnable_id, delay_ms, cls), posted order preserved (AOSP

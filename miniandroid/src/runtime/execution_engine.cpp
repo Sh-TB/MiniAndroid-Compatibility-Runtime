@@ -3988,6 +3988,13 @@ bool ExecutionEngine::stage_render_frame( ExecutionResult& result, const Executi
 
 bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const ExecutionConfig& config) {
     trace_engine_.info("ExecutionEngine", "stage_render_frame", "Rendering frame");
+    // ── F-NEW-895 (MC16b / #617): the view-tween-animation LIFECYCLE at
+    // the frame boundary — onAnimationStart on the animation's first
+    // traversal, onAnimationEnd when startOffset + duration elapses on
+    // the Handler virtual clock, then detach (AOSP ViewRootImpl law).
+    // The Minos #617 repaint gate: the create-maze animation must END for
+    // the game to reach PLAYING before the swipe lands.
+    drain_view_animation_lifecycle();
     // W20-K (S237-WS7): AOSP Dialog lifecycle delivery — drain armed
     // onShow/onDismiss/onCancel tokens BEFORE this frame paints (a dialog
     // shown late in onCreate must fire onShow before first paint, and a
@@ -9447,6 +9454,159 @@ void ExecutionEngine::invoke_choreographer_do_frame(uint32_t callback_id,
     } catch (const std::exception& e) {
         if (cs) cs->set_in_do_frame(false);
         std::cerr << "[CHOREO-DISPATCH] doFrame failed: " << e.what() << std::endl;
+    }
+}
+
+// F-NEW-895 (MC16b / #617): the view-tween-animation LIFECYCLE drain.
+// AOSP model (ViewRootImpl.doProcessAnimationFrame →
+// View.draw → draw → animation.getTransformation(now)):
+//   * the animation's FIRST traversal fires fireAnimationStart →
+//     AnimationListener.onAnimationStart(Animation);
+//   * when elapsed >= startOffset + duration the final getTransformation
+//     returns false → the view unschedules, fireAnimationEnd →
+//     AnimationListener.onAnimationEnd(Animation), and mCurrentAnimation
+//     clears (the view detaches the animation).
+// Engine model: at EVERY stage_render_frame entry (the frame boundary),
+// for each animation attached through View.startAnimation (the ViewShadow
+// F-895 registry), compare the Handler virtual clock against the
+// attachment time and fire the app's REAL listener methods through the
+// DEX invoke path. hasStarted()/hasEnded() (the anim_state_law fields)
+// follow the same transitions. Kill-switch MINIANDROID_F895_LIFECYCLE=0
+// restores the pre-law behavior byte-for-byte (no listener ever fires —
+// the S186I stub face).
+void ExecutionEngine::drain_view_animation_lifecycle() {
+    static const bool f895_off = []() {
+        const char* e = std::getenv("MINIANDROID_F895_LIFECYCLE");
+        return e && e[0] == '0' && e[1] == '\0';
+    }();
+    if (f895_off) return;
+    if (!shadow_registry_) return;
+    auto* vs = shadow_registry_->find_as<framework::ViewShadow>();
+    auto* hs = shadow_registry_->find_as<framework::HandlerShadow>();
+    if (!vs || !hs) return;
+    if (!vs->has_view_animations()) return;
+    const int64_t now_ms = hs->virtual_now_ms();
+    auto& heap = dalvik_engine_.get_heap_public();
+    for (const auto& av : vs->view_animations()) {
+        if (av.anim_oid == 0 ||
+            !heap.has_object(av.anim_oid)) {
+            vs->finish_view_animation(av.anim_oid);
+            continue;
+        }
+        const auto* obj = heap.get(av.anim_oid);
+        if (!obj ||
+            obj->class_descriptor.find("/animation/") ==
+                std::string::npos) {
+            vs->finish_view_animation(av.anim_oid);
+            continue;
+        }
+        // ── read the anim_state_law fields + the F-895 listener slot ──
+        auto i64_of = [&](const char* f, int64_t dflt) -> int64_t {
+            auto v = heap.get_object_field(av.anim_oid, f);
+            if (!v.has_value()) return dflt;
+            if (v->type == miniandroid::dalvik::DalvikType::INT64)
+                return v->long_val;
+            if (v->type == miniandroid::dalvik::DalvikType::INT32)
+                return v->int_val;
+            return dflt;
+        };
+        auto b_of = [&](const char* f) -> bool {
+            auto v = heap.get_object_field(av.anim_oid, f);
+            return v.has_value() &&
+                   v->type == miniandroid::dalvik::DalvikType::BOOLEAN &&
+                   v->bool_val;
+        };
+        const int64_t duration_ms =
+            i64_of("__anim_duration_ms__", 300);
+        const int64_t offset_ms =
+            i64_of("__anim_start_offset_ms__", 0);
+        bool start_fired = b_of("__anim_lf_start__");
+        const bool end_fired = b_of("__anim_lf_end__");
+        const int64_t elapsed = now_ms - av.start_ms;
+        uint32_t listener_oid = 0;
+        std::string listener_cls;
+        {
+            auto v = heap.get_object_field(av.anim_oid,
+                                            "__anim_listener__");
+            if (v.has_value() &&
+                v->type == miniandroid::dalvik::DalvikType::OBJECT_REF &&
+                v->object_id != 0 &&
+                heap.has_object(v->object_id)) {
+                const auto* lobj = heap.get(v->object_id);
+                if (lobj && !lobj->class_descriptor.empty()) {
+                    listener_oid = v->object_id;
+                    listener_cls = lobj->class_descriptor;
+                }
+            }
+        }
+        // ── fire onAnimationStart (the first traversal at/after offset) ──
+        if (!start_fired && elapsed >= offset_ms) {
+            if (listener_oid != 0) {
+                try {
+                    miniandroid::dalvik::DalvikValue ret;
+                    miniandroid::dalvik::DalvikExecutionResult lr;
+                    std::vector<miniandroid::dalvik::DalvikValue> la;
+                    la.push_back(miniandroid::dalvik::DalvikValue::
+                                     make_object(listener_oid,
+                                                 listener_cls));
+                    la.push_back(miniandroid::dalvik::DalvikValue::
+                                     make_object(
+                                         av.anim_oid,
+                                         "Landroid/view/animation/"
+                                         "Animation;"));
+                    dalvik_engine_.try_recursive_invoke(
+                        listener_cls, "onAnimationStart", la, ret, lr);
+                    std::cerr << "[F895-LIFE] onAnimationStart o"
+                              << listener_oid << " anim=o" << av.anim_oid
+                              << " t=" << now_ms << std::endl;
+                } catch (const std::exception& e) {
+                    std::cerr << "[F895-LIFE] onAnimationStart failed: "
+                              << e.what() << std::endl;
+                }
+            }
+            heap.set_object_field(av.anim_oid, "__anim_lf_start__",
+                                  miniandroid::dalvik::DalvikValue::
+                                      make_bool(true));
+            heap.set_object_field(av.anim_oid, "__anim_started__",
+                                  miniandroid::dalvik::DalvikValue::
+                                      make_bool(true));
+            start_fired = true;
+        }
+        // ── fire onAnimationEnd (elapsed >= offset + duration) ──
+        if (!end_fired &&
+            elapsed >= offset_ms + duration_ms) {
+            if (listener_oid != 0) {
+                try {
+                    miniandroid::dalvik::DalvikValue ret;
+                    miniandroid::dalvik::DalvikExecutionResult lr;
+                    std::vector<miniandroid::dalvik::DalvikValue> la;
+                    la.push_back(miniandroid::dalvik::DalvikValue::
+                                     make_object(listener_oid,
+                                                 listener_cls));
+                    la.push_back(miniandroid::dalvik::DalvikValue::
+                                     make_object(
+                                         av.anim_oid,
+                                         "Landroid/view/animation/"
+                                         "Animation;"));
+                    dalvik_engine_.try_recursive_invoke(
+                        listener_cls, "onAnimationEnd", la, ret, lr);
+                    std::cerr << "[F895-LIFE] onAnimationEnd o"
+                              << listener_oid << " anim=o" << av.anim_oid
+                              << " t=" << now_ms << std::endl;
+                } catch (const std::exception& e) {
+                    std::cerr << "[F895-LIFE] onAnimationEnd failed: "
+                              << e.what() << std::endl;
+                }
+            }
+            heap.set_object_field(av.anim_oid, "__anim_lf_end__",
+                                  miniandroid::dalvik::DalvikValue::
+                                      make_bool(true));
+            heap.set_object_field(av.anim_oid, "__anim_ended__",
+                                  miniandroid::dalvik::DalvikValue::
+                                      make_bool(true));
+            // AOSP: mCurrentAnimation clears when the animation ends.
+            vs->finish_view_animation(av.anim_oid);
+        }
     }
 }
 

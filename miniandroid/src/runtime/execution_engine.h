@@ -306,6 +306,15 @@ private:
     // drain the resumption work they post (one MessageQueue law), repeat
     // until quiescent or the deterministic bound. Returns frames fired.
     int pump_compose_frames(int max_frames);
+    // ── F-NEW-895 (MC16b / #617): the view-tween-animation LIFECYCLE
+    // drain — for every animation attached via View.startAnimation, when
+    // the frame clock crosses the animation's boundaries, invoke the
+    // app's REAL AnimationListener.onAnimationStart/onAnimationEnd
+    // through the DEX invoke path (AOSP ViewRootImpl: the first
+    // traversal fires onAnimationStart; the final getTransformation
+    // (elapsed >= startOffset + duration) fires onAnimationEnd and
+    // detaches). Called at every stage_render_frame entry.
+    void drain_view_animation_lifecycle();
     // ── F-NEW-752 (MC16 / #94 re-derivation, the published #94 spec):
     // the WebView DOM clock — ONE clock law, looper-locked and monotonic.
     // (a) unreachable-tick fix: a pure HTML5/WebView APK installs no
