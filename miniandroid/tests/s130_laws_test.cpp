@@ -112,6 +112,40 @@ static void test_gesture_laws() {
     gd2.poll(501);
     CHECK(long_fired);
 
+    // ── F-NEW-893 (MC16 / #33, the S293 defect 2 law): a long press
+    // CONSUMES the tap stream — AOSP dispatchLongPress does
+    // removeMessages(TAP)/removeMessages(DOUBLE_TAP) before firing, so a
+    // press right after a hold (inside DOUBLE_TAP_TIMEOUT, inside the
+    // slop square) must NOT fire onDoubleTap. The Mines face: flag a
+    // mine (hold), then press the next cell within 300 ms — the old law
+    // opened the just-flagged cell.
+    GdModel gd4;
+    std::string seq4;
+    int double_taps4 = 0;
+    gd4.cb = [&](const char* cb, float, float, float, float, float, float) {
+        seq4 += cb; seq4 += ";";
+        if (std::string(cb) == "onDoubleTap") ++double_taps4;
+        return true;
+    };
+    gd4.feed(0, 50, 50, 0);       // DOWN (hold)
+    gd4.poll(501);                // LONG_PRESS fires (500ms)
+    CHECK(seq4.find("onLongPress;") != std::string::npos);
+    gd4.feed(1, 50, 50, 520);     // UP concludes the long press
+    gd4.feed(0, 60, 55, 600);     // next DOWN inside the window+slop —
+    CHECK(double_taps4 == 0);     // NOT a double tap (the 893 gate)
+    CHECK(seq4.find("onDown;") != std::string::npos);   // fresh gesture still runs
+    // Control: the SAME sequence WITHOUT the hold IS a double tap.
+    GdModel gd5;
+    int double_taps5 = 0;
+    gd5.cb = [&](const char* cb, float, float, float, float, float, float) {
+        if (std::string(cb) == "onDoubleTap") ++double_taps5;
+        return true;
+    };
+    gd5.feed(0, 50, 50, 0);
+    gd5.feed(1, 50, 50, 60);      // quick tap
+    gd5.feed(0, 60, 55, 140);     // second tap inside window+slop
+    CHECK(double_taps5 == 1);      // the positive double-tap law intact
+
     // Scroll + fling: DOWN, MOVE beyond slop → onScroll; fast UP → onFling.
     GdModel gd3;
     int scrolls = 0;

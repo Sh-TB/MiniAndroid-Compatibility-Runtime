@@ -104,6 +104,24 @@ private:
         bool rel_parent_top = false, rel_parent_bottom = false;
         bool rel_parent_left = false, rel_parent_right = false;
         bool rel_center_h = false, rel_center_v = false, rel_center = false;
+        // ── F-NEW-891 (MC16 / #408): the GridLayout cell family — the
+        // LAYOUT-PIPE-001 parse (LayoutInflater::apply_element_attrs) has
+        // carried layout_row/column/spans + rowCount/columnCount since the
+        // #606 D-wave, but the U007 RealInflater path never parsed them:
+        // ballBreak's two row-0 children (GameView + the options overlay
+        // grid, BOTH explicit layout_row="0" layout_column="0") fell to
+        // gl_resolve_cells' AUTO branch → the options grid auto-placed in
+        // the NEXT FREE CELL (row 1) → stacked below the full-height
+        // GameView → its Buttons at y=1920/2046 — BELOW the screen (the
+        // M15 census face: menu "zero pixels"). AOSP GridLayout: both
+        // children share cell (0,0) and OVERLAP; the options grid's own
+        // rows 0/1 are empty → the buttons (row 2) sit at the BOTTOM of
+        // the overlay — the real-device face. Defaults mirror AOSP
+        // GridLayout.LayoutParams: row/col UNDEFINED = -1, span 1;
+        // container rowCount/columnCount UNDEFINED = -1.
+        int gl_row = -1, gl_col = -1;
+        int gl_row_span = 1, gl_col_span = 1;
+        int gl_row_count = -1, gl_col_count = -1;
         std::vector<RView> children;
     };
 

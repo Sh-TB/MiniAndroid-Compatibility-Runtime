@@ -52,6 +52,11 @@ struct GdModel {
     bool has_down = false;
     bool in_tap_region = true;
     bool is_double_tapping = false;
+    // ── F-NEW-893 (MC16 / #33): the S293 removeMessages(TAP) gate — a UP
+    // that concluded a long press arms NO double tap for the next DOWN
+    // (AOSP GestureDetector.dispatchLongPress removes the TAP/DOUBLE_TAP
+    // messages before firing onLongPress; the observable law).
+    bool prev_up_was_long_press = false;
     float down_x = 0, down_y = 0;
     float prev_focus_x = 0, prev_focus_y = 0;
     float focus_x = 0, focus_y = 0;

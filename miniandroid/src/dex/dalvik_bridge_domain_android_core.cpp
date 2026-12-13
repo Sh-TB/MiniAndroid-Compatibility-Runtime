@@ -9039,6 +9039,88 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-892 (MC16 / #408): Paint.getTextBounds(String,int,int,Rect).
+    // AOSP Paint.java (android-14): measures the substring [start,end) with
+    // the receiver's typeface/size and writes the INTEGER pixel bounds
+    // into `bounds` — left = 0 (LTR advance origin), right = ceil of the
+    // run's advance width, top/bottom from the font's ascent/descent at
+    // the paint size. The runtime previously never implemented the arm:
+    // the Rect stayed at its <init> zero state, so every centering
+    // formula reading bounds.width() computed (parent − 0)/2 and shifted
+    // the drawn text right by half its real width (ballBreak's
+    // right-shifted "BallBreak" title band at x=538..1079 on 1080px —
+    // the M15 verdict face F1). Law: measure with the REAL shaper (the
+    // same fonts::TextShaper the draw path uses — F-NEW-416 metrics
+    // family + shape()'s advance), write the four Rect heap fields.
+    // A missing/unavailable shaper writes an honest all-zero bounds
+    // (the legacy face — observable, never an invented value).
+    // ────────────────────────────────────────────────────────────────────────
+    if (method == "getTextBounds" &&
+        (class_name.find("Landroid/graphics/Paint;") != std::string::npos ||
+         class_name.find("Landroid/text/TextPaint;") != std::string::npos)) {
+        // (String text, int start, int end, Rect bounds): args[0] =
+        // receiver paint, args[1] = text, args[2] = start, args[3] = end,
+        // args[4] = the Rect to fill.
+        std::string gtb_text;
+        if (args.size() >= 2 && args[1].type == DalvikType::STRING_REF)
+            gtb_text = args[1].string_val;
+        int32_t gtb_start = 0, gtb_end =
+            static_cast<int32_t>(gtb_text.size());
+        if (args.size() >= 4 && args[2].type == DalvikType::INT32)
+            gtb_start = args[2].int_val;
+        if (args.size() >= 4 && args[3].type == DalvikType::INT32)
+            gtb_end = args[3].int_val;
+        if (gtb_start < 0) gtb_start = 0;
+        if (gtb_end > static_cast<int32_t>(gtb_text.size()))
+            gtb_end = static_cast<int32_t>(gtb_text.size());
+        if (gtb_end < gtb_start) gtb_end = gtb_start;
+        const std::string gtb_sub =
+            gtb_text.substr(gtb_start, gtb_end - gtb_start);
+        // The receiver paint's size (F-NEW-226 identity store).
+        float gtb_size = 42.0f;
+        bool gtb_bold = false;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            auto sz = heap_.get_object_field(args[0].object_id,
+                                             "__text_size_px__");
+            if (sz.has_value() && sz->type == DalvikType::FLOAT32 &&
+                sz->float_val > 0.0f)
+                gtb_size = sz->float_val;
+            auto bo = heap_.get_object_field(args[0].object_id, "__bold__");
+            if (bo.has_value() && bo->type == DalvikType::INT32 &&
+                bo->int_val == 1)
+                gtb_bold = true;
+        }
+        int bl = 0, bt = 0, br = 0, bb = 0;
+        if (fonts::TextShaper::instance().available() && !gtb_sub.empty()) {
+            const auto& gtb_shaped = fonts::TextShaper::instance().shape(
+                gtb_sub, gtb_size, gtb_bold, fonts::FACE_SYSTEM);
+            fonts::FontMetrics gtb_fm =
+                fonts::TextShaper::instance().font_metrics(
+                    gtb_size, gtb_bold, fonts::FACE_SYSTEM);
+            bl = 0;                                   // LTR advance origin
+            br = static_cast<int>(gtb_shaped.width + 0.5f);
+            bt = static_cast<int>(std::floor(gtb_fm.ascent));
+            bb = static_cast<int>(std::ceil(gtb_fm.descent));
+        }
+        // Write the four Rect fields (the S109 ROOT-039 write pattern).
+        if (args.size() >= 5 && args[4].type == DalvikType::OBJECT_REF &&
+            args[4].object_id != 0 &&
+            heap_.has_object(args[4].object_id)) {
+            heap_.set_object_field(args[4].object_id, "left",
+                                   DalvikValue::make_int(bl));
+            heap_.set_object_field(args[4].object_id, "top",
+                                   DalvikValue::make_int(bt));
+            heap_.set_object_field(args[4].object_id, "right",
+                                   DalvikValue::make_int(br));
+            heap_.set_object_field(args[4].object_id, "bottom",
+                                   DalvikValue::make_int(bb));
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
 
     // ────────────────────────────────────────────────────────────────────────
     // F-NEW-416 (CONT-101 T5) — PAINT METRICS FAMILY (ascent/descent/

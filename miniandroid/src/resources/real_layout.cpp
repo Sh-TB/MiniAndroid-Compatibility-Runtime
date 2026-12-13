@@ -318,6 +318,40 @@ RealInflater::RView RealInflater::build(const AxmlNode& node, InflateReport& rep
         } else if (n == "layout_centerInParent") {
             rv.rel_center = a.value_data != 0;
         }
+        // ── F-NEW-891 (MC16 / #408): the GridLayout cell family, same
+        // parse law as LAYOUT-PIPE-001 (LayoutInflater lines 1861-1872):
+        // per-child layout_row/layout_column/spans (INT_DEC; AOSP
+        // DEFAULT_SPAN=1, UNDEFINED=-1) and the container
+        // rowCount/columnCount. Without this parse the U007 path leaves
+        // node.grid_row at -1 and gl_resolve_cells' auto-placement
+        // stacks same-cell children into fresh rows (the ballBreak
+        // off-screen options face).
+        else if (n == "layout_row") {
+            rv.gl_row = (a.value_type == 0x10 || a.value_type == 0x11)
+                           ? int(a.value_data) : atoi(a.raw_value.c_str());
+            if (std::getenv("MINIANDROID_F891_DIAG"))
+                std::cerr << "[F891-GLPAR] layout_row=" << rv.gl_row
+                          << " (type=" << a.value_type << " raw=\""
+                          << a.raw_value << "\") on " << rv.cls << std::endl;
+        } else if (n == "layout_column") {
+            rv.gl_col = (a.value_type == 0x10 || a.value_type == 0x11)
+                            ? int(a.value_data) : atoi(a.raw_value.c_str());
+            if (std::getenv("MINIANDROID_F891_DIAG"))
+                std::cerr << "[F891-GLPAR] layout_column=" << rv.gl_col
+                          << " on " << rv.cls << std::endl;
+        } else if (n == "layout_rowSpan") {
+            rv.gl_row_span = (a.value_type == 0x10 || a.value_type == 0x11)
+                                 ? int(a.value_data) : atoi(a.raw_value.c_str());
+        } else if (n == "layout_columnSpan") {
+            rv.gl_col_span = (a.value_type == 0x10 || a.value_type == 0x11)
+                                 ? int(a.value_data) : atoi(a.raw_value.c_str());
+        } else if (n == "rowCount") {
+            rv.gl_row_count = (a.value_type == 0x10 || a.value_type == 0x11)
+                                  ? int(a.value_data) : atoi(a.raw_value.c_str());
+        } else if (n == "columnCount") {
+            rv.gl_col_count = (a.value_type == 0x10 || a.value_type == 0x11)
+                                  ? int(a.value_data) : atoi(a.raw_value.c_str());
+        }
     }
     for (const auto& c : node.children) rv.children.push_back(build(c, rep));
     return rv;
@@ -393,6 +427,19 @@ void RealInflater::convert_and_attach(const RView& rv, uint32_t parent_shadow_id
         n->rel_center_h = rv.rel_center_h;
         n->rel_center_v = rv.rel_center_v;
         n->rel_center = rv.rel_center;
+        // ── F-NEW-891 (MC16 / #408): the GridLayout cell family reaches
+        // the ViewNode — same targets as the LAYOUT-PIPE-001 writer
+        // (layout_inflater.cpp: node.grid_row / .grid_col / .grid_*_span /
+        // .gl_*_count). The AOSP GridLayout.LayoutParams defaults
+        // (UNDEFINED row/col = -1, span 1) are the RView defaults — an
+        // explicit layout_row="0" layout_column="0" (the ballBreak
+        // same-cell OVERLAP contract) now survives the U007 path.
+        n->grid_row = rv.gl_row;
+        n->grid_col = rv.gl_col;
+        n->grid_row_span = rv.gl_row_span;
+        n->grid_col_span = rv.gl_col_span;
+        n->gl_row_count = rv.gl_row_count;
+        n->gl_col_count = rv.gl_col_count;
         if (!rv.src_path.empty()) {
             n->image_drawable_path = rv.src_path;
             n->src_density = rv.src_density;                   // G04 §4

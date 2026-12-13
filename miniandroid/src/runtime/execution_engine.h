@@ -306,6 +306,24 @@ private:
     // drain the resumption work they post (one MessageQueue law), repeat
     // until quiescent or the deterministic bound. Returns frames fired.
     int pump_compose_frames(int max_frames);
+    // ── F-NEW-752 (MC16 / #94 re-derivation, the published #94 spec):
+    // the WebView DOM clock — ONE clock law, looper-locked and monotonic.
+    // (a) unreachable-tick fix: a pure HTML5/WebView APK installs no
+    //     Choreographer; pump_compose_frames previously returned before
+    //     the ONLY tick_all site — the rAF/setTimeout heap never drained
+    //     (the "frozen page" face);
+    // (b) slow-clock fix: the DOM advanced a FIXED 16.6 ms per pump call
+    //     while --frame-delay advanced the Looper by the full delay —
+    //     at 100 ms frames the page lived 1/6 of app time (27 px ball
+    //     travel vs ~165 authored), so rAF animations never landed inside
+    //     the capture window.
+    // The helper advances the DOM clock TO the Looper's virtual time
+    // (never backwards — monotonic member webview_clock_ms_), in <= 64
+    // bounded vsync steps; deterministic (step count = pure function of
+    // the virtual timeline).
+    void pump_webview_clock(int64_t looper_ms, bool force_tick);
+    // F-NEW-752: the DOM clock state (monotonic across pump calls).
+    double webview_clock_ms_ = 0;
     // G07 §7: lifecycle state machine + real-DEX lifecycle dispatch.
     bool dispatch_app_lifecycle(const std::string& method,
                                 nlohmann::json* record);

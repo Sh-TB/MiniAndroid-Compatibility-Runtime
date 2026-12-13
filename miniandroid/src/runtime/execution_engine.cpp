@@ -9459,14 +9459,66 @@ void ExecutionEngine::invoke_choreographer_do_frame(uint32_t callback_id,
 // frame clock (fixed quantum, zero wall clock) + bounded ticks; the pump
 // stops as soon as no frame callback is pending AND the queue is drained
 // (quiescence), mirroring drain_quiescent's EMPTY-queue law.
+// ─────────────────────────────────────────────────────────────────────────
+// F-NEW-752 (MC16 / #94 re-derivation from the published #94 spec, comment
+// 7185373076 — the helper never integrated; main carried BOTH described
+// defects until this law): the WebView DOM clock.
+//   (a) the no-Choreographer branch pumps the webview too (2a);
+//   (b) the DOM clock advances TO the Looper's virtual time, never a
+//       fixed 16.6 ms per call (2b), never backwards (monotonic member),
+//       in bounded 16.6 ms vsync steps (<= 64 per pump — determinism: the
+//       step count is a pure function of the virtual timeline).
+// Attribution preserved: the law's author published the complete helper
+// text on #94 (2026-11-26); the commits carrying it never reached any
+// channel — re-derived verbatim in law from that publication.
+// ─────────────────────────────────────────────────────────────────────────
+void ExecutionEngine::pump_webview_clock(int64_t looper_ms, bool force_tick) {
+    auto& wv = webview::WebViewRegistry::instance();
+    if (!wv.any_needs_frames() && !force_tick) return;
+    const double target_ms =
+        static_cast<double>(looper_ms) > webview_clock_ms_
+            ? static_cast<double>(looper_ms)
+            : webview_clock_ms_ + 16.6;      // no Looper: one vsync per pump
+    if (target_ms <= webview_clock_ms_) return;
+    constexpr double kVsyncMs = 16.6;
+    constexpr int kMaxSteps = 64;            // bound: <= ~1 s of DOM per pump
+    int steps = static_cast<int>((target_ms - webview_clock_ms_) / kVsyncMs);
+    if (steps < 1) steps = 1;
+    if (steps > kMaxSteps) steps = kMaxSteps;
+    const double step_ms = (target_ms - webview_clock_ms_) / steps;
+    for (int s = 0; s < steps; ++s) {
+        webview_clock_ms_ += step_ms;
+        wv.tick_all(webview_clock_ms_);
+    }
+    static const bool f752_diag =
+        std::getenv("MINIANDROID_F752_CLOCK_DIAG") != nullptr;
+    if (f752_diag)
+        std::cerr << "[F752-CLOCK] DOM clock -> " << webview_clock_ms_
+                  << "ms (" << steps << " vsync ticks, looper=" << looper_ms
+                  << "ms)" << std::endl;
+}
+
 int ExecutionEngine::pump_compose_frames(int max_frames) {
     auto* registry = dalvik_engine_.get_shadow_registry();
+    auto* hs = registry ? registry->find_as<framework::HandlerShadow>() : nullptr;
     auto* cs = registry ? registry->find_as<framework::ChoreographerShadow>() : nullptr;
-    if (!cs) return 0;
-    auto* hs = registry->find_as<framework::HandlerShadow>();
+    // ── F-NEW-752 (2a) re-derivation: the unreachable-tick fix. A pure
+    // HTML5/WebView APK never installs a Choreographer — the old
+    // `if (!cs) return 0;` early-return blacked out the ONLY
+    // WebViewRegistry::tick_all site: rAF queues and DOM timers sat
+    // forever (the #94 "frozen page" face; the captured frame was a
+    // photograph of load-time DOM). The webview clock now ticks IN the
+    // no-Choreographer branch too — one clock law, independent of the
+    // Compose family.
+    if (!cs) {
+        pump_webview_clock(hs ? hs->virtual_now_ms() : 0, /*force_tick=*/false);
+        return 0;
+    }
     int fired_frames = 0;
     int clock_advances_ = 0;  // F-115b: virtual-clock advance budget
-    double pump_ms = 16.6;    // S109: webview event-loop clock (per-tick vsync)
+    // S109: the webview event-loop clock now rides the F-NEW-752 helper
+    // (was: a local `double pump_ms = 16.6` that advanced a FIXED 16.6 ms
+    // per pump call — the 1/6-speed DOM face; see pump_webview_clock).
     // S135 §14: a Compose recomposition pump firing = the COMPOSE renderer
     // family owns (part of) the screen. PURPLE provenance event, once.
     if (fired_frames == 0 && cs->has_pending_callbacks()) {
@@ -9511,16 +9563,17 @@ int ExecutionEngine::pump_compose_frames(int max_frames) {
                     invoke_handler_runnable(rd.first, rd.second);
             }
         }
-        // S109 WEBVIEW-ENGINE: JS timers + requestAnimationFrame are driven by
-        // the same vsync pump (one frame clock law). 16.6ms per pump tick —
-        // the Choreographer frame interval (choreographer_shadow kFrameInterval).
+        // S109 WEBVIEW-ENGINE: JS timers + requestAnimationFrame are driven
+        // by the same vsync pump — now through the F-NEW-752 looper-locked
+        // clock (was the fixed `tick_all(pump_ms); pump_ms += 16.6;` —
+        // the 2b 1/6-speed DOM face).
         if (webview::WebViewRegistry::instance().any_needs_frames()) {
             runtime::RouteLaw::instance().observe_route_engagement(
                 "WEBVIEW", "webview-frame-tick");
-            webview::WebViewRegistry::instance().tick_all(pump_ms);
+            pump_webview_clock(hs ? hs->virtual_now_ms() : 0,
+                               /*force_tick=*/true);
             did_work = true;  // an rAF loop keeps the pump alive until the bound
         }
-        pump_ms += 16.6;
         if (!did_work) {
             // F-NEW-277 (CONT-25): POLL-TIMEOUT PARITY with drain_quiescent
             // (M3 FINDING-009) — quiescence is an EMPTY queue, not a

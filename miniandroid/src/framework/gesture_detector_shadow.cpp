@@ -53,7 +53,23 @@ bool GdModel::feed(int action, float x, float y, int64_t now) {
     case 0: {  // ACTION_DOWN
         // Double-tap law: second DOWN within DOUBLE_TAP_TIMEOUT of the
         // previous tap and inside the double-tap slop square.
-        if (!is_double_tapping && now - prev_up_ms >= kDoubleTapMinTimeMs &&
+        // ── F-NEW-893 (MC16 / #33, the S293 defect 2 re-derivation) ──
+        // AOSP GestureDetector.dispatchLongPress():
+        //     mHandler.removeMessages(TAP);
+        //     mHandler.removeMessages(DOUBLE_TAP);
+        //     ... mDoubleTapListener.onLongPress(...)
+        // A long press CONSUMES the pending tap — the gesture stream that
+        // follows it never counts as the second half of a double tap.
+        // The prior law armed the double-tap on ANY next DOWN inside
+        // DOUBLE_TAP_TIMEOUT of the previous UP, including the UP that
+        // concluded a long press (prev_up_ms is written before the
+        // long_press_fired check) — the S293 Mines face: flagging a mine
+        // (press-and-hold) and then pressing the next cell within 300 ms
+        // fired onDoubleTap and OPENED the just-flagged cell.
+        if (prev_up_was_long_press) {
+            prev_up_was_long_press = false;   // one-shot: the next gesture is fresh
+        } else if (
+        !is_double_tapping && now - prev_up_ms >= kDoubleTapMinTimeMs &&
             now - prev_up_ms <= kDoubleTapTimeoutMs &&
             sq_dist(x, y, prev_down_x, prev_down_y) <
                 kDoubleTapSlopPx * kDoubleTapSlopPx) {
@@ -109,11 +125,18 @@ bool GdModel::feed(int action, float x, float y, int64_t now) {
     case 1: {  // ACTION_UP
         poll(now);
         prev_up_ms = now;
+        prev_up_was_long_press = false;   // F-NEW-893: set below on the long-press path
         prev_down_x = down_x; prev_down_y = down_y;
         const bool was_in_tap_region = in_tap_region;
         cancel_scheduled();
         has_down = false;
-        if (long_press_fired) { is_double_tapping = false; return true; }
+        if (long_press_fired) {
+            is_double_tapping = false;
+            // F-NEW-893: AOSP removeMessages(TAP)/removeMessages(DOUBLE_TAP)
+            // in dispatchLongPress — the next DOWN must NOT arm a double tap.
+            prev_up_was_long_press = true;
+            return true;
+        }
         if (was_in_tap_region) {
             emit("onSingleTapUp", x, y, 0, 0);
             consumed = true;

@@ -1831,6 +1831,19 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
         else if (n == "layout_column") {
             if (at.value.is_int()) a.layout_column = (int)at.value.data;
             else a.layout_column = atoi(raw.c_str());  // -1 = UNDEFINED (flow)
+            // ── F-NEW-891b (MC16 / #408): layout_column is ONE AOSP attr
+            // serving TWO container families — TableLayout's TableRow cells
+            // AND GridLayout's cell columns (the same
+            // android:layout_column XML name; the CONTAINER type decides
+            // the consumer at layout time). This arm sits EARLIER in the
+            // else-if chain than the LAYOUT-PIPE-001 GridLayout arm, so
+            // a.gl_col stayed -1 for every GridLayout child →
+            // gl_resolve_cells' AUTO branch stacked same-cell children into
+            // fresh rows (ballBreak: the options overlay grid at row 1 →
+            // its Buttons at y=1920/2046, below the 1920px screen). Write
+            // BOTH fields here; the GridLayout arm below remains as a
+            // harmless secondary.
+            a.gl_col = a.layout_column;
         }
         else if (n == "stretchColumns" || n == "shrinkColumns" ||
                  n == "collapseColumns") {
@@ -1862,8 +1875,13 @@ void LayoutInflater::apply_element_attrs(framework::ViewShadow::ViewNode& node,
             at.value.is_int() ? (int)at.value.data : atoi(raw.c_str());
         else if (n == "rowCount") a.gl_row_count =
             at.value.is_int() ? (int)at.value.data : atoi(raw.c_str());
-        else if (n == "layout_row") a.gl_row =
-            at.value.is_int() ? (int)at.value.data : atoi(raw.c_str());
+        else if (n == "layout_row") {
+            a.gl_row = at.value.is_int() ? (int)at.value.data : atoi(raw.c_str());
+            if (std::getenv("MINIANDROID_F891_DIAG"))
+                std::cerr << "[F891-GLPAR-LI] layout_row=" << a.gl_row
+                          << " ns=" << at.ns << " on <" << el.name << ">"
+                          << std::endl;
+        }
         else if (n == "layout_column") a.gl_col =
             at.value.is_int() ? (int)at.value.data : atoi(raw.c_str());
         else if (n == "layout_rowSpan") a.gl_row_span =
@@ -5993,7 +6011,18 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
         } else if (is_a(n->class_desc, "Landroid/widget/GridLayout;")) {
             // ── LAYOUT-PIPE-001 (#606 D-wave): AOSP GridLayout.onLayout ──
             // Children sit at their resolved cell's track origin + margins;
-            // the default gravity is START/TOP (AOSP
+            if (std::getenv("MINIANDROID_F891_DIAG")) {
+                std::cerr << "[F891-GLLAYOUT] GridLayout layout branch node="
+                          << n->view_id << " kids=" << kids.size();
+                for (uint32_t f891_k : kids) {
+                    const auto* f891_c = views->find_node(f891_k);
+                    if (f891_c)
+                        std::cerr << " [o" << f891_k << " r" << f891_c->grid_row
+                                  << "c" << f891_c->grid_col << " "
+                                  << f891_c->class_desc.substr(0, 24) << "]";
+                }
+                std::cerr << std::endl;
+            }
             // Spec.getAbsoluteAlignment: weight 0 → horizontal START,
             // vertical BASELINE — a non-text view has no baseline, which
             // lawfully falls back to top); FILL stretches to the cell

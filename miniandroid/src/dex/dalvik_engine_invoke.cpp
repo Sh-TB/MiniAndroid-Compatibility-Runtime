@@ -12241,6 +12241,42 @@ bool DalvikExecutionEngine::dispatch_attached_subtree_from(uint32_t root_view_id
     // synthesizes the S191-convention adapter and runs the ONE row
     // materializer here.
     materialize_entries_listviews(root_view_id);
+    // ── F-NEW-890 (MC16 / #617): the RunQueue TRANSFER — AOSP
+    // View.dispatchAttachedToWindow:
+    //     if (mRunQueue != null) {
+    //         mRunQueue.executeActions(mAttachInfo.mHandler);
+    //         mRunQueue = null;
+    //     }
+    // Every Runnable posted to a not-yet-attached view while this subtree
+    // (or any earlier one) was unattached now transfers to the REAL
+    // handler, with the ORIGINAL delay, in posting order (executeActions
+    // replays FIFO). Because enqueue POSTS to the queue (never runs
+    // inline), the actions execute at the NEXT drain point — on AOSP that
+    // is after the enclosing traversal message completes; here the attach
+    // wave runs at the head of the render pass (P0-1-ORDER, attach
+    // strictly precedes measure), so the drained runnable observes the
+    // LAID-OUT getWidth()/getHeight() of the traversal that follows.
+    // Kill-switch: MINIANDROID_F890_DEFER=0 restores the legacy direct
+    // enqueue (post-at-post-time) for A/B comparison (gated at the post
+    // site — ViewShadow::dispatch).
+    {
+        std::vector<std::tuple<uint32_t, int64_t, std::string>> f890_pending;
+        if (view_shadow->consume_pending_unattached_posts(f890_pending)) {
+            if (auto* f890_hs =
+                    shadow_registry_->find_as<framework::HandlerShadow>()) {
+                for (const auto& f890_e : f890_pending) {
+                    f890_hs->enqueue(std::get<0>(f890_e),
+                                     std::get<1>(f890_e),
+                                     std::get<2>(f890_e));
+                }
+                std::cerr << "[F890-RUNQUEUE-TRANSFER] attach wave root="
+                          << root_view_id << " transferred "
+                          << f890_pending.size()
+                          << " pending View.post action(s) to the handler"
+                          << std::endl;
+            }
+        }
+    }
     return any_ok;
 }
 

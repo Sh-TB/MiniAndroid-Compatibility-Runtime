@@ -21531,6 +21531,31 @@ bool DalvikExecutionEngine::dispatch_attached_subtree_from(uint32_t root_view_id
     // synthesizes the S191-convention adapter and runs the ONE row
     // materializer here.
     materialize_entries_listviews(root_view_id);
+    // ── F-NEW-890 (MC16 / #617): the RunQueue TRANSFER (SOURCE MIRROR of
+    // dalvik_engine_invoke.cpp — the monolith is source-mirrored only,
+    // compile parity NOT claimed per the #770 freeze-and-document
+    // decision). AOSP View.dispatchAttachedToWindow:
+    //     if (mRunQueue != null) { mRunQueue.executeActions(mHandler); ... }
+    // Pending View.post actions posted to unattached views transfer to
+    // the real handler here, FIFO, original delays.
+    {
+        std::vector<std::tuple<uint32_t, int64_t, std::string>> f890_pending;
+        if (view_shadow->consume_pending_unattached_posts(f890_pending)) {
+            if (auto* f890_hs =
+                    shadow_registry_->find_as<framework::HandlerShadow>()) {
+                for (const auto& f890_e : f890_pending) {
+                    f890_hs->enqueue(std::get<0>(f890_e),
+                                     std::get<1>(f890_e),
+                                     std::get<2>(f890_e));
+                }
+                std::cerr << "[F890-RUNQUEUE-TRANSFER] attach wave root="
+                          << root_view_id << " transferred "
+                          << f890_pending.size()
+                          << " pending View.post action(s) to the handler"
+                          << std::endl;
+            }
+        }
+    }
     return any_ok;
 }
 
@@ -58379,6 +58404,75 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         // glyphs. 0 for an empty range (AOSP contract).
         float width = 0.5f * size_px * static_cast<float>(char_count);
         result = DalvikValue::make_float(width);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-892 (MC16 / #408): Paint.getTextBounds(String,int,int,Rect) —
+    // SOURCE MIRROR of the dalvik_bridge_domain_android_core.cpp law (the
+    // monolith is source-mirrored only; compile parity NOT claimed per the
+    // #770 freeze-and-document decision). Measures the substring with the
+    // REAL shaper and writes left=0, right=ceil(advance), top=floor
+    // (ascent), bottom=ceil(descent) into the Rect (the ballBreak title
+    // right-shift face — centering read bounds.width()=0).
+    // ────────────────────────────────────────────────────────────────────────
+    if (method == "getTextBounds" &&
+        (class_name.find("Landroid/graphics/Paint;") != std::string::npos ||
+         class_name.find("Landroid/text/TextPaint;") != std::string::npos)) {
+        std::string gtb_text;
+        if (args.size() >= 2 && args[1].type == DalvikType::STRING_REF)
+            gtb_text = args[1].string_val;
+        int32_t gtb_start = 0, gtb_end =
+            static_cast<int32_t>(gtb_text.size());
+        if (args.size() >= 4 && args[2].type == DalvikType::INT32)
+            gtb_start = args[2].int_val;
+        if (args.size() >= 4 && args[3].type == DalvikType::INT32)
+            gtb_end = args[3].int_val;
+        if (gtb_start < 0) gtb_start = 0;
+        if (gtb_end > static_cast<int32_t>(gtb_text.size()))
+            gtb_end = static_cast<int32_t>(gtb_text.size());
+        if (gtb_end < gtb_start) gtb_end = gtb_start;
+        const std::string gtb_sub =
+            gtb_text.substr(gtb_start, gtb_end - gtb_start);
+        float gtb_size = 42.0f;
+        bool gtb_bold = false;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            auto sz = heap_.get_object_field(args[0].object_id,
+                                             "__text_size_px__");
+            if (sz.has_value() && sz->type == DalvikType::FLOAT32 &&
+                sz->float_val > 0.0f)
+                gtb_size = sz->float_val;
+            auto bo = heap_.get_object_field(args[0].object_id, "__bold__");
+            if (bo.has_value() && bo->type == DalvikType::INT32 &&
+                bo->int_val == 1)
+                gtb_bold = true;
+        }
+        int bl = 0, bt = 0, br = 0, bb = 0;
+        if (fonts::TextShaper::instance().available() && !gtb_sub.empty()) {
+            const auto& gtb_shaped = fonts::TextShaper::instance().shape(
+                gtb_sub, gtb_size, gtb_bold, fonts::FACE_SYSTEM);
+            fonts::FontMetrics gtb_fm =
+                fonts::TextShaper::instance().font_metrics(
+                    gtb_size, gtb_bold, fonts::FACE_SYSTEM);
+            bl = 0;
+            br = static_cast<int>(gtb_shaped.width + 0.5f);
+            bt = static_cast<int>(std::floor(gtb_fm.ascent));
+            bb = static_cast<int>(std::ceil(gtb_fm.descent));
+        }
+        if (args.size() >= 5 && args[4].type == DalvikType::OBJECT_REF &&
+            args[4].object_id != 0 &&
+            heap_.has_object(args[4].object_id)) {
+            heap_.set_object_field(args[4].object_id, "left",
+                                   DalvikValue::make_int(bl));
+            heap_.set_object_field(args[4].object_id, "top",
+                                   DalvikValue::make_int(bt));
+            heap_.set_object_field(args[4].object_id, "right",
+                                   DalvikValue::make_int(br));
+            heap_.set_object_field(args[4].object_id, "bottom",
+                                   DalvikValue::make_int(bb));
+        }
+        result = DalvikValue::make_void();
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }

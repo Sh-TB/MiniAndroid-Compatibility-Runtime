@@ -12093,6 +12093,22 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         // stayed children=0 0x0 → dooz23 blank frame (R-NEW-344 face).
         // One MessageQueue law: View.post rides the SAME HandlerShadow
         // queue as Handler.post (ordering preserved, virtual clock).
+        // ── F-NEW-890 (MC16 / #617): the SECOND half of the same AOSP
+        // law — the mAttachInfo==null branch above. R-NEW-359 wired BOTH
+        // branches to the direct handler enqueue, so a post to a
+        // NOT-YET-ATTACHED view became queue-ready immediately; the
+        // launch drain then executed it before the first traversal and
+        // the runnable observed pre-layout geometry (the Minos
+        // GameMetrics cellSize = floor((0−2t)/cols) = −1 microscopic-maze
+        // face — M15 census). AOSP's unattached branch parks the action
+        // in the view's RunQueue (HandlerActionQueue) and transfers it to
+        // the real handler only inside dispatchAttachedToWindow — so the
+        // action always executes AFTER the traversal that attaches the
+        // view. Implement: an unattached receiver records into
+        // ViewShadow's pending queue; dispatch_attached_subtree_from
+        // (the attach wave) flushes it to HandlerShadow with the
+        // ORIGINAL delay. Kill-switch MINIANDROID_F890_DEFER=0 restores
+        // the R-NEW-359 direct enqueue for A/B.
         if (registry_) {
             if (auto* hs = registry_->find_as<HandlerShadow>()) {
                 uint32_t r = HandlerShadow::extract_runnable(ctx, 0);
@@ -12104,6 +12120,40 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                     int64_t delay = (m == "postDelayed" && ctx.args.size() >= 2)
                                         ? ctx.arg_as_int(1, 0)
                                         : 0;
+                    // ── F-NEW-890: the mAttachInfo==null branch ──
+                    // An unattached receiver parks the action in the
+                    // pending queue (AOSP getRunQueue().post); the attach
+                    // wave (dispatch_attached_subtree_from) transfers it.
+                    // A receiver with no node yet (created but never
+                    // addView'd) is unattached by construction — AOSP
+                    // keeps such actions in the thread RunQueue until the
+                    // view attaches (or forever, faithfully).
+                    {
+                        static const bool f890_defer_off = []() {
+                            const char* e =
+                                std::getenv("MINIANDROID_F890_DEFER");
+                            return e && e[0] == '0' && e[1] == '\0';
+                        }();
+                        const auto* f890_node = find_node(ctx.receiver_id);
+                        const bool f890_unattached =
+                            f890_node == nullptr ||
+                            !f890_node->attached_to_window;
+                        if (!f890_defer_off && f890_unattached &&
+                            m != "removeCallbacks") {
+                            record_pending_unattached_post(r, delay,
+                                                          "View.post");
+                            if (std::getenv("MINIANDROID_PROBE"))
+                                std::cerr << "[F890-VPOST-DEFER] View."
+                                          << m << " runnable=" << r
+                                          << " delay=" << delay
+                                          << " view=" << ctx.receiver_id
+                                          << " (unattached; parks in the"
+                                             " RunQueue until the attach"
+                                             " wave)"
+                                          << std::endl;
+                            return CallResult::handled_bool(true);
+                        }
+                    }
                     hs->enqueue(r, delay, /*cls=*/"View.post");
                     // S48 §25: forensic probe output is env-gated.
                     if (std::getenv("MINIANDROID_PROBE")) std::cerr << "[R359-VPOST] View." << m

@@ -4489,17 +4489,50 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                             // first. "Ltr" is a LayoutDirection-specific
                             // constant name; a multi-hit is pathological
                             // but stays deterministic.
+                            // ── F-NEW-894 (MC16 / #573): the R8
+                            // ENUM-NAME identity binding. The prior search
+                            // matched STATIC-FIELD names ending ".Ltr" —
+                            // true only for UNMINIFIED apps. The dooz APK
+                            // (R8-remapped) declares its LayoutDirection
+                            // enum as Lnk0; with constants sput into
+                            // fields `.e`/`.f` — the enum NAME "Ltr" lives
+                            // ONLY in the Enum.<init> String, which the
+                            // engine's Enum <init> law records on the heap
+                            // object as `enum_name` (dalvik_bridge_
+                            // domain_io_lang.cpp:6394-6401). Field-name
+                            // search could never hit; the provider always
+                            // minted the androidx-named fallback, and `==`
+                            // comparisons against the app's OWN sget reads
+                            // (Lnk0;.e) were identity-INCOHERENT (the
+                            // M15 identity-gap measurement). The fix: match
+                            // the heap object's enum_name — the AOSP-
+                            // truthful identity for every minified app —
+                            // with the field-name suffix kept as a
+                            // secondary (unminified apps answer both ways).
                             std::vector<std::string> ld_hits;
                             for (const auto& ld_ent : static_field_storage_) {
+                                if (ld_ent.second.type !=
+                                        DalvikType::OBJECT_REF ||
+                                    ld_ent.second.object_id == 0)
+                                    continue;
+                                bool f894_hit = false;
                                 if (ld_ent.first.size() > 4 &&
                                     ld_ent.first.compare(
                                         ld_ent.first.size() - 4, 4,
-                                        ".Ltr") == 0 &&
-                                    ld_ent.second.type ==
-                                        DalvikType::OBJECT_REF &&
-                                    ld_ent.second.object_id != 0) {
-                                    ld_hits.push_back(ld_ent.first);
+                                        ".Ltr") == 0) {
+                                    f894_hit = true;
                                 }
+                                if (!f894_hit &&
+                                    heap_.has_object(ld_ent.second.object_id)) {
+                                    auto f894_nm = heap_.get_object_field(
+                                        ld_ent.second.object_id, "enum_name");
+                                    if (f894_nm.has_value() &&
+                                        f894_nm->type ==
+                                            DalvikType::STRING_REF &&
+                                        f894_nm->string_val == "Ltr")
+                                        f894_hit = true;
+                                }
+                                if (f894_hit) ld_hits.push_back(ld_ent.first);
                             }
                             std::string ld_key;
                             if (!ld_hits.empty()) {

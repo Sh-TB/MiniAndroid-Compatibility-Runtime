@@ -1123,7 +1123,61 @@ public:
         return true;
     }
 
+    // ── F-NEW-890 (MC16 / #617): AOSP View.post UNATTACHED-DEFERRAL law ──
+    // AOSP View.java (android-4.4.4_r1 .. android-34, byte-stable):
+    //   public boolean post(Runnable action) {
+    //       final AttachInfo attachInfo = mAttachInfo;
+    //       if (attachInfo != null) return attachInfo.mHandler.post(action);
+    //       getRunQueue().post(action);   // the per-thread HandlerActionQueue
+    //       return true;
+    //   }
+    // A Runnable posted to a NOT-YET-ATTACHED view never reaches the main
+    // MessageQueue directly: it waits in the view's RunQueue and is
+    // transferred to the real handler only inside dispatchAttachedToWindow()
+    // (`mRunQueue.executeActions(info.mHandler)` — ViewRootImpl.
+    // performTraversals), and because executeActions POSTS to the handler,
+    // the action executes AFTER the enclosing traversal message completes —
+    // attach + measure + layout + draw of that traversal all run first.
+    // Observable contract: a runnable posted to a pre-attach view observes
+    // the LAID-OUT getWidth()/getHeight(), never 0.
+    //
+    // Divergence this law repairs (the #617 Minos face, M15 evidence
+    // mc15_617_minos/m1_boot/console.log lines 274-280): MainActivity.
+    // createGame → FrameLayout.post(MainActivity$3) during onCreate; the
+    // R-NEW-359 path enqueued delay=0 and the EXP090 launch drain dequeued
+    // it at virtual now=0ms — still inside onCreate, BEFORE the first
+    // traversal — so GameMetrics.<init> read container.getWidth()=0 and
+    // computed cellSize = floor((0 - 2*wallThickness)/cols) = −1: every
+    // cell-wall rect landed at left = wallThickness + (−1)·col ∈ [−6..2],
+    // the microscopic mirrored maze (the 82-op census face). Handler order
+    // for ATTACHED views (mAttachInfo != null → direct handler.post) is
+    // preserved verbatim — only the unattached branch changes.
+    void record_pending_unattached_post(uint32_t runnable_id, int64_t delay_ms,
+                                        const std::string& cls) {
+        pending_unattached_posts_.push_back(
+            std::make_tuple(runnable_id, delay_ms, cls));
+    }
+    // Flush (the executeActions transfer): called by the engine AFTER an
+    // attach wave completes; moves FIFO-ordered entries out for
+    // HandlerShadow::enqueue with the ORIGINAL delays.
+    bool consume_pending_unattached_posts(
+        std::vector<std::tuple<uint32_t, int64_t, std::string>>& out) {
+        if (pending_unattached_posts_.empty()) return false;
+        out = std::move(pending_unattached_posts_);
+        pending_unattached_posts_.clear();
+        return true;
+    }
+    bool has_pending_unattached_posts() const {
+        return !pending_unattached_posts_.empty();
+    }
+
 private:
+    // F-NEW-890: the RunQueue/HandlerActionQueue model — FIFO of
+    // (runnable_id, delay_ms, cls), posted order preserved (AOSP
+    // HandlerActionQueue.post appends; executeActions replays in order).
+    std::vector<std::tuple<uint32_t, int64_t, std::string>>
+        pending_unattached_posts_;
+
     // R-NEW-347 (S42): (parent, child) pairs whose child still needs the
     // AOSP addViewInner attach dispatch. Filled ONLY when the parent node
     // was attached_to_window at addView time; drained by the engine in
