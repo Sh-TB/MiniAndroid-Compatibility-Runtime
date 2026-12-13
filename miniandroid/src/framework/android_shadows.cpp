@@ -4238,6 +4238,32 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
             parent_id = box_parent;
             is_box = true;
         }
+        // ── F-NEW-897 probe (the routing half of the one-run receipt,
+        // env-gated MINIANDROID_F897_DIAG): proves the CollectionShadow
+        // hasNext arm WAS reached for the box and names the resolved
+        // parent + its live element count (the #408 brick-field
+        // diagnosis needed exactly this: mint shape + arrival).
+        {
+            static thread_local const bool f897s_diag =
+                std::getenv("MINIANDROID_F897_DIAG") != nullptr;
+            if (f897s_diag) {
+                static thread_local uint64_t f897s_n = 0;
+                if (f897s_n++ < 240) {
+                    auto* f897s_st = get_or_create(parent_id);
+                    std::cerr << "[F897-SHADOW-HASNEXT] recv=o" << obj_id
+                              << " cls=" << ctx.class_name
+                              << " is_box=" << (is_box ? 1 : 0)
+                              << " parent=o" << parent_id
+                              << " shadow_elems="
+                              << f897s_st->elements.size()
+                              << " is_view="
+                              << (f897s_st->is_view ? 1 : 0)
+                              << " view_elems="
+                              << f897s_st->view_elements.size()
+                              << std::endl;
+                }
+            }
+        }
         f510_resolve_wrapper(parent_id);
         // ── CONT-69 (F-NEW-369 root): SUBLIST-WINDOW resolution ─────────
         // The iterator's parent may be a subList VIEW box (the CONT-69

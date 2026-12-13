@@ -967,6 +967,128 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
         return true;
     }
 
+    // ── F-NEW-897 (MISSION 17, #408 brick-field root cause): the Rect /
+    // RectF SET-FAMILY law ─────────────────────────────────────────────
+    // AOSP android.graphics.RectF (RectF.java):
+    //   public void set(RectF src) { left = src.left; top = src.top;
+    //                               right = src.right; bottom = src.bottom; }
+    //   public void set(Rect r)    { left = r.left; top = r.top; ... }  (int→float)
+    //   public void set(float left, float top, float right, float bottom)
+    //   public void setEmpty()     { left = right = top = bottom = 0; }
+    // AOSP android.graphics.Rect (Rect.java): set(Rect) int copy, set(RectF)
+    //   (int) TRUNCATION of each float, set(int,int,int,int), setEmpty().
+    //
+    // THE ROOT CAUSE THIS LAW CLOSES (bytecode + runtime pinned, the
+    // M16 "four fragmented iterator models" diagnosis CORRECTED):
+    // ballBreak (#408) GameView.onDraw's enhanced-for loops DID iterate
+    // (hasNext/next served the Box elements — the F897-ITER probe), the
+    // float arithmetic DID compute the real geometry (sub/add-float
+    // 665−15 / 1571−15 / 665+15 / 1571+15 → getRealPosition →
+    // RectF(650,1556,680,1586) — the F897-F2A probe), and the F-NEW-169b
+    // ctor law DID store those fields on the FRESH result object — but
+    // `bounds.set(result)` (onDraw pc=61) hit NO arm: a silent typed-void
+    // no-op, so the GameView's bounds RectF stayed (0,0,0,0) forever and
+    // Canvas.drawRect(bounds, paint) recorded a degenerate rect while
+    // Canvas.drawOval(bounds, paint) was DROPPED by the r>l gate —
+    // invisible bricks + invisible ball while the whole game state
+    // machine ran (the exact #408 symptom). modX/modY=0 is CORRECT
+    // pre-sensor (additive offsets; the game runs flat at 0) — the
+    // sensor vector (#374 opt-in) is gameplay physics, NOT a paint gate.
+    // Field readers stay type-flexible (FLOAT32 or INT32 source fields).
+    if (method == "set" &&
+        (class_name == "Landroid/graphics/RectF;" ||
+         class_name == "Landroid/graphics/Rect;")) {
+        const uint32_t self =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        const bool is_rectf = class_name == "Landroid/graphics/RectF;";
+        if (self != 0) {
+            // Field reader on a SOURCE object (type-flexible, missing → 0).
+            auto src_num = [&](uint32_t src, const char* f) -> float {
+                if (src == 0) return 0.f;
+                auto v = heap_.get_object_field(src, f);
+                if (!v.has_value()) return 0.f;
+                if (v->type == DalvikType::FLOAT32) return v->float_val;
+                if (v->type == DalvikType::INT32) return (float)v->int_val;
+                return 0.f;
+            };
+            auto store_f = [&](const char* f, float value) {
+                heap_.set_object_field(
+                    self, f,
+                    is_rectf
+                        ? DalvikValue::make_float(value)
+                        : DalvikValue::make_int(
+                              (int32_t)value));  // Rect(RectF src) truncates
+            };
+            if (args.size() >= 6 &&
+                args[1].type == DalvikType::FLOAT32 &&
+                args[2].type == DalvikType::FLOAT32 &&
+                args[3].type == DalvikType::FLOAT32 &&
+                args[4].type == DalvikType::FLOAT32) {
+                // set(F,F,F,F) — the 4-float store (RectF only in AOSP;
+                // a Rect receiver with float args keeps int truncation).
+                store_f("left",   args[1].float_val);
+                store_f("top",    args[2].float_val);
+                store_f("right",  args[3].float_val);
+                store_f("bottom", args[4].float_val);
+            } else if (args.size() >= 6 &&
+                       args[1].type == DalvikType::INT32 &&
+                       args[2].type == DalvikType::INT32 &&
+                       args[3].type == DalvikType::INT32 &&
+                       args[4].type == DalvikType::INT32) {
+                // set(I,I,I,I) — the Rect 4-int store (RectF receiver
+                // widens int→float per AOSP set(Rect) semantics).
+                store_f("left",   (float)args[1].int_val);
+                store_f("top",    (float)args[2].int_val);
+                store_f("right",  (float)args[3].int_val);
+                store_f("bottom", (float)args[4].int_val);
+            } else if (args.size() == 2 &&
+                       args[1].type == DalvikType::OBJECT_REF) {
+                // set(RectF/Rect src) — the copy (the #408 chain's exact
+                // missing link: bounds.set(getRealPosition(...))).
+                const uint32_t src = args[1].object_id;
+                store_f("left",   src_num(src, "left"));
+                store_f("top",    src_num(src, "top"));
+                store_f("right",  src_num(src, "right"));
+                store_f("bottom", src_num(src, "bottom"));
+            }
+            // Any other set() shape on these classes does not exist in
+            // AOSP — recognized (handled_void), geometry untouched.
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (method == "setEmpty" &&
+        (class_name == "Landroid/graphics/RectF;" ||
+         class_name == "Landroid/graphics/Rect;")) {
+        const uint32_t self =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        if (self != 0) {
+            const bool is_rectf = class_name == "Landroid/graphics/RectF;";
+            heap_.set_object_field(
+                self, "left",
+                is_rectf ? DalvikValue::make_float(0.f)
+                         : DalvikValue::make_int(0));
+            heap_.set_object_field(
+                self, "top",
+                is_rectf ? DalvikValue::make_float(0.f)
+                         : DalvikValue::make_int(0));
+            heap_.set_object_field(
+                self, "right",
+                is_rectf ? DalvikValue::make_float(0.f)
+                         : DalvikValue::make_int(0));
+            heap_.set_object_field(
+                self, "bottom",
+                is_rectf ? DalvikValue::make_float(0.f)
+                         : DalvikValue::make_int(0));
+        }
+        result = DalvikValue::make_void();
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+
     // ── C9-10: the metric sites below feed from c9_fill_display_metrics
     // (namespace-scope helper above) — ONE device-profile law for every
     // DisplayMetrics surface.

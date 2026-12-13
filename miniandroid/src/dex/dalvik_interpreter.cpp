@@ -5013,6 +5013,24 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                         /* F-028 law: slots reinterpreted AS float32 */ \
                         uint32_t a28b = dalvik_raw_bits32(a); std::memcpy(&af, &a28b, 4); \
                         uint32_t b28b = dalvik_raw_bits32(b); std::memcpy(&bf, &b28b, 4); \
+                        /* ── F-897 probe (the float-slot type census, env-gated
+                         * MINIANDROID_F897_DIAG): names the REGISTER TYPE the
+                         * app's float arithmetic actually reads — FLOAT64
+                         * slots yield the double's LOW word (0.0 for small
+                         * doubles), the #408 brick-field candidate. */ \
+                        if (diag_env("MINIANDROID_F897_DIAG") && \
+                            current_class_.find("ballbreak") != std::string::npos) { \
+                            static thread_local uint64_t f897a_n = 0; \
+                            if (f897a_n++ < 400 && pc_ < 120) \
+                                std::cerr << "[F897-F2A] " << op_name \
+                                          << " @" << current_class_ << "." \
+                                          << current_method_ << " pc=" << pc_ \
+                                          << " a.t=" << (int)a.type \
+                                          << " a.raw=0x" << std::hex << a28b \
+                                          << std::dec << " af=" << af \
+                                          << " b.t=" << (int)b.type \
+                                          << " bf=" << bf << std::endl; \
+                        } \
                         if (strcmp(op, "add") == 0) result_val.float_val = af + bf; \
                         else if (strcmp(op, "sub") == 0) result_val.float_val = af - bf; \
                         else if (strcmp(op, "mul") == 0) result_val.float_val = af * bf; \

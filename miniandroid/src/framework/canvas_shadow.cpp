@@ -1896,6 +1896,22 @@ CallResult CanvasShadow::dispatch(const CallContext& ctx) {
             op.stroke = paint_style_.count(paint_id) && paint_style_[paint_id] >= 1;
             auto sw0 = paint_stroke_w_.find(paint_id);
             op.stroke_w = sw0 != paint_stroke_w_.end() ? sw0->second : 1.f;
+            // ── F-897 probe (bounds receipt, env-gated
+            // MINIANDROID_F897_DIAG): the exact RectF field values the
+            // app fed the draw — the #408 brick-field chain ends here
+            // (degenerate bounds = invisible bricks).
+            {
+                static thread_local const bool f897b =
+                    std::getenv("MINIANDROID_F897_DIAG") != nullptr;
+                if (f897b) {
+                    static thread_local uint64_t f897b_n = 0;
+                    if (f897b_n++ < 60)
+                        std::cerr << "[F897-DRAWRECT] rectf=o" << robj
+                                  << " l=" << l << " t=" << t
+                                  << " r=" << r << " b=" << b
+                                  << " caller=" << ctx.caller << std::endl;
+                }
+            }
             op.x = l; op.w = r; op.y = t; op.h = b;
             stamp_clip(op);
             push_op(std::move(op));

@@ -233,6 +233,49 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
          class_name == "Ljava/util/ListIterator;")) {
         if (heap_.has_object(args_raw[0].object_id)) {
             const auto* s24_hobj = heap_.get(args_raw[0].object_id);
+            // ── F-NEW-897 probe (the iterator-unification one-run
+            // receipt, env-gated MINIANDROID_F897_DIAG): every
+            // Ljava/util/Iterator; dispatch prints the receiver's
+            // COMPLETE marker shape — which of the FOUR mint
+            // conventions owns the box (jdk __it_src__ / shadow
+            // __iterator_parent__ / array-backed __array_length__ /
+            // bare), the cursor, and the resolved source id. One run
+            // names the minting model of every unclaimed iterator box
+            // (the #408 brick-field root cause: hasNext REC-MISS →
+            // typed default 0 → zero drawRect/drawOval).
+            {
+                static thread_local const bool f897_diag =
+                    std::getenv("MINIANDROID_F897_DIAG") != nullptr;
+                if (f897_diag && class_name == "Ljava/util/Iterator;") {
+                    static thread_local uint64_t f897_n = 0;
+                    if (f897_n++ < 240) {
+                        const uint32_t f897_id = args_raw[0].object_id;
+                        auto f897_marker = [&](const char* f) -> std::string {
+                            auto v = heap_.get_object_field(f897_id, f);
+                            if (!v.has_value()) return "-";
+                            if (v->type == DalvikType::OBJECT_REF)
+                                return "o" + std::to_string(v->object_id);
+                            if (v->type == DalvikType::INT32)
+                                return std::to_string(v->int_val);
+                            return "?";
+                        };
+                        std::cerr << "[F897-ITER] ." << method
+                                  << " recv=o" << f897_id << " cls="
+                                  << (s24_hobj ? s24_hobj->class_descriptor
+                                               : std::string("(none)"))
+                                  << " it_src=" << f897_marker("__it_src__")
+                                  << " it_pos=" << f897_marker("__it_pos__")
+                                  << " it_par="
+                                  << f897_marker("__iterator_parent__")
+                                  << " it_ipos="
+                                  << f897_marker("__iterator_pos__")
+                                  << " arr_len="
+                                  << f897_marker("__array_length__")
+                                  << " caller=" << current_class_ << "."
+                                  << current_method_ << std::endl;
+                    }
+                }
+            }
             static thread_local uint64_t s24_iface_n = 0;
             if (s24_iface_n++ < 12)
                 std::cerr << "[S24-W2-IFACE-DIAG] declared=" << class_name
