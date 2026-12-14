@@ -684,7 +684,12 @@ struct DalvikValue {
         bool bool_val;
         int8_t byte_val;
         int16_t short_val;
-        char char_val;
+        // F590-CANDIDATE-1 (#771): Java char is a 16-bit UTF-16 code unit —
+        // the old plain `char` (8-bit on this platform) truncated every
+        // char > 0x00FF at STORAGE time (aput-char 0x1234 → 0x34; the
+        // #771 A1/A2 pre-fix demonstration). uint16_t = the Dalvik
+        // contract; zero-extend on every read (Java chars are unsigned).
+        uint16_t char_val;
     };
     
     // Reference types — F-NEW-381 structural lever (CONT-32): out-of-band
@@ -752,7 +757,9 @@ struct DalvikValue {
         DalvikValue v; v.type = DalvikType::SHORT; v.short_val = s; return v;
     }
 
-    static DalvikValue make_char(char c) {
+    static DalvikValue make_char(uint16_t c) {
+        // F590-CANDIDATE-1 (#771): the full 16-bit code unit (was `char`,
+        // 8-bit — the truncation root cause).
         DalvikValue v; v.type = DalvikType::CHAR; v.char_val = c; return v;
     }
     

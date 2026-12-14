@@ -1585,7 +1585,7 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                 result_val = DalvikValue::make_int(result_val.short_val); \
                             else if (result_val.type == DalvikType::CHAR) \
                                 result_val = DalvikValue::make_int( \
-                                    static_cast<unsigned char>(result_val.char_val)); \
+                                    static_cast<int32_t>(result_val.char_val)); \
                             /* Ensure type matches expected result_type */ \
                             if (result_type == DalvikType::BOOLEAN) { \
                                 /* Normalize to 0 or 1 */ \
@@ -1603,7 +1603,7 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                 int32_t conv_val = 0; \
                                 switch (elem->type) { \
                                     case DalvikType::BYTE:  conv_val = elem->byte_val; break; \
-                                    case DalvikType::CHAR:  conv_val = static_cast<unsigned char>(elem->char_val); break; \
+                                    case DalvikType::CHAR:  conv_val = static_cast<int32_t>(elem->char_val); break; \
                                     case DalvikType::SHORT: conv_val = elem->short_val; break; \
                                     case DalvikType::BOOLEAN: conv_val = elem->bool_val ? 1 : 0; break; \
                                     case DalvikType::INT64: conv_val = static_cast<int32_t>(elem->long_val); break; \
@@ -1702,8 +1702,12 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                         if (strcmp(op_name, "aput-boolean") == 0) { \
                             src_val = DalvikValue::make_bool(aput385_v != 0); \
                         } else if (strcmp(op_name, "aput-char") == 0) { \
+                            /* F590-CANDIDATE-1 (#771): the FULL 16-bit code \
+                             * unit — Java char is UTF-16; the old & 0xFF \
+                             * truncated at store time (pre-fix A1: 0x1234 \
+                             * stored as 0x34). */ \
                             src_val = DalvikValue::make_char( \
-                                static_cast<char>(aput385_v & 0xFF)); \
+                                static_cast<uint16_t>(aput385_v & 0xFFFF)); \
                         } else if (strcmp(op_name, "aput-byte") == 0) { \
                             src_val = DalvikValue::make_byte( \
                                 static_cast<int8_t>(aput385_v & 0xFF)); \

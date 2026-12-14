@@ -2504,7 +2504,13 @@ bool DalvikExecutionEngine::try_recursive_invoke(
                 for (int32_t k = 0; k < count; ++k) {
                     heap_.set_object_field(
                         cbuf_id, "array[" + std::to_string(off + k) + "]",
-                        DalvikValue::make_char(content[p + k]));
+                        // F590-CANDIDATE-1 (#771): the explicit unsigned
+                        // byte → uint16_t zero-extension (std::string chars
+                        // are signed on this platform; the implicit
+                        // conversion to the new 16-bit make_char would
+                        // SIGN-extend 0x80..0xFF to 0xFF80..0xFFFF).
+                        DalvikValue::make_char(static_cast<uint16_t>(
+                            static_cast<unsigned char>(content[p + k]))));
                 }
                 *pos_ptr = p + (count > 0 ? (size_t)count : 0);
                 return_val = DalvikValue::make_int(count > 0 ? count : -1);

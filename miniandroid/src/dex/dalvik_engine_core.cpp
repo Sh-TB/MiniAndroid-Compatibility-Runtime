@@ -668,11 +668,29 @@ bool DalvikExecutionEngine::f590_direct_buffer_snapshot(uint32_t oid,
 namespace {
 
 // Byte-packed element size per array descriptor.
+// F590-CANDIDATE-2 (#771): [D was missing from the width table (fell
+// through to 1 byte/elem — a double[] critical snapshot corrupted to an
+// eighth of its size; the #771 B5 pre-fix demonstration "[D len=1
+// want=8"). Callers gate on w18_is_primitive_array first, so the fall-
+// through is a defense-in-depth default only.
 inline size_t w18_elem_bytes(const std::string& desc) {
-    if (desc == "[J") return 8;
+    if (desc == "[J" || desc == "[D") return 8;
     if (desc == "[I" || desc == "[F") return 4;
     if (desc == "[S" || desc == "[C") return 2;
-    return 1;  // [B and everything else honest-bounded
+    return 1;  // [Z/[B (1 byte) — non-primitives never reach here
+}
+
+// F590-CANDIDATE-2 (#771): the POSITIVE primitive whitelist. The old
+// guard rejected only desc[1]=='L' object arrays — nested-array
+// descriptors ([[I, [[Ljava/lang/String;) carry '[' at desc[1] and PASSED
+// as "primitive" (the #771 B1/B2 pre-fix demonstration: a 2-elem [[I
+// snapshotted as 2 zero bytes and the commit pass CORRUPTED its elements
+// with make_byte stores). AOSP JNI GetPrimitiveArrayCritical is a
+// primitive-array API; everything but the EIGHT primitive descriptors
+// must fail safely.
+inline bool w18_is_primitive_array(const std::string& desc) {
+    return desc == "[Z" || desc == "[B" || desc == "[C" || desc == "[S" ||
+           desc == "[I" || desc == "[J" || desc == "[F" || desc == "[D";
 }
 
 inline uint32_t w18_array_count(DalvikHeap& heap, uint32_t oid) {
@@ -709,13 +727,15 @@ bool DalvikExecutionEngine::f590_primitive_array(uint32_t oid, void** addr,
         }
         return false;
     }
-    if (desc == "[L" || desc.size() > 1 && desc[1] == 'L') {
+    if (!w18_is_primitive_array(desc)) {
         static thread_local uint64_t n = 0;
         if (n++ < 6)
             std::cerr << "[F-NEW-606] critical oid=" << oid << " " << desc
-                      << " rejected: object array (not a primitive critical)"
+                      << " rejected: not one of the 8 primitive array "
+                         "descriptors (object/nested arrays are not "
+                         "primitive criticals)"
                       << std::endl;
-        return false;  // object arrays are not primitive criticals
+        return false;  // fail safely: only primitive arrays are criticals
     }
     const uint32_t count = w18_array_count(heap, oid);
     if (count == 0) {
@@ -779,7 +799,11 @@ bool DalvikExecutionEngine::f590_primitive_array(uint32_t oid, void** addr,
                 int32_t x = 0;
                 if (v->type == DalvikType::INT32) x = v->int_val;
                 else if (v->type == DalvikType::SHORT) x = v->short_val;
-                else if (v->type == DalvikType::CHAR) x = (int32_t)(uint8_t)v->char_val;
+                else if (v->type == DalvikType::CHAR)
+                    // F590-CANDIDATE-1 (#771): the FULL 16-bit code unit
+                    // (was (uint8_t) — an 8-bit narrowing on top of the
+                    // 8-bit storage; both fixed together).
+                    x = static_cast<int32_t>(v->char_val);
                 uint16_t h = desc == "[C" ? (uint16_t)(uint32_t)x
                                           : (uint16_t)(int16_t)x;
                 std::memcpy(dst, &h, 2);
@@ -812,8 +836,7 @@ bool DalvikExecutionEngine::f590_primitive_array_write(uint32_t oid,
     DalvikHeap& heap = get_heap_public();
     if (!heap.has_object(oid)) return false;
     std::string desc;
-    if (!heap.get_object_class(oid, desc) || desc.empty() || desc[0] != '[' ||
-        (desc.size() > 1 && desc[1] == 'L'))
+    if (!heap.get_object_class(oid, desc) || !w18_is_primitive_array(desc))
         return false;
     const uint32_t count = w18_array_count(heap, oid);
     const size_t eb = w18_elem_bytes(desc);
@@ -856,7 +879,7 @@ bool DalvikExecutionEngine::f590_primitive_array_write(uint32_t oid,
                         case DalvikType::INT32: x = cur->int_val; break;
                         case DalvikType::SHORT: x = cur->short_val; break;
                         case DalvikType::CHAR:
-                            x = (int32_t)(uint8_t)cur->char_val;
+                            x = static_cast<int32_t>(cur->char_val);
                             break;
                         default: x = -1; break;
                     }
@@ -875,7 +898,16 @@ bool DalvikExecutionEngine::f590_primitive_array_write(uint32_t oid,
                             break;
                         default: x = -1; break;
                     }
-                    same = x == (int32_t)(int8_t)*s;
+                    // F590-CANDIDATE-3 (#771): compare the 8-bit PATTERNS.
+                    // The old `x == (int32_t)(int8_t)*s` sign-extended the
+                    // incoming byte, so an INT32-stored element holding
+                    // 128..255 compared UNEQUAL against its own byte and a
+                    // no-op critical write spuriously rewrote it as BYTE
+                    // (the #771 C1 pre-fix demonstration: elements 128 and
+                    // 255 rewritten on an identical write-back). Byte
+                    // equality = low-8-bits equality.
+                    same = (static_cast<uint32_t>(x) & 0xFFu) ==
+                           static_cast<uint32_t>(*s);
                     break;
                 }
             }
@@ -919,9 +951,12 @@ bool DalvikExecutionEngine::f590_primitive_array_write(uint32_t oid,
                 int16_t h;
                 std::memcpy(&h, s, 2);
                 if (desc == "[C")
+                    // F590-CANDIDATE-1 (#771): the FULL 16-bit code unit
+                    // (was (char)(h & 0xFF) — the commit pass truncated
+                    // every native char write > 0x00FF).
                     heap.set_object_field(
-                        oid, fname,
-                        DalvikValue::make_char((char)(h & 0xFF)));
+                        oid, fname, DalvikValue::make_char(
+                                          static_cast<uint16_t>(h)));
                 else
                     heap.set_object_field(
                         oid, fname, DalvikValue::make_short(h));
