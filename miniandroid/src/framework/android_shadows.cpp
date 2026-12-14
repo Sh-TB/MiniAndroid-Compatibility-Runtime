@@ -7546,6 +7546,20 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
         }
         std::cerr << std::endl;
     }
+    // ── F-NEW-879 (#124): AOSP Activity.getMenuInflater() — the REAL
+    // MenuInflater object the app's onCreateOptionsMenu inflates through
+    // (MenuInflater.inflate is the ENG-116 ui_graphics law, feeding the
+    // MenuShadow store). Pre-law this call walked the ancestry to
+    // Landroid/content/Context; and answered the typed-default NULL
+    // (the S186I stub tail), so every plain-Activity options menu died
+    // at `menuInflater.inflate(R.menu.*, menu)` with a null-receiver
+    // NPE — the recorded #124 blocker chain (onCreateOptionsMenu
+    // invoked, items=0, the funding menu unreachable).
+    if (m == "getMenuInflater") {
+        const uint32_t mi =
+            heap_ ? heap_->allocate("Landroid/view/MenuInflater;") : 0;
+        return CallResult::handled_object(mi, "Landroid/view/MenuInflater;");
+    }
     // Activity instance methods
     // ── F-NEW-484 (CONT-155): AOSP Activity.setTheme(int) LAW ───────────
     // The runtime theme override REBINDS the S124 activity theme. Law: the

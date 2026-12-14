@@ -13125,6 +13125,86 @@ void DalvikExecutionEngine::close_overflow_panel() {
     overflow_panel_.rows.clear();
 }
 
+// ── F-NEW-879 (#124): the CLASSIC options-menu law ──────────────────────
+// The hardware MENU key for pre-appcompat activities. ENG-116 materializes
+// menus only on an appcompat Toolbar node; a plain android.app.Activity
+// (the 2014-era corpus — the slot machine's "Load 1000 Credit" funding
+// menu) has none, so its options menu was unreachable: the recorded #124
+// blocker (Credit.value=0 at startup, every spin lawfully declined). AOSP:
+// KEYCODE_MENU → Activity.openOptionsMenu → PhoneWindow.openPanel → the
+// app's real onCreateOptionsMenu fills the MenuBuilder → the IconMenuView
+// presents every visible item in a bottom-anchored panel; an item tap →
+// onMenuItemSelected → onOptionsItemSelected. This law reuses the WHOLE
+// ENG-116 chain (the minted MenuBuilder, the real DEX dispatch, the
+// MenuShadow store, the 877b panel state + its popup gesture law +
+// dispatch_options_menu_item) with ONE new anchor: the classic
+// bottom-of-screen plate. Fires ONLY from the scheduled --menu key
+// (zero-drift by construction — no existing run form passes it); opens
+// nothing when the activity declares no menu or fills zero items (AOSP
+// never opens an empty panel). Kill-switch MINIANDROID_F879_CLASSICMENU=0.
+void DalvikExecutionEngine::open_classic_options_menu(int screen_w,
+                                                      int screen_h,
+                                                      float density) {
+    static const char* ks = std::getenv("MINIANDROID_F879_CLASSICMENU");
+    if (ks != nullptr && std::string(ks) == "0") {
+        std::cerr << "[F879-CLASSIC] kill-switch active — MENU key ignored"
+                  << std::endl;
+        return;
+    }
+    if (shadow_registry_ == nullptr) return;
+    auto* act = shadow_registry_->find_as<framework::ActivityShadow>();
+    auto* ms = shadow_registry_->find_as<framework::MenuShadow>();
+    if (act == nullptr || ms == nullptr) return;
+    const std::string act_cls = act->current_activity_class();
+    if (act_cls.empty()) return;
+
+    // AOSP: each activity owns its panel — a stale panel from a previous
+    // activity/menu closes first (the same reset law as the drain).
+    close_overflow_panel();
+
+    // 1+2: mint the Menu (MenuBuilder face) and dispatch the app's real
+    // onCreateOptionsMenu DEX — the identical ENG-116 pattern.
+    auto& heap = get_heap();
+    const uint32_t menu_oid = heap.allocate(
+        "Landroidx/appcompat/view/menu/MenuBuilder;", pc_,
+        call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+    std::vector<DalvikValue> args;
+    args.push_back(DalvikValue::make_object(
+        act->current_activity_id(), act_cls));
+    args.push_back(DalvikValue::make_object(
+        menu_oid, "Landroidx/appcompat/view/menu/MenuBuilder;"));
+    DalvikValue ret;
+    DalvikExecutionResult res;
+    const bool invoked =
+        try_recursive_invoke(act_cls, "onCreateOptionsMenu", args, ret, res);
+    const auto* items = ms->items_for(menu_oid);
+    const int item_count = items ? (int)items->size() : 0;
+    std::cerr << "[F879-CLASSIC] MENU key act=" << act_cls << " menu=o"
+              << menu_oid << " dex_invoked=" << (invoked ? 1 : 0)
+              << " items=" << item_count << std::endl;
+    if (!invoked || item_count == 0) return;  // AOSP: no empty panel
+
+    // 3: the CLASSIC anchor — the bottom-anchored plate (the IconMenu
+    // seat). tb_w = screen_w right-aligns the plate under the screen's
+    // right edge (the 877b geometry: plate_x = anchor right edge − plate
+    // width); tb_y = screen_h drops the plate to the bottom clamp. Every
+    // visible item is a row: pre-appcompat menu XML carries no
+    // showAsAction, so the 877b census (never-action rows) sees them all
+    // — exactly the classic panel's own semantics.
+    overflow_anchor_ = {};
+    overflow_anchor_.menu_oid = menu_oid;
+    overflow_anchor_.tb_x = 0;
+    overflow_anchor_.tb_y = screen_h > 0 ? screen_h : 1920;
+    overflow_anchor_.tb_w = screen_w > 0 ? screen_w : 1080;
+    overflow_anchor_.tb_h = 0;
+    overflow_anchor_.screen_w = screen_w > 0 ? screen_w : 1080;
+    overflow_anchor_.screen_h = screen_h > 0 ? screen_h : 1920;
+    overflow_anchor_.density = density > 0.0f ? density : 2.625f;
+    // onPrepareOptionsMenu (AOSP prepares before every display) + the
+    // census + the row geometry + open — the whole 877b panel build.
+    toggle_overflow_panel(menu_oid);
+}
+
 // AOSP popup-window gesture law: while the panel is open it owns the
 // touch — a row tap dispatches its item and dismisses; ANY other tap
 // dismisses (FLAG_WATCH_OUTSIDE_TOUCH). Consumed = the activity tree

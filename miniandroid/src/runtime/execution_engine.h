@@ -152,6 +152,13 @@ struct ExecutionConfig {
     // EMPTY = legacy law exactly (tap k fires at frame k). When non-empty,
     // size MUST equal tap_sequence.size() (all-or-none, enforced in main).
     std::vector<int> tap_at_frames;
+    // F-NEW-879 (#124): the classic options-menu key — `--menu <frame>`
+    // presses KEYCODE_MENU after frame <frame> renders (the same
+    // scheduled-input cadence as --tap; -1 = never). Pre-appcompat
+    // activities get PhoneWindow's options panel: the app's real
+    // onCreateOptionsMenu fills it, every visible item a tappable
+    // bottom-anchored panel row (the 877b panel re-anchored).
+    int menu_at_frame = -1;
     // S129 (R-NEW-425/426): generic swipe/drag gesture — canonical AOSP
     // cadence DOWN → N MOVEs (16ms virtual apart — 60Hz, linear interpolation) →
     // UP, all through the TouchDispatcher law pipeline. Drives the MOVE

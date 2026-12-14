@@ -450,6 +450,22 @@ public:
     // display), then census + geometry.
     void toggle_overflow_panel(uint32_t menu_oid);
     void close_overflow_panel();
+    // F-NEW-879 (#124): the CLASSIC options-menu law — the hardware MENU
+    // key for pre-appcompat activities (no Toolbar node in the tree, so
+    // the ENG-116 drain materializes nothing). AOSP: KEYCODE_MENU →
+    // Activity.openOptionsMenu → PhoneWindow.openPanel →
+    // onCreateOptionsMenu fills the MenuBuilder → the IconMenuView panel
+    // presents every visible item bottom-anchored; an item tap →
+    // onOptionsItemSelected. Reuses the WHOLE ENG-116 chain (the minted
+    // MenuBuilder, the real onCreateOptionsMenu DEX dispatch, the
+    // MenuShadow store, the 877b panel state + its popup gesture law,
+    // dispatch_options_menu_item) with one new anchor: the classic
+    // bottom-of-screen plate. Fires ONLY from the scheduled --menu key
+    // (zero-drift by construction — no run form passes it); opens nothing
+    // when the activity declares no menu or fills zero items (AOSP never
+    // opens an empty panel). Kill-switch MINIANDROID_F879_CLASSICMENU=0.
+    void open_classic_options_menu(int screen_w, int screen_h,
+                                   float density);
     // Gesture routing while open: a tap inside a row dispatches its
     // item and closes; any other tap closes (outside-touch law).
     // Returns true when the gesture was consumed by the panel.

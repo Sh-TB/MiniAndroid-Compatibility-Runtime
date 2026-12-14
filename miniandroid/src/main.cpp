@@ -1482,6 +1482,16 @@ int main(int argc, char* argv[]) {
                               ? (") after frame " + std::to_string(tap_at_frame))
                               : "")
                       << ") — frames + touch trace saved to <output>/frames/\n";
+        } else if (arg == "--menu" && i + 1 < argc) {
+            // F-NEW-879 (#124): the classic options-menu key — the
+            // hardware MENU press, scheduled like a tap (after frame N
+            // renders). Pre-appcompat activities get PhoneWindow's
+            // options panel: the app's real onCreateOptionsMenu fills it,
+            // every visible item a tappable bottom-anchored panel row.
+            config.menu_at_frame = std::stoi(argv[++i]);
+            std::cout << "[*] MENU key press queued after frame "
+                      << config.menu_at_frame
+                      << " — the classic options panel\n";
         } else if (arg == "--ime-submit" && i + 1 < argc) {
             // S18m app-campaign (#766 Mancala lane): the AOSP IME submit
             // contract — type <text> into the EditText-family view holding

@@ -10148,6 +10148,14 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
         // frame). Legacy form (no '@') keeps the EXACT old law: tap k at
         // frame k. All taps still flow through the canonical TouchDispatcher
         // DOWN/UP law pipeline — no input bypass.
+        // F-NEW-879 (#124): the classic MENU key — the same scheduled
+        // cadence as the F117 tap (after frame `menu_at_frame` renders).
+        // Opens the options panel for the CURRENT activity (the
+        // pre-appcompat path; the appcompat Toolbar drain stays ENG-116).
+        if (config.menu_at_frame >= 0 && k == config.menu_at_frame) {
+            dalvik_engine_.open_classic_options_menu(
+                config.screen_width, config.screen_height, config.density);
+        }
         std::vector<size_t> f117_due;
         if (config.tap_enabled && touch_dispatcher_ && shadow_registry_) {
             if (config.tap_at_frames.empty()) {
