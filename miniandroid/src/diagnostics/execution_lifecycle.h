@@ -148,6 +148,16 @@ public:
 
     bool run_active() const { return run_active_; }
 
+    // M26 (#582 RUNTIME-STRUCT-005/006): per-stage state query. Callers
+    // implementing a one-terminal-outcome-per-run law (e.g. ResourceRuntime
+    // gating RESOURCE_TABLE_DECODE writes) need to know whether THIS run's
+    // row already carries a terminal outcome. begin_run() resets all rows,
+    // so "already terminal" is naturally per-run, never process history.
+    State state_of(Stage s) const {
+        std::lock_guard<std::mutex> lk(mu_);
+        return rows_[static_cast<int>(s)].state;
+    }
+
     // Package identity binds as soon as the manifest decodes (load_apk ok).
     void bind_package(const std::string& package) {
         std::lock_guard<std::mutex> lk(mu_);
@@ -454,7 +464,7 @@ private:
         return out;
     }
 
-    std::mutex mu_;
+    mutable std::mutex mu_;
     bool run_active_ = false;
     bool written_ = false;
     std::string package_, apk_path_;

@@ -105,6 +105,17 @@ public:
     }
 
 private:
+    // M26 (#582 RUNTIME-STRUCT-006): after a FAILED APK switch nothing of
+    // the previously loaded package may stay reachable: the parsed table
+    // (arsc() consumers resolve ids through it), the inflater built
+    // against it, and the cached ZIP data/entries all belonged to the
+    // previous package while apk_path_ already names the new (failed) APK.
+    // Replayed here as the isolation law the m26 lifecycle test pins.
+    void invalidate_loaded_state_() {
+        arsc_ = ArscParser{};
+        inflater_.reset();
+        apk_ = apk::ApkParser{};
+    }
     void apply_custom_view_ctor_hook() {
         if (inflater_ && custom_view_ctor_hook_)
             inflater_->set_custom_view_ctor_hook(custom_view_ctor_hook_);

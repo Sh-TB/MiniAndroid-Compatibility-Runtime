@@ -23,13 +23,31 @@ ResourceRuntime& ResourceRuntime::instance() {
 }
 
 bool ResourceRuntime::ensure_loaded(const std::string& apk_path) {
-    if (loaded_ && apk_path_ == apk_path) return true;
-    // S20 lifecycle: RESOURCE_TABLE_DECODE is one-shot-honest — the FIRST
-    // terminal outcome for this run sticks (loaded_=true → PASSED below;
-    // a load_error_ → FAILED). Never-called runs stay NOT_REACHED with the
-    // honest lazy-load reason (the engine's finalize names it).
+    // M26 (#582 RUNTIME-STRUCT-005/006): the resource-table evidence must be
+    // PER-RUN, not process-first-attempt. The cached fast path below still
+    // IS this run's resource-table evidence (the table is loaded and matches
+    // the requested APK) — it records PASSED for the CURRENT run unless a
+    // terminal outcome for this run already exists. begin_run() resets the
+    // lifecycle rows, so "already terminal" is naturally per-run and the
+    // S20 one-terminal-outcome-per-run law below is preserved.
+    // The retired `first_attempt = !loaded_ && load_error_.empty()` gate
+    // keyed the row on PROCESS history: a second run of the same APK stayed
+    // NOT_REACHED (the cached return predated any write), and any run after
+    // a failure — or after a success with a different APK — wrote no row at
+    // all while resources were in fact served.
     auto& lc = diagnostics::ExecutionLifecycle::instance();
-    const bool first_attempt = !loaded_ && load_error_.empty();
+    const auto row_terminal = [&lc]() {
+        using S = diagnostics::ExecutionLifecycle::State;
+        const S s = lc.state_of(
+            diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE);
+        return s == S::PASSED || s == S::FAILED || s == S::PARTIAL || s == S::BLOCKED;
+    };
+    if (loaded_ && apk_path_ == apk_path) {
+        if (!row_terminal())
+            lc.pass(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                    "resources.arsc served from the loaded table (same APK, cached)");
+        return true;
+    }
     loaded_ = false;
     apk_path_ = apk_path;
     // S124 THEME-BASE: the cached AOSP-law Theme is invalid for a new APK,
@@ -43,24 +61,30 @@ bool ResourceRuntime::ensure_loaded(const std::string& apk_path) {
     auto info = apk_.parse(apk_path);
     if (!info.is_valid) {
         load_error_ = "apk parse failed: " + apk_path;
-        if (first_attempt) lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
-                                    load_error_);
+        if (!row_terminal())
+            lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                    load_error_);
+        invalidate_loaded_state_();
         return false;
     }
     std::vector<uint8_t> arsc_data = apk_.extract_entry_cached("resources.arsc");
     if (arsc_data.empty()) {
         load_error_ = "no resources.arsc in " + apk_path;
-        if (first_attempt) lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
-                                  load_error_);
+        if (!row_terminal())
+            lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                    load_error_);
+        invalidate_loaded_state_();
         return false;
     }
     if (!arsc_.parse(arsc_data)) {
         load_error_ = "arsc parse failed: " + arsc_.last_error();
-        if (first_attempt) lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
-                                   load_error_);
+        if (!row_terminal())
+            lc.fail(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
+                    load_error_);
+        invalidate_loaded_state_();
         return false;
     }
-    if (first_attempt)
+    if (!row_terminal())
         lc.pass(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
                 "resources.arsc parsed (" + std::to_string(arsc_data.size()) + " bytes)");
     metrics_ = DeviceMetrics{};  // default 1080x1920 @420dpi
@@ -92,6 +116,10 @@ bool ResourceRuntime::ensure_loaded(const std::string& apk_path) {
     // F-NEW-339: same Factory law for the <fragment> tag hook.
     apply_fragment_tag_hook();
     loaded_ = true;
+    // M26 RUNTIME-STRUCT-006: a successful load must clear a previous
+    // failure — a sticky load_error_ after success would keep suppressing
+    // every later per-run lifecycle outcome.
+    load_error_.clear();
     std::cerr << "[U007-RES] ResourceRuntime loaded: " << apk_path
               << " named_ids=" << arsc_.stats().named_ids
               << " types=" << arsc_.stats().entries_by_type.size() << std::endl;
