@@ -704,8 +704,11 @@ bool ApplicationRuntime::load_dex() {
             dex_files.push_back("classes.dex");  // fallback
         }
         
-        // Sort to ensure classes.dex is first, then classes2.dex, etc.
-        std::sort(dex_files.begin(), dex_files.end());
+        // M27 (#582 RUNTIME-STRUCT-003): NUMERIC entry order (the ART law:
+        // classes.dex, classes2.dex, ..., classes10.dex) — NOT lexicographic,
+        // which would put classes10.dex before classes2.dex and flip
+        // duplicate-class merge precedence for >= 10-dex APKs.
+        sort_dex_entry_names_numerically(dex_files);
         
         // Create a merged DexReport
         DexReport merged_report;
@@ -1279,14 +1282,16 @@ bool ApplicationRuntime::execute_on_create() {
 
         // EXP-038 (BLOCKER-033): Pass per-DEX raw data to DalvikExecutionEngine.
         // This enables correct method_idx resolution for multidex APKs.
-        // EXP-082: Sort DEX files alphabetically to ensure deterministic
-        // ordering (classes.dex < classes2.dex < classes3.dex < ...).
-        // Without sorting, ZIP iteration order may differ from alphabetical,
-        // causing per_dex_raw_data_[N] to point to the wrong DEX file.
+        // M27 (#582 RUNTIME-STRUCT-003): NUMERIC entry order — the ART law
+        // (classes.dex, classes2.dex, ..., classes10.dex). Deterministic
+        // against ZIP iteration order AND faithful to ART element order;
+        // the old lexicographic sort put classes10.dex before classes2.dex,
+        // pointing per_dex_raw_data_[N] at the wrong precedence slot for
+        // >= 10-dex APKs.
         std::vector<std::string> sorted_dex_files;
         if (apk_info_) {
             sorted_dex_files = apk_info_->dex_files;
-            std::sort(sorted_dex_files.begin(), sorted_dex_files.end());
+            sort_dex_entry_names_numerically(sorted_dex_files);
         }
         std::vector<std::vector<uint8_t>> per_dex_raw;
         for (const auto& dex_name : sorted_dex_files) {

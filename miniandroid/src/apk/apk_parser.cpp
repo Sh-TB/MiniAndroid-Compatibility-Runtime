@@ -691,13 +691,59 @@ std::string ApkParser::extract_filename(const std::string& path) {
 std::vector<ZipEntry> ApkParser::list_entries_from_data(const std::vector<uint8_t>& data) {
     std::vector<ZipEntry> entries;
     size_t eocd_offset = 0;
-    
+
     if (!find_end_of_central_dir(data, eocd_offset)) {
         return entries;
     }
-    
+
     parse_central_directory(data, eocd_offset, entries);
     return entries;
+}
+
+// ── M27 (#582 RUNTIME-STRUCT-003): the AOSP multidex entry-order law ──────
+namespace {
+
+// Parses "classes.dex" → rank 0 (the primary), "classes<N>.dex" → N (N >= 1,
+// leading zeros rejected so the ART-generated names — and only those — rank
+// numerically). Every other name (foreign/malformed, e.g. "classesZ.dex",
+// "classes.dex.bak") → rank -1: after all numeric entries, lexicographic.
+bool dex_entry_numeric_rank(const std::string& name, long long& rank_out) {
+    const std::string prefix = "classes";
+    const std::string suffix = ".dex";
+    if (name.size() < prefix.size() + suffix.size()) return false;  // shorter than "classes.dex"
+    if (name.compare(0, prefix.size(), prefix) != 0) return false;
+    if (name.compare(name.size() - suffix.size(), suffix.size(), suffix) != 0)
+        return false;
+    const std::string digits =
+        name.substr(prefix.size(), name.size() - prefix.size() - suffix.size());
+    if (digits.empty()) { rank_out = 0; return true; }  // "classes.dex"
+    if (digits.size() > 1 && digits[0] == '0') return false;  // "classes01.dex" is not ART-generated
+    for (char c : digits)
+        if (c < '0' || c > '9') return false;
+    rank_out = 0;
+    for (char c : digits) rank_out = rank_out * 10 + (c - '0');
+    return true;
+}
+
+}  // namespace
+
+int compare_dex_entry_names(const std::string& a, const std::string& b) {
+    long long ra = -1, rb = -1;
+    const bool a_num = dex_entry_numeric_rank(a, ra);
+    const bool b_num = dex_entry_numeric_rank(b, rb);
+    if (a_num && b_num) {
+        if (ra != rb) return ra < rb ? -1 : 1;
+        return 0;
+    }
+    if (a_num != b_num) return a_num ? -1 : 1;  // numeric entries first
+    return a < b ? -1 : (a == b ? 0 : 1);       // foreign tail: lexicographic
+}
+
+void sort_dex_entry_names_numerically(std::vector<std::string>& names) {
+    std::sort(names.begin(), names.end(),
+              [](const std::string& a, const std::string& b) {
+                  return compare_dex_entry_names(a, b) < 0;
+              });
 }
 
 } // namespace apk

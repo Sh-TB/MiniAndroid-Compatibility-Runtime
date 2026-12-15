@@ -965,7 +965,12 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
     // resolution fails (per_dex_raw_data_ size=0).
     {
         std::vector<std::string> sorted_dex_files = result.apk_info.dex_files;
-        std::sort(sorted_dex_files.begin(), sorted_dex_files.end());
+        // M27 (#582 RUNTIME-STRUCT-003): NUMERIC entry order, the ART law —
+        // DexFileLoader::Open enumerates classes.dex, classes2.dex, ...,
+        // classes10.dex by construction; a lexicographic sort would put
+        // classes10.dex before classes2.dex and flip duplicate-class
+        // precedence for >= 10-dex APKs.
+        apk::sort_dex_entry_names_numerically(sorted_dex_files);
         std::vector<std::vector<uint8_t>> per_dex_raw;
         std::vector<std::string> per_dex_names;  // S18 R2-4: slot-aligned names
         for (const auto& dex_name : sorted_dex_files) {
@@ -11997,6 +12002,45 @@ nlohmann::json ExecutionEngine::consume_finish_cascade() {
     lifecycle_.transition_to(framework::LifecyclePhase::PAUSED,
                              "finish cascade: onPause dispatched via DEX",
                              hs->virtual_now_ms());
+    // ── W46-1 (the savedstate wave, S11): AOSP
+    // ActivityThread.handleRelaunchActivity/handleStopActivity —
+    // onSaveInstanceState(Bundle) fires AFTER onPause and BEFORE onStop
+    // (the "may be killed" window), with a REAL Bundle the app writes
+    // into. The Bundle is stored on the ActivityShadow so a recreate
+    // hands the SAME object back to onCreate/onRestoreInstanceState (the
+    // round-trip law; the recreate wiring rides the launch path next).
+    try {
+        auto& heapS = dalvik_engine_.get_heap_public();
+        const std::string cur_cls = as->current_activity_class();
+        const uint32_t cur_id = as->current_activity_id();
+        if (!cur_cls.empty() && cur_id != 0 && heapS.has_object(cur_id)) {
+            uint32_t ssn_bundle =
+                heapS.allocate("Landroid/os/Bundle;", 0, 0);
+            miniandroid::dalvik::DalvikValue ssn_ret;
+            miniandroid::dalvik::DalvikExecutionResult ssn_res;
+            std::vector<miniandroid::dalvik::DalvikValue> ssn_args;
+            ssn_args.push_back(miniandroid::dalvik::DalvikValue::make_object(
+                cur_id, cur_cls));
+            ssn_args.push_back(miniandroid::dalvik::DalvikValue::make_object(
+                ssn_bundle, "Landroid/os/Bundle;"));
+            bool ssn_ok = dalvik_engine_.try_recursive_invoke(
+                cur_cls, "onSaveInstanceState", ssn_args, ssn_ret, ssn_res,
+                "(Landroid/os/Bundle;)V");
+            nlohmann::json r;
+            r["method"] = "onSaveInstanceState";
+            r["class"] = cur_cls;
+            r["dispatched"] = ssn_ok;
+            r["bundle_id"] = ssn_bundle;
+            rec["callbacks"].push_back(r);
+            as->set_saved_state_bundle(ssn_bundle, cur_cls);
+            std::cerr << "[W46-1] onSaveInstanceState dispatched to "
+                      << cur_cls << " (ok=" << ssn_ok << ", bundle#"
+                      << ssn_bundle << ")" << std::endl;
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "[W46-1] onSaveInstanceState dispatch failed: "
+                  << e.what() << std::endl;
+    }
     dispatch("onStop");
     lifecycle_.transition_to(framework::LifecyclePhase::STOPPED,
                              "finish cascade: onStop dispatched via DEX",

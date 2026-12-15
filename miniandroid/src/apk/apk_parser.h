@@ -31,6 +31,38 @@ enum class ApkError {
     UNSUPPORTED_FORMAT
 };
 
+// M27 (#582 RUNTIME-STRUCT-003): the AOSP multidex ENTRY-ORDER law.
+//
+// ART never sorts DEX zip entries lexicographically. DexFileLoader::Open
+// (libdexfile/dex/dex_file_loader.cc) enumerates them NUMERICALLY BY
+// CONSTRUCTION: GetMultiDexZipEntryName(0) == "classes.dex",
+// GetMultiDexZipEntryName(i) == "classes{i+1}.dex", i = 0,1,2,... —
+// classes.dex, classes2.dex, classes3.dex, ..., classes10.dex — and stops
+// at the first missing consecutive entry. A plain std::sort on the entry
+// names puts "classes10.dex" BEFORE "classes2.dex" ('1' < '2'), diverging
+// from ART for every APK with >= 10 dex entries. The divergence is
+// execution-visible here because the extraction slot order IS the
+// class-resolution precedence (first-slot-wins in
+// DalvikExecutionEngine::build_class_dex_index and
+// inject_secondary_dex_classes, feeding current_dex_index_ per-DEX
+// method_ids resolution and defining_dex_name_for diagnostics): a class
+// defined in BOTH classes2.dex and classes10.dex must resolve from
+// classes2.dex (ART element order), not classes10.dex.
+//
+// compare_dex_entry_names reproduces ART's element order for well-formed
+// entry names: "classes.dex" first, then "classesN.dex" by ascending N.
+// Names that do not match the classes[0-9]*.dex shape (a host APK may
+// legally contain e.g. "classesZ.dex"; ART never opens such entries,
+// MiniAndroid historically extracts them) sort AFTER all numeric ones,
+// lexicographically — a deterministic, documented extension, never an
+// ART law. Returns <0 / 0 / >0 with std::strcmp semantics.
+int compare_dex_entry_names(const std::string& a, const std::string& b);
+
+// In-place numeric-order sort of a DEX entry-name list (see
+// compare_dex_entry_names). Equivalent to ART's element order for
+// well-formed multidex APKs.
+void sort_dex_entry_names_numerically(std::vector<std::string>& names);
+
 // APK information structure (output of parser)
 struct ApkInfo {
     // S20 (lifecycle §2.1): which loading sub-stage produced the failure

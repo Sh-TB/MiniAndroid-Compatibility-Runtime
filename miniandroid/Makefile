@@ -628,6 +628,8 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s41_options_menu_law_test \
 	s44_styled_span_law_test \
 	w45_findview_law_test \
+	n62_activity_context_test \
+	n63_savedstate_family_test \
 	s271_rect_intersect_law_test \
 	w23_nano_family_test \
 	s254_version_identity_law_test s17_focus_laws_test \
@@ -642,6 +644,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	s20_viewsize_family_law_test \
 	f590_primitive_array_law_test \
 	m26_resource_lifecycle_law_test \
+	m27_multidex_ordering_law_test \
 	s27p0_eventbus_drain_law_test \
 	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test \
 	t9_meminfo_law_test t9_anim_exec_test
