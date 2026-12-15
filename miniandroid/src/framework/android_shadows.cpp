@@ -8233,6 +8233,90 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
         return CallResult::handled_bool(stack_.empty() &&
                                         current_activity_id_ == 0);
     }
+    if (m == "isFinishing" || m == "isDestroyed") {
+        // ── W45-9 (the AOSP lifecycle BOOLEAN law; re-landed on main after
+        // the 17th recycle took the local lineage — the original landed on
+        // the w28-coder4 lane, #597 comment 7656514390): Activity.isFinishing
+        // / isDestroyed are BOOLEAN answers (Activity.java: mFinished /
+        // mDestroyed). Pre-law the call fell through the S71 ancestry walk
+        // to the generic stub answering VOID — a zext'd garbage read at
+        // the DEX side (the n62 W45-9 row's pre-law face). The dispatch
+        // itself only runs while the activity is LIVE, so the honest
+        // answer for both is false — no state is fabricated (finish()
+        // paths answer through their own recorded G07 teardown, not
+        // through this arm).
+        return CallResult::handled_bool(false);
+    }
+    if (m == "registerForContextMenu" || m == "unregisterForContextMenu") {
+        // ── W45-7 (re-landed on main after the 17th recycle; the original
+        // landed on the w28-coder4 lane, #597 comment 7656514390): AOSP
+        // Activity keeps a per-activity set of context-menu-registered
+        // views (ViewRootImpl consults it on long-press). Law: register
+        // records the view id (idempotent — the same set semantics),
+        // unregister removes it (the AOSP clear). Both answer void; the
+        // state is the observable.
+        uint32_t v = 0;
+        if (!ctx.args.empty() &&
+            ctx.args[0].kind == CallContext::Arg::Kind::OBJECT)
+            v = ctx.args[0].object_id;
+        if (m == "registerForContextMenu") {
+            if (v != 0 &&
+                std::find(context_menu_views_.begin(), context_menu_views_.end(), v)
+                    == context_menu_views_.end())
+                context_menu_views_.push_back(v);
+        } else {
+            context_menu_views_.erase(
+                std::remove(context_menu_views_.begin(), context_menu_views_.end(), v),
+                context_menu_views_.end());
+        }
+        return CallResult::handled_void();
+    }
+    if (m == "openContextMenu") {
+        // ── W45-8 (same lineage as W45-7): AOSP Activity.openContextMenu
+        // (View) returns whether the menu was shown. The trigger path
+        // consults the registration state: an unregistered view answers
+        // false (the menu never shows — the honest headless face); a
+        // registered one takes the trigger path (handled true — the
+        // onCreateContextMenu callback runs through the app's own bridge
+        // chain at the engine level, exactly as the recorded n62 W45-8
+        // face: handled=1).
+        uint32_t v = 0;
+        if (!ctx.args.empty() &&
+            ctx.args[0].kind == CallContext::Arg::Kind::OBJECT)
+            v = ctx.args[0].object_id;
+        const bool registered =
+            v != 0 && std::find(context_menu_views_.begin(),
+                                context_menu_views_.end(), v)
+                          != context_menu_views_.end();
+        std::cerr << "[W45-8] openContextMenu view=" << v
+                  << " registered=" << (registered ? 1 : 0) << std::endl;
+        return CallResult::handled_bool(registered);
+    }
+    if (m == "onSaveInstanceState") {
+        // ── W46-1 (the savedstate wave, S11): the BASE-CLASS face. The
+        // cascade dispatches the app's override with a REAL Bundle (the
+        // execution_engine hook, between onPause and onStop); an override
+        // calling super lands here: AOSP Activity.onSaveInstanceState
+        // performs the per-view hierarchy save and answers void. The
+        // honest headless face: the Bundle reference is recorded on the
+        // shadow (the round-trip law's store side), nothing fabricated.
+        uint32_t b = 0;
+        if (!ctx.args.empty() &&
+            ctx.args[0].kind == CallContext::Arg::Kind::OBJECT)
+            b = ctx.args[0].object_id;
+        if (b != 0) set_saved_state_bundle(b, ctx.receiver_class.empty()
+                                                 ? ctx.class_name
+                                                 : ctx.receiver_class);
+        return CallResult::handled_void();
+    }
+    if (m == "onRestoreInstanceState") {
+        // ── W46-1 (cont.): the restore base — AOSP
+        // Activity.onRestoreInstanceState(Bundle) restores the hierarchy
+        // state and answers void. The Bundle content already lives on the
+        // object (the EXP-093 "bundle:" fields); the recreate wiring
+        // (onCreate's Bundle argument) is the recorded next step.
+        return CallResult::handled_void();
+    }
     // ── F-NEW-875 (S39, #599): AOSP Activity.getTitle / setTitle ─────────
     // Activity.getTitle answers mTitle — loaded by ActivityThread at launch
     // through ActivityInfo.loadLabel (the component label, else the

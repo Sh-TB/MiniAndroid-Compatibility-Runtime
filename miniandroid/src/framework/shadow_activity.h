@@ -321,8 +321,11 @@ public:
                 "isTaskRoot"};
     }
     std::vector<std::string> stubbed_methods() const override {
+        // W45-7 re-land: registerForContextMenu moved to the HANDLED set
+        // (the context-menu registration law); findViewById is handled by
+        // the W45-1/F-NEW-889 one-law.
         return {"runOnUiThread", "overridePendingTransition",
-                "findViewById", "registerForContextMenu"};
+                "findViewById"};
     }
 
     void set_current_activity(uint32_t id, const std::string& cls) {
@@ -660,11 +663,39 @@ public:
     bool last_inflate_failed() const { return last_inflate_failed_; }
     void set_last_inflate_failed(bool v) { last_inflate_failed_ = v; }
 
+    // ── W46-1 (the savedstate wave, S11): the last onSaveInstanceState
+    // Bundle the cascade handed the app. AOSP
+    // ActivityThread.handleRelaunchActivity hands the SAME Bundle back to
+    // the recreated activity's onCreate/onRestoreInstanceState — the
+    // round-trip law. The save side lands with the finish cascade; the
+    // recreate wiring records which class it saved for.
+    void set_saved_state_bundle(uint32_t bundle_id,
+                                const std::string& cls) {
+        saved_state_bundle_id_ = bundle_id;
+        saved_state_for_cls_ = cls;
+    }
+    uint32_t saved_state_bundle_id() const {
+        return saved_state_bundle_id_;
+    }
+    const std::string& saved_state_for_cls() const {
+        return saved_state_for_cls_;
+    }
+
 private:
     bool last_inflate_failed_ = false;
     uint32_t current_activity_id_ = 0;
     std::string current_activity_class_;
     bool options_menu_drained_ = false;  // ENG-116
+    // ── W45-7/8 (the context-menu registration state; re-landed on main
+    // after the 17th recycle — the original landed on the w28-coder4 lane,
+    // #597 comment 7656514390): AOSP Activity keeps the per-activity
+    // registerForContextMenu(view) set; unregister removes (the AOSP
+    // clear); openContextMenu consults it (an unregistered view answers
+    // false — the menu never shows).
+    std::vector<uint32_t> context_menu_views_;
+    // ── W46-1 (the savedstate wave, S11): see the accessor above.
+    uint32_t saved_state_bundle_id_ = 0;
+    std::string saved_state_for_cls_;
     // R-NEW-341: the process-wide Application identity (AOSP: exactly one
     // Application object per process, bound by ActivityThread).
     uint32_t application_heap_id_ = 0;
