@@ -4360,6 +4360,20 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                         auto mv = heap_.get_object_field(exc.object_id, "message");
                         if (mv.has_value() && mv->type == DalvikType::STRING_REF)
                             exc_msg = mv->string_val;
+                        // M27 (#573 frontier): the app's ComposeRuntimeError
+                        // subclass stores its message in a class-own field
+                        // ("e") after delegating to the java-lang super
+                        // ctor — the OpenJDK detailMessage contract is not
+                        // reachable through the shadow. Read the declared
+                        // field when "message" is absent so the exception
+                        // log carries the actual runtime-built text (the
+                        // dooz "corrupt pendingModifications drain: N != M"
+                        // counts). Diagnostics only — no control flow.
+                        if (exc_msg.empty()) {
+                            auto ev = heap_.get_object_field(exc.object_id, "e");
+                            if (ev.has_value() && ev->type == DalvikType::STRING_REF)
+                                exc_msg = ev->string_val;
+                        }
                     }
                     std::cerr << "[EXCEPTION] method=" << current_class_ << "."
                               << current_method_
