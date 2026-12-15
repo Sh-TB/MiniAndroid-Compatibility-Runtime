@@ -368,6 +368,31 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                              f655_args, result, status, method_idx_hint);
     }
     // ────────────────────────────────────────────────────────────────────────
+    // M28 (#757 audit) — View.performClick: the APP-FACING programmatic
+    // click. The original wave-3 landing gated its arm on
+    // `Landroid/app/View;` — a descriptor that does not exist anywhere in
+    // Android (the real class is Landroid/view/View;) — and placed it in
+    // the DORMANT dalvik_engine.cpp mirror, so the ACTIVE split build
+    // never executed it: every app-facing performClick() fell through to
+    // the stub tail (the exact silent no-op #757 was filed for; found by
+    // the M28 arm-level re-audit). AOSP law (View.java performClick):
+    // "Call this view's OnClickListener, if it is defined. Returns whether
+    // the OnClickListener was invoked." The listener invoke needs the DEX
+    // dispatch, so the arm lives HERE at the bridge pre-domain seam,
+    // reusing the SAME dispatch_click channel the G02 gesture walk uses
+    // (dalvik_engine_invoke.cpp). Pinned by tests/m28_757_audit_test.cpp.
+    // ────────────────────────────────────────────────────────────────────────
+    if (method == "performClick" && args_raw.size() >= 1 &&
+        args_raw[0].type == DalvikType::OBJECT_REF &&
+        (class_name == "Landroid/view/View;" ||
+         is_subclass_of(class_name, "Landroid/view/View;"))) {
+        bool pc757_dispatched = dispatch_click(args_raw[0].object_id, -1, -1);
+        result = call_result_to_dalvik(
+            framework::CallResult::handled_bool(pc757_dispatched));
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // ────────────────────────────────────────────────────────────────────────
     // F-NEW-580b (S196, C3) — String receiver identity-form normalization at
     // the bridge boundary (the ONE chokepoint every String-method law
     // funnels through — 5 invoke sites route here). A String may arrive as
