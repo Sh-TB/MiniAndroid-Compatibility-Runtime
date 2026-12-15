@@ -569,9 +569,22 @@ bool DalvikExecutionEngine::execute_instance_of(uint32_t pc, InstructionTrace& t
     // class. The d0 pc=0 check (state is Incomplete) returning FALSE on an
     // Lh20;(Empty) object is the suspected root of the first-composition
     // ISE "already complete or completing".
-    if (std::getenv("MINIANDROID_INSTANCEOF_TRACE") &&
-        (current_class_ == "Loj0;" || current_class_ == "Lkp1;" ||
-         target_type == "Ljava/util/Set;" ||
+    // M28 strict mode (MINIANDROID_INSTANCEOF_TRACE=2): log ONLY the
+    // ComposerImpl pendingModifications classification decisions (wo.o/x/
+    // n/p) — the legacy gates below burn the 200-line cap before the
+    // composition drain on long runs.
+    const char* iof_env_v = std::getenv("MINIANDROID_INSTANCEOF_TRACE");
+    const bool iof_strict = iof_env_v && iof_env_v[0] == '2';
+    if (iof_env_v &&
+        (iof_strict
+             ? (current_class_ == "Lwo;" &&
+                (current_method_ == "o" || current_method_ == "x" ||
+                 current_method_ == "n" || current_method_ == "p"))
+             : (current_class_ == "Loj0;" || current_class_ == "Lkp1;" ||
+                (current_class_ == "Lwo;" &&
+                 (current_method_ == "o" || current_method_ == "x" ||
+                  current_method_ == "n" || current_method_ == "p")) ||
+                target_type == "Ljava/util/Set;" ||
          target_type == "[Ljava/lang/Object;" ||
          // CONT-7 W3 F-NEW-253: the SaveableStateRegistry canBeSaved
          // platform walk checks Bundle-storability via instance-of on
@@ -600,7 +613,7 @@ bool DalvikExecutionEngine::execute_instance_of(uint32_t pc, InstructionTrace& t
          // (Lku0;.get instance-of Lky0; — ProvidableCompositionLocal)
          // — a FALSE here short-circuits every local read to its default
          // (the LocalContentColor black face) before the trie lookup.
-         target_type == "Lky0;")) {
+         target_type == "Lky0;"))) {
         static thread_local uint64_t iof_n = 0;
         if (iof_n < 200) {
             ++iof_n;

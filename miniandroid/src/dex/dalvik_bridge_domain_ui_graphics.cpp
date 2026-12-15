@@ -9891,13 +9891,32 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 return true;
             }
         }
-        // Allocate the NEW array (heap convention: Larray; + both length
-        // fields + int_val carrier — mirrors the NEW_ARRAY path).
-        uint32_t dst_id = heap_.allocate("Larray;", pc_, 0);
+        // Allocate the NEW array — M28 (issue #573): with the SAME runtime
+        // class as the source (OpenJDK Arrays.java law:
+        // copyOf(original, newLength) is copyOf(original, newLength,
+        // original.getClass()) — the copy's runtime type IS the source's).
+        // The old stamp — the synthetic "Larray;" — stripped the element
+        // type: Compose's ComposerImpl modification queue (R8 Lwo;.x)
+        // check-casts the copy to [Ljava/util/Set; and the drain (Lwo;.o)
+        // classifies it with instance-of [Ljava/lang/Object; — both
+        // failed on the marker. Stamping the source's REAL descriptor
+        // (heap record first — F-103's authority law — then the argument
+        // reference's declaration) keeps every consumer's type check
+        // working exactly like the F-NEW-181 new-array path.
+        std::string dst_desc = "Larray;";
+        if (heap_.has_object(src_id)) {
+            const std::string& sd =
+                heap_.get(src_id)->class_descriptor;
+            if (sd.size() >= 2 && sd[0] == '[') dst_desc = sd;
+        } else if (args[0].class_desc.size() >= 2 &&
+                   args[0].class_desc[0] == '[') {
+            dst_desc = args[0].class_desc;
+        }
+        uint32_t dst_id = heap_.allocate(dst_desc, pc_, 0);
         DalvikValue dst;
         dst.type = DalvikType::OBJECT_REF;
         dst.object_id = dst_id;
-        dst.class_desc = "Larray;";
+        dst.class_desc = dst_desc;
         dst.int_val = new_len;
         heap_.set_object_field(dst_id, "__new_array_length__",
                                DalvikValue::make_int(new_len));

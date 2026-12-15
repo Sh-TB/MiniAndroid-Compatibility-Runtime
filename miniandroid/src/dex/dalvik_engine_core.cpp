@@ -1933,18 +1933,33 @@ bool DalvikExecutionEngine::is_subclass_of_impl(const std::string& class_desc,
     };
     if (!want.empty() && want[0] == '[') {
         if (is_prim_array_desc(want)) return false;  // final: exact-only
-        std::string Y = want.substr(2, want.size() - 3);  // [LY; → LY;
+        // M28 (issue #573 — the Dooz ComposerImpl drain corruption): the
+        // element descriptors must stay in FULL form ("LY;" / "[X" / "P").
+        // The previous extraction `want.substr(2, size-3)` stripped the
+        // L…; wrapper, so [Ljava/util/Set; vs [Ljava/lang/Object; compared
+        // bare "java/util/Set" against bare "java/lang/Object" — the elem
+        // equality never matched, the recursion missed every class table
+        // (full-descriptor keys) and the every-reference-type-is-Object
+        // law (full-form check) — a reference array FAILED its own
+        // supertype check. Executed evidence (dooz v23,
+        // MINIANDROID_INSTANCEOF_TRACE=2): Lwo;.o pc=26
+        // `instance-of [Ljava/lang/Object;` on obj#7402 (class
+        // [Ljava/util/Set;) answered FALSE → Compose's applyChanges fell
+        // to ComposeRuntimeError("corrupt pendingModifications drain: …")
+        // — the 36x first-divergence census face upstream of the flat
+        // render. The same defect disabled the documented "Larray;"
+        // fallback (the bare Y never equaled the full "Ljava/lang/Object;").
+        std::string Y = want.substr(1);  // [LY; → LY; — FULL element descriptor
         if (current == "Larray;") return (Y == "Ljava/lang/Object;");
         if (current.size() > 2 && current[0] == '[') {
-            std::string EC = current.substr(1);
+            std::string EC = current.substr(1);  // FULL element descriptor
             if (EC[0] == '[')
                 return (Y == "Ljava/lang/Object;" ||
                         Y == "Ljava/lang/Cloneable;" ||
                         Y == "Ljava/io/Serializable;");
             if (EC.size() > 2 && EC[0] == 'L' && EC.back() == ';') {
-                std::string elem = EC.substr(1, EC.size() - 2);
-                if (elem == Y) return true;
-                return is_subclass_of(elem, Y);
+                if (EC == Y) return true;
+                return is_subclass_of(EC, Y);  // covariance via the real walk
             }
             return false;  // primitive-element array vs object-array type
         }

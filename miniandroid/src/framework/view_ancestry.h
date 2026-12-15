@@ -549,6 +549,19 @@ inline void framework_interface_closure(const std::string& class_desc,
             for (const auto& i : dit->second)
                 if (out.insert(normalize_class_desc(i)).second)
                     queue.push_back(normalize_class_desc(i));
+        // M28 (issue #573): an INTERFACE on the walk (including the start
+        // class itself) contributes its OWN super-interfaces — Set is-a
+        // Collection, SortedSet is-a Set. The old loop only seeded from
+        // the CLASS→interfaces table, so an interface-as-start (or an
+        // interface reached through the extends chain) never surfaced
+        // its interface-extends edges; framework_implements(Set,
+        // Collection) answered FALSE and the array-covariance recursion
+        // ([Set; instanceof [Collection;) failed.
+        auto sit0 = supers.find(cur);
+        if (sit0 != supers.end())
+            for (const auto& s : sit0->second)
+                if (out.insert(normalize_class_desc(s)).second)
+                    queue.push_back(normalize_class_desc(s));
         cur = framework_superclass_of(cur);
     }
     // super-interface closure (interface-extends edges)
