@@ -4668,6 +4668,46 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             const auto* node = view_shadow->find_node(task.view_id);
                             if (!node) continue;
 
+                            // ── F-NEW-776e (#702, M29): the VIEW-ALPHA PAINT
+                            // LAW ─────────────────────────────────────────
+                            // AOSP (View.java setAlpha /
+                            // mTransformationInfo.mAlpha): alpha scales the
+                            // rendering of the view AND its children (the
+                            // hardware path composites the display list
+                            // with the alpha). PRE-FIX DEFECT (the #702
+                            // audit, re-verified on 6da022e1: the STORAGE
+                            // side was live — setAlpha/getAlpha round-trip
+                            // since S130 — but the ACTIVE draw walk had
+                            // ZERO n->alpha readers: a setAlpha(0.5f) view
+                            // painted at 100%). LAW: the node's effective
+                            // alpha = the product of its ANCESTOR CHAIN's
+                            // alphas (the same inheritance shape the walk
+                            // already uses for offsets/clips), applied at
+                            // the CANVAS level (SoftwareCanvas::
+                            // set_global_alpha) so every primitive of this
+                            // node's paint — bg fill, shape/vector/layer
+                            // backgrounds, bitmaps, text, AND the app's own
+                            // recorded draw ops replayed through this
+                            // canvas — scales its source alpha. 1.0 (every
+                            // alpha at the 255 default) = the law is inert,
+                            // zero drift by construction. Note: the
+                            // dormant view_renderer.cpp mirror is NOT the
+                            // active walk (the M28 #757 lesson) — this is
+                            // the live site.
+                            {
+                                float alpha_eff_776e = 1.0f;
+                                for (const auto* an776e = node; an776e;) {
+                                    alpha_eff_776e *=
+                                        float(an776e->alpha) / 255.0f;
+                                    if (an776e->parent_id == 0 ||
+                                        an776e->parent_id == an776e->view_id)
+                                        break;
+                                    an776e = view_shadow->find_node(
+                                        an776e->parent_id);
+                                }
+                                canvas.set_global_alpha(alpha_eff_776e);
+                            }
+
                             // EXP-092: Debug — log every node visited by the renderer
                             std::cerr << "[EXP092-RENDER] node=" << task.view_id
                                       << " class=" << node->class_desc

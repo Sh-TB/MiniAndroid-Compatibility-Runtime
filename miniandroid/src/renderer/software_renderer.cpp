@@ -172,6 +172,9 @@ void SoftwareCanvas::clear_clip() {
 }
 
 void SoftwareCanvas::draw_color(RGBA color) {
+    // F-NEW-776e (#702): the view-alpha multiply law.
+    if (global_alpha_ < 1.0f)
+        color.a = static_cast<uint8_t>(std::lround(color.a * global_alpha_));
     framebuffer_->clear(color);
     
     CanvasCommand cmd;
@@ -182,6 +185,9 @@ void SoftwareCanvas::draw_color(RGBA color) {
 }
 
 void SoftwareCanvas::draw_rect(float left, float top, float right, float bottom, RGBA color) {
+    // F-NEW-776e (#702): the view-alpha multiply law.
+    if (global_alpha_ < 1.0f)
+        color.a = static_cast<uint8_t>(std::lround(color.a * global_alpha_));
     int x1 = static_cast<int>(std::round(left));
     int y1 = static_cast<int>(std::round(top));
     int x2 = static_cast<int>(std::round(right));
@@ -226,6 +232,10 @@ void SoftwareCanvas::draw_rect(float left, float top, float right, float bottom,
 
 void SoftwareCanvas::draw_text(const std::string& text, float x, float y, RGBA color,
                                const BitmapFont* font) {
+    // F-NEW-776e (#702): the view-alpha multiply law (both the bitmap-font
+    // path and the TextShaper path consume this color).
+    if (global_alpha_ < 1.0f)
+        color.a = static_cast<uint8_t>(std::lround(color.a * global_alpha_));
     const BitmapFont* use_font = font ? font : &default_font_;
 
     // ── R-NEW-398 (S78, F-153): non-ASCII text routing law ────────────
@@ -517,6 +527,9 @@ void SoftwareCanvas::draw_image_region(const uint8_t* src_rgba, int src_w, int s
 
             const uint8_t* p = src_rgba + (srcy * src_w + srcx) * 4;
             RGBA src(p[0], p[1], p[2], p[3]);
+            // F-NEW-776e (#702): the view-alpha multiply law.
+            if (global_alpha_ < 1.0f)
+                src.a = static_cast<uint8_t>(std::lround(src.a * global_alpha_));
 
             int x = dx + xx;
             int y = dy + yy;

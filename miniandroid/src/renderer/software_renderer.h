@@ -373,6 +373,18 @@ public:
     // directly onto the framebuffer (TextShaper.draw(FrameBuffer&,...)).
     FrameBuffer& fb() { return *framebuffer_; }
 
+    // ── F-NEW-776e (#702, M29): the VIEW-ALPHA PAINT LAW ────────────────
+    // AOSP View.setAlpha scales the rendering of the view AND its children
+    // (the hardware path composites the display list with the alpha). The
+    // runtime's draw walk threads an INHERITED effective alpha per subtree
+    // (RenderTask.alpha) and applies it HERE — one point, every primitive
+    // routed through this canvas (draw_color/draw_rect/draw_text/
+    // draw_image/draw_image_region + the app-op replay) scales its source
+    // alpha by the factor. 1.0 = the law is inert (zero drift by
+    // construction for every view at the 255 default).
+    void set_global_alpha(float a) { global_alpha_ = (a < 0.f) ? 0.f : ((a > 1.f) ? 1.f : a); }
+    float global_alpha() const { return global_alpha_; }
+
     const std::vector<CanvasCommand>& get_commands() const { return commands_; }
     uint64_t get_command_count() const { return command_sequence_; }
     json to_trace_json() const;
@@ -382,6 +394,7 @@ private:
     uint64_t command_sequence_ = 0;
     std::vector<CanvasCommand> commands_;
     BitmapFont default_font_;
+    float global_alpha_ = 1.0f;  // F-NEW-776e (#702)
     // S68 clip state (device space, inclusive-exclusive like draw spans):
     bool clip_active_ = false;
     float clip_l_ = 0, clip_t_ = 0, clip_r_ = 0, clip_b_ = 0;
