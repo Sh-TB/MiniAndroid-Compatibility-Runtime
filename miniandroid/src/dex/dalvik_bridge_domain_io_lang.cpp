@@ -9324,6 +9324,55 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
+        // ── W46-2 (the savedstate wave, S11): getLong(String key[, long
+        // def]) — the typed-getter completion of the EXP-093 family.
+        // AOSP BaseBundle.getLong answers the stored long, the default
+        // (0L / the 2-arg def) when absent — same shape as getInt above.
+        if (method == "getLong" && args.size() >= 2) {
+            std::string key = args[1].type == DalvikType::STRING_REF ? args[1].string_val : "";
+            if (bundle_id && heap_.has_object(bundle_id) && !key.empty()) {
+                auto val = heap_.get_object_field(bundle_id, "bundle:" + key);
+                if (val.has_value() && (val->type == DalvikType::INT64 ||
+                                        val->type == DalvikType::INT32)) {
+                    result = *val;
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+            }
+            // AOSP default: 0L; the 3-arg form carries the app's default.
+            int64_t def = 0;
+            if (args.size() >= 3 && args[2].type == DalvikType::INT64)
+                def = args[2].long_val;
+            else if (args.size() >= 3 && args[2].type == DalvikType::INT32)
+                def = args[2].int_val;
+            result = DalvikValue::make_long(def);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // ── W46-7 (the savedstate wave, S11): BaseBundle.size() — the
+        // entry count (the number of "bundle:" fields on the heap object).
+        // AOSP BaseBundle.size() answers mMap.size() — NEVER negative;
+        // an unallocated/empty bundle answers 0. Companion of the
+        // F-NEW-273 keySet/containsKey/isEmpty laws.
+        if (method == "size" &&
+            (class_name == "Landroid/os/Bundle;" ||
+             class_name == "Landroid/os/BaseBundle;")) {
+            int n = 0;
+            if (bundle_id && heap_.has_object(bundle_id)) {
+                auto* bo = heap_.get(bundle_id);
+                if (bo) {
+                    for (const auto& [fname, fval] : bo->fields) {
+                        static const std::string kPrefix = "bundle:";
+                        if (fname.size() > kPrefix.size() &&
+                            fname.compare(0, kPrefix.size(), kPrefix) == 0)
+                            ++n;
+                    }
+                }
+            }
+            result = DalvikValue::make_int(n);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
         // ── F-NEW-257 (CONT-7 W3): ANDROID BUNDLE PARCEL-FAMILY LAW ────
         // AOSP BaseBundle/Bundle (android.os source truth): a Bundle is an
         // in-memory key→value ArrayMap; the put* family stores the value's

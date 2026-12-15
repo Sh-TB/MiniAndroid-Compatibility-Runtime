@@ -45,6 +45,204 @@ bool DalvikExecutionEngine::bridge_app_runtime_p4(DalvikBridgeFrame& fr) {
     uint32_t method_idx_hint = fr.method_idx_hint;
 
     // ────────────────────────────────────────────────────────────────────────
+    // W46-3/4/5 (the savedstate wave, S11 of the worklist v3 ladder): the
+    // CANONICAL-NAME androidx ViewModel / SavedStateHandle family. Design
+    // note: R8-renamed androidx classes keep riding their existing
+    // root-gap laws (the Landroidx/lifecycle/o;-family comments above);
+    // this block serves every non-stripped caller and the n63 battery.
+    // Storage convention: the EXP-093 "prefix: + key" heap-field family
+    // ("vmstore:<key>" / "ssh:<key>" / "ssh_ld:<key>"), same shape as the
+    // Bundle "bundle:<key>" law in the io_lang domain.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroidx/lifecycle/ViewModelStore;") {
+        // AOSP ViewModelStore.java: a StringMap of ViewModels. put REPLACES
+        // and CLEARS the old VM (onCleared fires on the replaced object —
+        // the ViewModelStore.put javadoc); get answers the SAME object for
+        // the same key (the retention identity law, W46-4's battery face);
+        // clear() invokes onCleared on EVERY stored ViewModel then empties
+        // the map (W46-5's timing law); keys() answers the dual-store set.
+        const uint32_t store =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        const std::string key =
+            (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+                ? args[1].string_val : "";
+        if (method == "put" && args.size() >= 3 && store && !key.empty()) {
+            const uint32_t vm = args[2].type == DalvikType::OBJECT_REF
+                                    ? args[2].object_id : 0;
+            if (vm) {
+                auto old = heap_.get_object_field(store, "vmstore:" + key);
+                if (old.has_value() && old->type == DalvikType::OBJECT_REF &&
+                    old->object_id != 0 && old->object_id != vm) {
+                    // AOSP: the REPLACED ViewModel is cleared first.
+                    std::string old_cls;
+                    if (heap_.get_object_class(old->object_id, old_cls) &&
+                        !old_cls.empty()) {
+                        DalvikValue cl_ret;
+                        DalvikExecutionResult cl_exec;
+                        std::vector<DalvikValue> cl_args{
+                            DalvikValue::make_object(old->object_id, old_cls)};
+                        try_recursive_invoke(old_cls, "onCleared", cl_args,
+                                             cl_ret, cl_exec);
+                    }
+                }
+                heap_.set_object_field(
+                    store, "vmstore:" + key,
+                    DalvikValue::make_object(
+                        vm, "Landroidx/lifecycle/ViewModel;"));
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "get" && args.size() >= 2 && store && !key.empty()) {
+            auto val = heap_.get_object_field(store, "vmstore:" + key);
+            if (val.has_value() && val->type == DalvikType::OBJECT_REF) {
+                result = *val;  // the SAME object — retention identity
+            } else {
+                result = DalvikValue::make_null();
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "clear" && store) {
+            // W46-5: clear() fires onCleared on every stored VM (DEX
+            // overrides dispatch through the recursive invoke; the
+            // base-class face is handled_void), THEN empties the store.
+            if (heap_.has_object(store)) {
+                auto* bo = heap_.get(store);
+                if (bo) {
+                    std::vector<std::pair<std::string, uint32_t>> to_clear;
+                    for (const auto& [fname, fval] : bo->fields) {
+                        static const std::string kP = "vmstore:";
+                        if (fname.size() > kP.size() &&
+                            fname.compare(0, kP.size(), kP) == 0 &&
+                            fval.type == DalvikType::OBJECT_REF &&
+                            fval.object_id != 0)
+                            to_clear.emplace_back(fname, fval.object_id);
+                    }
+                    for (const auto& [fname, oid] : to_clear) {
+                        std::string cls;
+                        if (heap_.get_object_class(oid, cls) && !cls.empty()) {
+                            DalvikValue cl_ret;
+                            DalvikExecutionResult cl_exec;
+                            std::vector<DalvikValue> cl_args{
+                                DalvikValue::make_object(oid, cls)};
+                            try_recursive_invoke(cls, "onCleared", cl_args,
+                                                 cl_ret, cl_exec);
+                        }
+                        bo->fields.erase(fname);
+                    }
+                }
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "keys" && store) {
+            // The F-NEW-878 dual-store convention (both the wrapper
+            // shape and the __al_n__/__al_i<k>__ slots).
+            std::vector<std::string> keys;
+            if (heap_.has_object(store)) {
+                auto* bo = heap_.get(store);
+                if (bo) {
+                    static const std::string kP = "vmstore:";
+                    for (const auto& [fname, fval] : bo->fields) {
+                        if (fname.size() > kP.size() &&
+                            fname.compare(0, kP.size(), kP) == 0)
+                            keys.push_back(fname.substr(kP.size()));
+                    }
+                }
+            }
+            uint32_t set = heap_.allocate("Ljava/util/ArrayList;", pc_, 0);
+            heap_.set_object_field(set, "__al_n__",
+                                   DalvikValue::make_int((int)keys.size()));
+            for (size_t i = 0; i < keys.size(); ++i)
+                heap_.set_object_field(
+                    set, "__al_i" + std::to_string(i) + "__",
+                    DalvikValue::make_string(keys[i], 0));
+            result = DalvikValue::make_object(set, "Ljava/util/ArrayList;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    if (class_name == "Landroidx/lifecycle/ViewModel;") {
+        // W46-5: the BASE-CLASS face only. A DEX override of onCleared
+        // dispatches through the engine's virtual-call machinery BEFORE
+        // this bridge (the F-NEW-442e pattern note); the bridge sees the
+        // base call: handled, void, no state fabricated.
+        if (method == "onCleared") {
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    if (class_name == "Landroidx/savedstate/SavedStateHandle;") {
+        // W46-3: AOSP SavedStateHandle.java — the StringMap of saved
+        // values + the per-key STABLE LiveData family. get(key) answers
+        // the stored value or null; set stores; getLiveData(key) answers
+        // the SAME LiveData object per key (identity law);
+        // getLiveDataSetValue(key, value) SETS the value on that LiveData
+        // and returns the SAME object (AOSP: "Sets the value... returns
+        // the LiveData").
+        const uint32_t ssh =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        const std::string key =
+            (args.size() > 1 && args[1].type == DalvikType::STRING_REF)
+                ? args[1].string_val : "";
+        const auto get_ld = [&](void) -> uint32_t {
+            auto f = heap_.get_object_field(ssh, "ssh_ld:" + key);
+            if (f.has_value() && f->type == DalvikType::OBJECT_REF &&
+                f->object_id != 0)
+                return f->object_id;
+            uint32_t ld = heap_.allocate(
+                "Landroidx/lifecycle/LiveData;", pc_, 0);
+            heap_.set_object_field(
+                ssh, "ssh_ld:" + key,
+                DalvikValue::make_object(
+                    ld, "Landroidx/lifecycle/LiveData;"));
+            return ld;
+        };
+        if (method == "set" && args.size() >= 3 && ssh && !key.empty()) {
+            heap_.set_object_field(ssh, "ssh:" + key, args[2]);
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "get" && args.size() >= 2 && ssh && !key.empty()) {
+            auto val = heap_.get_object_field(ssh, "ssh:" + key);
+            result = val.has_value() ? *val : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "contains" && args.size() >= 2 && ssh && !key.empty()) {
+            auto val = heap_.get_object_field(ssh, "ssh:" + key);
+            result = DalvikValue::make_bool(val.has_value());
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getLiveData" && args.size() >= 2 && ssh && !key.empty()) {
+            const uint32_t ld = get_ld();
+            result = DalvikValue::make_object(
+                ld, "Landroidx/lifecycle/LiveData;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getLiveDataSetValue" && args.size() >= 3 && ssh &&
+            !key.empty()) {
+            const uint32_t ld = get_ld();
+            // The LiveData's value IS observable: store under the ld id so
+            // a later getValue() (or the n63 battery) reads it back.
+            heap_.set_object_field(ld, "ld_value", args[2]);
+            result = DalvikValue::make_object(
+                ld, "Landroidx/lifecycle/LiveData;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
     // MASTER CAMPAIGN FIX (F8 default-onMeasure law): View.onMeasure(I, I)V
     // IS the default implementation (AOSP View.java onMeasure →
     // setMeasuredDimension(getDefaultSize(suggestedMinimumWidth, widthMeasureSpec), …);
