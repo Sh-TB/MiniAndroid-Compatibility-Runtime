@@ -461,6 +461,10 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     // — a resumed-but-crashed console app still owns its input field).
     if ((success || result.content_view) && config.ime_submit_enabled)
         stage_ime_submit(result, config);
+    // F-NEW-776d (#738 F614 re-derivation, M29): the --type stage — the
+    // button-driven text-field form (no editor-action listener needed).
+    if ((success || result.content_view) && config.type_enabled)
+        stage_type(result, config);
     // GOLDEN-02: coordinate-anchored long-press gesture (AOSP touch law).
     if (success && config.long_press_enabled) stage_long_press(result, config);
     // G06 §4/§6: canonical tap gesture through the TouchDispatcher law
@@ -8696,6 +8700,77 @@ bool ExecutionEngine::stage_capture_output( ExecutionResult& result, const Execu
 //   touch accepted → callback executed → state changed → second frame rendered.
 // Never alters run success/failure — this is a probe, not a gate.
 // ──────────────────────────────────────────────────────────────────────────
+// F-NEW-776d (#738 F614 re-derivation, M29): stage_type — the F614 --type
+// law. The runtime always could dispatch text into a field internally
+// (dispatch_text_input_by_class, the EXP-069 channel) but exposed no way
+// to drive it from a scripted run: "an interactive app whose only input
+// is a text field could therefore not be tested end to end" (the F614
+// finding, Guess 0.15). The original patch (commit 484bc3da, coder-03)
+// never reached public main — re-derived here from the published spec in
+// #738 with attribution. Each --type turn: find the first EditText-family
+// view by class substring, store the text through the REAL setText shadow
+// channel (the DEX getText() path reads it back), drain framework work,
+// re-render, diff vs the pre-type frame, record to type_input.json.
+bool ExecutionEngine::stage_type(ExecutionResult& result, const ExecutionConfig& config) {
+    trace_engine_.info("ExecutionEngine", "stage_type", "TYPE probe (--type, F-NEW-776d)");
+    if (!shadow_registry_ || !result.content_view) return true;
+
+    const std::vector<uint8_t> frame1 = framebuffer_;  // pre-type baseline
+    nlohmann::json report;
+    nlohmann::json entries = nlohmann::json::array();
+    size_t total_diff = 0;
+    bool any_ok = false;
+
+    for (size_t si = 0; si < config.type_texts.size(); ++si) {
+        const std::string& text = config.type_texts[si];
+        const bool ok = dalvik_engine_.dispatch_text_input_by_class(
+            "EditText", text);
+        any_ok |= ok;
+        std::cerr << "[F614-TYPE] #" << (si + 1) << " typed=\"" << text
+                  << "\" into the EditText — "
+                  << (ok ? "DISPATCHED" : "FAILED (no EditText view)")
+                  << std::endl;
+        // S67 state→render law: drain + re-render through the REAL
+        // pipeline, diff vs the pre-type frame.
+        consume_pending_intent();
+        consume_finish_cascade();
+        dalvik_engine_.flush_deferred_service_connections();
+        size_t diff_px = 0;
+        if (!stage_render_frame(result, config)) {
+            std::cerr << "[F614-TYPE] #" << (si + 1)
+                      << " render FAILED — diff suppressed" << std::endl;
+        } else if (framebuffer_.size() == frame1.size()) {
+            for (size_t i = 0; i < framebuffer_.size(); i += 4) {
+                if (framebuffer_[i] != frame1[i] ||
+                    framebuffer_[i + 1] != frame1[i + 1] ||
+                    framebuffer_[i + 2] != frame1[i + 2])
+                    diff_px++;
+            }
+        }
+        total_diff = std::max(total_diff, diff_px);
+        nlohmann::json entry;
+        entry["seq"] = si + 1;
+        entry["typed_text"] = text;
+        entry["dispatched"] = ok;
+        entry["diff_px_vs_pre_type"] = diff_px;
+        entries.push_back(entry);
+    }
+    report["stage"] = "type";
+    report["law"] = "F-NEW-776d (F614 --type re-derivation)";
+    report["any_dispatched"] = any_ok;
+    report["max_changed_px_vs_pre_type"] = total_diff;
+    report["submits"] = entries;
+    try {
+        std::ofstream ofs(config.output_directory + "/type_input.json");
+        ofs << report.dump(2);
+    } catch (...) {
+    }
+    std::cerr << "[F614-TYPE] " << config.type_texts.size()
+              << " type(s), state_changed=" << (total_diff > 0)
+              << " max_changed_px=" << total_diff << std::endl;
+    return true;
+}
+
 // S18m APP-CAMPAIGN (#766 Mancala lane): stage_ime_submit — the AOSP IME
 // submit contract for console-style apps. `--ime-submit <text>`:
 //   1. find the FIRST EditText-family view with a registered

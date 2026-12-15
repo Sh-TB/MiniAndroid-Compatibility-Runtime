@@ -178,6 +178,12 @@ struct ExecutionConfig {
     // plays the app turn by turn — pits → seeds → moves → game over.
     bool ime_submit_enabled = false;
     std::vector<std::string> ime_submit_texts;
+    // F-NEW-776d (#738 F614 re-derivation, M29): the generic --type stage —
+    // type <text> into the first EditText-family view (no editor-action
+    // listener required; the IME-submit stage's sibling for apps whose
+    // only input is a text field + a Button).
+    bool type_enabled = false;
+    std::vector<std::string> type_texts;
     bool generate_reports = true;
     
     // EXP-031: Execution mode (CRITICAL - determines real vs fake path)
@@ -284,6 +290,8 @@ private:
     // --ime-submit types into the listener-bearing EditText and fires
     // onEditorAction(view, IME_ACTION_DONE=6, null).
     bool stage_ime_submit(ExecutionResult& result, const ExecutionConfig& config);
+    // F-NEW-776d (#738 F614 re-derivation, M29): the --type stage.
+    bool stage_type(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_click_sequence(ExecutionResult& result, const ExecutionConfig& config);
     bool stage_frame_sequence(ExecutionResult& result, const ExecutionConfig& config);
     // F-NEW-866 (S35, #599): the plain-run drain-to-deadline — honors the

@@ -179,6 +179,8 @@ void print_usage(const char* program_name) {
     std::cout << "                         (hit test -> 500ms timeout -> onLongClick; consumed\n";
     std::cout << "                          long press suppresses the UP click — AOSP law)\n";
     std::cout << "  --ime-submit <text>   Type <text> + IME_ACTION_DONE into the EditText with an\n";
+    std::cout << "  --type <text>         Type <text> into the first EditText (F614/F-NEW-776d; no\n";
+    std::cout << "                        editor-action listener needed — the button-driven form)\n";
     std::cout << "                         OnEditorActionListener (console-app input pipeline)\n";
     std::cout << "  --execution-mode <mode> Execution mode: legacy | real-dalvik (default: real-dalvik)\n";
     std::cout << "  --data-root <dir>       App private storage root (Android /data/data analog).\n";
@@ -1504,6 +1506,19 @@ int main(int argc, char* argv[]) {
             std::cout << "[*] IME-SUBMIT " << config.ime_submit_texts.size()
                       << ": type \"" << config.ime_submit_texts.back()
                       << "\" + IME_ACTION_DONE (ime_submit.json + frames)\n";
+        } else if (arg == "--type" && i + 1 < argc) {
+            // F-NEW-776d (#738 F614 re-derivation, M29): type <text> into
+            // the first EditText-family view through the generic
+            // dispatch_text_input_by_class channel (the F614 --type law:
+            // "an interactive app whose only input is a text field could
+            // not be tested end to end" — re-derived from the published
+            // spec; the original commit 484bc3da never reached main).
+            // REPEATABLE: each --type appends one typing turn.
+            config.type_enabled = true;
+            config.type_texts.emplace_back(argv[++i]);
+            std::cout << "[*] TYPE " << config.type_texts.size()
+                      << ": type \"" << config.type_texts.back()
+                      << "\" into the EditText (type_input.json + frames)\n";
         } else if (arg == "--swipe" && i + 1 < argc) {
             // S129 (R-NEW-425/426): generic swipe/drag gesture through the
             // TouchDispatcher law pipeline. DOWN at (x1,y1), N MOVEs at 16ms
