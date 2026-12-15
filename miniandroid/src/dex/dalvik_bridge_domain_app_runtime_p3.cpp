@@ -2818,11 +2818,12 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
     // empty → uniform dark frame). The framework HandlerShadow owns the
     // ONE deterministic MessageQueue (FINDING-004 token law, R500
     // front-of-queue law, F-115 Timer rides the same queue) — route the
-    // queue-shaped methods to it. <init>/sendMessage stay void stubs.
+    // queue-shaped methods to it. <init> stays a void stub; the sendMessage
+    // family moved to the F-NEW-776a message law below.
     // ────────────────────────────────────────────────────────────────────────
     if (class_name.find("Handler") != std::string::npos &&
         (method == "<init>" || method == "post" || method == "postDelayed" ||
-         method == "removeCallbacks" || method == "sendMessage")) {
+         method == "removeCallbacks")) {
         if (method == "post" || method == "postDelayed" ||
             method == "removeCallbacks") {
             if (auto* hs332 = shadow_registry_
@@ -2895,6 +2896,125 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
             // No HandlerShadow registered: preserve the historical void
             // stub exactly (nothing to enqueue onto).
         }
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // F-NEW-776a (#721, M29 re-derivation) — the Handler MESSAGE family:
+    // sendMessage / sendMessageDelayed / sendMessageAtTime /
+    // sendEmptyMessage / sendEmptyMessageDelayed / sendEmptyMessageAtTime.
+    // AOSP law (Handler.java): every send* method ends at
+    // enqueueMessage(queue, msg, uptimeMillis) which stamps
+    // `msg.target = this` and returns TRUE on success; sendEmptyMessage*
+    // are sugar for sendMessageDelayed(Message.obtain(this).what=what, 0)
+    // (obtain(Handler) binds the target; the what field carries the int).
+    // At drain the engine's invoke_handler_runnable routes Message entries
+    // to Handler.dispatchMessage's callback-less arm —
+    // handleMessage(Message) on the TARGET's actual class.
+    // PRE-FIX DEFECT (the #721 evidence, re-verified on 6da022e1 this
+    // session): sendMessage was an explicit VOID stub here and the
+    // sendEmptyMessage family had NO arm at all — every message-driven
+    // loop (TetrisCtrl gravity via sendEmptyMessageDelayed(0, gap) +
+    // re-arm from handleMessage) froze after the first frame, silently.
+    // ────────────────────────────────────────────────────────────────────
+    if (class_name.find("Handler") != std::string::npos &&
+        (method == "sendMessage" || method == "sendMessageDelayed" ||
+         method == "sendMessageAtTime" || method == "sendEmptyMessage" ||
+         method == "sendEmptyMessageDelayed" ||
+         method == "sendEmptyMessageAtTime")) {
+        auto* hs776 = shadow_registry_
+                          ? shadow_registry_->find_as<
+                                framework::HandlerShadow>()
+                          : nullptr;
+        const uint32_t recv776 =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        if (hs776 && recv776 != 0) {
+            const bool empty776 = method.rfind("sendEmptyMessage", 0) == 0;
+            uint32_t msg776 = 0;
+            if (!empty776) {
+                // sendMessage family: args[1] is the caller's Message.
+                msg776 = (args.size() >= 2 &&
+                          args[1].type == DalvikType::OBJECT_REF)
+                             ? args[1].object_id : 0;
+            } else {
+                // sendEmptyMessage family: build the Message (the AOSP
+                // obtain(this).what=what sugar — same field names as the
+                // F-C8-164 obtain law and Message.sendToTarget).
+                const int32_t what776 =
+                    (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                        ? args[1].int_val : 0;
+                msg776 = heap_.allocate("Landroid/os/Message;", pc_, 0);
+                if (msg776 != 0) {
+                    heap_.set_object_field(
+                        msg776, "__what__", DalvikValue::make_int(what776));
+                }
+            }
+            if (msg776 != 0 && heap_.has_object(msg776)) {
+                // AOSP enqueueMessage: msg.target = this — the dispatch
+                // route for handleMessage at drain.
+                heap_.set_object_field(
+                    msg776, "__target__",
+                    DalvikValue::make_object(
+                        recv776, "Landroid/os/Handler;"));
+                heap_.set_object_field(
+                    msg776, "__when__",
+                    DalvikValue::make_long(hs776->virtual_now_ms()));
+                int64_t delay776 = 0;
+                if (method == "sendMessageDelayed" ||
+                    method == "sendEmptyMessageDelayed") {
+                    if (args.size() >= 3 && args[2].type == DalvikType::INT64)
+                        delay776 = args[2].long_val;
+                    else if (args.size() >= 3 &&
+                             args[2].type == DalvikType::INT32)
+                        delay776 = args[2].int_val;
+                } else if (method == "sendMessageAtTime" ||
+                           method == "sendEmptyMessageAtTime") {
+                    // AOSP sendMessageAtTime uses an ABSOLUTE uptime —
+                    // delay = max(0, at - now) on the virtual clock.
+                    int64_t at776 = 0;
+                    if (args.size() >= 3 && args[2].type == DalvikType::INT64)
+                        at776 = args[2].long_val;
+                    else if (args.size() >= 3 &&
+                             args[2].type == DalvikType::INT32)
+                        at776 = args[2].int_val;
+                    delay776 = at776 - hs776->virtual_now_ms();
+                    if (delay776 < 0) delay776 = 0;
+                }
+                hs776->enqueue_message(msg776, delay776,
+                                       "Landroid/os/Handler;." + method);
+                static thread_local uint64_t f776_log = 0;
+                if (f776_log < 24) {
+                    ++f776_log;
+                    std::cerr << "[F-NEW-776] Handler." << method
+                              << " msg=o" << msg776 << " delay=" << delay776
+                              << "ms target=o" << recv776 << " caller="
+                              << current_class_ << "." << current_method_
+                              << std::endl;
+                }
+                // AOSP: true when the message was successfully placed.
+                result = DalvikValue::make_bool(true);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            // null/absent Message on a sendMessage* call: AOSP throws NPE
+            // (Message cannot be null); the serialized engine answers
+            // FALSE loudly instead of unwinding the caller.
+            static thread_local uint64_t f776_nlog = 0;
+            if (f776_nlog < 8) {
+                ++f776_nlog;
+                std::cerr << "[F-NEW-776] Handler." << method
+                          << " null message → false (AOSP NPE law) caller="
+                          << current_class_ << "." << current_method_
+                          << std::endl;
+            }
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // No HandlerShadow: preserve the historical void stub shape.
         status = ApiCallTrace::Status::IMPLEMENTED;
         result = DalvikValue::make_void();
         return true;

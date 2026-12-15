@@ -6131,6 +6131,29 @@ void HandlerShadow::enqueue(uint32_t runnable_id, int64_t delay_ms,
     enqueue_tokened(runnable_id, delay_ms, cls, /*token_id=*/0);
 }
 
+// F-NEW-776a (#721, M29 re-derivation): Handler.sendMessage /
+// sendEmptyMessage / Message.sendToTarget — a MESSAGE rides the ONE
+// deterministic MessageQueue under the same (when, FIFO) law as posts
+// (AOSP: one MessageQueue per Looper; posts ARE messages under the hood).
+// The engine's drain routes is_message entries to the handleMessage law
+// (AOSP Handler.dispatchMessage) instead of the Runnable run() path.
+bool HandlerShadow::enqueue_message(uint32_t msg_id, int64_t delay_ms,
+                                    const std::string& origin) {
+    if (msg_id == 0) return false;
+    QueuedRunnable q;
+    q.runnable_id = msg_id;   // the Message's heap object_id
+    q.enqueue_seq = next_seq_++;
+    q.ready_at_ms = virtual_now_ms_ + delay_ms;  // deterministic Looper time
+    q.runnable_class = origin;
+    q.is_message = true;
+    queue_.push_back(std::move(q));
+    std::cerr << "[F-NEW-776] message id=" << msg_id
+              << " enqueued (delay=" << delay_ms << "ms, ready_at="
+              << virtual_now_ms_ + delay_ms << "ms virtual, origin=" << origin
+              << ")" << std::endl;
+    return true;
+}
+
 // F-C4-593 (W10): executor-delivered task — the queue entry carries the
 // DELIVERY THREAD identity (0 = main stays the Handler.post default).
 void HandlerShadow::enqueue_on_thread(uint32_t runnable_id, int64_t delay_ms,
@@ -6530,7 +6553,108 @@ CallResult HandlerShadow::dispatch(const CallContext& ctx) {
             return CallResult::handled_null();
         }
         if (m == "sendEmptyMessage" || m == "sendMessage" ||
-            m == "sendMessageDelayed" || m == "sendMessageAtTime") {
+            m == "sendMessageDelayed" || m == "sendMessageAtTime" ||
+            m == "sendEmptyMessageDelayed" || m == "sendEmptyMessageAtTime") {
+            // F-NEW-776a (#721, M29 re-derivation) — the REAL message law.
+            // The previous body was `return handled_bool(true);` — a claim
+            // with NOTHING enqueued: the exact silent no-op #721 was filed
+            // for (TetrisCtrl's gravity: sendEmptyMessageDelayed(0, gap)
+            // answered true, the queue stayed empty, handleMessage never
+            // ran, the piece froze). AOSP law: every send* ends at
+            // enqueueMessage → msg.target = this → TRUE; sendEmptyMessage*
+            // build the Message (obtain sugar, what field); *Delayed rides
+            // the delay; *AtTime converts the ABSOLUTE uptime to
+            // max(0, when - now) on the deterministic virtual clock. The
+            // drain side (ExecutionEngine::invoke_handler_runnable) routes
+            // Message entries to handleMessage on the target's class.
+            if (!heap_) return CallResult::handled_bool(false);
+            const bool empty776 =
+                m.rfind("sendEmptyMessage", 0) == 0;
+            uint32_t msg776 = 0;
+            if (!empty776) {
+                // the caller's Message: the first OBJECT arg whose class
+                // is a Message (never the Handler receiver).
+                for (const auto& a : ctx.args) {
+                    if (a.kind == CallContext::Arg::Kind::OBJECT &&
+                        a.object_id != 0 &&
+                        a.object_class.find("Message") !=
+                            std::string::npos) {
+                        msg776 = a.object_id;
+                        break;
+                    }
+                }
+                if (msg776 == 0) {
+                    for (const auto& a : ctx.args) {
+                        if (a.kind == CallContext::Arg::Kind::OBJECT &&
+                            a.object_id != 0 &&
+                            a.object_id != ctx.receiver_id) {
+                            msg776 = a.object_id;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                int32_t what776 = 0;
+                for (const auto& a : ctx.args) {
+                    if (a.kind == CallContext::Arg::Kind::INT) {
+                        what776 = a.int_val;
+                        break;
+                    }
+                    if (a.kind == CallContext::Arg::Kind::LONG) {
+                        what776 = (int32_t)a.long_val;
+                        break;
+                    }
+                }
+                msg776 = heap_->allocate("Landroid/os/Message;");
+                if (msg776 != 0)
+                    heap_->set_object_int_field(msg776, "__what__",
+                                                what776);
+            }
+            if (msg776 == 0) {
+                // AOSP sendMessage(null) NPEs; answer FALSE loudly.
+                std::cerr << "[F-NEW-776] Handler." << m
+                          << " null message → false (AOSP NPE law)"
+                          << std::endl;
+                return CallResult::handled_bool(false);
+            }
+            // AOSP enqueueMessage: msg.target = this.
+            heap_->set_object_ref_field(
+                msg776, "__target__", ctx.receiver_id,
+                ctx.class_name.empty() ? "Landroid/os/Handler;"
+                                       : ctx.class_name,
+                "", false);
+            // Delay extraction: the FIRST numeric arg at/after the empty
+            // forms' `what` (skip=1) / the message forms' msg (skip=0).
+            // sendEmptyMessage(what): what alone → delay 0 (the FIRST
+            // implementation's "last INT" read mistook what for a delay).
+            int64_t delay776 = 0;
+            {
+                const size_t skip776 = empty776 ? 1 : 0;
+                size_t seen776 = 0;
+                for (const auto& a : ctx.args) {
+                    if (a.kind == CallContext::Arg::Kind::LONG) {
+                        if (seen776 >= skip776) {
+                            delay776 = a.long_val;
+                            break;
+                        }
+                        ++seen776;
+                    } else if (a.kind == CallContext::Arg::Kind::INT) {
+                        if (seen776 >= skip776)
+                            delay776 =
+                                a.int_val;  // keep the LAST int at/after
+                                            // skip (INT-encoded delay)
+                        ++seen776;
+                    }
+                }
+            }
+            if (m == "sendMessageAtTime" || m == "sendEmptyMessageAtTime") {
+                // absolute uptime → relative delay (clamped at 0).
+                const int64_t now776 = virtual_now_ms();
+                delay776 = delay776 - now776;
+                if (delay776 < 0) delay776 = 0;
+            }
+            enqueue_message(msg776, delay776,
+                            "Landroid/os/Handler;." + m);
             return CallResult::handled_bool(true);
         }
         if (m == "obtainMessage") {

@@ -473,6 +473,16 @@ public:
         // EXECUTOR'S thread, never the main thread (AOSP ThreadPoolExecutor
         // worker; the serialized engine binds the identity at drain).
         uint32_t delivery_thread_id = 0;
+        // F-NEW-776a (#721, M29 re-derivation): the entry carries a real
+        // android.os.Message (Handler.sendMessage / sendEmptyMessage /
+        // Message.sendToTarget), not a Runnable. At drain the engine routes
+        // a message entry to Handler.dispatchMessage law — callback-less →
+        // handleMessage(Message) on the TARGET's actual class — instead of
+        // the DEX run() path (AOSP Handler.java: dispatchMessage hands a
+        // callback-less Message to handleMessage). The what/arg1/arg2/obj
+        // payload rides the Message's own heap fields (__what__ etc.), so
+        // no extra payload copy lives here.
+        bool is_message = false;
     };
 
     std::string name() const override { return "Handler"; }
@@ -501,6 +511,24 @@ public:
     // scheduling is fully deterministic — no wall-clock involvement.
     void enqueue(uint32_t runnable_id, int64_t delay_ms,
                  const std::string& cls);
+
+    // F-NEW-776a (#721, M29): enqueue a MESSAGE entry (same queue, same
+    // (when, FIFO) ordering law — AOSP has ONE MessageQueue per Looper;
+    // posts and messages interleave by `when`). The entry's runnable_id
+    // field carries the Message's heap object_id; is_message marks the
+    // dispatch route. Returns false when msg_id == 0 (defensive).
+    bool enqueue_message(uint32_t msg_id, int64_t delay_ms,
+                         const std::string& origin);
+
+    // F-NEW-776a census (tests/diagnostics): how many MESSAGE entries are
+    // currently pending on the queue (the sendEmptyMessage/sendMessage/
+    // sendToTarget law's observable queue footprint).
+    size_t pending_message_count() const {
+        size_t n = 0;
+        for (const auto& q : queue_)
+            if (q.is_message) ++n;
+        return n;
+    }
 
     // F-C4-593 (W10): enqueue with a DELIVERY THREAD identity (0 = main —
     // every legacy caller keeps its semantics verbatim; non-zero = the

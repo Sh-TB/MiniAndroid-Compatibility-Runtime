@@ -86,6 +86,143 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             return true;
         }
     }
+    // ── F-NEW-776b (#721, M29 re-derivation) — the Point/PointF geometry
+    // law ────────────────────────────────────────────────────────
+    // AOSP law (Point.java / PointF.java):
+    //   Point() → (0,0); Point(int,int) → (x,y); set(int,int) copies both
+    //   coordinates; set(Point p) copies p's coordinates; equals compares
+    //   x AND y (PointF: float == float, the AOSP float-equality contract).
+    // PRE-FIX DEFECT (the #721 evidence, re-verified on 6da022e1: ZERO
+    // bridge arms for either class): Point.set was a total silent no-op —
+    // TetrisCtrl's rollback guard `mNewBlockPos.set(posBackup.x,
+    // posBackup.y)` never restored the position, y reached -1, and
+    // copyBlock2Matrix threw aget-oob (length=18; index=-1) out of
+    // handleMessage — the exception that killed the gravity loop's twin
+    // defect (F-NEW-776a). Fields x/y ride the heap object fields (the
+    // same storage the failed-clinit Point materialization law uses in
+    // dalvik_opcodes.cpp — iget/iput resolve by name).
+    if (class_name == "Landroid/graphics/Point;" ||
+        class_name == "Landroid/graphics/PointF;") {
+        const uint32_t recv =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        const bool is_ptf = class_name == "Landroid/graphics/PointF;";
+        if (recv != 0 && (method == "<init>" || method == "set" ||
+                          method == "equals" || method == "negate")) {
+            if (method == "<init>") {
+                // Point() → (0,0) / (0f,0f); Point(x,y) → the given pair.
+                if (args.size() >= 3) {
+                    heap_.set_object_field(recv, "x", args[1]);
+                    heap_.set_object_field(recv, "y", args[2]);
+                } else {
+                    heap_.set_object_field(
+                        recv, "x",
+                        is_ptf ? DalvikValue::make_float(0.0f)
+                               : DalvikValue::make_int(0));
+                    heap_.set_object_field(
+                        recv, "y",
+                        is_ptf ? DalvikValue::make_float(0.0f)
+                               : DalvikValue::make_int(0));
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "set") {
+                // set(x,y) — the 2-coordinate overload; set(Point|PointF p)
+                // — the copy overload (same or sibling class).
+                if (args.size() >= 3) {
+                    heap_.set_object_field(recv, "x", args[1]);
+                    heap_.set_object_field(recv, "y", args[2]);
+                } else if (args.size() == 2 &&
+                           args[1].type == DalvikType::OBJECT_REF &&
+                           args[1].object_id != 0) {
+                    const uint32_t src = args[1].object_id;
+                    auto sx = heap_.get_object_field(src, "x");
+                    auto sy = heap_.get_object_field(src, "y");
+                    if (sx.has_value())
+                        heap_.set_object_field(recv, "x", *sx);
+                    if (sy.has_value())
+                        heap_.set_object_field(recv, "y", *sy);
+                }  // absent/invalid args: AOSP NPE law — loud no-op here.
+                static thread_local uint64_t f776b_log = 0;
+                if (f776b_log < 12) {
+                    ++f776b_log;
+                    std::cerr << "[F-NEW-776] " << class_name << ".set"
+                              << " o" << recv << " caller=" << current_class_
+                              << "." << current_method_ << std::endl;
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "negate") {
+                // AOSP: negate() = (-x, -y).
+                auto nx = heap_.get_object_field(recv, "x");
+                auto ny = heap_.get_object_field(recv, "y");
+                if (nx.has_value()) {
+                    if (nx->type == DalvikType::FLOAT32)
+                        heap_.set_object_field(
+                            recv, "x",
+                            DalvikValue::make_float(-nx->float_val));
+                    else
+                        heap_.set_object_field(
+                            recv, "x", DalvikValue::make_int(-nx->int_val));
+                }
+                if (ny.has_value()) {
+                    if (ny->type == DalvikType::FLOAT32)
+                        heap_.set_object_field(
+                            recv, "y",
+                            DalvikValue::make_float(-ny->float_val));
+                    else
+                        heap_.set_object_field(
+                            recv, "y", DalvikValue::make_int(-ny->int_val));
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "equals") {
+                // AOSP Point.equals: same class && x==x && y==y (Object
+                // identity law first — different runtime classes are never
+                // equal; the engine's heap classes carry the exact type).
+                bool eq = false;
+                if (args.size() >= 2 &&
+                    args[1].type == DalvikType::OBJECT_REF &&
+                    args[1].object_id != 0 && heap_.has_object(args[1].object_id)) {
+                    const auto* sobj = heap_.get(args[1].object_id);
+                    const std::string src_cls =
+                        sobj ? sobj->class_descriptor : "";
+                    if (src_cls == class_name) {
+                        auto ax = heap_.get_object_field(recv, "x");
+                        auto ay = heap_.get_object_field(recv, "y");
+                        auto bx =
+                            heap_.get_object_field(args[1].object_id, "x");
+                        auto by =
+                            heap_.get_object_field(args[1].object_id, "y");
+                        const auto coord_eq =
+                            [](const std::optional<DalvikValue>& a,
+                               const std::optional<DalvikValue>& b) {
+                                if (!a.has_value() || !b.has_value())
+                                    return !a.has_value() && !b.has_value();
+                                if (a->type == DalvikType::FLOAT32 &&
+                                    b->type == DalvikType::FLOAT32)
+                                    return a->float_val == b->float_val;
+                                if (a->type == DalvikType::INT32 &&
+                                    b->type == DalvikType::INT32)
+                                    return a->int_val == b->int_val;
+                                return false;
+                            };
+                        eq = coord_eq(ax, bx) && coord_eq(ay, by);
+                    }
+                }
+                result = DalvikValue::make_bool(eq);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+    }
+
     // F-NEW-442c (CONT-104) — AOSP Rect/RectF isEmpty law (Rect.java):
     //   public final boolean isEmpty() { return left >= right || top >= bottom; }
     // T280 (KA-KYK-030): the first implementation carried && — which only
@@ -13585,7 +13722,12 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                     heap_.set_object_field(recv, "__when__",
                         DalvikValue::make_long(
                             hs ? hs->virtual_now_ms() : 0));
-                    hs->enqueue(recv, 0, "Landroid/os/Message;.sendToTarget");
+                    // F-NEW-776a (#721, M29): sendToTarget rides the
+                    // MESSAGE channel (AOSP: msg.target.sendMessage(msg)) —
+                    // at drain the engine dispatches handleMessage on the
+                    // target, never the Runnable run() path.
+                    hs->enqueue_message(
+                        recv, 0, "Landroid/os/Message;.sendToTarget");
                     std::cerr << "[C8-MSG] sendToTarget msg=o" << recv
                               << " target=o" << target << " obj=o" << obj_oid
                               << " caller=" << current_class_ << "."

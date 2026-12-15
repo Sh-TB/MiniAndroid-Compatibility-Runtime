@@ -5830,6 +5830,14 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                             // build their draw geometry here).
                                             dalvik_engine_.dispatch_custom_view_onsizechanged(
                                                 task.view_id, (int)w, (int)h);
+                                            // F-NEW-776c (#721, M29): size the canvas
+                                            // BEFORE the onDraw dispatch — the app's
+                                            // onDraw body reads Canvas.getWidth/
+                                            // getHeight (TetrisCtrl's board math);
+                                            // sizing after the invoke left the reads
+                                            // on the framebuffer default (1080x1920).
+                                            canvas_shadow->set_canvas_size(
+                                                (int)w, (int)h);
                                             ondraw_ops =
                                                 dalvik_engine_.dispatch_custom_view_draw(task.view_id);
                                             if (ondraw_ops > 0) {
@@ -5851,8 +5859,11 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                 // lower half (TicTacToe Deluxe:
                                                 // board grid computed for y=477..
                                                 // 1497 inside a ~790px view).
-                                                canvas_shadow->set_canvas_size(
-                                                    (int)w, (int)h);
+                                                // (F-NEW-776c moved the actual
+                                                // set_canvas_size call ABOVE the
+                                                // dispatch so in-onDraw reads see
+                                                // the same law; the replay below
+                                                // keeps its explicit clip params.)
                                                 size_t s109_rp = canvas_shadow->replay(
                                                     canvas, font,
                                                     (float)left, (float)top,
@@ -6035,6 +6046,16 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                 node->class_desc;
                                             if (task.view_id != 0 &&
                                                 dalvik_engine_.get_heap().has_object(task.view_id)) {
+                                                // F-NEW-776c (#721, M29): canvas
+                                                // sized BEFORE the dispatch — the
+                                                // in-onDraw getWidth/getHeight reads
+                                                // see the view's own bounds.
+                                                if (auto* cs_gap0 =
+                                                        shadow_registry_->find_as<
+                                                            framework::CanvasShadow>()) {
+                                                    cs_gap0->set_canvas_size(
+                                                        (int)w, (int)h);
+                                                }
                                                 int gap_ops =
                                                     dalvik_engine_.dispatch_custom_view_draw(
                                                         task.view_id);
@@ -6042,8 +6063,6 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                     if (auto* cs_gap =
                                                             shadow_registry_->find_as<
                                                                 framework::CanvasShadow>()) {
-                                                        cs_gap->set_canvas_size(
-                                                            (int)w, (int)h);
                                                         size_t rp_gap =
                                                             cs_gap->replay(
                                                                 canvas, font,
@@ -7342,13 +7361,22 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                             // same as the inline replay site.
                                             dalvik_engine_.dispatch_custom_view_onsizechanged(
                                                 cv.view_id, (int)cv.w, (int)cv.h);
+                                            // F-NEW-776c (#721, M29): canvas sized
+                                            // BEFORE the onDraw dispatch (same law
+                                            // as the inline replay site) — the
+                                            // in-onDraw getWidth/getHeight reads
+                                            // see the view's own bounds, not the
+                                            // framebuffer default.
+                                            canvas_shadow->set_canvas_size(
+                                                (int)cv.w, (int)cv.h);
                                             ondraw_ops = dalvik_engine_.dispatch_custom_view_draw(cv.view_id);
                                             if (ondraw_ops > 0) {
                                                 // S83 CANVAS-GEOMETRY LAW (P0):
                                                 // view-bounds canvas size — same
-                                                // law as the inline replay site.
-                                                canvas_shadow->set_canvas_size(
-                                                    (int)cv.w, (int)cv.h);
+                                                // law as the inline replay site
+                                                // (the set itself moved ABOVE
+                                                // the dispatch; the replay keeps
+                                                // its explicit clip params).
                                                 canvas_shadow->replay(canvas, font,
                                                                       (float)cv.l, (float)cv.t,
                                                                       (float)cv.w, (float)cv.h);
@@ -9316,6 +9344,85 @@ void ExecutionEngine::invoke_handler_runnable(uint32_t rid,
         const auto* obj = heap.get(rid);
         std::string cls = obj ? obj->class_descriptor : "";
         if (cls.empty()) return;
+        // ── F-NEW-776a (#721, M29 re-derivation) — the AOSP Handler
+        // MESSAGE dispatch law ─────────────────────────────────────────
+        // AOSP Handler.dispatchMessage(Message):
+        //     if (msg.callback != null) ... run the callback
+        //     else if (mCallback != null) ... mCallback.handleMessage(msg)
+        //     else handleMessage(msg)   ← the app's Handler subclass
+        // The serialized-engine scope (the #721 spec's scope): the
+        // callback-less arm — a drained android.os.Message goes to
+        // handleMessage(Message) on its TARGET's ACTUAL class (the app
+        // subclass that overrode handleMessage; Message is final in AOSP,
+        // so the class identity is unambiguous). PRE-FIX DEFECT: the
+        // drain only knew the Runnable run() path — a Message (enqueued
+        // by Message.sendToTarget since F-C8-144) hit run(), found no
+        // body, and dropped SILENTLY: every message-driven loop froze.
+        // (msg.callback / mCallback subsets stay documented-not-modeled.)
+        if (cls == "Landroid/os/Message;" || cls == "android.os.Message") {
+            uint32_t target = 0;
+            auto topt = heap.get_object_field(rid, "__target__");
+            if (topt.has_value() &&
+                topt->type == miniandroid::dalvik::DalvikType::OBJECT_REF)
+                target = topt->object_id;
+            if (target == 0 || !heap.has_object(target)) {
+                std::cerr << "[F-NEW-776] message id=" << rid
+                          << " dropped — NULL/absent target (AOSP: "
+                             "sendToTarget NPEs earlier; this message never "
+                             "carried one) caller-side defect, LOUD"
+                          << std::endl;
+                return;
+            }
+            const auto* tobj = heap.get(target);
+            std::string tcls = tobj ? tobj->class_descriptor : "";
+            if (!tcls.empty() && tcls[0] == 'L' &&
+                tcls.find('.') != std::string::npos) {
+                // normalize dotted -> slashed (heap classes may be dotted)
+                std::string norm = "L";
+                for (size_t i = 1; i < tcls.size(); ++i) {
+                    char c = tcls[i];
+                    norm += (c == '.') ? '/' : c;
+                }
+                tcls = norm;
+            }
+            std::cerr << "[F-NEW-776] message id=" << rid
+                      << " → handleMessage on target=o" << target
+                      << " class=" << tcls << std::endl;
+            // F-NEW-289 delivery identity: main-queue delivery binds the
+            // MAIN thread (the same law the run() path applies below).
+            auto* ts776 = shadow_registry_
+                              ? shadow_registry_->find_as<
+                                    framework::ThreadShadow>()
+                              : nullptr;
+            uint32_t saved776 = 0;
+            bool bound776 = false;
+            if (ts776 && ts776->current_thread_id() !=
+                             ts776->main_thread_id()) {
+                saved776 = ts776->current_thread_id();
+                ts776->set_active_drained_thread(0);
+                bound776 = true;
+            }
+            miniandroid::dalvik::DalvikValue mret =
+                miniandroid::dalvik::DalvikValue::make_void();
+            miniandroid::dalvik::DalvikExecutionResult mres;
+            const bool mok = dalvik_engine_.try_recursive_invoke(
+                tcls, "handleMessage",
+                {miniandroid::dalvik::DalvikValue::make_object(target, tcls),
+                 miniandroid::dalvik::DalvikValue::make_object(
+                     rid, "Landroid/os/Message;")},
+                mret, mres, "(Landroid/os/Message;)V");
+            if (bound776) ts776->set_active_drained_thread(saved776);
+            static thread_local uint64_t f776_dlog = 0;
+            if (f776_dlog < 24) {
+                ++f776_dlog;
+                std::cerr << "[F-NEW-776] handleMessage dispatched="
+                          << (mok ? "YES" : "NO") << " target=o" << target
+                          << " class=" << tcls
+                          << (mres.uncaught_in_flight_count ? " EXC" : "")
+                          << std::endl;
+            }
+            return;
+        }
         std::cerr << "[EXP090-DRAIN] Invoking Runnable id=" << rid
                   << " class=" << cls << std::endl;
         miniandroid::dalvik::DalvikValue ret;
