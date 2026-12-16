@@ -152,6 +152,12 @@ struct DomNode {
 struct CssRule {
     std::string selector;               // tag / .class / #id / compound+descendant / @font-face
     std::map<std::string, std::string> props;
+    // S290c (M30): the <style> node this rule was dynamically parsed from
+    // (nullptr = document-load stylesheet). Setting a style element's
+    // innerHTML REPLACES that element's contributed rules wholesale (the
+    // CSSOM "the style element's text is its stylesheet" law) — the memory
+    // game's card-scaling sheet is rewritten 11x per fitOnScreen.
+    const void* dyn_src = nullptr;
     // S113 conditional/structural rules:
     int media_max_w = -1, media_min_w = -1;   // @media constraints (-1 = unconditional)
     bool pseudo_before = false, pseudo_after = false;  // selector targets ::before/::after
@@ -183,11 +189,18 @@ public:
                                                       int media_min_w, int media_max_w);
     // Apply the collected <style> rules + inline styles; resolve var().
     // ignore_media=true skips rules with @media constraints (render-time law).
+    // reset_styles=true (the W21b re-cascade law): rule-derived entries are
+    // RECOMPUTED from scratch — keys written by earlier matches that no
+    // longer match (a removed class) are erased, only JS/inline-authored
+    // keys (inline_keys) survive. Without the reset, classList.remove()
+    // left stale rule properties (e.g. .hidden's display:none) on the node
+    // forever.
     static void apply_css(DomNode* node, const std::vector<CssRule>& rules,
-                          std::map<std::string, std::string>* custom_props);
+                          std::map<std::string, std::string>* custom_props,
+                          bool reset_styles = false);
     static void apply_css_impl(DomNode* node, const std::vector<CssRule>& rules,
                                std::map<std::string, std::string>* custom_props,
-                               bool ignore_media);
+                               bool ignore_media, bool reset_styles = false);
     // Serialize children HTML (innerHTML getter approximation).
     static std::string inner_html(const DomNode* n);
     static std::string text_content(const DomNode* n);

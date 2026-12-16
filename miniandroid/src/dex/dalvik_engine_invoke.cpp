@@ -44,6 +44,7 @@
 #include "shadow_view.h"
 #include "shadow_app.h"
 #include "../webview/webview_engine.h"
+#include "../framework/key_event_shadow.h"
 #include "../framework/choreographer_shadow.h"  // R-NEW-345 park-drain: vsync during park
 #include "../framework/dialog_shadow.h"
 #include "../framework/canvas_shadow.h"
@@ -10959,6 +10960,48 @@ void DalvikExecutionEngine::dispatch_key_event(uint32_t view_id, int action,
     std::cerr << "[UI-EVENT] event=KEY action=" << action
               << " keycode=" << keycode << " view_object=" << view_id
               << " view_class=" << node->class_desc << std::endl;
+    // Arm 0 — S289 WebView key law (coder-04, #722 re-derivation on
+    // main; WebView.java onKeyDown → canGoBack → goBack). A WebView
+    // CONSUMES KEYCODE_BACK only when its back-forward list has an entry;
+    // the DOWN edge navigates exactly one entry and the matching UP edge
+    // is consumed with it, so one physical press can never both navigate
+    // history AND also reach the Activity arm (which would finish the
+    // app). No history ⇒ nothing consumed ⇒ normal Activity fallback.
+    if (!consumed && keycode == 4 &&
+        vcls.find("webkit/WebView") != std::string::npos) {
+        auto eng = webview::WebViewRegistry::instance().find(view_id);
+        const bool can_back = eng && eng->can_go_back();
+        const bool down_had = wv_back_down_.count(view_id) > 0;
+        const bool consume =
+            framework::KeyEventModel::webview_back_consumes(
+                keycode, action, can_back, down_had);
+        if (action == 0) {
+            if (consume && eng && eng->can_go_back()) {
+                const bool nav = eng->go_back();
+                if (nav) {
+                    wv_back_down_.insert(view_id);
+                    consumed = true;
+                    if (auto* nn = view_shadow->get_or_create_node(
+                            view_id, node->class_desc))
+                        nn->web_url = "file:///android_asset/" +
+                                      eng->document_url();
+                    view_shadow->layout_dirty = true;
+                    std::cerr << "[S289-KEY] BACK DOWN consumed by WebView "
+                                 "history -> "
+                              << eng->document_url() << " view=o" << view_id
+                              << std::endl;
+                }
+            } else {
+                std::cerr << "[S289-KEY] BACK DOWN not consumed (WebView has "
+                             "no history) -> activity fallback view=o"
+                          << view_id << std::endl;
+            }
+        } else if (action == 1 && consume && wv_back_down_.erase(view_id) > 0) {
+            consumed = true;
+            std::cerr << "[S289-KEY] BACK UP consumed (DOWN navigated) "
+                         "view=o" << view_id << std::endl;
+        }
+    }
     // Arm 1 — View.OnKeyListener.onKey(View, int, KeyEvent)Z (AOSP: listener
     // runs BEFORE the onKeyDown fallback, View.java L6952+).
     if (node->key_listener_id != 0) {

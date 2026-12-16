@@ -9721,6 +9721,61 @@ void ViewShadow::set_focused_view(uint32_t view_id) {
     if (auto* nw = find_node(view_id)) nw->focused = true;
 }
 
+// ── S289 (coder-04, #722 re-derivation on main): WebView document
+// pipeline helpers ─────────────────────────────────────────────────────
+// One engine per view, and the engine's link-navigation hook always routes
+// back through this shadow (the runtime owns asset resolution + the node
+// bookkeeping; the engine owns the DOM).
+std::shared_ptr<webview::WebViewEngine> ViewShadow::wv_engine(uint32_t view_id) {
+    auto eng = webview::WebViewRegistry::instance().find(view_id);
+    if (!eng) eng = webview::WebViewRegistry::instance().create(view_id);
+    if (eng) {
+        const uint32_t vid = view_id;
+        eng->set_navigate_hook(
+            [this, vid](const std::string& asset_path) {
+                wv_load_asset_document(vid, asset_path);
+            });
+    }
+    return eng;
+}
+
+void ViewShadow::wv_load_asset_document(uint32_t view_id,
+                                        const std::string& asset_path) {
+    auto* n = get_or_create_node(view_id, "Landroid/webkit/WebView;");
+    if (n == nullptr) return;
+    std::string apk;
+    if (auto* act = registry_ ? registry_->find_as<ActivityShadow>() : nullptr)
+        apk = act->apk_path();
+    if (apk.empty() ||
+        !resources::ResourceRuntime::instance().ensure_loaded(apk)) {
+        std::cerr << "[S289-WV-LINK] no APK loaded for " << asset_path
+                  << std::endl;
+        return;
+    }
+    auto bytes =
+        resources::ResourceRuntime::instance().apk().extract_entry_cached(
+            asset_path);
+    if (bytes.empty()) {
+        std::cerr << "[S289-WV-LINK] asset MISSING: " << asset_path
+                  << " (honest, not invented)" << std::endl;
+        return;
+    }
+    std::string html(bytes.begin(), bytes.end());
+    n->web_url = "file:///android_asset/" + asset_path;
+    n->web_data = html;
+    n->web_mime = "text/html";
+    auto eng = wv_engine(view_id);
+    if (eng && eng->load_document(asset_path, html, apk)) {
+        n->text.clear();
+    } else {
+        n->text = webview_html_to_text(html);
+    }
+    n->num_lines = 0;
+    layout_dirty = true;
+    std::cerr << "[S289-WV-LINK] navigated view=o" << view_id << " -> "
+              << asset_path << " bytes=" << html.size() << std::endl;
+}
+
 CallResult ViewShadow::dispatch(const CallContext& ctx) {
     const auto& m = ctx.method;
 
@@ -13104,8 +13159,7 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                         // execution subsystem (parse → DOM → scripts →
                         // canvas). The HTML→text pass below is only the
                         // fallback when engine construction fails.
-                        auto eng = webview::WebViewRegistry::instance().find(ctx.receiver_id);
-                        if (!eng) eng = webview::WebViewRegistry::instance().create(ctx.receiver_id);
+                        auto eng = wv_engine(ctx.receiver_id);
                         std::string doc_url = entry;   // "assets/..." — relative-resolution base
                         if (eng->load_document(doc_url, html, apk_path_wv)) {
                             n->text.clear();  // engine owns the surface now
@@ -13172,9 +13226,8 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                     if (auto* act = registry_ ? registry_->find_as<ActivityShadow>()
                                               : nullptr)
                         apk_path_wv = act->apk_path();
-                    auto eng = webview::WebViewRegistry::instance().find(ctx.receiver_id);
-                    if (!eng) eng = webview::WebViewRegistry::instance().create(ctx.receiver_id);
-                    if (eng->load_document(n->web_url, hr.body, apk_path_wv)) {
+                    auto eng = wv_engine(ctx.receiver_id);
+                    if (eng && eng->load_document(n->web_url, hr.body, apk_path_wv)) {
                         n->web_data = hr.body;
                         n->web_mime = "text/html";
                         n->text.clear();
@@ -13224,8 +13277,7 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         // execution subsystem (same law as loadUrl assets).
         {
             std::string doc_url = base.empty() ? "assets/_loaddata_.html" : base;
-            auto eng = webview::WebViewRegistry::instance().find(ctx.receiver_id);
-            if (!eng) eng = webview::WebViewRegistry::instance().create(ctx.receiver_id);
+            auto eng = wv_engine(ctx.receiver_id);
             std::string apk_wv2;
             if (auto* act = registry_ ? registry_->find_as<ActivityShadow>() : nullptr)
                 apk_wv2 = act->apk_path();
@@ -13264,11 +13316,44 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         return CallResult::not_handled();
     }
     if (m == "canGoBack" || m == "canGoForward") {
-        return CallResult::handled_bool(false);
+        // ── S289 (WebView.java canGoBack/canGoForward): answered from the
+        // engine's real back-forward list. Before this the answer was a
+        // hardcoded false, so every app's
+        // `if (webView.canGoBack()) webView.goBack();` back law was dead.
+        auto eng = webview::WebViewRegistry::instance().find(ctx.receiver_id);
+        const bool can = eng && (m == "canGoBack" ? eng->can_go_back()
+                                                  : eng->can_go_forward());
+        std::cerr << "[S289-WV-BACK] " << m << " -> " << (can ? "true" : "false")
+                  << " view=o" << ctx.receiver_id << std::endl;
+        return CallResult::handled_bool(can);
     }
-    if (m == "goBack" || m == "goForward" || m == "reload" ||
+    if (m == "goBack" || m == "goForward") {
+        // ── S289: the traversal itself. goBack()/goForward() re-load the
+        // entry WITHOUT pushing a new one; a false return means the list
+        // was empty and NOTHING navigated (WebView.java contract).
+        auto eng = webview::WebViewRegistry::instance().find(ctx.receiver_id);
+        const bool ok = eng && (m == "goBack" ? eng->go_back()
+                                              : eng->go_forward());
+        if (ok) {
+            if (auto* n2 = find_node(ctx.receiver_id)) {
+                auto* nn = const_cast<ViewNode*>(n2);
+                nn->web_url = "file:///android_asset/" + eng->document_url();
+                nn->num_lines = 0;
+            }
+            layout_dirty = true;
+        }
+        std::cerr << "[S289-WV-BACK] " << m << " ok=" << (ok ? 1 : 0)
+                  << " view=o" << ctx.receiver_id << std::endl;
+        return CallResult::handled_void();
+    }
+    if (m == "clearHistory") {
+        auto eng = webview::WebViewRegistry::instance().find(ctx.receiver_id);
+        if (eng) eng->clear_history();
+        return CallResult::handled_void();
+    }
+    if (m == "reload" ||
         m == "stopLoading" || m == "onPause" || m == "onResume" ||
-        m == "clearCache" || m == "clearHistory" || m == "clearFormData" ||
+        m == "clearCache" || m == "clearFormData" ||
         m == "clearSslPreferences" || m == "freeMemory" ||
         m == "saveState" || m == "restoreState" ||
         m == "addJavascriptInterface" || m == "removeJavascriptInterface" ||

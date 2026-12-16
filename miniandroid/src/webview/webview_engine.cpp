@@ -12,6 +12,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <unordered_map>
 
 extern "C" {
 #pragma GCC diagnostic push
@@ -97,6 +98,16 @@ struct WebViewEngine::Impl {
     std::vector<CssRule> css_rules;
     std::map<std::string, std::string> custom_props;
     std::string apk_path;
+    // S289 back-forward list (WebView.java; coder-04 #722 re-derivation on
+    // main). `cur_*` is the document that is live right now; a loadUrl that
+    // changes the document pushes it onto back_ and clears fwd_.
+    std::string cur_url, cur_html, cur_apk;
+    std::vector<WebViewEngine::HistoryEntry> back_, fwd_;
+    std::function<void(const std::string&)> navigate_hook;
+    // S289: a link click posts its navigation to the next frame (AOSP
+    // loadUrl posts to the UI thread) -- never re-enters load_document from
+    // inside pointer_event, where the DOM being walked is the one replaced.
+    std::string pending_nav;
     double viewport_w = 1080, viewport_h = 1920;
     // W21 (W3C Touch Events §5.6 implicit capture): touchmove/touchend keep
     // targeting the element where the touch STARTED — the 2048 gesture ends
@@ -137,7 +148,12 @@ struct WebViewEngine::Impl {
     // first paint runs the render pipeline once into a scratch buffer
     // (idempotent, deterministic) so the boxes exist.
     void sync_layout_if_needed() {
-        if (painted_once || !self) return;
+        // S290c (M30): a pending CSS cascade re-match (dynamic stylesheet
+        // write) must ALSO settle before a geometry read — fitOnScreen
+        // measures the table right after rewriting the card-scaling sheet.
+        const bool rematch_pending =
+            doc.root && doc.root->css_needs_rematch;
+        if ((painted_once && !rematch_pending) || !self) return;
         int w = int(viewport_w), h = int(viewport_h);
         if (w <= 0 || h <= 0) return;
         std::vector<uint8_t> scratch(size_t(w) * size_t(h) * 4, 0);
@@ -520,6 +536,7 @@ struct WebViewEngine::Impl {
 
     void setup_bindings();
     void run_scripts();
+    void bind_named_access();
     // S118 JOB-PUMP law: async continuations live on the QuickJS job queue;
     // the embedder owns the loop. Bounded drain keeps 3-run determinism.
     int drain_pending_jobs(int bound) {
@@ -1165,6 +1182,41 @@ static JSValue el_set_inner_html(JSContext* ctx, JSValueConst this_v, int argc, 
     if (n && argc >= 1) {
         const char* s = JS_ToCString(ctx, argv[0]);
         if (s) {
+            // S290c (M30, #722 live journey): a <style> element's innerHTML
+            // is its STYLESHEET, not child HTML (CSSOM: "the style
+            // element's text content is its stylesheet"). Before this law
+            // the card-scaling CSS was parsed as a garbage fragment, the
+            // .card{width/height} rules never matched, Table.height() read
+            // 0 at every binary-search probe and fitOnScreen converged to
+            // 1919px cards (probe4: "test card size ... height: 0 ... x11").
+            if (n->tag == "style") {
+                auto* imp = impl_of(ctx);
+                n->text = s;
+                auto rules = HtmlParser::parse_stylesheet(s);
+                // REPLACE this node's previously contributed dynamic rules
+                size_t removed = 0;
+                {
+                    auto keep_end = std::remove_if(
+                        imp->css_rules.begin(), imp->css_rules.end(),
+                        [n, &removed](const CssRule& r) {
+                            if (r.dyn_src == (const void*)n) { ++removed; return true; }
+                            return false;
+                        });
+                    imp->css_rules.erase(keep_end, imp->css_rules.end());
+                }
+                for (auto& r : rules) {
+                    r.dyn_src = (const void*)n;
+                    imp->css_rules.push_back(std::move(r));
+                }
+                // force the active-rule re-filter + full cascade re-match
+                imp->css_viewport_w = -1;
+                if (imp->doc.root) imp->doc.root->css_needs_rematch = true;
+                std::cerr << "[WV-CSS] style innerHTML: replaced " << removed
+                          << " -> " << rules.size() << " dynamic rules"
+                          << std::endl;
+                JS_FreeCString(ctx, s);
+                return JS_UNDEFINED;
+            }
             auto frag = HtmlParser::parse_fragment(s);
             // S113: injected subtrees get the active stylesheet applied
             // (innerHTML-created elements match class/id rules immediately —
@@ -1526,6 +1578,33 @@ static JSValue el_media_pause(JSContext* ctx, JSValueConst this_v, int, JSValueC
 // SVGGeometryElement.getBoundingClientRect). Defined after svg_flatten.
 static bool svg_shape_rect(struct DomNode* n, float vpw, float vph,
                            double& rx, double& ry, double& rw, double& rh);
+
+// ── S290b (M30, #722 live journey): CSSOM View 4.1 clientWidth/clientHeight.
+// The layout box of the element (padding box), rounded; for the ROOT
+// element (html) — and body in quirks mode — the VIEWPORT size. The memory
+// game's fitOnScreen reads document.documentElement.clientHeight to size
+// the board; undefined made Math.max NaN, the binary search collapsed to 0
+// and every card rendered 0x0.
+static JSValue el_get_clientWidth(JSContext* ctx, JSValueConst this_v, int, JSValueConst*) {
+    auto* n = el_of(this_v);
+    auto* pi = impl_of(ctx);
+    if (!pi) return JS_NewInt32(ctx, 0);
+    pi->sync_layout_if_needed();
+    if (!n) return JS_NewInt32(ctx, 0);
+    if (n == pi->doc.root.get() || n == pi->body())
+        return JS_NewFloat64(ctx, pi->viewport_w);
+    return JS_NewInt32(ctx, n->w);
+}
+static JSValue el_get_clientHeight(JSContext* ctx, JSValueConst this_v, int, JSValueConst*) {
+    auto* n = el_of(this_v);
+    auto* pi = impl_of(ctx);
+    if (!pi) return JS_NewInt32(ctx, 0);
+    pi->sync_layout_if_needed();
+    if (!n) return JS_NewInt32(ctx, 0);
+    if (n == pi->doc.root.get() || n == pi->body())
+        return JS_NewFloat64(ctx, pi->viewport_h);
+    return JS_NewInt32(ctx, n->h);
+}
 
 static JSValue el_getBoundingClientRect(JSContext* ctx, JSValueConst this_v, int, JSValueConst*) {
     auto* n = el_of(this_v);
@@ -2060,6 +2139,28 @@ static JSValue doc_getDocEl(JSContext* ctx, JSValueConst, int, JSValueConst*) {
     auto* impl = impl_of(ctx);
     return impl->get_element_js(impl->doc.root.get());
 }
+// S290b (M30): document.head — "the first head element that is a child of
+// the html element, if there is one, or null otherwise" (HTML spec). The
+// memory game's dynamic card-scaling stylesheet is injected via
+// document.head.appendChild(<style>); a missing head killed the whole
+// fitOnScreen chain at card.js:147.
+static JSValue doc_getHead(JSContext* ctx, JSValueConst, int, JSValueConst*) {
+    // S113 holder law (ROOT-051, same shape as body()): the parse() root is
+    // a synthetic holder whose child is the real <html> element, so <head>
+    // is NOT a direct child of the holder — search recursively.
+    auto* impl = impl_of(ctx);
+    std::function<DomNode*(DomNode*)> find = [&](DomNode* n) -> DomNode* {
+        for (auto& c : n->children) {
+            if (c->tag == "head") return c.get();
+            if (auto* r = find(c.get())) return r;
+        }
+        return nullptr;
+    };
+    if (impl->doc.root)
+        if (auto* hd = find(impl->doc.root.get()))
+            return impl->get_element_js(hd);
+    return JS_NULL;
+}
 static JSValue doc_createElement(JSContext* ctx, JSValueConst, int argc, JSValueConst* argv) {
     auto* impl = impl_of(ctx);
     if (argc < 1) return JS_NULL;
@@ -2414,6 +2515,9 @@ static void define_element_members(JSContext* ctx, JSValue o, DomNode* n) {
     method("addEventListener", el_addEventListener, 2);
     method("removeEventListener", el_removeEventListener, 2);
     method("getBoundingClientRect", el_getBoundingClientRect, 0);
+    // S290b: CSSOM View client box (root/body -> the viewport)
+    accessor("clientWidth", el_get_clientWidth, nullptr);
+    accessor("clientHeight", el_get_clientHeight, nullptr);
     method("click", el_click, 0);
     method("focus", el_focus, 0);
     // S113 ROOT-060: HTMLMediaElement law — play()/pause() exist on media
@@ -2632,6 +2736,10 @@ void WebViewEngine::Impl::setup_bindings() {
             JS_DefinePropertyGetSet(ctx, document_obj, ha,
                                     JS_NewCFunction(ctx, doc_getDocEl, "documentElement", 0), JS_UNDEFINED, JS_PROP_C_W_E);
             JS_FreeAtom(ctx, ha);
+            JSAtom hda = JS_NewAtom(ctx, "head");
+            JS_DefinePropertyGetSet(ctx, document_obj, hda,
+                                    JS_NewCFunction(ctx, doc_getHead, "head", 0), JS_UNDEFINED, JS_PROP_C_W_E);
+            JS_FreeAtom(ctx, hda);
             JSAtom ta = JS_NewAtom(ctx, "title");
             JS_DefinePropertyGetSet(ctx, document_obj, ta,
                                     JS_NewCFunction(ctx, [](JSContext* c, JSValueConst, int, JSValueConst*) {
@@ -2672,7 +2780,15 @@ void WebViewEngine::Impl::setup_bindings() {
         JS_SetPropertyStr(ctx, loc, "hostname", JS_NewString(ctx, ""));
         JS_SetPropertyStr(ctx, loc, "origin", JS_NewString(ctx, "null"));
         JS_SetPropertyStr(ctx, loc, "port", JS_NewString(ctx, ""));
-        JS_SetPropertyStr(ctx, loc, "reload", JS_NewCFunction(ctx, [](JSContext*, JSValueConst, int, JSValueConst*) { return JS_UNDEFINED; }, "reload", 0));
+        // S289 -- HTML 7.3.2 "reload the document": location.reload()
+        // re-fetches and re-runs the CURRENT document (history unchanged --
+        // the same-URL load is deduped by the back-forward law). It was a
+        // no-op, so a game's "restart" button silently did nothing.
+        JS_SetPropertyStr(ctx, loc, "reload", JS_NewCFunction(ctx, [](JSContext* c, JSValueConst, int, JSValueConst*) -> JSValue {
+            auto* im = impl_of(c);
+            if (im && !im->cur_url.empty() && im->navigate_hook)
+                im->pending_nav = im->cur_url;
+            return JS_UNDEFINED; }, "reload", 0));
         JS_SetPropertyStr(ctx, loc, "replace", JS_NewCFunction(ctx, [](JSContext*, JSValueConst, int, JSValueConst*) { return JS_UNDEFINED; }, "replace", 1));
         JS_SetPropertyStr(ctx, global, "location", loc);
         // S133 DOCUMENT-LOCATION alias law (HTML §5.2): document.location
@@ -3355,6 +3471,61 @@ void WebViewEngine::Impl::setup_bindings() {
 }
 
 // ── script pipeline ─────────────────────────────────────────────────────
+// ── S290 (M30, #722 live journey): HTML named access on the Window object.
+// WHATWG HTML 7.3.4 "named access on the Window object": window[name] (and
+// therefore every bare identifier that resolves to a global) falls back to
+// the document's elements — the value of the id content attribute for all
+// HTML elements, plus the name content attribute for embed/form/iframe/
+// img/object elements. eu.quelltext.memory's preload.js reads the bare
+// identifier `table` (the <div id="table">); without this law the whole
+// game-start chain died at startPreload with "ReferenceError: 'table' is
+// not defined" (M30 probe, reproduced on c977d27e + S264 + S289).
+// Fallback order (spec): real global properties (var/function/let) win;
+// named access only fills the MISS cases — implemented as: never overwrite
+// an existing property. Multiple same-name elements return an HTMLCollection
+// in the spec — documented boundary: the name stays unbound (logged).
+// Fresh context per load_document ⇒ no stale bindings across documents.
+void WebViewEngine::Impl::bind_named_access() {
+    if (!ctx || !doc.root) return;
+    JSValue global = JS_GetGlobalObject(ctx);
+    struct Named { std::string name; DomNode* node; int count; };
+    std::map<std::string, Named> found;
+    std::function<void(DomNode*)> walk = [&](DomNode* n) {
+        auto id_it = n->attrs.find("id");
+        if (id_it != n->attrs.end() && !id_it->second.empty()) {
+            auto& e = found[id_it->second];
+            e.name = id_it->second; e.node = n; e.count += 1;
+        }
+        auto nm_it = n->attrs.find("name");
+        if (nm_it != n->attrs.end() && !nm_it->second.empty() &&
+            (n->tag == "embed" || n->tag == "form" || n->tag == "iframe" ||
+             n->tag == "img" || n->tag == "object")) {
+            auto& e = found[nm_it->second];
+            e.name = nm_it->second; e.node = n; e.count += 1;
+        }
+        for (auto& c : n->children) walk(c.get());
+    };
+    walk(doc.root.get());
+    int bound = 0;
+    for (auto& [name, e] : found) {
+        if (e.count > 1) {
+            std::cerr << "[WV-NAMED] " << name << " x" << e.count
+                      << " (HTMLCollection case not modeled — unbound)"
+                      << std::endl;
+            continue;
+        }
+        JSAtom atom = JS_NewAtom(ctx, name.c_str());
+        if (!JS_HasProperty(ctx, global, atom)) {
+            JS_SetProperty(ctx, global, atom, get_element_js(e.node));
+            ++bound;
+        }  // existing var/function/let shadows named access (spec fallback)
+        JS_FreeAtom(ctx, atom);
+    }
+    JS_FreeValue(ctx, global);
+    std::cerr << "[WV-NAMED] bound " << bound << " of " << found.size()
+              << " document names as window properties" << std::endl;
+}
+
 void WebViewEngine::Impl::run_scripts() {
     // external <script src> fetch (document order, inline scripts interleaved
     // by position — approximated: inline run first in document order, then
@@ -4647,8 +4818,11 @@ void WebViewEngine::render(uint8_t* dst, int w, int h) {
                   << " active_rules=" << impl->active_rules.size() << std::endl;
     }
     if (impl->css_viewport_w != w || impl->doc.root->css_needs_rematch) {
+        // W21b: the re-cascade RESETS rule-derived styles (classList.remove
+        // must un-apply .hidden's display:none — the accumulate-only walk
+        // kept removed-rule properties forever).
         HtmlParser::apply_css(impl->doc.root.get(), impl->active_rules,
-                              &impl->custom_props);
+                              &impl->custom_props, true);
         impl->doc.root->css_needs_rematch = false;
         if (wv_trace())
             std::cerr << "[WV-CSS] cascade re-matched (dirty root)" << std::endl;
@@ -6225,6 +6399,14 @@ void WebViewEngine::tick(double frame_ms) {
     if (!impl || !impl->ctx) return;
     if (frame_ms <= impl->now_ms) frame_ms = impl->now_ms + 16.6;  // vsync law floor
     impl->now_ms = frame_ms;
+    // S289: a posted link navigation runs at the frame boundary, before
+    // timers, so the new document's scripts see a clean pump.
+    if (!impl->pending_nav.empty()) {
+        std::string target_url = impl->pending_nav;
+        impl->pending_nav.clear();
+        auto hook = impl->navigate_hook;
+        if (hook) hook(target_url);
+    }
     // 1) due timers (setInterval reschedules; setTimeout one-shot)
     std::vector<int> fired;
     for (auto& [id, t] : impl->timers)
@@ -6303,6 +6485,12 @@ bool WebViewEngine::pointer_event(int x, int y, const std::string& type) {
         if (n->has_bg || n->grad || n->has_border || n->box_shadow ||
             !n->bg_image.empty() || n->is_canvas)
             return true;
+        // S264 (coder-B, #722/#39 re-derivation on main): a laid-out
+        // replaced element paints a box even without a CSS background;
+        // CSS hit-testing targets it (Chromium elementFromPoint returns
+        // the <img>), so it must be a candidate.
+        if ((n->tag == "img" || n->tag == "svg") && n->w > 0 && n->h > 0)
+            return true;
         // any non-whitespace text in the subtree paints glyphs
         std::function<bool(const DomNode*)> has_text = [&](const DomNode* g) -> bool {
             if (g->tag == "#text")
@@ -6355,17 +6543,50 @@ bool WebViewEngine::pointer_event(int x, int y, const std::string& type) {
                          [](const DomNode* a, const DomNode* b) { return a->z_index < b->z_index; });
         for (auto* p : pos_kids) pos_walk(p);
     }
-    // S114 hit selection: the DEEPEST painted node containing the point wins
-    // (browser hit-testing targets leaf boxes; ancestors only back it up),
-    // ties broken by paint order (later paints on top)
+    // S264 stacking-context hit law (coder-B, #722/#39 re-derivation on
+    // main; original: branch `unified` 4d8579bb, patch artifact #722/2,
+    // diff sha256 10811ee3…). `paint_order` is a GLOBAL z-sweep, so a
+    // positioned descendant of an early element is listed after much later
+    // boxes; ranking by depth alone (the S114 rule this replaces) lets an
+    // overflowing descendant beat a later element's own box. Rank by the
+    // nearest positioned ancestor's (z-index, document order) first — the
+    // containing block — then by depth (leaf targeting), then by list
+    // position.
+    std::unordered_map<const DomNode*, long> doc_idx;
+    {
+        long k = 0;
+        std::function<void(const DomNode*)> idx = [&](const DomNode* n) {
+            doc_idx[n] = k++;
+            for (auto& c : n->children) idx(c.get());
+        };
+        if (impl->doc.root) idx(impl->doc.root.get());
+    }
+    // z-index orders sibling stacking contexts; document order breaks ties,
+    // as the paint walk does for siblings.
+    auto ctx_key = [&](DomNode* n) -> std::pair<long, long> {
+        for (DomNode* p = n->parent; p; p = p->parent) {
+            if (p->pos_mode == 0) continue;
+            auto it2 = doc_idx.find(p);
+            return {p->z_index, it2 != doc_idx.end() ? it2->second : -1L};
+        }
+        return {0, -1L};
+    };
     int best_depth = -1;
+    std::pair<long, long> best_ctx{0, -1L};
     size_t best_idx = 0;
+    bool have_best = false;
     for (size_t pi = 0; pi < paint_order.size(); ++pi) {
         DomNode* n = paint_order[pi];
         if (!n->laid_out || !contains(n, x, y)) continue;
         int depth = 0;
         for (DomNode* p = n; p; p = p->parent) ++depth;
-        if (depth >= best_depth) { best_depth = depth; best_idx = pi; }
+        const std::pair<long, long> key = ctx_key(n);
+        if (!have_best || key > best_ctx || (key == best_ctx && depth >= best_depth)) {
+            best_ctx = key;
+            best_depth = depth;
+            best_idx = pi;
+            have_best = true;
+        }
     }
     hit = best_depth >= 0 ? paint_order[best_idx] : nullptr;
     // W21 (W3C Touch Events §5.6 IMPLICIT CAPTURE law): every event of a
@@ -6457,6 +6678,31 @@ bool WebViewEngine::pointer_event(int x, int y, const std::string& type) {
         }
     }
     impl->dispatch(target, lower_s(type), ev);
+    // -- S289 LINK-NAVIGATION LAW (HTML 4.5.1 "follow the hyperlink") ----
+    // A completed click on an <a href> pointing at a LOCAL document
+    // navigates this WebView; the navigation is POSTED to the next frame
+    // (AOSP loadUrl posts to the UI thread) so the DOM being walked is
+    // never replaced under the hit-test. History is pushed by
+    // load_document exactly once, which is what makes BACK meaningful.
+    const std::string click_type = lower_s(type);
+    if ((click_type == "click" || click_type == "mouseup" ||
+         click_type == "touchend") &&
+        impl->navigate_hook && impl->pending_nav.empty()) {
+        for (DomNode* n = target; n != nullptr; n = n->parent) {
+            if (n->tag != "a") continue;
+            auto href_it = n->attrs.find("href");
+            if (href_it == n->attrs.end()) break;
+            const std::string resolved =
+                resolve_link_target(document_url(), href_it->second);
+            if (!resolved.empty()) {
+                impl->pending_nav = resolved;
+                std::cerr << "[S289-WV-LINK] click a[href=\"" << href_it->second
+                          << "\"] -> " << resolved << " view=o" << view_id()
+                          << std::endl;
+            }
+            break;
+        }
+    }
     // W21: the capture lives exactly for the gesture — touchend releases it
     if (is_end) impl->touch_capture = nullptr;
     return true;
@@ -6677,10 +6923,138 @@ WebViewEngine::~WebViewEngine() {
     }
 }
 
+// -- S289 (coder-04, #722 re-derivation on main): back-forward list -------
+// WebView.java canGoBack/canGoForward/goBack/goForward/clearHistory.
+// goBack()/goForward() re-load the target document WITHOUT pushing a new
+// entry (the traversal is the entry). Loading through load_document keeps
+// one document pipeline (parse -> scripts -> layout -> paint).
+bool WebViewEngine::can_go_back() const {
+    auto* impl = impl_.get();
+    return impl && !impl->back_.empty();
+}
+
+bool WebViewEngine::can_go_forward() const {
+    auto* impl = impl_.get();
+    return impl && !impl->fwd_.empty();
+}
+
+bool WebViewEngine::go_back() {
+    auto* impl = impl_.get();
+    if (!impl || impl->back_.empty()) {
+        std::cerr << "[S289-WV-BACK] goBack REFUSED -- empty back list view=o"
+                  << view_id_ << std::endl;
+        return false;
+    }
+    HistoryEntry target = impl->back_.back();
+    impl->back_.pop_back();
+    impl->fwd_.push_back({impl->cur_url, impl->cur_html, impl->cur_apk});
+    // Detach the traversal entry so load_document does not push it again.
+    impl->cur_url.clear();
+    const bool ok = load_document(target.url, target.html, target.apk_path);
+    std::cerr << "[S289-WV-BACK] goBack -> " << target.url
+              << " ok=" << (ok ? 1 : 0) << " back_depth=" << impl->back_.size()
+              << " fwd_depth=" << impl->fwd_.size() << " view=o" << view_id_
+              << std::endl;
+    return ok;
+}
+
+bool WebViewEngine::go_forward() {
+    auto* impl = impl_.get();
+    if (!impl || impl->fwd_.empty()) {
+        std::cerr << "[S289-WV-BACK] goForward REFUSED -- empty forward list "
+                     "view=o" << view_id_ << std::endl;
+        return false;
+    }
+    HistoryEntry target = impl->fwd_.back();
+    impl->fwd_.pop_back();
+    impl->back_.push_back({impl->cur_url, impl->cur_html, impl->cur_apk});
+    impl->cur_url.clear();
+    const bool ok = load_document(target.url, target.html, target.apk_path);
+    std::cerr << "[S289-WV-BACK] goForward -> " << target.url
+              << " ok=" << (ok ? 1 : 0) << " back_depth=" << impl->back_.size()
+              << " fwd_depth=" << impl->fwd_.size() << " view=o" << view_id_
+              << std::endl;
+    return ok;
+}
+
+void WebViewEngine::clear_history() {
+    auto* impl = impl_.get();
+    if (!impl) return;
+    impl->back_.clear();
+    impl->fwd_.clear();
+    std::cerr << "[S289-WV-HIST] clearHistory view=o" << view_id_ << std::endl;
+}
+
+void WebViewEngine::set_navigate_hook(
+    std::function<void(const std::string&)> hook) {
+    auto* impl = impl_.get();
+    if (impl) impl->navigate_hook = std::move(hook);
+}
+
+// S289: resolve an <a href> against the current document URL. The engine's
+// document space is an APK-relative path ("assets/html/index.html") or a
+// network URL; only LOCAL targets navigate in-page (an http(s) target is
+// the app's business via shouldOverrideUrlLoading -- unchanged frontier).
+std::string resolve_link_target(const std::string& base,
+                                const std::string& href) {
+    if (href.empty()) return std::string();
+    if (href[0] == '#') return std::string();                       // fragment
+    if (href.rfind("javascript:", 0) == 0) return std::string();
+    if (href.rfind("mailto:", 0) == 0 || href.rfind("tel:", 0) == 0)
+        return std::string();
+    if (href.rfind("http://", 0) == 0 || href.rfind("https://", 0) == 0)
+        return std::string();
+    std::string path = href;
+    static const char* kAssetPrefix = "file:///android_asset/";
+    if (path.rfind(kAssetPrefix, 0) == 0) return path.substr(strlen(kAssetPrefix));
+    if (path.rfind("file://", 0) == 0) return std::string();        // other file roots
+    size_t q = path.find_first_of("?#");
+    if (q != std::string::npos) path.erase(q);
+    if (path.empty()) return std::string();
+    if (path[0] == '/') return path.substr(1);
+    size_t slash = base.rfind('/');
+    std::string dir = (slash == std::string::npos) ? std::string() : base.substr(0, slash + 1);
+    // Collapse "./" and "../" segments (RFC 3986 5.2.4, simplified).
+    std::vector<std::string> segs;
+    std::string cur;
+    for (char c : dir + path) {
+        if (c == '/') {
+            if (cur == "..") { if (!segs.empty()) segs.pop_back(); }
+            else if (!cur.empty() && cur != ".") segs.push_back(cur);
+            cur.clear();
+        } else {
+            cur.push_back(c);
+        }
+    }
+    if (cur == "..") { if (!segs.empty()) segs.pop_back(); }
+    else if (!cur.empty() && cur != ".") segs.push_back(cur);
+    std::string out;
+    for (size_t i = 0; i < segs.size(); ++i) {
+        if (i) out.push_back('/');
+        out += segs[i];
+    }
+    return out;
+}
+
 bool WebViewEngine::load_document(const std::string& url, const std::string& html,
                                   const std::string& apk_path) {
     auto* impl = impl_.get();
     if (!impl || !impl->rt) return false;
+    // S289 back-forward list law: a document change pushes the CURRENT
+    // document and drops the forward list. A reload of the SAME url is not a
+    // new entry (AOSP loadUrl on the current url replaces the entry; apps
+    // that re-load their own page -- the memory game's back handler -- must
+    // not grow an infinite list).
+    if (!impl->cur_url.empty() && url != impl->cur_url) {
+        impl->back_.push_back({impl->cur_url, impl->cur_html, impl->cur_apk});
+        impl->fwd_.clear();
+        std::cerr << "[S289-WV-HIST] push url=" << impl->cur_url
+                  << " back_depth=" << impl->back_.size()
+                  << " fwd_cleared=1 view=o" << view_id_ << std::endl;
+    }
+    impl->cur_url = url;
+    impl->cur_html = html;
+    impl->cur_apk = apk_path;
     impl->apk_path = apk_path;
     url_ = url;
     impl->doc = HtmlParser::parse(html);
@@ -6690,9 +7064,18 @@ bool WebViewEngine::load_document(const std::string& url, const std::string& htm
         for (auto& c : n->children) cc(c.get());
     };
     cc(impl->doc.root.get());
-    std::cerr << "[WV-ENGINE] parsed: nodes(doc)=" << impl->doc.inline_scripts.size()
-              << " inline scripts, " << impl->doc.external_scripts.size()
-              << " external scripts, title=\"" << impl->doc.title << "\"" << std::endl;
+    // S289-DIAG-1: the old line printed the inline-script count under the
+    // label "nodes(doc)" -- a parse diagnostic that mislabelled its subject.
+    size_t node_count = 0;
+    std::function<void(DomNode*)> cnt = [&](DomNode* n) {
+        ++node_count;
+        for (auto& c : n->children) cnt(c.get());
+    };
+    if (impl->doc.root) cnt(impl->doc.root.get());
+    std::cerr << "[WV-ENGINE] parsed: nodes=" << node_count
+              << " inline_scripts=" << impl->doc.inline_scripts.size()
+              << " external_scripts=" << impl->doc.external_scripts.size()
+              << " title=\"" << impl->doc.title << "\"" << std::endl;
     // collect <style> rules from the parsed tree
     std::function<void(DomNode*)> css = [&](DomNode* n) {
         if (n->tag == "style") {
@@ -6751,6 +7134,7 @@ bool WebViewEngine::load_document(const std::string& url, const std::string& htm
                                &impl->custom_props, true);
     std::cerr << "[WV-ENGINE] css rules=" << impl->css_rules.size() << std::endl;
     impl->setup_bindings();
+    impl->bind_named_access();
     impl->run_scripts();
     impl->stats.draw_calls = impl->sum_draw_calls();
     std::cerr << "[WV-ENGINE] scripts executed=" << impl->stats.scripts_executed

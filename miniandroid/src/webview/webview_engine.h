@@ -17,12 +17,21 @@
 #pragma once
 #include "canvas2d.h"
 #include "html_dom.h"
+#include <functional>
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
 
 namespace miniandroid { namespace webview {
+
+// S289 (coder-04, #722 re-derivation on main): resolve an <a href> against
+// the document URL. Returns the target in the engine's document space
+// ("assets/html/edge.html") or an EMPTY string when the link is not a local
+// document navigation (fragment, javascript:, mailto:, tel:, http(s), other
+// file roots).
+std::string resolve_link_target(const std::string& base,
+                                const std::string& href);
 
 class WebViewEngine {
 public:
@@ -58,6 +67,29 @@ public:
     bool pointer_event(int x, int y, const std::string& type);
     bool key_event(const std::string& key, const std::string& type,
                    const std::string& action);
+
+    // -- S289: WebView back-forward list (WebView.java canGoBack/goBack) --
+    // AOSP WebView keeps a back-forward list: every loadUrl/loadData that
+    // changes the document pushes the CURRENT document onto the back list
+    // and clears the forward list; goBack() pops it and re-loads that
+    // document (the page re-executes -- a non-BF-cached navigation).
+    // Before S289 canGoBack() was hardcoded false and goBack() a no-op, so
+    // the standard `if (webView.canGoBack()) webView.goBack();` back law
+    // could never fire in any app.
+    struct HistoryEntry {
+        std::string url, html, apk_path;
+    };
+    bool can_go_back() const;
+    bool can_go_forward() const;
+    bool go_back();      // false when the back list is empty (no navigation)
+    bool go_forward();
+    void clear_history();
+
+    // Link navigation law (HTML 4.5.1 "follow the hyperlink"): a click on
+    // an <a href> whose target is a LOCAL document (relative / file:)
+    // navigates the SAME WebView. The runtime resolves and loads it through
+    // the normal loadUrl pipeline, so history is pushed exactly once.
+    void set_navigate_hook(std::function<void(const std::string&)> hook);
 
     uint32_t view_id() const { return view_id_; }
     const std::string& document_url() const { return url_; }

@@ -674,6 +674,11 @@ public:
     // R-NEW-432: key pipeline — onKey listener → onKeyDown/onKeyUp law.
     void dispatch_key_event(uint32_t view_id, int action, int keycode,
                             int repeat, int64_t time_ms, bool& consumed);
+    // S289: views whose KEYCODE_BACK DOWN was consumed by the WebView
+    // history law -- the matching UP edge must be consumed too, so one
+    // physical press can never both navigate history AND reach the
+    // Activity arm (which would finish the app).
+    std::set<uint32_t> wv_back_down_;
     // R-NEW-434: GestureDetector listener callbacks → DEX.
     // F-NEW-400 (CONT-97): two-event callbacks (onScroll/onFling) carry the
     // SECOND event's CURRENT coords in f3/f4; the delta/velocity floats

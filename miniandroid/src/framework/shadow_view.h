@@ -25,6 +25,8 @@
 #include <climits>
 #include <cmath>
 #include <vector>
+namespace miniandroid { namespace webview { class WebViewEngine; } }
+
 namespace miniandroid { namespace framework {
 
 
@@ -1430,6 +1432,12 @@ public:
     // requestFocus/clearFocus/dpad traversal converge here.
     uint32_t focused_view_id = 0;
     void set_focused_view(uint32_t view_id);
+    // -- S289: WebView document pipeline (coder-04, #722 re-derivation
+    // on main) ----------------------------------------------
+    // One loader serves loadUrl(file:///android_asset/...) and <a href>
+    // link navigation, so a link click pushes exactly ONE history entry.
+    std::shared_ptr<webview::WebViewEngine> wv_engine(uint32_t view_id);
+    void wv_load_asset_document(uint32_t view_id, const std::string& asset_path);
     // S130 (R-NEW-435): ViewPropertyAnimator recorded property commands
     // (animator obj → prop → value) + By-suffix flags; start() settles them.
     std::map<uint32_t, std::map<std::string, float>> vp_anim_props_;

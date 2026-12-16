@@ -669,13 +669,14 @@ static void apply_rule_to(DomNode* n, const std::map<std::string, std::string>& 
 }
 
 void HtmlParser::apply_css(DomNode* node, const std::vector<CssRule>& rules,
-                           std::map<std::string, std::string>* custom_props) {
-    apply_css_impl(node, rules, custom_props, false);
+                           std::map<std::string, std::string>* custom_props,
+                           bool reset_styles) {
+    apply_css_impl(node, rules, custom_props, false, reset_styles);
 }
 
 void HtmlParser::apply_css_impl(DomNode* node, const std::vector<CssRule>& rules,
                                 std::map<std::string, std::string>* custom_props,
-                                bool ignore_media) {
+                                bool ignore_media, bool reset_styles) {
     if (!node) return;
     // collect custom props from :root/html/body
     if (node->tag == "html" || node->tag == "body") {
@@ -696,6 +697,23 @@ void HtmlParser::apply_css_impl(DomNode* node, const std::vector<CssRule>& rules
         t_custom = custom_props ? *custom_props : t_custom;
     for (auto& kv : node->style)
         if (kv.first.rfind("--", 0) == 0) t_custom[kv.first] = kv.second;
+
+    // W21b (M30, #722 live journey): a RE-CASCADE recomputes rule-derived
+    // styles from scratch. The old accumulate-only behavior left properties
+    // of rules that NO LONGER match (classList.remove) on the node forever
+    // — eu.quelltext.memory's Table.show() removes .hidden but the table
+    // stayed display:none, fitOnScreen measured height 0 at every probe and
+    // converged to 1919px cards. Only JS/inline-authored keys survive
+    // (the S114 inline-wins law); custom props re-derive from the rules.
+    if (reset_styles) {
+        for (auto it = node->style.begin(); it != node->style.end(); ) {
+            const bool is_custom = it->first.rfind("--", 0) == 0;
+            if (!node->inline_keys.count(it->first) && !is_custom)
+                it = node->style.erase(it);
+            else
+                ++it;
+        }
+    }
 
     // stylesheet rules (specificity: id > class > tag — apply in that order)
     for (int pass = 0; pass < 3; ++pass) {
@@ -729,7 +747,7 @@ void HtmlParser::apply_css_impl(DomNode* node, const std::vector<CssRule>& rules
         }
     }
 
-    for (auto& c : node->children) apply_css_impl(c.get(), rules, custom_props, ignore_media);
+    for (auto& c : node->children) apply_css_impl(c.get(), rules, custom_props, ignore_media, reset_styles);
 }
 
 std::string HtmlParser::inner_html(const DomNode* n) {

@@ -58,6 +58,25 @@ struct KeyEventModel {
     static int keycode_from_token(const std::string& token);
     static const char* keycode_name(int keycode);
 
+    // -- S289 WebView back law (coder-04, #722 re-derivation on main;
+    // WebView.java onKeyDown -> canGoBack -> goBack). SOURCE:
+    // WebView/AwContents key handling -- a WebView consumes KEYCODE_BACK
+    // only when its back-forward list has an entry, and it consumes the
+    // WHOLE press: the DOWN edge navigates exactly one entry, the matching
+    // UP edge is then consumed without navigating. No history means
+    // neither edge is consumed and the Activity arm owns the key.
+    // `down_consumed` carries the DOWN decision into the UP edge so a
+    // single physical press can never both navigate and reach
+    // onBackPressed (which would finish the app).
+    static bool webview_back_consumes(int keycode, int action,
+                                      bool can_go_back,
+                                      bool down_consumed) {
+        if (keycode != kKeycodeBack) return false;
+        if (action == kActionDown) return can_go_back;
+        if (action == kActionUp) return down_consumed;
+        return false;
+    }
+
     // FocusFinder law — direction: 19 up / 20 down / 21 left / 22 right.
     // root_rect = candidate container; candidates carry (id, l, t, r, b).
     struct FocusCandidate {
