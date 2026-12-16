@@ -40,7 +40,8 @@
 #ifndef MINIANDROID_TOUCH_DISPATCHER_H
 #define MINIANDROID_TOUCH_DISPATCHER_H
 
-#include "shadow_view.h"
+#include "shadow_view_types.h"
+namespace miniandroid { namespace framework { class ViewShadow; } }
 #include "shadow_threading.h"
 #include "../third_party/nlohmann_json/include/nlohmann/json.hpp"
 
@@ -155,7 +156,7 @@ private:
     void unschedule(TokenState& slot);
     void press(uint32_t view_id, int x, int y, nlohmann::json* rec);
     void unpress(uint32_t view_id, nlohmann::json* rec);
-    bool view_touchable(const ViewShadow::ViewNode& n) const;
+    bool view_touchable(const ViewNode& n) const;
     // S128 (R-NEW-424, CAP-INPUT-100): intercept pass along the TouchTarget
     // chain; returns the intercepting view id (0 = none).
     uint32_t run_intercept_chain(int action, int x, int y, nlohmann::json* rec);

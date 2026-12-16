@@ -4,7 +4,7 @@
 
 #include "../resources/axml_parser.h"
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
-#include "shadow_view.h"
+#include "shadow_view_types.h"
 
 namespace miniandroid {
 namespace framework {
@@ -112,16 +112,16 @@ bool item_color(const resources::AxmlElement& item, uint32_t* argb,
 }  // namespace
 
 bool parse_state_list(const std::vector<uint8_t>& axml,
-                      std::vector<ViewShadow::ViewNode::BgStateItem>* out) {
+                      std::vector<ViewNode::BgStateItem>* out) {
     resources::AxmlParser parser;
     if (!parser.parse(axml) || !parser.valid()) return false;
     const auto& root = parser.root();
     if (root.name != "selector") return false;
 
-    std::vector<ViewShadow::ViewNode::BgStateItem> items;
+    std::vector<ViewNode::BgStateItem> items;
     for (const auto& item : root.children) {
         if (item.name != "item") continue;
-        ViewShadow::ViewNode::BgStateItem it;
+        ViewNode::BgStateItem it;
         it.state_pressed = tri_state(item, "state_pressed");
         it.state_enabled = tri_state(item, "state_enabled");
         it.state_selected = tri_state(item, "state_selected");
@@ -163,11 +163,11 @@ bool parse_state_list(const std::vector<uint8_t>& axml,
 }
 
 bool pick_state_list(
-    const std::vector<ViewShadow::ViewNode::BgStateItem>& items, bool pressed,
+    const std::vector<ViewNode::BgStateItem>& items, bool pressed,
     bool enabled, bool selected, uint32_t* color_out, std::string* path_out,
     bool checked, bool focused, bool hovered,
     bool activated, bool window_focused,
-    const ViewShadow::ViewNode::BgStateItem** winner_out) {
+    const ViewNode::BgStateItem** winner_out) {
     // StateListDrawable.getStateDrawableIndex law: FIRST item in document
     // order whose state spec is satisfied wins; a declared state must match
     // exactly (state_pressed="true" requires pressed), undeclared = wildcard.

@@ -38,6 +38,7 @@
 #include "../src/diagnostics/execution_lifecycle.h"
 
 #include <cstdio>
+#include <iostream>  // S31 (#768): std::cout (was transitive via shadow_view.h)
 #include <fstream>
 #include <string>
 #include <vector>

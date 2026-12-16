@@ -24,7 +24,7 @@
 #include <cstdlib>
 #include <functional>
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
-#include "shadow_view.h"
+#include "shadow_view_types.h"
 
 namespace miniandroid {
 namespace resources {
@@ -298,7 +298,7 @@ void flatten_path_data(const std::string& d, const VMat& m,
 
 
 void LayoutInflater::apply_vector_background(
-    framework::ViewShadow::ViewNode& node, const std::string& xml_path,
+    framework::ViewNode& node, const std::string& xml_path,
     InflateStats& stats) {
     std::vector<uint8_t> xml = apk_.extract_entry_cached(xml_path);
     if (xml.empty()) xml = apk_.extract_entry(apk_path_, xml_path);
@@ -354,7 +354,7 @@ void LayoutInflater::apply_vector_background(
                 return;
             }
             if (el.name == "path") {
-                framework::ViewShadow::ViewNode::VectorPathData pd;
+                framework::ViewNode::VectorPathData pd;
                 const AxmlAttribute* pd_attr = el.attr("pathData", "android");
                 const AxmlAttribute* fc = el.attr("fillColor", "android");
                 const AxmlAttribute* sc_attr = el.attr("strokeColor", "android");

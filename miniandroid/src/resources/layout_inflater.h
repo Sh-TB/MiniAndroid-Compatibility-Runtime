@@ -29,7 +29,8 @@
 #include "axml_parser.h"
 #include "attribute_set_store.h"  // F-C4-617: XmlAttrRecord for the onInflate hook
 #include "../framework/view_ancestry.h"  // G12 FIX-G12-001: framework ancestry law
-#include "shadow_view.h"
+#include "shadow_view_types.h"
+namespace miniandroid { namespace framework { class ViewShadow; } }
 #include "../apk/apk_parser.h"
 
 namespace miniandroid {
@@ -243,14 +244,14 @@ public:
     // S82-GFX F-NEW-158: exposed — the render stage resolves programmatic
     // setBackgroundResource(resid) shape drawables through the SAME
     // inflate-time parse the XML layout path uses (one parse law).
-    void apply_shape_background(framework::ViewShadow::ViewNode& node,
+    void apply_shape_background(framework::ViewNode& node,
                                 const std::string& xml_path, InflateStats& stats);
 
     // S83-GFX-BASE §14: VectorDrawable <vector> inflation — parses the XML
     // (viewport, groups with transform composition, path pathData flattened
     // through the composed matrix) into node.bg_vector. Called by
     // apply_shape_background when the drawable root is <vector>.
-    void apply_vector_background(framework::ViewShadow::ViewNode& node,
+    void apply_vector_background(framework::ViewNode& node,
                                  const std::string& xml_path, InflateStats& stats);
 
     // ── R-NEW-442 (S132 Wave-2): SVG-ASSET law ─────────────────────────
@@ -263,7 +264,7 @@ public:
     // flatten_path_data + the bg_vector paint law. Reuse decision recorded
     // in reuse_registry: nanoSVG (4k LOC parser+rasterizer, frozen upstream)
     // would duplicate both existing laws for the same measured subset.
-    bool apply_svg_background(framework::ViewShadow::ViewNode& node,
+    bool apply_svg_background(framework::ViewNode& node,
                               const std::string& svg_path,
                               InflateStats& stats);
 
@@ -272,7 +273,7 @@ public:
     // each <item> carries android:drawable (ref) OR an inline child
     // drawable (<shape>), plus optional left/top/right/bottom insets.
     // Parses into node.bg_layers; draw walk paints via the per-kind laws.
-    void apply_layer_list_background(framework::ViewShadow::ViewNode& node,
+    void apply_layer_list_background(framework::ViewNode& node,
                                      const std::string& xml_path,
                                      InflateStats& stats);
 
@@ -445,7 +446,7 @@ private:
     // #632 focused-law battery (s17_focus_laws_test) drives real AxmlElements
     // through the decode layer without a packaged APK. Implementation and
     // behavior unchanged; only the access moved from private.
-    void apply_element_attrs(framework::ViewShadow::ViewNode& node,
+    void apply_element_attrs(framework::ViewNode& node,
                              const AxmlElement& el, Attrs& a, InflateStats& stats);
     // F-053 (M9): GradientDrawable <shape> law — parse the bg .xml drawable
     // ONCE at inflate time into the node's bg_shape_* fields (AOSP
@@ -453,9 +454,9 @@ private:
     // (selectors keep the draw-time parse_state_list law).
     // Declaration lives in the PUBLIC section (S82-GFX F-NEW-158: the
     // render stage reuses this one parse law for programmatic bg resids).
-    void apply_style(framework::ViewShadow::ViewNode& node, Attrs& a,
+    void apply_style(framework::ViewNode& node, Attrs& a,
                      uint32_t style_resid, InflateStats& stats);
-    void apply_style_by_name(framework::ViewShadow::ViewNode& node, Attrs& a,
+    void apply_style_by_name(framework::ViewNode& node, Attrs& a,
                              const std::string& style_name, InflateStats& stats);
 
     // attribute value helpers
@@ -538,7 +539,7 @@ private:
     // max(definedCount, maxIndex+span) per Axis.getCount); resolved cells
     // are written back to grid_row/grid_col like AOSP setCellGroup.
     void gl_resolve_cells(framework::ViewShadow* views,
-                          framework::ViewShadow::ViewNode* n,
+                          framework::ViewNode* n,
                           const std::vector<uint32_t>& kids,
                           int& cols, int& rows);
     // Raw measure law (the former measure_layout lambda, promoted) + the

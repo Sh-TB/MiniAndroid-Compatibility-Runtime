@@ -12,7 +12,7 @@
 #include <fstream>
 #include <iostream>
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
-#include "shadow_view.h"
+#include "shadow_view_types.h"
 
 namespace miniandroid {
 namespace resources {
@@ -189,7 +189,7 @@ std::optional<uint32_t> ResourceRuntime::resolve_framework_file_color(uint32_t r
             if (!f) continue;
             std::vector<uint8_t> axml((std::istreambuf_iterator<char>(f)),
                                       std::istreambuf_iterator<char>());
-            std::vector<framework::ViewShadow::ViewNode::BgStateItem> items;
+            std::vector<framework::ViewNode::BgStateItem> items;
             if (!framework::parse_state_list(axml, &items)) return std::nullopt;
             // StateListDrawable first-match law with the DEFAULT view state
             // (window focused, not pressed / enabled / unselected /
@@ -282,7 +282,7 @@ std::optional<uint32_t> ResourceRuntime::resolve_apk_file_color(
     if (res_path.rfind("res/color/", 0) != 0) return std::nullopt;
     std::vector<uint8_t> axml = apk_.extract_entry_cached(res_path);
     if (axml.empty()) return std::nullopt;
-    std::vector<framework::ViewShadow::ViewNode::BgStateItem> items;
+    std::vector<framework::ViewNode::BgStateItem> items;
     if (!framework::parse_state_list(axml, &items) || items.empty())
         return std::nullopt;
     // Same default-state first-match law as the framework file path.

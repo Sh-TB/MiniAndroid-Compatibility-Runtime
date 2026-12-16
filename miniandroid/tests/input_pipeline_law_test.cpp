@@ -19,6 +19,7 @@
 //
 // Each CHECK names the law it guards.
 
+#include "../src/framework/shadow_view.h"  // S31 (#768): ViewShadow by value (was transitive via touch_dispatcher.h)
 #include "../src/framework/touch_dispatcher.h"
 #include "../src/framework/state_list.h"
 #include "../src/framework/heap_adapter.h"

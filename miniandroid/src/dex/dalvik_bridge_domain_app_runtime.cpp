@@ -27,7 +27,7 @@
 #include "dex/meminfo_law.h"  // F-NEW-814: ONE meminfo authority
 #include "shadow_threading.h"
 #include "shadow_activity.h"
-#include "shadow_view.h"
+#include "shadow_view_types.h"
 #include "framework/vector_raster.h"  // S27-W1: the vector rasterization law
 #include <limits>  // W20-K (S237-WS6): INVALID_ROW_ID
 

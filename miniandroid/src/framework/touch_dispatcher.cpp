@@ -10,7 +10,7 @@
 #include <iostream>
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
 #include "shadow_threading.h"
-#include "shadow_view.h"
+#include "shadow_view.h"  // FULL consumer: calls ViewShadow methods (S31 #768 census correction)
 
 namespace miniandroid {
 namespace framework {
@@ -26,7 +26,7 @@ namespace {
 // frontier: the axis-aligned raster paints an unrotated box, so the hit
 // rect must not rotate either (hit never exceeds draw).
 struct EffRect { int x, y, w, h; };
-inline EffRect eff_rect_of(const ViewShadow::ViewNode* n,
+inline EffRect eff_rect_of(const ViewNode* n,
                            int bx, int by, int bw, int bh) {
     EffRect r{bx, by, bw, bh};
     if (r.w <= 0 || r.h <= 0) return r;
@@ -41,7 +41,7 @@ inline EffRect eff_rect_of(const ViewShadow::ViewNode* n,
     r.h = std::max(0, (int)std::lround(r.h * sy));
     return r;
 }
-bool node_at(ViewShadow* views, const ViewShadow::ViewNode* n, int x, int y) {
+bool node_at(ViewShadow* views, const ViewNode* n, int x, int y) {
     if (!n) return false;
     // F-NEW-373 lever (AOSP MATCH_PARENT law): the appcompat wrapper chain
     // (FitWindowsLinearLayout / ContentFrameLayout / subdecor frames) never
@@ -57,7 +57,7 @@ bool node_at(ViewShadow* views, const ViewShadow::ViewNode* n, int x, int y) {
         // MATERIALIZED ancestor (the wrapper chain may be several
         // sentinels deep — FitWindows → ContentFrame → DrawerLayout);
         // the climb root fills the window.
-        const ViewShadow::ViewNode* p =
+        const ViewNode* p =
                 (n->parent_id && views) ? views->find_node(n->parent_id)
                                         : nullptr;
         while (p && (p->width < 0 || p->height < 0)) {
@@ -86,7 +86,7 @@ bool node_at(ViewShadow* views, const ViewShadow::ViewNode* n, int x, int y) {
     // A CHILDLESS 0x0 view keeps rejecting (a truly empty view has no
     // touchable area — the honest AOSP answer).
     if ((nw == 0 || nh == 0) && !n->children.empty()) {
-        const ViewShadow::ViewNode* p =
+        const ViewNode* p =
                 (n->parent_id && views) ? views->find_node(n->parent_id)
                                         : nullptr;
         while (p && (p->width <= 0 || p->height <= 0)) {
@@ -158,7 +158,7 @@ TouchDispatcher::TouchDispatcher(ViewShadow* views, HandlerShadow* handler,
 // explicit `clickable` flag, an android:onClick handler, a registered
 // OnClickListener, or a LongClickListener each set the respective AOSP flag
 // (setOnLongClickListener → setLongClickable, View.java L5930+).
-bool TouchDispatcher::view_touchable(const ViewShadow::ViewNode& n) const {
+bool TouchDispatcher::view_touchable(const ViewNode& n) const {
     // S113 law (AOSP WebView.onTouchEvent): a WebView IS a touch target —
     // the browser event pipeline consumes touches inside its bounds.
     if (n.class_desc.find("Landroid/webkit/WebView;") != std::string::npos)

@@ -22,6 +22,7 @@
 #include "api/android_stubs.h"
 #include "diagnostics/trace_engine.h"
 #include "renderer/software_renderer.h"  // S95: VectorRefResolver for image_ref_resolver()
+#include "framework/shadow_view_types.h"  // S31 (#768): ViewNode::BgStateItem (complete type, narrow include)
 #include "renderer/gif_decoder.h"  // CONT-65 F-NEW-355: animated-GIF timeline cache
 // EXP-086 Phase 7 (B4 FIX): ShadowRegistry for Handler/Looper dispatch
 // S13 header split: ShadowRegistry is held by pointer only — the
@@ -433,7 +434,7 @@ private:
     // G06 §5: per-view state-list parse cache (parse-once, pick-per-frame).
     // value.first = is a selector; value.second = parsed items.
     std::map<uint32_t,
-             std::pair<bool, std::vector<framework::ViewShadow::ViewNode::BgStateItem>>>
+             std::pair<bool, std::vector<framework::ViewNode::BgStateItem>>>
         state_list_cache_;
     // CONT-65 F-NEW-355: per-view animated-GIF decode cache (decode-once,
     // frame-pick per render by the deterministic virtual clock). Keyed by

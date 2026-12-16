@@ -19,7 +19,8 @@
 #include <cstdlib>
 #include <map>
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
-#include "shadow_view.h"
+#include "shadow_view_types.h"
+#include <iostream>  // S31 (#768) IWYU: std::cerr (was transitive via shadow_view.h)
 
 namespace miniandroid {
 namespace resources {
@@ -183,7 +184,7 @@ bool next_svg_tag(const std::string& s, size_t& pos, SvgTag& t) {
 }  // namespace
 
 bool LayoutInflater::apply_svg_background(
-    framework::ViewShadow::ViewNode& node, const std::string& svg_path,
+    framework::ViewNode& node, const std::string& svg_path,
     InflateStats& stats) {
     std::string text(apk_.extract_entry_cached(svg_path).begin(),
                      apk_.extract_entry_cached(svg_path).end());
@@ -223,7 +224,7 @@ bool LayoutInflater::apply_svg_background(
         }
         if (!have_root) continue;
         if (t.name == "path") {
-            framework::ViewShadow::ViewNode::VectorPathData pd;
+            framework::ViewNode::VectorPathData pd;
             const std::string d = svg_str(t.attrs, "d");
             std::string fill = svg_str(t.attrs, "fill");
             pd.fill_color = parse_svg_color(fill);
@@ -238,7 +239,7 @@ bool LayoutInflater::apply_svg_background(
             continue;
         }
         if (t.name == "circle" || t.name == "ellipse" || t.name == "rect") {
-            framework::ViewShadow::ViewNode::VectorPathData pd;
+            framework::ViewNode::VectorPathData pd;
             std::string fill = svg_str(t.attrs, "fill");
             if (fill.empty()) fill = "#000000";  // SVG default fill = black
             pd.fill_color = parse_svg_color(fill);
