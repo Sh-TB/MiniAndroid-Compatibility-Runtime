@@ -153,7 +153,11 @@ struct WebViewEngine::Impl {
         // measures the table right after rewriting the card-scaling sheet.
         const bool rematch_pending =
             doc.root && doc.root->css_needs_rematch;
-        if ((painted_once && !rematch_pending) || !self) return;
+        // S291 (M31): a style WRITE since the last render forces the same
+        // settle (layout_dirty) — dynamic inline changes are real geometry
+        // now, not stale boxes (clientWidth after setProperty).
+        if ((painted_once && !rematch_pending && !layout_dirty) || !self)
+            return;
         int w = int(viewport_w), h = int(viewport_h);
         if (w <= 0 || h <= 0) return;
         std::vector<uint8_t> scratch(size_t(w) * size_t(h) * 4, 0);
@@ -567,6 +571,7 @@ private:
 };
 
 // ── style object: exotic class with C++-map-backed properties ──────────
+static WebViewEngine::Impl* impl_of(JSContext* ctx);  // S291: style writes mark layout dirty (defined below)
 static int style_get_own_property(JSContext* ctx, JSPropertyDescriptor* desc,
                                   JSValueConst this_obj, JSAtom prop) {
     auto* n = (DomNode*)JS_GetOpaque(this_obj, kStyleClass);
@@ -575,7 +580,11 @@ static int style_get_own_property(JSContext* ctx, JSPropertyDescriptor* desc,
     if (!name) return false;
     std::string key = css_key(name);
     JS_FreeCString(ctx, name);
-    if (key == "cssText") {
+    // S291 (M31): css_key is camelCase→kebab-case ("cssText" → "css-text")
+    // — the old literal "cssText" comparison NEVER matched, so every
+    // el.style.cssText read answered undefined (found live by the m31
+    // test: "cannot read property 'indexOf' of undefined").
+    if (key == "css-text") {
         if (desc) {
             std::string css;
             for (auto& kv : n->style) css += kv.first + ":" + kv.second + ";";
@@ -612,18 +621,60 @@ static int style_define_own_property(JSContext* ctx, JSValueConst this_obj,
     if (!name) return true;
     std::string key = css_key(name);
     JS_FreeCString(ctx, name);
-    // C-defined methods and internal slots take the DEFAULT path — swallowing
-    // them broke the object invariants (setProperty vanished, GC abort).
-    if (key == "setproperty" || key == "removeproperty" || key == "csstext" ||
-        key.rfind("__", 0) == 0)
+    // S291 (M31): css_key is camelCase→kebab-case, so the method-name
+    // guards must be the KEBAB forms ("set-property", NOT "setproperty" —
+    // the old literals never matched, so `style.setProperty = 'x'` stored
+    // a BOGUS CSS key into the declaration map instead of being refused).
+    // The CSSOM methods live on the class prototype (setup_bindings); an
+    // instance write of a method name is REFUSED — the exotic define owns
+    // instance properties and they are CSS-only.
+    if (key == "set-property" || key == "remove-property" ||
+        key == "get-property-value" || key.rfind("__", 0) == 0)
         return false;
     if (JS_VALUE_GET_TAG(val) != JS_TAG_STRING) return false;  // only CSS strings
     const char* v = JS_ToCString(ctx, val);
     if (v) {
-        n->style[key] = v;
-        n->inline_keys.insert(key);   // S114: JS writes outrank stylesheet rules
-        if (key == "display") n->display_none = (std::string(v) == "none");
+        if (key == "css-text") {
+            // CSSOM cssText SET: "width:150px;color:red" REPLACES every
+            // declaration (the attribute-parse law, mirrored from the
+            // TU-static parse_prop_list in html_dom.cpp).
+            n->style.clear();
+            n->inline_keys.clear();
+            const std::string body = v;
+            auto is_ws = [](char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; };
+            auto strip = [&](std::string& s) {
+                while (!s.empty() && is_ws(s.front())) s.erase(s.begin());
+                while (!s.empty() && is_ws(s.back())) s.pop_back();
+            };
+            size_t p = 0;
+            while (p < body.size()) {
+                size_t colon = body.find(':', p);
+                if (colon == std::string::npos) break;
+                size_t semi = body.find(';', colon);
+                if (semi == std::string::npos) semi = body.size();
+                std::string kname = body.substr(p, colon - p);
+                std::string kval = body.substr(colon + 1, semi - colon - 1);
+                strip(kname); strip(kval);
+                for (auto& c : kname) c = char(::tolower((unsigned char)c));
+                if (!kname.empty() && !kval.empty()) {
+                    n->style[kname] = kval;
+                    n->inline_keys.insert(kname);
+                }
+                p = semi + 1;
+            }
+            auto dn = n->style.find("display");
+            n->display_none = dn != n->style.end() && dn->second == "none";
+        } else {
+            n->style[key] = v;
+            n->inline_keys.insert(key);   // S114: JS writes outrank stylesheet rules
+            if (key == "display") n->display_none = (std::string(v) == "none");
+        }
         JS_FreeCString(ctx, v);
+        // S291 LAYOUT-INVALIDATION law: a style WRITE dirties layout — the
+        // next geometry read (clientWidth et al.) re-renders, mirroring the
+        // browser forced-reflow contract. (layout_dirty existed with zero
+        // consumers — dead state until this law.)
+        if (auto* pi = impl_of(ctx)) pi->layout_dirty = true;
         return true;
     }
     return false;
@@ -739,7 +790,16 @@ static JSValue el_get_class_list2(JSContext* ctx, JSValueConst this_v, int, JSVa
     (void)n;
     return o;
 }
-// style.setProperty / removeProperty
+// style.setProperty / removeProperty / getPropertyValue (CSSOM).
+// S291 (M31): these methods live on the kStyleClass PROTOTYPE, NOT on the
+// instance — the style object's exotic define_own_property handler owns
+// EVERY instance define (CSS keys only), and QuickJS semantics say the
+// handler's FALSE is a REFUSAL, not a fall-through to the ordinary path,
+// so the old per-instance JS_SetPropertyStr registration was silently
+// dropped and `style.setProperty(...)` threw "TypeError: not a function"
+// (the M30 #722 KNOWN BOUNDARY, reproduced 7/8 pre-fix by
+// m31_style_setproperty_law_test). The prototype is a PLAIN object
+// (setup_bindings), so JS_SetPropertyStr works there.
 static JSValue st_setProperty(JSContext* ctx, JSValueConst this_v, int argc, JSValueConst* argv) {
     auto* n = (DomNode*)JS_GetOpaque(this_v, kStyleClass);
     if (n && argc >= 2) {
@@ -750,6 +810,8 @@ static JSValue st_setProperty(JSContext* ctx, JSValueConst this_v, int argc, JSV
             n->style[key] = v;
             n->inline_keys.insert(key);   // S114: JS writes outrank rules
             if (key == "display") n->display_none = (std::string(v) == "none");
+            // S291: same forced-reflow law as direct assignment.
+            if (auto* pi = impl_of(ctx)) pi->layout_dirty = true;
         }
         if (k) JS_FreeCString(ctx, k);
         if (v) JS_FreeCString(ctx, v);
@@ -760,9 +822,32 @@ static JSValue st_removeProperty(JSContext* ctx, JSValueConst this_v, int argc, 
     auto* n = (DomNode*)JS_GetOpaque(this_v, kStyleClass);
     if (n && argc >= 1) {
         const char* k = JS_ToCString(ctx, argv[0]);
-        if (k) { std::string kk = css_key(k); n->style.erase(kk); n->inline_keys.erase(kk); JS_FreeCString(ctx, k); }
+        if (k) {
+            std::string kk = css_key(k);
+            n->style.erase(kk); n->inline_keys.erase(kk);
+            if (kk == "display") n->display_none = false;
+            // S291: same forced-reflow law as direct assignment.
+            if (auto* pi = impl_of(ctx)) pi->layout_dirty = true;
+            JS_FreeCString(ctx, k);
+        }
     }
     return JS_UNDEFINED;
+}
+// CSSOM getPropertyValue: the stored value, "" when absent (reads through
+// the property path would answer undefined for absent keys — the CSSOM
+// contract is the empty string).
+static JSValue st_getPropertyValue(JSContext* ctx, JSValueConst this_v, int argc, JSValueConst* argv) {
+    auto* n = (DomNode*)JS_GetOpaque(this_v, kStyleClass);
+    if (n && argc >= 1) {
+        const char* k = JS_ToCString(ctx, argv[0]);
+        if (k) {
+            std::string key = css_key(k);
+            JS_FreeCString(ctx, k);
+            auto it = n->style.find(key);
+            if (it != n->style.end()) return JS_NewString(ctx, it->second.c_str());
+        }
+    }
+    return JS_NewString(ctx, "");
 }
 
 // canvas width/height accessors on the element
@@ -1256,8 +1341,10 @@ static JSValue el_get_style(JSContext* ctx, JSValueConst this_v, int, JSValueCon
     if (!n) return JS_UNDEFINED;
     JSValue o = JS_NewObjectClass(ctx, kStyleClass);
     JS_SetOpaque(o, n);
-    JS_SetPropertyStr(ctx, o, "setProperty", JS_NewCFunction(ctx, st_setProperty, "setProperty", 2));
-    JS_SetPropertyStr(ctx, o, "removeProperty", JS_NewCFunction(ctx, st_removeProperty, "removeProperty", 1));
+    // S291: NO per-instance method registration here — the exotic
+    // define_own_property handler refuses it (see st_setProperty note);
+    // setProperty/removeProperty/getPropertyValue live on the class
+    // prototype installed in setup_bindings.
     JS_SetPropertyStr(ctx, this_v, "__style__", JS_DupValue(ctx, o));  // keep alive
     return o;
 }
@@ -2619,6 +2706,16 @@ void WebViewEngine::Impl::setup_bindings() {
         p = JS_NewObject(ctx); JS_SetClassProto(ctx, kElementClass, p);
         p = JS_NewObject(ctx); JS_SetClassProto(ctx, kCtx2DClass, p);
         p = JS_NewObject(ctx); JS_SetClassProto(ctx, kStyleClass, p);
+        // S291 (M31): the CSSOM method family on the style PROTOTYPE — a
+        // plain object, so JS_SetPropertyStr is NOT intercepted (the style
+        // INSTANCE class is exotic; per-instance registration was silently
+        // refused by define_own_property — the M30 #722 boundary).
+        // Lookup order on the instance: own ordinary props → exotic
+        // get_own_property (CSS map) → PROTOTYPE → the methods. Instance
+        // writes of these names stay refused by the exotic define handler.
+        JS_SetPropertyStr(ctx, p, "setProperty", JS_NewCFunction(ctx, st_setProperty, "setProperty", 2));
+        JS_SetPropertyStr(ctx, p, "removeProperty", JS_NewCFunction(ctx, st_removeProperty, "removeProperty", 1));
+        JS_SetPropertyStr(ctx, p, "getPropertyValue", JS_NewCFunction(ctx, st_getPropertyValue, "getPropertyValue", 1));
         p = JS_NewObject(ctx); JS_SetClassProto(ctx, kStorageClass, p);
         p = JS_NewObject(ctx); JS_SetClassProto(ctx, kPatternClass, p);
         p = JS_NewObject(ctx); JS_SetClassProto(ctx, kImageClass, p);
@@ -6391,6 +6488,7 @@ void WebViewEngine::render(uint8_t* dst, int w, int h) {
         dst[i * 4 + 3] = px[i].a;
     }
     impl->painted_once = true;   // S118: boxes are established from here on
+    impl->layout_dirty = false;  // S291: the render settles pending layout
 }
 
 // ── frame pump ──────────────────────────────────────────────────────────

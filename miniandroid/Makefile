@@ -652,6 +652,7 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	w47_webview_hit_stacking_law_test \
 	s289_webview_back_law_test \
 	m30_webview_named_access_law_test \
+	m31_style_setproperty_law_test \
 	s27p0_eventbus_drain_law_test \
 	t9_anim_state_test t9_device_screen_test t9_list_indexed_add_test \
 	t9_meminfo_law_test t9_anim_exec_test
