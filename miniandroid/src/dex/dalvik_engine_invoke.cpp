@@ -8605,17 +8605,18 @@ int DalvikExecutionEngine::dispatch_custom_view_draw(uint32_t view_object_id) {
                 // failures are contained (never counted as APP BOUNDARY).
                 bool s221_prev_contained = contained_invoke_;
                 contained_invoke_ = true;
-                // (T,T,F): replace+measure request, lookahead FALSE — the
-                // lookahead path throws "requestLookaheadRemeasure cannot
-                // be called on a node outside LookaheadScope" on the dooz
-                // root (S221 A/B: (T,T,T) unwound to APP BOUNDARY ×8).
+                // M34 (#573): (F,T,T) — the V23 DEX-TRUTH boolean order
+                // (mirror of the dalvik_engine.cpp site; see the M34
+                // comment there: the first Z param is the lookahead gate
+                // on the v23 map, (T,T,F) is the stale v18 order and
+                // threw on every mark).
                 bool s221_zok = try_recursive_invoke(
                     "Lt4;", "z",
                     {DalvikValue::make_object(compose_owner_last_, s221_own_cls),
                      DalvikValue::make_object(nid, "Lel0;"),
+                     DalvikValue::make_bool(false),
                      DalvikValue::make_bool(true),
-                     DalvikValue::make_bool(true),
-                     DalvikValue::make_bool(false)},
+                     DalvikValue::make_bool(true)},
                     s221_zret, s221_zres, "(Lel0;ZZZ)V");
                 contained_invoke_ = s221_prev_contained;
                 static thread_local uint64_t s221_log = 0;
@@ -8785,10 +8786,10 @@ int DalvikExecutionEngine::dispatch_custom_view_draw(uint32_t view_object_id) {
                 "Lt4;", "z",
                 {DalvikValue::make_object(compose_owner_last_, "Lt4;"),
                  DalvikValue::make_object(t70_nid, "Lel0;"),
-                 DalvikValue::make_bool(true),
+                 DalvikValue::make_bool(false),
                  DalvikValue::make_bool(true),
                  DalvikValue::make_bool(true)},
-                t70_zret, t70_zres, "(Lel0;ZZZ)V");
+                t70_zret, t70_zres, "(Lel0;ZZZ)V");  // M34: (F,T,T) v23 order
             contained_invoke_ = t70_prev_contained;
             if (t70_zok_call) ++t70_zok;
             std::cerr << "[T70-VREFIRE-Z] node#" << t70_nid

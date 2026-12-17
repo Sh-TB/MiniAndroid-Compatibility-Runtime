@@ -4394,6 +4394,29 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     std::cerr << " handler_addr=" << handler_addr
                               << " catch_type=" << catch_type;
                 }
+                // M34 (#573 recomposition lane): env-gated caller-chain
+                // diagnostic — the athrow frame alone does not name the
+                // requester. Prints up to 12 innermost call-stack frames
+                // (bounded: first 400 exception events per process).
+                {
+                    static const bool m34_callers_on =
+                        std::getenv("MINIANDROID_EXC_CALLERS") != nullptr;
+                    static thread_local uint64_t m34_callers_n = 0;
+                    if (m34_callers_on && m34_callers_n < 400) {
+                        ++m34_callers_n;
+                        std::cerr << "\n[EXC-CALLERS] " << exc_class
+                                  << " at " << current_class_ << "."
+                                  << current_method_ << " callers:";
+                        bool m34_first = true;
+                        for (const auto& m34_f :
+                             call_stack_.peek_frames_top_first(12)) {
+                            std::cerr << (m34_first ? " " : " <- ")
+                                      << m34_f.class_name << "."
+                                      << m34_f.method_name;
+                            m34_first = false;
+                        }
+                    }
+                }
                 // S17 source-level diagnostics: the structured JSONL mirror
                 // of the [EXCEPTION] athrow face (app-thrown exceptions).
                 {
