@@ -27,6 +27,7 @@
 // EXP-086 Phase 3 (B1 FIX): PNGWriter for direct PNG output
 #include "../renderer/software_renderer.h"
 #include "../renderer/text_ink_laws.h"  // F-NEW-822 (#757): paragraph-alignment ink law
+#include "../renderer/clip_chain_laws.h"  // F-NEW-777 (#757, M32): clipChildren chain law
 #include "../renderer/gif_decoder.h"
 #include "../fonts/text_shaper.h"
 #include "../resources/resource_runtime.h"
@@ -3564,6 +3565,11 @@ bool f053_draw_ninepatch_background(const renderer::DecodedImage& img,
             invert(map_x, W, dx, sx);
             const uint8_t* p = &img.rgba[((size_t)sy * W + sx) * 4];
             if (p[3] == 0) continue;
+            // F-NEW-777 (#757, M32): the stretch loop writes raw pixels
+            // (canvas.target()->set_pixel bypasses the canvas clip) — the
+            // public device-clip query honours the ancestor window the
+            // walk set at this node's paint start.
+            if (!canvas.device_clip_allows(left + dx, top + dy)) continue;
             renderer::RGBA c{p[0], p[1], p[2], p[3]};
             if (c.a == 255) {
                 canvas.target()->set_pixel(left + dx, top + dy, c);
@@ -3588,7 +3594,9 @@ bool f053_draw_ninepatch_background(const renderer::DecodedImage& img,
 // Scanline rasterization shared with the Canvas drawPath law (one law).
 bool f053_draw_vector_background(const framework::ViewShadow::ViewNode& n,
                                  renderer::FrameBuffer& fb,
-                                 int left, int top, int w, int h) {
+                                 int left, int top, int w, int h,
+                                 int clip_l = INT_MIN, int clip_t = 0,
+                                 int clip_r = 0, int clip_b = 0) {
     if (!n.bg_vector_valid || n.bg_vector.paths.empty()) return false;
     if (w <= 0 || h <= 0) return true;
     const float vpw = n.bg_vector.viewport_w, vph = n.bg_vector.viewport_h;
@@ -3602,6 +3610,12 @@ bool f053_draw_vector_background(const framework::ViewShadow::ViewNode& n,
     };
     auto blend = [&](int px, int py, renderer::RGBA c) {
         if (c.a == 0) return;
+        // F-NEW-777 (#757, M32): the ancestor-clip window guards the raw
+        // set_pixel funnel (the f053 family writes the framebuffer
+        // directly, bypassing the canvas clip; INT_MIN = no window).
+        if (clip_l != INT_MIN &&
+            (px < clip_l || px >= clip_r || py < clip_t || py >= clip_b))
+            return;
         if (c.a == 255) { fb.set_pixel(px, py, c); return; }
         renderer::RGBA dst = fb.get_pixel(px, py);
         const uint32_t a = c.a, ia = 255 - a;
@@ -3702,7 +3716,9 @@ bool f053_draw_vector_background(const framework::ViewShadow::ViewNode& n,
 
 bool f053_draw_shape_background(const framework::ViewShadow::ViewNode& n,
                                 renderer::FrameBuffer& fb,
-                                int left, int top, int w, int h) {
+                                int left, int top, int w, int h,
+                                int clip_l = INT_MIN, int clip_t = 0,
+                                int clip_r = 0, int clip_b = 0) {
     if (w <= 0 || h <= 0) return true;  // nothing to paint, but shape claimed
     auto to_rgba = [](uint32_t c) {
         return renderer::RGBA{(uint8_t)((c >> 16) & 0xFF), (uint8_t)((c >> 8) & 0xFF),
@@ -3711,6 +3727,12 @@ bool f053_draw_shape_background(const framework::ViewShadow::ViewNode& n,
     auto fill = [&](int px, int py, uint32_t argb) {
         renderer::RGBA c = to_rgba(argb);
         if (c.a == 0) return;
+        // F-NEW-777 (#757, M32): the ancestor-clip window guards the raw
+        // set_pixel funnel (shape fills write the framebuffer directly,
+        // bypassing the canvas clip; INT_MIN = no window).
+        if (clip_l != INT_MIN &&
+            (px < clip_l || px >= clip_r || py < clip_t || py >= clip_b))
+            return;
         if (c.a == 255) { fb.set_pixel(px, py, c); return; }
         renderer::RGBA dst = fb.get_pixel(px, py);
         uint32_t a = c.a, ia = 255 - a;
@@ -3863,8 +3885,19 @@ bool f053_draw_shape_background(const framework::ViewShadow::ViewNode& n,
 bool f053_draw_layer_background(const framework::ViewShadow::ViewNode& node,
                                 renderer::SoftwareCanvas& canvas,
                                 apk::ApkParser& apk,
-                                int left, int top, int w, int h) {
+                                int left, int top, int w, int h,
+                                int clip_l = INT_MIN, int clip_t = 0,
+                                int clip_r = 0, int clip_b = 0) {
     bool drew_any = false;
+    // F-NEW-777 (#757, M32): the ancestor-clip window guards this
+    // function's RAW set_pixel loops and threads into the nested shape /
+    // vector / layer calls (they take the raw framebuffer target). The
+    // canvas.draw_image path already honours the canvas clip set at the
+    // node's paint start.
+    auto in_window_777 = [&](int px, int py) {
+        return clip_l == INT_MIN ||
+               (px >= clip_l && px < clip_r && py >= clip_t && py < clip_b);
+    };
     auto paint_xml_layer = [&](const std::string& path, int l, int t, int lw, int lh) {
         if (lw <= 0 || lh <= 0 || path.empty()) return false;
         resources::InflateStats st;
@@ -3873,11 +3906,14 @@ bool f053_draw_layer_background(const framework::ViewShadow::ViewNode& node,
             tmp, path, st);
         bool drew = false;
         if (tmp.bg_shape_valid)
-            drew = f053_draw_shape_background(tmp, *canvas.target(), l, t, lw, lh);
+            drew = f053_draw_shape_background(tmp, *canvas.target(), l, t, lw, lh,
+                                              clip_l, clip_t, clip_r, clip_b);
         if (!drew && tmp.bg_vector_valid)
-            drew = f053_draw_vector_background(tmp, *canvas.target(), l, t, lw, lh);
+            drew = f053_draw_vector_background(tmp, *canvas.target(), l, t, lw, lh,
+                                               clip_l, clip_t, clip_r, clip_b);
         if (!drew && tmp.bg_layers_valid)
-            drew = f053_draw_layer_background(tmp, canvas, apk, l, t, lw, lh);
+            drew = f053_draw_layer_background(tmp, canvas, apk, l, t, lw, lh,
+                                              clip_l, clip_t, clip_r, clip_b);
         if (!drew) {
             // bitmap layer behind the xml root (or direct bitmap ref)
             auto data = apk.extract_entry_cached(path);
@@ -3919,10 +3955,12 @@ bool f053_draw_layer_background(const framework::ViewShadow::ViewNode& node,
                     if (c.a == 255) {
                         for (int py = t; py < t + lh; ++py)
                             for (int px = l; px < l + lw; ++px)
-                                canvas.target()->set_pixel(px, py, c);
+                                if (in_window_777(px, py))
+                                    canvas.target()->set_pixel(px, py, c);
                     } else {
                         for (int py = t; py < t + lh; ++py)
                             for (int px = l; px < l + lw; ++px) {
+                                if (!in_window_777(px, py)) continue;
                                 renderer::RGBA dst = canvas.target()->get_pixel(px, py);
                                 uint32_t a = c.a, ia = 255 - a;
                                 renderer::RGBA o{(uint8_t)((c.r * a + dst.r * ia) / 255),
@@ -3956,7 +3994,8 @@ bool f053_draw_layer_background(const framework::ViewShadow::ViewNode& node,
                     tmp.bg_shape_thickness = L.shape_thick;
                     tmp.bg_shape_inner_ratio = L.shape_ir_ratio;
                     tmp.bg_shape_thick_ratio = L.shape_tk_ratio;
-                    if (f053_draw_shape_background(tmp, *canvas.target(), l, t, lw, lh))
+                    if (f053_draw_shape_background(tmp, *canvas.target(), l, t, lw, lh,
+                                                    clip_l, clip_t, clip_r, clip_b))
                         drew_any = true;
                     break;
                 }
@@ -4325,6 +4364,20 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             // outside the nearest scrolling ancestor's draw rect
                             // are skipped (INT_MIN = no scrolling ancestor).
                             int clip_l = INT_MIN, clip_t = 0, clip_r = 0, clip_b = 0;
+                            // F-NEW-777 (#757, M32): the clipChildren chain
+                            // window — a SEPARATE carrier from the S130 scroll
+                            // fields above (the scroll window keeps its
+                            // pre-law role: push-time culling ONLY; the 777
+                            // window alone drives the paint-site canvas
+                            // clip, the replay ancestor window, and the f053
+                            // raw-pixel funnels). Seeded ONLY by an ancestor
+                            // that explicitly dispatched
+                            // setClipChildren(true) (the explicit-intent
+                            // gate); INT_MIN = no such ancestor ⇒ the paint
+                            // site clear_clip()s ⇒ the pre-law face
+                            // byte-identically (zero drift by construction
+                            // for every app that never calls setClipChildren).
+                            int clip777_l = INT_MIN, clip777_t = 0, clip777_r = 0, clip777_b = 0;
                         };
                         std::vector<RenderTask> queue;
                         std::set<uint32_t> visited;
@@ -4708,6 +4761,36 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 canvas.set_global_alpha(alpha_eff_776e);
                             }
 
+                            // ── F-NEW-777 (#757, M32): apply the inherited
+                            // ANCESTOR-CLIP WINDOW to this node's canvas ──
+                            // AOSP ViewGroup.drawChild: the child's canvas
+                            // arrives ALREADY clipped to every ancestor
+                            // with clipChildren == true (the accumulated
+                            // intersection; the chain step runs at push time
+                            // above). Setting it at paint start scopes it to
+                            // THIS node's whole paint — background fill,
+                            // text, bitmaps AND the app's recorded draw ops
+                            // replayed through this canvas (the replay
+                            // clamp baseline intersects the window; the f053
+                            // raw-pixel funnels carry it as params). The
+                            // window rides the SEPARATE clip777_* carrier
+                            // (NOT the S130 scroll fields) so scroll-law
+                            // apps keep the pre-law face byte-identically.
+                            // INT_MIN = no explicit-clipChildren ancestor —
+                            // clear_clip restores the pre-law state
+                            // byte-identically. The canvas is
+                            // per-walk-invocation (constructed above the
+                            // queue loop), so no clip can leak past the
+                            // walk. Inertness: children inside their
+                            // parents' bounds never hit the window edge.
+                            if (task.clip777_l != INT_MIN) {
+                                canvas.set_clip(
+                                    (float)task.clip777_l, (float)task.clip777_t,
+                                    (float)task.clip777_r, (float)task.clip777_b);
+                            } else {
+                                canvas.clear_clip();
+                            }
+
                             // EXP-092: Debug — log every node visited by the renderer
                             std::cerr << "[EXP092-RENDER] node=" << task.view_id
                                       << " class=" << node->class_desc
@@ -5059,15 +5142,21 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             if (f053_layer_owns) eff_bg_color = 0;
                             if (f053_layer_owns && !node_invisible) {
                                 if (f053_draw_layer_background(
-                                        *node, canvas, apk_parser_, left, top, w, h))
+                                        *node, canvas, apk_parser_, left, top, w, h,
+                                        task.clip777_l, task.clip777_t,
+                                        task.clip777_r, task.clip777_b))
                                     drew_bg = true;
                             } else if (f053_vector_owns && !node_invisible) {
                                 bool drew_vec = f053_draw_vector_background(
-                                    *node, fb, left, top, w, h);
+                                    *node, fb, left, top, w, h,
+                                    task.clip777_l, task.clip777_t,
+                                    task.clip777_r, task.clip777_b);
                                 if (drew_vec) drew_bg = true;
                             } else if (f053_shape_owns && !node_invisible) {
                                 bool drew_shape = f053_draw_shape_background(
-                                    *node, fb, left, top, w, h);
+                                    *node, fb, left, top, w, h,
+                                    task.clip777_l, task.clip777_t,
+                                    task.clip777_r, task.clip777_b);
                                 if (drew_shape) drew_bg = true;
                             } else if (eff_bg_color != 0 && !node_invisible) {
                                 // ARGB int → RGBA
@@ -5911,7 +6000,12 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                 size_t s109_rp = canvas_shadow->replay(
                                                     canvas, font,
                                                     (float)left, (float)top,
-                                                    (float)w, (float)h);
+                                                    (float)w, (float)h,
+                                                    // F-NEW-777 (#757, M32): the
+                                                    // ancestor-clip window
+                                                    // (INT_MIN = none).
+                                                    task.clip777_l, task.clip777_t,
+                                                    task.clip777_r, task.clip777_b);
                                                 drew_real = true;
                                                 frame_census_.app_draw_ops += ondraw_ops;
                                                 std::cerr << "[C013-CUSTOMVIEW] onDraw replayed "
@@ -6113,7 +6207,14 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                                 (float)left,
                                                                 (float)top,
                                                                 (float)w,
-                                                                (float)h);
+                                                                (float)h,
+                                                                // F-NEW-777 (#757, M32):
+                                                                // the ancestor-clip
+                                                                // window (INT_MIN = none).
+                                                                task.clip777_l,
+                                                                task.clip777_t,
+                                                                task.clip777_r,
+                                                                task.clip777_b);
                                                         drew_real = true;
                                                         frame_census_.app_draw_ops +=
                                                             gap_ops;
@@ -6953,7 +7054,13 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                        task.off_sx + node->scroll_x,
                                                        task.off_sy + node->scroll_y,
                                                        task.clip_l, task.clip_t,
-                                                       task.clip_r, task.clip_b};
+                                                       task.clip_r, task.clip_b,
+                                                       // F-NEW-777 (#757, M32): the
+                                                       // clipChildren chain window
+                                                       // inherits verbatim (the chain
+                                                       // step below may tighten it).
+                                                       task.clip777_l, task.clip777_t,
+                                                       task.clip777_r, task.clip777_b};
                                     // S130 (R-NEW-436): a scrolling node IS a
                                     // (nearer) scrolling ancestor — its own
                                     // visible rect replaces the inherited
@@ -6963,6 +7070,78 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                         ct.clip_t = top;
                                         ct.clip_r = left + std::max(1, w);
                                         ct.clip_b = top + std::max(1, h);
+                                    }
+                                    // ── F-NEW-777 (#757, M32): the
+                                    // ViewGroup.clipChildren CHAIN LAW ──
+                                    // AOSP ViewGroup.drawChild /
+                                    // FLAG_CLIP_CHILDREN: a parent with
+                                    // clipChildren == true clips every
+                                    // child's drawing to the parent's own
+                                    // bounds — the clip ACCUMULATES
+                                    // (intersects) down the subtree, the
+                                    // same inheritance shape the walk
+                                    // already threads for alpha
+                                    // (F-NEW-776e). A clipChildren == false
+                                    // parent contributes NOTHING (its
+                                    // children escape ITS bounds; higher
+                                    // clipping ancestors still clip).
+                                    //
+                                    // THE EXPLICIT-INTENT GATE (the honest
+                                    // scope): the chain step runs ONLY when
+                                    // the app actually dispatched
+                                    // setClipChildren(true) (the sticky
+                                    // clip_children_set bit the shadow arm
+                                    // sets) — NOT on the AOSP constructor
+                                    // default. Why: the runtime's
+                                    // adapter-container measured heights
+                                    // are not yet AOSP-faithful, so
+                                    // DEFAULT-ON clipping would amputate
+                                    // real content (MEASURED, the M32
+                                    // anchors_f777 probe: droidtop
+                                    // eb94a551... vs pin 51f4b2e1... — a
+                                    // 189px ListView carrying 8 materialized
+                                    // rows below its bounds; the probe's dooz
+                                    // face d602648e... EQUALS the on-machine
+                                    // pristine binary's face — the f3a1bfa3
+                                    // pin is env-stale, not a drift, per the
+                                    // M32 pristine_local A/B run). Apps
+                                    // that never call setClipChildren keep
+                                    // the pre-law face byte-identically
+                                    // (zero drift by construction);
+                                    // explicit-false is the escape hatch.
+                                    //
+                                    // The window rides the SEPARATE
+                                    // clip777_* carrier; when no chain
+                                    // ancestor exists above but a S130
+                                    // scroll window does, the scroll rect
+                                    // seeds the base (the AOSP canvas-clip
+                                    // truth) — the seed only ever happens
+                                    // under this gate, so scroll-only
+                                    // subtrees stay untouched (pre-law
+                                    // behavior).
+                                    if (node->clip_children_set && node->clip_children) {
+                                        renderer::ClipWindow w777;
+                                        if (ct.clip777_l != INT_MIN) {
+                                            w777.active = true;
+                                            w777.l = ct.clip777_l;
+                                            w777.t = ct.clip777_t;
+                                            w777.r = ct.clip777_r;
+                                            w777.b = ct.clip777_b;
+                                        } else if (ct.clip_l != INT_MIN) {
+                                            w777.active = true;
+                                            w777.l = ct.clip_l;
+                                            w777.t = ct.clip_t;
+                                            w777.r = ct.clip_r;
+                                            w777.b = ct.clip_b;
+                                        }
+                                        clip_window_intersect(
+                                            w777, left, top,
+                                            left + std::max(1, w),
+                                            top + std::max(1, h));
+                                        ct.clip777_l = w777.l;
+                                        ct.clip777_t = w777.t;
+                                        ct.clip777_r = w777.r;
+                                        ct.clip777_b = w777.b;
                                     }
                                     if (ct.clip_l != INT_MIN) {
                                         // 21-P1-6: the outside-check runs in
@@ -7135,7 +7314,11 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                         RenderTask ct_task{b.id, cx, cy, b.cw, b.ch, task.depth + 1,
                                                            0, 0, 0, 0,
                                                            task.clip_l, task.clip_t,
-                                                           task.clip_r, task.clip_b};
+                                                           task.clip_r, task.clip_b,
+                                                           // F-NEW-777 (#757, M32):
+                                                           // chain window inherits.
+                                                           task.clip777_l, task.clip777_t,
+                                                           task.clip777_r, task.clip777_b};
                                         child_tasks.push_back(ct_task);
                                     }
                                     row_x = cx + b.cw + b.n->lp_margin_right;
@@ -7189,12 +7372,50 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                         RenderTask ct_task{b.id, cx, cy, b.cw, b.ch, task.depth + 1,
                                                            0, 0, 0, 0,
                                                            task.clip_l, task.clip_t,
-                                                           task.clip_r, task.clip_b};
+                                                           task.clip_r, task.clip_b,
+                                                           // F-NEW-777 (#757, M32):
+                                                           // chain window inherits.
+                                                           task.clip777_l, task.clip777_t,
+                                                           task.clip777_r, task.clip777_b};
                                         child_tasks.push_back(ct_task);
                                     }
                                 }
                             }
                             // LIFO stack: push in reverse so children pop in order.
+                            // F-NEW-777 (#757, M32): the clipChildren chain
+                            // step for the heuristic path — same law (and
+                            // the same EXPLICIT-INTENT gate) as the measured
+                            // push above, applied once at the funnel (every
+                            // legacy child construction inherits clip777_*;
+                            // this intersects the parent's own rect only when
+                            // the app explicitly dispatched
+                            // setClipChildren(true)).
+                            if (node->clip_children_set && node->clip_children) {
+                                for (auto& ct777 : child_tasks) {
+                                    renderer::ClipWindow w777;
+                                    if (ct777.clip777_l != INT_MIN) {
+                                        w777.active = true;
+                                        w777.l = ct777.clip777_l;
+                                        w777.t = ct777.clip777_t;
+                                        w777.r = ct777.clip777_r;
+                                        w777.b = ct777.clip777_b;
+                                    } else if (ct777.clip_l != INT_MIN) {
+                                        w777.active = true;
+                                        w777.l = ct777.clip_l;
+                                        w777.t = ct777.clip_t;
+                                        w777.r = ct777.clip_r;
+                                        w777.b = ct777.clip_b;
+                                    }
+                                    clip_window_intersect(
+                                        w777, left, top,
+                                        left + std::max(1, w),
+                                        top + std::max(1, h));
+                                    ct777.clip777_l = w777.l;
+                                    ct777.clip777_t = w777.t;
+                                    ct777.clip777_r = w777.r;
+                                    ct777.clip777_b = w777.b;
+                                }
+                            }
                             for (auto it = child_tasks.rbegin(); it != child_tasks.rend(); ++it) {
                                 queue.push_back(*it);
                             }
@@ -7423,7 +7644,14 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                 // its explicit clip params).
                                                 canvas_shadow->replay(canvas, font,
                                                                       (float)cv.l, (float)cv.t,
-                                                                      (float)cv.w, (float)cv.h);
+                                                                      (float)cv.w, (float)cv.h,
+                                                                      // F-NEW-777 (#757, M32):
+                                                                      // deferred custom views
+                                                                      // have no walk task —
+                                                                      // INT_MIN (no window),
+                                                                      // preserving the
+                                                                      // pre-law behavior.
+                                                                      INT_MIN, 0, 0, 0);
                                                 frame_census_.app_draw_ops += ondraw_ops;
                                             }
                                         }

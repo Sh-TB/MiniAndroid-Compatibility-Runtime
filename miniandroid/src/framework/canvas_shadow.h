@@ -27,6 +27,7 @@
 #include "../renderer/software_renderer.h"
 
 #include <cstdint>
+#include <climits>  // F-NEW-777 (#757, M32): INT_MIN sentinel in the replay window
 #include <cmath>
 #include <map>
 #include <string>
@@ -247,9 +248,15 @@ public:
     void begin_frame();
     // Replay captured ops into (left,top,w,h) view-space bounds.
     // Returns the number of ops replayed.
+    // F-NEW-777 (#757, M32): anc_l..anc_b = the ANCESTOR-CLIP chain window
+    // (INT_MIN = no clipping ancestor) — intersected into the replay clamp
+    // baseline so recorded ops honour the parent's clipChildren law (AOSP
+    // drawChild clips the child's canvas; ops cannot escape the window).
     size_t replay(class miniandroid::renderer::SoftwareCanvas& canvas,
                   class miniandroid::renderer::BitmapFont& font,
-                  float left, float top, float w, float h);
+                  float left, float top, float w, float h,
+                  int anc_l = INT_MIN, int anc_t = 0,
+                  int anc_r = 0, int anc_b = 0);
 
     // ── F-NEW-164 (S86): SurfaceView/SurfaceHolder real-surface law ──────
     // AOSP android.view.SurfaceView model: a SurfaceView owns an OFF-SCREEN

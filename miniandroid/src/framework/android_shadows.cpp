@@ -11673,6 +11673,9 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
     if (m == "setClipChildren") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
         n->clip_children = ctx.arg_as_bool(0, true);
+        // F-NEW-777 (#757, M32): the EXPLICIT-INTENT sticky bit — the walk's
+        // clipChildren chain law activates only for explicitly-set flags.
+        n->clip_children_set = true;
         return CallResult::handled_void();
     }
     if (m == "getClipChildren") {

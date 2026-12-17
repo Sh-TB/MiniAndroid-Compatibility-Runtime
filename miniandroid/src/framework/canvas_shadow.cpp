@@ -445,7 +445,20 @@ CallResult CanvasShadow::dispatch_bitmap_op(const CallContext& ctx,
 
 size_t CanvasShadow::replay(renderer::SoftwareCanvas& canvas,
                             renderer::BitmapFont& font,
-                            float left, float top, float w, float h) {
+                            float left, float top, float w, float h,
+                            int anc_l, int anc_t, int anc_r, int anc_b) {
+    // ── F-NEW-777 (#757, M32): the ancestor-clip window enters as the ──
+    // CLAMP BASELINE INTERSECTION at the per-op call site below — AOSP
+    // ViewGroup.drawChild hands the child a canvas already clipped to the
+    // parent's bounds; every op the app records inherits that clip (it is
+    // not something the app can restore() past — restore only returns to
+    // the clip the canvas had when save() was called, which is INSIDE the
+    // ancestor window). Op GEOMETRY (left/top/w/h) stays the view's own
+    // space — only the clamp tightens, so ops render where they were
+    // recorded but pixels outside the ancestor window clip away. The
+    // INT_MIN sentinel = no clipping ancestor (the pre-law behavior,
+    // byte-identical).
+    const bool anc_active_777 = (anc_l != INT_MIN);
     // ── S83-GFX-BASE: real layer isolation (saveLayer) + path clips ──────
     // S68 §12 view-clip law retained: View.onDraw's canvas is clipped to
     // the view bounds; the app's clip stack further intersects it. S83 adds
@@ -1165,6 +1178,11 @@ size_t CanvasShadow::replay(renderer::SoftwareCanvas& canvas,
             // Composite: src_over(layer_px × layer_alpha, parent_px) —
             // set_pixel picks the correct law per target (opaque base =
             // legacy blend; nested layer = alpha accumulation).
+            // F-NEW-777 (#757, M32): compositing into the BASE canvas
+            // honours the ancestor-clip window (the raw set_pixel bypasses
+            // the canvas clip); nested layers are guarded at their own
+            // outer composite, where absolute coordinates exist.
+            const bool base_777 = (parent_c == &canvas);
             for (int yy = 0; yy < lf.fb->get_height(); yy++) {
                 for (int xx = 0; xx < lf.fb->get_width(); xx++) {
                     const renderer::RGBA sp = lf.fb->get_pixel(xx, yy);
@@ -1173,6 +1191,12 @@ size_t CanvasShadow::replay(renderer::SoftwareCanvas& canvas,
                         255.f, std::round(sp.a * lf.alpha));
                     if (la == 0) continue;
                     const renderer::RGBA src(sp.r, sp.g, sp.b, la);
+                    if (base_777 && anc_active_777) {
+                        const int apx = lf.ox + xx, apy = lf.oy + yy;
+                        if (apx < anc_l || apx >= anc_r ||
+                            apy < anc_t || apy >= anc_b)
+                            continue;
+                    }
                     parent.target()->set_pixel(lf.ox + xx, lf.oy + yy, src);
                 }
             }
@@ -1180,8 +1204,21 @@ size_t CanvasShadow::replay(renderer::SoftwareCanvas& canvas,
         }
         // Normal op → the current target (base canvas or innermost layer).
         if (layers.empty() || !layers.back().cnv) {
+            // F-NEW-777 (#757, M32): the clamp baseline = view bounds ∩
+            // the ancestor-clip window (anc_l..anc_b args). Op geometry
+            // (left, top) keeps the ORIGINAL view space — only the clamp
+            // tightens, so ops render where they were recorded but
+            // pixels outside the ancestor window clip away (the AOSP
+            // inherited-clip law).
+            float vl777 = left, vt777 = top, vr777 = left + w, vb777 = top + h;
+            if (anc_active_777) {
+                vl777 = std::max(vl777, (float)anc_l);
+                vt777 = std::max(vt777, (float)anc_t);
+                vr777 = std::min(vr777, (float)anc_r);
+                vb777 = std::min(vb777, (float)anc_b);
+            }
             replay_one(op, canvas, left, top, w, h,
-                       left, top, left + w, top + h);
+                       vl777, vt777, vr777, vb777);
         } else {
             LayerFrame& lf = layers.back();
             replay_one(op, *lf.cnv, left - lf.vx, top - lf.vy,

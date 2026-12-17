@@ -280,6 +280,19 @@ namespace miniandroid { namespace framework {
         bool all_caps = false;           // TextView.setAllCaps (draw-time law)
         bool save_enabled = true;        // View.setSaveEnabled (AOSP default)
         bool clip_children = true;       // ViewGroup.setClipChildren (default)
+        // F-NEW-777 (#757, M32): EXPLICIT-INTENT sticky bit — the walk's
+        // clipChildren chain law activates ONLY when the app actually
+        // called setClipChildren (the honest-scope gate; see the walk's
+        // F-NEW-777 comment for the droidtop evidence: the runtime's
+        // adapter-container measured heights are not yet AOSP-faithful,
+        // so DEFAULT-ON clipping would amputate real content — e.g. a
+        // 189px ListView carrying 8 materialized rows below its bounds,
+        // the face the droidtop anchor pins; the M32 anchors_f777 probe
+        // MEASURED that amputation: droidtop eb94a551... vs pin
+        // 51f4b2e1...; the probe's dooz face d602648e... EQUALS the
+        // on-machine pristine binary's face — the f3a1bfa3 pin is
+        // env-stale, not a drift).
+        bool clip_children_set = false;  // setClipChildren was dispatched
         int32_t text_alignment = -1;     // View.setTextAlignment (-1 = unset)
         int32_t ime_options = 0;         // EditText.setImeOptions (IME_NULL=0)
         int32_t paint_flags = 0;         // TextView.setPaintFlags (Paint.flags)
