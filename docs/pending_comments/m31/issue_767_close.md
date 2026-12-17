@@ -19,3 +19,14 @@
 The resource cluster is no longer a fan-out root — the remaining fan-out leaders on main are shadow_types.h (59 TUs, the stable narrow core — healthy), adapter_scrap_bin.h (40), shadow_view.h (36, addressed separately by #768 this session), styled_spans.h (36), nlohmann/json.hpp (26, third-party stable).
 
 Per the #770 tracking law this closes #767 with the verification receipt; #612 carries the campaign-level summary.
+
+## Publication record (M33 session, token returned)
+- Published to #767: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/767#issuecomment-7814365620 (comment 7814365620, 2026-12-17T17:18:49Z)
+- Closed #722: remote state now closed
+- Closed #39: remote state now closed
+- Closed #702: remote state now closed
+- Closed #738: remote state now closed
+- Closed #721: remote state now closed
+- Closed #767: remote state now closed
+- Closed #768: remote state now closed
+- Closed #757: remote state now closed

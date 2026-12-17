@@ -26,3 +26,15 @@ Commit `00b44c8e` landed the decomposition the same day the issue was filed. M31
 
 ## Runtime laws landed this session (the "bigger work" lane)
 - **S291 THE CSSOM STYLE-METHOD LAW** (the M30 #722 KNOWN BOUNDARY closed): setProperty/removeProperty/getPropertyValue on the style prototype (QuickJS exotic-define refusal semantics root-caused), cssText read fixed (the camel→kebab literal mismatch — every cssText read answered undefined since the S114 era), cssText set (replace-all law), the method-name write guards, and the S291 forced-reflow layout-invalidation law (the layout_dirty dead-state revival). Test 8/8 (pre-fix red demo 7/8 on pristine main). Battery 102/102; 7-anchor zero-drift pristine-vs-patched byte-identical.
+
+## Publication record (M33 session, token returned)
+- Published to #612: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/612#issuecomment-7814367856 (comment 7814367856, 2026-12-17T17:18:53Z)
+- Published to #770: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/770#issuecomment-7814368387 (comment 7814368387, 2026-12-17T17:18:54Z)
+- Closed #722: remote state now closed
+- Closed #39: remote state now closed
+- Closed #702: remote state now closed
+- Closed #738: remote state now closed
+- Closed #721: remote state now closed
+- Closed #767: remote state now closed
+- Closed #768: remote state now closed
+- Closed #757: remote state now closed

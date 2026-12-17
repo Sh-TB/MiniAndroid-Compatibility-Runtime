@@ -16,3 +16,14 @@
 **The A side (the recorded pre-fix face)**: `evidence/runtime_waves/batch614_624_evidence/batch617_minos_screenshot.png` = `b5a7a35d5fe0564b` — differs from the current face BY DESIGN: the S20 view-size-family fix (commit 25bcad01) changed the app's measured geometry ( getWidth/getHeight + getDimension now answer real values), which is exactly why the A/B was deferred until after the fix. Both faces are full-content; the current face is the post-fix baseline to pin going forward.
 
 **Disposition**: the #617 campaign's remaining item is now done — the game renders fully and deterministically on current main (the complete drag-to-goal journey itself was already verified in the campaign: 28 corridor-legal gestures to FINISHED, disc blue→white, zero app-source changes). Recommend closing #617 with this receipt (or tagging verification-complete if the owner wants the full gesture script re-run too — the APK pin + invocation form above make that a one-command re-run).
+
+## Publication record (M33 session, token returned)
+- Published to #617: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/617#issuecomment-7814367343 (comment 7814367343, 2026-12-17T17:18:52Z)
+- Closed #722: remote state now closed
+- Closed #39: remote state now closed
+- Closed #702: remote state now closed
+- Closed #738: remote state now closed
+- Closed #721: remote state now closed
+- Closed #767: remote state now closed
+- Closed #768: remote state now closed
+- Closed #757: remote state now closed

@@ -58,6 +58,19 @@ if [ -f "$A34" ] && [ "$(head -c2 "$A34" | xxd -p)" = "504b" ]; then echo "ok: $
         || curl -sfSL -o "$A34" "https://repo1.maven.org/maven2/org/robolectric/android-all/14-robolectric-10818077/android-all-14-robolectric-10818077.jar"
 fi
 
+# S168 restore law (M33 hardening): the framework-res table is UNTRACKED by
+# design (.gitignore) and every fresh-clone recovery silently loses it —
+# the M31-M33 environments all ran with the S124 degradation (dooz evidence:
+# [S124-FWRES] NOT FOUND). Extract it from the just-restored android-34.jar
+# so the table survives every container reset. Size law: 16,424,688 bytes
+# (the S168 pin, verified again 2026-12-17 M33).
+FWARSC="$(dirname "$TOOLS")/miniandroid/framework_res/resources.arsc"
+if [ -f "$A34" ] && [ ! -s "$FWARSC" ]; then
+    echo "framework-res table: extracting from android-34.jar -> $FWARSC"
+    (cd "$(dirname "$TOOLS")" && unzip -o -j "$A34" resources.arsc -d miniandroid/framework_res/ >/dev/null)
+fi
+[ -s "$FWARSC" ] && echo "ok: $FWARSC ($(wc -c < "$FWARSC") bytes)" || echo "MISSING: $FWARSC (S124 will degrade)" >&2
+
 for f in "$TOOLS/ecj/ecj.jar" "$TOOLS/d8/r8.jar" "$TOOLS/android-34.jar"; do
     if [ -f "$f" ]; then echo "ok: $f"; else echo "MISSING: $f (vendored asset — restore from backup)" >&2; fi
 done

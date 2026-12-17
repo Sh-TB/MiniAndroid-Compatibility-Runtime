@@ -18,3 +18,15 @@
 **The M30 KNOWN BOUNDARY is now CLOSED too:** `style.setProperty(...)` (the style-object proxy masking the C-defined method) — fixed and law-tested this session as S291 (commit m31, tests/m31_style_setproperty_law_test.cpp 8/8, pre-fix red demo 7/8 on pristine 3f1acec8), together with three more latent defects the new test surfaced (cssText read answered undefined for every app since the css_key camel→kebab mismatch; cssText-set; the bogus-key pollution on method-name writes) and the S291 forced-reflow layout-invalidation law. The next-wave boundary named by M30 is gone.
 
 Nothing remains actionable on #722/#39 — close both with this receipt.
+
+## Publication record (M33 session, token returned)
+- Published to #722: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/722#issuecomment-7814360329 (comment 7814360329, 2026-12-17T17:18:39Z)
+- Published to #39: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/39#issuecomment-7814361529 (comment 7814361529, 2026-12-17T17:18:41Z)
+- Closed #722: remote state now closed
+- Closed #39: remote state now closed
+- Closed #702: remote state now closed
+- Closed #738: remote state now closed
+- Closed #721: remote state now closed
+- Closed #767: remote state now closed
+- Closed #768: remote state now closed
+- Closed #757: remote state now closed

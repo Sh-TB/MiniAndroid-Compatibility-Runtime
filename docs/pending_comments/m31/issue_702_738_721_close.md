@@ -25,3 +25,16 @@
 - M29 gates: battery-seq 97/97, 7-anchor byte-identical, check-source-parity 92/92.
 
 All three carry the M29 session's complete verification receipts in their commit messages; the M31 session adds the fresh-clone anchor re-verification. Close #702, #738, #721 (and note the completion on #614, #642 respectively).
+
+## Publication record (M33 session, token returned)
+- Published to #702: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/702#issuecomment-7814362852 (comment 7814362852, 2026-12-17T17:18:44Z)
+- Published to #738: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/738#issuecomment-7814363626 (comment 7814363626, 2026-12-17T17:18:45Z)
+- Published to #721: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/721#issuecomment-7814364684 (comment 7814364684, 2026-12-17T17:18:47Z)
+- Closed #722: remote state now closed
+- Closed #39: remote state now closed
+- Closed #702: remote state now closed
+- Closed #738: remote state now closed
+- Closed #721: remote state now closed
+- Closed #767: remote state now closed
+- Closed #768: remote state now closed
+- Closed #757: remote state now closed

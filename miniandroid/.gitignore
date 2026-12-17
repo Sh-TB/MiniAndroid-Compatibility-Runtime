@@ -11,6 +11,10 @@ runtime/data/*
 run/
 core
 framework_res_tmp/
+# S168 framework-res table: 16MB binary, restored by law (M33 hardening:
+# scripts/build/bootstrap_toolchain.sh extracts it from tools/android-34.jar;
+# size law 16,424,688 bytes) — never committed.
+framework_res/
 
 # downloaded/portable toolchains and caches (bootstrap recipes re-fetch them)
 tools/dl/

@@ -19,3 +19,14 @@
 - **The A/B proof:** the surviving M31 pristine binary (`m31_bin_pristine`, built from 3f1acec8) run on the SAME machine reproduces every face — patched-vs-pristine **7/7 BYTE-IDENTICAL**. The dooz `f3a1bfa3` pin is ENV-STALE (the M30-env face), not a drift — both binaries give `d602648e...` here; dooz's 48-frame extension is stable at the same face.
 
 **Honest boundary:** no corpus APK dispatches setClipChildren in a deterministic pinned window — the walk's positive-path activation is unit-pinned at every layer the harness reaches and the inertness is anchor-proven, but a corpus positive-path demonstration remains open (the same honest-scope family as the M29 alpha law). The adapter-height unfaithfulness that motivated the gate is #612/#748's open work, NOT a defect of this law.
+
+## Publication record (M33 session, token returned)
+- Published to #757: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/757#issuecomment-7814368898 (comment 7814368898, 2026-12-17T17:18:55Z)
+- Closed #722: remote state now closed
+- Closed #39: remote state now closed
+- Closed #702: remote state now closed
+- Closed #738: remote state now closed
+- Closed #721: remote state now closed
+- Closed #767: remote state now closed
+- Closed #768: remote state now closed
+- Closed #757: remote state now closed

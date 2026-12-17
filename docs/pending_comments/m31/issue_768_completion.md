@@ -39,3 +39,14 @@ The type's namespace move re-mangles every function signature naming ViewNode �
 ## Honest boundary
 - ViewNode FIELD additions still rebuild the full ~29-TU wave (shadow_view_types.h consumers) — unchanged from before the split; the win is isolated to the ViewShadow-surface wave (new dispatch arms / shadow-method laws — historically the most frequent edit class in this cluster).
 - The dalvik monolith mirror (dalvik_engine.cpp, DALVIK_SPLIT=0 fallback) is a full consumer and stays so.
+
+## Publication record (M33 session, token returned)
+- Published to #768: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/768#issuecomment-7814366449 (comment 7814366449, 2026-12-17T17:18:51Z)
+- Closed #722: remote state now closed
+- Closed #39: remote state now closed
+- Closed #702: remote state now closed
+- Closed #738: remote state now closed
+- Closed #721: remote state now closed
+- Closed #767: remote state now closed
+- Closed #768: remote state now closed
+- Closed #757: remote state now closed
