@@ -1,0 +1,53 @@
+{
+ "schema": "miniandroid.p0.execution_gate.v1",
+ "gates": {
+  "G0_apk_package_foundation": {
+   "status": "VERIFIED for 17/18 (diceroller APK is corrupt; ZIP/multidex/manifest/arsc all PASS in census stage ladders)"
+  },
+  "G1_class_loading_dex": {
+   "status": "VERIFIED (CLASS_LOADING PASSED all 18; interpreter battery 111/111)"
+  },
+  "G2_framework_bridge": {
+   "status": "PARTIAL \u2014 provider-family gaps fixed this campaign (LocalView); api census 42 STUBBED vs 1654 IMPLEMENTED at S241-era counts"
+  },
+  "G3_application_context": {
+   "status": "VERIFIED (APP_INSTANTIATION/INITIALIZATION PASSED all 18)"
+  },
+  "G4_activity_lifecycle": {
+   "status": "VERIFIED (ACTIVITY_LIFECYCLE PASSED all 18)"
+  },
+  "G5_async_scheduling": {
+   "status": "OPEN FRONTIER \u2014 tripeaks deferred-UI queue never drained; tictactoe flow-cancellation escape"
+  },
+  "G6_viewtree_ownership": {
+   "status": "VERIFIED for Views family (WINDOW_ATTACHMENT PASSED all 18)"
+  },
+  "G7_measure_layout": {
+   "status": "VERIFIED for Views family; Compose measure = the M38 draw-phase lane"
+  },
+  "G8_compose_modern_ui": {
+   "status": "IN PROGRESS \u2014 F-NEW-898 LocalView landed this campaign; snapshot-commit law + draw-phase text loop open"
+  },
+  "G9_graphics_rendering": {
+   "status": "VERIFIED (FIRST_RENDER PASSED all 18; framebuffer non-white full screen)"
+  },
+  "G10_fonts_text": {
+   "status": "VERIFIED for Views (M36 RelativeSizeSpan law byte-reproduced); Compose text = M38 lane"
+  },
+  "G11_resources_assets": {
+   "status": "VERIFIED (RESOURCE_TABLE_DECODE PASSED all 18)"
+  },
+  "G12_native_graphics": {
+   "status": "OUT OF SCOPE this census (no native apps in the 18)"
+  },
+  "G13_input_interaction": {
+   "status": "NOT REQUESTED this census (INTERACTION=BLOCKED honest)"
+  },
+  "G14_persistence_background": {
+   "status": "PARTIAL \u2014 anothermonitor family: background data delivery open"
+  },
+  "G15_completion_condition": {
+   "status": "F-NEW-233 frame-truth verdict active: REAL_APP_CONTENT requires app content; DEFAULT_BACKGROUND_ONLY kept honest"
+  }
+ }
+}

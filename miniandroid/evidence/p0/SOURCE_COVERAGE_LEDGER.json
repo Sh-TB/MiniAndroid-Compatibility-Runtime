@@ -1,0 +1,37 @@
+{
+ "schema": "miniandroid.p0.source_coverage.v1",
+ "recorded": "2026-12-18T12:00:00Z",
+ "files_audited": [
+  {
+   "file": "src/dex/dalvik_interpreter.cpp",
+   "regions": "4470-4863 (S22/S23-W1/W23 provider family + F-NEW-898)",
+   "purpose": "CompositionLocal provider laws \u2014 the white-screen composition family"
+  },
+  {
+   "file": "src/runtime/execution_engine.cpp",
+   "regions": "3230-3310 (UC009-WIRE composition trigger), 5800-5890 (F-108 compose-owner contract)",
+   "purpose": "composition start path + compose-host identity"
+  },
+  {
+   "file": "src/dex/dalvik_engine_invoke.cpp",
+   "regions": "11953-12040 (dispatch_view_attached)",
+   "purpose": "attach dispatch = the composition entry"
+  },
+  {
+   "file": "src/dex/dalvik_engine.cpp",
+   "regions": "28466-28499 (fontScale singleton \u2014 dormant mirror)",
+   "purpose": "the M36 fontScale law location"
+  },
+  {
+   "file": "src/dex/dalvik_engine_tail.cpp",
+   "regions": "get_or_create_singleton Configuration branch (the m36 fontScale fix site)",
+   "purpose": "the ACTIVE split-TU singleton law"
+  }
+ ],
+ "external_ground_truth": [
+  {
+   "tool": "androguard 4.1.4 (#570)",
+   "use": "cpustats_31 DEX: Lv6=AndroidCompositionLocals (R8), Ln10=CompositionLocal.provides, Ldn/Ldm/Lrr1 provider chain receiving the hosting view (Lxx0;)"
+  }
+ ]
+}

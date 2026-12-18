@@ -1,0 +1,95 @@
+{
+ "schema": "miniandroid.p0.white_screen_root_cause.v1",
+ "recorded": "2026-12-18T12:00:00Z",
+ "visual_failure_classes": {
+  "A_completely_white": [],
+  "B_default_background_only": [
+   "cpustats31",
+   "tripeaks",
+   "notepad",
+   "tictactoe"
+  ],
+  "C_chrome_without_main_content": [
+   "dooz23",
+   "dooz24"
+  ],
+  "D_partially_constructed": [
+   "anothermonitor",
+   "anothermon10"
+  ],
+  "H_content_missing_data": []
+ },
+ "root_cause_clusters": [
+  {
+   "cluster": "COMPOSITION_LOCAL_GAPS",
+   "failure_code": "COMPOSITION_LOCAL_FAILURE",
+   "evidence": "cpustats31: \"CompositionLocal LocalView not present\" x14/run, composition unwinds catch-all retry loops, app_draw_ops=0",
+   "affected_apps": [
+    "cpustats31"
+   ],
+   "fan_out": "every Compose app reading an unprovided local (the dooz W23 ladder generalized)",
+   "status": "FIXED (F-NEW-898, this commit): provider family gains the LocalView arm answering the compose host view (F-108 dispatchDraw-contract node, deterministic creation-order pick)",
+   "post_fix": "composition advances (api calls 5k -> 1.24M); next rung is the null getClass storm \u2014 SEE F-NEW-899 frontier below"
+  },
+  {
+   "cluster": "SNAPSHOT_TRANSACTION_LAW",
+   "failure_code": "SNAPSHOT_TRANSACTION_FAILURE",
+   "evidence": "notepad: ISE \"committing a node that was not updated in the current transaction\" x20/run (Snapshot commit without prior record \u2014 AOSP SnapshotMutableState apply law)",
+   "affected_apps": [
+    "notepad"
+   ],
+   "fan_out": "Compose apps mutating state outside a current transaction record",
+   "status": "OPEN (frontier F-NEW-899b)"
+  },
+  {
+   "cluster": "DEFERRED_UI_QUEUE",
+   "failure_code": "ASYNC_SCHEDULING_FAILURE",
+   "evidence": "tripeaks: F-NEW-232 deferred-UI queue_size=1 earliest_ready_at=0ms never drained at the launch frame; verdict=DEFAULT_BACKGROUND_ONLY first_missing_stage=APP_DRAW_OPS",
+   "affected_apps": [
+    "tripeaks"
+   ],
+   "fan_out": "apps whose first content frame is queued behind a ready-at-0ms deferred task",
+   "status": "OPEN (frontier F-NEW-899c \u2014 check with --frames time-driven capture next)"
+  },
+  {
+   "cluster": "FLOW_CANCELLATION_ESCAPE",
+   "failure_code": "COROUTINE_FAILURE",
+   "evidence": "tictactoe: CancellationException \"Flow was aborted, no more elements needed\" escapes the framework catch (x9 nonfatal unwinds, FRONTIER)",
+   "affected_apps": [
+    "tictactoe"
+   ],
+   "fan_out": "kotlinx-flow consumers whose completion path throws instead of completing",
+   "status": "OPEN (frontier F-NEW-899d)"
+  },
+  {
+   "cluster": "BACKGROUND_DATA_DELIVERY",
+   "failure_code": "STATE_PROPAGATION_PENDING",
+   "evidence": "anothermonitor/anothermon10: PARTIAL with 0 exceptions \u2014 monitor data never reaches the launch view (async delivery family)",
+   "affected_apps": [
+    "anothermonitor",
+    "anothermon10"
+   ],
+   "status": "OPEN (its own #599-family lane)"
+  },
+  {
+   "cluster": "CORRUPT_APK",
+   "failure_code": "APK_LOAD_FAILURE",
+   "evidence": "diceroller: invalid ZIP magic \u2014 not a runtime defect (the file is not a zip)",
+   "affected_apps": [
+    "diceroller"
+   ],
+   "status": "ENVIRONMENT (asset-side, closed)"
+  }
+ ],
+ "controls_full_content": [
+  "a2048",
+  "cpuspy",
+  "cpustats26",
+  "droidtop",
+  "mancala",
+  "memory",
+  "flip",
+  "puzzle",
+  "ugaday"
+ ]
+}

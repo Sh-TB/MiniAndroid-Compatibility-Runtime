@@ -4787,6 +4787,79 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                       << " (" << hf_cls
                                       << ") from " << current_class_ << "."
                                       << current_method_ << std::endl;
+                        } else if (local_name == "View") {
+                            // ── F-NEW-898 (P0 census, 2026-12-18): the
+                            // LocalView provider law. cpustats_31's first
+                            // divergence: 14×/run "CompositionLocal
+                            // LocalView not present" unwinding the
+                            // composition's catch-all retry loops — the
+                            // composition NEVER completes, first_missing_
+                            // stage=APP_DRAW_OPS, the window paints the
+                            // default background (the census face). Same
+                            // ladder shape as dooz's W23 rungs
+                            // (Context/Configuration/LifecycleOwner/
+                            // LayoutDirection/HapticFeedback are all
+                            // contained; LocalView had NO arm).
+                            // AOSP law (AndroidCompositionLocals /
+                            // AbstractComposeView.setContent's provider
+                            // scope): LocalView.current inside compose
+                            // content answers the HOSTING VIEW instance.
+                            // Ground truth in the app's own bundled
+                            // androidx DEX (androguard, cpustats_31): the
+                            // provider chain Ldn;::g(...Lxx0;...) →
+                            // Ldm;::v(Lxx0;...) → Lrr1;::f(Lxx0;F F)
+                            // receives the hosting view and feeds it
+                            // through the density/fontScale adjustment
+                            // before providing it. The runtime answers
+                            // the view-tree node carrying the F-108
+                            // compose-owner contract — the non-framework
+                            // class whose chain OVERRIDES dispatchDraw =
+                            // the AbstractComposeView instance the app's
+                            // own DEX constructed and attached (the same
+                            // node whose onAttachedToWindow dispatch
+                            // started this composition). Deterministic
+                            // selection: creation order (sorted oid —
+                            // parents before children, the attach-dispatch
+                            // law's order). App-agnostic: the contract is
+                            // the DEX hierarchy, never a class name.
+                            uint32_t lv_oid = 0;
+                            std::string lv_cls;
+                            if (shadow_registry_ != nullptr) {
+                                if (auto* vs = shadow_registry_->find_as<
+                                        framework::ViewShadow>()) {
+                                    std::vector<uint32_t> lv_ids;
+                                    for (const auto& lv_kv : vs->all_nodes())
+                                        if (lv_kv.second)
+                                            lv_ids.push_back(lv_kv.first);
+                                    std::sort(lv_ids.begin(),
+                                              lv_ids.end());
+                                    for (uint32_t lv_id : lv_ids) {
+                                        const auto* lv_nd =
+                                            vs->find_node(lv_id);
+                                        if (lv_nd == nullptr ||
+                                            lv_nd->class_desc.empty())
+                                            continue;
+                                        if (chain_overrides_method(
+                                                lv_nd->class_desc,
+                                                "dispatchDraw")) {
+                                            lv_oid = lv_id;
+                                            lv_cls = lv_nd->class_desc;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (lv_oid != 0) {
+                                lc_val = DalvikValue::make_object(
+                                    lv_oid, lv_cls);
+                                provided = true;
+                            }
+                            std::cerr << "[F-NEW-898-PROVIDE] LocalView "
+                                         "accessor throw contained — "
+                                         "returning the compose host view o"
+                                      << lv_oid << " (" << lv_cls
+                                      << ") from " << current_class_ << "."
+                                      << current_method_ << std::endl;
                         }
                         if (provided) {
                         // F-NEW-896 (MC16c / #573): record the provided
