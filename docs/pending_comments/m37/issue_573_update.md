@@ -45,8 +45,8 @@ Evidence: `download/m37_dooz_evidence/` (screens with SHA256, the pre/post-fix c
 ## PUBLICATION RECORD
 
 - Published: comment **<COMMENT_ID>** (2026-12-18T<TSTAMP>Z),
-  https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/573#issuecomment-<COMMENT_ID>
-- body sha256 `<SHA>`, readback byte-match verified (GET 200, sha equal).
+  https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/573#issuecomment-7838682728
+- body sha256 `cd3d12c88ecbd0998ef834fb07993db2004f848363defbe1ad3d6cbbcd271033`, readback byte-match verified (GET 200, sha equal).
 - #573 stays **OPEN** (the board band NOT claimed — the draw-phase text loop
   is the scoped M38 lane).
-- Session receipt commit: `<COMMIT>` (pushed, remote-verified).
+- Session receipt commit: `1b7a9910` (pushed, remote-verified).
