@@ -32,3 +32,7 @@
 - The 17-part decomposition is **stable** (no restructuring warranted by any M31→M35 evidence).
 - Keep the **#770 classification unchanged**: no gate, CI or release path may consume the monolith build; lanes keep mirroring LAWS only.
 - The build-perf campaign's remaining headroom is NOT in the split structure — it is in the -O2 cost of the largest remaining TUs (the framework shadows and the bridge domains) and in the link step; any future work should be evidence-first (a per-TU compile-time table before touching structure).
+
+## Publication record (M35 session, token verified as Sh-TB)
+- Published to #612: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/612#issuecomment-7827199619 (comment 7827199619, 2026-12-18T01:41:18Z)
+- Readback verified: body sha256 byte-match; issue state open (the living campaign ledger).

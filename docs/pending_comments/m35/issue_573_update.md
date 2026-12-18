@@ -59,3 +59,7 @@ The settled face is UNCHANGED — the zero-cell board is NOT fixed by this repai
 ## 6. The new diagnostic law (durable, default-off)
 
 `MINIANDROID_GEO_TRACE` ships in the tree (the 22-site instrumentation + the walker). Byte-inert by default (the default-form verification: zero lines, face-identical). The anchor matrix, battery and law tests all ran on the instrumented tree — zero drift.
+
+## Publication record (M35 session, token verified as Sh-TB)
+- Published to #573: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/573#issuecomment-7827198069 (comment 7827198069, 2026-12-18T01:41:14Z)
+- Readback verified: body sha256 byte-match; issue state open (by design — the board band is NOT claimed).
