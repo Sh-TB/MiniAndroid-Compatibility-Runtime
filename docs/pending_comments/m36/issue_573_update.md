@@ -50,3 +50,15 @@ The board band REMAINS NOT CLAIMED. The scoped M37 probe: the snapshot system on
 - Probes byte-inert on the default form (the 3/3 stable no-env runs == the probed run's face).
 
 Evidence: `download/m36_dooz_evidence/` (screens with SHA256, the filtered probe logs, the producer investigation write-up, the anchor matrix, the battery log).
+
+---
+
+## PUBLICATION RECORD
+
+- Published: comment **7834889006** (2026-12-18T08:25:37Z),
+  https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/573#issuecomment-7834889006
+- body sha256 `b5183ae9dd31352faa68387656e098f931add17e87f8223ca6d95765ff129d3d`,
+  readback byte-match verified (GET 200, sha equal).
+- #573 stays **OPEN** (the board band NOT claimed — the snapshot-readable
+  frontier is the scoped M37 lane).
+- Session receipt commit: `17524603` (pushed, remote-verified).
