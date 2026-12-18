@@ -4792,6 +4792,8 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             }
 
                             // EXP-092: Debug — log every node visited by the renderer
+                            ::miniandroid::framework::m35_geo_trace(
+                                node, "visit");
                             std::cerr << "[EXP092-RENDER] node=" << task.view_id
                                       << " class=" << node->class_desc
                                       << " text=\"" << node->text << "\""
@@ -7044,6 +7046,11 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     // nearer scroll replaces it — clip_l
                                     // defaults no longer silently drop an
                                     // outer scroll window mid-subtree.
+                                    // M35 (#573): the measured-push observer —
+                                    // which store fed this child's task
+                                    // width (logged BEFORE construction).
+                                    ::miniandroid::framework::m35_geo_trace(
+                                        cn, "push-measured");
                                     RenderTask ct{cid,
                                                        cn->measured_left,
                                                        cn->measured_top,
@@ -7261,6 +7268,12 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     ch = cnode->dex_measured_h;
                                 }
                                 boxes.push_back({child_id, cw, ch, cnode});
+                                // M35 (#573): the heuristic-funnel observer —
+                                // the computed box size (cw×ch) that feeds
+                                // this child's task on the heuristic path
+                                // (position computed later in Phase 2).
+                                ::miniandroid::framework::m35_geo_trace_rect(
+                                    cnode, "funnel-box", 0, 0, cw, ch);
                             }
                             // Phase 2: position.
                             std::vector<RenderTask> child_tasks;

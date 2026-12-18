@@ -9994,6 +9994,8 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
     if (m == "setMeasuredDimension") {
         auto* n = find_node(ctx.receiver_id);
         if (n && ctx.args.size() >= 2) {
+            ::miniandroid::framework::m35_geo_trace(
+                n, "setMeasuredDimension");
             n->dex_measured_w = ctx.arg_as_int(0);
             n->dex_measured_h = ctx.arg_as_int(1);
             n->dex_measure_valid = true;
@@ -12531,6 +12533,8 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
             n->measured_bottom = b;
             n->measured_width = r - l;
             n->measured_height = b - t;
+            ::miniandroid::framework::m35_geo_trace_rect(
+                n, "layout-setFrame", l, t, r, b);
             n->x = l;
             n->y = t;
             n->width = r - l;
@@ -12609,6 +12613,20 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
             if (mode == 1 || mode == 2) return spec_size(spec);  // EXACTLY/AT_MOST
             return 0;                                            // UNSPECIFIED
         };
+        // M35 (#573): the View.measure shadow-arm writer — the instrumented
+        // probe missed this site on the first pass (the collapse-frame write
+        // bypassed all 22 prior sites). Log the RAW specs + the store the
+        // arm is about to write.
+        if (::miniandroid::framework::m35_geo_match(n->view_id)) {
+            std::fprintf(stderr,
+                         "[GEO-WRITE] view=%u site=view-measure-specs "
+                         "raw_specs=(0x%x,0x%x)\n",
+                         n->view_id, ctx.arg_as_int(0), ctx.arg_as_int(1));
+        }
+        ::miniandroid::framework::m35_geo_trace_rect(
+            n, "view-measure-arm", 0, 0,
+            default_size(ctx.arg_as_int(0)),
+            default_size(ctx.arg_as_int(1)));
         n->measured_width = default_size(ctx.arg_as_int(0));
         n->measured_height = default_size(ctx.arg_as_int(1));
         // CONT-97 T4 diag: View.measure spec answers for the ActionBarLayout.

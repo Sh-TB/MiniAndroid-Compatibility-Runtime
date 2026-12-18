@@ -3318,6 +3318,7 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
                         incomplete_emulation = true;
                 }
                 if (!incomplete_emulation) {
+                    ::miniandroid::framework::m35_geo_trace(n, "inf-complete");
                     n->measured_width = ow;
                     n->measured_height = oh;
                     return {ow, oh};
@@ -4703,8 +4704,37 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
         // EXACTLY spec wins for match_parent too (already EXACTLY from
         // child_spec); explicit lp never shrinks below the spec EXACTLY size
         // when larger (AOSP chooses the child's explicit size).
+        // ── M35 (#573): THE DEGENERATE-COLLAPSE REJECTION LAW for the native
+        // measure resolve ── a native fallback must never COLLAPSE a view to
+        // a degenerate size (≤2×2) when a valid non-degenerate DEX-measured
+        // contract exists. THE DEFECT (dooz v23, probe
+        // run/m35/probe_1547, GEO-WRITE evidence): the wall-budget halt
+        // froze the parent's DEX onMeasure at entry; the F-NEW-496 NATIVE
+        // (T7) takeover re-measured the subtree through here — the
+        // ComposeView (wrap_content, its only Android child = the 1x1
+        // placeholder View) resolved natively to 1x1 and CLOBBERED the
+        // healthy DEX answer (dex=(1080x1920), dexv=1 stayed live in the
+        // same store) → LocalWindowInfo.containerSize=(1,1) → boxSize
+        // NEGATIVE → the LazyVerticalGrid materialized ZERO cells → the
+        // Game screen rendered chrome-only (the #573 board band). The same
+        // poison-signature family as S27-W4 (degenerate DEX onLayout write
+        // rejected over a canonical frame) and the R-NEW-438 degenerate
+        // guards — an incomplete-emulation resolve never collapses a
+        // healthy measured contract. SCOPE (the cpustats A/B,
+        // run/m35/pristine_ab): the BROAD one-store form (any valid DEX
+        // answer overrides the native resolve) regressed cpustats — its
+        // nav button (Ll/x;, node 695) has an early 90x147 DEX answer
+        // that the native image-intrinsic re-measure legitimately refines
+        // to 236x147 (pin d200915c, matched M33+M34 machines); only the
+        // DEGENERATE side is rejected, healthy native refinements pass.
+        if (n->dex_measure_valid && n->dex_measured_w > 2 &&
+            n->dex_measured_h > 2 && final_w <= 2 && final_h <= 2) {
+            final_w = n->dex_measured_w;
+            final_h = n->dex_measured_h;
+        }
         n->measured_width = final_w;
         n->measured_height = final_h;
+        ::miniandroid::framework::m35_geo_trace(n, "inf-final");
         // G12 diagnostic (opt-in): measure result — level 3.
         if (getenv("U007_LAYOUT_DEBUG") &&
             std::string(getenv("U007_LAYOUT_DEBUG") ? getenv("U007_LAYOUT_DEBUG") : "") == "3") {
@@ -4921,6 +4951,7 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
         auto* n = views->find_node(t.id);
         if (!n) continue;
         n->measured_left = t.left; n->measured_top = t.top;
+        ::miniandroid::framework::m35_geo_trace_rect(n, "inf-taskwalk", t.left, t.top, t.left + t.width, t.top + t.height);
         n->measured_width = t.width; n->measured_height = t.height;
         n->measured_right = t.left + t.width;
         n->measured_bottom = t.top + t.height;
@@ -5122,6 +5153,7 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
                     // row node geometry (the walk writes these at Task pop —
                     // the row Task is never pushed; cells carry the walk).
                     row->measured_left = cl; row->measured_top = y_cur;
+                    ::miniandroid::framework::m35_geo_trace_rect(row, "inf-row", cl, y_cur, cl + cw, y_cur + row_h);
                     row->measured_width = cw;
                     row->measured_right = cl + cw;
                     row->measured_bottom = y_cur + row_h;
@@ -5306,6 +5338,7 @@ void LayoutInflater::measure_layout(framework::ViewShadow* views, uint32_t root_
                     // re-measure — record the final main size on the node so
                     // evidence/dumps see post-weight measured dims.
                     cn->measured_width = w;
+                    ::miniandroid::framework::m35_geo_trace(cn, "inf-weight");
                     // LAYOUT-PIPE-001 (#606 D-wave): AOSP LinearLayout
                     // layoutHorizontal RTL law — the whole row mirrors:
                     // every child sits at the mirrored distance from the

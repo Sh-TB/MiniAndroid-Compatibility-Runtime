@@ -294,6 +294,7 @@ bool DalvikExecutionEngine::bridge_app_runtime_p4(DalvikBridgeFrame& fr) {
                 // (View.java onMeasure → setMeasuredDimension); the same
                 // values must answer getMeasuredWidth/Height and drive the
                 // renderer without waiting for a later copy pass.
+                ::miniandroid::framework::m35_geo_trace(n, "p4-onestore");
                 n->measured_width = n->dex_measured_w;
                 n->measured_height = n->dex_measured_h;
             }

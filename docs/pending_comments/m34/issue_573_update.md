@@ -70,3 +70,7 @@ The 51x/run `AbortFlowException` (`La;` extends CancellationException, no-op fil
 ## 6. Next engineering priority (M35 candidate)
 
 The 1×1 writer: a per-layout trace on ComposeView node 1547 → the wrap_content size-resolution law → `LocalWindowInfo.containerSize` healthy → `boxSize` positive → the LazyVerticalGrid's first subcompose. The board band remains NOT claimed until cells materialize with visual evidence.
+
+## Publication record (M35 session, token verified as Sh-TB)
+- Published to #573: https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/573#issuecomment-7825283293 (comment 7825283293, 2026-12-18T00:05:13Z)
+- Readback verified: body sha256 byte-match; issue state open (by design — the board band is NOT claimed).

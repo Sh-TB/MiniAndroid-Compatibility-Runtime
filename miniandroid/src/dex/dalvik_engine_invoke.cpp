@@ -9482,6 +9482,7 @@ bool DalvikExecutionEngine::dispatch_custom_view_measure(
             node->dex_measure_valid = true;
             node->dex_measured_w = out_w;
             node->dex_measured_h = out_h;
+            ::miniandroid::framework::m35_geo_trace(node, "invoke-f496");
             node->measured_width = out_w;
             node->measured_height = out_h;
         }
@@ -10129,6 +10130,7 @@ bool DalvikExecutionEngine::dispatch_view_lifecycle_once(
         if (ok) {
             dispatched_any = true;
             if (node->dex_measure_valid) {
+                ::miniandroid::framework::m35_geo_trace(node, "invoke-f096");
                 node->measured_width = node->dex_measured_w;
                 node->measured_height = node->dex_measured_h;
             }

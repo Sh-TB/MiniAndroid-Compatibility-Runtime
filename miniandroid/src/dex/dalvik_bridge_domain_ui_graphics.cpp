@@ -6126,6 +6126,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                         int nw = 0, nh = 0;
                                         if (rt.inflater().measure_view_spec(
                                                 vs, child, cw2, ch2, nw, nh)) {
+                                            ::miniandroid::framework::m35_geo_trace(cn, "uig-f304-native");
                                             cn->dex_measured_w = nw;
                                             cn->dex_measured_h = nh;
                                             cn->dex_measure_valid = true;
@@ -6149,6 +6150,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                                ? (ch2 & 0x3FFFFFFF)
                                                : 0);
                                 cn->dex_measure_valid = true;
+                                ::miniandroid::framework::m35_geo_trace(cn, "uig-spec-resolve");
                                 cn->measured_width = cn->dex_measured_w;
                                 cn->measured_height = cn->dex_measured_h;
                                 }  // F-NEW-304: the native class law won
@@ -6240,6 +6242,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                     cn->dex_measured_w = nw;
                                     cn->dex_measured_h = nh;
                                     cn->dex_measure_valid = true;
+                                    ::miniandroid::framework::m35_geo_trace(cn, "uig-f304-native2");
                                     cn->measured_width = nw;
                                     cn->measured_height = nh;
                                     f304_mark_subtree(child);
@@ -6250,6 +6253,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                         cn->dex_measured_w = dsize(cs_w);
                         cn->dex_measured_h = dsize(cs_h);
                         cn->dex_measure_valid = true;
+                        ::miniandroid::framework::m35_geo_trace(cn, "uig-default");
                         cn->measured_width = cn->dex_measured_w;
                         cn->measured_height = cn->dex_measured_h;
                         }  // F-NEW-304: the native class law won
@@ -6334,6 +6338,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                         self->dex_measured_w = mw2;
                         self->dex_measured_h = mh2;
                         self->dex_measure_valid = true;
+                        ::miniandroid::framework::m35_geo_trace(self, "uig-self-spec");
                         self->measured_width = mw2;
                         self->measured_height = mh2;
                         if (std::getenv("MINIANDROID_C97_LAYOUT_DIAG") &&
@@ -6396,6 +6401,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                         self->dex_measured_w = mw;
                         self->dex_measured_h = mh;
                         self->dex_measure_valid = true;
+                        ::miniandroid::framework::m35_geo_trace(self, "uig-self");
                         self->measured_width = mw;
                         self->measured_height = mh;
                     }
@@ -12606,6 +12612,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                     n->dex_measured_w = cw2;
                                     n->dex_measured_h = ch2;
                                     n->dex_measure_valid = true;
+                                    ::miniandroid::framework::m35_geo_trace(n, "uig-r440-canon");
                                     n->measured_width = cw2;
                                     n->measured_height = ch2;
                                 }
@@ -12688,6 +12695,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                     n->dex_measured_w = default_size(args[1].int_val, true);
                     n->dex_measured_h = default_size(args[2].int_val, false);
                     n->dex_measure_valid = true;
+                    ::miniandroid::framework::m35_geo_trace(n, "uig-r347-default");
                     n->measured_width = n->dex_measured_w;
                     n->measured_height = n->dex_measured_h;
                     if (std::getenv("MINIANDROID_PROBE") &&
@@ -12840,6 +12848,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                                    : 0);
                                     }
                                     cn->dex_measure_valid = true;
+                                    ::miniandroid::framework::m35_geo_trace(cn, "uig-child-spec");
                                     cn->measured_width = cn->dex_measured_w;
                                     cn->measured_height = cn->dex_measured_h;
                                 }

@@ -16,6 +16,8 @@
 
 #include <cstdint>
 #include <climits>  // INT_MIN (ViewNode geometry sentinels)
+#include <cstdio>   // M35: the GEO-WRITE probe (fprintf)
+#include <cstdlib>  // M35: the GEO-WRITE probe (getenv/strtoul)
 #include <map>
 #include <string>
 #include <utility>
@@ -807,6 +809,59 @@ namespace miniandroid { namespace framework {
         bool include_font_pad = true;
         bool elegant_text_height = false;
     };
+
+    // ── M35 (#573): THE 1×1 WRITER PROBE — env-gated geometry watcher ──
+    // MINIANDROID_GEO_TRACE=<view_id> instruments every measured_* writer
+    // site (framework/bridge/inflater TUs) plus the render-walk observers;
+    // =0 traces ALL views. Default-off (one branch when unset): default
+    // runs are byte-inert — the MINIANDROID_EXC_CALLERS diagnostic-law
+    // shape. Bounded 400 lines/thread. Answers "who writes the ComposeView's
+    // collapsed 1x1" (the M34 scoped probe: the wrap_content size-resolution
+    // path; evidence run/m34/dooz/fix_census.stderr.log:31563).
+    inline long m35_geo_target() {
+        static const long t = [] {
+            const char* e = std::getenv("MINIANDROID_GEO_TRACE");
+            return e ? (long)std::strtoul(e, nullptr, 10) : -1L;
+        }();
+        return t;
+    }
+    inline bool m35_geo_match(uint32_t id) {
+        const long t = m35_geo_target();
+        return t == 0 || (t > 0 && (uint32_t)t == id);
+    }
+    inline void m35_geo_trace(const ViewNode* n, const char* site) {
+        if (n == nullptr || !m35_geo_match(n->view_id)) return;
+        static thread_local int budget = 0;
+        if (budget >= 400) return;
+        ++budget;
+        std::fprintf(stderr,
+                     "[GEO-WRITE] view=%u class=%s site=%s "
+                     "pre=(%d,%d %dx%d) dexv=%d dex=(%dx%d) lp=(%d,%d) "
+                     "laid=%d\n",
+                     n->view_id, n->class_desc.c_str(), site,
+                     n->measured_left, n->measured_top,
+                     n->measured_width, n->measured_height,
+                     (int)n->dex_measure_valid, n->dex_measured_w,
+                     n->dex_measured_h, n->lp_width, n->lp_height,
+                     (int)n->laid_out);
+    }
+    inline void m35_geo_trace_rect(const ViewNode* n, const char* site,
+                                    int l, int t, int r, int b) {
+        if (n == nullptr || !m35_geo_match(n->view_id)) return;
+        static thread_local int budget = 0;
+        if (budget >= 400) return;
+        ++budget;
+        std::fprintf(stderr,
+                     "[GEO-WRITE] view=%u class=%s site=%s "
+                     "rect=(%d,%d %dx%d) pre=(%d,%d %dx%d) dexv=%d "
+                     "dex=(%dx%d) lp=(%d,%d) laid=%d\n",
+                     n->view_id, n->class_desc.c_str(), site, l, t,
+                     r - l, b - t, n->measured_left, n->measured_top,
+                     n->measured_width, n->measured_height,
+                     (int)n->dex_measure_valid, n->dex_measured_w,
+                     n->dex_measured_h, n->lp_width, n->lp_height,
+                     (int)n->laid_out);
+    }
 
 }} // namespace miniandroid::framework
 
