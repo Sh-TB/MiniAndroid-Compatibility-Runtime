@@ -4178,6 +4178,42 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                     cache_it = asset_lines_cache.find(asset_name);
                 }
             }
+            // ── M36 (#284/MG-079 sibling, the /proc-zero root cause) ──
+            // file:-backed streams serve REAL host bytes. The F-104
+            // FileInputStream law registers the stream under
+            // "file:<host-path>", but this lazy loader only knew the
+            // __proc__ generator and the APK asset table — the host file
+            // was looked up as an APK asset (predictable MISS),
+            // readLine returned null at once, the app's parseInt threw,
+            // and the catch-all answered 0: the CPU Stats "0 MHz /
+            // 0%" face despite the data root serving real kHz values.
+            // The one-byte-source law: cached_asset_bytes already reads
+            // "file:" keys from disk (the SAME authority the stream-read
+            // laws use, with the mtime/size freshness stamp); split its
+            // bytes into lines here.
+            if (asset_name.rfind("file:", 0) == 0) {
+                const std::string content = cached_asset_bytes(asset_name);
+                std::vector<std::string> f104_lines;
+                std::string f104_cur;
+                for (char c : content) {
+                    if (c == '\n') {
+                        f104_lines.push_back(f104_cur);
+                        f104_cur.clear();
+                    } else if (c != '\r') {
+                        f104_cur += c;
+                    }
+                }
+                if (!f104_cur.empty()) f104_lines.push_back(f104_cur);
+                static thread_local uint64_t m36_fis_n = 0;
+                if (m36_fis_n++ < 24)
+                    std::cerr << "[M36-FIS-READ] readLine over host file \""
+                              << asset_name.substr(5)
+                              << "\" — " << f104_lines.size() << " lines"
+                              << std::endl;
+                asset_lines_cache.emplace(asset_name,
+                                          std::move(f104_lines));
+                cache_it = asset_lines_cache.find(asset_name);
+            } else {
             // Load from APK.
             std::vector<std::string> lines;
             // A62 LAW (A1–A104 transfer alignment): asset bytes come from the
@@ -4214,6 +4250,7 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             }
             asset_lines_cache[asset_name] = std::move(lines);
             cache_it = asset_lines_cache.find(asset_name);
+            }
         }
         const auto& lines = cache_it->second;
         if (line_idx >= lines.size()) {

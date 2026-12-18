@@ -87,7 +87,13 @@ struct ExecutionConfig {
     // status IMPLEMENTED/STUBBED/MISSING/ERROR) to <output>/api_calls.json.
     // This is the LIVE dispatch surface — ground truth that pairs with the
     // static served-API extraction in tools/architecture/.
-    bool dump_api_trace = false;
+    // M36 (the M35 blind-spot correction): DEFAULT-ON. The SUCCESS message
+    // cites api_calls.json as the per-call truth, but the file was only
+    // written behind --dump-api-trace — a default run pointed readers at an
+    // artifact that never existed (the M35 campaign read engine-stage
+    // api_trace.json instead and concluded api_calls=0 for the span class).
+    // The ring is cap-bounded (api_call_trace_cap), so the dump stays cheap.
+    bool dump_api_trace = true;
     // UNIFIED_011.2 CLICK-TEST (§10/§11): generic touch probe. After the first
     // frame is captured, dispatch a real click on every view with a registered
     // listener, re-render, and record which clicks change pixels (L9→L12:

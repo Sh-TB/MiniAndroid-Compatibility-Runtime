@@ -488,6 +488,114 @@ int main() {
                ok, "runs=" + std::to_string(runs.size()));
     }
 
+    // ── G. M36 RelativeSizeSpan (the M35 discovery, #284/MG-079) ──────
+    {
+        std::map<std::string, int32_t> ints;
+        std::map<std::string, float> floats;
+        std::map<std::string, std::string> strs;
+        auto i_field = [&](const char* f) -> std::optional<int32_t> {
+            auto it = ints.find(f);
+            return it == ints.end() ? std::nullopt
+                                    : std::optional<int32_t>(it->second);
+        };
+        auto s_field = [&](const char* f) -> std::optional<std::string> {
+            auto it = strs.find(f);
+            return it == strs.end() ? std::nullopt
+                                    : std::optional<std::string>(it->second);
+        };
+        auto f_field = [&](const char* f) -> std::optional<float> {
+            auto it = floats.find(f);
+            return it == floats.end() ? std::nullopt
+                                      : std::optional<float>(it->second);
+        };
+        // G1: the FLOAT face — a 0.3f proportion maps to a SPAN_REL_SIZE
+        // record carrying rel.
+        floats["mProportion"] = 0.3f;
+        auto r = miniandroid::text::span_object_to_record(
+            "Landroid/text/style/RelativeSizeSpan;", 11, 3, 9, i_field,
+            s_field, f_field);
+        record("G1 RelativeSizeSpan mProportion=0.3f -> REL_SIZE rel=0.3",
+               r.has_value() &&
+                   r->kind == miniandroid::text::SPAN_REL_SIZE &&
+                   r->rel > 0.299f && r->rel < 0.301f &&
+                   r->span_oid == 11);
+        // G2: the raw INT-bits face (a const push without proto
+        // conversion). 1061997773 == 0x3F4CCCCD == 0.8f — the EXACT CPU
+        // Stats constant: the annotation regions render at 80% size.
+        floats.clear();
+        ints["mProportion"] = 1061997773;
+        r = miniandroid::text::span_object_to_record(
+            "Landroid/text/style/RelativeSizeSpan;", 11, 3, 9, i_field,
+            s_field, f_field);
+        record("G2 the INT-bits face 0x3F4CCCCD decodes to rel=0.8 "
+               "(the CPU Stats constant)",
+               r.has_value() && r->rel > 0.79f && r->rel < 0.81f);
+        // G3: no proportion stored -> the honest no-record (the OLD
+        // behavior every cpustats run showed: setSpan no-op).
+        ints.clear();
+        r = miniandroid::text::span_object_to_record(
+            "Landroid/text/style/RelativeSizeSpan;", 11, 3, 9, i_field,
+            s_field, f_field);
+        record("G3 no mProportion on the heap -> no record (honest)",
+               !r.has_value());
+    }
+    {
+        // G4: the wire round-trip carries the scale field; a LINK record
+        // with a comma-bearing URL survives the extra field (URL stays
+        // last).
+        std::vector<StyledSpan> in = {
+            {miniandroid::text::SPAN_REL_SIZE, 2, 7, 42, "", 0.3f},
+            {miniandroid::text::SPAN_LINK, 0, 4, 43,
+             "https://example.org/a,b", 0.0f}};
+        const std::string wire = miniandroid::text::format_span_records(in);
+        std::vector<StyledSpan> out;
+        bool ok = miniandroid::text::parse_span_records(wire, &out) &&
+                  out.size() == 2;
+        if (ok) {
+            ok = out[0].kind == miniandroid::text::SPAN_REL_SIZE &&
+                 out[0].rel > 0.299f && out[0].rel < 0.301f &&
+                 out[1].kind == miniandroid::text::SPAN_LINK &&
+                 out[1].url == "https://example.org/a,b" &&
+                 out[1].rel == 0.0f;
+        }
+        record("G4 wire round-trip: rel field + URL-last both survive",
+               ok);
+    }
+    {
+        // G5: split_styled_runs marks the covered words with rel=0.3 and
+        // keeps the base run at 0 (the cpustats face: '0 MHz  [Core 1:
+        // 0%]' with the bracket region at 30%).
+        const std::string src = "0 MHz  [Core 1: 0%]";
+        std::vector<StyledSpan> sp = {
+            {miniandroid::text::SPAN_REL_SIZE, 6, 19, 42, "", 0.3f}};
+        std::vector<StyledRun> runs;
+        miniandroid::text::split_styled_runs(src, src, 0, src.size(), sp,
+                                             &runs);
+        bool ok = runs.size() == 2 && runs[0].rel == 0.0f &&
+                  runs[1].rel > 0.299f && runs[1].rel < 0.301f;
+        record("G5 REL_SIZE run: base run rel=0, bracket run rel=0.3",
+               ok, "runs=" + std::to_string(runs.size()));
+    }
+    {
+        // G6: two overlapping REL_SIZE spans compose by PRODUCT (AOSP
+        // applies each updateMeasureState in order: 0.5 * 0.3 = 0.15). The
+        // word split is at SPACES — 'aaaa' is one word, so one run carries
+        // the product (per-word granularity, the documented run law).
+        const std::string src = "aaaa";
+        std::vector<StyledSpan> sp = {
+            {miniandroid::text::SPAN_REL_SIZE, 0, 4, 42, "", 0.5f},
+            {miniandroid::text::SPAN_REL_SIZE, 1, 3, 43, "", 0.3f}};
+        std::vector<StyledRun> runs;
+        miniandroid::text::split_styled_runs(src, src, 0, src.size(), sp,
+                                             &runs);
+        bool ok = runs.size() == 1 && runs[0].rel > 0.14f &&
+                  runs[0].rel < 0.16f;
+        record("G6 overlapping REL_SIZE spans compose by product (0.15)",
+               ok, "runs=" + std::to_string(runs.size()) +
+                        " rel=" + (runs.empty() ? "-" :
+                                   std::to_string(runs[0].rel)));
+    }
+
     std::cout << "\ns44 styled-span laws: " << g_pass << " pass, " << g_fail
               << " fail\n";
     return g_fail == 0 ? 0 : 1;

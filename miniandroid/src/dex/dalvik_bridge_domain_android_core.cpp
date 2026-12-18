@@ -6318,6 +6318,60 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         return true;
     }
 
+    // ── M36 (#284/MG-079, the M35 discovery): the framework-span ──────
+    // CONSTRUCTOR law. AOSP span objects carry their configuration as
+    // instance fields (RelativeSizeSpan.mProportion, StyleSpan.mStyle,
+    // TypefaceSpan.mFamily, URLSpan.mURL, AbsoluteSizeSpan.mSize). The
+    // DEX-absent class's <init> previously fell to the unclaimed tail:
+    // the object stayed zero-filled, setSpan's span_object_to_record read
+    // a MISSING field, and the span silently degraded to the honest
+    // no-op (cpustats: RelativeSizeSpan(0.3f) ×4 → flat render). Law:
+    // store the AOSP field from the constructor arg so setSpan can map
+    // the paint record. args[0] = receiver; the payload keeps its native
+    // DalvikValue type (FLOAT32 stores for (F), INT32 for (I), STRING_REF
+    // for (Ljava/lang/String;)).
+    if (method == "<init>" && args.size() >= 2 &&
+        args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0 &&
+        class_name.rfind("Landroid/text/style/", 0) == 0 &&
+        heap_.has_object(args[0].object_id)) {
+        const uint32_t m36_span_oid = args[0].object_id;
+        const DalvikValue& m36_pay = args[1];
+        const char* m36_field = nullptr;
+        if (class_name == "Landroid/text/style/RelativeSizeSpan;") {
+            // AOSP: RelativeSizeSpan(float proportion) — mProportion.
+            m36_field = "mProportion";
+        } else if (class_name == "Landroid/text/style/StyleSpan;") {
+            // AOSP: StyleSpan(int style) — mStyle.
+            m36_field = "mStyle";
+        } else if (class_name == "Landroid/text/style/AbsoluteSizeSpan;") {
+            // AOSP: AbsoluteSizeSpan(int size) — mSize.
+            m36_field = "mSize";
+        } else if (class_name == "Landroid/text/style/TypefaceSpan;" ||
+                   class_name == "Landroid/text/style/URLSpan;") {
+            // AOSP: TypefaceSpan(String family) — mFamily;
+            //           URLSpan(String url) — mURL.
+            m36_field =
+                class_name == "Landroid/text/style/TypefaceSpan;" ? "mFamily"
+                                                                 : "mURL";
+        }
+        if (m36_field != nullptr &&
+            (m36_pay.type == DalvikType::INT32 ||
+             m36_pay.type == DalvikType::FLOAT32 ||
+             m36_pay.type == DalvikType::STRING_REF ||
+             m36_pay.type == DalvikType::INT64)) {
+            // The raw int-bits face of a float payload (a const push the
+            // proto conversion did not reach) is stored as INT32 bits —
+            // span_object_to_record decodes it (0.3f == 0x3F4CCCCD).
+            heap_.set_object_field(m36_span_oid, m36_field, m36_pay);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        // Two-arg span constructors (e.g. ScaleXSpan, AbsoluteSizeSpan(int,
+        // boolean)) and argless ones (UnderlineSpan) keep the old tail —
+        // no field identity to store, no claim.
+    }
+
     // ── F-NEW-644 (#599 CS-3): SpannableStringBuilder joins the real
     // char-accumulation arm (the sb_value heap convention). The app
     // builds EVERY screen string through SpannableStringBuilder and
@@ -6363,13 +6417,23 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                         return fv->string_val;
                     return std::nullopt;
                 };
+                // M36: the FLOAT face for RelativeSizeSpan.mProportion
+                // (the constructor law stores the FLOAT32 payload).
+                auto float_field = [&](const char* fn) -> std::optional<float> {
+                    auto fv = heap_.get_object_field(what.object_id, fn);
+                    if (fv.has_value() && fv->type == DalvikType::FLOAT32)
+                        return fv->float_val;
+                    if (fv.has_value() && fv->type == DalvikType::FLOAT64)
+                        return (float)fv->double_val;
+                    return std::nullopt;
+                };
                 uint32_t s_start = args[2].type == DalvikType::INT32
                                        ? (uint32_t)args[2].int_val : 0;
                 uint32_t s_end = args[3].type == DalvikType::INT32
                                      ? (uint32_t)args[3].int_val : 0;
                 auto rec = miniandroid::text::span_object_to_record(
                     span_desc, what.object_id, s_start, s_end, int_field,
-                    str_field);
+                    str_field, float_field);
                 if (rec.has_value()) {
                     std::string cur;
                     if (heap_.get_object_field(sb_id, "__span_records__")

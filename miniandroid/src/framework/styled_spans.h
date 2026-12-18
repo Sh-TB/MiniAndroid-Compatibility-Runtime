@@ -45,6 +45,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdint>
+#include <cstring>
 #include <functional>
 #include <optional>
 #include <string>
@@ -61,6 +62,14 @@ enum SpanKind : uint8_t {
     SPAN_UNDERLINE = 3,  // UnderlineSpan / <u> — paints the underline bar
     SPAN_ITALIC = 4,     // StyleSpan(Typeface.ITALIC) — recorded, NO face
                          // (the honest italic frontier)
+    // M36 (#284/MG-079, the M35 discovery): RelativeSizeSpan(proportion)
+    // — updateMeasureState/updateDrawState both scale the paint text size
+    // by mProportion (AOSP text/style/RelativeSizeSpan.java). The run
+    // paint draws the range at size * rel; the advance is the shaped
+    // width at the SCALED size (draw-state truth; the base-size layout
+    // line box stays the honest measure frontier, same law as the other
+    // span kinds).
+    SPAN_REL_SIZE = 5,
 };
 
 struct StyledSpan {
@@ -69,6 +78,7 @@ struct StyledSpan {
     uint32_t end = 0;     // (UTF-8 coordinates — same string the draw sees)
     uint32_t span_oid = 0;  // originating span heap object (removeSpan law)
     std::string url;        // LINK only (URLSpan mURL / <a href>)
+    float rel = 0.0f;       // REL_SIZE only: RelativeSizeSpan mProportion
 };
 
 // ── parse_html_styled ─────────────────────────────────────────────────────
@@ -90,9 +100,12 @@ std::string parse_html_styled(const std::string& html,
 
 // ── The __span_records__ wire format ──────────────────────────────────────
 // Records separated by U+001F (unit separator); fields separated by ','.
-//   kind ',' start ',' end ',' span_oid [',' url]
-// The URL is the LAST field so its content never breaks the parse (URLs
-// may contain commas); span_oid 0 = anonymous (fromHtml records).
+//   kind ',' start ',' end ',' span_oid ',' scale [',' url]
+// M36: the SCALE field (RelativeSizeSpan mProportion; "0" for every other
+// kind) sits between span_oid and the URL. The URL is still the LAST field
+// so its content never breaks the parse (URLs may contain commas); a
+// 5-field tail is disambiguated by full-float parse (a scale parses whole;
+// a URL never does). span_oid 0 = anonymous (fromHtml records).
 std::string format_span_records(const std::vector<StyledSpan>& spans);
 bool parse_span_records(const std::string& wire,
                         std::vector<StyledSpan>* out);
@@ -114,15 +127,23 @@ bool remove_span_records_by_oid(std::string* wire, uint32_t oid);
 //                                       nothing (honest)
 //   Landroid/text/style/URLSpan;       field mURL -> SPAN_LINK + url
 //   Landroid/text/style/UnderlineSpan; -> SPAN_UNDERLINE
+//   Landroid/text/style/RelativeSizeSpan; (M36) field mProportion|proportion
+//                                       (FLOAT) -> SPAN_REL_SIZE + rel —
+//                                       updateMeasureState/updateDrawState
+//                                       both scale the paint size by the
+//                                       proportion (AOSP RelativeSizeSpan).
 //   anything else: no record (AOSP accepts any Object — many spans have no
 //   draw effect; the honest no-op).
-// int_field/str_field abstract the heap read (the bridge passes heap
-// lambdas, the test passes plain maps).
+// int_field/str_field/float_field abstract the heap read (the bridge passes
+// heap lambdas, the test passes plain maps). float_field defaults to an
+// absent reader — call sites predating M36 compile unchanged.
 std::optional<StyledSpan> span_object_to_record(
     const std::string& class_desc, uint32_t span_oid, uint32_t start,
     uint32_t end,
     const std::function<std::optional<int32_t>(const char*)>& int_field,
-    const std::function<std::optional<std::string>(const char*)>& str_field);
+    const std::function<std::optional<std::string>(const char*)>& str_field,
+    const std::function<std::optional<float>(const char*)>& float_field =
+        std::function<std::optional<float>(const char*)>());
 
 // ── split_styled_runs — the word-boundary run law the draw applies ────────
 // Given a laid-out line (line_text), the FULL source string (src), the
@@ -142,6 +163,8 @@ struct StyledRun {
     bool mono = false;
     bool underline = false;
     bool link = false;
+    // M36: RelativeSizeSpan — the run paints at size*rel (0 = base size).
+    float rel = 0.0f;
 };
 void split_styled_runs(const std::string& line_text, const std::string& src,
                        size_t src_start, size_t src_end,
@@ -465,6 +488,14 @@ inline std::string format_span_records(
         wire += std::to_string(s.end);
         wire += ',';
         wire += std::to_string(s.span_oid);
+        wire += ',';
+        // M36: the scale field — always written (0 for non-REL kinds) so
+        // the URL stays the unambiguous LAST field.
+        {
+            char buf[32];
+            std::snprintf(buf, sizeof buf, "%.6g", s.rel);
+            wire += buf;
+        }
         if (!s.url.empty()) {
             wire += ',';
             wire += s.url;
@@ -505,9 +536,29 @@ inline bool parse_span_records(const std::string& wire,
             } else {
                 s.span_oid = (uint32_t)strtoul(
                     rec.substr(c3 + 1, c4 - c3 - 1).c_str(), nullptr, 10);
-                s.url = rec.substr(c4 + 1);
+                const size_t c5 = rec.find(',', c4 + 1);
+                if (c5 != std::string::npos) {
+                    // M36: scale then URL (both present).
+                    s.rel = (float)strtod(rec.substr(c4 + 1, c5 - c4 - 1)
+                                             .c_str(),
+                                          nullptr);
+                    s.url = rec.substr(c5 + 1);
+                } else {
+                    // M36: one trailing field — scale or URL (the legacy
+                    // 4+URL shape). A scale parses whole as a float; a URL
+                    // never does ("https://…" stops at 'h').
+                    const std::string tail = rec.substr(c4 + 1);
+                    char* endp = nullptr;
+                    const double fv = strtod(tail.c_str(), &endp);
+                    if (endp != nullptr && *endp == '\0' &&
+                        endp != tail.c_str()) {
+                        s.rel = (float)fv;
+                    } else {
+                        s.url = tail;
+                    }
+                }
             }
-            if (s.kind > SPAN_ITALIC) return false;
+            if (s.kind > SPAN_REL_SIZE) return false;
             out->push_back(s);
         }
         if (r_end == std::string::npos) break;
@@ -539,7 +590,8 @@ inline std::optional<StyledSpan> span_object_to_record(
     const std::string& class_desc, uint32_t span_oid, uint32_t start,
     uint32_t end,
     const std::function<std::optional<int32_t>(const char*)>& int_field,
-    const std::function<std::optional<std::string>(const char*)>& str_field) {
+    const std::function<std::optional<std::string>(const char*)>& str_field,
+    const std::function<std::optional<float>(const char*)>& float_field) {
     StyledSpan s;
     s.start = start;
     s.end = end;
@@ -580,6 +632,32 @@ inline std::optional<StyledSpan> span_object_to_record(
         s.kind = SPAN_UNDERLINE;
         return s;
     }
+    // M36 (#284/MG-079): RelativeSizeSpan(float proportion) — the heap
+    // field is mProportion (the constructor law stores it; AOSP field
+    // name). int_field covers the INT-bits face (a raw const push without
+    // proto conversion), float_field the FLOAT one; proportion<=0 is the
+    // honest no-record (AOSP would divide by zero font sizes otherwise).
+    if (class_desc == "Landroid/text/style/RelativeSizeSpan;") {
+        std::optional<float> prop;
+        if (float_field) prop = float_field("mProportion");
+        if (!prop.has_value() && float_field)
+            prop = float_field("proportion");
+        if (!prop.has_value()) {
+            auto bits = int_field("mProportion");
+            if (bits.has_value()) {
+                // The raw int bits face: 0.8f == 1061997773 (0x3F4CCCCD —
+                // the exact CPU Stats constant).
+                float f;
+                std::memcpy(&f, &(*bits), sizeof f);
+                prop = f;
+            }
+        }
+        if (!prop.has_value() || *prop <= 0.0f || *prop > 100.0f)
+            return std::nullopt;  // honest: no proportion known
+        s.kind = SPAN_REL_SIZE;
+        s.rel = *prop;
+        return s;
+    }
     return std::nullopt;  // unknown span class: the honest no-op
 }
 
@@ -598,6 +676,7 @@ inline void split_styled_runs(const std::string& line_text,
         uint32_t off, len;
         size_t ws, we;   // aligned source range (we==0 -> unverified)
         bool bold, mono, underline, link;
+        float rel;       // M36: RelativeSizeSpan proportion (0 = base)
     };
     std::vector<Word> words;
     {
@@ -608,7 +687,7 @@ inline void split_styled_runs(const std::string& line_text,
             const size_t w0 = k;
             while (k < line_text.size() && line_text[k] != ' ') ++k;
             words.push_back({(uint32_t)w0, (uint32_t)(k - w0), 0, 0, false,
-                             false, false, false});
+                             false, false, false, 0.0f});
         }
     }
     if (words.empty()) return;
@@ -649,6 +728,14 @@ inline void split_styled_runs(const std::string& line_text,
                             w.underline = true;
                             any_styled = true;
                             break;
+                        case SPAN_REL_SIZE:
+                            // M36: AOSP applies every overlapping
+                            // RelativeSizeSpan's updateMeasureState in
+                            // order — the net effect is the PRODUCT of
+                            // the proportions.
+                            w.rel = w.rel != 0.0f ? w.rel * s.rel : s.rel;
+                            any_styled = true;
+                            break;
                         default: break;  // ITALIC: no face (honest)
                     }
                 }
@@ -664,7 +751,8 @@ inline void split_styled_runs(const std::string& line_text,
         if (!out->empty()) {
             StyledRun& last = out->back();
             if (last.bold == w.bold && last.mono == w.mono &&
-                last.underline == w.underline && last.link == w.link) {
+                last.underline == w.underline && last.link == w.link &&
+                last.rel == w.rel) {
                 last.len = w.off + w.len - last.off;
                 continue;
             }
@@ -676,6 +764,7 @@ inline void split_styled_runs(const std::string& line_text,
         r.mono = w.mono;
         r.underline = w.underline;
         r.link = w.link;
+        r.rel = w.rel;
         out->push_back(r);
     }
 }

@@ -691,6 +691,23 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
 
     // Copy metrics
     result.metrics = trace_engine_.get_metrics();
+    // ── M36 (the M35 blind-spot correction): the LIVE dispatch count ──
+    // metrics.api_calls_count counted only TraceEngine events of category
+    // "API" — the engine emits stage events under "SYSTEM", so the
+    // reported "API Calls" was a dead 0 on every run while thousands of
+    // app-level dispatches executed. The honest metric is the dalvik
+    // engine's status census (IMPLEMENTED + STUBBED + MISSING + ERROR —
+    // the same counters the stub-census message prints), so the report's
+    // number and the census message now agree by construction.
+    {
+        const uint64_t m36_disp =
+            dalvik_engine_.api_status_implemented() +
+            dalvik_engine_.api_status_stubbed() +
+            dalvik_engine_.api_status_missing() +
+            dalvik_engine_.api_status_error();
+        if (m36_disp > result.metrics.api_calls_count)
+            result.metrics.api_calls_count = m36_disp;
+    }
 
     // ────────────────────────────────────────────────────────────────────
     // S135 §24/§31: FINALIZE the boot trace — derive FIRST_DIVERGENCE from
@@ -5680,6 +5697,20 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                     if (rt.empty()) continue;
                                                     const bool run_bold =
                                                         node->text_bold || run.bold;
+                                                    // M36 (#284/MG-079, the
+                                                    // M35 discovery):
+                                                    // RelativeSizeSpan —
+                                                    // updateDrawState scales
+                                                    // the paint size by
+                                                    // mProportion; the run
+                                                    // draws and advances at
+                                                    // the SCALED size (same
+                                                    // baseline — AOSP keeps
+                                                    // the line's baseline).
+                                                    const float run_ts =
+                                                        run.rel != 0.0f
+                                                            ? ts * run.rel
+                                                            : ts;
                                                     int run_face = face_idx;
                                                     if (run.mono)
                                                         run_face = fonts::
@@ -5701,7 +5732,7 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                     // base draw (the S40 overlap
                                                     // face).
                                                     fonts::TextShaper::instance().draw(
-                                                        fb, rt, pen, v + above, ts,
+                                                        fb, rt, pen, v + above, run_ts,
                                                         run_col, run_bold,
                                                         run_face,
                                                         left, top, right, bottom);
@@ -5717,7 +5748,7 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                     if (run.underline || run.link) {
                                                         const float rw = fonts::
                                                             TextShaper::instance()
-                                                                .shape(rt, ts,
+                                                                .shape(rt, run_ts,
                                                                        run_bold,
                                                                        run_face)
                                                                 .width;
@@ -5733,7 +5764,7 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                         }
                                                     }
                                                     pen += fonts::TextShaper::instance()
-                                                               .shape(rt, ts, run_bold,
+                                                               .shape(rt, run_ts, run_bold,
                                                                       run_face)
                                                                .width;
                                                 }
