@@ -494,6 +494,42 @@ DalvikValue DalvikExecutionEngine::get_or_create_singleton(const std::string& cl
         font_scale.type = DalvikType::FLOAT32;
         font_scale.float_val = 1.0f;  // AOSP Configuration.setToDefaults()
         heap_.set_object_field(obj_id, "fontScale", font_scale);
+    } else if (class_desc == "Landroid/content/res/Configuration;") {
+        // M36 (the #573 board chain, root-caused 2026-12-18): the F-023
+        // fontScale=1.0 seeding above sat INSIDE the DisplayMetrics block
+        // — this split TU's get_or_create_singleton never had the
+        // Configuration branch the dormant monolith mirror carries
+        // (dalvik_engine.cpp:101330), so the Resources.getConfiguration()
+        // SINGLETON shipped with NO fontScale field. Live face (dooz,
+        // MINIANDROID_CFG_FS_TRACE): Lkk;.a(context) — the compose density
+        // factory — iget Configuration;->fontScale answered the fabricated
+        // 0.0 default → Lsw;(2.625, 0.0) → MultiParagraphLayoutCache packed
+        // InlineDensity(2.625, 0.0) from the FIRST text layout → post-tap
+        // (New Game) text relayouts degenerated (textLayoutResult=null,
+        // constraints=null, history→16k) → the uncaught draw-phase
+        // "could not provide TextLayoutResult" ISE storm → the 120s
+        // recomposition churn → the surface collapse to white. The fix is
+        // the mirror restoration: the monolith block, verbatim law.
+        DalvikValue screen_layout;
+        screen_layout.type = DalvikType::INT32;
+        screen_layout.int_val = 0x40;  // SCREENLAYOUT_SIZE_NORMAL
+        heap_.set_object_field(obj_id, "screenLayout", screen_layout);
+        DalvikValue orientation;
+        orientation.type = DalvikType::INT32;
+        orientation.int_val = 1;  // ORIENTATION_PORTRAIT
+        heap_.set_object_field(obj_id, "orientation", orientation);
+        // F-023 (AOSP Configuration.setToDefaults law): fontScale defaults
+        // to 1.0f on a fresh Configuration. Material3's non-linear font
+        // scaling path check()s "fontScale > 1" when the app opts into
+        // non-linear scaling — with an unset (0.0) fontScale the check
+        // throws "You should only apply non-linear scaling to font scales
+        // > 1" during the FIRST composition (dooz M1/i.f chain, Material3
+        // Typography init). Real devices report the user's fontScale
+        // (default 1.0 = no scaling).
+        DalvikValue cfg_font_scale;
+        cfg_font_scale.type = DalvikType::FLOAT32;
+        cfg_font_scale.float_val = 1.0f;  // AOSP Configuration.setToDefaults()
+        heap_.set_object_field(obj_id, "fontScale", cfg_font_scale);
     } else if (class_desc == "Ljava/io/File;") {
         DalvikValue path;
         path.type = DalvikType::STRING_REF;

@@ -1025,6 +1025,39 @@ bool DalvikExecutionEngine::execute_iget(uint32_t pc, InstructionTrace& trace) {
          * f141_is_null_receiver covers NULL_REF / OBJECT_REF-id-0 / INT32-0
          * typed null (F-141 + F-266a untyped-register law). */
         if (f141_is_null_receiver(obj_ref)) {
+            // ── M36 (DIAG-ONLY, env-gated MINIANDROID_SNAP_TRACE): the
+            // post-tap measure-phase NPE storm face — Lc41;.getValue pc=8
+            // reads Lmo1;.c on the NULL returned by Lho1;.s (the snapshot
+            // readable() resolver). Log the enclosing frame's registers
+            // (v0/v1 — the Lc41; receiver + the record) so the failing
+            // STATE OBJECT is identified, plus the top call frames.
+            {
+                static thread_local const bool m36_snap_on =
+                    diag_env("MINIANDROID_SNAP_TRACE");
+                if (m36_snap_on &&
+                    field_res.class_descriptor == "Lmo1;" &&
+                    field_res.field_name == "c") {
+                    static thread_local uint64_t m36_snap_n = 0;
+                    if (m36_snap_n++ < 24) {
+                        std::cerr << "[M36-SNAP] null-iget Lmo1;.c in "
+                                  << current_class_ << "."
+                                  << current_method_ << " pc=" << pc;
+                        for (int m36_ri = 0; m36_ri < 3; ++m36_ri) {
+                            DalvikValue m36_rv = get_register(m36_ri);
+                            if (m36_rv.type == DalvikType::OBJECT_REF)
+                                std::cerr << " v" << m36_ri << "=obj#"
+                                          << m36_rv.object_id;
+                        }
+                        auto m36s_frames = call_stack_.snapshot_top_first();
+                        for (size_t fi = 0;
+                             fi < m36s_frames.size() && fi < 8; ++fi)
+                            std::cerr << " <" << m36s_frames[fi].first
+                                      << "." << m36s_frames[fi].second
+                                      << ">";
+                        std::cerr << std::endl;
+                    }
+                }
+            }
             raise_synthetic_exception(
                 "Ljava/lang/NullPointerException;",
                 "Attempt to read from field '" + field_res.class_descriptor +
@@ -1133,6 +1166,35 @@ bool DalvikExecutionEngine::execute_iget(uint32_t pc, InstructionTrace& trace) {
                             std::cerr << " <" << s221_frames[fi].first << "."
                                       << s221_frames[fi].second << ">";
                         std::cerr << std::endl;
+                    }
+                }
+            }
+            // ── M36 (DIAG-ONLY, env-gated MINIANDROID_CFG_FS_TRACE): the
+            // Configuration.fontScale READ lifecycle. The post-tap text
+            // storm packs InlineDensity(2.625, 0.0) — a REAL density with
+            // fontScale 0. Lkk;.a(context) builds the compose Density from
+            // Resources.getConfiguration().fontScale; this probe pins every
+            // DEX-side read of that field (value + caller + receiver) so
+            // the 0.0 origin is evidence, not a guess.
+            {
+                static thread_local const bool m36_cfgfs_on =
+                    diag_env("MINIANDROID_CFG_FS_TRACE");
+                if (m36_cfgfs_on &&
+                    field_res.class_descriptor ==
+                        "Landroid/content/res/Configuration;" &&
+                    field_res.field_name == "fontScale") {
+                    static thread_local uint64_t m36_cfgfs_n = 0;
+                    if (m36_cfgfs_n++ < 300) {
+                        std::cerr << "[M36-CFGFS] READ obj#"
+                                  << obj_ref.object_id << " val="
+                                  << (field_val.has_value() &&
+                                              field_val->type ==
+                                                  DalvikType::FLOAT32
+                                          ? field_val->float_val
+                                          : -99999.0f)
+                                  << " caller=" << current_class_ << "."
+                                  << current_method_ << " pc=" << pc
+                                  << std::endl;
                     }
                 }
             }
@@ -1598,6 +1660,39 @@ bool DalvikExecutionEngine::execute_iget_object(uint32_t pc, InstructionTrace& t
      * the iget arm (field resolved first, then the null check; issue #381
      * face d). The old path answered a silent null default. */
     if (f141_is_null_receiver(obj_ref)) {
+        // ── M36 (DIAG-ONLY, env-gated MINIANDROID_SNAP_TRACE): the
+        // post-tap measure-phase NPE face — Lc41;.getValue pc=8 reads
+        // Lmo1;.c on the NULL returned by Lho1;.s (the snapshot readable()
+        // resolver). Log the enclosing frame's registers + the call chain
+        // so the failing STATE OBJECT and the snapshot context are named.
+        {
+            static thread_local const bool m36_snap_on =
+                diag_env("MINIANDROID_SNAP_TRACE");
+            if (m36_snap_on &&
+                field_res.class_descriptor == "Lmo1;" &&
+                field_res.field_name == "c") {
+                static thread_local uint64_t m36_snap_n = 0;
+                if (m36_snap_n++ < 24) {
+                    std::cerr << "[M36-SNAP] null-iget-object Lmo1;.c in "
+                              << current_class_ << "."
+                              << current_method_ << " pc=" << pc;
+                    for (int m36_ri = 0; m36_ri < 4; ++m36_ri) {
+                        DalvikValue m36_rv = get_register(m36_ri);
+                        if (m36_rv.type == DalvikType::OBJECT_REF &&
+                            m36_rv.object_id != 0)
+                            std::cerr << " v" << m36_ri << "=obj#"
+                                      << m36_rv.object_id;
+                    }
+                    auto m36s_frames = call_stack_.snapshot_top_first();
+                    for (size_t fi = 0;
+                         fi < m36s_frames.size() && fi < 8; ++fi)
+                        std::cerr << " <" << m36s_frames[fi].first
+                                  << "." << m36s_frames[fi].second
+                                  << ">";
+                    std::cerr << std::endl;
+                }
+            }
+        }
         raise_synthetic_exception(
             "Ljava/lang/NullPointerException;",
             "Attempt to read from field '" + field_res.class_descriptor +
@@ -2425,6 +2520,37 @@ bool DalvikExecutionEngine::execute_iput(uint32_t pc, InstructionTrace& trace) {
                           << " val=" << dalvik_value_to_string(src_val)
                           << " caller=" << current_class_ << "."
                           << current_method_ << " pc=" << pc << std::endl;
+            }
+        }
+    }
+
+    // ── M36 (DIAG-ONLY, env-gated MINIANDROID_CFG_FS_TRACE): the WRITE twin
+    // of the fontScale lifecycle probe — every DEX-side iput into
+    // Configuration.fontScale (value + caller + receiver). The seeded 1.0
+    // (S222-A new-instance + F-023 singleton) becoming 0.0 must have a
+    // writer; this probe names it.
+    {
+        static thread_local const bool m36_cfgw_on =
+            diag_env("MINIANDROID_CFG_FS_TRACE");
+        if (m36_cfgw_on && field_res.resolved &&
+            field_res.class_descriptor ==
+                "Landroid/content/res/Configuration;" &&
+            field_res.field_name == "fontScale") {
+            static thread_local uint64_t m36_cfgw_n = 0;
+            if (m36_cfgw_n++ < 100) {
+                std::cerr << "[M36-CFGFS] WRITE obj#" << obj_ref.object_id
+                          << " val="
+                          << (src_val.type == DalvikType::FLOAT32
+                                  ? src_val.float_val
+                                  : -99999.0f)
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc;
+                auto m36w_frames = call_stack_.snapshot_top_first();
+                for (size_t fi = 0;
+                     fi < m36w_frames.size() && fi < 6; ++fi)
+                    std::cerr << " <" << m36w_frames[fi].first << "."
+                              << m36w_frames[fi].second << ">";
+                std::cerr << std::endl;
             }
         }
     }

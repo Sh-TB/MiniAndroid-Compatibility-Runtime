@@ -1905,6 +1905,29 @@ bool DalvikExecutionEngine::execute_invoke_static(uint32_t pc, InstructionTrace&
         }
     }
 
+    // ── M36 (DIAG-ONLY, env-gated MINIANDROID_CFG_FS_TRACE): the
+    // InlineDensity PACKER ARGS probe. Lsg0;.a(FF)J packs (density,
+    // fontScale) into the long the MultiParagraphLayoutCache stores; the
+    // post-tap storm face InlineDensity(2.625, 0.0) is packed HERE. Log
+    // the two floats with the caller so the fontScale=0 producer is the
+    // exact call site, not an inference.
+    {
+        static thread_local const bool m36_pack_on =
+            diag_env("MINIANDROID_CFG_FS_TRACE");
+        if (m36_pack_on && class_name == "Lsg0;" && method_name == "a" &&
+            args.size() == 2 &&
+            args[0].type == DalvikType::FLOAT32 &&
+            args[1].type == DalvikType::FLOAT32) {
+            static thread_local uint64_t m36_pack_n = 0;
+            if (m36_pack_n++ < 120) {
+                std::cerr << "[M36-PACK] Lsg0;.a(density=" << args[0].float_val
+                          << ", fontScale=" << args[1].float_val
+                          << ") caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc << std::endl;
+            }
+        }
+    }
+
     // EXP-088+ F4: Trace invoke-static for $default$ methods (desugared interface defaults)
     // to verify overload resolution and arg count correctness.
     if (diag_env("MINIANDROID_EXP088_TRACE") && method_name.find("$default$") != std::string::npos) {

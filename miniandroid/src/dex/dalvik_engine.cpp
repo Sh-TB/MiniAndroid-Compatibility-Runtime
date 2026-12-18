@@ -76742,6 +76742,32 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             set_if("screenHeightDp", (int32_t)cfg.screenHeightDp);
             set_if("smallestScreenWidthDp",
                    (int32_t)cfg.smallestScreenWidthDp);
+            // ── M36 (DIAG-ONLY, env-gated MINIANDROID_CFG_FS_TRACE): the
+            // fontScale ANSWER probe — the value the compose density chain
+            // (Lkk;.a → new Lsw;(density, fontScale) → the text cache)
+            // reads here. The post-tap storm packs InlineDensity(2.625,
+            // 0.0); if this answer is 1.0 the zero producer is elsewhere.
+            {
+                static thread_local const bool m36_gc_on =
+                    diag_env("MINIANDROID_CFG_FS_TRACE");
+                if (m36_gc_on) {
+                    static thread_local uint64_t m36_gc_n = 0;
+                    if (m36_gc_n++ < 300) {
+                        auto m36_fs =
+                            heap_.get_object_field(result.object_id,
+                                                   "fontScale");
+                        std::cerr << "[M36-GCFG] getConfiguration -> obj#"
+                                  << result.object_id << " fontScale="
+                                  << (m36_fs.has_value() &&
+                                              m36_fs->type ==
+                                                  DalvikType::FLOAT32
+                                          ? m36_fs->float_val
+                                          : -99999.0f)
+                                  << " densityDpi=" << (int32_t)cfg.density
+                                  << std::endl;
+                    }
+                }
+            }
             // ── CONT-102 legacy note superseded by C9-22: the old code
             // answered densityDpi=160 here (the "ONE identity" comment
             // pointed at display_shadow's 160 — itself the divergence).
