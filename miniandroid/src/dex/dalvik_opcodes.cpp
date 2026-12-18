@@ -3471,6 +3471,42 @@ bool DalvikExecutionEngine::execute_sget_object(uint32_t pc, InstructionTrace& t
                               << std::endl;
             }
         }
+        // ────────────────────────────────────────────────────────────────────
+        // M37 (DIAG-ONLY, env-gated MINIANDROID_SNAP2_TRACE, #573): the
+        // snapshot statics' liveness. Lho1;.h (currentSnapshot) answers
+        // `threadSnapshot.get() ?: globalSnapshot` — for a null return BOTH
+        // Lkc;.e (the thread-local get) and the Lho1;.j static
+        // (globalSnapshot, sput by <clinit> at its tail) must read null.
+        // Log every Lho1;.{j,b,c} sget-object (storage hit + oid + type)
+        // with the caller so the null window is pinned to an instruction
+        // sequence. Byte-inert when the env is unset; bounded to 20000 rows.
+        // ────────────────────────────────────────────────────────────────────
+        if (field_res.class_descriptor == "Lho1;" &&
+            (field_res.field_name == "j" || field_res.field_name == "b" ||
+             field_res.field_name == "c")) {
+            static thread_local const bool m37s_on =
+                std::getenv("MINIANDROID_SNAP2_TRACE") != nullptr;
+            if (m37s_on) {
+                static thread_local uint64_t m37s_n = 0;
+                if (m37s_n++ < 20000) {
+                    std::cerr << "[M37-SGET] #" << m37s_n << " Lho1;."
+                              << field_res.field_name
+                              << " caller=" << current_class_ << "."
+                              << current_method_ << " pc=" << pc
+                              << " seq=" << instruction_sequence_
+                              << " storage_hit="
+                              << (it != static_field_storage_.end() ? 1 : 0)
+                              << " oid="
+                              << (it != static_field_storage_.end()
+                                      ? it->second.object_id : 0)
+                              << " type="
+                              << (it != static_field_storage_.end()
+                                      ? static_cast<int>(it->second.type)
+                                      : -1)
+                              << std::endl;
+                }
+            }
+        }
         // R-NEW-561 (CONT-42 TRAIN 8): JVM static-field resolution law —
         // the static lives on its DECLARER (JVM sget resolution walks the
         // superclass chain). [SGET-MISS] evidence (this wave): the read key

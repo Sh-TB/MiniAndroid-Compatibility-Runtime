@@ -3676,9 +3676,59 @@ bool DalvikExecutionEngine::execute_return_object(uint32_t pc, InstructionTrace&
         }
     }
 
+    // ────────────────────────────────────────────────────────────────────────
+    // M37 (DIAG-ONLY, env-gated MINIANDROID_SNAP2_TRACE, #573): the compose
+    // SNAPSHOT READABLE FRONTIER. The post-tap LazyGrid measure dies because
+    // Lho1;.s (readable) returns null — impossible on ART (the fallback
+    // throws ISE via Lho1;.q). Log the RETURN VALUE of every snapshot-chain
+    // method so the null-production site is identified directly:
+    //   Lho1;.h currentSnapshot | .s readable | .r recordChainWalk | .q error
+    //   Lho1;.u/.g/.f readable variants | Lkc;.e SnapshotThreadLocal.get
+    //   Lc41;.getValue the consuming state read | Lww; the derived-state pair
+    // Byte-inert when the env is unset; bounded to 400000 rows (the
+    // failure window is deep in the post-tap churn).
+    // ────────────────────────────────────────────────────────────────────────
+    {
+        static thread_local const bool m37_on =
+            std::getenv("MINIANDROID_SNAP2_TRACE") != nullptr;
+        if (m37_on) {
+            const bool m37_ho1 = current_class_ == "Lho1;";
+            const char m37_c0 =
+                current_method_.empty() ? '\0' : current_method_[0];
+            const bool m37_hit =
+                (m37_ho1 &&
+                 (m37_c0 == 'h' || m37_c0 == 's' || m37_c0 == 'r' ||
+                  m37_c0 == 'q' || m37_c0 == 'u' || m37_c0 == 'g' ||
+                  m37_c0 == 'f')) ||
+                (current_class_ == "Lkc;" && m37_c0 == 'e') ||
+                (current_class_ == "Lc41;" && current_method_ == "getValue") ||
+                (current_class_ == "Lww;" &&
+                 (m37_c0 == 'h' || current_method_ == "getValue"));
+            if (m37_hit) {
+                static thread_local uint64_t m37_n = 0;
+                if (m37_n++ < 400000) {
+                    const char* m37_t = "other";
+                    if (val.type == DalvikType::OBJECT_REF)
+                        m37_t = val.class_desc.c_str();
+                    else if (val.type == DalvikType::NULL_REF) m37_t = "NULL";
+                    else if (val.type == DalvikType::REGISTER_UNSET)
+                        m37_t = "UNSET";
+                    else if (val.type == DalvikType::INT32) m37_t = "INT";
+                    std::cerr << "[M37-RET] #" << m37_n << " "
+                              << current_class_ << "." << current_method_
+                              << " pc=" << pc << " seq=" << instruction_sequence_
+                              << " type=" << static_cast<int>(val.type)
+                              << " oid=" << val.object_id << " cls=" << m37_t
+                              << " is_null=" << (val.is_null ? 1 : 0)
+                              << std::endl;
+                }
+            }
+        }
+    }
+
     halted_ = true;
     halted_on_return_ = true;
-    
+
     log("  RETURN_OBJECT " + val.to_string() + " at " + to_hex(pc));
 
     pc_ = pc + 1;

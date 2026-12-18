@@ -4183,6 +4183,34 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                                   << std::endl;
                     }
                 }
+                // ── M37 (DIAG-ONLY, env-gated MINIANDROID_SNAP2_TRACE, #573):
+                // the snapshot-family throws. Lho1;.q is compose's
+                // error("Reading a state that was created after the snapshot
+                // was taken...") — on ART its ISE ALWAYS propagates out of
+                // Lho1;.s; if .q's throw vanishes (or .s's re-throw at its
+                // handler tail does), readable() returns null. Log every
+                // throw executed inside Lho1;/Lc41;/Lkc; frames. Bounded.
+                {
+                    static thread_local const bool m37t_on =
+                        std::getenv("MINIANDROID_SNAP2_TRACE") != nullptr;
+                    if (m37t_on &&
+                        (current_class_ == "Lho1;" || current_class_ == "Lc41;" ||
+                         current_class_ == "Lkc;")) {
+                        static thread_local uint64_t m37t_n = 0;
+                        if (m37t_n++ < 400) {
+                            std::cerr << "[M37-THROW] #" << m37t_n << " at "
+                                      << current_class_ << "."
+                                      << current_method_ << " pc=" << pc_
+                                      << " v" << +vAA
+                                      << " type=" << static_cast<int>(exc.type)
+                                      << " oid=" << exc.object_id
+                                      << " class=" << exc.class_desc
+                                      << " f141_null="
+                                      << (f141_is_null_receiver(exc) ? 1 : 0)
+                                      << std::endl;
+                        }
+                    }
+                }
                 /* F-NEW-268e (CONT-18g): JLS/ART throw-null law — `throw null`
                  * throws NullPointerException AT THE THROW SITE (JLS 14.18:
                  * "If evaluation of the Expression is null, a NullPointerException
@@ -6311,7 +6339,18 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
         if (++awaitup_probe_n_ >= 4096) {
             awaitup_probe_n_ = 0;
             awaitup_gate_check();
-            if (awaitup_deadline_hit_) {  // same graceful channel as the wall
+            // M37 (#573, the snapshot-readable frontier root cause): the
+            // soft-stop must ONLY fire while the gate window is ACTIVE.
+            // awaitup_deadline_hit_ is a per-tap MARKER that stays true
+            // after the gate fires (cleared only at the next gate_begin)
+            // — the old unguarded check kept soft-stopping EVERY frame at
+            // every 4096-pass sample for the REST OF THE RUN, long after
+            // awaitup_gate_end() + abort_reset() closed the window. Each
+            // stale fire delivered the CONT-132 polymorphic-zero null to
+            // whatever chain was running (Lho1;.s readable() included) →
+            // the LazyGrid measure NPE storm → the coroutine cancellation
+            // → the post-tap surface collapse. Guard: deadline_active_.
+            if (awaitup_deadline_hit_ && awaitup_deadline_active_) {
                 soft_stopped_no_return_ = true;  // CONT-132: no return ran
                 break;
             }

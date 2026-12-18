@@ -27575,7 +27575,12 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
         if (++awaitup_probe_n_ >= 4096) {
             awaitup_probe_n_ = 0;
             awaitup_gate_check();
-            if (awaitup_deadline_hit_) {  // same graceful channel as the wall
+            // M37 (#573): guard with deadline_active_ — the per-tap
+            // deadline_hit_ MARKER outlives the window (cleared only at the
+            // next gate_begin); unguarded it soft-stopped every frame at
+            // every 4096-pass sample for the rest of the run (the CONT-132
+            // null cascade — see the twin fix in dalvik_interpreter.cpp).
+            if (awaitup_deadline_hit_ && awaitup_deadline_active_) {
                 soft_stopped_no_return_ = true;  // CONT-132: no return ran
                 break;
             }

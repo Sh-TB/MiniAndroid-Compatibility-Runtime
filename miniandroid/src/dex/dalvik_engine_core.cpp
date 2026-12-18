@@ -6530,6 +6530,36 @@ bool DalvikExecutionEngine::execute_method_internal(
     }
     uint64_t f107_pp0 = 0; phase_clock().enter(phase_clock().em_pop, f107_pp0);  // S61
 
+    // ────────────────────────────────────────────────────────────────────────
+    // M37 (DIAG-ONLY, env-gated MINIANDROID_SNAP2_TRACE, #573): the snapshot
+    // frame-exit probe. Evidence (M37-RET + M36-SNAP same-run correlation):
+    // Lho1;.s frames exit at an invoke boundary WITHOUT executing their
+    // return-object — the caller's move-result then reads null and the
+    // LazyGrid measure NPEs. Log every ABNORMAL exit (no return opcode ran)
+    // of the snapshot-family frames with the exit pc + halted flags so the
+    // exit mechanism is named. Byte-inert when off; bounded to 3000 rows.
+    // ────────────────────────────────────────────────────────────────────────
+    {
+        static thread_local const bool m37x_on =
+            std::getenv("MINIANDROID_SNAP2_TRACE") != nullptr;
+        if (m37x_on && !halted_on_return_ &&
+            (class_name == "Lho1;" || class_name == "Lc41;" ||
+             class_name == "Lkc;" || class_name == "Lww;")) {
+            static thread_local uint64_t m37x_n = 0;
+            if (m37x_n++ < 3000) {
+                std::cerr << "[M37-EXIT] #" << m37x_n << " " << class_name
+                          << "." << method_name << " exit_pc=" << pc_
+                          << " halted=" << (halted_ ? 1 : 0)
+                          << " success=" << (success ? 1 : 0)
+                          << " soft_stop="
+                          << (soft_stopped_no_return_ ? 1 : 0)
+                          << " pend_exc_type="
+                          << static_cast<int>(pending_exception_.type)
+                          << " reason=" << halt_reason_
+                          << " seq=" << instruction_sequence_ << std::endl;
+            }
+        }
+    }
     // EXP-042 Phase 1: memory probe after each method returns. This lets us
     // see whether memory grows linearly with recursive call count (a leak)
     // or stays flat (capped). Sampled once per method exit.
