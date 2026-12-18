@@ -31,3 +31,11 @@
 - **F-NEW-899b** — notepad: Snapshot transaction law (`committing a node that was not updated in the current transaction` ×20).
 - **F-NEW-899c** — tripeaks: deferred-UI queue_size=1 @ earliest_ready_at=0ms never drained (verify with `--frames` time-driven capture).
 - **F-NEW-899d** — tictactoe: kotlinx flow cancellation escape.
+
+## Verified same-session: tripeaks settled frame (no fix needed)
+
+`--frames 350` on eu.veldsoft.tri.peaks_4: the 5s splash timer crosses, `startActivity(menu)` fires, queue drains to 0, **settled-frame upgrade (M17) restores SUCCESS with REAL_APP_CONTENT** — 2,060,682/2,073,600 non-white pixels, settled sha16 `27143fe3`. Evidence: REGRESSION_RESULTS/tripeaks_frames350_settled.log + REAL_APP_VISUAL_EVIDENCE/tripeaks_settled_frame_350.png. The F-NEW-232 provisional annotation performed exactly its design job.
+
+## F-NEW-899 frontier — the F141-DIAG receipt
+
+cpustats31 with `MINIANDROID_F141_DIAG=1` (REGRESSION_RESULTS/cpustats31_f141_diag.log): the null receiver of the fatal `Object.getClass()` Kotlin null-check is `p1/v0` in `Lsn;.d` (`d(Ljava/lang/Object;Ljava/lang/Object;)`) — the caller-supplied argument is null. Next: runtime-side null-origin trace (which bridge/store answer produced the null), then the law.

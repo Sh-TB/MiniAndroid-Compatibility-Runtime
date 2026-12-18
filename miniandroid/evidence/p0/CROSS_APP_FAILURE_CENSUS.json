@@ -275,7 +275,8 @@
    "frames": 2,
    "first_exception": "MiniAndroid Crash/Error Log",
    "api_calls_total": 16,
-   "api_calls_implemented": 16
+   "api_calls_implemented": 16,
+   "settled_frame_result": "SUCCESS / REAL_APP_CONTENT with --frames 350 (settled sha16 27143fe3; provisional launch face by design)"
   },
   {
    "app": "ugaday",
@@ -293,5 +294,6 @@
    "api_calls_total": 14,
    "api_calls_implemented": 12
   }
- ]
+ ],
+ "notes": "tripeaks reclassified: splash-timer by design, resolved via the settled-frame upgrade path; white-screen family now = COMPOSITION_LOCAL (post-LocalView rung), SNAPSHOT_TRANSACTION (notepad), FLOW_ESCAPE (tictactoe), BACKGROUND_DATA (anothermonitor x2)"
 }

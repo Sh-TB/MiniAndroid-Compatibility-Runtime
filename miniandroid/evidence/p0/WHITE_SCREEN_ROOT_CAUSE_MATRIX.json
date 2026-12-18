@@ -5,7 +5,6 @@
   "A_completely_white": [],
   "B_default_background_only": [
    "cpustats31",
-   "tripeaks",
    "notepad",
    "tictactoe"
   ],
@@ -29,7 +28,7 @@
    ],
    "fan_out": "every Compose app reading an unprovided local (the dooz W23 ladder generalized)",
    "status": "FIXED (F-NEW-898, this commit): provider family gains the LocalView arm answering the compose host view (F-108 dispatchDraw-contract node, deterministic creation-order pick)",
-   "post_fix": "composition advances (api calls 5k -> 1.24M); next rung is the null getClass storm \u2014 SEE F-NEW-899 frontier below"
+   "post_fix": "composition advances (api calls 5k -> 1.24M); next rung is the null getClass storm \u2014 SEE F-NEW-899 frontier below \u2014 F141-DIAG run captured: the failing invoke in Lsn;.d (R8 Function2-style composable lambda, d(Object,Object)) has p1/v0=NULL (the null-checked arg); the androguard instruction-length bug prevents exact pc mapping remotely \u2014 the 899 lane continues with a runtime-side null-origin trace next"
   },
   {
    "cluster": "SNAPSHOT_TRANSACTION_LAW",
@@ -44,12 +43,12 @@
   {
    "cluster": "DEFERRED_UI_QUEUE",
    "failure_code": "ASYNC_SCHEDULING_FAILURE",
-   "evidence": "tripeaks: F-NEW-232 deferred-UI queue_size=1 earliest_ready_at=0ms never drained at the launch frame; verdict=DEFAULT_BACKGROUND_ONLY first_missing_stage=APP_DRAW_OPS",
+   "evidence": "tripeaks: F-NEW-232 deferred-UI queue_size=1 earliest_ready_at=0ms never drained at the launch frame; verdict=DEFAULT_BACKGROUND_ONLY first_missing_stage=APP_DRAW_OPS \u2014 VERIFIED: --frames 350 => settled-frame upgrade, verdict REAL_APP_CONTENT, 2,060,682/2,073,600 non-white px, settled hash 27143fe3",
    "affected_apps": [
     "tripeaks"
    ],
-   "fan_out": "apps whose first content frame is queued behind a ready-at-0ms deferred task",
-   "status": "OPEN (frontier F-NEW-899c \u2014 check with --frames time-driven capture next)"
+   "fan_out": "splash-timer apps: the launch-frame quiescence law is correct; the census default run honestly reports provisional",
+   "status": "RESOLVED-BY-DESIGN (verified this campaign): the 5s splash timer is the APP's own design; --frames 350 crosses it and the settled-frame upgrade law restores SUCCESS with REAL_APP_CONTENT (2.06M/2.07M non-white, queue drained, menu launched)"
   },
   {
    "cluster": "FLOW_CANCELLATION_ESCAPE",

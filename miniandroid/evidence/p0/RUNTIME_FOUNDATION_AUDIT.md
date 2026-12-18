@@ -40,3 +40,9 @@ The white-screen family (B: default-background-only) = cpustats31, tripeaks, not
 ## D. Honest state of the white-screen families
 
 The fix converts cpustats31's blocker from "composition never starts its body" to "composition runs and hits a data-null rung". The remaining four clusters each have a concrete first-divergence and no fabricated success anywhere (F-NEW-233 frame-truth verdicts kept honest: DEFAULT_BACKGROUND_ONLY is not claimed as content).
+
+## E. Post-publication findings (same session)
+
+**tripeaks RESOLVED-BY-DESIGN**: the "deferred-UI queue" was the app's own 5-second splash timer (queue earliest_ready_at=5000ms). `--frames 350` crosses it: **settled-frame upgrade fires (M17 law), verdict REAL_APP_CONTENT, SUCCESS, 2,060,682/2,073,600 non-white px, settled sha16 `27143fe3`**. Not a runtime defect — the launch-frame quiescence law + the provisional verdict + the settled-frame upgrade all worked as designed. The white-screen family shrinks to: the cpustats31 post-LocalView rung (F-NEW-899), notepad's snapshot transaction law, tictactoe's flow escape, anothermonitor's data delivery.
+
+**F-NEW-899 scoped with hard diagnostics** (`MINIANDROID_F141_DIAG`, cpustats31): the NPE's failing invoke sits in `Lsn;.d` (an R8 `Function2`-style composable lambda, `d(Object, Object)`) with `p1/v0 = NULL` — the null-checked argument the caller supplied. The composition is executing real code at this point (1.24M api calls); the null's ORIGIN (which upstream runtime answer returned null where ART answers non-null) is the next session's lane. Known trap: androguard 4.1.4's instruction `get_length()` mixes byte/unit scales — remote pc mapping is unreliable; use the runtime-side trace.
