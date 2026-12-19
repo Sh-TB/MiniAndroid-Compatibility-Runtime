@@ -202,6 +202,38 @@ bool DalvikExecutionEngine::try_recursive_invoke(
 ) {
     uint64_t f107_t0 = 0; phase_clock().enter(phase_clock().recursive_invoke, f107_t0);
 
+    // ── M40 SLOTREADER probe (env-gated, bounded): who dispatches the
+    // SlotReader group queries (dooz23 Lnn1;.l = groups[g*5+1]&flag), and
+    // with which receiver. The dooz23 frontier: aget-oob (length=0;
+    // index=1) inside Lnn1;.l during SubcomposeLayout recomposition — the
+    // static dex has ZERO invoke sites for Lnn1;.l, so the dispatch
+    // arrives via name-based virtual resolution from an unrelated static
+    // type. This probe captures the caller at dispatch time. (Diagnostic
+    // exemption: env-gated, default-off, byte-inert; mirrored verbatim in
+    // the dormant dalvik_engine.cpp monolith.)
+    static thread_local const bool m40_sr_on =
+        std::getenv("MINIANDROID_M40_SLOTREADER") != nullptr;
+    if (m40_sr_on && declaring_class == "Lnn1;" && method_name == "l") {
+        static thread_local uint64_t m40_sr_n = 0;
+        if (m40_sr_n++ < 24) {
+            std::cerr << "[M40-SR] dispatch Lnn1;.l argc=" << args.size()
+                      << " caller=" << current_class_ << "."
+                      << current_method_
+                      << " caller_pc=" << pc_
+                      << " recv=";
+            if (!args.empty() &&
+                args[0].type == DalvikType::OBJECT_REF &&
+                args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
+                std::string rcls;
+                heap_.get_object_class(args[0].object_id, rcls);
+                std::cerr << "o" << args[0].object_id << " " << rcls;
+            } else {
+                std::cerr << "<null/nonref>";
+            }
+            std::cerr << std::endl;
+        }
+    }
+
     // ── S188-W18 FT PROBE (entry) — the FreeType instance-native family:
     // which dispatches reach try_recursive_invoke, with which descriptor.
     static thread_local const bool w18ft_e_on =

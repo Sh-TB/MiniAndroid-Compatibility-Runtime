@@ -210,7 +210,7 @@ public:
     using FragmentTagHook = std::function<void(
         uint32_t view_id, const std::string& frag_class_desc,
         const std::string& tag, int32_t xml_id,
-        const std::vector<XmlAttrRecord>& xml_attrs)>;
+        const std::vector<XmlAttrRecord>& xml_attrs, bool commit_now)>;
     void set_fragment_tag_hook(FragmentTagHook fn) {
         fragment_tag_hook_ = std::move(fn);
     }

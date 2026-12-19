@@ -1457,10 +1457,15 @@ uint32_t LayoutInflater::inflate_element(framework::ViewShadow* views, const Axm
                               : "";
         if (!fname.empty()) {
             // F-C4-617: carry the element's OWN attrs (onInflate reads
-            // app:navGraph / theme attrs from them).
+            // app:navGraph / theme attrs from them). commit_now=false:
+            // the AOSP <fragment> short-tag path adds the fragment to the
+            // pending transactions (NOT commitNow) — the attach stays at
+            // the host's created window (F-M40-909 preserves the previous
+            // deferred-drain behavior for this path).
             fragment_tag_hook_(view_id, class_to_descriptor(fname), ftag,
                                node->android_view_id,
-                               to_attr_records(el.attributes));
+                               to_attr_records(el.attributes),
+                               /*commit_now=*/false);
         }
     }
 
@@ -1515,10 +1520,20 @@ uint32_t LayoutInflater::inflate_element(framework::ViewShadow* views, const Axm
                                ? fta->raw_value
                                : fta->value.string_value)
                         : "";
+                // F-M40-909: commit_now=true — the AOSP
+                // FragmentContainerView android:name contract is
+                // commitNowAllowingStateLoss: the fragment attaches
+                // SYNCHRONOUSLY during the FCV constructor (i.e. during
+                // setContentView), so the app's own onCreate body can
+                // findFragmentById(...).navController immediately after
+                // setContentView (the itsfrz tictactoe-5 lazy ISE
+                // frontier: "NavController cannot be created before the
+                // fragment is attached").
                 fragment_tag_hook_(view_id,
                                    class_to_descriptor(frag_name),
                                    frag_tag, node->android_view_id,
-                                   to_attr_records(el.attributes));
+                                   to_attr_records(el.attributes),
+                                   /*commit_now=*/true);
             } else {
                 static bool f614_miss_logged = false;
                 if (!f614_miss_logged) {

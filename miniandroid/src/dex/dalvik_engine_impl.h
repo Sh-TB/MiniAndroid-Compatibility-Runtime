@@ -3244,6 +3244,32 @@ public:
                                  const std::string& method,
                                  std::vector<DalvikValue> args,
                                  DalvikValue& ret);
+    // F-M40-908 (M40): AOSP FragmentStateManager.attach() HOST-INJECTION
+    // law. ART injects mHost (the FragmentHostCallback carrying the
+    // activity context) into the fragment BEFORE dispatching onAttach;
+    // getContext() reads it. The runtime's F-NEW-304 drain dispatched
+    // onAttach without the injection, so Fragment.getContext() answered
+    // null and every host-dependent lazy (NavController) threw ISE (the
+    // itsfrz tictactoe-5 "NavController cannot be created before the
+    // fragment is attached" frontier). The injection is STRUCTURAL — no
+    // app knowledge: from the fragment's deepest DEX-defined ancestor
+    // (the androidx Fragment base) find the instance field whose type T
+    // is a small holder (<= 16 instance fields, not the activity chain
+    // itself) declaring at least one instance field typed in the host
+    // activity's class chain; allocate T and populate every
+    // activity-chain-typed slot with the activity object, then write the
+    // field (qualified primary + bare mirror, the S134 laws).
+    void inject_fragment_host(uint32_t frag_oid, const std::string& frag_cls,
+                              uint32_t host_oid);
+    // F-M40-910 (M40): AOSP FragmentStateManager.create() order —
+    // mSavedStateRegistryController.performRestore(null) runs BEFORE the
+    // fragment's own onCreate body. Structural resolution (see the
+    // dalvik_engine_core.cpp definition): the controller field is the
+    // fragment-chain instance field typed as a class declaring a
+    // (Landroid/os/Bundle;)V method carrying the R8-stable
+    // "SavedStateRegistry.key" const-string (performRestore).
+    void dispatch_fragment_saved_state_restore(
+        uint32_t frag_oid, const std::string& frag_cls);
     // ── CODER7 WAVE-9: the system-signal dispatch laws (AOSP
     // ActivityThread.handleTrimMemory / handleConfigurationChanged):
     // Application-level callbacks run BEFORE the component-level ones;
@@ -3281,7 +3307,8 @@ public:
                                   const std::string& frag_class_desc,
                                   const std::string& tag, int32_t xml_id,
                                   const std::vector<resources::XmlAttrRecord>&
-                                      xml_attrs);
+                                      xml_attrs,
+                                  bool commit_now = false);
     // Platform PreferenceFragment.onCreateView law (AOSP internal
     // preference_list_fragment contract): builds the real list container
     // rows for the fragment's parsed preference screen through the

@@ -1314,10 +1314,11 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                            const std::string& frag_class_desc,
                            const std::string& tag, int32_t xml_id,
                            const std::vector<resources::XmlAttrRecord>&
-                               xml_attrs) {
+                               xml_attrs,
+                           bool commit_now) {
                         dalvik_engine_.instantiate_fragment_tag(
                             view_id, frag_class_desc, tag, xml_id,
-                            xml_attrs);
+                            xml_attrs, commit_now);
                     });
             }
             // G06 §4: canonical input pipeline. The dispatcher shares the

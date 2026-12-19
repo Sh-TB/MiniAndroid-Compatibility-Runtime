@@ -8676,6 +8676,349 @@ bool DalvikExecutionEngine::invoke_lifecycle_method(
     return try_recursive_invoke(cls, method, full, ret, tmp, "");
 }
 
+// ── F-M40-908 (M40): AOSP FragmentStateManager.attach() host injection ──
+// ART order: mFragment.mHost = host; THEN mFragment.performAttach() →
+// onAttach(host.getContext()). The drain previously called onAttach with
+// the raw activity as Context — the DEX onAttach cannot store it into
+// mHost (the field is framework-written, never app-written), so
+// Fragment.getContext() stayed null. This restores the ART contract
+// structurally (see dalvik_engine_impl.h for the full law text).
+void DalvikExecutionEngine::inject_fragment_host(
+    uint32_t frag_oid, const std::string& frag_cls, uint32_t host_oid) {
+    if (frag_oid == 0 || host_oid == 0 || frag_cls.empty()) return;
+    if (!heap_.has_object(frag_oid) || !heap_.has_object(host_oid)) return;
+    std::string act_cls;
+    if (!heap_.get_object_class(host_oid, act_cls) || act_cls.empty()) return;
+    // The host activity's class chain (its DEX ancestors up to Object).
+    std::set<std::string> act_chain;
+    {
+        std::string cur = act_cls;
+        for (int hop = 0; hop < 24 && !cur.empty(); ++hop) {
+            act_chain.insert(cur);
+            auto it = class_to_superclass_.find(cur);
+            if (it == class_to_superclass_.end() || it->second.empty() ||
+                it->second == cur || it->second == "Ljava/lang/Object;")
+                break;
+            cur = it->second;
+        }
+    }
+    // The fragment's DEX class chain, ROOT-FIRST (the androidx Fragment
+    // base declares mHost; subclass fields are app noise).
+    std::vector<std::string> frag_chain;
+    {
+        std::string cur = frag_cls;
+        for (int hop = 0; hop < 24 && !cur.empty(); ++hop) {
+            frag_chain.push_back(cur);
+            auto it = class_to_superclass_.find(cur);
+            if (it == class_to_superclass_.end() || it->second.empty() ||
+                it->second == cur || it->second == "Ljava/lang/Object;")
+                break;
+            cur = it->second;
+        }
+        std::reverse(frag_chain.begin(), frag_chain.end());
+    }
+    if (dex_report_ == nullptr) return;
+    // First match wins, scanning root-first.
+    for (const std::string& decl_cls : frag_chain) {
+        auto cit = class_info_index_.find(decl_cls);
+        if (cit == class_info_index_.end()) continue;
+        const dex::ClassInfo& ci = dex_report_->classes[cit->second];
+        for (const dex::FieldInfo& f : ci.instance_fields) {
+            const std::string& t_desc = f.type;
+            // T must be a DEX-defined reference type, not the activity
+            // chain itself (mHost is a HOLDER, not the activity), not the
+            // declaring class, and a small holder class.
+            if (t_desc.empty() || t_desc.size() < 3 || t_desc[0] != 'L' ||
+                t_desc.back() != ';')
+                continue;
+            if (act_chain.count(t_desc) || t_desc == decl_cls ||
+                t_desc == frag_cls)
+                continue;
+            auto tit = class_info_index_.find(t_desc);
+            if (tit == class_info_index_.end()) continue;
+            const dex::ClassInfo& t_ci = dex_report_->classes[tit->second];
+            if (t_ci.instance_fields.empty() ||
+                t_ci.instance_fields.size() > 16)
+                continue;
+            // T must carry at least one slot typed in the activity chain
+            // (the context slot — the FragmentHostCallback contract).
+            bool carries_activity = false;
+            for (const dex::FieldInfo& tf : t_ci.instance_fields)
+                if (act_chain.count(tf.type)) { carries_activity = true; break; }
+            if (!carries_activity) continue;
+            // Only inject when the field is still absent (first attach —
+            // AOSP sets mHost once; a DEX-established host wins).
+            {
+                auto existing = heap_.get_object_field(
+                    frag_oid, s134_dex_field_key(decl_cls, f.name, true));
+                if (existing.has_value() &&
+                    existing->type == DalvikType::OBJECT_REF &&
+                    existing->object_id != 0)
+                    return;  // already attached
+            }
+            uint32_t host_obj = heap_.allocate(t_desc, 0, 0);
+            for (const dex::FieldInfo& tf : t_ci.instance_fields) {
+                if (!act_chain.count(tf.type)) continue;
+                DalvikValue act_val =
+                    DalvikValue::make_object(host_oid, act_cls);
+                heap_.set_object_field(host_obj, tf.name, act_val);
+                heap_.set_object_field_raw(
+                    host_obj,
+                    s134_dex_field_key(t_desc, tf.name, true), act_val);
+            }
+            DalvikValue host_val = DalvikValue::make_object(host_obj, t_desc);
+            heap_.set_object_field(frag_oid, f.name, host_val);
+            heap_.set_object_field_raw(
+                frag_oid, s134_dex_field_key(decl_cls, f.name, true),
+                host_val);
+            // ── F-M40-908b: the AOSP attach() also injects
+            // mFragment.mFragmentManager = host.mFragmentManager. Without
+            // it Fragment.getViewModelStore() throws "Can't access
+            // ViewModels from detached fragment" and every fragment
+            // ViewModel consumer dies (itsfrz tictactoe-5: the
+            // NavHostFragment lazy chain). Structural resolution:
+            //   (a) the FM CLASS = the host class T's unique instance
+            //       field typed as an app class that is neither T, the
+            //       activity chain, nor the fragment chain (the host
+            //       carries exactly one such slot — the FM);
+            //   (b) the FM INSTANCE = the earliest-created INITIALIZED
+            //       heap instance of that class (the FragmentActivity's
+            //       supportFragmentManager — the same resolution law the
+            //       W5-FM-FACTORY path validated);
+            //   (c) the fragment's mFragmentManager FIELD = the leading
+            //       iget-object of the ViewModelStore guard method (the
+            //       method on the fragment chain containing the
+            //       R8-stable const-string "detached fragment") — the
+            //       check reads mFragmentManager before its null throw.
+            std::string fm_class;
+            for (const dex::FieldInfo& tf : t_ci.instance_fields) {
+                const std::string& ft = tf.type;
+                if (ft.empty() || ft.size() < 3 || ft[0] != 'L' ||
+                    ft.back() != ';')
+                    continue;
+                if (ft == t_desc || act_chain.count(ft) ||
+                    ft == frag_cls || ft == decl_cls)
+                    continue;
+                if (!class_info_index_.count(ft)) continue;
+                if (fm_class.empty()) {
+                    fm_class = ft;
+                } else if (fm_class != ft) {
+                    fm_class.clear();  // ambiguous holder — honest miss
+                    break;
+                }
+            }
+            if (!fm_class.empty()) {
+                uint32_t fm_oid = 0;
+                uint64_t fm_best_seq = 0;
+                for (const auto& [fm_o, fm_obj] : heap_.all_objects()) {
+                    if (fm_obj.class_descriptor != fm_class ||
+                        !fm_obj.initialized)
+                        continue;
+                    if (fm_oid == 0 ||
+                        fm_obj.creation_sequence < fm_best_seq) {
+                        fm_oid = fm_o;
+                        fm_best_seq = fm_obj.creation_sequence;
+                    }
+                }
+                if (fm_oid != 0) {
+                    DalvikValue fm_val =
+                        DalvikValue::make_object(fm_oid, fm_class);
+                    // host_obj's own FM slot (mHost.mFragmentManager).
+                    for (const dex::FieldInfo& tf :
+                         t_ci.instance_fields) {
+                        if (tf.type != fm_class) continue;
+                        heap_.set_object_field(host_obj, tf.name, fm_val);
+                        heap_.set_object_field_raw(
+                            host_obj,
+                            s134_dex_field_key(t_desc, tf.name, true),
+                            fm_val);
+                    }
+                    // The fragment's mFragmentManager: the guard method's
+                    // leading iget-object (op 0x54) names the field.
+                    for (const std::string& gc : frag_chain) {
+                        auto git = class_info_index_.find(gc);
+                        if (git == class_info_index_.end()) continue;
+                        const dex::ClassInfo& gci =
+                            dex_report_->classes[git->second];
+                        const dex::MethodInfo* guard = nullptr;
+                        gci.for_each_method([&](const dex::MethodInfo& m) {
+                            if (guard != nullptr ||
+                                m.bytecode.empty())
+                                return;
+                            for (size_t bi = 0; bi + 2 <= m.bytecode.size();
+                                 bi += 2) {
+                                const uint16_t u = m.bytecode[bi];
+                                if ((u & 0xFF) == 0x1a) {  // const-string (21c: idx in unit bi+1)
+                                    const uint16_t sidx = m.bytecode[bi + 1];
+                                    if (sidx < dex_report_->strings.size() &&
+                                        dex_report_->strings[sidx].find(
+                                            "detached fragment") !=
+                                            std::string::npos) {
+                                        guard = &m;
+                                        break;
+                                    }
+                                    bi += 2;  // 21c is 2 units total
+                                }
+                            }
+                        });
+                        if (guard == nullptr) continue;
+                        const dex::MethodInfo& gm = *guard;
+                        // skip leading moves/nops; the guard's first
+                        // memory-op is the mFragmentManager iget-object.
+                        for (size_t bi = 0; bi + 2 <= gm.bytecode.size();
+                             bi += 2) {
+                            const uint16_t u = gm.bytecode[bi];
+                            const uint8_t op = u & 0xFF;
+                            if (op == 0x54) {  // iget-object (22c: idx in unit bi+1)
+                                const uint16_t fidx = gm.bytecode[bi + 1];
+                                const FieldResolution fr = resolve_field(fidx);
+                                if (fr.resolved &&
+                                    fr.field_type == fm_class) {
+                                    heap_.set_object_field(
+                                        frag_oid, fr.field_name, fm_val);
+                                    heap_.set_object_field_raw(
+                                        frag_oid,
+                                        s134_dex_field_key(
+                                            fr.class_descriptor,
+                                            fr.field_name, true),
+                                        fm_val);
+                                    if (getenv(
+                                            "MINIANDROID_M40_FRAGHOST") !=
+                                        nullptr) {
+                                        static int m40_fm_n = 0;
+                                        if (m40_fm_n++ < 12)
+                                            std::cerr
+                                                << "[M40-FRAGHOST] "
+                                                << frag_cls << " fm field "
+                                                << fr.class_descriptor
+                                                << "->" << fr.field_name
+                                                << " = " << fm_class
+                                                << " obj#" << fm_oid
+                                                << std::endl;
+                                    }
+                                }
+                                break;
+                            }
+                            if (op == 0x01 || op == 0x07 || op == 0x00) {
+                                continue;  // move/move-object/nop — 1 unit
+                            }
+                            break;  // any other opcode — stop scanning
+                        }
+                        break;  // guard found on this chain level
+                    }
+                }
+            }
+            if (getenv("MINIANDROID_M40_FRAGHOST") != nullptr) {
+                static int m40_fh_n = 0;
+                if (m40_fh_n++ < 12)
+                    std::cerr << "[M40-FRAGHOST] " << frag_cls << " obj#"
+                              << frag_oid << " host field " << decl_cls
+                              << "->" << f.name << " = " << t_desc
+                              << " obj#" << host_obj << " (activity obj#"
+                              << host_oid << " " << act_cls << ")"
+                              << std::endl;
+            }
+            return;  // one host field per fragment (AOSP mHost)
+        }
+    }
+}
+
+// ── F-M40-910 (M40): the SavedStateRegistry performRestore law ──────────
+// AOSP FragmentStateManager.create() runs
+//   mFragment.mSavedStateRegistryController.performRestore(savedState=null)
+// BEFORE the fragment's own onCreate body. Without it the registry stays
+// unattached and every consumeRestoredStateForKey consumer throws ISE
+// ("You can 'consumeRestoredStateForKey' only after the corresponding
+// component has moved to the 'CREATED' state" — itsfrz tictactoe-5:
+// the NavHostFragment nav-graph lazy chain). STRUCTURAL resolution, no
+// app knowledge: the controller field on the fragment chain is the
+// instance field typed as a class declaring a (Landroid/os/Bundle;)V
+// method whose bytecode references the R8-stable const-string suffix
+// "SavedStateRegistry.key" (the restore path reads the saved bundle);
+// that method is performRestore. The drain invokes it on the REAL
+// controller object (created by the fragment's own initLifecycle since
+// F-M40-907 fixed the ctor receiver binding) with a null Bundle.
+void DalvikExecutionEngine::dispatch_fragment_saved_state_restore(
+    uint32_t frag_oid, const std::string& frag_cls) {
+    if (frag_oid == 0 || frag_cls.empty() || dex_report_ == nullptr) return;
+    if (!heap_.has_object(frag_oid)) return;
+    std::vector<std::string> frag_chain;
+    {
+        std::string cur = frag_cls;
+        for (int hop = 0; hop < 24 && !cur.empty(); ++hop) {
+            frag_chain.push_back(cur);
+            auto it = class_to_superclass_.find(cur);
+            if (it == class_to_superclass_.end() || it->second.empty() ||
+                it->second == cur || it->second == "Ljava/lang/Object;")
+                break;
+            cur = it->second;
+        }
+        std::reverse(frag_chain.begin(), frag_chain.end());
+    }
+    static const std::string kRestoreDesc = "(Landroid/os/Bundle;)V";
+    for (const std::string& decl_cls : frag_chain) {
+        auto cit = class_info_index_.find(decl_cls);
+        if (cit == class_info_index_.end()) continue;
+        const dex::ClassInfo& ci = dex_report_->classes[cit->second];
+        for (const dex::FieldInfo& f : ci.instance_fields) {
+            const std::string& t_desc = f.type;
+            if (t_desc.empty() || t_desc.size() < 3 || t_desc[0] != 'L' ||
+                t_desc.back() != ';' || t_desc == decl_cls ||
+                t_desc == frag_cls)
+                continue;
+            auto tit = class_info_index_.find(t_desc);
+            if (tit == class_info_index_.end()) continue;
+            const dex::ClassInfo& t_ci = dex_report_->classes[tit->second];
+            // find the performRestore method: (Bundle)V + the
+            // SavedStateRegistry.key const-string
+            std::string restore_name;
+            t_ci.for_each_method([&](const dex::MethodInfo& m) {
+                if (!restore_name.empty() || m.descriptor != kRestoreDesc ||
+                    m.is_abstract || m.is_native || m.bytecode.empty())
+                    return;
+                for (size_t bi = 0; bi + 2 <= m.bytecode.size(); bi += 2) {
+                    const uint16_t u = m.bytecode[bi];
+                    if ((u & 0xFF) == 0x1a) {  // const-string
+                        const uint16_t sidx = m.bytecode[bi + 1];
+                        if (sidx < dex_report_->strings.size() &&
+                            dex_report_->strings[sidx].find(
+                                "SavedStateRegistry.key") !=
+                                std::string::npos) {
+                            restore_name = m.name;
+                            break;
+                        }
+                        bi += 2;  // 21c spans 2 units
+                    }
+                }
+            });
+            if (restore_name.empty()) continue;
+            // The controller object (the fragment's own field value).
+            auto ctl = heap_.get_object_field(
+                frag_oid, s134_dex_field_key(decl_cls, f.name, true));
+            if (!ctl.has_value() || ctl->type != DalvikType::OBJECT_REF ||
+                ctl->object_id == 0)
+                return;  // no controller — honest miss (nothing to restore)
+            std::vector<DalvikValue> rargs;
+            rargs.push_back(
+                DalvikValue::make_object(ctl->object_id, t_desc));
+            rargs.push_back(DalvikValue::make_null());  // Bundle: null
+            DalvikValue rret = DalvikValue::make_void();
+            DalvikExecutionResult rres;
+            bool ok = try_recursive_invoke(t_desc, restore_name, rargs,
+                                           rret, rres, kRestoreDesc);
+            if (getenv("MINIANDROID_M40_FRAGHOST") != nullptr) {
+                static int m40_sr_n = 0;
+                if (m40_sr_n++ < 12)
+                    std::cerr << "[M40-FRAGHOST] " << frag_cls
+                              << " saved-state restore " << t_desc << "."
+                              << restore_name << " obj#" << ctl->object_id
+                              << " ok=" << (ok ? 1 : 0) << std::endl;
+            }
+            return;  // one controller per fragment (AOSP)
+        }
+    }
+}
+
 // ── CODER7 WAVE-9: the system-signal dispatch laws ────────────────────
 // AOSP ActivityThread.handleTrimMemory: "the Application's callbacks run
 // BEFORE the component's" — dispatch order app → activity. AOSP
@@ -8932,6 +9275,14 @@ bool DalvikExecutionEngine::advance_fragments_to_created(
                     }
                 }
                 DalvikValue ret;
+                // F-M40-908: AOSP FragmentStateManager.attach() order —
+                // inject mHost (the FragmentHostCallback carrying the
+                // activity) BEFORE dispatching onAttach, so getContext()
+                // answers non-null inside onAttach and every later lazy
+                // (NavController) that requires attachment succeeds.
+                if (host_id != 0) {
+                    inject_fragment_host(op.frag, frag_cls, host_id);
+                }
                 // onAttach(Context) — the host activity IS the Context the
                 // fragment stores (AOSP Fragment.mHost context). Skipped
                 // silently when not overridden (platform default no-op).
@@ -8944,6 +9295,11 @@ bool DalvikExecutionEngine::advance_fragments_to_created(
                 }
                 // onCreate(Bundle=null) — the app's addPreferencesFrom-
                 // Resource call fires HERE through the real DEX.
+                // F-M40-910: AOSP FragmentStateManager.create() order —
+                // the SavedStateRegistry performRestore(null) runs BEFORE
+                // the fragment's own onCreate body (the
+                // consumeRestoredStateForKey guards require it).
+                dispatch_fragment_saved_state_restore(op.frag, frag_cls);
                 invoke_lifecycle_method(op.frag, frag_cls, "onCreate",
                                         {DalvikValue::make_null()}, ret);
                 heap_.set_object_field(op.frag, "__frag_stage__",
@@ -8986,7 +9342,8 @@ bool DalvikExecutionEngine::advance_fragments_to_created(
 bool DalvikExecutionEngine::instantiate_fragment_tag(
         uint32_t container_view_id, const std::string& frag_class_desc,
         const std::string& tag, int32_t xml_id,
-        const std::vector<resources::XmlAttrRecord>& xml_attrs) {
+        const std::vector<resources::XmlAttrRecord>& xml_attrs,
+        bool commit_now) {
     (void)container_view_id;
     auto* fm = shadow_registry_
                    ? shadow_registry_->find_as<framework::FragmentManagerShadow>()
@@ -9001,7 +9358,26 @@ bool DalvikExecutionEngine::instantiate_fragment_tag(
     uint32_t frag = heap_.allocate(frag_class_desc, 0, 0);
     DalvikValue ctor_ret;
     DalvikExecutionResult ctor_result;
-    try_recursive_invoke(frag_class_desc, "<init>", {}, ctor_ret,
+    // F-M40-907 (M40): the constructor invoke MUST carry the freshly
+    // allocated instance as the receiver. The previous empty-args form
+    // ran <init> with this=UNINITIALIZED — every iput in the constructor
+    // chained (NavHostFragment.<init> → Fragment.<init> → initLifecycle)
+    // silently dropped (set_object_field on an unbound receiver), so
+    // Fragment.mOnPreAttachedListeners (V) never materialized and
+    // initLifecycle's mOnPreAttachedListeners.contains(...) NPE'd at
+    // LU1/r;.l pc=0x22 (itsfrz tictactoe 5: the NavHost construction
+    // cascade died at MainActivity.onCreate → DEFAULT_BACKGROUND_ONLY,
+    // 1 draw op, live face d55056a8928a26ff). Evidence chain: METHOD-TRACE
+    // showed p0=<unset> in BOTH NavHostFragment.<init> and Fragment.<init>
+    // while MainActivity.<init> (runtime-invoked) bound p0=obj#132 — the
+    // XML <fragment> tag path was the only constructor route with a
+    // receiver-less invoke. The onInflate call below already passed the
+    // receiver; the ctor now matches. Mirrored in the dormant
+    // dalvik_engine.cpp monolith per the source-mirror law.
+    std::vector<DalvikValue> ctor_args;
+    ctor_args.push_back(
+        DalvikValue::make_object(frag, frag_class_desc));
+    try_recursive_invoke(frag_class_desc, "<init>", ctor_args, ctor_ret,
                          ctor_result, "()V");
     // Host linkage (the F-NEW-304 laws read __frag_host__ at dispatch).
     auto* as = shadow_registry_
@@ -9113,6 +9489,23 @@ bool DalvikExecutionEngine::instantiate_fragment_tag(
               << frag << " container=" << xml_id
               << (tag.empty() ? "" : " tag=" + tag)
               << " → synthetic add committed" << std::endl;
+    // F-M40-909 (M40): the FragmentContainerView android:name contract is
+    // commitNowAllowingStateLoss — the fragment attaches SYNCHRONOUSLY
+    // during the FCV constructor (inside setContentView), so the app's
+    // own onCreate body can findFragmentById(...).navController right
+    // after setContentView (itsfrz tictactoe-5: the deferred drain left
+    // the fragment unattached at that point and the NavController lazy
+    // threw ISE "NavController cannot be created before the fragment is
+    // attached" at MainActivity.onCreate pc=0xcd → APP-BOUNDARY death).
+    // The <fragment> short tag keeps the DEFERRED drain (commit_now=false)
+    // — its AOSP path does not commitNow.
+    if (commit_now) {
+        DalvikExecutionResult commit_now_result;
+        advance_fragments_to_created(commit_now_result);
+        std::cerr << "[F-M40-909] FCV commit-now: attach drain executed "
+                     "synchronously"
+                  << std::endl;
+    }
     return true;
 }
 

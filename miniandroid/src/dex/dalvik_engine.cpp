@@ -8892,6 +8892,265 @@ bool DalvikExecutionEngine::invoke_lifecycle_method(
     return try_recursive_invoke(cls, method, full, ret, tmp, "");
 }
 
+// F-M40-908 dormant monolith mirror — the ACTIVE implementation lives in
+// dalvik_engine_core.cpp (this file is the source-mirror copy; identical
+// law, see dalvik_engine_impl.h for the full contract text).
+void DalvikExecutionEngine::inject_fragment_host(
+    uint32_t frag_oid, const std::string& frag_cls, uint32_t host_oid) {
+    if (frag_oid == 0 || host_oid == 0 || frag_cls.empty()) return;
+    if (!heap_.has_object(frag_oid) || !heap_.has_object(host_oid)) return;
+    std::string act_cls;
+    if (!heap_.get_object_class(host_oid, act_cls) || act_cls.empty()) return;
+    std::set<std::string> act_chain;
+    {
+        std::string cur = act_cls;
+        for (int hop = 0; hop < 24 && !cur.empty(); ++hop) {
+            act_chain.insert(cur);
+            auto it = class_to_superclass_.find(cur);
+            if (it == class_to_superclass_.end() || it->second.empty() ||
+                it->second == cur || it->second == "Ljava/lang/Object;")
+                break;
+            cur = it->second;
+        }
+    }
+    std::vector<std::string> frag_chain;
+    {
+        std::string cur = frag_cls;
+        for (int hop = 0; hop < 24 && !cur.empty(); ++hop) {
+            frag_chain.push_back(cur);
+            auto it = class_to_superclass_.find(cur);
+            if (it == class_to_superclass_.end() || it->second.empty() ||
+                it->second == cur || it->second == "Ljava/lang/Object;")
+                break;
+            cur = it->second;
+        }
+        std::reverse(frag_chain.begin(), frag_chain.end());
+    }
+    if (dex_report_ == nullptr) return;
+    for (const std::string& decl_cls : frag_chain) {
+        auto cit = class_info_index_.find(decl_cls);
+        if (cit == class_info_index_.end()) continue;
+        const dex::ClassInfo& ci = dex_report_->classes[cit->second];
+        for (const dex::FieldInfo& f : ci.instance_fields) {
+            const std::string& t_desc = f.type;
+            if (t_desc.empty() || t_desc.size() < 3 || t_desc[0] != 'L' ||
+                t_desc.back() != ';')
+                continue;
+            if (act_chain.count(t_desc) || t_desc == decl_cls ||
+                t_desc == frag_cls)
+                continue;
+            auto tit = class_info_index_.find(t_desc);
+            if (tit == class_info_index_.end()) continue;
+            const dex::ClassInfo& t_ci = dex_report_->classes[tit->second];
+            if (t_ci.instance_fields.empty() ||
+                t_ci.instance_fields.size() > 16)
+                continue;
+            bool carries_activity = false;
+            for (const dex::FieldInfo& tf : t_ci.instance_fields)
+                if (act_chain.count(tf.type)) { carries_activity = true; break; }
+            if (!carries_activity) continue;
+            {
+                auto existing = heap_.get_object_field(
+                    frag_oid, s134_dex_field_key(decl_cls, f.name, true));
+                if (existing.has_value() &&
+                    existing->type == DalvikType::OBJECT_REF &&
+                    existing->object_id != 0)
+                    return;
+            }
+            uint32_t host_obj = heap_.allocate(t_desc, 0, 0);
+            for (const dex::FieldInfo& tf : t_ci.instance_fields) {
+                if (!act_chain.count(tf.type)) continue;
+                DalvikValue act_val =
+                    DalvikValue::make_object(host_oid, act_cls);
+                heap_.set_object_field(host_obj, tf.name, act_val);
+                heap_.set_object_field_raw(
+                    host_obj,
+                    s134_dex_field_key(t_desc, tf.name, true), act_val);
+            }
+            DalvikValue host_val = DalvikValue::make_object(host_obj, t_desc);
+            heap_.set_object_field(frag_oid, f.name, host_val);
+            heap_.set_object_field_raw(
+                frag_oid, s134_dex_field_key(decl_cls, f.name, true),
+                host_val);
+            // F-M40-908b dormant mirror — the FM injection (mFragmentManager
+            // = host.mFragmentManager); see the ACTIVE dalvik_engine_core.cpp
+            // site for the full structural-resolution law.
+            std::string fm_class;
+            for (const dex::FieldInfo& tf : t_ci.instance_fields) {
+                const std::string& ft = tf.type;
+                if (ft.empty() || ft.size() < 3 || ft[0] != 'L' ||
+                    ft.back() != ';')
+                    continue;
+                if (ft == t_desc || act_chain.count(ft) ||
+                    ft == frag_cls || ft == decl_cls)
+                    continue;
+                if (!class_info_index_.count(ft)) continue;
+                if (fm_class.empty()) {
+                    fm_class = ft;
+                } else if (fm_class != ft) {
+                    fm_class.clear();
+                    break;
+                }
+            }
+            if (!fm_class.empty()) {
+                uint32_t fm_oid = 0;
+                uint64_t fm_best_seq = 0;
+                for (const auto& [fm_o, fm_obj] : heap_.all_objects()) {
+                    if (fm_obj.class_descriptor != fm_class ||
+                        !fm_obj.initialized)
+                        continue;
+                    if (fm_oid == 0 ||
+                        fm_obj.creation_sequence < fm_best_seq) {
+                        fm_oid = fm_o;
+                        fm_best_seq = fm_obj.creation_sequence;
+                    }
+                }
+                if (fm_oid != 0) {
+                    DalvikValue fm_val =
+                        DalvikValue::make_object(fm_oid, fm_class);
+                    for (const dex::FieldInfo& tf :
+                         t_ci.instance_fields) {
+                        if (tf.type != fm_class) continue;
+                        heap_.set_object_field(host_obj, tf.name, fm_val);
+                        heap_.set_object_field_raw(
+                            host_obj,
+                            s134_dex_field_key(t_desc, tf.name, true),
+                            fm_val);
+                    }
+                    for (const std::string& gc : frag_chain) {
+                        auto git = class_info_index_.find(gc);
+                        if (git == class_info_index_.end()) continue;
+                        const dex::ClassInfo& gci =
+                            dex_report_->classes[git->second];
+                        const dex::MethodInfo* guard = nullptr;
+                        gci.for_each_method([&](const dex::MethodInfo& m) {
+                            if (guard != nullptr ||
+                                m.bytecode.empty())
+                                return;
+                            for (size_t bi = 0; bi + 2 <= m.bytecode.size();
+                                 bi += 2) {
+                                const uint16_t u = m.bytecode[bi];
+                                if ((u & 0xFF) == 0x1a) {
+                                    const uint16_t sidx = m.bytecode[bi + 1];
+                                    if (sidx < dex_report_->strings.size() &&
+                                        dex_report_->strings[sidx].find(
+                                            "detached fragment") !=
+                                            std::string::npos) {
+                                        guard = &m;
+                                        break;
+                                    }
+                                    bi += 2;
+                                }
+                            }
+                        });
+                        if (guard == nullptr) continue;
+                        const dex::MethodInfo& gm = *guard;
+                        for (size_t bi = 0; bi + 2 <= gm.bytecode.size();
+                             bi += 2) {
+                            const uint16_t u = gm.bytecode[bi];
+                            const uint8_t op = u & 0xFF;
+                            if (op == 0x54) {
+                                const uint16_t fidx = gm.bytecode[bi + 1];
+                                const FieldResolution fr = resolve_field(fidx);
+                                if (fr.resolved &&
+                                    fr.field_type == fm_class) {
+                                    heap_.set_object_field(
+                                        frag_oid, fr.field_name, fm_val);
+                                    heap_.set_object_field_raw(
+                                        frag_oid,
+                                        s134_dex_field_key(
+                                            fr.class_descriptor,
+                                            fr.field_name, true),
+                                        fm_val);
+                                }
+                                break;
+                            }
+                            if (op == 0x01 || op == 0x07 || op == 0x00) {
+                                continue;
+                            }
+                            break;
+                        }
+                        break;
+                    }
+                }
+            }
+            return;
+        }
+    }
+}
+
+// F-M40-910 dormant monolith mirror — the ACTIVE implementation lives in
+// dalvik_engine_core.cpp (identical law; see dalvik_engine_impl.h).
+void DalvikExecutionEngine::dispatch_fragment_saved_state_restore(
+    uint32_t frag_oid, const std::string& frag_cls) {
+    if (frag_oid == 0 || frag_cls.empty() || dex_report_ == nullptr) return;
+    if (!heap_.has_object(frag_oid)) return;
+    std::vector<std::string> frag_chain;
+    {
+        std::string cur = frag_cls;
+        for (int hop = 0; hop < 24 && !cur.empty(); ++hop) {
+            frag_chain.push_back(cur);
+            auto it = class_to_superclass_.find(cur);
+            if (it == class_to_superclass_.end() || it->second.empty() ||
+                it->second == cur || it->second == "Ljava/lang/Object;")
+                break;
+            cur = it->second;
+        }
+        std::reverse(frag_chain.begin(), frag_chain.end());
+    }
+    static const std::string kRestoreDesc = "(Landroid/os/Bundle;)V";
+    for (const std::string& decl_cls : frag_chain) {
+        auto cit = class_info_index_.find(decl_cls);
+        if (cit == class_info_index_.end()) continue;
+        const dex::ClassInfo& ci = dex_report_->classes[cit->second];
+        for (const dex::FieldInfo& f : ci.instance_fields) {
+            const std::string& t_desc = f.type;
+            if (t_desc.empty() || t_desc.size() < 3 || t_desc[0] != 'L' ||
+                t_desc.back() != ';' || t_desc == decl_cls ||
+                t_desc == frag_cls)
+                continue;
+            auto tit = class_info_index_.find(t_desc);
+            if (tit == class_info_index_.end()) continue;
+            const dex::ClassInfo& t_ci = dex_report_->classes[tit->second];
+            std::string restore_name;
+            t_ci.for_each_method([&](const dex::MethodInfo& m) {
+                if (!restore_name.empty() || m.descriptor != kRestoreDesc ||
+                    m.is_abstract || m.is_native || m.bytecode.empty())
+                    return;
+                for (size_t bi = 0; bi + 2 <= m.bytecode.size(); bi += 2) {
+                    const uint16_t u = m.bytecode[bi];
+                    if ((u & 0xFF) == 0x1a) {
+                        const uint16_t sidx = m.bytecode[bi + 1];
+                        if (sidx < dex_report_->strings.size() &&
+                            dex_report_->strings[sidx].find(
+                                "SavedStateRegistry.key") !=
+                                std::string::npos) {
+                            restore_name = m.name;
+                            break;
+                        }
+                        bi += 2;
+                    }
+                }
+            });
+            if (restore_name.empty()) continue;
+            auto ctl = heap_.get_object_field(
+                frag_oid, s134_dex_field_key(decl_cls, f.name, true));
+            if (!ctl.has_value() || ctl->type != DalvikType::OBJECT_REF ||
+                ctl->object_id == 0)
+                return;
+            std::vector<DalvikValue> rargs;
+            rargs.push_back(
+                DalvikValue::make_object(ctl->object_id, t_desc));
+            rargs.push_back(DalvikValue::make_null());
+            DalvikValue rret = DalvikValue::make_void();
+            DalvikExecutionResult rres;
+            try_recursive_invoke(t_desc, restore_name, rargs,
+                                 rret, rres, kRestoreDesc);
+            return;
+        }
+    }
+}
+
 // ── CODER7 WAVE-9: the system-signal dispatch laws ────────────────────
 // AOSP ActivityThread.handleTrimMemory: "the Application's callbacks run
 // BEFORE the component's" — dispatch order app → activity. AOSP
@@ -9168,6 +9427,12 @@ bool DalvikExecutionEngine::advance_fragments_to_created(
                     }
                 }
                 DalvikValue ret;
+                // F-M40-908: AOSP FragmentStateManager.attach() order —
+                // inject mHost BEFORE dispatching onAttach (see the ACTIVE
+                // dalvik_engine_core.cpp site for the full law).
+                if (host_id != 0) {
+                    inject_fragment_host(op.frag, frag_cls, host_id);
+                }
                 // onAttach(Context) — the host activity IS the Context the
                 // fragment stores (AOSP Fragment.mHost context). Skipped
                 // silently when not overridden (platform default no-op).
@@ -9180,6 +9445,9 @@ bool DalvikExecutionEngine::advance_fragments_to_created(
                 }
                 // onCreate(Bundle=null) — the app's addPreferencesFrom-
                 // Resource call fires HERE through the real DEX.
+                // F-M40-910 dormant mirror — performRestore before onCreate
+                // (see the ACTIVE dalvik_engine_core.cpp site).
+                dispatch_fragment_saved_state_restore(op.frag, frag_cls);
                 invoke_lifecycle_method(op.frag, frag_cls, "onCreate",
                                         {DalvikValue::make_null()}, ret);
                 heap_.set_object_field(op.frag, "__frag_stage__",
@@ -9222,7 +9490,8 @@ bool DalvikExecutionEngine::advance_fragments_to_created(
 bool DalvikExecutionEngine::instantiate_fragment_tag(
         uint32_t container_view_id, const std::string& frag_class_desc,
         const std::string& tag, int32_t xml_id,
-        const std::vector<resources::XmlAttrRecord>& xml_attrs) {
+        const std::vector<resources::XmlAttrRecord>& xml_attrs,
+        bool commit_now) {
     (void)container_view_id;
     auto* fm = shadow_registry_
                    ? shadow_registry_->find_as<framework::FragmentManagerShadow>()
@@ -9237,7 +9506,15 @@ bool DalvikExecutionEngine::instantiate_fragment_tag(
     uint32_t frag = heap_.allocate(frag_class_desc, 0, 0);
     DalvikValue ctor_ret;
     DalvikExecutionResult ctor_result;
-    try_recursive_invoke(frag_class_desc, "<init>", {}, ctor_ret,
+    // F-M40-907 (M40): the constructor invoke MUST carry the freshly
+    // allocated instance as the receiver (the empty-args form ran <init>
+    // with this=UNINITIALIZED and every constructor iput silently
+    // dropped — the tictactoe-5 NavHost cascade; see the ACTIVE
+    // dalvik_engine_core.cpp site for the full evidence chain).
+    std::vector<DalvikValue> ctor_args;
+    ctor_args.push_back(
+        DalvikValue::make_object(frag, frag_class_desc));
+    try_recursive_invoke(frag_class_desc, "<init>", ctor_args, ctor_ret,
                          ctor_result, "()V");
     // Host linkage (the F-NEW-304 laws read __frag_host__ at dispatch).
     auto* as = shadow_registry_
@@ -9349,6 +9626,15 @@ bool DalvikExecutionEngine::instantiate_fragment_tag(
               << frag << " container=" << xml_id
               << (tag.empty() ? "" : " tag=" + tag)
               << " → synthetic add committed" << std::endl;
+    // F-M40-909 dormant mirror — see the ACTIVE dalvik_engine_core.cpp
+    // site for the law (FCV commitNowAllowingStateLoss semantics).
+    if (commit_now) {
+        DalvikExecutionResult commit_now_result;
+        advance_fragments_to_created(commit_now_result);
+        std::cerr << "[F-M40-909] FCV commit-now: attach drain executed "
+                     "synchronously"
+                  << std::endl;
+    }
     return true;
 }
 
@@ -10085,6 +10371,36 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     const std::string& method_descriptor
 ) {
     uint64_t f107_t0 = 0; phase_clock().enter(phase_clock().recursive_invoke, f107_t0);
+
+    // ── M40 SLOTREADER probe (env-gated, bounded): who dispatches the
+    // SlotReader group queries (Lnn1;.l = groups[g*5+1]&flag), and with
+    // which receiver. The dooz23 frontier: aget-oob (length=0; index=1)
+    // inside Lnn1;.l during SubcomposeLayout recomposition — the static
+    // dex has ZERO invoke sites for Lnn1;.l, so the dispatch arrives via
+    // name-based virtual resolution from an unrelated static type. This
+    // probe captures the caller chain at dispatch time.
+    static thread_local const bool m40_sr_on =
+        std::getenv("MINIANDROID_M40_SLOTREADER") != nullptr;
+    if (m40_sr_on && declaring_class == "Lnn1;" && method_name == "l") {
+        static thread_local uint64_t m40_sr_n = 0;
+        if (m40_sr_n++ < 24) {
+            std::cerr << "[M40-SR] dispatch Lnn1;.l argc=" << args.size()
+                      << " caller=" << current_class_ << "."
+                      << current_method_
+                      << " caller_pc=" << pc_
+                      << " recv=";
+            if (!args.empty() &&
+                args[0].type == DalvikType::OBJECT_REF &&
+                args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
+                std::string rcls;
+                heap_.get_object_class(args[0].object_id, rcls);
+                std::cerr << "o" << args[0].object_id << " " << rcls;
+            } else {
+                std::cerr << "<null/nonref>";
+            }
+            std::cerr << std::endl;
+        }
+    }
 
     // ── S188-W18 FT PROBE (entry) — the FreeType instance-native family:
     // which dispatches reach try_recursive_invoke, with which descriptor.

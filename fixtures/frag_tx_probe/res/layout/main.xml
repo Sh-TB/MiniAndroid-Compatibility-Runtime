@@ -7,4 +7,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="FRAGTX-HOST"/>
+    <!-- M40 (F-M40-907) regression element: the XML <fragment> short tag —
+         the instantiate_fragment_tag path. The fragment's CONSTRUCTOR
+         writes instance fields; the lifecycle asserts they survived (a
+         receiver-less ctor invoke drops every iput silently). -->
+    <fragment
+        android:id="@+id/xml_probe_frag"
+        android:name="com.probe.fragtx.XmlProbeFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
 </FrameLayout>
