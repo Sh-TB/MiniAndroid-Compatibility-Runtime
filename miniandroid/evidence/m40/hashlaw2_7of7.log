@@ -1,0 +1,215 @@
+[*] MAX-SECONDS enabled (45 s wall-clock soft budget)
+[*] Running APK: /home/z/my-project/run/m40/hashlaw2_probe.apk
+[*] Output directory: /home/z/my-project/run/m40/hashlaw2
+[ROUTE] NO_PROFILE for stem=hashlaw2_probe — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=11.2734
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=0
+[BOOT-RSS] stage=parse_dex rss_mb=11.2734
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/run/m40/hashlaw2_probe.apk named_ids=0 types=0
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=21
+[BOOT-RSS] stage=initialize_runtime rss_mb=19.9727
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=21
+[BOOT-RSS] stage=load_classes rss_mb=19.9727
+[DATA-ROOT] fresh-data-per-run: reset com.probe.hlaw2 (removed 7 entries)
+[DATA-ROOT] fresh-data-per-run: reset com.probe.hlaw2 (removed 7 entries)
+[DATA-ROOT] context package = com.probe.hlaw2 (data dir runtime/data/data/data/com.probe.hlaw2)
+[S123-ACTION-REG] activities=1 action_targets=1
+FONT_SOURCE apk=/home/z/my-project/run/m40/hashlaw2_probe.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 53 entries (3 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'com.probe.hlaw2.MainActivity'
+[ARSC-VALUES] apk=/home/z/my-project/run/m40/hashlaw2_probe.apk strings=0 colors=0 dimens=0 bools=0 integers=0 raw=0 (ARSC-authoritative resource values)
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=3)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE-AUTO] runtime/data/data/app ok=1 install store absent — nothing to auto-index
+[C7-W8] install-store auto-index root=runtime/data packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] com.probe.hlaw2 ok=1 components: a=1 s=0 r=0 p=0
+[R341-APP] default Application bound: obj#14
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[TRY-ENTRY] Lcom/probe/hlaw2/MainActivity;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lcom/probe/hlaw2/MainActivity;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lcom/probe/hlaw2/MainActivity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+[F166-BASECTX] <init> served for Landroid/content/ContextWrapper; (receiver=15)
+[MEM] method_exit: Lcom/probe/hlaw2/MainActivity;.<init> insns=2 RSS=22.3906 MB
+[TRY-ENTRY] Lcom/probe/hlaw2/MainActivity;.attachBaseContext dex_report=YES
+[F875-TITLE] activity Lcom/probe/hlaw2/MainActivity; obj#15 title="hlaw2 probe" (ActivityInfo.loadLabel law)
+[U0113-ACTIVITY] activity heap object #15 (Lcom/probe/hlaw2/MainActivity;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lcom/probe/hlaw2/MainActivity;' id=15
+[TRY-ENTRY] Landroid/app/Activity;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=1 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lcom/probe/hlaw2/MainActivity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[TRY-ENTRY] Lcom/probe/hlaw2/Key;.<init> dex_report=YES
+[TRY-ENTRY] Lcom/probe/hlaw2/Key;.<init> dex_report=YES
+[TRY-ENTRY] Lcom/probe/hlaw2/Holder;.hashConcrete dex_report=YES
+[TRY-ENTRY] Lcom/probe/hlaw2/Key;.hashCode dex_report=YES
+[TRY-ENTRY] Ljava/lang/Object;.hashCode dex_report=YES
+[REC-MISS] Ljava/lang/Object;.hashCode caller=Lcom/probe/hlaw2/Holder;.hashConcrete
+[TRY-ENTRY] Lcom/probe/hlaw2/Holder;.hashObject dex_report=YES
+[TRY-ENTRY] Lcom/probe/hlaw2/Key;.hashCode dex_report=YES
+[TRY-ENTRY] Ljava/lang/Object;.hashCode dex_report=YES
+[REC-MISS] Ljava/lang/Object;.hashCode caller=Lcom/probe/hlaw2/Holder;.hashObject
+[TRY-ENTRY] Ljava/lang/System;.identityHashCode dex_report=YES
+[REC-MISS] Ljava/lang/System;.identityHashCode caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[TRY-ENTRY] Ljava/lang/StringBuilder;.<init> dex_report=YES
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[TRY-ENTRY] Ljava/lang/StringBuilder;.append dex_report=YES
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[TRY-ENTRY] Ljava/lang/StringBuilder;.append dex_report=YES
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[TRY-ENTRY] Ljava/lang/StringBuilder;.append dex_report=YES
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[TRY-ENTRY] Ljava/lang/StringBuilder;.append dex_report=YES
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[TRY-ENTRY] Ljava/lang/StringBuilder;.append dex_report=YES
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[TRY-ENTRY] Ljava/lang/StringBuilder;.toString dex_report=YES
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[SGET] class=Lcom/probe/hlaw2/MainActivity; method=row pc=0 field=Ljava/lang/System;.out obj_id=19
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/io/PrintStream;.println caller=Lcom/probe/hlaw2/MainActivity;.row
+HLAW2|PARITY-3WAY|PASS|concrete=-1129529663 object=-1129529663 identity=-1129529663
+[REC-MISS] Ljava/lang/Object;.hashCode caller=Lcom/probe/hlaw2/Holder;.hashConcrete
+[REC-MISS] Ljava/lang/Object;.hashCode caller=Lcom/probe/hlaw2/Holder;.hashObject
+[REC-MISS] Ljava/lang/System;.identityHashCode caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[SGET] class=Lcom/probe/hlaw2/MainActivity; method=row pc=0 field=Ljava/lang/System;.out obj_id=19
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/io/PrintStream;.println caller=Lcom/probe/hlaw2/MainActivity;.row
+HLAW2|STABLE-REPEAT|PASS|all three stable across repeat calls
+[REC-MISS] Ljava/lang/Object;.hashCode caller=Lcom/probe/hlaw2/Holder;.hashObject
+[REC-MISS] Ljava/lang/Object;.hashCode caller=Lcom/probe/hlaw2/Holder;.hashConcrete
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[SGET] class=Lcom/probe/hlaw2/MainActivity; method=row pc=0 field=Ljava/lang/System;.out obj_id=19
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/io/PrintStream;.println caller=Lcom/probe/hlaw2/MainActivity;.row
+HLAW2|PARITY-SECOND-KEY|PASS|object=1337965452 concrete=1337965452
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[SGET] class=Lcom/probe/hlaw2/MainActivity; method=row pc=0 field=Ljava/lang/System;.out obj_id=19
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/io/PrintStream;.println caller=Lcom/probe/hlaw2/MainActivity;.row
+HLAW2|DISTINCT-KEYS|PASS|distinct objects hash differently (-1129529663 vs 1337965452)
+[REC-MISS] Ljava/lang/System;.identityHashCode caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[SGET] class=Lcom/probe/hlaw2/MainActivity; method=row pc=0 field=Ljava/lang/System;.out obj_id=19
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/io/PrintStream;.println caller=Lcom/probe/hlaw2/MainActivity;.row
+HLAW2|NULL-ZERO|PASS|identityHashCode(null)=0
+[REC-MISS] Ljava/lang/Object;.hashCode caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.onCreate
+[SGET] class=Lcom/probe/hlaw2/MainActivity; method=row pc=0 field=Ljava/lang/System;.out obj_id=19
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/io/PrintStream;.println caller=Lcom/probe/hlaw2/MainActivity;.row
+HLAW2|ARRAY-ELEMENT-PARITY|PASS|array-roundtrip=-1129529663 vs concrete=-1129529663
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=31 caller=Lcom/probe/hlaw2/MainActivity;.onCreate pc=274
+[F527-HMAP] Ljava/util/HashMap;.put argc=3 recv_oid=31 caller=Lcom/probe/hlaw2/MainActivity;.onCreate pc=279
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=31 caller=Lcom/probe/hlaw2/MainActivity;.onCreate pc=283
+[F527-HMAP] Ljava/util/HashMap;.get argc=2 recv_oid=31 caller=Lcom/probe/hlaw2/MainActivity;.onCreate pc=293
+[SGET] class=Lcom/probe/hlaw2/MainActivity; method=row pc=0 field=Ljava/lang/System;.out obj_id=19
+[REC-MISS] Ljava/lang/StringBuilder;.<init> caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.append caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/lang/StringBuilder;.toString caller=Lcom/probe/hlaw2/MainActivity;.row
+[REC-MISS] Ljava/io/PrintStream;.println caller=Lcom/probe/hlaw2/MainActivity;.row
+HLAW2|HASHMAP-ROUNDTRIP|PASS|put/get/containsKey across call frames
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lcom/probe/hlaw2/MainActivity; runtime_class=Lcom/probe/hlaw2/MainActivity;
+[G07-LIFECYCLE] Lcom/probe/hlaw2/MainActivity;.onStart() dispatched via DEX engine (ok=0, instructions=0)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lcom/probe/hlaw2/MainActivity; runtime_class=Lcom/probe/hlaw2/MainActivity;
+[G07-LIFECYCLE] Lcom/probe/hlaw2/MainActivity;.onResume() dispatched via DEX engine (ok=0, instructions=0)
+[EXP088-PHASE-B] ViewShadow found: 0x5599986e4d40 clickables: 0
+[EXP088-PHASE-B] No views with click listeners found
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=3 nodes=0 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=32
+[BOOT-RSS] stage=execute_application rss_mb=38.4805
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scan root=0 candidates=0 cur_act=15
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=36
+[BOOT-RSS] stage=render_frame rss_mb=46.6484
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=191
+[BOOT-RSS] stage=capture_output rss_mb=47.0234
+[CONT48-F1] eager R$ harvest: 0 classes, 0 resids
+[ECR-ROOT] scan root=0 candidates=0 cur_act=15
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Partial execution completed [F-NEW-233 frame truth: verdict=NO_ROOT, first_missing_stage=WINDOW_ROOT — SUCCESS requires authoritative app content]
+
+--- Metrics ---
+API Calls: 118
+Frames Rendered: 2
+Execution Time: 378ms
+Errors: 0
+Warnings: 3
+
+Screenshot: /home/z/my-project/run/m40/hashlaw2/screenshot.png
+Report: /home/z/my-project/run/m40/hashlaw2/report.md
