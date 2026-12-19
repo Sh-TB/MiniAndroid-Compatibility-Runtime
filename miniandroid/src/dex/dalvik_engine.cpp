@@ -45021,18 +45021,24 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     // Ljava/lang/Object;.hashCode depth=2048 caller=Lw1/f;.hashCode →
     // the unwind surfaced as a spurious NPE and the 9,000-puzzle parse
     // died inside the FIRST FEN. AOSP Object.hashCode = the identity
-    // hash — same Fibonacci mix as the System.identityHashCode law
+    // hash — same mix as the System.identityHashCode law
     // (deterministic per heap id, 0 for null).
+    //
+    // ── F-M39-906 (M39 follow-up wave 2): THE UNIFIED IDENTITY-HASH LAW ──
+    // (monolith mirror — the ACTIVE split-TU twin lives in
+    // dalvik_bridge_domain_jdk.cpp; kept in sync per the source-mirror
+    // governance law.) The old Fibonacci body (oid * 2654435761)
+    // disagreed with bridge_arm_49937's avalanche mix for the SAME
+    // object depending on the method-ref spelling — the notepad 122 /
+    // cpustats 31 Compose provider-map death. FIX: delegate to the ONE
+    // canonical hashCode law.
     if ((class_name == "Ljava/lang/Object;" ||
          class_name.rfind("Ljava/util/", 0) == 0 ||
          class_name.rfind("Ljava/util/concurrent/", 0) == 0) &&
         method == "hashCode" &&
         !args.empty() && args[0].type == DalvikType::OBJECT_REF) {
-        uint32_t oid = args[0].object_id;
-        uint32_t h = oid == 0 ? 0u : oid * 2654435761u;
-        result = DalvikValue::make_int(static_cast<int32_t>(h));
-        status = ApiCallTrace::Status::IMPLEMENTED;
-        return true;
+        return bridge_arm_49937(class_name, method, args_raw, result,
+                                status, method_idx_hint, args);
     }
     // ── S-TOAST (GAME-190 / #613) — android.widget.Toast through the API
     // bridge. Toast.makeText is an INVOKE-STATIC on a framework class the
@@ -84809,6 +84815,13 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     // Engine law: identity hash = a deterministic mix of the heap object
     // id (stable for the object's lifetime; deterministic across runs —
     // the runtime's reproducibility law), 0 for null.
+    //
+    // ── F-M39-906 (M39 follow-up wave 2): THE UNIFIED IDENTITY-HASH LAW ──
+    // (monolith mirror — the ACTIVE split-TU twin lives in
+    // dalvik_bridge_domain_app_runtime_p3.cpp; kept in sync per the
+    // source-mirror governance law.) identityHashCode MUST equal the
+    // inherited hashCode (bridge_arm_49937's avalanche mix) — the old
+    // Fibonacci body disagreed and broke the OpenJDK contract.
     // ────────────────────────────────────────────────────────────────────────
     if (method == "identityHashCode" &&
         class_name.find("System") != std::string::npos) {
@@ -84817,9 +84830,15 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         if (!args.empty() && args[0].type == DalvikType::OBJECT_REF) {
             oid = args[0].object_id;
         }
-        // Fibonacci-hashing (2654435761 = 2^32/φ) spreads sequential heap
-        // ids across the int range; 0 (null) hashes to 0 per OpenJDK.
-        uint32_t h = oid == 0 ? 0u : oid * 2654435761u;
+        // The SAME avalanche mix as bridge_arm_49937's identity branch;
+        // 0 (null) hashes to 0 per OpenJDK.
+        uint32_t h = 0u;
+        if (oid != 0) {
+            h = oid ^ 0x9E3779B9u;
+            h ^= h >> 16; h *= 0x85EBCA6Bu;
+            h ^= h >> 13; h *= 0xC2B2AE35u;
+            h ^= h >> 16;
+        }
         DalvikValue v;
         v.type = DalvikType::INT32;
         v.int_val = static_cast<int32_t>(h);

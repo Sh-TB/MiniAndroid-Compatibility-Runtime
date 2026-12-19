@@ -2074,6 +2074,20 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
     // Engine law: identity hash = a deterministic mix of the heap object
     // id (stable for the object's lifetime; deterministic across runs —
     // the runtime's reproducibility law), 0 for null.
+    //
+    // ── F-M39-906 (M39 follow-up wave 2): THE UNIFIED IDENTITY-HASH LAW ──
+    // OpenJDK CONTRACT: System.identityHashCode(x) == x.hashCode() for
+    // every object whose class does not override hashCode. This law
+    // previously answered oid * 2654435761 (Fibonacci) while the
+    // inherited Object.hashCode law (bridge_arm_49937, reached by both
+    // the concrete-class and the Ljava/lang/Object; method-ref spellings)
+    // answers the avalanche mix (oid ^ 0x9E3779B9 …) — identityHashCode
+    // DISAGREED with hashCode for the same object, so a map keyed by
+    // x.hashCode() missed when probed with identityHashCode(x) (and vice
+    // versa). Machine-proven on notepad 122 + cpustats 31 (the Compose
+    // provider-map death). FIX: the SAME avalanche mix as
+    // bridge_arm_49937's identity branch — one object, one hash, every
+    // spelling. 0 (null) hashes to 0 per OpenJDK.
     // ────────────────────────────────────────────────────────────────────────
     if (method == "identityHashCode" &&
         class_name.find("System") != std::string::npos) {
@@ -2082,9 +2096,13 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
         if (!args.empty() && args[0].type == DalvikType::OBJECT_REF) {
             oid = args[0].object_id;
         }
-        // Fibonacci-hashing (2654435761 = 2^32/φ) spreads sequential heap
-        // ids across the int range; 0 (null) hashes to 0 per OpenJDK.
-        uint32_t h = oid == 0 ? 0u : oid * 2654435761u;
+        uint32_t h = 0u;
+        if (oid != 0) {
+            h = oid ^ 0x9E3779B9u;
+            h ^= h >> 16; h *= 0x85EBCA6Bu;
+            h ^= h >> 13; h *= 0xC2B2AE35u;
+            h ^= h >> 16;
+        }
         DalvikValue v;
         v.type = DalvikType::INT32;
         v.int_val = static_cast<int32_t>(h);

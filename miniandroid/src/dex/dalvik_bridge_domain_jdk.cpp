@@ -4971,18 +4971,37 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // Ljava/lang/Object;.hashCode depth=2048 caller=Lw1/f;.hashCode →
     // the unwind surfaced as a spurious NPE and the 9,000-puzzle parse
     // died inside the FIRST FEN. AOSP Object.hashCode = the identity
-    // hash — same Fibonacci mix as the System.identityHashCode law
+    // hash — same mix as the System.identityHashCode law
     // (deterministic per heap id, 0 for null).
+    //
+    // ── F-M39-906 (M39 follow-up wave 2): THE UNIFIED IDENTITY-HASH LAW ──
+    // This law previously answered oid * 2654435761 (Fibonacci) while the
+    // concrete-class spelling of the SAME inherited call (e.g.
+    // LN/g1;.hashCode on an app class that does not override hashCode,
+    // resolved through bridge_domain_io_lang → bridge_arm_49937) answered
+    // the avalanche mix (oid ^ 0x9E3779B9 …). TWO AUTHORITIES, TWO VALUES
+    // for one object. Machine-proven on notepad 122 (b7cf30c1…): the
+    // kotlinx persistent-map builder hashed provider keys via the
+    // concrete-class spelling (avalanche: key #3214 → 1144050317), while
+    // the nested provider-map merge (putAll, type-erased) hashed the SAME
+    // keys via the Ljava/lang/Object; spelling (Fibonacci: key #3214 →
+    // 1551485998) — the merged CHAMP collision nodes were positioned by
+    // the WRONG hash fragments, every subsequent lookup missed, and the
+    // composition died with "CompositionLocal LocalConfiguration not
+    // present" → the retry loop → "committing a node that was not
+    // updated in the current transaction" → DEFAULT_BACKGROUND_ONLY
+    // (notepad 122 + cpustats 31, deterministic ×2 each). FIX: delegate
+    // to bridge_arm_49937 — the ONE canonical hashCode law (OpenJDK
+    // string/boxed/class-token/identity semantics, avalanche identity
+    // mix). The arm never re-dispatches into DEX, so the GAME-185
+    // anti-recursion purpose is preserved.
     if ((class_name == "Ljava/lang/Object;" ||
          class_name.rfind("Ljava/util/", 0) == 0 ||
          class_name.rfind("Ljava/util/concurrent/", 0) == 0) &&
         method == "hashCode" &&
         !args.empty() && args[0].type == DalvikType::OBJECT_REF) {
-        uint32_t oid = args[0].object_id;
-        uint32_t h = oid == 0 ? 0u : oid * 2654435761u;
-        result = DalvikValue::make_int(static_cast<int32_t>(h));
-        status = ApiCallTrace::Status::IMPLEMENTED;
-        return true;
+        return bridge_arm_49937(class_name, method, args_raw, result,
+                                status, method_idx_hint, args);
     }
     // ── S-TOAST (GAME-190 / #613) — android.widget.Toast through the API
     // bridge. Toast.makeText is an INVOKE-STATIC on a framework class the
