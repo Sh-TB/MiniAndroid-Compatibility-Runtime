@@ -119,6 +119,366 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             std::cerr << "[BRIDGE-ROUTE] domain=io_lang " << class_name
                       << "." << method << std::endl;
     }
+    // ══════════════════════════════════════════════════════════════════════
+    // ── F-M39-902 (M39 follow-up): DataInputStream + PushbackInputStream ──
+    // ══════════════════════════════════════════════════════════════════════
+    // The F-C4-669 (W19) DataInputStream family lived ONLY in the dormant
+    // monolith mirror — the ACTIVE split-TU chain never carried it, so
+    // every Ljava/io/DataInputStream; call fell to the io_lang S186I tail.
+    // Live failure (Suntimes 135, apk sha256 bd0fbe51…): after F-M39-901
+    // unblocked the loader, AndroidResourceLoader.load opened
+    // "net/time4j/tzdata/tzrepo/tzdata.repository" through AssetManager
+    // (EXP071-ASSET → InputStream id=N) and TimezoneRepositoryProviderSPI
+    // .<init> wrapped it in DataInputStream; the stubbed <init>/readByte×6
+    // answered typed defaults → checkMagicLabel pc=71 threw
+    // IOException "Invalid tz-repository: …" → <init> pc=556 ISE
+    // "[ERROR] TZ-repository not available" → the whole timezone stack
+    // died and the clock/date UI never rendered.
+    //
+    // Law (OpenJDK DataInputStream): BIG-ENDIAN primitive reads over the
+    // wrapped stream (resolved through the "in" hop chain — the
+    // resolve_asset_stream family); ANY read past EOF throws EOFException
+    // (never a partial value); readUTF reads a 2-byte modified-UTF-8
+    // length word then that many bytes. Law (OpenJDK
+    // PushbackInputStream): a bounded pushback buffer in front of the
+    // wrapped stream — unread() stashes bytes, read() drains the stash
+    // before the stream; unread past the buffer size throws IOException.
+    // Storage for the pushback stash: the "__pb_buf__" heap field holds
+    // the raw bytes as a string (front = next to re-read).
+    if (class_name == "Ljava/io/DataInputStream;" ||
+        class_name == "Ljava/io/PushbackInputStream;") {
+        const bool f902_is_push = class_name == "Ljava/io/PushbackInputStream;";
+        // PushbackInputStream.<init>(in[, size]) — THE F-M39-902 wiring:
+        // OpenJDK FilterInputStream semantics keep ONE position view per
+        // wrapper. Register THIS wrapper in open_assets_ as an independent
+        // cursor over the wrapped stream's asset (copy of the wrapped
+        // cursor at construction), so:
+        //   (a) the K-34 invoke-layer read()/available() law serves the
+        //       wrapper directly (advancing the WRAPPER cursor, never the
+        //       underlying stream's);
+        //   (b) unread() rewinds the WRAPPER cursor (pos -= n);
+        //   (c) the EXP-071 InputStreamReader/BufferedReader wrap law
+        //       propagates the asset DIRECTLY from the wrapper (the
+        //       open_assets_ membership is its gate) — the live failure:
+        //       Suntimes UTF8ResourceReader.init wraps its
+        //       PushbackInputStream in BufferedReader(InputStreamReader(
+        //       pis,"UTF-8")); without registration the wrap law found no
+        //       asset on the reader, readLine answered EOF instantly, the
+        //       iso8601.properties bundle stayed empty and the whole i18n
+        //       text stack died with MissingResourceException.
+        if (method == "<init>" && args.size() >= 2 &&
+            args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0 &&
+            args[1].type == DalvikType::OBJECT_REF) {
+            const uint32_t f902_oid = args[0].object_id;
+            // BOTH wrappers store the hop field "in" (the
+            // resolve_asset_stream chain), per OpenJDK FilterInputStream.
+            heap_.set_object_field(f902_oid, "in", args[1]);
+            if (f902_is_push) {
+                std::string f902_path; size_t* f902_pos = nullptr;
+                resolve_asset_stream(args[1].object_id, f902_path, f902_pos);
+                if (!f902_path.empty() && f902_pos != nullptr) {
+                    open_assets_[f902_oid] = {f902_path, *f902_pos};
+                    static thread_local uint64_t f902_pb_reg = 0;
+                    if (f902_pb_reg++ < 12)
+                        std::cerr << "[F-M39-902-PB] registered PushbackInputStream"
+                                  << " obj=" << f902_oid << " asset=" << f902_path
+                                  << " pos=" << *f902_pos << std::endl;
+                }
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        // PushbackInputStream.unread — rewind the wrapper cursor.
+        if (f902_is_push && method == "unread" && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0) {
+            const uint32_t f902_oid = args[0].object_id;
+            int32_t f902_n = 1;
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32) {
+                f902_n = 1;  // unread(int b)
+            } else if (args.size() >= 4 &&
+                       args[1].type == DalvikType::OBJECT_REF &&
+                       args[2].type == DalvikType::INT32 &&
+                       args[3].type == DalvikType::INT32) {
+                f902_n = args[3].int_val;  // unread(byte[], off, len)
+            } else if (args.size() >= 2 &&
+                       args[1].type == DalvikType::OBJECT_REF) {
+                auto al = heap_.get_object_field(args[1].object_id,
+                                                 "__array_length__");
+                f902_n = al.has_value() && al->type == DalvikType::INT32
+                             ? al->int_val : 1;  // unread(byte[])
+            }
+            auto it902 = open_assets_.find(f902_oid);
+            if (it902 != open_assets_.end()) {
+                if (it902->second.second != (size_t)-1 &&
+                    it902->second.second >= (size_t)f902_n)
+                    it902->second.second -= (size_t)f902_n;
+                else
+                    it902->second.second = 0;
+                static thread_local uint64_t f902_pb_un = 0;
+                if (f902_pb_un++ < 12)
+                    std::cerr << "[F-M39-902-PB] unread " << f902_n
+                              << " obj=" << f902_oid
+                              << " pos=" << it902->second.second << std::endl;
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        // ── F-M39-902b: ByteArrayInputStream / SequenceInputStream ─────────
+        // The BOM re-include pattern (live: Suntimes iso8601.properties):
+        // the loader probes 3 bytes (read[off=0 len=3]), sees no UTF-8 BOM,
+        // then re-includes them with
+        //   new SequenceInputStream(new ByteArrayInputStream(buf,0,n), in)
+        // before the InputStreamReader/BufferedReader wrap. Both ctors
+        // were S186I stubs (silently, after the 40-row triage budget was
+        // spent) → null/empty stream → empty bundle →
+        // MissingResourceException → dead i18n text stack.
+        // Law (OpenJDK): a ByteArrayInputStream serves its buffer bytes;
+        // a SequenceInputStream serves s1's remaining bytes then s2's.
+        // Runtime model: BOTH register as byte sources in the
+        // open_assets_/cached_asset_bytes machinery under synthetic keys
+        // ("ba:<oid>" / "seq:<oid>"), so the whole reader family
+        // (InputStream.read, InputStreamReader/BufferedReader wrap
+        // propagation, readLine) works with zero special-casing. The
+        // sequence snapshot is taken at construction (deterministic; the
+        // corpus pattern never mutates s2 between ctor and read).
+        if (class_name == "Ljava/io/ByteArrayInputStream;" && method == "<init>" &&
+            args.size() >= 2 && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const uint32_t f902_oid = args[0].object_id;
+            std::string f902_bytes;
+            int32_t f902_off = 0, f902_len = -1;
+            if (args[1].type == DalvikType::OBJECT_REF && args[1].object_id != 0) {
+                auto al = heap_.get_object_field(args[1].object_id,
+                                                 "__array_length__");
+                if (al.has_value() && al->type == DalvikType::INT32)
+                    f902_len = al->int_val;
+                if (args.size() >= 4 && args[2].type == DalvikType::INT32 &&
+                    args[3].type == DalvikType::INT32) {
+                    f902_off = args[2].int_val;
+                    f902_len = args[3].int_val;
+                }
+                for (int32_t k = 0; k < f902_len; ++k) {
+                    auto ev = heap_.get_object_field(
+                        args[1].object_id,
+                        "array[" + std::to_string(f902_off + k) + "]");
+                    if (!ev.has_value()) break;
+                    char c = 0;
+                    if (ev->type == DalvikType::INT32) c = (char)ev->int_val;
+                    else if (ev->type == DalvikType::BYTE) c = (char)ev->byte_val;
+                    else if (ev->type == DalvikType::CHAR) c = (char)ev->char_val;
+                    f902_bytes.push_back(c);
+                }
+            }
+            const std::string f902_key = "ba:" + std::to_string(f902_oid);
+            asset_bytes_cache_[f902_key] = f902_bytes;
+            open_assets_[f902_oid] = {f902_key, 0};
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (class_name == "Ljava/io/SequenceInputStream;" && method == "<init>" &&
+            args.size() >= 3 && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const uint32_t f902_oid = args[0].object_id;
+            // Collect each source's remaining bytes (array-backed or
+            // asset-backed). Two-stream form (s1, s2); the Enumeration
+            // form is not demanded by the corpus (honest fall-through).
+            auto f902_remaining = [&](const DalvikValue& v,
+                                      std::string& out) -> bool {
+                if (v.type != DalvikType::OBJECT_REF || v.object_id == 0)
+                    return false;
+                std::string p; size_t* pos = nullptr;
+                if (resolve_asset_stream(v.object_id, p, pos)) {
+                    const std::string& b = cached_asset_bytes(p);
+                    if (*pos == (size_t)-1) { out.clear(); return true; }
+                    if (*pos <= b.size())
+                        out.assign(b, *pos, b.size() - *pos);
+                    return true;
+                }
+                // A heap byte[] (raw, unregistered) — serve its cells.
+                auto al = heap_.get_object_field(v.object_id, "__array_length__");
+                if (al.has_value() && al->type == DalvikType::INT32) {
+                    for (int32_t k = 0; k < al->int_val; ++k) {
+                        auto ev = heap_.get_object_field(
+                            v.object_id, "array[" + std::to_string(k) + "]");
+                        if (!ev.has_value()) break;
+                        char c = 0;
+                        if (ev->type == DalvikType::INT32) c = (char)ev->int_val;
+                        else if (ev->type == DalvikType::BYTE) c = (char)ev->byte_val;
+                        else if (ev->type == DalvikType::CHAR) c = (char)ev->char_val;
+                        out.push_back(c);
+                    }
+                    return true;
+                }
+                return false;
+            };
+            std::string f902_a, f902_b, f902_all;
+            if (f902_remaining(args[1], f902_a) &&
+                f902_remaining(args[2], f902_b)) {
+                f902_all = f902_a + f902_b;
+                const std::string f902_key = "seq:" + std::to_string(f902_oid);
+                asset_bytes_cache_[f902_key] = f902_all;
+                open_assets_[f902_oid] = {f902_key, 0};
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_void();
+                return true;
+            }
+            // Unknown source shape: keep the hop chain resolvable anyway
+            // (field "in" = first stream) — the direct read family still
+            // works; the reader-wrap propagation degrades honestly.
+            heap_.set_object_field(f902_oid, "in", args[1]);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        // DataInputStream primitive-reader family (F-C4-669 semantics on
+        // the ACTIVE chain).
+        if (!f902_is_push) {
+            bool f902_prim =
+                method == "readInt" || method == "readLong" ||
+                method == "readShort" || method == "readUnsignedShort" ||
+                method == "readByte" || method == "readUnsignedByte" ||
+                method == "readBoolean" || method == "readChar" ||
+                method == "readFloat" || method == "readDouble" ||
+                method == "readFully" || method == "skipBytes";
+            if (f902_prim && !args.empty() &&
+                args[0].type == DalvikType::OBJECT_REF &&
+                args[0].object_id != 0) {
+                std::string f902_path;
+                size_t* f902_pos = nullptr;
+                resolve_asset_stream(args[0].object_id, f902_path, f902_pos);
+                int f902_nbytes =
+                    (method == "readLong" || method == "readDouble" ||
+                     method == "readFully") ? 8
+                    : (method == "readInt" || method == "readFloat") ? 4
+                    : (method == "readShort" || method == "readUnsignedShort" ||
+                       method == "readChar") ? 2
+                    : (method == "skipBytes") ? 0 : 1;
+                if (method == "readFully" && args.size() >= 2 &&
+                    args[1].type == DalvikType::INT32)
+                    f902_nbytes = args[1].int_val;
+                if (method == "readFully" && args.size() >= 2 &&
+                    args[1].type == DalvikType::OBJECT_REF) {
+                    auto al = heap_.get_object_field(args[1].object_id,
+                                                     "__array_length__");
+                    if (al.has_value() && al->type == DalvikType::INT32)
+                        f902_nbytes = al->int_val;
+                }
+                if (method == "skipBytes" && args.size() >= 2 &&
+                    args[1].type == DalvikType::INT32)
+                    f902_nbytes = args[1].int_val;
+                if (f902_path.empty() || f902_pos == nullptr) {
+                    // No backing stream: the wrapper never opened bytes —
+                    // AOSP honest contract is EOF at position 0.
+                    throw_deferred("Ljava/io/EOFException;",
+                                   "read past end of stream (no backing)",
+                                   "F-M39-902");
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_int(-1);
+                    return true;
+                }
+                const std::string& f902_buf = cached_asset_bytes(f902_path);
+                size_t f902_p = *f902_pos;
+                size_t f902_have =
+                    (f902_p == static_cast<size_t>(-1))
+                        ? 0
+                        : (f902_buf.size() > f902_p ? f902_buf.size() - f902_p
+                                                    : 0);
+                if (method == "skipBytes") {
+                    size_t f902_skip = std::min<size_t>((size_t)f902_nbytes, f902_have);
+                    if (f902_p != static_cast<size_t>(-1))
+                        *f902_pos = f902_p + f902_skip;
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_int((int32_t)f902_skip);
+                    return true;
+                }
+                if (f902_have < (size_t)f902_nbytes) {
+                    throw_deferred("Ljava/io/EOFException;",
+                                   "read past end of stream", "F-M39-902");
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_int(-1);
+                    return true;
+                }
+                uint64_t f902_acc = 0;
+                for (int b = 0; b < f902_nbytes; ++b)
+                    f902_acc = (f902_acc << 8) |
+                               (unsigned char)f902_buf[f902_p + b];
+                *f902_pos = f902_p + f902_nbytes;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                if (method == "readFully") {
+                    // byte[] form: fill args[1] array
+                    if (args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF &&
+                        args[1].object_id != 0) {
+                        for (int k = 0; k < f902_nbytes; ++k)
+                            heap_.set_object_field(
+                                args[1].object_id,
+                                "array[" + std::to_string(k) + "]",
+                                DalvikValue::make_char((char)f902_buf[f902_p + k]));
+                    }
+                    result = DalvikValue::make_void();
+                } else if (method == "readBoolean") {
+                    result = DalvikValue::make_bool(f902_acc != 0);
+                } else if (method == "readChar") {
+                    result = DalvikValue::make_char((char)(uint16_t)f902_acc);
+                } else if (method == "readLong" || method == "readDouble") {
+                    result = DalvikValue::make_long((int64_t)f902_acc);
+                } else if (method == "readUnsignedByte") {
+                    result = DalvikValue::make_int((int32_t)(uint8_t)f902_acc);
+                } else if (method == "readUnsignedShort") {
+                    result = DalvikValue::make_int((int32_t)(uint16_t)f902_acc);
+                } else if (method == "readShort") {
+                    result = DalvikValue::make_int((int32_t)(int16_t)f902_acc);
+                } else if (method == "readFloat") {
+                    float f902_f;
+                    uint32_t f902_bits = (uint32_t)f902_acc;
+                    std::memcpy(&f902_f, &f902_bits, 4);
+                    result = DalvikValue::make_double((double)f902_f);
+                } else {
+                    result = DalvikValue::make_int((int32_t)f902_acc);
+                }
+                return true;
+            }
+            if (method == "readUTF") {
+                // OpenJDK readUTF: modified-UTF-8 string. Reads 2-byte len +
+                // bytes. Served after the length word; ASCII fast path.
+                if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+                    args[0].object_id != 0) {
+                    std::string f902_path;
+                    size_t* f902_pos = nullptr;
+                    resolve_asset_stream(args[0].object_id, f902_path, f902_pos);
+                    if (f902_path.empty() || f902_pos == nullptr ||
+                        *f902_pos == static_cast<size_t>(-1) ||
+                        *f902_pos + 2 > cached_asset_bytes(f902_path).size()) {
+                        throw_deferred("Ljava/io/EOFException;",
+                                       "readUTF past end", "F-M39-902");
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        result = DalvikValue::make_null();
+                        return true;
+                    }
+                    const std::string& f902_buf = cached_asset_bytes(f902_path);
+                    size_t f902_p = *f902_pos;
+                    uint16_t f902_len =
+                        ((unsigned char)f902_buf[f902_p] << 8) |
+                        (unsigned char)f902_buf[f902_p + 1];
+                    if (f902_p + 2 + f902_len > f902_buf.size()) {
+                        throw_deferred("Ljava/io/EOFException;",
+                                       "readUTF length past end", "F-M39-902");
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        result = DalvikValue::make_null();
+                        return true;
+                    }
+                    std::string f902_s(f902_buf, f902_p + 2, f902_len);
+                    *f902_pos = f902_p + 2 + f902_len;
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_string(f902_s, 0);
+                    return true;
+                }
+            }
+        }
+    }
     // Package.getName() — returns the dotted package name stored at
     // construction (FIX-M3-012 counterpart; OpenJDK Package.getName law).
     if (class_name == "Ljava/lang/Package;" && method == "getName") {

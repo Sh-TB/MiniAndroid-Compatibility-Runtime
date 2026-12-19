@@ -190,6 +190,24 @@ public:
     // res/ tree. Returns the final ARGB, or nullopt (honest miss).
     std::optional<uint32_t> resolve_color_reference_argb(uint32_t resid);
 
+    // ── F-M39-905 (M39 follow-up): CROSS-PACKAGE VALUE RESOLUTION ─────────
+    // AOSP AssetManager2 ResolveReference law: a reference chain routes
+    // EVERY hop by its package byte — 0x7f hops through the app table,
+    // 0x01 hops through the framework-res table (loaded by the S124 law).
+    // The app-only resolve_value died at the FIRST framework hop:
+    // live failure (Suntimes 135, WelcomeActivity.onCreate):
+    //   getValue(0x7f0602dd color/monet_window_bg)
+    //     (v31) → @color/monet_light_window_bg (0x7f0602c5)
+    //       (v31) → @0x0106001f  ← FRAMEWORK color
+    //   → MISSING_REFERENCE_TARGET → Resources$NotFoundException uncaught
+    //   → the welcome screen died before inflation (DEFAULT_BACKGROUND_
+    //   ONLY). Routed law: same bounded chain, per-hop parser selection
+    //   (ArscRouter::for_id), cycle-safe, @null terminal is a value.
+    // deref=false answers the FIRST entry's value verbatim (the AOSP
+    // getValue resolveRefs=false contract).
+    std::optional<ResValue> resolve_value_routed(uint32_t resid,
+                                                 bool deref = true);
+
     // F-093 (R-NEW-326, S25): theme attribute resolution through the
     // APPLICATION theme's style parent chain (ArscParser::bag_value —
     // ResTable_map key query with cycle-safe parent hops). Upstream law:

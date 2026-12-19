@@ -61224,11 +61224,18 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                 have_key = true;
             }
         }
-        const char* pv = have_key
+        // F-M39-901: the dynamic setProperty store wins over the frozen
+        // table (OpenJDK: System.setProperty mutates the same set that
+        // getProperty reads; the frozen table is only the boot default).
+        std::string f901_dyn;
+        const bool f901_hit = have_key && f901_lookup(key, f901_dyn);
+        const char* pv = !f901_hit && have_key
                 ? kv_table_find(t_kSystemProps,
                         sizeof(t_kSystemProps) / sizeof(t_kSystemProps[0]), key)
                 : nullptr;
-        if (pv) {
+        if (f901_hit) {
+            result = DalvikValue::make_string(f901_dyn, 0);
+        } else if (pv) {
             result = DalvikValue::make_string(pv, 0);
         } else if (args.size() == 2 && args[1].type == DalvikType::OBJECT_REF &&
                    !args[1].is_null && args[1].object_id != 0) {
@@ -61240,6 +61247,47 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
+    }
+    // ── F-M39-901 (M39 follow-up): static System.setProperty/clearProperty
+    // ───────────────────────────────────────────────────────────────────────
+    // OpenJDK System.setProperty writes the process property set and
+    // returns the PREVIOUS value (null when unset); clearProperty removes
+    // and returns the previous value. Pre-M39 both fell to the S186I tail
+    // (typed-default stub) — the write was silently lost and every
+    // setProperty→getProperty round-trip in app code misbehaved (the
+    // Suntimes time4j loader chain: see the F-M39-901 header comment).
+    if (class_name == "Ljava/lang/System;" &&
+        (method == "setProperty" || method == "clearProperty") &&
+        !args.empty()) {
+        std::string key, val;
+        auto f901_raw_str = [&](const DalvikValue& v, std::string& out) {
+            if (v.type == DalvikType::STRING_REF) { out = v.string_val; return true; }
+            if (v.type == DalvikType::OBJECT_REF && v.object_id != 0 &&
+                heap_.has_object(v.object_id)) {
+                auto sv = heap_.get_object_field(v.object_id,
+                                                 "__string_value__");
+                if (sv.has_value() && sv->type == DalvikType::STRING_REF) {
+                    out = sv->string_val; return true;
+                }
+            }
+            return false;
+        };
+        if (f901_raw_str(args[0], key)) {
+            std::string f901_prev;
+            const bool f901_had = f901_lookup(key, f901_prev);
+            if (method == "setProperty" && args.size() >= 2 &&
+                f901_raw_str(args[1], val)) {
+                f901_system_props_[key] = val;
+            } else if (method == "clearProperty") {
+                f901_system_props_.erase(key);
+            } else {
+                return false;  // setProperty without a readable value: not ours
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = f901_had ? DalvikValue::make_string(f901_prev, 0)
+                              : DalvikValue::make_null();
+            return true;
+        }
     }
     // ────────────────────────────────────────────────────────────────────────
     // ════════════════════════════════════════════════════════════════════

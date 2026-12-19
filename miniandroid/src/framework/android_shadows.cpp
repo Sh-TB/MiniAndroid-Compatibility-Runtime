@@ -13494,7 +13494,23 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         const ViewNode* n =
             (ctx.receiver_id != 0) ? find_node(ctx.receiver_id) : nullptr;
         if (n == nullptr) return CallResult::not_handled();
-        return CallResult::handled_int(static_cast<int32_t>(ctx.receiver_id));
+        // ── F-M39-906 (M39 follow-up): UNIFIED IDENTITY HASH ────────────
+        // OpenJDK View inherits Object.hashCode — ONE identity hash per
+        // object for EVERY dispatch layer. This shadow previously answered
+        // the RAW receiver id while the bridge arm answers the avalanche
+        // mix (oid ^ 0x9E3779B9 …) — two authorities, two values for the
+        // same view. A view keyed into one hash container through the
+        // shadow path and probed through the bridge path (Compose applier
+        // maps, snapshot sets) landed in different buckets → membership
+        // misses → "committing a node that was not updated in the current
+        // transaction" → dead composition (notepad/cpustats31 Compose
+        // faces). Law: the SAME avalanche mix as the bridge hashCode arm —
+        // one object, one hash, every layer.
+        uint32_t x = ctx.receiver_id ^ 0x9E3779B9u;
+        x ^= x >> 16; x *= 0x85EBCA6Bu;
+        x ^= x >> 13; x *= 0xC2B2AE35u;
+        x ^= x >> 16;
+        return CallResult::handled_int(static_cast<int32_t>(x));
     }
     return CallResult::not_handled();
 }

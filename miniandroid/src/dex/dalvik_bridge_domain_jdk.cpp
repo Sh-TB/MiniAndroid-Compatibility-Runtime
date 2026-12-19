@@ -5330,30 +5330,32 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                                              (uint32_t)gv_resid, -1)) {
                     gv_val = *gv_tv;
                     gv_resolved = true;
+                    // F-M39-905: the theme-value reference walk is also
+                    // package-routed (a theme color can chain into the
+                    // framework table — same law as below).
                     for (int hop = 0; gv_deref && gv_val.is_reference() &&
                                      gv_val.ref_id != 0 && hop < 4;
                          ++hop) {
-                        auto nv = rt.arsc().resolve_value(gv_val.ref_id);
+                        auto nv = rt.resolve_value_routed(gv_val.ref_id, true);
                         if (!nv || nv->is_null()) break;
                         gv_val = *nv;
                     }
                 }
             }
             if (!gv_resolved && (rt.loaded() || rt.ensure_loaded(apk_path_))) {
-                auto v = rt.arsc().resolve_value((uint32_t)gv_resid);
-                if (v && !v->is_null()) {
-                    gv_val = *v;
-                    gv_resolved = true;
-                    // resolveRefs law: walk REFERENCE chains to the
-                    // terminal value (AOSP ResTable resolve; ATTRIBUTE
-                    // refs resolve through the theme — unmodeled here,
-                    // the walk stops when resolve_value has no answer).
-                    for (int hop = 0; gv_deref && gv_val.is_reference() &&
-                                     gv_val.ref_id != 0 && hop < 4;
-                         ++hop) {
-                        auto nv = rt.arsc().resolve_value(gv_val.ref_id);
-                        if (!nv || nv->is_null()) break;
-                        gv_val = *nv;
+                // F-M39-905: package-routed value resolution — the
+                // reference walk routes EVERY hop by its package byte
+                // (0x7f app table, 0x01 the S124 framework-res table),
+                // per AOSP AssetManager2 ResolveReference. The app-only
+                // resolve_value died at the first framework hop (live:
+                // Suntimes 0x7f0602dd monet_window_bg → monet_light_
+                // window_bg → @0x0106001f framework color → NotFound
+                // → WelcomeActivity.onCreate death).
+                if (auto v = rt.resolve_value_routed((uint32_t)gv_resid,
+                                                     gv_deref)) {
+                    if (!v->is_null()) {
+                        gv_val = *v;
+                        gv_resolved = true;
                     }
                 }
             }

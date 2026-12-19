@@ -3790,6 +3790,13 @@ bool DalvikExecutionEngine::execute_sget_object(uint32_t pc, InstructionTrace& t
     {"KOREA", "ko_KR"},
     {"KOREAN", "ko"},
     {"PRC", "zh_CN"},
+    // F-M39-903 (M39 follow-up): Locale.ROOT — the F-C4-717 (W20) row that
+    // only ever landed in the DORMANT monolith mirror, never on this ACTIVE
+    // split TU (the exact parity debt this law exists to close). Live
+    // failure (Suntimes 135): IsoTextProviderSPI.<clinit> pc=2 does
+    // sget Locale.ROOT → null → PropertyBundle.load(locale=null) →
+    // NPE "Missing locale." → the whole i18n/text stack dies.
+    {"ROOT", ""},
     {"SIMPLIFIED_CHINESE", "zh_CN"},
     {"TAIWAN", "zh_TW"},
     {"TRADITIONAL_CHINESE", "zh_TW"},

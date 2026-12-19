@@ -362,6 +362,37 @@ std::optional<uint32_t> resolve_material_you_palette(uint32_t resid) {
 }
 }  // namespace
 
+std::optional<ResValue> ResourceRuntime::resolve_value_routed(
+    uint32_t resid, bool deref) {
+    // F-M39-905: per-hop package-routed reference walk (see header law).
+    ArscRouter rt = arsc_router();
+    const ArscParser* first = rt.for_id(resid);
+    if (!first) return std::nullopt;
+    auto rr = first->resolve(resid);
+    if (!rr) return std::nullopt;
+    const ArscEntry* e = rr->best_for(device_config());
+    if (!e) return std::nullopt;
+    if (!deref) return e->value;
+    // Bounded, cycle-safe, package-routed chain walk.
+    std::vector<uint32_t> visited{resid};
+    std::optional<ResValue> v = e->value;
+    for (int hop = 0; hop < 16; ++hop) {
+        if (!v->is_reference() || v->ref_id == 0) return v;
+        const uint32_t next = v->ref_id;
+        if (std::find(visited.begin(), visited.end(), next) != visited.end())
+            return v;   // cycle: answer the reference itself (AOSP stops)
+        const ArscParser* p = rt.for_id(next);
+        if (!p) return v;  // no table for that package: the reference stands
+        auto nr = p->resolve(next);
+        if (!nr) return v; // MISSING_REFERENCE_TARGET: reference stands
+        const ArscEntry* ne = nr->best_for(device_config());
+        if (!ne) return v;
+        visited.push_back(next);
+        v = ne->value;
+    }
+    return v;
+}
+
 std::optional<uint32_t> ResourceRuntime::resolve_color_reference_argb(uint32_t resid) {
     // S127: package-routed terminal-value color law (see resource_runtime.h).
     ArscRouter rt = arsc_router();

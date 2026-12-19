@@ -2816,6 +2816,32 @@ public:
     // read (OpenJDK Security.getProviders contract).
     std::mutex security_mutex_;
     std::vector<std::pair<int, uint32_t>> security_providers_;
+    // ── F-M39-901 (M39 follow-up): DYNAMIC SYSTEM PROPERTIES ────────────
+    // OpenJDK/AOSP java.lang.System keeps ONE mutable property set for the
+    // process: setProperty(k,v) writes it, getProperty(k) reads it back,
+    // clearProperty(k) removes it. The pre-M39 runtime answered static
+    // getProperty from the frozen identity table only and S186I-STUBbed
+    // static setProperty — the write was silently lost. Live failure
+    // (Suntimes 135, apk sha256 bd0fbe51…): time4j ApplicationStarter
+    // .prepareAssets pc=0xd does System.setProperty(
+    //   "net.time4j.base.ResourceLoader",
+    //   "net.time4j.android.spi.AndroidResourceLoader");
+    // ResourceLoader.<clinit> pc=0x1f reads it back, falls to
+    // StdResourceLoader without it, whose <init> throws ISE "The module
+    // time4j-android is not active", <clinit> aborts with INSTANCE never
+    // stored (SGET-MISS obj_id=0) and prepareAssets pc=22 NPEs on the
+    // null loader — the app dies before any content. ONE store, ONE
+    // contract (the S72-W3 single-table rule extended to the dynamic
+    // layer): every split-TU property reader (engine static getProperty,
+    // bridge static getProperty, the F-141b boxed readers) consults this
+    // map BEFORE its frozen table.
+    std::map<std::string, std::string> f901_system_props_;
+    bool f901_lookup(const std::string& key, std::string& out) const {
+        const auto it = f901_system_props_.find(key);
+        if (it == f901_system_props_.end()) return false;
+        out = it->second;
+        return true;
+    }
     // Map: heap object_id (InputStream) → (asset_name, line_index)
     std::map<uint32_t, std::pair<std::string, size_t>> open_assets_;
     // F-NEW-752b — deterministic virtual procfs snapshot generator (twoapp

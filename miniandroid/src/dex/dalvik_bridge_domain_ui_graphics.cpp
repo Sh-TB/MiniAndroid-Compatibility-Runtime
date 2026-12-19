@@ -2375,11 +2375,17 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 have_key = true;
             }
         }
-        const char* pv = have_key
+        // F-M39-901: dynamic setProperty store first (same contract as the
+        // engine TU's static System.getProperty — one store, one contract).
+        std::string f901_dyn;
+        const bool f901_hit = have_key && f901_lookup(key, f901_dyn);
+        const char* pv = !f901_hit && have_key
                 ? kv_table_find(t_kSystemProps,
                         sizeof(t_kSystemProps) / sizeof(t_kSystemProps[0]), key)
                 : nullptr;
-        if (pv) {
+        if (f901_hit) {
+            result = DalvikValue::make_string(f901_dyn, 0);
+        } else if (pv) {
             result = DalvikValue::make_string(pv, 0);
         } else if (args.size() == 2 && args[1].type == DalvikType::OBJECT_REF &&
                    !args[1].is_null && args[1].object_id != 0) {
@@ -2391,6 +2397,56 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
+    }
+    // ── F-M39-901 (M39 follow-up): static System.setProperty/clearProperty
+    // ───────────────────────────────────────────────────────────────────────
+    // OpenJDK System.setProperty writes the process property set and
+    // returns the PREVIOUS value (null when unset); clearProperty removes
+    // and returns the previous value. Pre-M39 both fell through the domain
+    // chain to the io_lang S186I tail (typed-default stub) — the write was
+    // silently lost and every setProperty→getProperty round-trip in app
+    // code misbehaved. Live failure (Suntimes 135, apk sha256 bd0fbe51…):
+    // time4j ApplicationStarter.prepareAssets pc=0xd does
+    //   System.setProperty("net.time4j.base.ResourceLoader",
+    //                      "net.time4j.android.spi.AndroidResourceLoader")
+    // and ResourceLoader.<clinit> pc=0x1f reads it back; with the write
+    // lost the reader falls to StdResourceLoader, whose <init> throws ISE
+    // "The module time4j-android is not active", <clinit> aborts with
+    // INSTANCE never stored (SGET-MISS obj_id=0), and prepareAssets pc=22
+    // NPEs on the null loader — the app dies before any content
+    // (p_suntimes DEFAULT_BACKGROUND_ONLY, 2026-12-19).
+    if (class_name == "Ljava/lang/System;" &&
+        (method == "setProperty" || method == "clearProperty") &&
+        !args.empty()) {
+        std::string f901_key, f901_val;
+        auto f901_raw_str = [&](const DalvikValue& v, std::string& out) {
+            if (v.type == DalvikType::STRING_REF) { out = v.string_val; return true; }
+            if (v.type == DalvikType::OBJECT_REF && v.object_id != 0 &&
+                heap_.has_object(v.object_id)) {
+                auto sv = heap_.get_object_field(v.object_id,
+                                                 "__string_value__");
+                if (sv.has_value() && sv->type == DalvikType::STRING_REF) {
+                    out = sv->string_val; return true;
+                }
+            }
+            return false;
+        };
+        if (f901_raw_str(args[0], f901_key)) {
+            std::string f901_prev;
+            const bool f901_had = f901_lookup(f901_key, f901_prev);
+            if (method == "setProperty" && args.size() >= 2 &&
+                f901_raw_str(args[1], f901_val)) {
+                f901_system_props_[f901_key] = f901_val;
+            } else if (method == "clearProperty") {
+                f901_system_props_.erase(f901_key);
+            } else {
+                return false;  // setProperty without a readable value: not ours
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = f901_had ? DalvikValue::make_string(f901_prev, 0)
+                              : DalvikValue::make_null();
+            return true;
+        }
     }
     // ────────────────────────────────────────────────────────────────────────
     // S83 LOCALE-DEFAULT LAW (AOSP java.util.Locale contract).
@@ -9013,11 +9069,20 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             out = neg ? -v : v;
             return true;
         };
-        const char* pv141 = have_key141
-                ? kv_table_find(t_kSystemProps,
+        // F-M39-901: dynamic store first, frozen table second (one store,
+        // one contract — Boolean.getBoolean("net.time4j…") style reads in
+        // app <clinit>s must see setProperty writes).
+        std::string f901_dyn141;
+        const char* pv141 = nullptr;
+        std::string f901_141;
+        if (have_key141 && f901_lookup(key141, f901_141)) {
+            f901_dyn141 = f901_141;
+            pv141 = f901_dyn141.c_str();
+        } else if (have_key141) {
+            pv141 = kv_table_find(t_kSystemProps,
                         sizeof(t_kSystemProps) / sizeof(t_kSystemProps[0]),
-                        key141)
-                : nullptr;
+                        key141);
+        }
         int64_t decoded141 = 0;
         bool have_val141 = pv141 ? decode_141(pv141, decoded141) : false;
         if (have_val141) {
@@ -9069,11 +9134,18 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 have_key141 = true;
             }
         }
-        const char* pv141 = have_key141
-                ? kv_table_find(t_kSystemProps,
+        // F-M39-901: dynamic store first, frozen table second.
+        std::string f901_dyn141;
+        const char* pv141 = nullptr;
+        std::string f901_141;
+        if (have_key141 && f901_lookup(key141, f901_141)) {
+            f901_dyn141 = f901_141;
+            pv141 = f901_dyn141.c_str();
+        } else if (have_key141) {
+            pv141 = kv_table_find(t_kSystemProps,
                         sizeof(t_kSystemProps) / sizeof(t_kSystemProps[0]),
-                        key141)
-                : nullptr;
+                        key141);
+        }
         auto decode_i141 = [](const std::string& s, int32_t& out) -> bool {
             if (s.empty()) return false;
             size_t i = 0;
@@ -9143,11 +9215,18 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
         // Boolean.getBoolean law: parseBoolean(getProperty(nm)) — absent
         // key answers false; "true" (case-insensitive) answers true.
-        const char* pv141 = have_key141
-                ? kv_table_find(t_kSystemProps,
+        // F-M39-901: dynamic store first, frozen table second.
+        std::string f901_dyn141;
+        const char* pv141 = nullptr;
+        std::string f901_141;
+        if (have_key141 && f901_lookup(key141, f901_141)) {
+            f901_dyn141 = f901_141;
+            pv141 = f901_dyn141.c_str();
+        } else if (have_key141) {
+            pv141 = kv_table_find(t_kSystemProps,
                         sizeof(t_kSystemProps) / sizeof(t_kSystemProps[0]),
-                        key141)
-                : nullptr;
+                        key141);
+        }
         bool b141 = pv141 ? (std::string(pv141) == "true") : false;
         result = DalvikValue::make_bool(b141);
         status = ApiCallTrace::Status::IMPLEMENTED;
