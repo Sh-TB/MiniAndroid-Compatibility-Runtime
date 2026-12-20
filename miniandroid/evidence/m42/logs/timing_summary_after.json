@@ -1,0 +1,1864 @@
+{
+ "a2048_18": {
+  "apk_to_activity_ms": 876,
+  "activity_to_first_view_ms": 372,
+  "view_to_first_frame_ms": 521,
+  "total_boot7_ms": 1769,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     19
+    ],
+    "initialize_runtime": [
+     true,
+     290
+    ],
+    "load_classes": [
+     true,
+     292
+    ],
+    "execute_application": [
+     true,
+     318
+    ],
+    "render_frame": [
+     true,
+     385
+    ],
+    "capture_output": [
+     true,
+     533
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     17
+    ],
+    "initialize_runtime": [
+     true,
+     276
+    ],
+    "load_classes": [
+     true,
+     278
+    ],
+    "execute_application": [
+     true,
+     305
+    ],
+    "render_frame": [
+     true,
+     372
+    ],
+    "capture_output": [
+     true,
+     521
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     17
+    ],
+    "initialize_runtime": [
+     true,
+     266
+    ],
+    "load_classes": [
+     true,
+     268
+    ],
+    "execute_application": [
+     true,
+     294
+    ],
+    "render_frame": [
+     true,
+     360
+    ],
+    "capture_output": [
+     true,
+     508
+    ]
+   }
+  ]
+ },
+ "anothermon10": {
+  "apk_to_activity_ms": 1170,
+  "activity_to_first_view_ms": 529,
+  "view_to_first_frame_ms": 697,
+  "total_boot7_ms": 2396,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     55
+    ],
+    "initialize_runtime": [
+     true,
+     344
+    ],
+    "load_classes": [
+     true,
+     349
+    ],
+    "execute_application": [
+     true,
+     418
+    ],
+    "render_frame": [
+     true,
+     529
+    ],
+    "capture_output": [
+     true,
+     697
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     57
+    ],
+    "initialize_runtime": [
+     true,
+     365
+    ],
+    "load_classes": [
+     true,
+     371
+    ],
+    "execute_application": [
+     true,
+     438
+    ],
+    "render_frame": [
+     true,
+     548
+    ],
+    "capture_output": [
+     true,
+     716
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     57
+    ],
+    "initialize_runtime": [
+     true,
+     341
+    ],
+    "load_classes": [
+     true,
+     346
+    ],
+    "execute_application": [
+     true,
+     414
+    ],
+    "render_frame": [
+     true,
+     524
+    ],
+    "capture_output": [
+     true,
+     691
+    ]
+   }
+  ]
+ },
+ "ballbreak10": {
+  "apk_to_activity_ms": 814,
+  "activity_to_first_view_ms": 611,
+  "view_to_first_frame_ms": 750,
+  "total_boot7_ms": 2175,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     71
+    ],
+    "initialize_runtime": [
+     true,
+     97
+    ],
+    "load_classes": [
+     true,
+     103
+    ],
+    "execute_application": [
+     true,
+     516
+    ],
+    "render_frame": [
+     true,
+     593
+    ],
+    "capture_output": [
+     true,
+     730
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     73
+    ],
+    "initialize_runtime": [
+     true,
+     99
+    ],
+    "load_classes": [
+     true,
+     105
+    ],
+    "execute_application": [
+     true,
+     544
+    ],
+    "render_frame": [
+     true,
+     619
+    ],
+    "capture_output": [
+     true,
+     758
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     73
+    ],
+    "initialize_runtime": [
+     true,
+     100
+    ],
+    "load_classes": [
+     true,
+     107
+    ],
+    "execute_application": [
+     true,
+     535
+    ],
+    "render_frame": [
+     true,
+     611
+    ],
+    "capture_output": [
+     true,
+     750
+    ]
+   }
+  ]
+ },
+ "chessclock29": {
+  "apk_to_activity_ms": 339,
+  "activity_to_first_view_ms": 346,
+  "view_to_first_frame_ms": 495,
+  "total_boot7_ms": 1180,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     23
+    ],
+    "load_classes": [
+     true,
+     23
+    ],
+    "execute_application": [
+     true,
+     279
+    ],
+    "render_frame": [
+     true,
+     331
+    ],
+    "capture_output": [
+     true,
+     479
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     1
+    ],
+    "initialize_runtime": [
+     true,
+     21
+    ],
+    "load_classes": [
+     true,
+     21
+    ],
+    "execute_application": [
+     true,
+     298
+    ],
+    "render_frame": [
+     true,
+     348
+    ],
+    "capture_output": [
+     true,
+     497
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     1
+    ],
+    "initialize_runtime": [
+     true,
+     21
+    ],
+    "load_classes": [
+     true,
+     21
+    ],
+    "execute_application": [
+     true,
+     296
+    ],
+    "render_frame": [
+     true,
+     346
+    ],
+    "capture_output": [
+     true,
+     495
+    ]
+   }
+  ]
+ },
+ "cpustats26": {
+  "apk_to_activity_ms": 1180,
+  "activity_to_first_view_ms": 582,
+  "view_to_first_frame_ms": 715,
+  "total_boot7_ms": 2477,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     3
+    ],
+    "parse_dex": [
+     true,
+     31
+    ],
+    "initialize_runtime": [
+     true,
+     312
+    ],
+    "load_classes": [
+     true,
+     315
+    ],
+    "execute_application": [
+     true,
+     519
+    ],
+    "render_frame": [
+     true,
+     582
+    ],
+    "capture_output": [
+     true,
+     715
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     3
+    ],
+    "parse_dex": [
+     true,
+     31
+    ],
+    "initialize_runtime": [
+     true,
+     310
+    ],
+    "load_classes": [
+     true,
+     313
+    ],
+    "execute_application": [
+     true,
+     515
+    ],
+    "render_frame": [
+     true,
+     578
+    ],
+    "capture_output": [
+     true,
+     710
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     5
+    ],
+    "parse_dex": [
+     true,
+     47
+    ],
+    "initialize_runtime": [
+     true,
+     407
+    ],
+    "load_classes": [
+     true,
+     410
+    ],
+    "execute_application": [
+     true,
+     610
+    ],
+    "render_frame": [
+     true,
+     673
+    ],
+    "capture_output": [
+     true,
+     804
+    ]
+   }
+  ]
+ },
+ "cpustats31": {
+  "apk_to_activity_ms": 2198,
+  "activity_to_first_view_ms": 6762,
+  "view_to_first_frame_ms": 6917,
+  "total_boot7_ms": 15877,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     5
+    ],
+    "parse_dex": [
+     true,
+     76
+    ],
+    "initialize_runtime": [
+     true,
+     368
+    ],
+    "load_classes": [
+     true,
+     375
+    ],
+    "execute_application": [
+     true,
+     1337
+    ],
+    "render_frame": [
+     true,
+     6669
+    ],
+    "capture_output": [
+     true,
+     6824
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     5
+    ],
+    "parse_dex": [
+     true,
+     77
+    ],
+    "initialize_runtime": [
+     true,
+     369
+    ],
+    "load_classes": [
+     true,
+     376
+    ],
+    "execute_application": [
+     true,
+     1371
+    ],
+    "render_frame": [
+     true,
+     6795
+    ],
+    "capture_output": [
+     true,
+     6950
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     5
+    ],
+    "parse_dex": [
+     true,
+     78
+    ],
+    "initialize_runtime": [
+     true,
+     376
+    ],
+    "load_classes": [
+     true,
+     383
+    ],
+    "execute_application": [
+     true,
+     1399
+    ],
+    "render_frame": [
+     true,
+     6762
+    ],
+    "capture_output": [
+     true,
+     6917
+    ]
+   }
+  ]
+ },
+ "dooz24": {
+  "apk_to_activity_ms": 2569,
+  "activity_to_first_view_ms": 26491,
+  "view_to_first_frame_ms": 26624,
+  "total_boot7_ms": 55684,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     64
+    ],
+    "initialize_runtime": [
+     true,
+     336
+    ],
+    "load_classes": [
+     true,
+     342
+    ],
+    "execute_application": [
+     true,
+     1815
+    ],
+    "render_frame": [
+     true,
+     26491
+    ],
+    "capture_output": [
+     true,
+     26624
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     64
+    ],
+    "initialize_runtime": [
+     true,
+     336
+    ],
+    "load_classes": [
+     true,
+     342
+    ],
+    "execute_application": [
+     true,
+     1825
+    ],
+    "render_frame": [
+     true,
+     26893
+    ],
+    "capture_output": [
+     true,
+     27059
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     64
+    ],
+    "initialize_runtime": [
+     true,
+     353
+    ],
+    "load_classes": [
+     true,
+     359
+    ],
+    "execute_application": [
+     true,
+     1833
+    ],
+    "render_frame": [
+     true,
+     26474
+    ],
+    "capture_output": [
+     true,
+     26608
+    ]
+   }
+  ]
+ },
+ "gmdice8": {
+  "apk_to_activity_ms": 326,
+  "activity_to_first_view_ms": 320,
+  "view_to_first_frame_ms": 460,
+  "total_boot7_ms": 1106,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     23
+    ],
+    "load_classes": [
+     true,
+     23
+    ],
+    "execute_application": [
+     true,
+     284
+    ],
+    "render_frame": [
+     true,
+     320
+    ],
+    "capture_output": [
+     true,
+     460
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     0
+    ],
+    "initialize_runtime": [
+     true,
+     21
+    ],
+    "load_classes": [
+     true,
+     21
+    ],
+    "execute_application": [
+     true,
+     309
+    ],
+    "render_frame": [
+     true,
+     347
+    ],
+    "capture_output": [
+     true,
+     487
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     0
+    ],
+    "initialize_runtime": [
+     true,
+     21
+    ],
+    "load_classes": [
+     true,
+     21
+    ],
+    "execute_application": [
+     true,
+     278
+    ],
+    "render_frame": [
+     true,
+     313
+    ],
+    "capture_output": [
+     true,
+     452
+    ]
+   }
+  ]
+ },
+ "mancala12": {
+  "apk_to_activity_ms": 1214,
+  "activity_to_first_view_ms": 602,
+  "view_to_first_frame_ms": 751,
+  "total_boot7_ms": 2567,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     3
+    ],
+    "parse_dex": [
+     true,
+     35
+    ],
+    "initialize_runtime": [
+     true,
+     322
+    ],
+    "load_classes": [
+     true,
+     325
+    ],
+    "execute_application": [
+     true,
+     524
+    ],
+    "render_frame": [
+     true,
+     600
+    ],
+    "capture_output": [
+     true,
+     742
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     3
+    ],
+    "parse_dex": [
+     true,
+     35
+    ],
+    "initialize_runtime": [
+     true,
+     323
+    ],
+    "load_classes": [
+     true,
+     326
+    ],
+    "execute_application": [
+     true,
+     527
+    ],
+    "render_frame": [
+     true,
+     602
+    ],
+    "capture_output": [
+     true,
+     759
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     3
+    ],
+    "parse_dex": [
+     true,
+     36
+    ],
+    "initialize_runtime": [
+     true,
+     325
+    ],
+    "load_classes": [
+     true,
+     329
+    ],
+    "execute_application": [
+     true,
+     532
+    ],
+    "render_frame": [
+     true,
+     609
+    ],
+    "capture_output": [
+     true,
+     751
+    ]
+   }
+  ]
+ },
+ "notepad122": {
+  "apk_to_activity_ms": 2334,
+  "activity_to_first_view_ms": 4108,
+  "view_to_first_frame_ms": 4265,
+  "total_boot7_ms": 10707,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     89
+    ],
+    "initialize_runtime": [
+     true,
+     115
+    ],
+    "load_classes": [
+     true,
+     123
+    ],
+    "execute_application": [
+     true,
+     2005
+    ],
+    "render_frame": [
+     true,
+     4108
+    ],
+    "capture_output": [
+     true,
+     4265
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     88
+    ],
+    "initialize_runtime": [
+     true,
+     113
+    ],
+    "load_classes": [
+     true,
+     121
+    ],
+    "execute_application": [
+     true,
+     1905
+    ],
+    "render_frame": [
+     true,
+     3861
+    ],
+    "capture_output": [
+     true,
+     4015
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     3
+    ],
+    "parse_dex": [
+     true,
+     89
+    ],
+    "initialize_runtime": [
+     true,
+     116
+    ],
+    "load_classes": [
+     true,
+     124
+    ],
+    "execute_application": [
+     true,
+     2009
+    ],
+    "render_frame": [
+     true,
+     4205
+    ],
+    "capture_output": [
+     true,
+     4363
+    ]
+   }
+  ]
+ },
+ "puzzle2": {
+  "apk_to_activity_ms": 787,
+  "activity_to_first_view_ms": 330,
+  "view_to_first_frame_ms": 490,
+  "total_boot7_ms": 1607,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     3
+    ],
+    "initialize_runtime": [
+     true,
+     253
+    ],
+    "load_classes": [
+     true,
+     253
+    ],
+    "execute_application": [
+     true,
+     279
+    ],
+    "render_frame": [
+     true,
+     330
+    ],
+    "capture_output": [
+     true,
+     490
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     251
+    ],
+    "load_classes": [
+     true,
+     252
+    ],
+    "execute_application": [
+     true,
+     276
+    ],
+    "render_frame": [
+     true,
+     328
+    ],
+    "capture_output": [
+     true,
+     489
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     257
+    ],
+    "load_classes": [
+     true,
+     257
+    ],
+    "execute_application": [
+     true,
+     283
+    ],
+    "render_frame": [
+     true,
+     335
+    ],
+    "capture_output": [
+     true,
+     496
+    ]
+   }
+  ]
+ },
+ "simplestopwatch26": {
+  "apk_to_activity_ms": 639,
+  "activity_to_first_view_ms": 656,
+  "view_to_first_frame_ms": 800,
+  "total_boot7_ms": 2095,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     4
+    ],
+    "initialize_runtime": [
+     true,
+     24
+    ],
+    "load_classes": [
+     true,
+     25
+    ],
+    "execute_application": [
+     true,
+     589
+    ],
+    "render_frame": [
+     true,
+     658
+    ],
+    "capture_output": [
+     true,
+     800
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     3
+    ],
+    "initialize_runtime": [
+     true,
+     24
+    ],
+    "load_classes": [
+     true,
+     24
+    ],
+    "execute_application": [
+     true,
+     588
+    ],
+    "render_frame": [
+     true,
+     656
+    ],
+    "capture_output": [
+     true,
+     801
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     3
+    ],
+    "initialize_runtime": [
+     true,
+     23
+    ],
+    "load_classes": [
+     true,
+     23
+    ],
+    "execute_application": [
+     true,
+     587
+    ],
+    "render_frame": [
+     true,
+     655
+    ],
+    "capture_output": [
+     true,
+     797
+    ]
+   }
+  ]
+ },
+ "slot5": {
+  "apk_to_activity_ms": 839,
+  "activity_to_first_view_ms": 345,
+  "view_to_first_frame_ms": 480,
+  "total_boot7_ms": 1664,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     275
+    ],
+    "load_classes": [
+     true,
+     275
+    ],
+    "execute_application": [
+     true,
+     287
+    ],
+    "render_frame": [
+     true,
+     345
+    ],
+    "capture_output": [
+     true,
+     480
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     300
+    ],
+    "load_classes": [
+     true,
+     300
+    ],
+    "execute_application": [
+     true,
+     312
+    ],
+    "render_frame": [
+     true,
+     374
+    ],
+    "capture_output": [
+     true,
+     509
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     271
+    ],
+    "load_classes": [
+     true,
+     271
+    ],
+    "execute_application": [
+     true,
+     282
+    ],
+    "render_frame": [
+     true,
+     339
+    ],
+    "capture_output": [
+     true,
+     471
+    ]
+   }
+  ]
+ },
+ "snake1": {
+  "apk_to_activity_ms": 303,
+  "activity_to_first_view_ms": 314,
+  "view_to_first_frame_ms": 456,
+  "total_boot7_ms": 1073,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     0
+    ],
+    "initialize_runtime": [
+     true,
+     21
+    ],
+    "load_classes": [
+     true,
+     21
+    ],
+    "execute_application": [
+     true,
+     267
+    ],
+    "render_frame": [
+     true,
+     321
+    ],
+    "capture_output": [
+     true,
+     464
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     1
+    ],
+    "initialize_runtime": [
+     true,
+     24
+    ],
+    "load_classes": [
+     true,
+     24
+    ],
+    "execute_application": [
+     true,
+     261
+    ],
+    "render_frame": [
+     true,
+     314
+    ],
+    "capture_output": [
+     true,
+     456
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     0
+    ],
+    "initialize_runtime": [
+     true,
+     21
+    ],
+    "load_classes": [
+     true,
+     21
+    ],
+    "execute_application": [
+     true,
+     256
+    ],
+    "render_frame": [
+     true,
+     310
+    ],
+    "capture_output": [
+     true,
+     453
+    ]
+   }
+  ]
+ },
+ "suntimes135": {
+  "apk_to_activity_ms": 2068,
+  "activity_to_first_view_ms": 1460,
+  "view_to_first_frame_ms": 1611,
+  "total_boot7_ms": 5139,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     10
+    ],
+    "parse_dex": [
+     true,
+     166
+    ],
+    "initialize_runtime": [
+     true,
+     247
+    ],
+    "load_classes": [
+     true,
+     262
+    ],
+    "execute_application": [
+     true,
+     1382
+    ],
+    "render_frame": [
+     true,
+     1460
+    ],
+    "capture_output": [
+     true,
+     1611
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     10
+    ],
+    "parse_dex": [
+     true,
+     165
+    ],
+    "initialize_runtime": [
+     true,
+     247
+    ],
+    "load_classes": [
+     true,
+     263
+    ],
+    "execute_application": [
+     true,
+     1362
+    ],
+    "render_frame": [
+     true,
+     1440
+    ],
+    "capture_output": [
+     true,
+     1572
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     10
+    ],
+    "parse_dex": [
+     true,
+     180
+    ],
+    "initialize_runtime": [
+     true,
+     263
+    ],
+    "load_classes": [
+     true,
+     280
+    ],
+    "execute_application": [
+     true,
+     1400
+    ],
+    "render_frame": [
+     true,
+     1493
+    ],
+    "capture_output": [
+     true,
+     1626
+    ]
+   }
+  ]
+ },
+ "tetris1": {
+  "apk_to_activity_ms": 541,
+  "activity_to_first_view_ms": 439,
+  "view_to_first_frame_ms": 612,
+  "total_boot7_ms": 1592,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     4
+    ],
+    "parse_dex": [
+     true,
+     47
+    ],
+    "initialize_runtime": [
+     true,
+     72
+    ],
+    "load_classes": [
+     true,
+     76
+    ],
+    "execute_application": [
+     true,
+     364
+    ],
+    "render_frame": [
+     true,
+     453
+    ],
+    "capture_output": [
+     true,
+     625
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     45
+    ],
+    "initialize_runtime": [
+     true,
+     70
+    ],
+    "load_classes": [
+     true,
+     75
+    ],
+    "execute_application": [
+     true,
+     350
+    ],
+    "render_frame": [
+     true,
+     439
+    ],
+    "capture_output": [
+     true,
+     612
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     44
+    ],
+    "initialize_runtime": [
+     true,
+     70
+    ],
+    "load_classes": [
+     true,
+     75
+    ],
+    "execute_application": [
+     true,
+     348
+    ],
+    "render_frame": [
+     true,
+     438
+    ],
+    "capture_output": [
+     true,
+     611
+    ]
+   }
+  ]
+ },
+ "tripeaks4": {
+  "apk_to_activity_ms": 1092,
+  "activity_to_first_view_ms": 431,
+  "view_to_first_frame_ms": 563,
+  "total_boot7_ms": 2086,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     46
+    ],
+    "initialize_runtime": [
+     true,
+     335
+    ],
+    "load_classes": [
+     true,
+     340
+    ],
+    "execute_application": [
+     true,
+     370
+    ],
+    "render_frame": [
+     true,
+     431
+    ],
+    "capture_output": [
+     true,
+     563
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     45
+    ],
+    "initialize_runtime": [
+     true,
+     344
+    ],
+    "load_classes": [
+     true,
+     349
+    ],
+    "execute_application": [
+     true,
+     378
+    ],
+    "render_frame": [
+     true,
+     437
+    ],
+    "capture_output": [
+     true,
+     569
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     2
+    ],
+    "parse_dex": [
+     true,
+     45
+    ],
+    "initialize_runtime": [
+     true,
+     316
+    ],
+    "load_classes": [
+     true,
+     321
+    ],
+    "execute_application": [
+     true,
+     350
+    ],
+    "render_frame": [
+     true,
+     409
+    ],
+    "capture_output": [
+     true,
+     541
+    ]
+   }
+  ]
+ },
+ "ugaday15": {
+  "apk_to_activity_ms": 953,
+  "activity_to_first_view_ms": 360,
+  "view_to_first_frame_ms": 506,
+  "total_boot7_ms": 1819,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     3
+    ],
+    "parse_dex": [
+     true,
+     43
+    ],
+    "initialize_runtime": [
+     true,
+     324
+    ],
+    "load_classes": [
+     true,
+     328
+    ],
+    "execute_application": [
+     true,
+     354
+    ],
+    "render_frame": [
+     true,
+     391
+    ],
+    "capture_output": [
+     true,
+     538
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     37
+    ],
+    "initialize_runtime": [
+     true,
+     294
+    ],
+    "load_classes": [
+     true,
+     298
+    ],
+    "execute_application": [
+     true,
+     324
+    ],
+    "render_frame": [
+     true,
+     360
+    ],
+    "capture_output": [
+     true,
+     506
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     37
+    ],
+    "initialize_runtime": [
+     true,
+     291
+    ],
+    "load_classes": [
+     true,
+     295
+    ],
+    "execute_application": [
+     true,
+     321
+    ],
+    "render_frame": [
+     true,
+     358
+    ],
+    "capture_output": [
+     true,
+     504
+    ]
+   }
+  ]
+ },
+ "unote30": {
+  "apk_to_activity_ms": 362,
+  "activity_to_first_view_ms": 351,
+  "view_to_first_frame_ms": 484,
+  "total_boot7_ms": 1197,
+  "runs": [
+   {
+    "load_apk": [
+     true,
+     1
+    ],
+    "parse_dex": [
+     true,
+     3
+    ],
+    "initialize_runtime": [
+     true,
+     25
+    ],
+    "load_classes": [
+     true,
+     25
+    ],
+    "execute_application": [
+     true,
+     327
+    ],
+    "render_frame": [
+     true,
+     364
+    ],
+    "capture_output": [
+     true,
+     500
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     23
+    ],
+    "load_classes": [
+     true,
+     23
+    ],
+    "execute_application": [
+     true,
+     314
+    ],
+    "render_frame": [
+     true,
+     351
+    ],
+    "capture_output": [
+     true,
+     484
+    ]
+   },
+   {
+    "load_apk": [
+     true,
+     0
+    ],
+    "parse_dex": [
+     true,
+     2
+    ],
+    "initialize_runtime": [
+     true,
+     23
+    ],
+    "load_classes": [
+     true,
+     23
+    ],
+    "execute_application": [
+     true,
+     309
+    ],
+    "render_frame": [
+     true,
+     345
+    ],
+    "capture_output": [
+     true,
+     479
+    ]
+   }
+  ]
+ }
+}
