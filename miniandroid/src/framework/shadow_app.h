@@ -94,9 +94,19 @@ public:
     std::string name() const override { return "FragmentManager"; }
     void init(HeapAllocator* heap) override { heap_ = heap; }
     bool handles_class(const std::string& class_name) const override {
+        // F-NEW-188d (M42): the CANONICAL androidx descriptors join the
+        // platform family — the F-NEW-188 singleton answers
+        // getSupportFragmentManager as the ABSTRACT androidx
+        // FragmentManager, whose beginTransaction() has no DEX body
+        // (abstract), so the call lands in the bridge; the F-NEW-188e
+        // bridge-routing block consults this registry, and without these
+        // descriptors the registry's handles_class gate skipped this
+        // shadow (first live face: diceroller #616 DialogFragment.show).
         return class_name == "Landroid/app/FragmentManager;" ||
                class_name == "Landroid/app/FragmentTransaction;" ||
-               class_name == "Landroid/app/Fragment;";
+               class_name == "Landroid/app/Fragment;" ||
+               class_name == "Landroidx/fragment/app/FragmentManager;" ||
+               class_name == "Landroidx/fragment/app/FragmentTransaction;";
     }
     CallResult dispatch(const CallContext& ctx) override;
     std::vector<std::string> implemented_methods() const override {

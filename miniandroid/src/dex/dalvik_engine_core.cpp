@@ -6472,6 +6472,20 @@ bool DalvikExecutionEngine::execute_method_internal(
     call_stack_.push_frame(std::move(frame));
     current_registers_ = &call_stack_.top().registers;
     pc_ = 0;
+    // M42 F-NEW-921: the single-loop prefix-once resume — a one-shot
+    // entry-pc override armed by run_thread_start_body when re-draining
+    // a body with a recorded run() loop head (the AOSP Thread law: the
+    // pre-loop prefix executes once; sleep suspends IN the loop). The
+    // params (incl. `this`) load normally; execution starts at the loop
+    // head. Keyed by class.method so the override can never leak into an
+    // unrelated frame.
+    if (f921_resume_entry_pc_ != 0 &&
+        f921_resume_key_ == class_name + "." + method_name) {
+        if (f921_resume_entry_pc_ < bytecode_.size())
+            pc_ = f921_resume_entry_pc_;
+        f921_resume_entry_pc_ = 0;
+        f921_resume_key_.clear();
+    }
     
     // Execute until halt
     uint64_t f107_fe0 = 0; phase_clock().enter(phase_clock().em_fetch, f107_fe0);  // S61

@@ -478,6 +478,60 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
         // family miss → the general law chain below (honest stub tail)
     }
+    // ── M42 F-NEW-188e — the FragmentManager/FragmentTransaction family
+    // bridge-routing law (the proven EGL-block pattern above). Ground
+    // truth (diceroller #616, first canonical-androidx DialogFragment
+    // face): getSupportFragmentManager answers the F-NEW-188 singleton
+    // materialized as the ABSTRACT Landroidx/fragment/app/FragmentManager;
+    // — its beginTransaction() is abstract (empty bytecode), so every
+    // DEX arm of invoke-virtual (runtime class, F-020 chain walk,
+    // declaring class, interface defaults) misses, and the call lands in
+    // THIS bridge with no domain handler → the S186I typed-null stub →
+    // f141 NPE "FragmentTransaction.add on a null object reference" at
+    // DialogFragment.show → APP BOUNDARY. The FragmentManagerShadow
+    // implements the whole surface (beginTransaction → op-record tx →
+    // add/replace/… → commit/commitNow → the F-NEW-304 drain) for the
+    // PLATFORM descriptors and (F-NEW-188d) the canonical androidx FM —
+    // but the bridge never consults the registry for this family. LAW:
+    // route the four descriptors to the shadow registry before the
+    // domain chain (registry miss falls through to the general chain,
+    // identical shape to the EGL family law).
+    if (shadow_registry_ &&
+        (class_name == "Landroidx/fragment/app/FragmentManager;" ||
+         class_name == "Landroid/app/FragmentManager;" ||
+         class_name == "Landroid/app/FragmentTransaction;" ||
+         class_name == "Landroidx/fragment/app/FragmentTransaction;")) {
+        std::cerr << "[M42-188E-ROUTE] " << class_name << "." << method
+                  << " argc=" << args.size() << std::endl;
+        framework::CallContext fmctx;
+        fmctx.caller = current_class_ + "." + current_method_ +
+                       " pc=" + std::to_string(pc_);
+        fmctx.class_name = class_name;
+        fmctx.method = method;
+        // EXP-071 Phase 8 law (the try_shadow_dispatch build_ctx shape):
+        // instance calls carry `this` in args[0] — set the receiver and
+        // shift the parameters; statics pass args as-is. Without the
+        // receiver, the shadow's tx-op arms (add/replace/… require
+        // ctx.has_receiver) answered void and the fluent `this` chain
+        // NPE'd at the NEXT op (cpustats31 Lqf1;.b commit-on-null).
+        if (!current_invoke_is_static_ &&
+            !args.empty() && args[0].type == DalvikType::OBJECT_REF) {
+            fmctx.has_receiver = true;
+            fmctx.receiver_id = args[0].object_id;
+            fmctx.receiver_class = args[0].class_desc;
+            for (size_t fi = 1; fi < args.size(); fi++)
+                fmctx.args.push_back(dalvik_value_to_arg(args[fi]));
+        } else {
+            for (const auto& a : args) fmctx.args.push_back(dalvik_value_to_arg(a));
+        }
+        auto fmcr = shadow_registry_->dispatch(fmctx);
+        if (fmcr.handled) {
+            result = call_result_to_dalvik(fmcr);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        // family miss → the general law chain below (honest stub tail)
+    }
     // ── #9/#10 ROOT-CAUSE LAW (issue #475 GL/AssetManager chain) — the
     // Throwable-family <init> super-call, routed at the bridge TOP (the
     // proven EGL-block pattern) so every domain-ordering variation

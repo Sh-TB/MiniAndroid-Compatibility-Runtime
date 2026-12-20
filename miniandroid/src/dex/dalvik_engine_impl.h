@@ -2586,6 +2586,14 @@ public:
     // R-NEW-345: drain depth of the most recent drain_park_queues_bounded
     // entry (0 = main-thread context, >= 1 = inside a drained worker run).
     int park_drain_last_depth_ = 0;
+    // ── M42 F-NEW-921 — single-loop prefix-once resume channel ──────────
+    // When run_thread_start_body re-drains a body whose run() carries a
+    // recorded loop head (ThreadShadow::thread_loop_head_of), it arms this
+    // one-shot entry-pc override; execute_method consumes it at frame
+    // start (pc starts AT the loop head, not 0 — the pre-loop prefix
+    // never re-runs; registers keep the ()V param `this`, locals fresh).
+    uint32_t f921_resume_entry_pc_ = 0;
+    std::string f921_resume_key_;
     // F-NEW-868 (S35, #599): loop-shape discriminator — set by the invoke
     // opcode handlers when the interpreter dispatches a REAL-DEX method
     // (bridge-only prefixes never set it); reset at every run_thread_start_

@@ -3518,6 +3518,45 @@ bool DalvikExecutionEngine::execute_sget_object(uint32_t pc, InstructionTrace& t
         // field; alias the requesting key so identity (==) holds from here
         // on. No ancestor hit = the ladder below answers as before.
         if (it == static_field_storage_.end()) {
+            // ── M42 F-NEW-920 — the ART ENSURE-INITIALIZED SGET LAW ────
+            // JVMS 5.5 / AOSP ClassLinker: reading a static field is an
+            // ACTIVE USE — the declaring class initializes at the access
+            // if it has not already. The engine's sget path answered the
+            // storage miss directly (null/0) WITHOUT ever running the
+            // class's <clinit>, so every ARRAY-typed R constant
+            // (R$styleable.AppCompatTheme and friends — int[] constants
+            // live in <clinit> bytecode via filled-new-array, NOT in the
+            // DEX static_values table which only carries scalars) read as
+            // null. First live face (diceroller #616, canonical androidx
+            // from AAR): AppCompatDelegateImpl.createSubDecor →
+            // sget-object androidx.appcompat.R$styleable;.AppCompatTheme
+            // → obj_id=0 → obtainStyledAttributes(null) → EMPTY
+            // TypedArray → hasValue(windowActionBar)=false → ISE "You
+            // need to use a Theme.AppCompat theme" at the APP BOUNDARY —
+            // the single remaining startup blocker of the whole family.
+            // LAW: on a storage miss for a DEX-DEFINED declaring class,
+            // ensure_class_initialized first (it parses the static_values
+            // defaults AND runs <clinit>; already-initialized returns on
+            // the warm path; same-class re-entrancy inside a running
+            // <clinit> is broken by the initialized-classes mark set
+            // BEFORE the clinit body runs), then retry the lookup. The
+            // miss ladder (R-NEW-561 declarer walk, enum synthesis, the
+            // typed-default tail) proceeds unchanged for classes whose
+            // clinit ran but never wrote the field.
+            if (class_info_index_.count(field_res.class_descriptor) > 0) {
+                static thread_local uint64_t f920_n = 0;
+                if (f920_n < 24) {
+                    ++f920_n;
+                    std::cerr << "[F-NEW-920] sget-miss clinit trigger: "
+                              << static_key << " caller=" << current_class_
+                              << "." << current_method_ << std::endl;
+                }
+                if (ensure_class_initialized(field_res.class_descriptor)) {
+                    it = static_field_storage_.find(static_key);
+                }
+            }
+        }
+        if (it == static_field_storage_.end()) {
             std::string walk_cls = field_res.class_descriptor;
             for (int r561_hop = 0; r561_hop < 32; ++r561_hop) {
                 auto sit = class_to_superclass_.find(walk_cls);

@@ -5626,7 +5626,29 @@ CallResult ThreadShadow::dispatch(const CallContext& ctx) {
 // ─────────────────────────────────────────────────────────────────────────
 CallResult FragmentManagerShadow::dispatch(const CallContext& ctx) {
     const auto& m = ctx.method;
-    if (ctx.class_name == "Landroid/app/FragmentManager;") {
+    // M42 F-NEW-188d — the androidx CANONICAL-layout FM arm. The
+    // F-NEW-188 critical intercept answers getSupportFragmentManager with
+    // a singleton materialized as the ABSTRACT
+    // Landroidx/fragment/app/FragmentManager; (its beginTransaction is
+    // abstract — no bytecode; try_recursive_invoke skips it, the super
+    // walk reaches Object and never the Impl subclass). For
+    // R8-obfuscated layouts the F-NEW-188c realinit aliases the singleton
+    // onto the RENAMED concrete class so beginTransaction runs real DEX;
+    // for CANONICAL layouts (unobfuscated androidx from AAR-gradle apps,
+    // first live face: diceroller #616 DialogFragment.show →
+    // manager.beginTransaction() → S186I-STUB null → f141 NPE at the app
+    // boundary) the realinit finds no obfuscated signature and skips —
+    // the call fell through the shadow (which claimed only the platform
+    // Landroid/app/FragmentManager;) into the typed-null stub. LAW: the
+    // canonical androidx FragmentManager surface shares the engine's
+    // transaction/drain machinery (beginTransaction → the op-record tx →
+    // add/commit → the PendingTx queue → the M40/M41 fragment drain —
+    // all class-agnostic engine records). Same AOSP contract, canonical
+    // descriptor.
+    const bool fm_m42_androidx =
+        ctx.class_name == "Landroidx/fragment/app/FragmentManager;";
+    if (ctx.class_name == "Landroid/app/FragmentManager;" ||
+        fm_m42_androidx) {
         if (m == "findFragmentByTag") {
             // F-NEW-304: answer the ACTIVE fragment record by tag (AOSP
             // FragmentManagerImpl.findFragmentByTag walks mActive). Null
@@ -5664,7 +5686,8 @@ CallResult FragmentManagerShadow::dispatch(const CallContext& ctx) {
             return CallResult::handled_bool(true);
         }
     }
-    if (ctx.class_name == "Landroid/app/FragmentTransaction;") {
+    if (ctx.class_name == "Landroid/app/FragmentTransaction;" ||
+        ctx.class_name == "Landroidx/fragment/app/FragmentTransaction;") {
         if (m == "add" || m == "replace" || m == "remove" || m == "hide" ||
             m == "show" || m == "detach" || m == "attach") {
             // BackStackRecord fluent law: every op returns the SAME

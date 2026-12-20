@@ -344,6 +344,36 @@ public:
         auto it = thread_loop_shape_.find(thread_oid);
         return it != thread_loop_shape_.end() && it->second;
     }
+    // ── M42 F-NEW-921 — the SINGLE-LOOP PREFIX-ONCE RESUME ─────────────
+    // AOSP Thread law: start() runs the body ONCE; Thread.sleep inside
+    // the loop suspends IN PLACE — the pre-loop prefix (construction,
+    // onStart(), initial layout) executes exactly ONE time. The engine's
+    // restart-resume re-runs run() from pc=0 at every scheduler boundary,
+    // so every WORK-FIRST body with pre-loop initialization (the
+    // codepath game-engine family: TimerGameThread.run = onStart(); while
+    // (running){ onTimer(); render(); sleep(200); } — first live face:
+    // snake #638, the snake/apple/scoreboard re-created EVERY tick, the
+    // game state reset 15×/run and the head frozen at its initial cell)
+    // silently loses all loop state. LAW (bounded, structural): when a
+    // WORK-FIRST body's run() carries EXACTLY ONE distinct backward-
+    // branch target (the single outer game-loop — verified by DEX
+    // bytecode scan), record that loop-head pc ONCE at the first park;
+    // every resume re-enters run() AT the loop head (registers: `this`
+    // per the ()V convention + fresh locals) — the prefix never re-runs,
+    // the loop state (fields) survives, one boundary = one tick, exactly
+    // the AOSP observable order. Bodies with 0 or 2+ backward targets
+    // keep the restart-resume law (complex shapes: honest fallback).
+    void record_thread_loop_head(uint32_t thread_oid, uint32_t entry_pc) {
+        if (!thread_oid) return;
+        thread_loop_head_.insert({thread_oid, entry_pc});
+    }
+    uint32_t thread_loop_head_of(uint32_t thread_oid) const {
+        auto it = thread_loop_head_.find(thread_oid);
+        return it == thread_loop_head_.end() ? 0 : it->second;
+    }
+    void clear_thread_loop_head(uint32_t thread_oid) {
+        thread_loop_head_.erase(thread_oid);
+    }
 
 private:
     uint32_t main_thread_id_ = 0;
@@ -353,6 +383,9 @@ private:
     // F-NEW-868: sticky loop-shape classification per thread body
     // (true = sleep-first, false = work-first; absent = unclassified).
     std::map<uint32_t, bool> thread_loop_shape_;
+    // F-NEW-921: per-thread run() loop-head entry pc (0 = none recorded —
+    // the body restart-resumes from pc=0).
+    std::map<uint32_t, uint32_t> thread_loop_head_;
     uint32_t active_drained_thread_ = 0;  // F-110d: 0 = main thread
     // [S193-C8] F-C8-185/199 per-thread observable state (engine-member
     // state per F-025 — no static locals).

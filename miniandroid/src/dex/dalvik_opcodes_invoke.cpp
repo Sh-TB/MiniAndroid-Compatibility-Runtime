@@ -6919,6 +6919,90 @@ std::string DalvikExecutionEngine::java_format_walk(
 // Looper threads — they override run() and start with no Runnable). Both
 // paths invoke the receiver's REAL DEX run() — AOSP Thread.start()
 // virtual-dispatch law, no fake callback.
+
+// ── M42 F-NEW-921 — the single-loop-head scanner ─────────────────────────
+// Standard Dalvik opcode sizes in CODE UNITS (dex_format.html format
+// table). 0 = unused/reserved (treated as 1 by ART; safe here because a
+// real body never contains them). Switch opcodes (0x2b/0x2c) are handled
+// by the CALLER (bail-out: their payloads defeat linear scanning).
+static uint8_t f921_opcode_size(uint16_t op_raw) {
+    static const uint8_t kSize[0x100] = {
+        // 00-0f
+        1,1,2,3,1,2,3,1,2,3,1,1,1,1,1,1,
+        // 10-1f
+        3,3,2,5,2,2,3,5,2,2,3,3,2,1,1,2,
+        // 20-2f
+        2,2,1,2,3,3,3,1,1,1,2,2,2,2,2,2,
+        // 30-3f
+        2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+        // 40-4f
+        1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+        // 50-5f
+        2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+        // 60-6f
+        2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+        // 70-7f
+        3,3,3,3,3,3,3,3,1,3,3,3,3,3,1,1,
+        // 80-8f
+        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+        // 90-9f
+        2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+        // a0-af
+        2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+        // b0-bf
+        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+        // c0-cf
+        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+        // d0-df
+        2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+        // e0-ef
+        2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,
+        // f0-ff
+        1,1,1,1,1,1,1,1,1,1,4,4,3,3,2,2,
+    };
+    return kSize[op_raw & 0xFF];
+}
+
+// Scan run()'s bytecode for backward branches. Returns the SINGLE
+// distinct loop-head target (code units) when exactly one exists and no
+// switch opcode appears; 0 otherwise (0 or 2+ targets / switches /
+// unresolvable body — the caller keeps the restart-resume law).
+static uint32_t f921_single_loop_head(const std::vector<uint16_t>& bc) {
+    if (bc.size() < 4 || bc.size() > (1u << 16)) return 0;
+    std::set<uint32_t> targets;
+    size_t i = 0;
+    while (i + 1 < bc.size()) {
+        const uint16_t unit = bc[i];
+        const uint16_t op = unit & 0xFF;
+        if (op == 0x2b || op == 0x2c) return 0;  // switch: payload defeats scanning
+        int32_t off = 0;
+        bool branch = false;
+        if (op == 0x28) {  // goto 10t
+            off = static_cast<int8_t>((unit >> 8) & 0xFF);
+            branch = true;
+        } else if (op == 0x29) {  // goto/16 20t
+            off = static_cast<int16_t>(bc[i + 1]);
+            branch = true;
+        } else if (op == 0x2a) {  // goto/32 30t
+            off = static_cast<int32_t>(static_cast<uint32_t>(bc[i + 1]) |
+                                       (static_cast<uint32_t>(bc[i + 2]) << 16));
+            branch = true;
+        } else if (op >= 0x32 && op <= 0x3d) {  // if-test 22t / 21t
+            off = static_cast<int16_t>(bc[i + 1]);
+            branch = true;
+        }
+        if (branch) {
+            const int64_t tgt = static_cast<int64_t>(i) + off;
+            if (tgt > 0 && tgt < static_cast<int64_t>(bc.size()))
+                targets.insert(static_cast<uint32_t>(tgt));
+        }
+        const uint8_t sz = f921_opcode_size(op);
+        i += (sz > 0 ? sz : 1);
+    }
+    if (targets.size() == 1) return *targets.begin();
+    return 0;
+}
+
 void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
                                                   uint32_t target_oid) {
     if (shadow_registry_ == nullptr) return;
@@ -6959,8 +7043,23 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
     // accumulates real-DEX invocations from THIS body drain only; the park
     // branches below classify the body's loop shape from it (sticky, once).
     drain_body_app_invoke_seen_ = false;
+    // M42 F-NEW-921: arm the one-shot loop-head entry when this is a
+    // RESUME of a body whose loop head was recorded at its first park
+    // (WORK-first, single-outer-loop shape). The first drain (no record)
+    // and complex shapes (no record) run from pc=0 unchanged.
+    if (ts_shadow) {
+        const uint32_t f921_entry = ts_shadow->thread_loop_head_of(thread_oid);
+        if (f921_entry != 0) {
+            f921_resume_entry_pc_ = f921_entry;
+            f921_resume_key_ = rcls + ".run";
+        }
+    }
     bool ran = try_recursive_invoke(rcls, "run", run_args, run_ret, run_res,
                                     "()V");
+    // F-NEW-921: the override is one-shot — clear it unconditionally so a
+    // frame that never matched the key cannot pick up a stale entry.
+    f921_resume_entry_pc_ = 0;
+    f921_resume_key_.clear();
     park_drain_last_depth_ = saved_drain_depth;
     if (ts_shadow) ts_shadow->set_active_drained_thread(saved_active_thread);
     // F-NEW-868: sticky loop-shape classification at the park — a body
@@ -6983,6 +7082,39 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
                                                   : "SLEEP-first")
                   << " at first park (app_invoke_seen="
                   << (drain_body_app_invoke_seen_ ? 1 : 0) << ")" << std::endl;
+    }
+    // M42 F-NEW-921: at the FIRST park of a WORK-first body, derive the
+    // run() loop head (exactly one distinct backward-branch target, no
+    // switches). Recorded once; resumes re-enter AT the loop head.
+    if (park_yield_pending_ && ts_shadow &&
+        !ts_shadow->thread_is_sleep_first(thread_oid) &&
+        ts_shadow->thread_loop_head_of(thread_oid) == 0) {
+        auto f921_cit = class_info_index_.find(rcls);
+        if (f921_cit != class_info_index_.end() && dex_report_) {
+            const auto& f921_cls = dex_report_->classes[f921_cit->second];
+            for (const auto* f921_ml :
+                 {&f921_cls.direct_methods, &f921_cls.virtual_methods}) {
+                for (const auto& f921_m : *f921_ml) {
+                    if (f921_m.name == "run" && f921_m.descriptor == "()V" &&
+                        !f921_m.bytecode.empty()) {
+                        const uint32_t f921_lh =
+                            f921_single_loop_head(f921_m.bytecode);
+                        if (f921_lh != 0) {
+                            ts_shadow->record_thread_loop_head(thread_oid,
+                                                               f921_lh);
+                            std::cerr
+                                << "[F-NEW-921] thread o" << thread_oid
+                                << " cls=" << rcls
+                                << " single-loop head pc=" << f921_lh
+                                << " recorded (prefix-once resume armed)"
+                                << std::endl;
+                        }
+                        break;
+                    }
+                }
+                break;  // direct_methods first, one pass
+            }
+        }
     }
     if (f642_sc_parked) {
         // F-NEW-642 half-2: consume the SystemClock.sleep park channel —
