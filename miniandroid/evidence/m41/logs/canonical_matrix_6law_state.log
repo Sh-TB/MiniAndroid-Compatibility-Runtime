@@ -1,0 +1,14 @@
+cpustats26 face=410d4bd375a001d4 MATCH-PIN verdict=? rc=0
+mancala12 face=488a1463c834801c MATCH-PIN verdict=? rc=0
+anothermon10 face=e66aa63422752170 MISMATCH(expect 403c3e974ede1bdd) verdict=? rc=0
+slot5 face=282235370e4ef0f3 MISMATCH(expect 3dcfb5ed329ff7e8) verdict=? rc=0
+tripeaks4 face=27143fe3e803470a MISMATCH(expect 5811e7a42dc98676) verdict=? rc=0
+suntimes135 face=efaa38717b0808ae MATCH-PIN verdict=? rc=0
+ballbreak10 face=5eb62d4d075a7bdf MATCH-PIN verdict=? rc=0
+dooz24 face=a0fae9072313e2d1 MATCH-PIN verdict=? rc=1
+notepad122 face=5bb9a8e1c66dd077 MATCH-PIN verdict=? rc=0
+cpustats31 face=99f13d8c785aee1d MATCH-PIN verdict=? rc=0
+dooz23 face=d602648e8e401895 MATCH-PIN verdict=DEFAULT_BACKGROUND_ONLY rc=1
+tictactoe5 face=d55056a8928a26ff MATCH-PIN verdict=DEFAULT_BACKGROUND_ONLY rc=1
+ballbreak_tap face=a18ae36c59d13ccf MATCH-PIN verdict=? rc=0
+=== CANONICAL MATRIX DONE 2026-12-20T05:12:47Z ===
