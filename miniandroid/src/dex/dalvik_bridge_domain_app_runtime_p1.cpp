@@ -1183,6 +1183,107 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── F-M41-911b (TICTACTOE-5): Resources.obtainAttributes — the
+    // UNSTYLED TypedArray producer ────────────────────────────────────────
+    // AOSP Resources.obtainAttributes(AttributeSet set, int[] attrs):
+    // "Retrieve a set of basic attribute values from an AttributeSet, not
+    // performing styling of them using a theme and/or style resources."
+    // Every slot reads the XML stage ONLY (no theme / defStyleAttr chain).
+    // The attrs object is the parser itself (F-CSW-3 + the F-M41-911
+    // asAttributeSet identity law), so the records resolve through the
+    // AttributeSetStore by parser object id.
+    // ROOT CAUSE CLOSED (tictactoe-5): NavInflater's destination parse
+    // (Lc2/v;.f → Lc2/x;.f) called context.resources.obtainAttributes(
+    // set, R.styleable.Navigator) — the Resources-typed receiver hit NO
+    // producer → null TypedArray → checkNotNullParameter NPE
+    // "context.resources.obtain…s, R.styleable.Navigator) must not be
+    // null" → wrapped RuntimeException("Exception inflating null line 3")
+    // → the nav-graph inflate died. With this law the deep-link/label
+    // attrs read from the navigation XML directly.
+    if (method == "obtainAttributes" &&
+        class_name == "Landroid/content/res/Resources;" &&
+        args.size() >= 3) {
+        const std::vector<resources::XmlAttrRecord>* xml_recs = nullptr;
+        uint32_t styleable_id = 0;
+        int32_t n = 0;
+        for (const auto& a : args) {
+            if (a.type != DalvikType::OBJECT_REF || a.object_id == 0)
+                continue;
+            // (a) the AttributeSet arg — the parser object (F-CSW-3).
+            if (a.class_desc == "Landroid/util/AttributeSet;" ||
+                a.class_desc == "Lorg/xmlpull/v1/XmlPullParser;") {
+                xml_recs =
+                    resources::AttributeSetStore::instance().lookup(
+                        a.object_id);
+            }
+        }
+        for (const auto& a : args) {
+            if (a.type != DalvikType::OBJECT_REF || a.object_id == 0)
+                continue;
+            // (b) the styleable int[] (F-036 heap-array convention).
+            if (auto lf = heap_.get_object_field(a.object_id,
+                                                 "__array_length__");
+                lf && lf->type == DalvikType::INT32 && lf->int_val > 0 &&
+                lf->int_val <= 256) {
+                styleable_id = a.object_id;
+                n = lf->int_val;
+                break;
+            }
+        }
+        uint32_t ta_id = heap_.allocate(
+            "Landroid/content/res/TypedArray;", pc_, 0);
+        heap_.set_object_field(ta_id, "__array_length__",
+                               DalvikValue::make_int(n));
+        for (int32_t i = 0; i < n; ++i) {
+            int32_t attr_id = 0;
+            if (styleable_id != 0) {
+                if (auto af = heap_.get_object_field(
+                        styleable_id, "array[" + std::to_string(i) + "]");
+                    af && af->type == DalvikType::INT32)
+                    attr_id = af->int_val;
+            }
+            int32_t decoded = 0;
+            int32_t slot_type = 0;
+            bool present = false;
+            if (attr_id != 0 && xml_recs) {
+                const auto* r =
+                    resources::AttributeSetStore::instance().find(
+                        xml_recs, (uint32_t)attr_id);
+                if (r) {
+                    slot_type = (int32_t)r->type;
+                    present = true;
+                    if (r->type == resources::DataType::STRING) {
+                        heap_.set_object_field(
+                            ta_id,
+                            "array_string[" + std::to_string(i) + "]",
+                            DalvikValue::make_string(r->str, 0));
+                    } else if (r->type == resources::DataType::REFERENCE ||
+                               r->type ==
+                                   resources::DataType::DYNAMIC_REFERENCE) {
+                        decoded =
+                            (int32_t)(r->ref_id ? r->ref_id : r->data);
+                    } else {
+                        decoded = r->data;
+                    }
+                }
+            }
+            if (present) {
+                heap_.set_object_field(
+                    ta_id, "array_present[" + std::to_string(i) + "]",
+                    DalvikValue::make_int(1));
+            }
+            heap_.set_object_field(
+                ta_id, "array_type[" + std::to_string(i) + "]",
+                DalvikValue::make_int(slot_type));
+            heap_.set_object_field(ta_id,
+                                   "array[" + std::to_string(i) + "]",
+                                   DalvikValue::make_int(decoded));
+        }
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_object(
+            ta_id, "Landroid/content/res/TypedArray;");
+        return true;
+    }
     // ── S101: Resources$Theme.obtainStyledAttributes PRODUCER LAW ──────────
     // AOSP law (Resources.java / ResourcesImpl.ThemeImpl): Theme.
     // obtainStyledAttributes(int[] attrs) is the SAME theme-backed
@@ -1210,7 +1311,19 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
          // ResourcesImpl.ThemeImpl materialization).
          class_name.find("ContextThemeWrapper;") != std::string::npos ||
          class_name == "Landroid/content/Context;" ||
-         class_name == "Landroid/content/ContextWrapper;")) {
+         class_name == "Landroid/content/ContextWrapper;" ||
+         // F-M41-911: the Resources receiver — AOSP
+         // Resources.obtainStyledAttributes(AttributeSet, int[]) routes
+         // through the SAME ResourcesImpl/ThemeImpl materialization
+         // (Resources.java delegates to its own Theme). Evidence
+         // (tictactoe-5): NavInflater's destination parse
+         // (Lc2/v;.f → Lc2/x;.f) calls context.resources
+         // .obtainStyledAttributes(attrs, R.styleable.Navigator) — the
+         // Resources-typed receiver hit NO producer → null TypedArray →
+         // checkNotNullParameter NPE "context.resources.obtain…s,
+         // R.styleable.Navigator) must not be null" wrapped as
+         // RuntimeException("Exception inflating null line 3").
+         class_name == "Landroid/content/res/Resources;")) {
         uint32_t styleable_id = 0;
         int32_t n = 0;
         size_t styleable_pos = SIZE_MAX;
@@ -1255,7 +1368,11 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
         }
         for (const auto& a : args) {
             if (a.type == DalvikType::OBJECT_REF && a.object_id != 0 &&
-                a.class_desc == "Landroid/util/AttributeSet;") {
+                (a.class_desc == "Landroid/util/AttributeSet;" ||
+                 // F-M41-911 (F-CSW-3 convention): the parser object IS
+                 // the AttributeSet — Xml.asAttributeSet answers identity,
+                 // so the attrs arg carries the parser's class.
+                 a.class_desc == "Lorg/xmlpull/v1/XmlPullParser;")) {
                 f327_xml_recs =
                     resources::AttributeSetStore::instance().lookup(
                         a.object_id);

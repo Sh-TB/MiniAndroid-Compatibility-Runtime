@@ -2674,19 +2674,32 @@ bool DalvikExecutionEngine::bridge_app_runtime_p2(DalvikBridgeFrame& fr) {
     if (class_name == "Landroid/content/res/Resources;" &&
         (method == "getResourcePackageName" ||
          method == "getResourceTypeName" ||
-         method == "getResourceEntryName") &&
+         method == "getResourceEntryName" ||
+         // F-M41-911d: the combined name — AOSP Resources.getResourceName
+         // returns "package:type/name" from the SAME ARSC resolution the
+         // three split accessors use (Resources.java getResourceName).
+         // Missing from the C9-24b family, so the navigator's error
+         // strings and NavController id checks NPE'd on the null answer
+         // (tictactoe-5 La4/c;.B checkNotNull "try { co….toString() }").
+         method == "getResourceName") &&
         args.size() >= 2 && args[1].type == DalvikType::INT32) {
         int32_t rn_resid = args[1].int_val;
         auto& rt_rn = resources::ResourceRuntime::instance();
         if ((rt_rn.loaded() || rt_rn.ensure_loaded(apk_path_))) {
             if (auto rr = rt_rn.arsc().resolve((uint32_t)rn_resid); rr) {
                 const std::string* ans = nullptr;
+                std::string combined;
                 if (method == "getResourcePackageName")
                     ans = &rr->package_name;
                 else if (method == "getResourceTypeName")
                     ans = &rr->type_name;
-                else
+                else if (method == "getResourceEntryName")
                     ans = &rr->name;
+                else {
+                    combined = rr->package_name + ":" + rr->type_name +
+                               "/" + rr->name;
+                    ans = &combined;
+                }
                 if (ans && !ans->empty()) {
                     result = DalvikValue::make_string(*ans, 0);
                     status = ApiCallTrace::Status::IMPLEMENTED;

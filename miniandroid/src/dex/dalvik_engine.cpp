@@ -7697,6 +7697,8 @@ void DalvikExecutionEngine::xml_pull_advance(XmlPullState& st) {
     if (st.pending_end) {
         st.pending_end = false;
         st.event = 3;  // END_TAG
+        // F-M41-911: self-closing tag's END_TAG closes its own START_TAG.
+        if (st.depth > 0) --st.depth;
         st.cur_name = st.pending_end_name;
         st.cur_text.clear();
         st.attrs.clear();
@@ -7722,6 +7724,8 @@ void DalvikExecutionEngine::xml_pull_advance(XmlPullState& st) {
                    std::isspace(static_cast<unsigned char>(st.cur_name.back())))
                 st.cur_name.pop_back();
             st.event = 3;  // END_TAG
+            // F-M41-911: an explicit </tag> closes one nesting level.
+            if (st.depth > 0) --st.depth;
             st.cur_text.clear();
             st.attrs.clear();
             i = (e == std::string::npos) ? s.size() : e + 1;
@@ -7772,6 +7776,9 @@ void DalvikExecutionEngine::xml_pull_advance(XmlPullState& st) {
                 st.attrs.emplace_back(aname, xml_unescape_pass3(aval));
             }
             st.event = 2;  // START_TAG
+            // F-M41-911: every START_TAG opens one nesting level
+            // (self-closing tags queue their END_TAG above — net zero).
+            ++st.depth;
             // ── F-CSW-3 (S226; #376) Xml.asAttributeSet install hop ──────
             // Each START_TAG publishes the tag's TYPED attribute records
             // under the parser object id (document-order match: the text
@@ -9016,6 +9023,60 @@ void DalvikExecutionEngine::inject_fragment_host(
                             host_obj,
                             s134_dex_field_key(t_desc, tf.name, true),
                             fm_val);
+                    }
+                    // F-M41-911e dormant mirror — EVERY FM's OWN mHost
+                    // (FragmentManager.mHost = the same host holder; AOSP:
+                    // all FMs of one activity share one FragmentHost-
+                    // Callback; the engine's drain never runs the DEX
+                    // attachController chain for child FMs). See the
+                    // ACTIVE dalvik_engine_core.cpp site for the full law.
+                    {
+                        const dex::ClassInfo* fm_ci = nullptr;
+                        auto fmit = class_info_index_.find(fm_class);
+                        if (fmit != class_info_index_.end())
+                            fm_ci = &dex_report_->classes[fmit->second];
+                        if (fm_ci != nullptr) {
+                            std::string fm_host_field;
+                            for (const dex::FieldInfo& ff :
+                                 fm_ci->instance_fields) {
+                                if (ff.type != t_desc) continue;
+                                if (fm_host_field.empty()) {
+                                    fm_host_field = ff.name;
+                                } else if (fm_host_field != ff.name) {
+                                    fm_host_field.clear();
+                                    break;
+                                }
+                            }
+                            if (!fm_host_field.empty()) {
+                                for (const auto& [m41_fm_o, m41_fm_obj] :
+                                     heap_.all_objects()) {
+                                    if (m41_fm_obj.class_descriptor !=
+                                            fm_class ||
+                                        !m41_fm_obj.initialized)
+                                        continue;
+                                    auto m41_existing =
+                                        heap_.get_object_field(
+                                            m41_fm_o, fm_host_field);
+                                    if (m41_existing.has_value() &&
+                                        m41_existing->type ==
+                                            DalvikType::OBJECT_REF &&
+                                        m41_existing->object_id != 0)
+                                        continue;
+                                    DalvikValue fm_host_val =
+                                        DalvikValue::make_object(host_obj,
+                                                                 t_desc);
+                                    heap_.set_object_field(
+                                        m41_fm_o, fm_host_field,
+                                        fm_host_val);
+                                    heap_.set_object_field_raw(
+                                        m41_fm_o,
+                                        s134_dex_field_key(fm_class,
+                                                           fm_host_field,
+                                                           true),
+                                        fm_host_val);
+                                }
+                            }
+                        }
                     }
                     for (const std::string& gc : frag_chain) {
                         auto git = class_info_index_.find(gc);
@@ -72410,6 +72471,35 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         // raw ARGB word (COLOR reading) — each answer carries a bounded
         // diag row; ambiguous words resolve through the ARSC when the id
         // exists (documented honesty note).
+        if (method == "getString" || method == "getText") {
+            // ── F-M41-911c (TICTACTOE-5): the STRING slot law ────────────
+            // AOSP TypedArray.getString(index): the STRING-typed value at
+            // the slot, or NULL when the attribute is absent or carries a
+            // different type. The unstyled obtainAttributes producer
+            // (F-M41-911b) records string slots in "array_string[i]";
+            // theme-backed producers have no string stage (their string
+            // attrs stay NULL — the documented pre-law behavior).
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32) {
+                int32_t idx = args[1].int_val;
+                bool found = false;
+                std::string sv;
+                if (idx >= 0) {
+                    if (auto sf = heap_.get_object_field(
+                            args[0].object_id,
+                            "array_string[" + std::to_string(idx) + "]");
+                        sf && sf->type == DalvikType::STRING_REF) {
+                        sv = sf->string_val;
+                        found = true;
+                    }
+                }
+                if (found)
+                    result = DalvikValue::make_string(sv, 0);
+                else
+                    result = DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
         if (method == "getColorStateList" && args.size() >= 2 &&
             args[1].type == DalvikType::INT32) {
             int32_t f383_idx = args[1].int_val;
@@ -76802,6 +76892,107 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── F-M41-911b (TICTACTOE-5): Resources.obtainAttributes — the
+    // UNSTYLED TypedArray producer ────────────────────────────────────────
+    // AOSP Resources.obtainAttributes(AttributeSet set, int[] attrs):
+    // "Retrieve a set of basic attribute values from an AttributeSet, not
+    // performing styling of them using a theme and/or style resources."
+    // Every slot reads the XML stage ONLY (no theme / defStyleAttr chain).
+    // The attrs object is the parser itself (F-CSW-3 + the F-M41-911
+    // asAttributeSet identity law), so the records resolve through the
+    // AttributeSetStore by parser object id.
+    // ROOT CAUSE CLOSED (tictactoe-5): NavInflater's destination parse
+    // (Lc2/v;.f → Lc2/x;.f) called context.resources.obtainAttributes(
+    // set, R.styleable.Navigator) — the Resources-typed receiver hit NO
+    // producer → null TypedArray → checkNotNullParameter NPE
+    // "context.resources.obtain…s, R.styleable.Navigator) must not be
+    // null" → wrapped RuntimeException("Exception inflating null line 3")
+    // → the nav-graph inflate died. With this law the deep-link/label
+    // attrs read from the navigation XML directly.
+    if (method == "obtainAttributes" &&
+        class_name == "Landroid/content/res/Resources;" &&
+        args.size() >= 3) {
+        const std::vector<resources::XmlAttrRecord>* xml_recs = nullptr;
+        uint32_t styleable_id = 0;
+        int32_t n = 0;
+        for (const auto& a : args) {
+            if (a.type != DalvikType::OBJECT_REF || a.object_id == 0)
+                continue;
+            // (a) the AttributeSet arg — the parser object (F-CSW-3).
+            if (a.class_desc == "Landroid/util/AttributeSet;" ||
+                a.class_desc == "Lorg/xmlpull/v1/XmlPullParser;") {
+                xml_recs =
+                    resources::AttributeSetStore::instance().lookup(
+                        a.object_id);
+            }
+        }
+        for (const auto& a : args) {
+            if (a.type != DalvikType::OBJECT_REF || a.object_id == 0)
+                continue;
+            // (b) the styleable int[] (F-036 heap-array convention).
+            if (auto lf = heap_.get_object_field(a.object_id,
+                                                 "__array_length__");
+                lf && lf->type == DalvikType::INT32 && lf->int_val > 0 &&
+                lf->int_val <= 256) {
+                styleable_id = a.object_id;
+                n = lf->int_val;
+                break;
+            }
+        }
+        uint32_t ta_id = heap_.allocate(
+            "Landroid/content/res/TypedArray;", pc_, 0);
+        heap_.set_object_field(ta_id, "__array_length__",
+                               DalvikValue::make_int(n));
+        for (int32_t i = 0; i < n; ++i) {
+            int32_t attr_id = 0;
+            if (styleable_id != 0) {
+                if (auto af = heap_.get_object_field(
+                        styleable_id, "array[" + std::to_string(i) + "]");
+                    af && af->type == DalvikType::INT32)
+                    attr_id = af->int_val;
+            }
+            int32_t decoded = 0;
+            int32_t slot_type = 0;
+            bool present = false;
+            if (attr_id != 0 && xml_recs) {
+                const auto* r =
+                    resources::AttributeSetStore::instance().find(
+                        xml_recs, (uint32_t)attr_id);
+                if (r) {
+                    slot_type = (int32_t)r->type;
+                    present = true;
+                    if (r->type == resources::DataType::STRING) {
+                        heap_.set_object_field(
+                            ta_id,
+                            "array_string[" + std::to_string(i) + "]",
+                            DalvikValue::make_string(r->str, 0));
+                    } else if (r->type == resources::DataType::REFERENCE ||
+                               r->type ==
+                                   resources::DataType::DYNAMIC_REFERENCE) {
+                        decoded =
+                            (int32_t)(r->ref_id ? r->ref_id : r->data);
+                    } else {
+                        decoded = r->data;
+                    }
+                }
+            }
+            if (present) {
+                heap_.set_object_field(
+                    ta_id, "array_present[" + std::to_string(i) + "]",
+                    DalvikValue::make_int(1));
+            }
+            heap_.set_object_field(
+                ta_id, "array_type[" + std::to_string(i) + "]",
+                DalvikValue::make_int(slot_type));
+            heap_.set_object_field(ta_id,
+                                   "array[" + std::to_string(i) + "]",
+                                   DalvikValue::make_int(decoded));
+        }
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_object(
+            ta_id, "Landroid/content/res/TypedArray;");
+        return true;
+    }
     // ── S101: Resources$Theme.obtainStyledAttributes PRODUCER LAW ──────────
     // AOSP law (Resources.java / ResourcesImpl.ThemeImpl): Theme.
     // obtainStyledAttributes(int[] attrs) is the SAME theme-backed
@@ -76829,7 +77020,19 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
          // ResourcesImpl.ThemeImpl materialization).
          class_name.find("ContextThemeWrapper;") != std::string::npos ||
          class_name == "Landroid/content/Context;" ||
-         class_name == "Landroid/content/ContextWrapper;")) {
+         class_name == "Landroid/content/ContextWrapper;" ||
+         // F-M41-911: the Resources receiver — AOSP
+         // Resources.obtainStyledAttributes(AttributeSet, int[]) routes
+         // through the SAME ResourcesImpl/ThemeImpl materialization
+         // (Resources.java delegates to its own Theme). Evidence
+         // (tictactoe-5): NavInflater's destination parse
+         // (Lc2/v;.f → Lc2/x;.f) calls context.resources
+         // .obtainStyledAttributes(attrs, R.styleable.Navigator) — the
+         // Resources-typed receiver hit NO producer → null TypedArray →
+         // checkNotNullParameter NPE "context.resources.obtain…s,
+         // R.styleable.Navigator) must not be null" wrapped as
+         // RuntimeException("Exception inflating null line 3").
+         class_name == "Landroid/content/res/Resources;")) {
         uint32_t styleable_id = 0;
         int32_t n = 0;
         size_t styleable_pos = SIZE_MAX;
@@ -76874,7 +77077,11 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
         for (const auto& a : args) {
             if (a.type == DalvikType::OBJECT_REF && a.object_id != 0 &&
-                a.class_desc == "Landroid/util/AttributeSet;") {
+                (a.class_desc == "Landroid/util/AttributeSet;" ||
+                 // F-M41-911 (F-CSW-3 convention): the parser object IS
+                 // the AttributeSet — Xml.asAttributeSet answers identity,
+                 // so the attrs arg carries the parser's class.
+                 a.class_desc == "Lorg/xmlpull/v1/XmlPullParser;")) {
                 f327_xml_recs =
                     resources::AttributeSetStore::instance().lookup(
                         a.object_id);
@@ -82331,19 +82538,32 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     if (class_name == "Landroid/content/res/Resources;" &&
         (method == "getResourcePackageName" ||
          method == "getResourceTypeName" ||
-         method == "getResourceEntryName") &&
+         method == "getResourceEntryName" ||
+         // F-M41-911d: the combined name — AOSP Resources.getResourceName
+         // returns "package:type/name" from the SAME ARSC resolution the
+         // three split accessors use (Resources.java getResourceName).
+         // Missing from the C9-24b family, so the navigator's error
+         // strings and NavController id checks NPE'd on the null answer
+         // (tictactoe-5 La4/c;.B checkNotNull "try { co….toString() }").
+         method == "getResourceName") &&
         args.size() >= 2 && args[1].type == DalvikType::INT32) {
         int32_t rn_resid = args[1].int_val;
         auto& rt_rn = resources::ResourceRuntime::instance();
         if ((rt_rn.loaded() || rt_rn.ensure_loaded(apk_path_))) {
             if (auto rr = rt_rn.arsc().resolve((uint32_t)rn_resid); rr) {
                 const std::string* ans = nullptr;
+                std::string combined;
                 if (method == "getResourcePackageName")
                     ans = &rr->package_name;
                 else if (method == "getResourceTypeName")
                     ans = &rr->type_name;
-                else
+                else if (method == "getResourceEntryName")
                     ans = &rr->name;
+                else {
+                    combined = rr->package_name + ":" + rr->type_name +
+                               "/" + rr->name;
+                    ans = &combined;
+                }
                 if (ans && !ans->empty()) {
                     result = DalvikValue::make_string(*ans, 0);
                     status = ApiCallTrace::Status::IMPLEMENTED;
@@ -97157,6 +97377,53 @@ measure_cm_done:;
         }
         return true;
     }
+    // ── F-M41-911 (TICTACTOE-5 FRONTIER): Xml.asAttributeSet — THE
+    // IDENTITY LAW ────────────────────────────────────────────────────────
+    // AOSP android.util.Xml:
+    //   public static AttributeSet asAttributeSet(XmlPullParser parser) {
+    //       return (parser instanceof AttributeSet)
+    //               ? (AttributeSet) parser
+    //               : new XmlPullAttributes(parser);
+    //   }
+    // On a device Resources.getXml() returns an XmlBlock.Parser that
+    // implements BOTH XmlPullParser and AttributeSet, so the real-device
+    // answer is the IDENTITY. This runtime's F-CSW-3 convention (S226/#376)
+    // is exactly that: the parser object IS the AttributeSet — the typed
+    // attribute records are installed under the parser object id at every
+    // START_TAG and Context.obtainStyledAttributes(parser-as-AttributeSet)
+    // already resolves them by that id. Identity return wires the whole
+    // androidx XML surface (NavInflater, LayoutInflater, FragmentContainer-
+    // View, RecyclerView) with no wrapper class.
+    //
+    // ROOT CAUSE CLOSED (tictactoe-5, APK 2a057a9a): NavInflater.inflate
+    // (Lc2/A;.b pc=0x4a) called Xml.asAttributeSet(parser) then
+    // Intrinsics.checkNotNullParameter(attrs, "attrs") — the silent-stub
+    // null answer NPE'd ("attrs must not be null"), the wrapped
+    // RuntimeException("Exception inflating null line 0") escaped
+    // MainActivity.onCreate at invoke_pc=219 (APP-BOUNDARY), the nav graph
+    // never inflated, and every downstream coroutine launched with a null
+    // captured NavGraph died at NavGraph.setStartDestination (Lc2/x;.i,
+    // f141-null-recv) — the "r is cancelling" JobCancellationException
+    // storm was the cancellation of that failed chain, not the defect.
+    if ((class_name == "Landroid/util/Xml;" ||
+         class_name == "Lorg/xmlpull/v1/Xml;") &&
+        method == "asAttributeSet") {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const std::string cls(
+                args[0].class_desc.empty()
+                    ? std::string("Lorg/xmlpull/v1/XmlPullParser;")
+                    : std::string(args[0].class_desc.c_str()));
+            result = DalvikValue::make_object(args[0].object_id, cls);
+        } else {
+            // AOSP would wrap a null parser (no failure until first use);
+            // the null answer keeps the same late-failure contract via the
+            // f141 null-receiver law.
+            result = DalvikValue::make_null();
+        }
+        return true;
+    }
     if ((class_name == "Landroid/util/Xml;" || class_name == "Lorg/xmlpull/v1/Xml;") &&
         method == "newPullParser") {
         status = ApiCallTrace::Status::IMPLEMENTED;
@@ -97339,6 +97606,241 @@ measure_cm_done:;
                 return true;
             }
             result = DalvikValue::make_void();
+            return true;
+        // ── F-M41-911: the parser-AttributeSet surface ────────────────────
+        // AOSP android.util.XmlPullAttributes (verified against the AOSP
+        // source, android-14.0.0_r1 and main): every typed read converts
+        // the RAW string value via XmlUtils; the parser itself answers
+        // count/name/position. Dispatched here because invoke-interface
+        // bridges by the RECEIVER'S runtime class (F-090d) — the parser
+        // object returned by F-M41-911's identity law.
+        if (method == "getDepth") {
+            result = DalvikValue::make_int((int32_t)st.depth);
+            return true;
+        }
+        if (method == "getLineNumber" || method == "getColumnNumber") {
+            // Honest position from the cursor (KXml convention: line is
+            // 1-based, column 0-based).
+            int32_t line = 1, col = 0;
+            for (size_t k = 0; k < st.pos && k < st.content.size(); ++k) {
+                if (st.content[k] == '\n') {
+                    ++line;
+                    col = 0;
+                } else {
+                    ++col;
+                }
+            }
+            result = DalvikValue::make_int(
+                method == "getLineNumber" ? line : col);
+            return true;
+        }
+        if (method == "getPositionDescription") {
+            int32_t line = 1, col = 0;
+            for (size_t k = 0; k < st.pos && k < st.content.size(); ++k) {
+                if (st.content[k] == '\n') {
+                    ++line;
+                    col = 0;
+                } else {
+                    ++col;
+                }
+            }
+            std::string desc =
+                "line " + std::to_string(line) + ":" + std::to_string(col);
+            if (st.event == 2 || st.event == 3)
+                desc += " <" + st.cur_name + ">";
+            result = DalvikValue::make_string(desc, 0);
+            return true;
+        }
+        if (method == "getAttributeCount") {
+            result = DalvikValue::make_int((int32_t)st.attrs.size());
+            return true;
+        }
+        if (method == "getAttributeName") {
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32) {
+                int32_t idx = args[1].int_val;
+                if (idx >= 0 &&
+                    static_cast<size_t>(idx) < st.attrs.size())
+                    result = DalvikValue::make_string(
+                        st.attrs[static_cast<size_t>(idx)].first, 0);
+                else
+                    result = DalvikValue::make_null();
+            } else {
+                result = DalvikValue::make_null();
+            }
+            return true;
+        }
+        if (method == "getIdAttribute" || method == "getClassAttribute") {
+            // AOSP: getAttributeValue(null, "id"/"class").
+            const char* want =
+                (method == "getIdAttribute") ? "id" : "class";
+            const std::string* val = nullptr;
+            for (const auto& kv : st.attrs)
+                if (kv.first == want) {
+                    val = &kv.second;
+                    break;
+                }
+            if (val)
+                result = DalvikValue::make_string(*val, 0);
+            else
+                result = DalvikValue::make_null();
+            return true;
+        }
+        if (method == "getAttributeNameResource") {
+            // AOSP XmlPullAttributes: 0 (only XmlBlock.Parser answers the
+            // real attr-name resource id; the wrapper does not).
+            result = DalvikValue::make_int(0);
+            return true;
+        }
+        if (method == "getAttributeBooleanValue" ||
+            method == "getAttributeIntValue" ||
+            method == "getAttributeResourceValue" ||
+            method == "getAttributeUnsignedIntValue" ||
+            method == "getAttributeFloatValue") {
+            // Shapes: (int index, T def) or (String ns, String name, T def).
+            const std::string* val = nullptr;
+            size_t def_pos = 2;  // (index, def) → def at args[2]
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32) {
+                int32_t idx = args[1].int_val;
+                if (idx >= 0 &&
+                    static_cast<size_t>(idx) < st.attrs.size())
+                    val = &st.attrs[static_cast<size_t>(idx)].second;
+            } else if (args.size() >= 3 &&
+                       args[2].type == DalvikType::STRING_REF) {
+                def_pos = 3;  // (ns, name, def) → def at args[3]
+                for (const auto& kv : st.attrs)
+                    if (kv.first == args[2].string_val) {
+                        val = &kv.second;
+                        break;
+                    }
+            }
+            if (method == "getAttributeBooleanValue") {
+                // XmlUtils.convertValueToBoolean: empty → def;
+                // "1"/"true"/"TRUE" → true; any other non-empty → false.
+                bool def = false;
+                if (args.size() > def_pos) {
+                    if (args[def_pos].type == DalvikType::BOOLEAN)
+                        def = args[def_pos].bool_val;
+                    else if (args[def_pos].type == DalvikType::INT32)
+                        def = args[def_pos].int_val != 0;
+                }
+                bool out = def;
+                if (val && !val->empty())
+                    out = (*val == "1" || *val == "true" || *val == "TRUE");
+                result = DalvikValue::make_bool(out);
+                return true;
+            }
+            if (method == "getAttributeFloatValue") {
+                float def = 0.0f;
+                if (args.size() > def_pos &&
+                    args[def_pos].type == DalvikType::FLOAT32)
+                    def = args[def_pos].float_val;
+                if (val) {
+                    // AOSP: Float.parseFloat with NO catch — the NFE
+                    // propagates to the caller.
+                    char* end = nullptr;
+                    std::string tmp(*val);
+                    float f = std::strtof(tmp.c_str(), &end);
+                    if (end == tmp.c_str() ||
+                        (end && *end != '\0')) {
+                        throw_deferred(
+                            "Ljava/lang/NumberFormatException;",
+                            "Invalid float: \"" + *val + "\"",
+                            "F-M41-911-ATTRSET");
+                        return true;
+                    }
+                    result = DalvikValue::make_float(f);
+                } else {
+                    result = DalvikValue::make_float(def);
+                }
+                return true;
+            }
+            // getAttributeIntValue / getAttributeResourceValue /
+            // getAttributeUnsignedIntValue → XmlUtils.convertValueToInt:
+            // Integer.decode semantics, NFE propagates (AOSP has no catch).
+            int32_t def = 0;
+            if (args.size() > def_pos && args[def_pos].type == DalvikType::INT32)
+                def = args[def_pos].int_val;
+            if (!val || val->empty()) {
+                result = DalvikValue::make_int(def);
+                return true;
+            }
+            const std::string& nm = *val;
+            long sign = 1;
+            size_t index = 0;
+            int base = 10;
+            bool ok = true;
+            if (nm[0] == '-') {
+                sign = -1;
+                index = 1;
+            }
+            if (index < nm.size() && nm[index] == '0') {
+                if (index == nm.size() - 1) {
+                    result = DalvikValue::make_int(0);
+                    return true;
+                }
+                char c = nm[index + 1];
+                if (c == 'x' || c == 'X') {
+                    index += 2;
+                    base = 16;
+                } else {
+                    index += 1;
+                    base = 8;
+                }
+            } else if (index < nm.size() && nm[index] == '#') {
+                index += 1;
+                base = 16;
+            }
+            std::string digits = nm.substr(index);
+            unsigned long parsed = 0;
+            if (digits.empty() ||
+                digits.find_first_not_of(
+                    base == 16
+                        ? "0123456789abcdefABCDEF"
+                        : (base == 8 ? "01234567" : "0123456789")) !=
+                    std::string::npos) {
+                ok = false;
+            } else {
+                parsed = std::strtoul(digits.c_str(), nullptr, base);
+                if (method != "getAttributeUnsignedIntValue" &&
+                    parsed > 2147483647UL &&
+                    !(parsed == 2147483648UL && sign == -1))
+                    ok = false;  // Integer.parseInt overflow
+            }
+            if (!ok) {
+                throw_deferred("Ljava/lang/NumberFormatException;",
+                               "Invalid int: " + nm, "F-M41-911-ATTRSET");
+                return true;
+            }
+            if (method == "getAttributeUnsignedIntValue")
+                result = DalvikValue::make_int(
+                    static_cast<int32_t>(parsed & 0xffffffffUL));
+            else
+                result = DalvikValue::make_int(
+                    static_cast<int32_t>(static_cast<long>(parsed) * sign));
+            return true;
+        }
+        if (method == "getIdAttributeResourceValue" ||
+            method == "getStyleAttribute") {
+            // AOSP: getAttributeResourceValue(null, "id"/"style", def/0).
+            const char* want =
+                (method == "getIdAttributeResourceValue") ? "id" : "style";
+            int32_t def = 0;
+            if (method == "getIdAttributeResourceValue" && args.size() >= 2 &&
+                args[1].type == DalvikType::INT32)
+                def = args[1].int_val;
+            const std::string* val = nullptr;
+            for (const auto& kv : st.attrs)
+                if (kv.first == want) {
+                    val = &kv.second;
+                    break;
+                }
+            int32_t out = def;
+            if (val && !val->empty()) {
+                unsigned long parsed =
+                    std::strtoul(val->c_str(), nullptr, 10);
+                out = static_cast<int32_t>(parsed);
+            }
+            result = DalvikValue::make_int(out);
             return true;
         }
     }

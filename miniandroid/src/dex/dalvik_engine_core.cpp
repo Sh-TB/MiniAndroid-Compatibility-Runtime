@@ -7530,6 +7530,8 @@ void DalvikExecutionEngine::xml_pull_advance(XmlPullState& st) {
     if (st.pending_end) {
         st.pending_end = false;
         st.event = 3;  // END_TAG
+        // F-M41-911: self-closing tag's END_TAG closes its own START_TAG.
+        if (st.depth > 0) --st.depth;
         st.cur_name = st.pending_end_name;
         st.cur_text.clear();
         st.attrs.clear();
@@ -7555,6 +7557,8 @@ void DalvikExecutionEngine::xml_pull_advance(XmlPullState& st) {
                    std::isspace(static_cast<unsigned char>(st.cur_name.back())))
                 st.cur_name.pop_back();
             st.event = 3;  // END_TAG
+            // F-M41-911: an explicit </tag> closes one nesting level.
+            if (st.depth > 0) --st.depth;
             st.cur_text.clear();
             st.attrs.clear();
             i = (e == std::string::npos) ? s.size() : e + 1;
@@ -7605,6 +7609,9 @@ void DalvikExecutionEngine::xml_pull_advance(XmlPullState& st) {
                 st.attrs.emplace_back(aname, xml_unescape_pass3(aval));
             }
             st.event = 2;  // START_TAG
+            // F-M41-911: every START_TAG opens one nesting level
+            // (self-closing tags queue their END_TAG above — net zero).
+            ++st.depth;
             // ── F-CSW-3 (S226; #376) Xml.asAttributeSet install hop ──────
             // Each START_TAG publishes the tag's TYPED attribute records
             // under the parser object id (document-order match: the text
@@ -8832,6 +8839,533 @@ void DalvikExecutionEngine::inject_fragment_host(
                             host_obj,
                             s134_dex_field_key(t_desc, tf.name, true),
                             fm_val);
+                    }
+                    // ── F-M41-911e: EVERY FM's mHost injection (the
+                    // reverse direction). AOSP FragmentActivity.attachHost
+                    // sets the activity FM's mHost, and every CHILD FM
+                    // created by a Fragment ctor (androidx Fragment.java:
+                    // `mChildFragmentManager = new FragmentManagerImpl()`)
+                    // receives the SAME host when its parent attaches
+                    // (FragmentStateManager.attach → attachController(host,
+                    // container, parent)). The engine's drain sets fragment
+                    // state directly, so the DEX attachController chain
+                    // (LU1/P;.c → LU1/K;.b) never runs for the child FM —
+                    // FragmentFactory.instantiate's context chain
+                    // (FM.mHost.mActivity.getClassLoader()) NPE'd at
+                    // LU1/B;.a pc=4 ("Attempt to read from field 'LU1/u;.f'
+                    // on a null object reference" — tictactoe-5's nav
+                    // start-destination instantiation). LAW: write the host
+                    // holder into EVERY initialized instance of the FM
+                    // class whose mHost field is still absent (AOSP: all
+                    // FMs of one activity share one FragmentHostCallback).
+                    {
+                        const dex::ClassInfo* fm_ci = nullptr;
+                        auto fmit = class_info_index_.find(fm_class);
+                        if (fmit != class_info_index_.end())
+                            fm_ci = &dex_report_->classes[fmit->second];
+                        if (fm_ci != nullptr) {
+                            std::string fm_host_field;
+                            for (const dex::FieldInfo& ff :
+                                 fm_ci->instance_fields) {
+                                if (ff.type != t_desc) continue;
+                                if (fm_host_field.empty()) {
+                                    fm_host_field = ff.name;
+                                } else if (fm_host_field != ff.name) {
+                                    fm_host_field.clear();  // ambiguous
+                                    break;
+                                }
+                            }
+                            if (!fm_host_field.empty()) {
+                                int m41_n_injected = 0;
+                                std::vector<uint32_t> m41_injected_fms;
+                                for (const auto& [m41_fm_o, m41_fm_obj] :
+                                     heap_.all_objects()) {
+                                    if (m41_fm_obj.class_descriptor !=
+                                            fm_class ||
+                                        !m41_fm_obj.initialized)
+                                        continue;
+                                    auto m41_existing = heap_.get_object_field(
+                                        m41_fm_o, fm_host_field);
+                                    if (m41_existing.has_value() &&
+                                        m41_existing->type ==
+                                            DalvikType::OBJECT_REF &&
+                                        m41_existing->object_id != 0)
+                                        continue;  // AOSP host wins
+                                    DalvikValue fm_host_val =
+                                        DalvikValue::make_object(host_obj,
+                                                                 t_desc);
+                                    heap_.set_object_field(
+                                        m41_fm_o, fm_host_field,
+                                        fm_host_val);
+                                    heap_.set_object_field_raw(
+                                        m41_fm_o,
+                                        s134_dex_field_key(fm_class,
+                                                           fm_host_field,
+                                                           true),
+                                        fm_host_val);
+                                    ++m41_n_injected;
+                                    // F-M41-911f/911g: the container/
+                                    // parent/factory injections apply ONLY
+                                    // to the FMs that got the synthetic
+                                    // host (child FMs whose attachController
+                                    // never ran) — an FM with its own DEX-
+                                    // established host (the activity FM)
+                                    // keeps its REAL (parentless) shape.
+                                    m41_injected_fms.push_back(m41_fm_o);
+                                }
+                                if (m41_n_injected > 0 &&
+                                    getenv("MINIANDROID_M40_FRAGHOST") !=
+                                        nullptr) {
+                                    static int m41_fmhost_n = 0;
+                                    if (m41_fmhost_n++ < 12)
+                                        std::cerr
+                                            << "[M41-FMHOST] " << fm_class
+                                            << "->" << fm_host_field
+                                            << " = " << t_desc << " obj#"
+                                            << host_obj << " ("
+                                            << m41_n_injected
+                                            << " FMs)" << std::endl;
+                                }
+                                // ── F-M41-911f: the attachController
+                                // contract's remaining slots — mContainer
+                                // (.w) and mParent (.x). AOSP
+                                // FragmentManager.attachController(host,
+                                // container, parent) also sets the FM's
+                                // container and parent fragment; the child
+                                // FM's container wraps the parent
+                                // hierarchy (its views live in the
+                                // activity's tree), and its parent IS the
+                                // fragment itself. LAW: a child FM missing
+                                // the container inherits the PARENT FM's
+                                // container (the activity's — a superset
+                                // search of the same tree); a missing
+                                // parent slot gets the FRAGMENT (the FM's
+                                // declaring owner).
+                                {
+                                    std::set<std::string> frag_chain_set(
+                                        frag_chain.begin(),
+                                        frag_chain.end());
+                                    // The container + parent slots: parse
+                                    // them from the attachController-shaped
+                                    // method (the one whose prologue writes
+                                    // the host field). Its following two
+                                    // iput-object ops name the container
+                                    // (.w) and parent (.x) fields — the
+                                    // same R8-stable structural resolution
+                                    // style as the F-M40-908b guard scan.
+                                    std::string m41_cont_field;
+                                    std::string m41_par_field_scan;
+                                    const dex::ClassInfo* fm_ci2 = fm_ci;
+                                    if (fm_ci2 != nullptr) {
+                                        fm_ci2->for_each_method(
+                                            [&](const dex::MethodInfo& mm) {
+                                            if (mm.bytecode.empty() ||
+                                                !m41_cont_field.empty())
+                                                return;
+                                            bool writes_host = false;
+                                            for (size_t bi = 0;
+                                                 bi + 2 <= mm.bytecode.size();
+                                                 bi += 2) {
+                                                const uint16_t u =
+                                                    mm.bytecode[bi];
+                                                if ((u & 0xFF) == 0x5b) {
+                                                    const uint16_t fidx =
+                                                        mm.bytecode[bi + 1];
+                                                    const FieldResolution fr =
+                                                        resolve_field(fidx);
+                                                    if (!fr.resolved)
+                                                        continue;
+                                                    if (fr.class_descriptor ==
+                                                            fm_class &&
+                                                        fr.field_name ==
+                                                            fm_host_field &&
+                                                        bi <= 0x20) {
+                                                        writes_host = true;
+                                                        continue;
+                                                    }
+                                                    if (writes_host &&
+                                                        bi <= 0x20) {
+                                                        // the very next
+                                                        // iput-objects after
+                                                        // the host write:
+                                                        // container, then
+                                                        // parent.
+                                                        if (m41_cont_field
+                                                                .empty())
+                                                            m41_cont_field =
+                                                                fr.field_name;
+                                                        else if (
+                                                            m41_par_field_scan
+                                                                .empty())
+                                                            m41_par_field_scan =
+                                                                fr.field_name;
+                                                    }
+                                                }
+                                            }
+                                        });
+                                    }
+                                    // The parent-fragment slot fallback:
+                                    // the FM field typed in the fragment
+                                    // chain (when the scan missed it).
+                                    if (m41_par_field_scan.empty()) {
+                                        for (const dex::FieldInfo& ff :
+                                             fm_ci->instance_fields) {
+                                            if (!frag_chain_set.count(
+                                                    ff.type))
+                                                continue;
+                                            m41_par_field_scan = ff.name;
+                                            break;
+                                        }
+                                    }
+                                    if (!m41_cont_field.empty()) {
+                                        // The parent FM's container value
+                                        // (the activity FM's real .b call
+                                        // established it).
+                                        uint32_t m41_cont_obj = 0;
+                                        std::string m41_cont_type;
+                                        if (auto pv = heap_.get_object_field(
+                                                fm_oid, m41_cont_field);
+                                            pv && pv->type ==
+                                                DalvikType::OBJECT_REF &&
+                                            pv->object_id != 0) {
+                                            m41_cont_obj = pv->object_id;
+                                            m41_cont_type = pv->class_desc;
+                                        }
+                                        // ── F-M41-911g: the Fragment-
+                                        // Factory family law — AOSP
+                                        // FragmentManager.getFragmentFactory
+                                        // (LU1/K;.D) walks the parent chain
+                                        // and falls through to the FM's own
+                                        // factory slot; the engine's drain
+                                        // never runs attachController, so
+                                        // BOTH the activity FM's and the
+                                        // child FM's slots were null and
+                                        // FragmentNavigator.navigate
+                                        // (Le2/f;.m) invoked .instantiate
+                                        // on a null factory. Structural law:
+                                        // (a) the FACTORY CLASS = the DEX
+                                        //     class declaring the R8-stable
+                                        //     const-string "make sure class
+                                        //     name exists"
+                                        //     (FragmentFactory.instantiate's
+                                        //     error message) AND carrying an
+                                        //     instance field typed FM (the
+                                        //     factory's back-reference);
+                                        // (b) the factory INSTANCE = the
+                                        //     earliest initialized heap
+                                        //     instance of that class (the
+                                        //     DEX-constructed one; its own
+                                        //     FM back-ref is already live),
+                                        //     or a synthetic one when none
+                                        //     exists yet (back-ref = the
+                                        //     parent FM);
+                                        // (c) the FM's FACTORY FIELD = the
+                                        //     FM class's instance field
+                                        //     typed factory_class — written
+                                        //     into every FM missing it.
+                                        std::string m41_ff_field;
+                                        uint32_t m41_ff_obj = 0;
+                                        std::string m41_ff_cls;
+                                        {
+                                            // (a) find the factory class
+                                            std::string factory_class;
+                                            for (const auto& kvp :
+                                                 class_info_index_) {
+                                                const dex::ClassInfo& c2 =
+                                                    dex_report_->classes
+                                                        [kvp.second];
+                                                bool has_str = false;
+                                                bool has_fm_field = false;
+                                                c2.for_each_method(
+                                                    [&](const dex::
+                                                            MethodInfo& mm) {
+                                                    if (has_str ||
+                                                        mm.bytecode.empty())
+                                                        return;
+                                                    for (size_t bi = 0;
+                                                         bi + 2 <=
+                                                             mm.bytecode
+                                                                 .size();
+                                                         bi += 2) {
+                                                        const uint16_t u =
+                                                            mm.bytecode[bi];
+                                                        if ((u & 0xFF) ==
+                                                            0x1a) {
+                                                            const uint16_t
+                                                                sidx =
+                                                                    mm.bytecode
+                                                                        [bi +
+                                                                         1];
+                                                            if (sidx <
+                                                                dex_report_
+                                                                    ->strings
+                                                                        .size(
+                                                                            ) &&
+                                                                dex_report_
+                                                                        ->strings
+                                                                            [sidx]
+                                                                    .find(
+                                                                        "make "
+                                                                        "sure "
+                                                                        "class "
+                                                                        "name "
+                                                                        "exists") !=
+                                                                std::string::
+                                                                    npos) {
+                                                                has_str =
+                                                                    true;
+                                                                break;
+                                                            }
+                                                            bi += 2;
+                                                        }
+                                                    }
+                                                });
+                                                for (const dex::FieldInfo&
+                                                         ff2 :
+                                                     c2.instance_fields) {
+                                                    if (ff2.type ==
+                                                        fm_class) {
+                                                        has_fm_field = true;
+                                                        break;
+                                                    }
+                                                }
+                                                if (has_str &&
+                                                    has_fm_field) {
+                                                    factory_class =
+                                                        kvp.first;
+                                                    break;
+                                                }
+                                            }
+                                            if (!factory_class.empty()) {
+                                                // (c) the FM's factory field
+                                                for (const dex::FieldInfo&
+                                                         ff :
+                                                     fm_ci->instance_fields) {
+                                                    if (ff.type ==
+                                                        factory_class) {
+                                                        m41_ff_field =
+                                                            ff.name;
+                                                        m41_ff_cls =
+                                                            factory_class;
+                                                        break;
+                                                    }
+                                                }
+                                                if (getenv(
+                                                        "MINIANDROID_M40_"
+                                                        "FRAGHOST") !=
+                                                    nullptr) {
+                                                    static int m41_ffg_n = 0;
+                                                    if (m41_ffg_n++ < 12)
+                                                        std::cerr
+                                                            << "[M41-FFG] "
+                                                               "factory_"
+                                                               "class="
+                                                            << factory_class
+                                                            << " field="
+                                                            << m41_ff_field
+                                                            << std::endl;
+                                                }
+                                                if (!m41_ff_field.empty()) {
+                                                    // (b) the instance
+                                                    uint64_t ff_best = 0;
+                                                    for (const auto&
+                                                             [ff_o,
+                                                              ff_obj] :
+                                                         heap_.all_objects()) {
+                                                        if (ff_obj
+                                                                .class_descriptor !=
+                                                                factory_class ||
+                                                            !ff_obj
+                                                                 .initialized)
+                                                            continue;
+                                                        if (m41_ff_obj == 0 ||
+                                                            ff_obj
+                                                                    .creation_sequence <
+                                                                ff_best) {
+                                                            m41_ff_obj =
+                                                                ff_o;
+                                                            ff_best =
+                                                                ff_obj
+                                                                    .creation_sequence;
+                                                        }
+                                                    }
+                                                    if (m41_ff_obj == 0) {
+                                                        // synthetic factory
+                                                        // with the parent
+                                                        // FM back-ref (the
+                                                        // factory class's
+                                                        // instance field
+                                                        // typed fm_class)
+                                                        m41_ff_obj =
+                                                            heap_.allocate(
+                                                                factory_class,
+                                                                0, 0);
+                                                        auto fcit =
+                                                            class_info_index_
+                                                                .find(
+                                                                    factory_class);
+                                                        if (fcit !=
+                                                            class_info_index_
+                                                                .end()) {
+                                                            const dex::
+                                                                ClassInfo&
+                                                                    fc2 =
+                                                                        dex_report_
+                                                                            ->classes
+                                                                                [fcit
+                                                                                     ->second];
+                                                            for (const dex::
+                                                                     FieldInfo&
+                                                                         ff2 :
+                                                                 fc2
+                                                                     .instance_fields) {
+                                                                if (ff2
+                                                                        .type !=
+                                                                    fm_class)
+                                                                    continue;
+                                                                DalvikValue
+                                                                    fbf =
+                                                                        DalvikValue::
+                                                                            make_object(
+                                                                                fm_oid,
+                                                                                fm_class);
+                                                                heap_
+                                                                    .set_object_field(
+                                                                        m41_ff_obj,
+                                                                        ff2
+                                                                            .name,
+                                                                        fbf);
+                                                                heap_
+                                                                    .set_object_field_raw(
+                                                                        m41_ff_obj,
+                                                                        s134_dex_field_key(
+                                                                            factory_class,
+                                                                            ff2
+                                                                                .name,
+                                                                            true),
+                                                                        fbf);
+                                                                break;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        for (const uint32_t m41_fm_o : m41_injected_fms) {
+                                            if (m41_ff_obj != 0) {
+                                                auto m41_exf =
+                                                    heap_.get_object_field(
+                                                        m41_fm_o,
+                                                        m41_ff_field);
+                                                if (getenv(
+                                                        "MINIANDROID_M40_"
+                                                        "FRAGHOST") !=
+                                                        nullptr) {
+                                                    static int m41_ffw_n = 0;
+                                                    if (m41_ffw_n++ < 12)
+                                                        std::cerr
+                                                            << "[M41-FFW] "
+                                                               "fm=obj#"
+                                                            << m41_fm_o
+                                                            << " field="
+                                                            << m41_ff_field
+                                                            << " factory=obj#"
+                                                            << m41_ff_obj
+                                                            << " had="
+                                                            << (m41_exf
+                                                                        .has_value()
+                                                                    ? 1
+                                                                    : 0)
+                                                            << std::endl;
+                                                }
+                                                if (!(m41_exf.has_value() &&
+                                                      m41_exf->type ==
+                                                          DalvikType::
+                                                              OBJECT_REF &&
+                                                      m41_exf->object_id !=
+                                                          0)) {
+                                                    DalvikValue fval =
+                                                        DalvikValue::
+                                                            make_object(
+                                                                m41_ff_obj,
+                                                                m41_ff_cls);
+                                                    heap_.set_object_field(
+                                                        m41_fm_o,
+                                                        m41_ff_field, fval);
+                                                    heap_
+                                                        .set_object_field_raw(
+                                                            m41_fm_o,
+                                                            s134_dex_field_key(
+                                                                fm_class,
+                                                                m41_ff_field,
+                                                                true),
+                                                            fval);
+                                                }
+                                            }
+                                            if (m41_cont_obj != 0) {
+                                                auto m41_ex =
+                                                    heap_.get_object_field(
+                                                        m41_fm_o,
+                                                        m41_cont_field);
+                                                if (!(m41_ex.has_value() &&
+                                                      m41_ex->type ==
+                                                          DalvikType::
+                                                              OBJECT_REF &&
+                                                      m41_ex->object_id !=
+                                                          0)) {
+                                                    DalvikValue cv =
+                                                        DalvikValue::
+                                                            make_object(
+                                                                m41_cont_obj,
+                                                                m41_cont_type);
+                                                    heap_.set_object_field(
+                                                        m41_fm_o,
+                                                        m41_cont_field, cv);
+                                                    heap_
+                                                        .set_object_field_raw(
+                                                            m41_fm_o,
+                                                            s134_dex_field_key(
+                                                                fm_class,
+                                                                m41_cont_field,
+                                                                true),
+                                                            cv);
+                                                }
+                                            }
+                                            if (!m41_par_field_scan.empty()) {
+                                                auto m41_exp =
+                                                    heap_.get_object_field(
+                                                        m41_fm_o,
+                                                        m41_par_field_scan);
+                                                if (!(m41_exp.has_value() &&
+                                                      m41_exp->type ==
+                                                          DalvikType::
+                                                              OBJECT_REF &&
+                                                      m41_exp->object_id !=
+                                                          0)) {
+                                                    DalvikValue pv =
+                                                        DalvikValue::
+                                                            make_object(
+                                                                frag_oid,
+                                                                frag_cls);
+                                                    heap_.set_object_field(
+                                                        m41_fm_o,
+                                                        m41_par_field_scan,
+                                                        pv);
+                                                    heap_
+                                                        .set_object_field_raw(
+                                                            m41_fm_o,
+                                                            s134_dex_field_key(
+                                                                fm_class,
+                                                                m41_par_field_scan,
+                                                                true),
+                                                            pv);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                     // The fragment's mFragmentManager: the guard method's
                     // leading iget-object (op 0x54) names the field.

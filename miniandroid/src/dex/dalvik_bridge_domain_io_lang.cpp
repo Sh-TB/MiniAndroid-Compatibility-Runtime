@@ -7026,6 +7026,53 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
         }
         return true;
     }
+    // ── F-M41-911 (TICTACTOE-5 FRONTIER): Xml.asAttributeSet — THE
+    // IDENTITY LAW ────────────────────────────────────────────────────────
+    // AOSP android.util.Xml:
+    //   public static AttributeSet asAttributeSet(XmlPullParser parser) {
+    //       return (parser instanceof AttributeSet)
+    //               ? (AttributeSet) parser
+    //               : new XmlPullAttributes(parser);
+    //   }
+    // On a device Resources.getXml() returns an XmlBlock.Parser that
+    // implements BOTH XmlPullParser and AttributeSet, so the real-device
+    // answer is the IDENTITY. This runtime's F-CSW-3 convention (S226/#376)
+    // is exactly that: the parser object IS the AttributeSet — the typed
+    // attribute records are installed under the parser object id at every
+    // START_TAG and Context.obtainStyledAttributes(parser-as-AttributeSet)
+    // already resolves them by that id. Identity return wires the whole
+    // androidx XML surface (NavInflater, LayoutInflater, FragmentContainer-
+    // View, RecyclerView) with no wrapper class.
+    //
+    // ROOT CAUSE CLOSED (tictactoe-5, APK 2a057a9a): NavInflater.inflate
+    // (Lc2/A;.b pc=0x4a) called Xml.asAttributeSet(parser) then
+    // Intrinsics.checkNotNullParameter(attrs, "attrs") — the silent-stub
+    // null answer NPE'd ("attrs must not be null"), the wrapped
+    // RuntimeException("Exception inflating null line 0") escaped
+    // MainActivity.onCreate at invoke_pc=219 (APP-BOUNDARY), the nav graph
+    // never inflated, and every downstream coroutine launched with a null
+    // captured NavGraph died at NavGraph.setStartDestination (Lc2/x;.i,
+    // f141-null-recv) — the "r is cancelling" JobCancellationException
+    // storm was the cancellation of that failed chain, not the defect.
+    if ((class_name == "Landroid/util/Xml;" ||
+         class_name == "Lorg/xmlpull/v1/Xml;") &&
+        method == "asAttributeSet") {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const std::string cls(
+                args[0].class_desc.empty()
+                    ? std::string("Lorg/xmlpull/v1/XmlPullParser;")
+                    : std::string(args[0].class_desc.c_str()));
+            result = DalvikValue::make_object(args[0].object_id, cls);
+        } else {
+            // AOSP would wrap a null parser (no failure until first use);
+            // the null answer keeps the same late-failure contract via the
+            // f141 null-receiver law.
+            result = DalvikValue::make_null();
+        }
+        return true;
+    }
     if ((class_name == "Landroid/util/Xml;" || class_name == "Lorg/xmlpull/v1/Xml;") &&
         method == "newPullParser") {
         status = ApiCallTrace::Status::IMPLEMENTED;
@@ -7208,6 +7255,242 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                 return true;
             }
             result = DalvikValue::make_void();
+            return true;
+        }
+        // ── F-M41-911: the parser-AttributeSet surface ────────────────────
+        // AOSP android.util.XmlPullAttributes (verified against the AOSP
+        // source, android-14.0.0_r1 and main): every typed read converts
+        // the RAW string value via XmlUtils; the parser itself answers
+        // count/name/position. Dispatched here because invoke-interface
+        // bridges by the RECEIVER'S runtime class (F-090d) — the parser
+        // object returned by F-M41-911's identity law.
+        if (method == "getDepth") {
+            result = DalvikValue::make_int((int32_t)st.depth);
+            return true;
+        }
+        if (method == "getLineNumber" || method == "getColumnNumber") {
+            // Honest position from the cursor (KXml convention: line is
+            // 1-based, column 0-based).
+            int32_t line = 1, col = 0;
+            for (size_t k = 0; k < st.pos && k < st.content.size(); ++k) {
+                if (st.content[k] == '\n') {
+                    ++line;
+                    col = 0;
+                } else {
+                    ++col;
+                }
+            }
+            result = DalvikValue::make_int(
+                method == "getLineNumber" ? line : col);
+            return true;
+        }
+        if (method == "getPositionDescription") {
+            int32_t line = 1, col = 0;
+            for (size_t k = 0; k < st.pos && k < st.content.size(); ++k) {
+                if (st.content[k] == '\n') {
+                    ++line;
+                    col = 0;
+                } else {
+                    ++col;
+                }
+            }
+            std::string desc =
+                "line " + std::to_string(line) + ":" + std::to_string(col);
+            if (st.event == 2 || st.event == 3)
+                desc += " <" + st.cur_name + ">";
+            result = DalvikValue::make_string(desc, 0);
+            return true;
+        }
+        if (method == "getAttributeCount") {
+            result = DalvikValue::make_int((int32_t)st.attrs.size());
+            return true;
+        }
+        if (method == "getAttributeName") {
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32) {
+                int32_t idx = args[1].int_val;
+                if (idx >= 0 &&
+                    static_cast<size_t>(idx) < st.attrs.size())
+                    result = DalvikValue::make_string(
+                        st.attrs[static_cast<size_t>(idx)].first, 0);
+                else
+                    result = DalvikValue::make_null();
+            } else {
+                result = DalvikValue::make_null();
+            }
+            return true;
+        }
+        if (method == "getIdAttribute" || method == "getClassAttribute") {
+            // AOSP: getAttributeValue(null, "id"/"class").
+            const char* want =
+                (method == "getIdAttribute") ? "id" : "class";
+            const std::string* val = nullptr;
+            for (const auto& kv : st.attrs)
+                if (kv.first == want) {
+                    val = &kv.second;
+                    break;
+                }
+            if (val)
+                result = DalvikValue::make_string(*val, 0);
+            else
+                result = DalvikValue::make_null();
+            return true;
+        }
+        if (method == "getAttributeNameResource") {
+            // AOSP XmlPullAttributes: 0 (only XmlBlock.Parser answers the
+            // real attr-name resource id; the wrapper does not).
+            result = DalvikValue::make_int(0);
+            return true;
+        }
+        if (method == "getAttributeBooleanValue" ||
+            method == "getAttributeIntValue" ||
+            method == "getAttributeResourceValue" ||
+            method == "getAttributeUnsignedIntValue" ||
+            method == "getAttributeFloatValue") {
+            // Shapes: (int index, T def) or (String ns, String name, T def).
+            const std::string* val = nullptr;
+            size_t def_pos = 2;  // (index, def) → def at args[2]
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32) {
+                int32_t idx = args[1].int_val;
+                if (idx >= 0 &&
+                    static_cast<size_t>(idx) < st.attrs.size())
+                    val = &st.attrs[static_cast<size_t>(idx)].second;
+            } else if (args.size() >= 3 &&
+                       args[2].type == DalvikType::STRING_REF) {
+                def_pos = 3;  // (ns, name, def) → def at args[3]
+                for (const auto& kv : st.attrs)
+                    if (kv.first == args[2].string_val) {
+                        val = &kv.second;
+                        break;
+                    }
+            }
+            if (method == "getAttributeBooleanValue") {
+                // XmlUtils.convertValueToBoolean: empty → def;
+                // "1"/"true"/"TRUE" → true; any other non-empty → false.
+                bool def = false;
+                if (args.size() > def_pos) {
+                    if (args[def_pos].type == DalvikType::BOOLEAN)
+                        def = args[def_pos].bool_val;
+                    else if (args[def_pos].type == DalvikType::INT32)
+                        def = args[def_pos].int_val != 0;
+                }
+                bool out = def;
+                if (val && !val->empty())
+                    out = (*val == "1" || *val == "true" || *val == "TRUE");
+                result = DalvikValue::make_bool(out);
+                return true;
+            }
+            if (method == "getAttributeFloatValue") {
+                float def = 0.0f;
+                if (args.size() > def_pos &&
+                    args[def_pos].type == DalvikType::FLOAT32)
+                    def = args[def_pos].float_val;
+                if (val) {
+                    // AOSP: Float.parseFloat with NO catch — the NFE
+                    // propagates to the caller.
+                    char* end = nullptr;
+                    std::string tmp(*val);
+                    float f = std::strtof(tmp.c_str(), &end);
+                    if (end == tmp.c_str() ||
+                        (end && *end != '\0')) {
+                        throw_deferred(
+                            "Ljava/lang/NumberFormatException;",
+                            "Invalid float: \"" + *val + "\"",
+                            "F-M41-911-ATTRSET");
+                        return true;
+                    }
+                    result = DalvikValue::make_float(f);
+                } else {
+                    result = DalvikValue::make_float(def);
+                }
+                return true;
+            }
+            // getAttributeIntValue / getAttributeResourceValue /
+            // getAttributeUnsignedIntValue → XmlUtils.convertValueToInt:
+            // Integer.decode semantics, NFE propagates (AOSP has no catch).
+            int32_t def = 0;
+            if (args.size() > def_pos && args[def_pos].type == DalvikType::INT32)
+                def = args[def_pos].int_val;
+            if (!val || val->empty()) {
+                result = DalvikValue::make_int(def);
+                return true;
+            }
+            const std::string& nm = *val;
+            long sign = 1;
+            size_t index = 0;
+            int base = 10;
+            bool ok = true;
+            if (nm[0] == '-') {
+                sign = -1;
+                index = 1;
+            }
+            if (index < nm.size() && nm[index] == '0') {
+                if (index == nm.size() - 1) {
+                    result = DalvikValue::make_int(0);
+                    return true;
+                }
+                char c = nm[index + 1];
+                if (c == 'x' || c == 'X') {
+                    index += 2;
+                    base = 16;
+                } else {
+                    index += 1;
+                    base = 8;
+                }
+            } else if (index < nm.size() && nm[index] == '#') {
+                index += 1;
+                base = 16;
+            }
+            std::string digits = nm.substr(index);
+            unsigned long parsed = 0;
+            if (digits.empty() ||
+                digits.find_first_not_of(
+                    base == 16
+                        ? "0123456789abcdefABCDEF"
+                        : (base == 8 ? "01234567" : "0123456789")) !=
+                    std::string::npos) {
+                ok = false;
+            } else {
+                parsed = std::strtoul(digits.c_str(), nullptr, base);
+                if (method != "getAttributeUnsignedIntValue" &&
+                    parsed > 2147483647UL &&
+                    !(parsed == 2147483648UL && sign == -1))
+                    ok = false;  // Integer.parseInt overflow
+            }
+            if (!ok) {
+                throw_deferred("Ljava/lang/NumberFormatException;",
+                               "Invalid int: " + nm, "F-M41-911-ATTRSET");
+                return true;
+            }
+            if (method == "getAttributeUnsignedIntValue")
+                result = DalvikValue::make_int(
+                    static_cast<int32_t>(parsed & 0xffffffffUL));
+            else
+                result = DalvikValue::make_int(
+                    static_cast<int32_t>(static_cast<long>(parsed) * sign));
+            return true;
+        }
+        if (method == "getIdAttributeResourceValue" ||
+            method == "getStyleAttribute") {
+            // AOSP: getAttributeResourceValue(null, "id"/"style", def/0).
+            const char* want =
+                (method == "getIdAttributeResourceValue") ? "id" : "style";
+            int32_t def = 0;
+            if (method == "getIdAttributeResourceValue" && args.size() >= 2 &&
+                args[1].type == DalvikType::INT32)
+                def = args[1].int_val;
+            const std::string* val = nullptr;
+            for (const auto& kv : st.attrs)
+                if (kv.first == want) {
+                    val = &kv.second;
+                    break;
+                }
+            int32_t out = def;
+            if (val && !val->empty()) {
+                unsigned long parsed =
+                    std::strtoul(val->c_str(), nullptr, 10);
+                out = static_cast<int32_t>(parsed);
+            }
+            result = DalvikValue::make_int(out);
             return true;
         }
     }

@@ -1954,6 +1954,14 @@ public:
         uint32_t owner_obj = 0;
         std::vector<std::vector<resources::XmlAttrRecord>> tag_attrs_seq;
         size_t tag_attrs_pos = 0;
+        // ── F-M41-911: element depth bookkeeping (getDepth law) ────────────
+        // KXmlParser/XmlPullParser contract: depth is the nesting level of
+        // the current element (0 outside the root, 1 inside the root START_
+        // TAG). xml_pull_advance ++es on every START_TAG and --es on every
+        // END_TAG (self-closing tags emit START then END — net zero), so
+        // the NavInflater/RecyclerView parse loops terminate exactly as on
+        // ART.
+        int depth = 0;
     };
 
     // FINAL CANONICAL MASTER RECONCILIATION Pass-3 (K-34): resolve an open

@@ -12174,6 +12174,35 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         // raw ARGB word (COLOR reading) — each answer carries a bounded
         // diag row; ambiguous words resolve through the ARSC when the id
         // exists (documented honesty note).
+        if (method == "getString" || method == "getText") {
+            // ── F-M41-911c (TICTACTOE-5): the STRING slot law ────────────
+            // AOSP TypedArray.getString(index): the STRING-typed value at
+            // the slot, or NULL when the attribute is absent or carries a
+            // different type. The unstyled obtainAttributes producer
+            // (F-M41-911b) records string slots in "array_string[i]";
+            // theme-backed producers have no string stage (their string
+            // attrs stay NULL — the documented pre-law behavior).
+            if (args.size() >= 2 && args[1].type == DalvikType::INT32) {
+                int32_t idx = args[1].int_val;
+                bool found = false;
+                std::string sv;
+                if (idx >= 0) {
+                    if (auto sf = heap_.get_object_field(
+                            args[0].object_id,
+                            "array_string[" + std::to_string(idx) + "]");
+                        sf && sf->type == DalvikType::STRING_REF) {
+                        sv = sf->string_val;
+                        found = true;
+                    }
+                }
+                if (found)
+                    result = DalvikValue::make_string(sv, 0);
+                else
+                    result = DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
         if (method == "getColorStateList" && args.size() >= 2 &&
             args[1].type == DalvikType::INT32) {
             int32_t f383_idx = args[1].int_val;
