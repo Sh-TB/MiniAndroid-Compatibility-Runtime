@@ -1,0 +1,29 @@
+── M43 F-NEW-921: the single-loop prefix-once resume law
+[EXP068] Built class→superclass map: 52 entries (2 from APK + 50 framework) — LinearLayout present: YES
+[MEM] method_exit: LHelper;.noop insns=1 RSS=8.17969 MB
+[TRY-ENTRY] LTt;.run dex_report=YES
+[TRY-ENTRY] LHelper;.prefix dex_report=YES
+[TRY-ENTRY] LHelper;.tick dex_report=YES
+[TRY-ENTRY] Ljava/lang/Thread;.sleep dex_report=YES
+[REC-MISS] Ljava/lang/Thread;.sleep caller=LTt;.run
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at LTt;.run
+[F868-SHAPE] thread o7 cls=LTt; classified WORK-first at first park (app_invoke_seen=1)
+[F-NEW-921] thread o7 cls=LTt; single-loop head pc=3 recorded (prefix-once resume armed)
+[F921-DIAG] cls=LTt; run_found=1 list=1
+[THREAD-START] drained oid=7 cls=LTt; → REAL DEX run() executed
+  PASS  A1 first drain: prefix ran exactly ONCE (sPrefix == 1) — sPrefix=1 (0 = prefix never ran; 2+ = re-run)
+  PASS  A2 first drain: ONE work tick before the park (sTicks == 1) — sTicks=1
+  PASS  A3 first drain: classified WORK-first (invoke-static input) — the F-NEW-868 static arm fed the discriminator
+  PASS  A4 first drain: loop head recorded at the back-edge (pc=3) — loop_head=3 (0 = the scan bailed: virtual_methods/opcode-table/backward-edge defect)
+  PASS  A5 first drain: body PARKED (yielded-thread registry) — blocked-not-dead (the F-150 registration)
+[TRY-ENTRY] LTt;.run dex_report=YES
+[TRY-ENTRY] LHelper;.tick dex_report=YES
+[TRY-ENTRY] Ljava/lang/Thread;.sleep dex_report=YES
+[REC-MISS] Ljava/lang/Thread;.sleep caller=LTt;.run
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at LTt;.run
+[THREAD-START] drained oid=7 cls=LTt; → REAL DEX run() executed
+  PASS  A6 resume: prefix did NOT re-run (sPrefix STILL 1) — sPrefix=1 (2 = restart-resume — the every-tick-reset symptom)
+  PASS  A7 resume: the loop advanced ONE tick (sTicks == 2) — sTicks=2
+  PASS  A8 resume: loop head STABLE (recorded once, not clobbered) — loop_head=3
+
+8 passed, 0 failed

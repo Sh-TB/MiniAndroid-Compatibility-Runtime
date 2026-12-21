@@ -1,0 +1,145 @@
+=== M45 VERIFICATION START 2026-12-21T18:50:00Z ===
+--- [1/3] battery (104 tests, batch-wise)
+=== check-source-parity ===
+[PASS] check-source-parity
+[PASS] lifecycle_law_test
+[PASS] input_pipeline_law_test
+[PASS] linear_layout_law_test
+[PASS] t280_rectf_choreo_law_test
+[PASS] s260_oi04_animation_family_contract_test
+[PASS] s261_array_adapter_store_test
+[PASS] s262_menu_subsystem_test
+[PASS] t283_tablelayout_law_test
+[PASS] g10_layout_law_test
+[PASS] g11_ctor_law_test
+[PASS] mutf8_string_pool_test
+[PASS] resource_core_law_test
+[PASS] resource_config_selection_test
+[PASS] s98_prefs_law_test
+[PASS] s98_scroll_transform_law_test
+[PASS] s98_text_law_test
+[PASS] s106_cia_law_test
+[PASS] s106_gif_law_test
+[PASS] s106_layout_net_law_test
+[PASS] s106_text2_law_test
+[PASS] encoded_value_law_test
+[PASS] gp583_gles_law_test
+[PASS] c9_bitmap_density_law_test
+[PASS] r25_dispatch_matrix_test
+[PASS] gp583_img004_bounds_law_test
+[PASS] gp_dex003_fuzz_law_test
+[PASS] s225m_wave_law_test
+[PASS] s231_view_resource_law_test
+[PASS] s234_w26_engine_laws_test
+[PASS] s235_lane_laws_test
+[PASS] s236_port_laws_test
+[PASS] s237_append_bounded_law_test
+[PASS] s238_achievements_audit_test
+[PASS] s239_wave_stack_audit_test
+[PASS] s240_generic_law_battery_test
+[PASS] s241_compare_law_battery_test
+[PASS] s243_font_pipeline_law_test
+[PASS] s244_app_font_discovery_law_test
+[PASS] s245_font_final_matrix_test
+[PASS] s246_layout_closure_law_test
+[PASS] s247_grid_rtl_law_test
+[PASS] s248_sqlite_cursor_contract_test
+[PASS] s249_adapter_position_contract_test
+[PASS] s250_dialog_lifecycle_contract_test
+[PASS] s251_activity_result_contract_test
+[PASS] s252_view_state_flags_contract_test
+[PASS] s263_small_api_gaps_test
+[PASS] s264_f822_consumer_ink_laws_test
+[PASS] s83_content_parent_child_law_test
+[PASS] s646_boolean_arg_law_test
+[PASS] s647_cpustats_runtime_law_test
+[PASS] s64_method_resolve_fixture_law_test
+[PASS] s762_two_writers_law_test
+[PASS] s878_keyset_dual_store_law_test
+[PASS] s35_tracker_report_honesty_test
+[PASS] s36_layer_list_decode_test
+[PASS] s37_cpufreq_dynamic_law_test
+[PASS] s38_image_pipeline_law_test
+[PASS] s39_activity_title_law_test
+[PASS] s40_toolbar_layout_law_test
+[PASS] s_c10_hardware_pm_law_test
+[PASS] s41_options_menu_law_test
+[PASS] s44_styled_span_law_test
+[PASS] w45_findview_law_test
+[PASS] n62_activity_context_test
+[PASS] n63_savedstate_family_test
+[PASS] s271_rect_intersect_law_test
+[PASS] w23_nano_family_test
+[PASS] s254_version_identity_law_test
+[PASS] s17_focus_laws_test
+[PASS] s18_dimension_rounding_laws_test
+[PASS] s18_weightsum_laws_test
+[PASS] s18_text_layout_laws_test
+[PASS] s18_sql_shadow_laws_test
+[PASS] s18_renderer_surface_laws_test
+[PASS] s18_gravity_direction_laws_test
+[PASS] s18_linear_extras_laws_test
+[PASS] s18_constraint_law_test
+[PASS] s19_grid_scroll_laws_test
+[PASS] s25_laws_test
+[PASS] s27_audit_laws_test
+[PASS] s255_viewgroup_remove_law_test
+[PASS] s20_stage_lifecycle_law_test
+[PASS] s20_report_honesty_law_test
+[PASS] s20_viewsize_family_law_test
+[PASS] f590_primitive_array_law_test
+[PASS] m26_resource_lifecycle_law_test
+[PASS] m27_multidex_ordering_law_test
+[PASS] m28_array_type_law_test
+[PASS] m28_757_audit_test
+[PASS] m29_f776_handler_point_law_test
+[PASS] m29_canvas_alpha_law_test
+[PASS] w47_webview_hit_stacking_law_test
+[PASS] s289_webview_back_law_test
+[PASS] m30_webview_named_access_law_test
+[PASS] m31_style_setproperty_law_test
+[PASS] m32_757_clip_children_law_test
+[PASS] s27p0_eventbus_drain_law_test
+[PASS] m43_f921_prefix_once_law_test
+[PASS] t9_anim_state_test
+[PASS] t9_device_screen_test
+[PASS] t9_list_indexed_add_test
+[PASS] t9_meminfo_law_test
+[PASS] t9_anim_exec_test
+=== BATTERY RESULT: total=104 pass=104 fail=0 ===
+--- [2/3] gates (13 anchors + diceroller + hashlaw2 + FT-21)
+probes reused from run/m44 (byte-identical)
+probe cached: hashlaw2_apk
+probe cached: frag_tx_probe
+cpustats26 face=410d4bd375a001d4 MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+mancala12 face=488a1463c834801c MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+anothermon10 face=403c3e974ede1bdd MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+slot5 face=3dcfb5ed329ff7e8 MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+tripeaks4 face=5811e7a42dc98676 MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+suntimes135 face=efaa38717b0808ae MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+ballbreak10 face=5eb62d4d075a7bdf MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+notepad122 face=5bb9a8e1c66dd077 MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+cpustats31 face=99f13d8c785aee1d MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+dooz24 face=a0fae9072313e2d1 MATCH-PIN verdict=REAL_APP_CONTENT rc=1
+dooz23 face=d602648e8e401895 MATCH-PIN verdict=DEFAULT_BACKGROUND_ONLY rc=1
+tictactoe5 face=d55056a8928a26ff MATCH-PIN verdict=DEFAULT_BACKGROUND_ONLY rc=1
+ballbreak_tap face=a18ae36c59d13ccf MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+diceroller1 face=abdac12cf298a0d8 MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+hashlaw2: 7 PASS lines; 
+FT-21: /home/z/my-project/run/m45/gates/ftx21/stdout.log:ctor fields survived: list=true who=xmlprobe-ctor
+=== M45 GATES DONE 2026-12-21T19:03:17Z ===
+--- [3/3] receipt extraction
+[EXP071-WRAP] Ljava/io/BufferedReader;.<init> propagated asset=__proc__:/proc/meminfo#0 from 52 to 51
+[F-NEW-752D-ST] br=51 src=51 proc=0 stdin_len=0 stdin=""
+[F-NEW-752D] readLine serves "/proc/meminfo" (196 bytes)
+[EXP071-READLINE] line="MemTotal:        3987120 kB" asset=__proc__:/proc/meminfo#0
+[F-NEW-752D-ST] br=51 src=51 proc=0 stdin_len=0 stdin=""
+[F-NEW-752D] readLine serves "/proc/meminfo" (196 bytes)
+--- cpustats GatherThread receipts:
+[F868-SHAPE] thread o778 cls=Le0/q; classified SLEEP-first at first park (app_invoke_seen=0)
+[F868-SKIP] SystemClock.sleep(5000ms) elapsed — resume skip (sleep-first body o778)
+--- cpustats /sys honest denials:
+[PATH-LAW] DENIED File.listFiles "/sys/devices/system/cpu/" (outside the Android app namespace)
+[PATH-LAW] DENIED FileInputStream "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq" → FileNotFoundException (AOSP contract)
+[PATH-LAW] DENIED FileInputStream "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq" → FileNotFoundException (AOSP contract)
+=== M45 VERIFICATION DONE 2026-12-21T19:03:17Z ===

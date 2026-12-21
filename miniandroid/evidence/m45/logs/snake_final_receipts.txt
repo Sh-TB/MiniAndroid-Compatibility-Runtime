@@ -1,0 +1,5 @@
+[F868-SHAPE] thread o23 cls=Lcom/codepath/simplegame/threads/TimerGameThread; classified WORK-first at first park (app_invoke_seen=1)
+[F-NEW-921] thread o23 cls=Lcom/codepath/simplegame/threads/TimerGameThread; single-loop head pc=5 recorded (prefix-once resume armed)
+[F921-DIAG] cls=Lcom/codepath/simplegame/threads/TimerGameThread; run_found=1 list=1
+snake leading-edge x per frame: [124, 149, 174, 199, 224, 249, 274, 299, 324, 349, 374, 399, 424, 449, 474, 499]
+moved transitions: 15/15
