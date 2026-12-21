@@ -7342,6 +7342,36 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             }
         }
         if (!fpath.empty()) {
+            // ────────────────────────────────────────────────────────────
+            // F-NEW-752c (M43, #599): the DIRECT-OPEN VIRTUAL PROCFS law.
+            // The five WORLD-READABLE procfs files serve the SAME
+            // "__proc__:<path>#<tick>" deterministic snapshots the
+            // F-NEW-752b su channel serves (ProcessBuilder.start →
+            // getInputStream → BufferedReader — DroidTop ground truth):
+            // before this law the SAME file was readable through
+            // Runtime.exec("cat /proc/meminfo") but DENIED through the
+            // direct FileInputStream/FileReader open (an API
+            // inconsistency; AnotherMonitor's ServiceReader.read
+            // pipeline). Per-open monotonic tick, deterministic — the
+            // reader chain (EXP-071 wrapper propagation + the F-NEW-752d
+            // readLine serving law) consumes the asset unchanged.
+            // Per-process /proc/<pid>/* keeps the honest DENIED face
+            // (genuinely restricted on modern Android — the PATH-LAW
+            // EACCES receipt below).
+            // ────────────────────────────────────────────────────────────
+            if (fpath == "/proc/stat" || fpath == "/proc/meminfo" ||
+                fpath == "/proc/loadavg" || fpath == "/proc/uptime" ||
+                fpath == "/proc/cpuinfo") {
+                static uint64_t f752c_tick = 0;
+                char f752c_tag[24];
+                snprintf(f752c_tag, sizeof(f752c_tag), "#%llu",
+                         static_cast<unsigned long long>(f752c_tick++));
+                open_assets_[args[0].object_id] =
+                    {"__proc__:" + fpath + f752c_tag, 0};
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
             // ONE canonical path law (LOADING-CAMPAIGN): absolute Android
             // paths map through resolve_android_path; DENIED absolute host
             // paths throw the AOSP FileNotFoundException (java.io.

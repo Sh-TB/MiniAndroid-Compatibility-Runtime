@@ -1492,6 +1492,13 @@ bool DalvikExecutionEngine::execute_invoke_direct(uint32_t pc, InstructionTrace&
             }
         }
     }
+    // F-NEW-868 completion (M43): the loop-shape discriminator input set
+    // covers invoke-direct too — a WORK-first body doing its pre-loop
+    // prefix through private helpers/constructors (invoke-direct) was
+    // misclassified SLEEP-first and condemned to restart-resume (the
+    // every-tick-reset's second channel). Same one-line law as the
+    // virtual/super arms.
+    if (recursively_invoked) drain_body_app_invoke_seen_ = true;
     if (!recursively_invoked && config_.enable_api_bridge) {
         bridge_to_api(class_name, method_name, args, return_val, status, method_idx); last_invoke_return_ = return_val;
     }
@@ -2405,6 +2412,13 @@ bool DalvikExecutionEngine::execute_invoke_static(uint32_t pc, InstructionTrace&
             std::cerr << "[W18-FT-DISP] RI-miss -> bridge" << std::endl;
         }
     }
+    // F-NEW-868 completion (M43): the loop-shape discriminator input set
+    // covers invoke-static too — the common Java game-loop shape does its
+    // per-tick work through STATIC helpers (Game.tick(), the snake
+    // engine's TimerGameThread family): a WORK-first body whose work is
+    // all-static was misclassified SLEEP-first and condemned to
+    // restart-resume (the every-tick-reset's second channel).
+    if (recursively_invoked) drain_body_app_invoke_seen_ = true;
     if (!recursively_invoked && config_.enable_api_bridge) {
         // current_invoke_is_static_ is still true (set at top of execute_invoke_static).
         // try_shadow_dispatch inside bridge_to_api will see it and correctly
@@ -3026,6 +3040,9 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
                 }
             }
             last_invoke_return_ = return_val;
+            // F-NEW-868 completion (M43): runtime-first exact-proto arm —
+            // real-DEX interface dispatch feeds the loop-shape input set.
+            drain_body_app_invoke_seen_ = true;
             // S157-B: trace_cap==0 gate (never-read trace).
             if (config_.trace_cap > 0) {
             trace.invoked_method =
@@ -3070,6 +3087,8 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
     if (!f814_suppress_declared &&
         try_recursive_invoke(class_name, method_name, args, return_val, result,
                              iface_proto)) { last_invoke_return_ = return_val;
+        // F-NEW-868 completion (M43): declared-interface body arm.
+        drain_body_app_invoke_seen_ = true;
         // S157-B: trace_cap==0 gate (never-read trace).
         if (config_.trace_cap > 0) {
         trace.invoked_method = class_name + "." + method_name;
@@ -3117,6 +3136,8 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
             }
             return_val = f814_ret;
             last_invoke_return_ = return_val;
+            // F-NEW-868 completion (M43): F-NEW-814 host-retry arm.
+            drain_body_app_invoke_seen_ = true;
             if (config_.trace_cap > 0) {
                 trace.invoked_method = heap_obj->class_descriptor + "." +
                                        method_name;
@@ -3196,6 +3217,9 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
                             if (try_recursive_invoke(f281_walk, mi.name, args,
                                                      return_val, result)) {
                                 last_invoke_return_ = return_val;
+                                // F-NEW-868 completion (M43): F281 exact
+                                // name+descriptor chain arm.
+                                drain_body_app_invoke_seen_ = true;
                                 trace.invoked_method =
                                     f281_walk + "." + mi.name;
                                 if (f281_diag)
@@ -3242,6 +3266,9 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
                                 if (try_recursive_invoke(ifc, mi.name, args,
                                                          return_val, result)) {
                                     last_invoke_return_ = return_val;
+                                    // F-NEW-868 completion (M43): F281
+                                    // interface-hierarchy default arm.
+                                    drain_body_app_invoke_seen_ = true;
                                     trace.invoked_method = ifc + "." + mi.name;
                                     if (f281_diag)
                                         std::cerr << "[F281-IFACE-DEFAULT] "
@@ -3286,6 +3313,9 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
                         if (try_recursive_invoke(walk_cls, mi.name, args,
                                                  return_val, result)) {
                             last_invoke_return_ = return_val;
+                            // F-NEW-868 completion (M43): the legacy
+                            // descriptor-walk arm.
+                            drain_body_app_invoke_seen_ = true;
                             trace.invoked_method =
                                 walk_cls + "." + mi.name +
                                 " [sig-dispatch " + iface_proto + "]";
@@ -3360,6 +3390,9 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
                                                  return_val, result,
                                                  iface_proto)) {
                             last_invoke_return_ = return_val;
+                            // F-NEW-868 completion (M43): the F-023
+                            // implements-set closure arm.
+                            drain_body_app_invoke_seen_ = true;
                             trace.invoked_method =
                                 ifc + "." + mi.name +
                                 " [default-method " + iface_proto + "]";
@@ -6923,50 +6956,74 @@ std::string DalvikExecutionEngine::java_format_walk(
 // ── M42 F-NEW-921 — the single-loop-head scanner ─────────────────────────
 // Standard Dalvik opcode sizes in CODE UNITS (dex_format.html format
 // table). 0 = unused/reserved (treated as 1 by ART; safe here because a
-// real body never contains them). Switch opcodes (0x2b/0x2c) are handled
-// by the CALLER (bail-out: their payloads defeat linear scanning).
+// real body never contains them). Switch opcodes (0x2b/0x2c) and
+// fill-array-data (0x26) are handled by the CALLER (bail-out: their
+// inline payloads defeat linear scanning).
+//
+// M43 REPAIR (defect 2 of 3): the M42 table was wrong across whole
+// families — the const block was shifted one slot (0x10/0x11 are
+// return-wide/return-object, const/4 begins at 0x12), goto/16 was sized
+// 1 (spec 2), goto/32 2 (spec 3), the switch pair 2 (spec 3), and the
+// invoke family 0x6e/0x6f 2 (spec 3 — 35c = 3 code units) — the linear
+// scan desynchronized after the first mis-sized opcode and read garbage.
+// Replaced with the dex_format.html ground truth, cross-verified against
+// the engine's own dalvik_engine_types.h Opcode namespace (the in-repo
+// authority that runs the real-APK corpus).
 static uint8_t f921_opcode_size(uint16_t op_raw) {
     static const uint8_t kSize[0x100] = {
         // 00-0f
         1,1,2,3,1,2,3,1,2,3,1,1,1,1,1,1,
-        // 10-1f
-        3,3,2,5,2,2,3,5,2,2,3,3,2,1,1,2,
-        // 20-2f
-        2,2,1,2,3,3,3,1,1,1,2,2,2,2,2,2,
+        // 10-1f  (0x10 return-wide, 0x11 return-object, 0x12 const/4 11n,
+        //         0x13 const/16 21s, 0x14 const 31i, 0x17 const-wide/32,
+        //         0x18 const-wide 51i, 0x1b const-string/jumbo 31c)
+        1,1,1,2,3,2,2,3,5,2,2,3,2,1,1,2,
+        // 20-2f  (0x21 array-length 12x, 0x22 new-instance 21c, 0x28 goto
+        //         10t, 0x29 goto/16 20t, 0x2a goto/32 30t, 0x2b/0x2c
+        //         packed/sparse-switch 31t, 0x2d+ cmpl/cmpg 23x)
+        2,1,2,2,3,3,3,1,1,2,3,3,3,2,2,2,
         // 30-3f
         2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
-        // 40-4f
-        1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+        // 40-4f  (0x3e-0x43 unused; 0x44 aget 23x)
+        1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,
         // 50-5f
         2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-        // 60-6f
-        2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-        // 70-7f
-        3,3,3,3,3,3,3,3,1,3,3,3,3,3,1,1,
+        // 60-6f  (0x6e invoke-virtual 35c, 0x6f invoke-super 35c = 3)
+        2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,
+        // 70-7f  (0x73 unused; 0x74-0x78 invoke-*/range 3rc = 3; 0x79/0x7a
+        //         unused; 0x7b-0x8f unops 12x = 1)
+        3,3,3,1,3,3,3,3,3,1,1,1,1,1,1,1,
         // 80-8f
         1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        // 90-9f
+        // 90-9f  (binop 23x = 2)
         2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
         // a0-af
         2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-        // b0-bf
+        // b0-bf  (binop/2addr 12x = 1)
         1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
         // c0-cf
         1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        // d0-df
+        // d0-df  (binop/lit16 22s + binop/lit8 22b = 2)
         2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-        // e0-ef
+        // e0-ef  (0xe0-0xe2 binop/lit8 tail; rest unused)
         2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        // f0-ff
+        // f0-ff  (0xfa/0xfb invoke-polymorphic 45cc/4rcc = 4;
+        //         0xfc/0xfd invoke-custom 35c/3rc = 3; 0xfe/0xff 21c = 2)
         1,1,1,1,1,1,1,1,1,1,4,4,3,3,2,2,
     };
     return kSize[op_raw & 0xFF];
 }
 
-// Scan run()'s bytecode for backward branches. Returns the SINGLE
+// Scan run()'s bytecode for BACKWARD branches. Returns the SINGLE
 // distinct loop-head target (code units) when exactly one exists and no
-// switch opcode appears; 0 otherwise (0 or 2+ targets / switches /
-// unresolvable body — the caller keeps the restart-resume law).
+// switch / fill-array-data opcode appears; 0 otherwise (0 or 2+ targets /
+// payloads / unresolvable body — the caller keeps the restart-resume law).
+// M43 REPAIR (defect 3 of 3): the M42 scan counted EVERY branch target —
+// if-else splits, the loop-ENTRY jump and catch-range edges all landed in
+// the same std::set as loop back-edges, so any body containing an `if`
+// inside the loop bailed at "2+ targets". Ground truth (a spec-faithful
+// re-scan of the real 61-unit snake bytecode): 4 total targets, but ALL
+// THREE backward edges point at ONE head (the while(running) condition
+// iget). The repair counts BACKWARD edges only (tgt < i).
 static uint32_t f921_single_loop_head(const std::vector<uint16_t>& bc) {
     if (bc.size() < 4 || bc.size() > (1u << 16)) return 0;
     std::set<uint32_t> targets;
@@ -6974,7 +7031,9 @@ static uint32_t f921_single_loop_head(const std::vector<uint16_t>& bc) {
     while (i + 1 < bc.size()) {
         const uint16_t unit = bc[i];
         const uint16_t op = unit & 0xFF;
-        if (op == 0x2b || op == 0x2c) return 0;  // switch: payload defeats scanning
+        // Switch AND fill-array-data: the inline payloads defeat linear
+        // scanning (M43 hardening — fill-array-data 0x26 joins the bail).
+        if (op == 0x2b || op == 0x2c || op == 0x26) return 0;
         int32_t off = 0;
         bool branch = false;
         if (op == 0x28) {  // goto 10t
@@ -6993,7 +7052,9 @@ static uint32_t f921_single_loop_head(const std::vector<uint16_t>& bc) {
         }
         if (branch) {
             const int64_t tgt = static_cast<int64_t>(i) + off;
-            if (tgt > 0 && tgt < static_cast<int64_t>(bc.size()))
+            // BACKWARD edges only — the loop back-edge. Forward targets
+            // (if-else splits, loop entry, catch edges) are not loop heads.
+            if (tgt >= 0 && tgt < static_cast<int64_t>(i))
                 targets.insert(static_cast<uint32_t>(tgt));
         }
         const uint8_t sz = f921_opcode_size(op);
@@ -7091,12 +7152,23 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
         ts_shadow->thread_loop_head_of(thread_oid) == 0) {
         auto f921_cit = class_info_index_.find(rcls);
         if (f921_cit != class_info_index_.end() && dex_report_) {
+            // M43 REPAIR (defect 1 of 3): the M42 list loop broke out
+            // unconditionally after the FIRST list (direct_methods) — but
+            // every Thread-subclass run() override is a VIRTUAL method.
+            // Found-flag loop: scan direct_methods first, then
+            // virtual_methods, stop at the first run()V with a body.
             const auto& f921_cls = dex_report_->classes[f921_cit->second];
-            for (const auto* f921_ml :
-                 {&f921_cls.direct_methods, &f921_cls.virtual_methods}) {
-                for (const auto& f921_m : *f921_ml) {
+            bool f921_found = false;
+            int f921_list = -1;
+            for (int f921_li = 0; f921_li < 2 && !f921_found; ++f921_li) {
+                const auto& f921_ml = f921_li == 0
+                                          ? f921_cls.direct_methods
+                                          : f921_cls.virtual_methods;
+                for (const auto& f921_m : f921_ml) {
                     if (f921_m.name == "run" && f921_m.descriptor == "()V" &&
                         !f921_m.bytecode.empty()) {
+                        f921_found = true;
+                        f921_list = f921_li;
                         const uint32_t f921_lh =
                             f921_single_loop_head(f921_m.bytecode);
                         if (f921_lh != 0) {
@@ -7112,7 +7184,15 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
                         break;
                     }
                 }
-                break;  // direct_methods first, one pass
+            }
+            // F921-DIAG: the method-list resolution receipt (ground truth:
+            // run_found=1 list=1 — the run() override of a Thread subclass
+            // lives in virtual_methods; the M42 scan read list=-1).
+            static thread_local uint64_t f921_diag_n = 0;
+            if (f921_diag_n++ < 24) {
+                std::cerr << "[F921-DIAG] cls=" << rcls
+                          << " run_found=" << (f921_found ? 1 : 0)
+                          << " list=" << f921_list << std::endl;
             }
         }
     }
