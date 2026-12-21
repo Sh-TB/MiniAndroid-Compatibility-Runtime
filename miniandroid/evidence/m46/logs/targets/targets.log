@@ -1,0 +1,16 @@
+=== target fossify_notes (org.fossify.notes_5.apk) ===
+1297ee7e890bcb2b40ae41585a4f7e41b8d1812c5d93ac18b7a87640d6c7fdcd  /tmp/my-project/apk_cache/org.fossify.notes_5.apk
+fossify_notes rc=1 verdict=? face=31ce67fb84b04098 errors=0
+  stages: VIEW_MEASUREMENT:PARTIAL; VIEW_LAYOUT:PARTIAL; WINDOW_ATTACHMENT:PARTIAL; FIRST_RENDER:PARTIAL; FIRST_VISIBLE_FRAME:PARTIAL; INTERACTION:PARTIAL
+  frontier: none (no stage failed)
+=== target vanilla_music (ch.blinkenlights.android.vanilla_13200.apk) ===
+0150f08387032ed3d5a5952dbe13646bff2878f01c2c9267e6dc32ecb8747003  /tmp/my-project/apk_cache/ch.blinkenlights.android.vanilla_13200.apk
+vanilla_music rc=1 verdict=REAL_APP_CONTENT face=697d6f6586fe6c7a errors=0
+  stages: INTERACTION:PARTIAL
+  frontier: none (no stage failed)
+=== target markor (net.gsantner.markor_164.apk) ===
+c29412e02d03e4f0511746a1bcef48c6b73fc1f70c1024fbf04903b0b3f4c485  /tmp/my-project/apk_cache/net.gsantner.markor_164.apk
+markor rc=1 verdict=REAL_APP_CONTENT face=25d0ee45b6b55dbd errors=0
+  stages: INTERACTION:PARTIAL
+  frontier: none (no stage failed)
+=== M46 TARGETS DONE 2026-12-21T21:42:18Z ===

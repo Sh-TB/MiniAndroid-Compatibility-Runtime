@@ -1,0 +1,13 @@
+── M46: the service lifecycle + notification-store laws (#774 battery gap)
+  PASS  S1 startService — claimed, ComponentName, IMPLEMENTED — the ActiveServices bring-up law
+  PASS  S1 onCreate delivered EXACTLY ONCE (sOnCreate == 1) — sOnCreate=1
+  PASS  S1 onStartCommand(startId=1, flags=0) delivered — sOsc=1 sLastStartId=1
+  PASS  S2 restart on LIVE service: onCreate NOT re-run, onStartCommand startId=2 — sOnCreate=1 sOsc=2 sLastStartId=2
+  PASS  S3 startForegroundService — SAME bring-up law (onStartCommand startId=3) — sOsc=3 sLastStartId=3
+  PASS  S4 startService on NOT-INSTALLED class → NULL (the AOSP not-started shape) — honest null — never a fabricated ComponentName
+  PASS  S5 stopService → true + onDestroy delivered — sOnDestroy=1
+  PASS  S6 START-RESURRECTION: startService after stopService re-creates (onCreate AGAIN, fresh startId=1) — sOnCreate=2 sOsc=4 sLastStartId=1 (pre-law face: onCreate stays 1, onStartCommand on the dead record)
+  PASS  S7 startForeground(id, n) feeds the SAME notify store — AOSP: the foreground notification IS a notification
+  PASS  S8 notify posts/overwrites; cancel removes; cancelAll clears — the store law holds
+
+10 passed, 0 failed

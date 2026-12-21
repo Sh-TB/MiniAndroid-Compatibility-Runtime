@@ -1394,6 +1394,32 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
             }
         }
         ServiceInstance& svc = live_services_[svc_key];
+        // ── M46 START-RESURRECTION law (AOSP ActiveServices
+        // bringUpServiceLocked): a startService / startForegroundService
+        // on a STOPPED (destroyed) service record brings the service BACK
+        // UP — the record is reset and onCreate runs again. The CODER7
+        // WAVE-9 bind resurrection fixed the bind path only; the start
+        // path kept delivering onStartCommand on the dead record without
+        // re-creating it (battery row S6 of
+        // m46_service_lifecycle_law_test — the #774 reference-lab episode
+        // exposed the service family had zero battery coverage).
+        if ((method == "startService" ||
+             method == "startForegroundService") &&
+            svc.destroyed) {
+            svc.destroyed = false;
+            svc.created = false;
+            svc.started = false;
+            svc.bindings = 0;
+            svc.next_start_id = 0;
+            svc.last_start_id = 0;
+            svc.do_rebind = false;
+            svc.conn_bindings.clear();
+            miniandroid::diagnostics::FileIoTrace::instance().record(
+                "SVC-START", svc.cls, true,
+                "resurrection: stopped service record reset "
+                "(AOSP bringUpServiceLocked — the start path)",
+                current_class_ + "." + current_method_);
+        }
         // ── CODER7 WAVE-3: the shared bind-delivery law (AOSP
         // ActivityThread.handleBindService + ActiveServices bringUp):
         // onUnbind(true) → the NEXT bind delivers onRebind(intent) and

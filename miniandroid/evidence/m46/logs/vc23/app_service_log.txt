@@ -1,0 +1,12 @@
+LOG/i/CpuStats: UsageUpdateService.onCreate
+LOG/i/CpuStats: load settings
+LOG/i/CpuStats:  interval[5000ms]
+LOG/i/CpuStats: fallback[35]
+LOG/i/CpuStats: UsageUpdateService.GatherThread: start
+LOG/i/CpuStats: UsageUpdateService.startThread: thread start
+LOG/i/CpuStats: UsageUpdateService.onStartCommand[false]
+LOG/i/CpuStats: UsageUpdateService.onBind
+LOG/i/CpuStats: UsageUpdateService.startThread: already running
+LOG/i/CpuStats: PreviewActivity.onServiceConnected
+LOG/i/CpuStats: load settings
+LOG/i/CpuStats:  interval[5000ms]

@@ -1,0 +1,21 @@
+b75eac0e858d6429a68f5715c99ee5273d8280389c14b79b2a8ac9ae2f81b9b8  /tmp/my-project/apk_cache/com.example.tetris_1.apk
+run1 rc=0 verdict=REAL_APP_CONTENT face=7124b6037a938924 errors=0
+run2 rc=0 verdict=REAL_APP_CONTENT face=7124b6037a938924 errors=0
+run3 rc=0 verdict=REAL_APP_CONTENT face=7124b6037a938924 errors=0
+=== interaction run (tap round-trip) ===
+interact rc=0 face=7124b6037a938924
+--- tap dispatch receipts:
+/tmp/my-project/run/m46/tetris/interact/stderr.log:[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+/tmp/my-project/run/m46/tetris/interact/stderr.log:[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Lcom/example/tetris/MainActivity;
+/tmp/my-project/run/m46/tetris/interact/stderr.log:[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=attachBaseContext class=Landroid/content/ContextWrapper;
+/tmp/my-project/run/m46/tetris/interact/stderr.log:[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+/tmp/my-project/run/m46/tetris/interact/stderr.log:[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Lcom/example/tetris/MainActivity;
+/tmp/my-project/run/m46/tetris/interact/stderr.log:[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+--- tetris app log lines:
+[*] Running APK: /tmp/my-project/apk_cache/com.example.tetris_1.apk
+[*] Output directory: /tmp/my-project/run/m46/tetris/interact
+[DATA-ROOT] fresh-data-per-run: reset com.example.tetris (removed 7 entries)
+[DATA-ROOT] context package = com.example.tetris (data dir runtime/data/data/data/com.example.tetris)
+Screenshot: /tmp/my-project/run/m46/tetris/interact/screenshot.png
+Report: /tmp/my-project/run/m46/tetris/interact/report.md
+=== M46 TETRIS DONE 2026-12-21T21:44:41Z ===
