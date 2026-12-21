@@ -27,17 +27,17 @@ Tetris verification pass delivered; the wave PUBLISHED.
 | #655 Markor 2026.10.0 | pinned run + verdict | SHA `c29412e0…`; REAL_APP_CONTENT, SUCCESS, 9118 ms | TESTED |
 | #643 / #644 | APK acquisition | BLOCKED-AT-APK: no F-Droid entry, zero GitHub releases, archive host unreachable; SOURCE_BUILD is the documented fallback | BLOCKED |
 | #642 Tetris | close-decision pass | 3/3 + interact: rc=0, REAL_APP_CONTENT, 0 errors, face `7124b6037a938924` ×4 byte-identical; 2 taps dispatched (T61), no onClick in this run form | TESTED |
-| Remote publication | push + read-back | (filled at push time — see the campaign report §6) | PENDING |
+| Remote publication | push + read-back | `49248eae..929431f4 main -> main`; origin/main == `929431f4` (ls-remote + API verified) | TESTED |
 
 ## The issue publications (this session)
 
 | Issue | Topic | URL |
 |---|---|---|
-| #774 | the divergence falsification + the battery gap + the new law | (filled after posting) |
-| #599 | the service family locked in the battery + vc23 equivalence | (filled after posting) |
-| #695 | 26/50 executed (three new) + two blocked-at-APK + census | (filled after posting) |
-| #642 | the close-decision verification pass | (filled after posting) |
-| #387 | the M46 campaign master update | (filled after posting) |
+| #774 | the divergence falsification + the battery gap + the new law | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/774#issuecomment-7927763003 |
+| #599 | the service family locked in the battery + vc23 equivalence | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/599#issuecomment-7927763549 |
+| #695 | 26/50 executed (three new) + two blocked-at-APK + census | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/695#issuecomment-7927764149 |
+| #642 | the close-decision verification pass | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/642#issuecomment-7927764705 |
+| #387 | the M46 campaign master update | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/387#issuecomment-7927765338 |
 
 ## The honest boundary
 
@@ -64,3 +64,5 @@ Tetris verification pass delivered; the wave PUBLISHED.
 - Next entry points: the #573 dooz ladder #2..20 (the Compose SlotTable
   frontier), the #695 remaining 24 targets, #758 AnotherMonitor display
   cadence, the #704/#759 LAYOUT-GEOMETRY charter.
+
+All five comments posted 2026-12-22 and read back BYTE-VERIFIED through the API.
