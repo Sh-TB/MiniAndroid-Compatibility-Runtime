@@ -30,14 +30,17 @@ battery member #107 (12/12), every gate green with ZERO corpus side-effects
 | FT-21 | ctor fields survived | **survived: list=true who=xmlprobe-ctor** | TESTED |
 | Build | RC=0 | **RC=0** incremental (0 errors; the version stamp is the clone-time value — an incremental-build cosmetic, the M47 law verified present in the binary) | TESTED |
 | #695 | new targets | **none this session** (the wave's budget went to the F-884R recovery); 30/50 stands, 20 remaining (#643/#644 blocked-at-APK) | PENDING |
-| Remote publication | push + read-back | (filled at push time) | PENDING |
+| Remote publication | push + read-back | `3524f600..2de60c10 main -> main` — a clean fast-forward (origin unmoved since the M47 exit); origin/main == `2de60c10` (API + ls-remote verified) | TESTED |
 
 ## The issue publications (this session)
 
 | Issue | Topic | URL |
 |---|---|---|
-| #758 | the F-884R recovery + the live proof + the honest frontier | (filled after posting) |
-| #387 | the M48 campaign master update | (filled after posting) |
+| #758 | the F-884R recovery + the live proof + the honest frontier | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/758#issuecomment-7956086690 |
+| #387 | the M48 campaign master update | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/387#issuecomment-7956087634 |
+
+Both comments posted 2026-12-22 and read back BYTE-VERIFIED through the API
+(attached-issue + full-body equality).
 
 No issue was closed this session (the M45 rule — the acceptance evidence is
 on the record for the owner's close decision).
