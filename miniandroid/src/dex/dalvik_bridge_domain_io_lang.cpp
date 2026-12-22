@@ -75,6 +75,30 @@ static bool f_w3_split_ws_class(const std::string& d, std::string* chars,
     return true;
 }
 
+// ──────────────────────────────────────────────────────────────────────────
+// F-NEW-884R (M48, #758) — the virtual /proc process-table channel: the
+// File-layer counterpart of the F-NEW-752b/e su-shell snapshots. The
+// jaredrummler AndroidProcesses scan (bundled in AnotherMonitor vc10) walks
+// File("/proc").listFiles() → per-pid isDirectory()/getName() → per-pid
+// FileReader opens of stat/statm/status/cmdline — all DIRECT, no shell.
+// Before this law listFiles() answered null (ARR-LEN-NULL pc=16, the
+// uncaught scan NPE) and every per-pid open hit the PATH-LAW EACCES face
+// ("/proc/1/stat (open failed: EACCES)", ServiceReader.read pc=663).
+// Prototypes — the definitions live beside the F-NEW-818 table they serve.
+// ──────────────────────────────────────────────────────────────────────────
+static int f884r_parse_pid(const std::string& path);   // "/proc/<pid>…" → pid | -1
+static bool f884r_leaf_served(const std::string& leaf);  // stat|statm|status|cmdline
+static bool f884r_is_app_pkg(const std::string& pkg);  // the table's app pkgs
+// Serve ONE table pid's file body (pure function of the tick; false = the
+// path is not a served /proc/<table-pid>/<leaf> form — the caller falls
+// through to the older arms). NOTE: a kernel-thread cmdline serves TRUE
+// with an EMPTY body (the honest /proc/<pid>/cmdline of a kernel thread).
+static bool f884r_serve(const std::string& path, unsigned long long tick,
+                        std::string* body);
+// The virtual /proc ROOT listing, in table order (KEEP IN SYNC with
+// f818_procs below — the m48 law test asserts the two agree).
+static const int f884_pids[] = {1, 88, 89, 101, 253, 277, 312, 429};
+
 bool DalvikExecutionEngine::bridge_domain_io_lang(
     DalvikBridgeFrame& fr) {
     // ── F-NEW-817 (ENG-002): android.system.Os.sysconf — bionic contract.
@@ -4490,6 +4514,28 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                     }
                     f752_lines.emplace_back(
                         "Hardware\t: Qualcomm Technologies, Inc MSM8998");
+                } else if (f752_rest.rfind("/proc/", 0) == 0 &&
+                           f752_rest.find('/', 6) != std::string::npos) {
+                    // F-NEW-884R (M48, #758; dual-bridge law — the readLine
+                    // copy of the per-pid direct-open channel): one table
+                    // pid's stat/statm/status/cmdline body, the same rows
+                    // the invoke-layer virtual_proc_snapshot arm serves.
+                    // An EMPTY body (kernel-thread cmdline) is a SERVED
+                    // answer — readLine immediately answers null and the
+                    // library's getProcessName falls back to Stat comm.
+                    std::string f884_body;
+                    if (f884r_serve(f752_rest, f752_t, &f884_body)) {
+                        std::string f884_cur;
+                        for (char f884_ch : f884_body) {
+                            if (f884_ch == '\n') {
+                                f752_lines.push_back(f884_cur);
+                                f884_cur.clear();
+                            } else
+                                f884_cur += f884_ch;
+                        }
+                        if (!f884_cur.empty())
+                            f752_lines.push_back(f884_cur);
+                    }
                 } else if (f752_rest.find(
                                "/sys/devices/system/cpu/") !=
                            std::string::npos) {
@@ -4573,8 +4619,13 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                 asset_lines_cache.emplace(asset_name,
                                           std::move(f104_lines));
                 cache_it = asset_lines_cache.find(asset_name);
-            } else {
-            // Load from APK.
+            } else if (asset_name.rfind("__proc__:", 0) != 0) {
+            // Load from APK. (F-NEW-884R, M48: __proc__ assets are already
+            // resolved by the F-NEW-752b arm above — letting this APK-table
+            // branch run for them would OVERWRITE the just-cached snapshot
+            // with the (always-empty) APK lookup result and the stream
+            // would read EOF — the latent bridge-reach clobber the m48 law
+            // test exposed; the invoke-virtual reach never hits it.)
             std::vector<std::string> lines;
             // A62 LAW (A1–A104 transfer alignment): asset bytes come from the
             // INSTALLED APK through the in-process ZIP parser ONLY — the same
@@ -4611,6 +4662,15 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             asset_lines_cache[asset_name] = std::move(lines);
             cache_it = asset_lines_cache.find(asset_name);
             }
+        }
+        if (cache_it == asset_lines_cache.end()) {
+            // F-NEW-884R (M48): an asset the loaders did not resolve —
+            // e.g. a __proc__ body that is legitimately EMPTY (the
+            // kernel-thread cmdline face). Cache the empty answer so the
+            // stream reads clean EOF; cache_it must never stay end()
+            // (the deref below would be UB).
+            asset_lines_cache[asset_name] = {};
+            cache_it = asset_lines_cache.find(asset_name);
         }
         const auto& lines = cache_it->second;
         if (line_idx >= lines.size()) {
@@ -4898,6 +4958,60 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
         }
         std::filesystem::path p;
         bool path_allowed = false;
+        // ── F-NEW-884R (M48, #758): the virtual /proc process-table stat
+        // faces + the system-package /data/data stat-through-parent law.
+        // The jaredrummler scan gates every candidate on File("/proc",
+        // "<pid>").isDirectory() and — inside AndroidAppProcess.<init> — on
+        // File("/data/data", pkg).exists(). On a real device /data/data is
+        // drwxrwx--x: foreign-package dirs ARE stat-able through the
+        // executable parent (only their CONTENT is unreadable); the
+        // F-NEW-375 fence keeps foreign READS denied — this arm answers
+        // the STAT questions only, for the synthetic device's own packages
+        // (the F-NEW-818 table rows that carry a dotted package name).
+        if (!fpath.empty() && fpath[0] == '/') {
+            bool f884_present = false, f884_dir = false;
+            if (fpath == "/proc") {
+                f884_present = true; f884_dir = true;
+            } else if (fpath.rfind("/proc/", 0) == 0) {
+                const int f884_pid = f884r_parse_pid(fpath);
+                if (f884_pid > 0 &&
+                    DalvikExecutionEngine::virtual_proc_table_pid(f884_pid)) {
+                    const size_t f884_slash = fpath.find('/', 6);
+                    if (f884_slash == std::string::npos) {
+                        // "/proc/<pid>" — a table-pid directory.
+                        f884_present = true; f884_dir = true;
+                    } else if (f884r_leaf_served(fpath.substr(f884_slash + 1))) {
+                        // "/proc/<pid>/<leaf>" — a world-readable file.
+                        f884_present = true; f884_dir = false;
+                    }
+                }
+            } else if (fpath.rfind("/data/data/", 0) == 0) {
+                const std::string f884_pkg =
+                    fpath.substr(strlen("/data/data/"));
+                if (f884_pkg.find('/') == std::string::npos &&
+                    f884r_is_app_pkg(f884_pkg)) {
+                    f884_present = true; f884_dir = true;
+                }
+            }
+            if (f884_present) {
+                miniandroid::diagnostics::FileIoTrace::instance().record(
+                    method == "exists" ? "EXISTS" : "STAT", fpath, true,
+                    "File." + method + " (F-884R virtual /proc table)",
+                    current_class_ + "." + current_method_);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                if (method == "exists")
+                    result = DalvikValue::make_bool(true);
+                else if (method == "isDirectory")
+                    result = DalvikValue::make_bool(f884_dir);
+                else
+                    // canRead/canWrite: the per-pid kernel files are
+                    // world-readable (0444); foreign /data/data trees are
+                    // NOT (the honest 0700 CE-tree face).
+                    result = DalvikValue::make_bool(
+                        fpath.rfind("/data/data/", 0) != 0);
+                return true;
+            }
+        }
         if (!fpath.empty()) {
             // ONE canonical Android-path law (LOADING-CAMPAIGN): sandbox data,
             // installed APK, virtual external, system image, AOSP device
@@ -5180,6 +5294,60 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                     fpath = fval.string_val;
                 }
             }
+        }
+        // ── F-NEW-884R (M48, #758): File("/proc").list()/listFiles() — the
+        // virtual process-table ROOT. The jaredrummler scan foreach-over-
+        // arraylength'd the null answer (ARR-LEN-NULL pc=16, the uncaught
+        // journey NPE). The listing is the ONE synthetic table (F-NEW-818):
+        // every entry a DIRECTORY named by pid — exactly what
+        // AndroidProcesses.getRunningAppProcesses() enumerates on a device.
+        if (fpath == "/proc" && (method == "list" || method == "listFiles")) {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            miniandroid::diagnostics::FileIoTrace::instance().record(
+                "LIST", "/proc", true,
+                "File." + method + " (F-884R virtual /proc root)",
+                current_class_ + "." + current_method_);
+            constexpr size_t f884_n =
+                sizeof(f884_pids) / sizeof(f884_pids[0]);
+            uint32_t f884_arr = heap_.allocate("Larray;", pc_, 0);
+            heap_.set_object_field(
+                f884_arr, "__array_length__",
+                DalvikValue::make_int(static_cast<int32_t>(f884_n)));
+            for (size_t f884_i = 0; f884_i < f884_n; ++f884_i) {
+                const std::string f884_name =
+                    std::to_string(f884_pids[f884_i]);
+                if (method == "list") {
+                    heap_.set_object_field(
+                        f884_arr, "array[" + std::to_string(f884_i) + "]",
+                        DalvikValue::make_string(f884_name, 0));
+                } else {
+                    // FULL-path entries: the generic File arms read the
+                    // LONGEST string field as the path, so a bare name
+                    // would resolve as a RELATIVE path into the app
+                    // sandbox instead of the virtual /proc tree.
+                    const uint32_t f884_fid =
+                        heap_.allocate("Ljava/io/File;", pc_, 0);
+                    if (auto* f884_obj = heap_.get(f884_fid)) {
+                        f884_obj->fields["path"] = DalvikValue::make_string(
+                            "/proc/" + f884_name, 0);
+                    }
+                    DalvikValue f884_fv;
+                    f884_fv.type = DalvikType::OBJECT_REF;
+                    f884_fv.object_id = f884_fid;
+                    f884_fv.class_desc = "Ljava/io/File;";
+                    heap_.set_object_field(
+                        f884_arr,
+                        "array[" + std::to_string(f884_i) + "]", f884_fv);
+                }
+            }
+            DalvikValue f884_av;
+            f884_av.type = DalvikType::OBJECT_REF;
+            f884_av.object_id = f884_arr;
+            f884_av.class_desc = method == "list"
+                                     ? "[Ljava/lang/String;"
+                                     : "[Ljava/io/File;";
+            result = f884_av;
+            return true;
         }
         status = ApiCallTrace::Status::IMPLEMENTED;
         Storage::PathResolution pr = Storage::resolve_android_path(fpath);
@@ -11498,6 +11666,128 @@ static const F818Proc* f818_find(int pid) {
     return nullptr;
 }
 
+// ──────────────────────────────────────────────────────────────────────────
+// F-NEW-884R (M48, #758) — the virtual /proc process-table channel's
+// definitions. The DIRECT (File-layer) channel serves the SAME ONE table
+// the su-shell channel (F-NEW-752b/e + F-NEW-802/815/818) serves, with the
+// SAME row formulas, so the two channels agree byte-for-byte: a pid's stat
+// read directly (FileReader("/proc/<pid>/stat")) equals its row in the
+// `/proc/[0-9]*/stat` glob the shell sees. AnotherMonitor vc10 ground
+// truth (jaredrummler AndroidProcesses, disassembled from the APK):
+//   getRunningAppProcesses: File("/proc").listFiles() → arraylength
+//     (pc=16, no null check — the NPE face this law removes) →
+//     per entry isDirectory() → getName() → Integer.parseInt →
+//     AndroidAppProcess(pid):
+//       name   = getProcessName(pid) — /proc/<pid>/cmdline (EMPTY for
+//                kernel threads → the Stat comm fallback; the app-process
+//                argv[0] otherwise)
+//       gate   = PROCESS_NAME_PATTERN + File("/data/data", pkg).exists()
+//                (the stat-through-parent law in the File-meta arm)
+//       policy = Stat.get(pid) fields[40] (0 = SCHED_NORMAL = foreground —
+//                SYS_SUPPORTS_SCHEDGROUPS is false: /dev/cpuctl/tasks stays
+//                on the DENIED /dev face, so the cgroup arm is not taken)
+//       uid    = Status.get(pid).getUid() — the "Uid:" line, \\s+ split
+// ServiceReader.read pc=663/819 reads /proc/<myPid>/stat and the monitored
+// processes' /proc/<pId>/stat the same direct way; the per-open tick
+// advances utime/stime so the app's work/workBefore diffs are live.
+// ──────────────────────────────────────────────────────────────────────────
+static int f884r_parse_pid(const std::string& path) {
+    if (path.rfind("/proc/", 0) != 0) return -1;
+    size_t i = 6;
+    int v = 0;
+    bool num = false;
+    for (; i < path.size() && isdigit((unsigned char)path[i]); ++i) {
+        v = v * 10 + (path[i] - '0');
+        num = true;
+        if (v > 4194304) return -1;  // pid_max clamp — not a pid path
+    }
+    if (!num) return -1;
+    if (i == path.size()) return v;   // "/proc/<pid>"
+    if (path[i] == '/') return v;     // "/proc/<pid>/<leaf>"
+    return -1;                        // "/proc/<not-a-pid>…"
+}
+static bool f884r_leaf_served(const std::string& leaf) {
+    return leaf == "stat" || leaf == "statm" || leaf == "status" ||
+           leaf == "cmdline";
+}
+static bool f884r_is_app_pkg(const std::string& pkg) {
+    if (pkg.find('.') == std::string::npos) return false;
+    for (const auto& pr : f818_procs)
+        if (pkg == pr.comm) return true;
+    return false;
+}
+static bool f884r_serve(const std::string& path, unsigned long long tick,
+                        std::string* body) {
+    *body = "";
+    const int pid = f884r_parse_pid(path);
+    if (pid <= 0) return false;
+    const F818Proc* pr = f818_find(pid);
+    if (!pr) return false;
+    const size_t slash = path.find('/', 6);
+    if (slash == std::string::npos) return false;
+    const std::string leaf = path.substr(slash + 1);
+    if (!f884r_leaf_served(leaf)) return false;
+    if (leaf == "stat") {
+        // The SAME row format as the F-NEW-802 glob arm (verbatim format
+        // string) — utime/stime are the F-818 per-tick formulas, so the
+        // direct channel and the shell channel agree. fields[40] (0-based)
+        // = policy = 0 → SCHED_NORMAL → foreground per the library.
+        unsigned long long u = 120ULL + (tick * pr->cpu_m) / 4;
+        unsigned long long sv = 40ULL + (tick * pr->cpu_m) / 8;
+        char row[256];
+        snprintf(row, sizeof(row),
+                 "%d (%s) S %d %d 0 0 -1 4194560 800 0 0 0 "
+                 "%llu %llu 0 0 20 0 %d 0 900 %llu %llu 0 0 "
+                 "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+                 pr->pid, pr->comm, 100 + pr->pid % 40,
+                 100 + pr->pid % 40, u, sv, 4 + pr->pid % 5,
+                 pr->vsz, pr->rss);
+        *body = row;
+        return true;
+    }
+    if (leaf == "statm") {
+        // Kernel statm: size resident shared text lib data dt (pages) —
+        // the F-NEW-815 formula (values share the stat table's vsize/rss).
+        char row[128];
+        snprintf(row, sizeof(row), "%llu %llu 0 0 0 0 0\n",
+                 pr->vsz / 4096ULL, pr->rss);
+        *body = row;
+        return true;
+    }
+    if (leaf == "status") {
+        // The Status model reads "Uid:" (getValue + \\s+ split [0]) and
+        // "Gid:"; comm-family names for the Name: line. uids: app
+        // packages 10xxx (per-pid deterministic), system daemons 1000,
+        // kernel threads 0.
+        const bool f884_app = strchr(pr->comm, '.') != nullptr;
+        const int f884_uid =
+            f884_app ? 10000 + pr->pid
+                     : (pr->pid == 1 || pr->pid == 88) ? 0 : 1000;
+        char buf[512];
+        snprintf(buf, sizeof(buf),
+                 "Name:\t%s\n"
+                 "State:\tS (sleeping)\n"
+                 "Tgid:\t%d\n"
+                 "Pid:\t%d\n"
+                 "PPid:\t%d\n"
+                 "Uid:\t%d\t%d\t%d\t%d\n"
+                 "Gid:\t%d\t%d\t%d\t%d\n",
+                 pr->comm, pr->pid, pr->pid, 100 + pr->pid % 40,
+                 f884_uid, f884_uid, f884_uid, f884_uid,
+                 f884_uid, f884_uid, f884_uid, f884_uid);
+        *body = buf;
+        return true;
+    }
+    // leaf == "cmdline" — the app-process argv[0]; kernel threads and the
+    // comm-family daemons answer EMPTY (the honest kernel-thread cmdline:
+    // getProcessName then falls back to the Stat comm).
+    if (strchr(pr->comm, '.') != nullptr) *body = std::string(pr->comm) + "\n";
+    return true;
+}
+bool DalvikExecutionEngine::virtual_proc_table_pid(int pid) {
+    return f818_find(pid) != nullptr;
+}
+
 std::string DalvikExecutionEngine::virtual_proc_snapshot(
     const std::string& cmd, unsigned long long tick) {
     std::string f752_out;
@@ -11543,6 +11833,19 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot(
                     f752_out += "\n";
                     return;
                 }
+            }
+        }
+        // F-NEW-884R (M48, #758): the SINGLE-PID direct form — the path IS
+        // the command (the direct-open channel registers the file path as
+        // the asset name; no shell wrapping, no spaces). MUST run before
+        // the F-NEW-802 glob arm (any "/proc/…stat" mention): the direct
+        // open of ONE pid's file answers that pid's row only. An EMPTY
+        // body (kernel-thread cmdline) is a served answer.
+        if (c.rfind("/proc/", 0) == 0 && c.find(' ', 6) == std::string::npos) {
+            std::string f884_body;
+            if (f884r_serve(c, t, &f884_body)) {
+                f752_out += f884_body;
+                return;
             }
         }
         if (c.find("/proc/stat") != std::string::npos ||
@@ -11693,6 +11996,16 @@ std::string DalvikExecutionEngine::virtual_proc_snapshot(
 std::string DalvikExecutionEngine::virtual_proc_snapshot_command(
     const std::string& cmd, unsigned long long tick) {
     std::string f752_out;
+    // F-NEW-884R (M48, #758): the SINGLE-PID direct form FIRST — a bare
+    // "/proc/<pid>/{stat,statm,status,cmdline}" path (no spaces, no shell
+    // verb) is the direct-open channel's frozen asset command; it must
+    // answer that ONE pid's body, not the grep/glob blocks below (the
+    // F-NEW-802-style "/proc/…stat" glob would otherwise answer the whole
+    // table). An EMPTY body (kernel-thread cmdline) is a served answer.
+    if (cmd.rfind("/proc/", 0) == 0 && cmd.find(' ', 6) == std::string::npos) {
+        std::string f884_body;
+        if (f884r_serve(cmd, tick, &f884_body)) return f884_body;
+    }
     // F-NEW-803 (TWOAPP-8 WAVE-2c): grep -H file-prefix law. DroidTop's su
     // script = `grep -svH '^intr ' /proc/stat /proc/meminfo /proc/loadavg
     // /proc/uptime /proc/[0-9]*/stat` — grep -H ALWAYS prefixes every line

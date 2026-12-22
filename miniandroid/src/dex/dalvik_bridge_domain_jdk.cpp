@@ -7355,9 +7355,9 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             // pipeline). Per-open monotonic tick, deterministic — the
             // reader chain (EXP-071 wrapper propagation + the F-NEW-752d
             // readLine serving law) consumes the asset unchanged.
-            // Per-process /proc/<pid>/* keeps the honest DENIED face
-            // (genuinely restricted on modern Android — the PATH-LAW
-            // EACCES receipt below).
+            // Per-process /proc/<pid>/*: table pids now serve through the
+            // F-NEW-884R arm right below (M48); every other pid keeps the
+            // honest DENIED face (the PATH-LAW EACCES receipt).
             // ────────────────────────────────────────────────────────────
             if (fpath == "/proc/stat" || fpath == "/proc/meminfo" ||
                 fpath == "/proc/loadavg" || fpath == "/proc/uptime" ||
@@ -7371,6 +7371,56 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 result = DalvikValue::make_void();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
+            }
+            // ────────────────────────────────────────────────────────────
+            // F-NEW-884R (M48, #758): the PER-PID direct-open virtual
+            // procfs — the File-layer process-table channel. Ground truth
+            // (the jaredrummler AndroidProcesses library bundled in
+            // AnotherMonitor vc10, disassembled): ProcFile.readFile opens
+            // FileReader("/proc/<pid>/{stat,statm,status,cmdline}")
+            // DIRECTLY (no shell); before this law every such open hit the
+            // PATH-LAW EACCES face ("/proc/1/stat (open failed: EACCES)",
+            // ServiceReader.read pc=663) and the scan's
+            // File("/proc").listFiles() NPE'd (ARR-LEN-NULL pc=16). The ONE
+            // synthetic table (F-NEW-818; virtual_proc_table_pid, io-lang
+            // TU) decides membership: a table pid's served leaf registers
+            // the SAME "__proc__" asset channel the five global files use
+            // (a fresh per-open tick — consecutive samples advance); every
+            // other /proc/<pid> path keeps the honest DENIED face (no such
+            // process on the synthetic device → the AOSP
+            // FileNotFoundException below). Split-TU-only law family — the
+            // frozen monolith does not carry the M43+ procfs arms.
+            // ────────────────────────────────────────────────────────────
+            if (fpath.rfind("/proc/", 0) == 0 &&
+                fpath.find('/', 6) != std::string::npos) {
+                const size_t f884_slash = fpath.find('/', 6);
+                const std::string f884_leaf = fpath.substr(f884_slash + 1);
+                int f884_v = 0;
+                bool f884_num = false;
+                for (size_t f884_q = 6;
+                     f884_q < fpath.size() &&
+                     isdigit((unsigned char)fpath[f884_q]); ++f884_q) {
+                    f884_v = f884_v * 10 + (fpath[f884_q] - '0');
+                    f884_num = true;
+                }
+                if (f884_num &&
+                    (f884_leaf == "stat" || f884_leaf == "statm" ||
+                     f884_leaf == "status" || f884_leaf == "cmdline") &&
+                    DalvikExecutionEngine::virtual_proc_table_pid(f884_v)) {
+                    static uint64_t f884_tick = 0;
+                    char f884_tag[24];
+                    snprintf(f884_tag, sizeof(f884_tag), "#%llu",
+                             static_cast<unsigned long long>(f884_tick++));
+                    open_assets_[args[0].object_id] =
+                        {"__proc__:" + fpath + f884_tag, 0};
+                    miniandroid::diagnostics::FileIoTrace::instance().record(
+                        "OPEN", fpath, true,
+                        "FileInputStream.open (F-884R per-pid virtual procfs)",
+                        current_class_ + "." + current_method_);
+                    result = DalvikValue::make_void();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
             }
             // ONE canonical path law (LOADING-CAMPAIGN): absolute Android
             // paths map through resolve_android_path; DENIED absolute host

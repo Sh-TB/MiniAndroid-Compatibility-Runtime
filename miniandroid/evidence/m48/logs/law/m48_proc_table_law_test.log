@@ -1,0 +1,14 @@
+── M48: the F-884R per-pid /proc process-table laws (#758)
+[PASS] P1 File("/proc").listFiles() → File[8] (the pc=16 NPE removed)
+[PASS] P2 entries carry "/proc/<pid>" + isDirectory() true
+[PASS] P3 isDirectory(/proc/277)=true, (/proc/9999)=false, exists(/proc)=true
+[PASS] P4 FileReader("/proc/277/stat") opens; readLine serves the launcher3 row
+[PASS] P5 the row parses: fields[0]=277, fields[1]=(comm), fields[40]=0 (SCHED_NORMAL → foreground)
+[PASS] P6 FileReader("/proc/277/cmdline") → "com.android.launcher3"
+[PASS] P7 FileReader("/proc/1/cmdline") → EOF at once (the kernel-thread empty cmdline)
+[PASS] P8 /proc/277/status → Name line + "Uid:\t10277\t…"
+[PASS] P9 /data/data/<app-pkg> exists=true canRead=false; system_server (no dot) exists=false
+[PASS] P10 snapshot(0) head == "277 (com.android.launcher3) S 137 137"
+[PASS] P10b the 5th direct open == snapshot(tick=4) byte-for-byte
+[PASS] P11 virtual_proc_table_pid: 277/1 true, 9999 false
+── M48 law test: ALL PASS (12/12)

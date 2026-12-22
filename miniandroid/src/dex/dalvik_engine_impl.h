@@ -2872,6 +2872,14 @@ public:
     // (the script interpreter delegates each non-marker command line).
     std::string virtual_proc_snapshot_command(const std::string& cmd,
                                               unsigned long long tick);
+    // F-NEW-884R (M48, #758) — the per-pid process-table membership oracle:
+    // is <pid> a row of the ONE synthetic table (F-NEW-818, the f818_procs
+    // rows the su-shell channel already serves)? The File-layer /proc
+    // channel (listFiles/isDirectory + the per-pid direct opens) and the
+    // stream layer share this ONE table so the shell channel and the
+    // direct channel agree. Defined in the io-lang TU (split-TU-only law
+    // family — the frozen monolith does not carry the M43+ procfs arms).
+    static bool virtual_proc_table_pid(int pid);
     // LOADING-CAMPAIGN (ST-2 FIX): open WRITE streams. heap object_id
     // (FileOutputStream/FileWriter) → (host backing path, append mode,
     // live output stream). Writes are REAL; close/flush persists; the
