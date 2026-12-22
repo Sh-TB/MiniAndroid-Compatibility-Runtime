@@ -1,0 +1,27 @@
+[*] Execution mode: REAL_DALVIK (bytecode interpretation)
+[*] FRAME-SEQUENCE enabled (16 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] MAX-SECONDS enabled (25 s wall-clock soft budget)
+[*] Running APK: /tmp/my-project/apk_cache/org.isoron.uhabits_10809.apk
+[*] Output directory: /tmp/my-project/run/m47/targets/uhabits_1_8_9
+[ROUTE] NO_PROFILE for stem=org — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset org.isoron.uhabits (removed 0 entries)
+[DATA-ROOT] context package = org.isoron.uhabits (data dir runtime/data/data/data/org.isoron.uhabits)
+LOG/d/ReminderScheduler: Scheduling all alarms
+LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+LOG/i/TwilightManager: Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Partial execution completed [F-016 exception-honesty: 1 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 52415 IMPLEMENTED, 198 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] [F-NEW-233 frame truth: verdict=DEFAULT_BACKGROUND_ONLY, first_missing_stage=APP_PIXELS — SUCCESS requires authoritative app content] [F-NEW-232 deferred-UI pending: queue_size=1 earliest_ready_at=0ms — launch-frame face is provisional; cross-check with --frames time-driven capture]
+
+--- Metrics ---
+API Calls: 52613
+Frames Rendered: 17
+Execution Time: 7031ms
+Errors: 13
+Warnings: 2
+
+Screenshot: /tmp/my-project/run/m47/targets/uhabits_1_8_9/screenshot.png
+Report: /tmp/my-project/run/m47/targets/uhabits_1_8_9/report.md

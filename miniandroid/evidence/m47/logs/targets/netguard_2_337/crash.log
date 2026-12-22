@@ -1,0 +1,84 @@
+MiniAndroid Crash/Error Log
+============================
+
+Session: EXP-001-20261222-132620-0905
+Generated: 2026-12-22 13:26:28 UTC
+Total Errors: 11
+
+--- Error #1 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;.setEnabled invoke_pc=0x5 depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #2 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;.<init> invoke_pc=0xc6 depth=4
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #3 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/appcompat/app/S;.z invoke_pc=0x17 depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #4 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Leu/faircode/netguard/ServiceSinkhole;.onCreate invoke_pc=0x9 depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #5 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/core/content/c;.b invoke_pc=0x0 depth=4
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #6 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Leu/faircode/netguard/ServiceSinkhole;.onStartCommand invoke_pc=0x44 depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #7 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/core/content/c;.b invoke_pc=0x0 depth=4
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #8 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/core/content/e;.f invoke_pc=0x6 depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #9 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/appcompat/widget/SwitchCompat;.<init> invoke_pc=0x29 depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #10 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/appcompat/widget/SwitchCompat;.<init> invoke_pc=0x3 depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+
+--- Error #11 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at Leu/faircode/netguard/ActivityMain;.onCreate invoke_pc=0x83 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:21 UTC
+

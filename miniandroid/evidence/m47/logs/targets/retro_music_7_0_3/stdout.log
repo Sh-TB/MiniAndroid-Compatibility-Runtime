@@ -1,0 +1,27 @@
+[*] Execution mode: REAL_DALVIK (bytecode interpretation)
+[*] FRAME-SEQUENCE enabled (16 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] MAX-SECONDS enabled (25 s wall-clock soft budget)
+[*] Running APK: /tmp/my-project/apk_cache/code.name.monkey.retromusic_10703.apk
+[*] Output directory: /tmp/my-project/run/m47/targets/retro_music_7_0_3
+[ROUTE] NO_PROFILE for stem=code — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset code.name.monkey.retromusic (removed 0 entries)
+[DATA-ROOT] context package = code.name.monkey.retromusic (data dir runtime/data/data/data/code.name.monkey.retromusic)
+LOG/i/CustomActivityOnCrash: CustomActivityOnCrash has been installed.
+LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+LOG/d/ProfileInstaller: Installing profile for code.name.monkey.retromusic
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Partial execution completed [F-016 exception-honesty: 7 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 6446 IMPLEMENTED, 67 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] [F-NEW-233 frame truth: verdict=DEFAULT_BACKGROUND_ONLY, first_missing_stage=APP_DRAW_OPS — SUCCESS requires authoritative app content]
+
+--- Metrics ---
+API Calls: 6513
+Frames Rendered: 17
+Execution Time: 6229ms
+Errors: 24
+Warnings: 2
+
+Screenshot: /tmp/my-project/run/m47/targets/retro_music_7_0_3/screenshot.png
+Report: /tmp/my-project/run/m47/targets/retro_music_7_0_3/report.md

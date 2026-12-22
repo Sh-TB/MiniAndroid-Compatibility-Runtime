@@ -1,0 +1,40 @@
+[*] Execution mode: REAL_DALVIK (bytecode interpretation)
+[*] FRAME-SEQUENCE enabled (16 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] MAX-SECONDS enabled (25 s wall-clock soft budget)
+[*] Running APK: /tmp/my-project/apk_cache/eu.faircode.netguard_2026080101.apk
+[*] Output directory: /tmp/my-project/run/m47/targets/netguard_2_337
+[ROUTE] NO_PROFILE for stem=eu — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset eu.faircode.netguard (removed 0 entries)
+[DATA-ROOT] context package = eu.faircode.netguard (data dir runtime/data/data/data/eu.faircode.netguard)
+LOG/i/NetGuard.App: Create version=2.337/2026080101
+LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+LOG/i/NetGuard.Main: Create version=2.337/2026080101
+LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+LOG/i/NetGuard.Receiver: Upgrading from version -1 to 2026080101
+LOG/i/NetGuard.Receiver: Initializing sdk=35
+LOG/i/NetGuard.Service: Received Landroid/content/Intent;@753
+LOG/d/NetGuard.Util: Temporary=null
+Reason=UI (String)
+
+LOG/i/NetGuard.Main: Update search=null
+LOG/i/NetGuard.IAB: Bind
+LOG/e/NetGuard.Main: java.lang.IllegalArgumentException: service intent has no component target
+
+LOG/i/NetGuard.Main: Resume
+LOG/d/ProfileInstaller: Installing profile for eu.faircode.netguard
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Execution completed successfully [F-016 exception-honesty: 2 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 17489 IMPLEMENTED, 1236 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 18725
+Frames Rendered: 17
+Execution Time: 8171ms
+Errors: 11
+Warnings: 1
+
+Screenshot: /tmp/my-project/run/m47/targets/netguard_2_337/screenshot.png
+Report: /tmp/my-project/run/m47/targets/netguard_2_337/report.md

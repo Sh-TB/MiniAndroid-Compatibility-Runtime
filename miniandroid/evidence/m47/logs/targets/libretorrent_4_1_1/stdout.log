@@ -1,0 +1,33 @@
+[*] Execution mode: REAL_DALVIK (bytecode interpretation)
+[*] FRAME-SEQUENCE enabled (16 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] MAX-SECONDS enabled (25 s wall-clock soft budget)
+[*] Running APK: /tmp/my-project/apk_cache/org.proninyaroslav.libretorrent_9000354.apk
+[*] Output directory: /tmp/my-project/run/m47/targets/libretorrent_4_1_1
+[ROUTE] NO_PROFILE for stem=org — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset org.proninyaroslav.libretorrent (removed 0 entries)
+[DATA-ROOT] context package = org.proninyaroslav.libretorrent (data dir runtime/data/data/data/org.proninyaroslav.libretorrent)
+LOG/d/WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+LOG/d/WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+LOG/d/WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+LOG/d/AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+LOG/d/ViewUtils: Could not find method makeOptionalFitsSystemWindows. Oh well...
+LOG/d/WM-ForceStopRunnable: The default process name was not specified.
+LOG/d/WM-ForceStopRunnable: Performing cleanup operations.
+LOG/d/WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+LOG/d/ProfileInstaller: Installing profile for org.proninyaroslav.libretorrent
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Partial execution completed [F-016 exception-honesty: 5 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 19524 IMPLEMENTED, 500 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] [F-NEW-233 frame truth: verdict=DEFAULT_BACKGROUND_ONLY, first_missing_stage=APP_DRAW_OPS — SUCCESS requires authoritative app content]
+
+--- Metrics ---
+API Calls: 20024
+Frames Rendered: 17
+Execution Time: 7908ms
+Errors: 17
+Warnings: 2
+
+Screenshot: /tmp/my-project/run/m47/targets/libretorrent_4_1_1/screenshot.png
+Report: /tmp/my-project/run/m47/targets/libretorrent_4_1_1/report.md

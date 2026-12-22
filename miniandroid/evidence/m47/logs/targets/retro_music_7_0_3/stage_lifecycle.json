@@ -1,0 +1,26 @@
+{
+ "schema": "miniandroid.stage_lifecycle.v1",
+ "package": "code.name.monkey.retromusic",
+ "apk_path": "/tmp/my-project/apk_cache/code.name.monkey.retromusic_10703.apk",
+ "stages": [
+  {"stage": "APK_DISCOVERY", "state": "PASSED", "detail": "", "settled_ms": 14},
+  {"stage": "ZIP_INSPECTION", "state": "PASSED", "detail": "", "settled_ms": 14},
+  {"stage": "MANIFEST_DECODE", "state": "PASSED", "detail": "code.name.monkey.retromusic", "settled_ms": 14},
+  {"stage": "RESOURCE_TABLE_DECODE", "state": "PASSED", "detail": "resources.arsc parsed (2765308 bytes)", "settled_ms": 208},
+  {"stage": "DEX_PARSE", "state": "PASSED", "detail": "1 DEX file(s)", "settled_ms": 166},
+  {"stage": "CLASS_LOADING", "state": "PASSED", "detail": "", "settled_ms": 483},
+  {"stage": "APP_INSTANTIATION", "state": "PASSED", "detail": "application bound (R341-APP law; 7478 instructions executed)", "settled_ms": 1256},
+  {"stage": "APP_INITIALIZATION", "state": "PASSED", "detail": "application <init>/attach/onCreate executed", "settled_ms": 1256},
+  {"stage": "ACTIVITY_RESOLUTION", "state": "PASSED", "detail": "code.name.monkey.retromusic.activities.MainActivity", "settled_ms": 483},
+  {"stage": "ACTIVITY_CONSTRUCTION", "state": "PASSED", "detail": "activity <init> + attachBaseContext (performLaunchActivity law)", "settled_ms": 1256},
+  {"stage": "ACTIVITY_LIFECYCLE", "state": "PASSED", "detail": "onCreate/onStart/onResume executed as DEX bytecode (entry-time provenance)", "settled_ms": 1256},
+  {"stage": "VIEW_CONSTRUCTION", "state": "PASSED", "detail": "content view tree built from DEX execution", "settled_ms": 1256},
+  {"stage": "VIEW_MEASUREMENT", "state": "PASSED", "detail": "census: measure pass ran", "settled_ms": 1679},
+  {"stage": "VIEW_LAYOUT", "state": "PASSED", "detail": "census: layout pass ran", "settled_ms": 1679},
+  {"stage": "WINDOW_ATTACHMENT", "state": "PASSED", "detail": "census: authoritative window root resolved", "settled_ms": 1679},
+  {"stage": "FIRST_RENDER", "state": "PASSED", "detail": "census: draw walk ran, app_draw_ops=0", "settled_ms": 1679},
+  {"stage": "FIRST_VISIBLE_FRAME", "state": "PARTIAL", "detail": "frame analysis: DEFAULT_BACKGROUND_ONLY", "settled_ms": 2031},
+  {"stage": "INTERACTION", "state": "PARTIAL", "detail": "interaction stages ran — see trace.jsonl interaction rows and frames/manifest.json for the per-gesture outcomes", "settled_ms": 5777}
+ ],
+ "failure_frontier": { "state": "none (no stage failed)"}
+}

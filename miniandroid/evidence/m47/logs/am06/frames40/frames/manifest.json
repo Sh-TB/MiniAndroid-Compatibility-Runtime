@@ -1,0 +1,6127 @@
+{
+  "frame_count_requested": 40,
+  "frame_delay_ms": 300,
+  "frames": [
+    {
+      "event": "launch (no interaction)",
+      "file": "frame_000.png",
+      "index": 0,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_001.png",
+      "index": 1,
+      "looper_virtual_ms": 300,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_002.png",
+      "index": 2,
+      "looper_virtual_ms": 600,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_003.png",
+      "index": 3,
+      "looper_virtual_ms": 900,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_004.png",
+      "index": 4,
+      "looper_virtual_ms": 1200,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_005.png",
+      "index": 5,
+      "looper_virtual_ms": 1500,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_006.png",
+      "index": 6,
+      "looper_virtual_ms": 1800,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_007.png",
+      "index": 7,
+      "looper_virtual_ms": 2100,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_008.png",
+      "index": 8,
+      "looper_virtual_ms": 2400,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_009.png",
+      "index": 9,
+      "looper_virtual_ms": 2700,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_010.png",
+      "index": 10,
+      "looper_virtual_ms": 3000,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_011.png",
+      "index": 11,
+      "looper_virtual_ms": 3300,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_012.png",
+      "index": 12,
+      "looper_virtual_ms": 3600,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_013.png",
+      "index": 13,
+      "looper_virtual_ms": 3900,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_014.png",
+      "index": 14,
+      "looper_virtual_ms": 4200,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_015.png",
+      "index": 15,
+      "looper_virtual_ms": 4500,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_016.png",
+      "index": 16,
+      "looper_virtual_ms": 4800,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_017.png",
+      "index": 17,
+      "looper_virtual_ms": 5100,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_018.png",
+      "index": 18,
+      "looper_virtual_ms": 5400,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_019.png",
+      "index": 19,
+      "looper_virtual_ms": 5700,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_020.png",
+      "index": 20,
+      "looper_virtual_ms": 6000,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_021.png",
+      "index": 21,
+      "looper_virtual_ms": 6300,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_022.png",
+      "index": 22,
+      "looper_virtual_ms": 6600,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_023.png",
+      "index": 23,
+      "looper_virtual_ms": 6900,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_024.png",
+      "index": 24,
+      "looper_virtual_ms": 7200,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_025.png",
+      "index": 25,
+      "looper_virtual_ms": 7500,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_026.png",
+      "index": 26,
+      "looper_virtual_ms": 7800,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_027.png",
+      "index": 27,
+      "looper_virtual_ms": 8100,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_028.png",
+      "index": 28,
+      "looper_virtual_ms": 8400,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_029.png",
+      "index": 29,
+      "looper_virtual_ms": 8700,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_030.png",
+      "index": 30,
+      "looper_virtual_ms": 9000,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_031.png",
+      "index": 31,
+      "looper_virtual_ms": 9300,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_032.png",
+      "index": 32,
+      "looper_virtual_ms": 9600,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_033.png",
+      "index": 33,
+      "looper_virtual_ms": 9900,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_034.png",
+      "index": 34,
+      "looper_virtual_ms": 10200,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_035.png",
+      "index": 35,
+      "looper_virtual_ms": 10500,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_036.png",
+      "index": 36,
+      "looper_virtual_ms": 10800,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_037.png",
+      "index": 37,
+      "looper_virtual_ms": 11100,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_038.png",
+      "index": 38,
+      "looper_virtual_ms": 11400,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_039.png",
+      "index": 39,
+      "looper_virtual_ms": 11700,
+      "png_sha256": "9c6bdb7234879be7c5f5ba55f0c0886c39da6c196df9be4d105da27e3a2f8e57",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "ec4374e129b1a54e224cf94858c7b11d3c4e83e3cb06645a45333057afbddc26",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 141
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Processes",
+          "view_id": 150
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Remove All",
+          "view_id": 151
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Memory",
+          "view_id": 152
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Total CPU usage",
+          "view_id": 155
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 156
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "AnotherMonitor",
+          "view_id": 161
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Pid: 1",
+          "view_id": 162
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 164
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Choose other process(es)",
+          "view_id": 167
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Memory",
+          "view_id": 169
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "-%",
+          "view_id": 170
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem used",
+          "view_id": 174
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Mem available",
+          "view_id": 179
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "MemFree",
+          "view_id": 184
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Cached",
+          "view_id": 189
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Threshold",
+          "view_id": 194
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Read interval: 1 s",
+          "view_id": 212
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Update interval: 1 s",
+          "view_id": 214
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Graph interval width: 1 dp",
+          "view_id": 216
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Welcome!",
+          "view_id": 286
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Enable and disable parameters shown on the graph by pressing its label. \n\nYou can open the Settings panel by clicking the graph.",
+          "view_id": 287
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Alright",
+          "view_id": 288
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Just one second ;)",
+          "view_id": 294
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You've been using AnotherMonitor for a while. \n\nYour feedback is invaluable to improve the app. Would you like to rate the app on Google Play? (It's 30 seconds).",
+          "view_id": 295
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "Yes",
+          "view_id": 296
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "I've already done it",
+          "view_id": 297
+        },
+        {
+          "class": "Landroid/widget/Button;",
+          "text": "No",
+          "view_id": 298
+        }
+      ]
+    }
+  ],
+  "runnables_fired_total": 0,
+  "screen": {
+    "height": 1920,
+    "width": 1080
+  }
+}

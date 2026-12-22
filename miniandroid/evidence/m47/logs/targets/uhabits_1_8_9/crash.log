@@ -1,0 +1,98 @@
+MiniAndroid Crash/Error Log
+============================
+
+Session: EXP-001-20261222-132629-6389
+Generated: 2026-12-22 13:26:36 UTC
+Total Errors: 13
+
+--- Error #1 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/core/database/Repository;.getColumnNames invoke_pc=0x9 depth=12
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #2 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/core/database/Repository;.buildSelectQuery invoke_pc=0x3 depth=11
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #3 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/core/database/Repository;.findAll invoke_pc=0x7 depth=10
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #4 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/core/models/sqlite/SQLiteHabitList;.loadRecords invoke_pc=0x14 depth=9
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #5 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/HabitsApplication$onCreate$1;.doInBackground invoke_pc=0x6 depth=6
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #6 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/tasks/AndroidTaskRunner$CustomAsyncTask;.doInBackground invoke_pc=0x8 depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #7 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/tasks/AndroidTaskRunner$CustomAsyncTask;.doInBackground invoke_pc=0x2 depth=4
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #8 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/isoron/uhabits/tasks/AndroidTaskRunner;.execute invoke_pc=0xb depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #9 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalArgumentException; unwound Lorg/isoron/uhabits/core/models/Timestamp;.plus invoke_pc=0xb depth=18
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #10 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalArgumentException; unwound Lorg/isoron/uhabits/core/models/Timestamp;.minus invoke_pc=0x1 depth=17
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #11 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalArgumentException; unwound Lorg/isoron/uhabits/tasks/AndroidTaskRunner$CustomAsyncTask;.doInBackground invoke_pc=0x8 depth=15
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #12 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalArgumentException; unwound Lorg/isoron/uhabits/tasks/AndroidTaskRunner$CustomAsyncTask;.doInBackground invoke_pc=0x2 depth=14
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+
+--- Error #13 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalArgumentException; unwound Lorg/isoron/uhabits/tasks/AndroidTaskRunner;.execute invoke_pc=0xb depth=13
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:30 UTC
+

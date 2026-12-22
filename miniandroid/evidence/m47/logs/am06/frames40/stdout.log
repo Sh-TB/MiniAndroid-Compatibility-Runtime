@@ -1,0 +1,23 @@
+[*] FRAME-SEQUENCE enabled (40 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] MAX-SECONDS enabled (60 s wall-clock soft budget)
+[*] Running APK: /tmp/my-project/apk_cache/org.anothermonitor_10.apk
+[*] Output directory: /tmp/my-project/run/m47/am06/frames40
+[ROUTE] NO_PROFILE for stem=org — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset org.anothermonitor (removed 8 entries)
+[DATA-ROOT] context package = org.anothermonitor (data dir runtime/data/data/data/org.anothermonitor)
+
+=== Execution Result ===
+
+Status: SUCCESS ✅
+
+Message: Execution completed successfully [F-NEW-200 stub-census: 8234 IMPLEMENTED, 108 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 8342
+Frames Rendered: 41
+Execution Time: 14035ms
+Errors: 0
+Warnings: 0
+
+Screenshot: /tmp/my-project/run/m47/am06/frames40/screenshot.png
+Report: /tmp/my-project/run/m47/am06/frames40/report.md

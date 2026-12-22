@@ -1,0 +1,126 @@
+MiniAndroid Crash/Error Log
+============================
+
+Session: EXP-001-20261222-132611-4928
+Generated: 2026-12-22 13:26:19 UTC
+Total Errors: 17
+
+--- Error #1 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/acra/config/MailSenderConfiguration;.<init> invoke_pc=0x1c depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #2 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/proninyaroslav/libretorrent/MainApplication;.onCreate invoke_pc=0xb8 depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #3 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at <unknown>.<unknown> invoke_pc=0x0 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #4 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at Lorg/proninyaroslav/libretorrent/MainActivity;.onCreate invoke_pc=0x29 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #5 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/ArrayIndexOutOfBoundsException; unwound Lorg/libtorrent4j/alerts/AlertType;.<clinit> invoke_pc=0x661 depth=13
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #6 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/ArrayIndexOutOfBoundsException; unwound Lorg/libtorrent4j/SessionManager;.<clinit> invoke_pc=0x0 depth=12
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #7 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/ArrayIndexOutOfBoundsException; unwound Lorg/proninyaroslav/libretorrent/core/model/TorrentEngine;.<init> invoke_pc=0x53 depth=11
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #8 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lorg/proninyaroslav/libretorrent/core/settings/SettingsRepositoryImpl;.encryptInConnectionsMode invoke_pc=0xc depth=13
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #9 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalStateException; unwound Landroidx/fragment/app/Fragment;.getViewModelStore invoke_pc=0x2f depth=6
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #10 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalStateException; unwound Landroidx/room/RoomDatabase$$ExternalSyntheticLambda4;.invoke invoke_pc=0x128 depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #11 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalStateException; unwound Landroidx/navigation/fragment/NavHostFragment;.getNavHostController$navigation_fragment_release invoke_pc=0x2 depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #12 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalStateException; unwound Landroidx/navigation/fragment/NavHostFragment;.onCreate invoke_pc=0x0 depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #13 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/IllegalStateException; escaped the app boundary at Lorg/proninyaroslav/libretorrent/MainActivity;.onCreate invoke_pc=0x78 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #14 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalStateException; unwound Landroidx/fragment/app/Fragment;.getViewModelStore invoke_pc=0x2f depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #15 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalStateException; unwound Landroidx/room/RoomDatabase$$ExternalSyntheticLambda4;.invoke invoke_pc=0x128 depth=4
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #16 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/IllegalStateException; unwound Landroidx/navigation/fragment/NavHostFragment;.getNavHostController$navigation_fragment_release invoke_pc=0x2 depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+
+--- Error #17 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/IllegalStateException; escaped the app boundary at Lorg/proninyaroslav/libretorrent/MainActivity;.onCreate invoke_pc=0x8c depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:13 UTC
+

@@ -1,0 +1,26 @@
+{
+ "schema": "miniandroid.stage_lifecycle.v1",
+ "package": "eu.faircode.netguard",
+ "apk_path": "/tmp/my-project/apk_cache/eu.faircode.netguard_2026080101.apk",
+ "stages": [
+  {"stage": "APK_DISCOVERY", "state": "PASSED", "detail": "", "settled_ms": 10},
+  {"stage": "ZIP_INSPECTION", "state": "PASSED", "detail": "", "settled_ms": 10},
+  {"stage": "MANIFEST_DECODE", "state": "PASSED", "detail": "eu.faircode.netguard", "settled_ms": 10},
+  {"stage": "RESOURCE_TABLE_DECODE", "state": "PASSED", "detail": "resources.arsc parsed (1401144 bytes)", "settled_ms": 87},
+  {"stage": "DEX_PARSE", "state": "PASSED", "detail": "1 DEX file(s)", "settled_ms": 62},
+  {"stage": "CLASS_LOADING", "state": "PASSED", "detail": "", "settled_ms": 345},
+  {"stage": "APP_INSTANTIATION", "state": "PASSED", "detail": "application bound (R341-APP law; 14788 instructions executed)", "settled_ms": 1227},
+  {"stage": "APP_INITIALIZATION", "state": "PASSED", "detail": "application <init>/attach/onCreate executed", "settled_ms": 1227},
+  {"stage": "ACTIVITY_RESOLUTION", "state": "PASSED", "detail": "eu.faircode.netguard.ActivityMain", "settled_ms": 345},
+  {"stage": "ACTIVITY_CONSTRUCTION", "state": "PASSED", "detail": "activity <init> + attachBaseContext (performLaunchActivity law)", "settled_ms": 1227},
+  {"stage": "ACTIVITY_LIFECYCLE", "state": "PASSED", "detail": "onCreate/onStart/onResume executed as DEX bytecode (entry-time provenance)", "settled_ms": 1227},
+  {"stage": "VIEW_CONSTRUCTION", "state": "PASSED", "detail": "content view tree built from DEX execution", "settled_ms": 1227},
+  {"stage": "VIEW_MEASUREMENT", "state": "PASSED", "detail": "census: measure pass ran", "settled_ms": 1911},
+  {"stage": "VIEW_LAYOUT", "state": "PASSED", "detail": "census: layout pass ran", "settled_ms": 1911},
+  {"stage": "WINDOW_ATTACHMENT", "state": "PASSED", "detail": "census: authoritative window root resolved", "settled_ms": 1911},
+  {"stage": "FIRST_RENDER", "state": "PASSED", "detail": "census: draw walk ran, app_draw_ops=5", "settled_ms": 1911},
+  {"stage": "FIRST_VISIBLE_FRAME", "state": "PASSED", "detail": "frame analysis: REAL_APP_CONTENT", "settled_ms": 2308},
+  {"stage": "INTERACTION", "state": "PARTIAL", "detail": "interaction stages ran — see trace.jsonl interaction rows and frames/manifest.json for the per-gesture outcomes", "settled_ms": 7639}
+ ],
+ "failure_frontier": { "state": "none (no stage failed)"}
+}

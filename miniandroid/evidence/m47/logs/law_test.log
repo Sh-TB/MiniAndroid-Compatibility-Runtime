@@ -1,0 +1,12 @@
+── M47: the java.text.DecimalFormat laws (AM-06, #758)
+[PASS] D1 grouping '##,###,##0' format(J 3987120) → "3,987,120"
+[PASS] D2 '##0.0' format(D 3.25) → "3.2" (HALF_EVEN)
+[PASS] D3 '##0.0' format(D -3.25) → "-3.2"
+[PASS] D4 '0.#' format(D 0.5) → "0.5"
+[PASS] D5 '0.#' format(D 2.0) → "2"
+[PASS] D6 '00' format(J 7) → "07"
+[PASS] D7 default format(D 1234.5678) → "1,234.568"
+[PASS] D8 setMaximumFractionDigits(0) '##0.0' format(D 3.7) → "4"
+[PASS] D9 applyPattern("0.0") format(D 0.05) → "0.1"
+[PASS] D10 '00' format(Object Integer(7)) → "07"
+── M47 DecimalFormat: 10 pass, 0 fail

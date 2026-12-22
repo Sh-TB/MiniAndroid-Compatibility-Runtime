@@ -1,0 +1,22 @@
+[*] MAX-SECONDS enabled (25 s wall-clock soft budget)
+[*] Running APK: /tmp/my-project/apk_cache/org.anothermonitor_10.apk
+[*] Output directory: /tmp/my-project/run/m47/am06/journey
+[ROUTE] NO_PROFILE for stem=org — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[DATA-ROOT] fresh-data-per-run: reset org.anothermonitor (removed 8 entries)
+[DATA-ROOT] context package = org.anothermonitor (data dir runtime/data/data/data/org.anothermonitor)
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Execution completed successfully [F-016 exception-honesty: 3 uncaught in-flight exception(s) past all app frames — ART process-death law; compatibility-continue mode (MINIANDROID_EXC_STRICT=1 fails the run); see crash.log] [F-NEW-200 stub-census: 1457 IMPLEMENTED, 81 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json]
+
+--- Metrics ---
+API Calls: 1538
+Frames Rendered: 3
+Execution Time: 1854ms
+Errors: 0
+Warnings: 1
+
+Screenshot: /tmp/my-project/run/m47/am06/journey/screenshot.png
+Report: /tmp/my-project/run/m47/am06/journey/report.md

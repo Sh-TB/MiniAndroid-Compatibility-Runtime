@@ -1,0 +1,175 @@
+MiniAndroid Crash/Error Log
+============================
+
+Session: EXP-001-20261222-132604-5803
+Generated: 2026-12-22 13:26:11 UTC
+Total Errors: 24
+
+--- Error #1 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lme/m;.z invoke_pc=0xe depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #2 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lcode/name/monkey/retromusic/App;.onCreate invoke_pc=0x8a depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #3 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at <unknown>.<unknown> invoke_pc=0x0 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #4 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lp4/e;.a invoke_pc=0x2 depth=9
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #5 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lc/k;.<init> invoke_pc=0x9c depth=8
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #6 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/fragment/app/h0;.<init> invoke_pc=0x0 depth=7
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #7 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Li/l;.<init> invoke_pc=0x0 depth=6
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #8 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lm5/k;.<init> invoke_pc=0x0 depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #9 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lcode/name/monkey/retromusic/activities/base/a;.<init> invoke_pc=0x0 depth=4
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #10 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lm5/j;.<init> invoke_pc=0x0 depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #11 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lcode/name/monkey/retromusic/activities/MainActivity;.<init> invoke_pc=0x0 depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #12 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at <unknown>.<unknown> invoke_pc=0x0 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #13 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lp4/e;.b invoke_pc=0x8 depth=9
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #14 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lc/k;.onCreate invoke_pc=0x2 depth=8
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #15 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Landroidx/fragment/app/h0;.onCreate invoke_pc=0x0 depth=7
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #16 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lm5/k;.F invoke_pc=0x0 depth=6
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #17 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lm5/k;.onCreate invoke_pc=0x9b depth=5
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #18 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lm5/b;.onCreate invoke_pc=0x0 depth=4
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #19 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lcode/name/monkey/retromusic/activities/base/a;.onCreate invoke_pc=0x0 depth=3
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #20 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Ljava/lang/NullPointerException; unwound Lm5/j;.onCreate invoke_pc=0x0 depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #21 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at Lcode/name/monkey/retromusic/activities/MainActivity;.onCreate invoke_pc=0x0 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #22 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNWIND] Lkotlin/UninitializedPropertyAccessException; unwound Lm5/j;.Z invoke_pc=0x88 depth=2
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #23 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Lkotlin/UninitializedPropertyAccessException; escaped the app boundary at Lcode/name/monkey/retromusic/activities/MainActivity;.onCreate invoke_pc=0x9 depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+
+--- Error #24 ---
+Type: EXC-UNCAUGHT-TOP
+Message: [EXC-UNCAUGHT-TOP] Ljava/lang/NullPointerException; escaped the app boundary at Lcode/name/monkey/retromusic/activities/MainActivity;.onCreate invoke_pc=0xf depth=1 [APP-BOUNDARY]
+Context: .
+Fatal: NO
+Timestamp: 2026-12-22 13:26:06 UTC
+

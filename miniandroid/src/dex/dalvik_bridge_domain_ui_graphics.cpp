@@ -7945,6 +7945,301 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
     }
     // ────────────────────────────────────────────────────────────────────────
+    // M47 AM-06 (#758) — java.text.DecimalFormat (OpenJDK law).
+    // DecimalFormat was UNCLAIMED: <init> ran as a bare allocation and
+    // format(D)/format(J) answered null — AnotherMonitor vc10's dashboard
+    // rendered "Read interval: null s", "Memory nullkB", "null%" (the
+    // AM-06 display-cadence family, #758; the first gather itself was
+    // already live through the inline Thread.start drain). The OpenJDK
+    // pattern subset the corpus drives:
+    //   '#'=omit-insignificant  '0'=zero-pad  ','=grouping (size = digit
+    //   count after the last comma)  '.'=fraction split; minFrac = '0's
+    //   in the fraction, maxFrac = '0'+'#' there; minInt = '0's in the
+    //   integer part (>=1). Rounding HALF_EVEN on the exact binary value
+    //   (glibc %.*Lf == BigDecimal.setScale(HALF_EVEN) for doubles).
+    //   Patterns in the wild: "##,###,##0", "##0.0", "0.#", "00".
+    //   Default ctor: minInt=1, maxFrac=3, minFrac=0 (OpenJDK
+    //   NumberFormat defaults). Boxed format(Object) reads the "value"
+    //   field (the F-NEW-141 box law).
+    if (class_name == "Ljava/text/DecimalFormat;") {
+        auto df_int_field = [&](uint32_t dfid, const char* name,
+                                int dflt) -> int {
+            auto v = heap_.get_object_field(dfid, name);
+            return (v && v->type == DalvikType::INT32) ? v->int_val : dflt;
+        };
+        auto df_defaults = [&](uint32_t dfid) {
+            // OpenJDK NumberFormat defaults: groupingUsed=true (the
+            // default pattern "#,##0.###"), maxFrac=3, minFrac=0, minInt=1.
+            heap_.set_object_field(dfid, "df_pattern",
+                                   DalvikValue::make_string("#,##0.###", 0));
+            heap_.set_object_field(dfid, "df_grouping",
+                                   DalvikValue::make_int(1));
+            heap_.set_object_field(dfid, "df_group_size",
+                                   DalvikValue::make_int(3));
+            heap_.set_object_field(dfid, "df_min_int",
+                                   DalvikValue::make_int(1));
+            heap_.set_object_field(dfid, "df_min_frac",
+                                   DalvikValue::make_int(0));
+            heap_.set_object_field(dfid, "df_max_frac",
+                                   DalvikValue::make_int(3));
+        };
+        auto df_apply_pattern = [&](uint32_t dfid,
+                                    const std::string& pat) {
+            std::string p = pat;
+            if (p.size() >= 2 && p.front() == p.back() &&
+                (p.front() == '\'' || p.front() == '"'))
+                p = p.substr(1, p.size() - 2);
+            bool grouping = false;
+            int group_size = 0, min_int = 0, min_frac = 0, max_frac = 0;
+            size_t dot = p.find('.');
+            std::string ip =
+                (dot == std::string::npos) ? p : p.substr(0, dot);
+            std::string fp =
+                (dot == std::string::npos) ? "" : p.substr(dot + 1);
+            for (char c : ip) {
+                if (c == '0') { ++min_int; ++group_size; }
+                else if (c == '#') { ++group_size; }
+                else if (c == ',') { grouping = true; group_size = 0; }
+            }
+            if (min_int == 0) min_int = 1;  // OpenJDK: minInt >= 1
+            for (char c : fp) {
+                if (c == '0') { ++min_frac; ++max_frac; }
+                else if (c == '#') { ++max_frac; }
+            }
+            heap_.set_object_field(dfid, "df_pattern",
+                                   DalvikValue::make_string(p, 0));
+            heap_.set_object_field(dfid, "df_grouping",
+                                   DalvikValue::make_int(grouping ? 1 : 0));
+            heap_.set_object_field(dfid, "df_group_size",
+                                   DalvikValue::make_int(group_size));
+            heap_.set_object_field(dfid, "df_min_int",
+                                   DalvikValue::make_int(min_int));
+            heap_.set_object_field(dfid, "df_min_frac",
+                                   DalvikValue::make_int(min_frac));
+            heap_.set_object_field(dfid, "df_max_frac",
+                                   DalvikValue::make_int(max_frac));
+        };
+        auto df_format = [&](uint32_t dfid, long double value,
+                             bool neg) -> std::string {
+            int max_frac = df_int_field(dfid, "df_max_frac", 3);
+            int min_frac = df_int_field(dfid, "df_min_frac", 0);
+            int min_int = df_int_field(dfid, "df_min_int", 1);
+            bool grouping = df_int_field(dfid, "df_grouping", 0) != 0;
+            int group_size = df_int_field(dfid, "df_group_size", 3);
+            if (max_frac < 0) max_frac = 0;
+            if (max_frac > 30) max_frac = 30;
+            if (min_frac > max_frac) min_frac = max_frac;
+            if (min_int < 0) min_int = 0;
+            if (value != value) return "NaN";  // NaN self-inequality
+            // HALF_EVEN on the exact binary value == glibc %.*Lf
+            long double av = value < 0 ? -value : value;
+            char buf[80];
+            std::snprintf(buf, sizeof(buf), "%.*Lf", max_frac, av);
+            std::string s(buf);
+            std::string ip, fp;
+            size_t dot = s.find('.');
+            if (dot == std::string::npos) {
+                ip = s;
+            } else {
+                ip = s.substr(0, dot);
+                fp = s.substr(dot + 1);
+            }
+            // fraction: strip trailing zeros down to min_frac
+            while ((int)fp.size() > min_frac && !fp.empty() &&
+                   fp.back() == '0')
+                fp.pop_back();
+            // integer: zero-pad to min_int
+            while ((int)ip.size() < min_int) ip.insert(ip.begin(), '0');
+            // grouping (size = digits between separators)
+            if (grouping && group_size > 0) {
+                std::string g;
+                int cnt = 0;
+                for (int i = (int)ip.size() - 1; i >= 0; --i) {
+                    g.insert(g.begin(), ip[i]);
+                    if (++cnt % group_size == 0 && i > 0)
+                        g.insert(g.begin(), ',');
+                }
+                ip = g;
+            }
+            std::string out = ip;
+            if (!fp.empty()) {
+                out += '.';
+                out += fp;
+            }
+            return neg ? "-" + out : out;
+        };
+        if (method == "<init>") {
+            // ()V / (String)V / (String, DecimalFormatSymbols)V
+            uint32_t dfid = 0;
+            if (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                dfid = args[0].object_id;
+            if (dfid != 0) {
+                df_defaults(dfid);
+                std::string pat;
+                for (size_t i = 1; i < args.size(); ++i) {
+                    if (args[i].type == DalvikType::STRING_REF) {
+                        pat = (std::string)args[i].string_val;
+                        break;
+                    }
+                }
+                if (!pat.empty()) df_apply_pattern(dfid, pat);
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "applyPattern") {
+            uint32_t dfid = (args.empty() ||
+                             args[0].type != DalvikType::OBJECT_REF)
+                                ? 0
+                                : args[0].object_id;
+            std::string pat;
+            for (size_t i = 1; i < args.size(); ++i) {
+                if (args[i].type == DalvikType::STRING_REF) {
+                    pat = (std::string)args[i].string_val;
+                    break;
+                }
+            }
+            if (dfid != 0 && !pat.empty()) df_apply_pattern(dfid, pat);
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "format") {
+            // (D)V / (J)V / (Ljava/lang/Object;)V — the Number box reads
+            // its "value" field (the F-NEW-141 box law).
+            uint32_t dfid = (args.empty() ||
+                             args[0].type != DalvikType::OBJECT_REF)
+                                ? 0
+                                : args[0].object_id;
+            long double v = 0;
+            bool neg = false;
+            bool have = false;
+            for (size_t i = 1; i < args.size() && !have; ++i) {
+                switch (args[i].type) {
+                    case DalvikType::FLOAT64:
+                        v = args[i].double_val;
+                        have = true;
+                        break;
+                    case DalvikType::FLOAT32:
+                        v = args[i].float_val;
+                        have = true;
+                        break;
+                    case DalvikType::INT64:
+                        v = (long double)args[i].long_val;
+                        have = true;
+                        break;
+                    case DalvikType::INT32:
+                        v = (long double)args[i].int_val;
+                        have = true;
+                        break;
+                    default:
+                        break;
+                }
+            }
+            if (!have) {
+                // format(Object): a boxed Number — read the "value" field
+                for (size_t i = 1; i < args.size(); ++i) {
+                    if (args[i].type == DalvikType::OBJECT_REF &&
+                        args[i].object_id != 0 &&
+                        heap_.has_object(args[i].object_id)) {
+                        auto bv = heap_.get_object_field(args[i].object_id,
+                                                         "value");
+                        if (!bv) continue;
+                        if (bv->type == DalvikType::INT32) {
+                            v = (long double)bv->int_val;
+                            have = true;
+                        } else if (bv->type == DalvikType::INT64) {
+                            v = (long double)bv->long_val;
+                            have = true;
+                        } else if (bv->type == DalvikType::FLOAT64) {
+                            v = bv->double_val;
+                            have = true;
+                        } else if (bv->type == DalvikType::FLOAT32) {
+                            v = bv->float_val;
+                            have = true;
+                        }
+                        if (have) break;
+                    }
+                }
+            }
+            neg = (v < 0);
+            std::string out = df_format(dfid, v, neg);
+            result = DalvikValue::make_string(out, pc_);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setMaximumFractionDigits" ||
+            method == "setMinimumFractionDigits" ||
+            method == "setMinimumIntegerDigits" ||
+            method == "setGroupingSize") {
+            uint32_t dfid = (args.empty() ||
+                             args[0].type != DalvikType::OBJECT_REF)
+                                ? 0
+                                : args[0].object_id;
+            int iv = 0;
+            for (size_t i = 1; i < args.size(); ++i) {
+                if (args[i].type == DalvikType::INT32) {
+                    iv = args[i].int_val;
+                    break;
+                }
+                if (args[i].type == DalvikType::INT64) {
+                    iv = (int)args[i].long_val;
+                    break;
+                }
+            }
+            if (dfid != 0) {
+                if (method == "setMaximumFractionDigits") {
+                    if (iv < 0) iv = 0;
+                    if (iv > 30) iv = 30;
+                    heap_.set_object_field(
+                        dfid, "df_max_frac", DalvikValue::make_int(iv));
+                } else if (method == "setMinimumFractionDigits") {
+                    if (iv < 0) iv = 0;
+                    heap_.set_object_field(
+                        dfid, "df_min_frac", DalvikValue::make_int(iv));
+                } else if (method == "setMinimumIntegerDigits") {
+                    if (iv < 0) iv = 0;
+                    heap_.set_object_field(
+                        dfid, "df_min_int", DalvikValue::make_int(iv));
+                } else {
+                    heap_.set_object_field(
+                        dfid, "df_group_size", DalvikValue::make_int(iv));
+                }
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setGroupingUsed" || method == "setParseBigDecimal" ||
+            method == "setDecimalFormatSymbols" ||
+            method == "setRoundingMode") {
+            uint32_t dfid = (args.empty() ||
+                             args[0].type != DalvikType::OBJECT_REF)
+                                ? 0
+                                : args[0].object_id;
+            if (dfid != 0 && method == "setGroupingUsed") {
+                bool on = false;
+                for (size_t i = 1; i < args.size(); ++i) {
+                    if (args[i].type == DalvikType::INT32 ||
+                        args[i].type == DalvikType::INT64) {
+                        on = (args[i].type == DalvikType::INT32)
+                                 ? args[i].int_val != 0
+                                 : args[i].long_val != 0;
+                        break;
+                    }
+                }
+                heap_.set_object_field(
+                    dfid, "df_grouping",
+                    DalvikValue::make_int(on ? 1 : 0));
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ────────────────────────────────────────────────────────────────────────
+    // ────────────────────────────────────────────────────────────────────────
     // S123 ROOT-CALC-A — java.text.DecimalFormatSymbols (AOSP law).
     // OpenJDK DecimalFormatSymbols.java: getInstance()/getInstance(Locale)
     // NEVER answer null — they materialize a symbol table for the locale

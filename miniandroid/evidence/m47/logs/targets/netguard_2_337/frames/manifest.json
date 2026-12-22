@@ -1,0 +1,855 @@
+{
+  "frame_count_requested": 16,
+  "frame_delay_ms": 300,
+  "frames": [
+    {
+      "event": "launch (no interaction)",
+      "file": "frame_000.png",
+      "index": 0,
+      "png_sha256": "02f131d259511b8a2964b56c97b40b9207a141eb1763c2aee37eb7a811a7c0d8",
+      "sha256": "164539341f8ea4ceaff1b1d5bf92f647119fe534110845e164f6b01d11155b8b",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 251074,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_001.png",
+      "index": 1,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "9ba3fd8f26e317ad0161432ac529826bc5198ffa9bb94d9f930da7841e0a07a3",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "94a3a7e7dce1947b4d72a43a57d283f7886a4fbf008170fa2349bd0b2d75686e",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 6174,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_002.png",
+      "index": 2,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_003.png",
+      "index": 3,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_004.png",
+      "index": 4,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_005.png",
+      "index": 5,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_006.png",
+      "index": 6,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_007.png",
+      "index": 7,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_008.png",
+      "index": 8,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_009.png",
+      "index": 9,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_010.png",
+      "index": 10,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_011.png",
+      "index": 11,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_012.png",
+      "index": 12,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_013.png",
+      "index": 13,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_014.png",
+      "index": 14,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    },
+    {
+      "changed_pixels_vs_previous": 0,
+      "event": "timer (virtual +300ms)",
+      "file": "frame_015.png",
+      "index": 15,
+      "looper_virtual_ms": 5621,
+      "png_sha256": "e02c9872dd326676160cd2373e5df7b3bdfc73526fa31d6ffca409491e320c5d",
+      "render_ok": true,
+      "runnables_fired": 0,
+      "sha256": "2ce5301e39d94acefb00667b05a18f208c1dfde172494b0246ac2cb68177a582",
+      "visible_texts": [
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard is disabled, use the switch above to enable NetGuard",
+          "view_id": 615
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Tap to grant notification permissions (for access attempt notifications, error messages, etc.)",
+          "view_id": 616
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app",
+          "view_id": 618
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "If you installed NetGuard to protect your privacy, you might be interested in FairEmail, an open source, privacy friendly email app, too",
+          "view_id": 621
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Internet access is allowed by default (blacklist mode), this can be changed in the settings",
+          "view_id": 732
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default",
+          "view_id": 735
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "Managing all (system) apps can be enabled in the settings",
+          "view_id": 738
+        },
+        {
+          "class": "Landroid/widget/TextView;",
+          "text": "NetGuard needs your help. Tap to purchase pro features to keep the project going.",
+          "view_id": 744
+        }
+      ]
+    }
+  ],
+  "runnables_fired_total": 0,
+  "screen": {
+    "height": 1920,
+    "width": 1080
+  }
+}
