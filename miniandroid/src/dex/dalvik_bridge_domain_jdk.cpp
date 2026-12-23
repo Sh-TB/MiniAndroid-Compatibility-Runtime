@@ -1949,6 +1949,179 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             return true;
         }
     }
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-941 (M49 Wave-3): java.time.temporal.WeekFields + DayOfWeek.
+    // AOSP (OpenJDK WeekFields.java / DayOfWeek.java, desugared into every
+    // minSdk<26 app that uses java.time):
+    //   WeekFields.of(Locale) → the locale's WeekFields — firstDayOfWeek
+    //     from Calendar.getFirstDayOfWeek(locale): en_US/en_CA/ja_JP/
+    //     zh_CN/zh_TW/ko_KR → SUNDAY, ar_*/fa_* → SATURDAY, everything
+    //     else (incl. ISO locales) → MONDAY; minimalDaysInFirstWeek from
+    //     Calendar.getMinimalDaysInFirstWeek (en_US/en_CA → 1, ISO → 4).
+    //   WeekFields.of(DayOfWeek,int) → direct construction.
+    //   getFirstDayOfWeek() → the DayOfWeek enum constant (IDENTITY-STABLE
+    //     cached instances — AOSP caches WeekFields per (firstDay,minDays)
+    //     and DayOfWeek is a JVM enum singleton family).
+    //   getMinimalDaysInFirstWeek() → the int.
+    //   DayOfWeek.getValue() → 1 (MONDAY) .. 7 (SUNDAY); name()/toString()
+    //     → the constant's name.
+    // Live demand (fossify clock 43cf9f0e, MainActivity.onCreate
+    // pc=998-1010): WeekFields.of(Locale.getDefault()).getFirstDayOfWeek()
+    // .getValue() feeds the "first_day_of_week" preference — the pre-law
+    // null receiver was the f141 null-recv NPE that killed B.onCreate.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Ljava/time/temporal/WeekFields;" ||
+        class_name == "Ljava/time/DayOfWeek;") {
+        // The 7 DayOfWeek singletons (index 0 unused; 1=MONDAY..7=SUNDAY).
+        auto dow_of = [&](int32_t v) -> uint32_t {
+            static uint32_t f941_dow[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+            static const char* f941_names[8] = {"", "MONDAY", "TUESDAY",
+                                                "WEDNESDAY", "THURSDAY",
+                                                "FRIDAY", "SATURDAY",
+                                                "SUNDAY"};
+            if (v < 1 || v > 7) v = 1;
+            if (f941_dow[v] == 0 || !heap_.has_object(f941_dow[v])) {
+                f941_dow[v] =
+                    heap_.allocate("Ljava/time/DayOfWeek;", pc_,
+                                   call_stack_.empty()
+                                       ? 0
+                                       : call_stack_.top().frame_id);
+                heap_.set_object_field(f941_dow[v], "__dow_value__",
+                                       DalvikValue::make_int(v));
+                heap_.set_object_field(f941_dow[v], "__enum_name__",
+                                       DalvikValue::make_string(f941_names[v],
+                                                                0));
+            }
+            return f941_dow[v];
+        };
+        if (class_name == "Ljava/time/temporal/WeekFields;") {
+            if (method == "of") {
+                int32_t first_day = 1;    // MONDAY (the ISO default)
+                int32_t min_days = 4;     // ISO minimal days
+                bool have_direct = false;
+                // Shape 2: of(DayOfWeek, int) — direct construction.
+                if (args.size() >= 2 && args[0].type == DalvikType::OBJECT_REF &&
+                    args[1].type == DalvikType::INT32) {
+                    auto dv = heap_.get_object_field(args[0].object_id,
+                                                     "__dow_value__");
+                    if (dv.has_value() && dv->type == DalvikType::INT32) {
+                        first_day = dv->int_val;
+                        min_days = args[1].int_val;
+                        have_direct = true;
+                    }
+                }
+                // Shape 1: of(Locale) — derive from the locale tag.
+                if (!have_direct && !args.empty() &&
+                    args[0].type == DalvikType::OBJECT_REF) {
+                    std::string tag;
+                    auto tv = heap_.get_object_field(args[0].object_id,
+                                                     "__locale_tag__");
+                    if (tv.has_value() && tv->type == DalvikType::STRING_REF)
+                        tag = tv->string_val;
+                    std::string low = tag;
+                    for (auto& ch : low)
+                        ch = static_cast<char>(
+                            std::tolower(static_cast<unsigned char>(ch)));
+                    if (low.find("ar_") == 0 || low.find("fa_") == 0) {
+                        first_day = 6;    // SATURDAY
+                        min_days = 1;
+                    } else if (low == "en_us" || low == "en_ca" ||
+                               low == "ja_jp" || low == "zh_cn" ||
+                               low == "zh_tw" || low == "ko_kr" ||
+                               low == "zh_hk" || low == "en_jp") {
+                        first_day = 7;    // SUNDAY
+                        min_days = 1;
+                    }
+                    // everything else keeps the ISO MONDAY/4 default.
+                }
+                // Identity-stable cache per (firstDay, minDays) — AOSP
+                // WeekFields.of caches (WeekFields lookup map).
+                static uint32_t f941_wf_fd[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+                static uint32_t f941_wf_md[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+                int32_t idx = (first_day >= 1 && first_day <= 7) ? first_day
+                                                                 : 1;
+                if (f941_wf_fd[idx] == 0 ||
+                    !heap_.has_object(f941_wf_fd[idx]) ||
+                    f941_wf_md[idx] != static_cast<uint32_t>(min_days)) {
+                    f941_wf_fd[idx] =
+                        heap_.allocate("Ljava/time/temporal/WeekFields;",
+                                       pc_, call_stack_.empty()
+                                                ? 0
+                                                : call_stack_.top().frame_id);
+                    f941_wf_md[idx] = static_cast<uint32_t>(min_days);
+                    heap_.set_object_field(f941_wf_fd[idx], "__wf_first_day__",
+                                           DalvikValue::make_int(first_day));
+                    heap_.set_object_field(f941_wf_fd[idx], "__wf_min_days__",
+                                           DalvikValue::make_int(min_days));
+                }
+                result = DalvikValue::make_object(
+                    f941_wf_fd[idx], "Ljava/time/temporal/WeekFields;");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getFirstDayOfWeek" && !args.empty() &&
+                args[0].type == DalvikType::OBJECT_REF) {
+                int32_t fd = 1;
+                auto fv = heap_.get_object_field(args[0].object_id,
+                                                 "__wf_first_day__");
+                if (fv.has_value() && fv->type == DalvikType::INT32)
+                    fd = fv->int_val;
+                result = DalvikValue::make_object(dow_of(fd),
+                                                  "Ljava/time/DayOfWeek;");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getMinimalDaysInFirstWeek" && !args.empty() &&
+                args[0].type == DalvikType::OBJECT_REF) {
+                int32_t md = 4;
+                auto mv = heap_.get_object_field(args[0].object_id,
+                                                 "__wf_min_days__");
+                if (mv.has_value() && mv->type == DalvikType::INT32)
+                    md = mv->int_val;
+                result = DalvikValue::make_int(md);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+        if (class_name == "Ljava/time/DayOfWeek;") {
+            if (method == "getValue" && !args.empty() &&
+                args[0].type == DalvikType::OBJECT_REF) {
+                int32_t v = 1;
+                auto vv = heap_.get_object_field(args[0].object_id,
+                                                 "__dow_value__");
+                if (vv.has_value() && vv->type == DalvikType::INT32)
+                    v = vv->int_val;
+                result = DalvikValue::make_int(v);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "name" || method == "toString") {
+                if (!args.empty() && args[0].type == DalvikType::OBJECT_REF) {
+                    auto nv = heap_.get_object_field(args[0].object_id,
+                                                     "__enum_name__");
+                    if (nv.has_value() && nv->type == DalvikType::STRING_REF) {
+                        result = DalvikValue::make_string(nv->string_val, 0);
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                }
+                result = DalvikValue::make_string("MONDAY", 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "ordinal" && !args.empty() &&
+                args[0].type == DalvikType::OBJECT_REF) {
+                int32_t v = 0;
+                auto vv = heap_.get_object_field(args[0].object_id,
+                                                 "__dow_value__");
+                if (vv.has_value() && vv->type == DalvikType::INT32)
+                    v = vv->int_val;
+                result = DalvikValue::make_int(v - 1);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+    }
     if (class_name == "Ljavax/net/ssl/TrustManagerFactory;") {
         if (method == "getDefaultAlgorithm") {
             // AOSP TrustManagerFactory: security property

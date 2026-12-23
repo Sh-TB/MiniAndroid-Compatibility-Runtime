@@ -19379,10 +19379,24 @@ uint32_t DalvikExecutionEngine::generate_child_layout_params(
     std::string prefix = parent_cls.substr(0, parent_cls.size() - 1) + "$";
     static const char* kMarginLp =
         "Landroid/view/ViewGroup$MarginLayoutParams;";
+    // ── F-NEW-945 (M49 Wave-3): the PLAIN-LayoutParams family ──────
+    // Some AOSP containers' XML LayoutParams extend
+    // ViewGroup.LayoutParams DIRECTLY (the canonical case:
+    // androidx.viewpager.widget.ViewPager$LayoutParams — super
+    // LayoutParams, fields gravity[default TOP]/isDecor/widthFactor).
+    // The MarginLayoutParams-only predicate missed it → the inflated
+    // PagerTabStrip got a generic LP with gravity 0 → ViewPager's decor
+    // width mode stayed AT_MOST → PagerTabStrip.onMeasure threw "Must
+    // measure with an exact width" (fossify notes: 17 uncaught, the
+    // last launch blocker after the collation law).
+    static const char* kPlainLp = "Landroid/view/ViewGroup$LayoutParams;";
+    auto lp_super_ok = [](const std::string& sup) {
+        return sup == kMarginLp || sup == kPlainLp;
+    };
     const dex::ClassInfo* picked = nullptr;
     for (const auto& c : dex_report_->classes) {
         if (c.name.compare(0, prefix.size(), prefix) != 0) continue;
-        if (c.superclass_name != kMarginLp) continue;
+        if (!lp_super_ok(c.superclass_name)) continue;
         bool has_ctx_attrs_ctor = false;
         for (const auto& m : c.direct_methods) {
             if (m.name != "<init>") continue;
@@ -19432,7 +19446,7 @@ uint32_t DalvikExecutionEngine::generate_child_layout_params(
         if (pit != class_info_index_.end()) {
             const dex::ClassInfo& pcls = dex_report_->classes[pit->second];
             auto structural_ok = [&](const dex::ClassInfo& c) {
-                if (c.superclass_name != kMarginLp) return false;
+                if (!lp_super_ok(c.superclass_name)) return false;
                 if (c.name == pcls.name) return false;
                 for (const auto& m : c.direct_methods) {
                     if (m.name != "<init>") continue;
@@ -19537,8 +19551,9 @@ uint32_t DalvikExecutionEngine::generate_child_layout_params(
                     const std::string& t = dex_report_->types[tidx];
                     auto cit = class_info_index_.find(t);
                     if (cit == class_info_index_.end()) continue;
-                    if (dex_report_->classes[cit->second].superclass_name ==
-                        kMarginLp) {
+                    if (lp_super_ok(
+                            dex_report_->classes[cit->second]
+                                .superclass_name)) {
                         cand = t;
                         break;
                     }
@@ -19644,7 +19659,7 @@ uint32_t DalvikExecutionEngine::generate_child_layout_params(
         const dex::ClassInfo* structural = nullptr;
         for (const auto& c : dex_report_->classes) {
             if (c.name.compare(0, prefix.size(), prefix) != 0) continue;
-            if (c.superclass_name != kMarginLp) continue;
+            if (!lp_super_ok(c.superclass_name)) continue;
             structural = &c;   // first structural match (deterministic DEX order)
             break;
         }
@@ -39439,7 +39454,8 @@ uint64_t DalvikExecutionEngine::drain_park_queues_bounded(const char* reason) {
                         if (ts->current_thread_id() !=
                                 ts->main_thread_id() ||
                             delivery_tid != 0) {
-                            saved_mq_identity = ts->current_thread_id();
+                            saved_mq_identity =
+                                ts->active_drained_thread_raw();  // F-NEW-940
                             ts->set_active_drained_thread(delivery_tid);
                             bound_mq_identity = true;
                         }
@@ -39467,7 +39483,8 @@ uint64_t DalvikExecutionEngine::drain_park_queues_bounded(const char* reason) {
                 uint32_t saved_frame_identity = 0;
                 bool bound_frame_identity = false;
                 if (ts && ts->current_thread_id() != ts->main_thread_id()) {
-                    saved_frame_identity = ts->current_thread_id();
+                    saved_frame_identity =
+                        ts->active_drained_thread_raw();  // F-NEW-940
                     ts->set_active_drained_thread(0);
                     bound_frame_identity = true;
                 }

@@ -9786,7 +9786,8 @@ void ExecutionEngine::invoke_handler_runnable(uint32_t rid,
             bool bound776 = false;
             if (ts776 && ts776->current_thread_id() !=
                              ts776->main_thread_id()) {
-                saved776 = ts776->current_thread_id();
+                // F-NEW-940: raw save (0 = the canonical main marker).
+                saved776 = ts776->active_drained_thread_raw();
                 ts776->set_active_drained_thread(0);
                 bound776 = true;
             }
@@ -9834,7 +9835,12 @@ void ExecutionEngine::invoke_handler_runnable(uint32_t rid,
         bool bound289 = false;
         if (ts289 && (ts289->current_thread_id() != ts289->main_thread_id() ||
                       delivery_tid != 0)) {
-            saved289 = ts289->current_thread_id();
+            // F-NEW-940: save the RAW identity (0 = the canonical main
+            // marker), never the resolved current_thread_id() — a main-
+            // identity context must restore to 0, or the drained-worker
+            // mirror (g_f689_active_drained != 0) answers "worker"
+            // forever after (the fossify family root cause).
+            saved289 = ts289->active_drained_thread_raw();
             ts289->set_active_drained_thread(delivery_tid);
             bound289 = true;
         }
@@ -10004,7 +10010,8 @@ void ExecutionEngine::invoke_choreographer_do_frame(uint32_t callback_id,
         bool bound289f = false;
         if (ts289f && ts289f->current_thread_id() !=
                           ts289f->main_thread_id()) {
-            saved289f = ts289f->current_thread_id();
+            // F-NEW-940: raw save (0 = main marker).
+            saved289f = ts289f->active_drained_thread_raw();
             ts289f->set_active_drained_thread(0);
             bound289f = true;
         }
@@ -11835,8 +11842,62 @@ bool ExecutionEngine::stage_long_press(ExecutionResult& result, const ExecutionC
 // run real bytecode; apps that do not hit the framework Activity stub —
 // the AOSP super-class behavior. Never a scripted log line: the DEX
 // interpreter (or the stub bridge) is the ONLY dispatch path.
+// ─────────────────────────────────────────────────────────────────────────
+// F-NEW-939 (M49 Wave-3): LIFECYCLE-TRANSACTION MAIN-IDENTITY LAW.
+// AOSP (ActivityThread.java, android-14.0.0_r2): every lifecycle
+// transaction — the pause/stop/create/start/resume cascade triggered by
+// startActivity()/finish(), and each individual lifecycle dispatch — is
+// executed by ActivityThread.H ON THE MAIN LOOPER, regardless of which
+// thread requested the launch (an executor worker, a drained coroutine
+// body, a background Thread). App code observes this identity:
+// androidx FragmentManager.ensureExecReady checks
+//   mHost.getHandler().getLooper() == Looper.myLooper()
+// and throws IllegalStateException "Must be called from main thread of
+// fragment host" otherwise. Live evidence (fossify clock 43cf9f0e, same
+// family in fossify math/notes): the splash→main transition was posted
+// as an executor task (F-C4-593, thread o1068 — correct for the task
+// body), the pending launch was consumed under that worker identity,
+// and A.onPause's androidx check read Looper.myLooper() == null (the
+// F-NEW-689 drained-worker law) → uncaught ISE at V1/H;.x pc=85, then
+// B.onCreate died the same way in its own fragment setup — the whole
+// fossify family white-screened at the switch. The law: bind the MAIN
+// thread identity (nested-safe save/restore) around every lifecycle
+// transaction consumer + dispatcher below. No-op when already main.
+// ─────────────────────────────────────────────────────────────────────────
+namespace {
+class F939MainIdentityScope {
+public:
+    explicit F939MainIdentityScope(
+        miniandroid::framework::ThreadShadow* ts)
+        : ts_(ts), bound_(false) {
+        if (ts_ && ts_->current_thread_id() != ts_->main_thread_id()) {
+            // F-NEW-940: raw save (0 = the canonical main marker).
+            saved_ = ts_->active_drained_thread_raw();
+            ts_->set_active_drained_thread(0);
+            bound_ = true;
+        }
+    }
+    ~F939MainIdentityScope() {
+        if (bound_) ts_->set_active_drained_thread(saved_);
+    }
+    F939MainIdentityScope(const F939MainIdentityScope&) = delete;
+    F939MainIdentityScope& operator=(const F939MainIdentityScope&) = delete;
+
+private:
+    miniandroid::framework::ThreadShadow* ts_;
+    uint32_t saved_ = 0;
+    bool bound_;
+};
+} // namespace
+
 bool ExecutionEngine::dispatch_app_lifecycle(const std::string& method,
                                              nlohmann::json* record) {
+    // F-NEW-939: lifecycle dispatch rides the main thread (AOSP
+    // ActivityThread.H) — never the requesting context's identity.
+    F939MainIdentityScope f939_main_id(
+        shadow_registry_
+            ? shadow_registry_->find_as<miniandroid::framework::ThreadShadow>()
+            : nullptr);
     auto* as = shadow_registry_
                    ? shadow_registry_->find_as<framework::ActivityShadow>()
                    : nullptr;
@@ -11887,6 +11948,12 @@ bool ExecutionEngine::dispatch_app_lifecycle(const std::string& method,
 // renderer shows it. Hostile Intents (missing/unknown component) are
 // recorded as named failures — never a crash.
 nlohmann::json ExecutionEngine::consume_pending_intent() {
+    // F-NEW-939: the launch transaction rides the main thread (AOSP
+    // ActivityThread.H) — never the requesting context's identity.
+    F939MainIdentityScope f939_main_id(
+        shadow_registry_
+            ? shadow_registry_->find_as<miniandroid::framework::ThreadShadow>()
+            : nullptr);
     auto* as = shadow_registry_
                    ? shadow_registry_->find_as<framework::ActivityShadow>()
                    : nullptr;
@@ -12319,10 +12386,36 @@ nlohmann::json ExecutionEngine::consume_pending_intent() {
         framework::LifecyclePhase::ACTIVITY_CREATED,
         "B.onCreate via DEX (performLaunchActivity law): " + cls,
         hs->virtual_now_ms());
-    std::vector<miniandroid::dalvik::DalvikValue> intent_arg;
-    intent_arg.push_back(
-        miniandroid::dalvik::DalvikValue::make_object(intent_obj,
-                                                      "Landroid/content/Intent;"));
+    // ── F-NEW-943 (M49 Wave-3): the onCreate SAVED-STATE ARGUMENT LAW.
+    // AOSP ActivityThread.performLaunchActivity: onCreate's Bundle
+    // parameter is the saved instance state — NULL on a fresh launch,
+    // the round-trip Bundle (the W46-1 save) on a recreate of the same
+    // class — NEVER the launch intent (the intent rides setIntent(),
+    // already bound via set_launch_intent_id above). The pre-law call
+    // passed the Intent object as the savedInstanceState argument, so
+    // every `if (savedInstanceState != null)` first-launch guard saw a
+    // non-null garbage object (fossify math MainActivity.onCreate
+    // pc=499-509: the guard passed, getCharSequence("calculatorState")
+    // on the intent-shaped "bundle" answered null, and the Kotlin
+    // `as String` cast threw "null cannot be cast to non-null type
+    // kotlin.String" — uncaught at the launch).
+    std::vector<miniandroid::dalvik::DalvikValue> f943_saved_state_arg;
+    if (as->saved_state_bundle_id() != 0 &&
+        as->saved_state_for_cls() == cls &&
+        heap.has_object(as->saved_state_bundle_id())) {
+        f943_saved_state_arg.push_back(
+            miniandroid::dalvik::DalvikValue::make_object(
+                as->saved_state_bundle_id(), "Landroid/os/Bundle;"));
+        std::cerr << "[F943-SAVEDSTATE] onCreate(" << cls
+                  << ") receives the W46-1 round-trip Bundle #"
+                  << as->saved_state_bundle_id() << std::endl;
+        // The round-trip Bundle is consumed by this recreate.
+        as->set_saved_state_bundle(0, "");
+    } else {
+        f943_saved_state_arg.push_back(
+            miniandroid::dalvik::DalvikValue::make_null());
+    }
+    (void)intent_obj;  // the intent is NOT the onCreate argument (F-NEW-943)
     // ── CONT-68 (F-NEW-366): bind B's effective ACTIVITY theme BEFORE its
     // onCreate (AOSP law: the theme is bound at Activity attach — before
     // any content or AppCompat subdecor decision;
@@ -12350,7 +12443,7 @@ nlohmann::json ExecutionEngine::consume_pending_intent() {
                       << "\" (ActivityInfo.loadLabel law)" << std::endl;
         }
     }
-    dispatch_cb("onCreate", b_id, cls, intent_arg, "callbacks");
+    dispatch_cb("onCreate", b_id, cls, f943_saved_state_arg, "callbacks");
     // ── CODER7 WAVE-7: foreign ACTIVITY EXECUTION evidence ──────────────
     // LoadedApk-lite (the W6 store-dex ingestion): a launched activity
     // whose class belongs to ANOTHER installed package just ran its REAL
@@ -12424,6 +12517,12 @@ nlohmann::json ExecutionEngine::consume_pending_intent() {
 // real DEX engine BEFORE its state transition is recorded — the state
 // machine reflects EXECUTED callbacks, not intentions.
 nlohmann::json ExecutionEngine::consume_finish_cascade() {
+    // F-NEW-939: the finish cascade (onPause→onStop→onDestroy) rides the
+    // main thread (AOSP ActivityThread.handleDestroyActivity).
+    F939MainIdentityScope f939_main_id(
+        shadow_registry_
+            ? shadow_registry_->find_as<miniandroid::framework::ThreadShadow>()
+            : nullptr);
     auto* as = shadow_registry_
                    ? shadow_registry_->find_as<framework::ActivityShadow>()
                    : nullptr;

@@ -661,7 +661,8 @@ TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	m46_service_lifecycle_law_test \
 	m47_decimalformat_law_test \
 	m48_proc_table_law_test \
-	m49_geometry_family_law_test
+	m49_geometry_family_law_test \
+	m49_wave3_lifecycle_law_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
 # S225-M wave law test links pthread_shadow.o (the interposition object the

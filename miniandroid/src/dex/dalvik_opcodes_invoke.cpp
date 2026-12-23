@@ -7314,7 +7314,11 @@ uint64_t DalvikExecutionEngine::drain_park_queues_bounded(const char* reason) {
                         if (ts->current_thread_id() !=
                                 ts->main_thread_id() ||
                             delivery_tid != 0) {
-                            saved_mq_identity = ts->current_thread_id();
+                            // F-NEW-940: save the RAW identity (0 = the
+                            // canonical main marker), never the resolved
+                            // current_thread_id() — see shadow_threading.h.
+                            saved_mq_identity =
+                                ts->active_drained_thread_raw();
                             ts->set_active_drained_thread(delivery_tid);
                             bound_mq_identity = true;
                         }
@@ -7342,7 +7346,9 @@ uint64_t DalvikExecutionEngine::drain_park_queues_bounded(const char* reason) {
                 uint32_t saved_frame_identity = 0;
                 bool bound_frame_identity = false;
                 if (ts && ts->current_thread_id() != ts->main_thread_id()) {
-                    saved_frame_identity = ts->current_thread_id();
+                    // F-NEW-940: raw save (0 = main marker).
+                    saved_frame_identity =
+                        ts->active_drained_thread_raw();
                     ts->set_active_drained_thread(0);
                     bound_frame_identity = true;
                 }

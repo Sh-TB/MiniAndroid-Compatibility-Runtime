@@ -183,6 +183,52 @@ static bool f588_resolve_db_path(const std::string& name, std::string& out_host_
     return true;
 }
 
+// ─────────────────────────────────────────────────────────────────────────
+// F-NEW-944 (M49 Wave-3): THE ANDROID SQLITE COLLATIONS LAW. AOSP's
+// bundled sqlite (external/sqlite/android/sqlite3_android.c +
+// SQLiteConnection.register_localized_collators) registers extra
+// collations on EVERY connection: UNICODE (sorts by Unicode code point
+// value), PHONEBOOK, and the per-locale LOCALIZED. Apps' ORDER BY ...
+// COLLATE UNICODE clauses (fossify notes live evidence: "SELECT * FROM
+// notes ORDER BY title COLLATE UNICODE ASC") fail on a stock sqlite3
+// with "no such collation sequence: UNICODE" — the failed rawQuery
+// answered null and the Kotlin checkNotNull NPE'd (Le4/j;.d pc=23, the
+// launch-killing exception). Code-point order over UTF-8 bytes IS byte
+// order (UTF-8 preserves code-point ordering), so a byte-compare
+// comparator is the honest UNICODE subset; PHONEBOOK/LOCALIZED answer
+// the same deterministic order (a full ICU build is out of scope for
+// the deterministic runtime — loud-logged, never silent).
+// ─────────────────────────────────────────────────────────────────────────
+static void register_android_collations_f944(sqlite3* raw) {
+    if (raw == nullptr) return;
+    auto f944_cmp = [](void*, int n1, const void* v1, int n2,
+                       const void* v2) -> int {
+        const auto* a = static_cast<const unsigned char*>(v1);
+        const auto* b = static_cast<const unsigned char*>(v2);
+        const int n = n1 < n2 ? n1 : n2;
+        for (int i = 0; i < n; ++i)
+            if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1;
+        return n1 == n2 ? 0 : (n1 < n2 ? -1 : 1);
+    };
+    int f944_rc = 0;
+    f944_rc += sqlite3_create_collation(raw, "UNICODE", SQLITE_UTF8,
+                                        nullptr, f944_cmp);
+    f944_rc += sqlite3_create_collation(raw, "PHONEBOOK", SQLITE_UTF8,
+                                        nullptr, f944_cmp);
+    f944_rc += sqlite3_create_collation(raw, "LOCALIZED", SQLITE_UTF8,
+                                        nullptr, f944_cmp);
+    if (f944_rc != SQLITE_OK) {
+        std::cerr << "[F944-COLLATION] register rc=" << f944_rc
+                  << " (Android collations PARTIAL — queries using them"
+                     " may still fail loudly)"
+                  << std::endl;
+    } else {
+        std::cerr << "[F944-COLLATION] UNICODE/PHONEBOOK/LOCALIZED "
+                     "registered (Android collations law)"
+                  << std::endl;
+    }
+}
+
 framework::CallResult DatabaseShadow::open_helper_database(uint32_t helper_oid,
                                                            const std::string&) {
     HelperState* h = helper_of(helper_oid);
@@ -254,6 +300,8 @@ framework::CallResult DatabaseShadow::open_helper_database(uint32_t helper_oid,
         return framework::CallResult::not_handled();
     }
     st.db = raw;
+    // F-NEW-944: the Android collations law (see the helper's comment).
+    register_android_collations_f944(raw);
 
     // ST-7 FIX (LOADING-CAMPAIGN): a helper constructed with the WAL request
     // (setWriteAheadLoggingEnabled BEFORE first open) applies the REAL
@@ -360,6 +408,8 @@ framework::CallResult DatabaseShadow::open_standalone_database(
         return framework::CallResult::not_handled();
     }
     st.db = raw;
+    // F-NEW-944: the Android collations law — EVERY connection.
+    register_android_collations_f944(raw);
     uint32_t db_oid = heap_->allocate("Landroid/database/sqlite/SQLiteDatabase;");
     dbs_[db_oid] = st;
     std::cerr << "[SQLITE-SHADOW] standalone-open db oid=" << db_oid

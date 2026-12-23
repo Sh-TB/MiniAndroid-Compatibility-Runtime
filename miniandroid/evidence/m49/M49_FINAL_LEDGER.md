@@ -4,11 +4,16 @@
 REAL_APP_CONTENT via reference-driven execution; generic fixes only.
 **Session:** 2026-12-23 (M49) · **Repo:** `Sh-TB/MiniAndroid-Compatibility-Runtime`
 **Base:** origin/main `0b104aa8` (the M48 ledger) — verified live before work.
-**Outcome:** the geometry-mutator family law (F-NEW-938, battery member #108,
-22/22) + the A1-lab rescue-law recovery (F-NEW-934/935 adopted; F937
-implemented→A/B-tested→REJECTED; F936 not-needed); 3 new REAL_APP_CONTENT
-titles (chess_336, fish.rings_6, fossify.calendar_25); the white-family
-first-divergence table recorded; the dooz_24 anchor pin intact.
+**Outcome:** Waves 1-2: the geometry-mutator family law (F-NEW-938, battery
+member #108, 22/22) + the A1-lab rescue-law recovery (F-NEW-934/935
+adopted; F937 implemented→A/B-tested→REJECTED; F936 not-needed); 3 new
+REAL_APP_CONTENT titles (chess_336, fish.rings_6, fossify.calendar_25).
+**Wave 3 (same session): the lifecycle-identity family rescue — 7 generic
+laws (F-NEW-939/940/941/942/943/944/945, battery member #109 = 24/24)
+and 6 MORE REAL_APP_CONTENT titles (fossify clock/math/notes, dooz_23,
+dooz_24 — the #573 anchor pin stable under load —, uhabits); corpus
+28/42 → 34/42 REAL, zero regressions; battery 108/108; gates: dooz24
+MATCH-PIN a0fae907.**
 
 ## The evidence ledger
 
@@ -31,20 +36,41 @@ first-divergence table recorded; the dooz_24 anchor pin intact.
 | Reference lab | emulator present | NOT present in this sandbox — the CPU Stats reference comparison stays BLOCKED (recorded; API-19 ≠ 4.4.4 rules stand) | BLOCKED |
 | Remote publication | push + read-back | `0b104aa8..41363238 main→main`; origin/main == HEAD `41363238`; 6 comments posted + verified read-backs | TESTED |
 
+## Wave-3 evidence (the same session, evidence/m49/wave3/)
+
+| Item | Required evidence | Result | Class |
+|---|---|---|---|
+| Identity root cause | probe: who poisoned the identity | setarch symbolized retaddr → invoke_handler_runnable:9849 bind (o1068) / :9950 restore (oid=2, NOT 0) — the resolved-vs-raw save bug | OBSERVED |
+| F-NEW-940 law | unit law rows I1-I9 | 24/24 battery member #109 (I/W/R/S rows) | TESTED |
+| fossify clock A/B | before/after runs | before: NO_ROOT + 6 ISE "Must be called from main thread"; after: rc=0 REAL (0 ISE) | TESTED |
+| fossify math | census | DEFAULT/white → REAL face 54fc770c (the saved-state-argument law F-NEW-943) | TESTED |
+| fossify notes | census | white (rawQuery null NPE) → REAL face 608cf8ba 8.78% nonbg (the collations law F-NEW-944; 17 strip ISEs remain — the decor-LP frontier) | TESTED |
+| dooz_23/24 | census + gates | both REAL face a0fae907 (the true board face; dooz24 MATCH-PIN under the gates load — the M41 late-settling race resolved by the identity laws) | TESTED |
+| uhabits | census | DEFAULT_BACKGROUND_ONLY → REAL face 3aa7e391 (0.61% nonbg — REAL by verdict, visually minimal; the M47 frontier falls) | TESTED |
+| Corpus census | 42-APK before/after | 28/42 → 34/42 REAL, zero regressions, 36 faces byte-identical | TESTED |
+| Battery | 108/108 | all pass on the Wave-3 tree (+ member #109 separately 24/24) | TESTED |
+| Gates | anchors | dooz24 MATCH-PIN; 8 more MATCH-PIN; the 4 host-pins on the documented clean-tree host faces; hashlaw2 7/7; FT-21 ok | TESTED |
+
 ## The remaining frontier (next entry points)
 
-1. **The fossify fragment-host check** — `IllegalStateException "Must be
-   called from main thread of fragment host"` (V1/H;.x pc=85, the app's own
-   androidx DEX) uncaught at SplashActivity.onCreate. Decompile V1/H to find
-   the state our engine answers wrong (thread/Looper or host identity).
+1. ~~The fossify fragment-host check~~ — RESOLVED by Wave-3 (F-NEW-939/940;
+   the fossify family is REAL). Follow-on: the notes ViewPager decor-width
+   ISEs (the strip's gravity/isDecor LP semantics) — notes is REAL
+   regardless.
 2. **The Kotlin reflection bootstrap** — `ReflectionFactoryImpl` CNF kills
    asteroids_revenge + composeStopwatch (and libretorrent's frontier).
 3. **The appcompat theme resolution chain** — `PackageManager$NameNotFoundException`
    via androidx.appcompat.app.z (memory_34; netguard's deeper frontier).
 4. **Flutter** (blockblast_83): `getFlutterShellArgs` NoSuchMethod + f141 NPE.
 5. **#573 dooz ladder / #759-704 layout geometry** — unchanged frontiers.
-6. **The 4 host-pins** (anothermon10/diceroller1/slot5/tripeaks4) need
-   re-baselining on THIS host class before the next MATCH-PIN gate.
+6. **The 4 host-pins** (anothermon10/diceroller1/slot5/tripeaks4) — the
+   Wave-3 gates reproduce the clean-tree host faces exactly (the M41
+   host-class finding confirmed twice); re-baselining remains open.
+7. **The #775 background-runtime branch** (`agent/background-runtime-
+   independent`, 6 verified laws, base 0b104aa8) awaits integration —
+   NOT merged this wave (mid-wave merge risk; the branch's laws are
+   complementary: AlarmManager delivery/cancel, activity-result,
+   ComponentName identity, foreign-receiver sandbox).
 
 ## Recovery map for the next session
 

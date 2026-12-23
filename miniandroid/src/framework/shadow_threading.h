@@ -165,6 +165,24 @@ public:
     // returned, the app's own game-thread handoff re-posted loadMap
     // forever and the message queue never drained). The engine sets this
     // for the duration of a drained body (save/restore, nested-safe).
+    // ── F-NEW-940 (M49 Wave-3): RAW-IDENTITY RESTORE LAW ──────────────
+    // The drained-identity model is 0 == MAIN (the canonical marker);
+    // a worker body binds its own heap oid. Every save/restore around a
+    // bind MUST save the RAW active_drained_thread_ (0 = main). Saving
+    // the RESOLVED current_thread_id() instead restores main as
+    // main_thread_id_ (the heap oid, e.g. 2), poisoning the invariant:
+    // current_thread_id() still resolves main (2 == main_thread_id_),
+    // but every g_f689_active_drained != 0 check (the Looper.myLooper
+    // drained-worker law) answers WORKER forever after —
+    // Looper.myLooper() == null ON the main thread, and androidx
+    // FragmentManager.ensureExecReady throws "Must be called from main
+    // thread of fragment host" at the next lifecycle transaction
+    // (fossify clock/math/notes live evidence: the splash executor
+    // task's delivery restored 2 instead of 0 — the whole family
+    // white-screened at the switch).
+    uint32_t active_drained_thread_raw() const {
+        return active_drained_thread_;
+    }
     void set_active_drained_thread(uint32_t oid) {
         active_drained_thread_ = oid;
         // F-NEW-689 mirror: the LooperShadow myLooper arm reads the same

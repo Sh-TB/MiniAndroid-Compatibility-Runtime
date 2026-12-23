@@ -614,6 +614,57 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
             return true;
         }
     }
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-942 (M49 Wave-3): RingtoneManager.getDefaultUri(int) — the
+    // AOSP Settings.System DEFAULT_*_URI law (RingtoneManager.java):
+    //   TYPE_RINGTONE(1)    → content://settings/system/ringtone
+    //   TYPE_NOTIFICATION(2)→ content://settings/system/notification_sound
+    //   TYPE_ALARM(4)       → content://settings/system/alarm_alert
+    //   anything else       → null (the AOSP switch default)
+    // The returned Uri is a REAL object carrying the structured fields
+    // (scheme/authority/path) so Uri.toString/getAuthority work on it.
+    // Live demand (fossify clock 43cf9f0e, Lf4/f;.y pc=12-16 — the
+    // default-alarm-sound helper): the pre-law null receiver was the
+    // f141 null-recv NPE 'Uri.toString on a null object reference' that
+    // killed the launch after the WeekFields law advanced it.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/media/RingtoneManager;" &&
+        method == "getDefaultUri") {
+        int32_t rtype = 0;
+        if (!args.empty() && args[0].type == DalvikType::INT32)
+            rtype = args[0].int_val;
+        const char* rpath = nullptr;
+        if (rtype == 1) rpath = "/system/ringtone";
+        else if (rtype == 2) rpath = "/system/notification_sound";
+        else if (rtype == 4) rpath = "/system/alarm_alert";
+        if (rpath == nullptr) {
+            // AOSP: the switch default answers null (an invalid type).
+            result = DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        uint32_t uri_id = heap_.allocate("Landroid/net/Uri;", pc_, 0);
+        DalvikValue f942_sch;
+        f942_sch.type = DalvikType::STRING_REF;
+        f942_sch.string_val = "content";
+        heap_.set_object_field(uri_id, "scheme", f942_sch);
+        DalvikValue f942_auth;
+        f942_auth.type = DalvikType::STRING_REF;
+        f942_auth.string_val = "settings";
+        heap_.set_object_field(uri_id, "authority", f942_auth);
+        DalvikValue f942_path;
+        f942_path.type = DalvikType::STRING_REF;
+        f942_path.string_val = rpath;
+        heap_.set_object_field(uri_id, "path", f942_path);
+        static thread_local uint64_t f942_log = 0;
+        if (f942_log++ < 6) {
+            std::cerr << "[F942-RINGTONE] getDefaultUri(" << rtype
+                      << ") -> content://settings" << rpath << std::endl;
+        }
+        result = DalvikValue::make_object(uri_id, "Landroid/net/Uri;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     // C10-HW wave 2 — AudioManager.playSoundEffect(I) (#373 4H, 63 corpus
     // refs): void in AOSP, so the typed default already answered void —
     // but with NO record that haptic/audio feedback was requested (the

@@ -131,3 +131,77 @@ ZIP, parse-level).
 --frames 16 --max-seconds 25 -o <dir>`; the law test:
 `make build/tests/m49_geometry_family_law_test && ./build/tests/…`;
 binary SHA-16 `cbd6f2220d08600e`.
+
+## WAVE-3 (the same session, the fossify-identity family rescue)
+
+**Entry state:** Wave-1/2 exit `41363238`/`c2bdde00`, 28/42 REAL, the
+fossify fragment-host thread-check family the largest white cluster.
+
+**The root-cause chain (probe-first, all evidence in wave3/logs):**
+1. fossify clock `43cf9f0e…` crashed with 6 uncaught
+   `IllegalStateException "Must be called from main thread of fragment
+   host"` at `V1/H;.x pc=85` (R8 androidx FragmentManager
+   .ensureExecReady: `mHost.getHandler().getLooper() != Looper.myLooper()`).
+2. `V1/H.x` disassembly pinned the check; the run log showed
+   `[F689-MYLOOPER] null (drained worker has no looper)` at the crash.
+3. The identity probes (F939-SCOPE + the setarch symbolized F939-SET
+   retaddr→addr2line) proved: the splash→main transition was posted as
+   an executor task (F-C4-593, worker `o1068` — correct for the task),
+   and the delivery's save/restore restored `current_thread_id() == 2`
+   (the RESOLVED main id) instead of the RAW canonical main marker `0` —
+   poisoning `active_drained_thread_ = 2`:
+   `current_thread_id()` still resolved main (2 == main_thread_id_), but
+   the Looper.myLooper drained-worker mirror
+   (`g_f689_active_drained != 0`) answered "worker" FOREVER AFTER —
+   myLooper() == null ON the main thread, and every subsequent
+   lifecycle transaction threw the androidx ISE.
+
+**The Wave-3 laws (7 generic, battery member #109 = 24/24):**
+| law | file | semantics |
+|---|---|---|
+| F-NEW-939 | execution_engine.cpp | LIFECYCLE-TRANSACTION MAIN-IDENTITY: consume_pending_intent / consume_finish_cascade / dispatch_app_lifecycle bind MAIN (RAII save/restore) — AOSP ActivityThread.H executes the transaction on the main Looper regardless of the requesting thread |
+| F-NEW-940 | shadow_threading.h + 8 save/restore sites (opcodes/engine/exec) | RAW-IDENTITY RESTORE: every bind saves `active_drained_thread_raw()` (0 = the canonical MAIN marker), never the resolved `current_thread_id()` — the invariant `raw == 0 ⟺ main` |
+| F-NEW-941 | dalvik_bridge_domain_jdk.cpp | java.time.temporal.WeekFields + DayOfWeek: of(Locale) locale-derived firstDay (en_US→SUNDAY, ar/fa→SATURDAY, ISO→MONDAY) + minimalDays; of(DayOfWeek,int); getFirstDayOfWeek/getMinimalDaysInFirstWeek/getValue/name/ordinal; identity-stable caches |
+| F-NEW-942 | dalvik_bridge_domain_app_runtime_p1.cpp | RingtoneManager.getDefaultUri: the Settings.System DEFAULT_*_URI law (TYPE_RINGTONE/NOTIFICATION/ALARM → content://settings/system/*, else null) |
+| F-NEW-943 | execution_engine.cpp (G08 B.onCreate) | the onCreate SAVED-STATE ARGUMENT: fresh launch passes NULL (never the launch intent — the intent rides setIntent); recreate passes the W46-1 round-trip Bundle |
+| F-NEW-944 | sqlite_shadow.cpp | THE ANDROID SQLITE COLLATIONS: UNICODE/PHONEBOOK/LOCALIZED registered on EVERY connection (sqlite3_android.c law; code-point order — the honest deterministic subset) |
+| F-NEW-945 | dalvik_engine.cpp (4 predicate sites) | the PLAIN-LayoutParams family: the LP-discovery predicate accepts super ViewGroup.LayoutParams (not only MarginLayoutParams) — androidx ViewPager$LayoutParams (gravity/isDecor) is the canonical case |
+
+**The measured app impact (the 42-APK census, before→after):**
+| app | before (Wave-1/2 exit) | after (Wave-3) |
+|---|---|---|
+| org.fossify.clock_10 | white (NO_ROOT, 6 uncaught ISE) | **REAL_APP_CONTENT** face `54fc770c`, 2.08% nonbg, 2 colors — REAL by verdict, visually minimal (honest) |
+| org.fossify.math_10 | white (Kotlin cast NPE) | **REAL_APP_CONTENT** face `54fc770c`, 2.08% nonbg, 2 colors (same honest note) |
+| org.fossify.notes_5 | white (rawQuery null NPE) | **REAL_APP_CONTENT** face `608cf8ba`, **8.78% nonbg, 3 colors** (17 strip ISEs remain — the ViewPager decor-width frontier below) |
+| io.github.yamin8000.dooz_23 | DEFAULT_BACKGROUND_ONLY (white under batch load) | **REAL_APP_CONTENT** face `a0fae907`, **11.18% nonbg, 121 colors** (the true board face) |
+| io.github.yamin8000.dooz_24 | white under loaded batches (the M41 late-settling race) | **REAL_APP_CONTENT** face `a0fae907` — THE ANCHOR PIN, now stable under batch load |
+| org.isoron.uhabits_10809 | DEFAULT_BACKGROUND_ONLY (the M47 frontier) | **REAL_APP_CONTENT** face `3aa7e391`, 0.61% nonbg, 30 colors — REAL by verdict, visually minimal |
+
+**Corpus: 28/42 → 34/42 REAL_APP_CONTENT (80.9%), zero verdict
+regressions, zero face changes on the other 36 apps** (every previously
+REAL app byte-identical).
+
+**Battery: 108/108 PASS + the new member #109
+(`m49_wave3_lifecycle_law_test`, 24/24: I1-I9 identity invariant,
+W1-W6 WeekFields, R1-R4 ringtone URIs, S1-S3 collations).**
+
+**Gates: dooz24 MATCH-PIN `a0fae907` (REAL under the gates load);
+cpustats26/31, ballbreak10+tap, mancala12, notepad122, suntimes135,
+tictactoe5 MATCH-PIN; anothermon10/diceroller1/slot5/tripeaks4 on the
+documented M41 host-class faces (the clean-tree host-pin finding,
+unchanged); hashlaw2 7/7; FT-21 ctor fields survived.**
+
+**The remaining white frontier (after Wave-3):**
+| family | apps | first divergence (recorded this wave) |
+|---|---|---|
+| Kotlin reflection bootstrap | asteroids_revenge, composeStopwatch, (libretorrent's frontier) | `ClassNotFoundException kotlin.reflect.jvm.internal.ReflectionFactoryImpl` at Reflection.<clinit> — UNCHANGED, the next family |
+| appcompat theme resolution | sanskritbasics.memory_34 | `PackageManager$NameNotFoundException` via androidx.appcompat.app.z |
+| Flutter | blockblast_83 | `getFlutterShellArgs` NoSuchMethod + f141 NPE |
+| ViewPager decor width | fossify.notes (17 in-flight ISEs) | `PagerTabStrip.onMeasure` "Must measure with an exact width" — the strip's decor LP (gravity/isDecor semantics) still not fully resolved; notes is REAL regardless (8.78% nonbg) |
+| Compose SlotTable | tictactoe_5 | unchanged (the #573 ladder record) |
+| retromusic | code.name.monkey.retromusic_10703 | unchanged |
+
+**Reproduction:** `miniandroid run <apk> --width 1080 --height 1920
+--frames 16 --max-seconds 25 -o <dir>`; the battery:
+`make build/tests/m49_wave3_lifecycle_law_test && ./build/tests/…`;
+the census: `bash scripts/m49_census.sh` (M49_CENSUS_OUT=…).
