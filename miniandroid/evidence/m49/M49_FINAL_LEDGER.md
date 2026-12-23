@@ -80,3 +80,17 @@ MATCH-PIN a0fae907.**
   evidence, scripts in `/home/z/my-project/scripts`.
 - Token: `/home/z/my-project/.github_token` (never printed/committed).
 - The A1-lab technique ledger now lives in this report (§ technique-transfer).
+
+## Wave-3 publication record (verified read-backs)
+
+| Issue | Comment |
+|---|---|
+| #387 (cross-app loading-screen blockers — the fossify family rescue) | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/387#issuecomment-7996351821 |
+| #573 (the dooz render ladder — dooz_23/24 REAL, pin `a0fae907` stable) | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/573#issuecomment-7996352291 |
+| #695 (the execution program — corpus 28/42 → 34/42) | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/695#issuecomment-7996352829 |
+| #759 (LAYOUT-GEOMETRY — F-NEW-945 the plain-LP family) | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/759#issuecomment-7996353260 |
+| #770 (Session 15 — the Wave-3 technique-transfer ledger) | https://github.com/Sh-TB/MiniAndroid-Compatibility-Runtime/issues/770#issuecomment-7996353764 |
+
+All five byte-verified by read-back (marker checks passed; the #387
+marker discrepancy was a checker typo — `fossify.clock_10` vs
+`fossify clock_10` — the comment itself is complete).
