@@ -3100,6 +3100,39 @@ bool LayoutInflater::measure_view_spec(framework::ViewShadow* views,
         return MeasureSpec2{w & 0x3FFFFFFF,
                             (MeasureMode)(((uint32_t)w) >> 30)};
     };
+    // ── F-NEW-937 (M49; recovered from the independent A1 lab's #695
+    // evidence, commit 391473bb — push-blocked 403, never on main):
+    // a size-0 EXACTLY/AT_MOST spec on an axis whose PARENT frame is
+    // unset is an ENGINE-ORDERING ARTIFACT, not an app decision — the
+    // app's DEX derived the child spec from parent.getHeight()==0
+    // BEFORE the traversal assigned any frame (the chess evidence:
+    // GridLayoutManager.o1 built every card's height spec from
+    // RecyclerView.getHeight()==0 → 72 zero-height views; the same
+    // measure wave precedes the window traversal in api_calls).
+    // AOSP semantics: on a real device the traversal HAS assigned the
+    // parent frame before the app's measure code runs, so a 0-size
+    // parent-derived spec cannot occur there. Degrade such an axis to
+    // UNSPECIFIED (the AOSP content law): the node measures its own
+    // content. Parent frame unset == no parent node, or the parent's
+    // measured frame is degenerate on that axis (never laid out).
+    {
+        auto* pn = (n->parent_id != 0) ? views->find_node(n->parent_id)
+                                       : nullptr;
+        const bool parent_w_unset =
+            (pn == nullptr) ||
+            (pn->measured_right - pn->measured_left) <= 0;
+        const bool parent_h_unset =
+            (pn == nullptr) ||
+            (pn->measured_bottom - pn->measured_top) <= 0;
+        if (parent_w_unset && ((uint32_t)wspec_word >> 30) != 0u &&
+            (wspec_word & 0x3FFFFFFF) == 0) {
+            wspec_word = 0;  // UNSPECIFIED size 0 → content law
+        }
+        if (parent_h_unset && ((uint32_t)hspec_word >> 30) != 0u &&
+            (hspec_word & 0x3FFFFFFF) == 0) {
+            hspec_word = 0;  // UNSPECIFIED size 0 → content law
+        }
+    }
     measure_node(views, vid, decode(wspec_word), decode(hspec_word), 0);
     out_w = n->measured_width;
     out_h = n->measured_height;

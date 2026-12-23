@@ -1,0 +1,6027 @@
+[
+ {
+  "api": "Landroid/app/Activity;.<init>",
+  "arguments": [],
+  "class": "Landroid/app/Activity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 0,
+  "return_value": "",
+  "sequence": 0,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/app/Activity;.onCreate",
+  "arguments": [
+   "Lcom/example/m49geo/GeoActivity;#15",
+   "null"
+  ],
+  "class": "Landroid/app/Activity;",
+  "descriptor": "(Landroid/os/Bundle;)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "onCreate",
+  "pc": 0,
+  "return_value": "void",
+  "sequence": 1,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 2,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.union",
+  "arguments": [
+   "p4294967280",
+   "v3",
+   "v3",
+   "v4",
+   "v4"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(IIII)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "union",
+  "pc": 14,
+  "return_value": "void",
+  "sequence": 3,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 21,
+  "return_value": "",
+  "sequence": 4,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 5,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 6,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#18",
+  "sequence": 7,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#18",
+  "sequence": 8,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#18",
+  "sequence": 9,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#18",
+  "sequence": 10,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#18",
+  "sequence": 11,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#18",
+  "sequence": 12,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 3,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,10,10\"",
+  "sequence": 13,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 24,
+  "return_value": "",
+  "sequence": 14,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v5",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 28,
+  "return_value": "Ljava/lang/StringBuilder;#17",
+  "sequence": 15,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 32,
+  "return_value": "\"G01 union4 r=0,0,10,10\"",
+  "sequence": 16,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 38,
+  "return_value": "",
+  "sequence": 17,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 43,
+  "return_value": "",
+  "sequence": 18,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 48,
+  "return_value": "",
+  "sequence": 19,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.union",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(Landroid/graphics/Rect;)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "union",
+  "pc": 51,
+  "return_value": "void",
+  "sequence": 20,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 58,
+  "return_value": "",
+  "sequence": 21,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 22,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 23,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#22",
+  "sequence": 24,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#22",
+  "sequence": 25,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#22",
+  "sequence": 26,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#22",
+  "sequence": 27,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#22",
+  "sequence": 28,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#22",
+  "sequence": 29,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 4,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,10,10\"",
+  "sequence": 30,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 61,
+  "return_value": "",
+  "sequence": 31,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v6",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 65,
+  "return_value": "Ljava/lang/StringBuilder;#21",
+  "sequence": 32,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 69,
+  "return_value": "\"G02 unionR r2=0,0,10,10\"",
+  "sequence": 33,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 73,
+  "return_value": "",
+  "sequence": 34,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 78,
+  "return_value": "",
+  "sequence": 35,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.intersect",
+  "arguments": [
+   "p4294967280",
+   "v3",
+   "v3",
+   "v4",
+   "v4"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(IIII)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "intersect",
+  "pc": 81,
+  "return_value": "1",
+  "sequence": 36,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 89,
+  "return_value": "",
+  "sequence": 37,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 38,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 39,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 5,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#25",
+  "sequence": 40,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 5,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#25",
+  "sequence": 41,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 5,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#25",
+  "sequence": 42,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 5,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#25",
+  "sequence": 43,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 5,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#25",
+  "sequence": 44,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 5,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#25",
+  "sequence": 45,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 5,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"5,5,10,10\"",
+  "sequence": 46,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 92,
+  "return_value": "",
+  "sequence": 47,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v7",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 96,
+  "return_value": "Ljava/lang/StringBuilder;#24",
+  "sequence": 48,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v7"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 102,
+  "return_value": "Ljava/lang/StringBuilder;#24",
+  "sequence": 49,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 106,
+  "return_value": "Ljava/lang/StringBuilder;#24",
+  "sequence": 50,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 110,
+  "return_value": "\"G03 int4 a=5,5,10,10 ret=true\"",
+  "sequence": 51,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 114,
+  "return_value": "",
+  "sequence": 52,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 119,
+  "return_value": "",
+  "sequence": 53,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.intersect",
+  "arguments": [
+   "p4294967280",
+   "v4",
+   "v4",
+   "v6",
+   "v6"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(IIII)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "intersect",
+  "pc": 124,
+  "return_value": "0",
+  "sequence": 54,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 132,
+  "return_value": "",
+  "sequence": 55,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 56,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 57,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 6,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#28",
+  "sequence": 58,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 6,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#28",
+  "sequence": 59,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 6,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#28",
+  "sequence": 60,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 6,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#28",
+  "sequence": 61,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 6,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#28",
+  "sequence": 62,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 6,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#28",
+  "sequence": 63,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 6,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,10,10\"",
+  "sequence": 64,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 135,
+  "return_value": "",
+  "sequence": 65,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v8",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 139,
+  "return_value": "Ljava/lang/StringBuilder;#27",
+  "sequence": 66,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v7"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 143,
+  "return_value": "Ljava/lang/StringBuilder;#27",
+  "sequence": 67,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 147,
+  "return_value": "Ljava/lang/StringBuilder;#27",
+  "sequence": 68,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 151,
+  "return_value": "\"G04 int4false b=0,0,10,10 ret=false\"",
+  "sequence": 69,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 155,
+  "return_value": "",
+  "sequence": 70,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 160,
+  "return_value": "",
+  "sequence": 71,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.offset",
+  "arguments": [
+   "p4294967280",
+   "v3",
+   "v6"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(II)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "offset",
+  "pc": 164,
+  "return_value": "void",
+  "sequence": 72,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 171,
+  "return_value": "",
+  "sequence": 73,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 74,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 75,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#31",
+  "sequence": 76,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#31",
+  "sequence": 77,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#31",
+  "sequence": 78,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#31",
+  "sequence": 79,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#31",
+  "sequence": 80,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#31",
+  "sequence": 81,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 7,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,10,10\"",
+  "sequence": 82,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 174,
+  "return_value": "",
+  "sequence": 83,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v8",
+   "v9"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 178,
+  "return_value": "Ljava/lang/StringBuilder;#30",
+  "sequence": 84,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v8"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 182,
+  "return_value": "\"G05 offset c=0,0,10,10\"",
+  "sequence": 85,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 186,
+  "return_value": "",
+  "sequence": 86,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.offsetTo",
+  "arguments": [
+   "p4294967280",
+   "v8",
+   "v8"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(II)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "offsetTo",
+  "pc": 190,
+  "return_value": "void",
+  "sequence": 87,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 197,
+  "return_value": "",
+  "sequence": 88,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 89,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 90,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#33",
+  "sequence": 91,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#33",
+  "sequence": 92,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#33",
+  "sequence": 93,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#33",
+  "sequence": 94,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#33",
+  "sequence": 95,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#33",
+  "sequence": 96,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 8,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,10,10\"",
+  "sequence": 97,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 200,
+  "return_value": "",
+  "sequence": 98,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v9",
+   "v10"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 204,
+  "return_value": "Ljava/lang/StringBuilder;#32",
+  "sequence": 99,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v9"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 208,
+  "return_value": "\"G06 offsetTo c=0,0,10,10\"",
+  "sequence": 100,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 212,
+  "return_value": "",
+  "sequence": 101,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.inset",
+  "arguments": [
+   "p4294967280",
+   "v9",
+   "v10"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(II)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "inset",
+  "pc": 217,
+  "return_value": "void",
+  "sequence": 102,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 224,
+  "return_value": "",
+  "sequence": 103,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 104,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 105,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#35",
+  "sequence": 106,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#35",
+  "sequence": 107,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#35",
+  "sequence": 108,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#35",
+  "sequence": 109,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#35",
+  "sequence": 110,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#35",
+  "sequence": 111,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 9,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,10,10\"",
+  "sequence": 112,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 227,
+  "return_value": "",
+  "sequence": 113,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v12"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 231,
+  "return_value": "Ljava/lang/StringBuilder;#34",
+  "sequence": 114,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 235,
+  "return_value": "\"G07 inset c=0,0,10,10\"",
+  "sequence": 115,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 239,
+  "return_value": "",
+  "sequence": 116,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 246,
+  "return_value": "",
+  "sequence": 117,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 118,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 119,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 10,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#37",
+  "sequence": 120,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 10,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#37",
+  "sequence": 121,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 10,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#37",
+  "sequence": 122,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 10,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#37",
+  "sequence": 123,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 10,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#37",
+  "sequence": 124,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 10,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#37",
+  "sequence": 125,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 10,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,10,10\"",
+  "sequence": 126,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 249,
+  "return_value": "",
+  "sequence": 127,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v12"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 253,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 128,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v12"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 259,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 129,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.contains",
+  "arguments": [
+   "p4294967280",
+   "v12",
+   "v3"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(II)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "contains",
+  "pc": 264,
+  "return_value": "false",
+  "sequence": 130,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 268,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 131,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 274,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 132,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.contains",
+  "arguments": [
+   "p4294967280",
+   "v9",
+   "v12"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(II)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "contains",
+  "pc": 278,
+  "return_value": "false",
+  "sequence": 133,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 282,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 134,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 288,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 135,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.isEmpty",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "isEmpty",
+  "pc": 292,
+  "return_value": "0",
+  "sequence": 136,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 296,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 137,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 302,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 138,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 308,
+  "return_value": "",
+  "sequence": 139,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.isEmpty",
+  "arguments": [
+   "v13"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "isEmpty",
+  "pc": 311,
+  "return_value": "1",
+  "sequence": 140,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 315,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 141,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 321,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 142,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.centerX",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "centerX",
+  "pc": 325,
+  "return_value": "0",
+  "sequence": 143,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v14"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 329,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 144,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v14"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 335,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 145,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.centerY",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "centerY",
+  "pc": 339,
+  "return_value": "0",
+  "sequence": 146,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v15"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 343,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 147,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v15"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 349,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 148,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.width",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "width",
+  "pc": 353,
+  "return_value": "10",
+  "sequence": 149,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v15"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 357,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 150,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v15"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 363,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 151,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.height",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "height",
+  "pc": 367,
+  "return_value": "10",
+  "sequence": 152,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 371,
+  "return_value": "Ljava/lang/StringBuilder;#36",
+  "sequence": 153,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 375,
+  "return_value": "\"G08 c=0,0,10,10 contains(4,5)=false contains(2,4)=false isEmpty=false new isEmpty=true cx=0 cy=0 w=10 h=10\"",
+  "sequence": 154,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 379,
+  "return_value": "",
+  "sequence": 155,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 392,
+  "return_value": "",
+  "sequence": 156,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 397,
+  "return_value": "",
+  "sequence": 157,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.round",
+  "arguments": [
+   "p4294967280",
+   "v11"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(Landroid/graphics/Rect;)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "round",
+  "pc": 400,
+  "return_value": "void",
+  "sequence": 158,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 405,
+  "return_value": "",
+  "sequence": 159,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.roundOut",
+  "arguments": [
+   "p4294967280",
+   "v15"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(Landroid/graphics/Rect;)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "roundOut",
+  "pc": 408,
+  "return_value": "void",
+  "sequence": 160,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 415,
+  "return_value": "",
+  "sequence": 161,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 162,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 163,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 11,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#43",
+  "sequence": 164,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 11,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#43",
+  "sequence": 165,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 11,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#43",
+  "sequence": 166,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 11,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#43",
+  "sequence": 167,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 11,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#43",
+  "sequence": 168,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 11,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#43",
+  "sequence": 169,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 11,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,0,0\"",
+  "sequence": 170,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 418,
+  "return_value": "",
+  "sequence": 171,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 422,
+  "return_value": "Ljava/lang/StringBuilder;#42",
+  "sequence": 172,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 428,
+  "return_value": "Ljava/lang/StringBuilder;#42",
+  "sequence": 173,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 174,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 175,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 12,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#44",
+  "sequence": 176,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 12,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#44",
+  "sequence": 177,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 12,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#44",
+  "sequence": 178,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 12,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#44",
+  "sequence": 179,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 12,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#44",
+  "sequence": 180,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 12,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#44",
+  "sequence": 181,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 12,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0,0,0,0\"",
+  "sequence": 182,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 432,
+  "return_value": "",
+  "sequence": 183,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 436,
+  "return_value": "Ljava/lang/StringBuilder;#42",
+  "sequence": 184,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 440,
+  "return_value": "\"G09 round i1=0,0,0,0 roundOut i2=0,0,0,0\"",
+  "sequence": 185,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 444,
+  "return_value": "",
+  "sequence": 186,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 451,
+  "return_value": "",
+  "sequence": 187,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 454,
+  "return_value": "",
+  "sequence": 188,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 461,
+  "return_value": "",
+  "sequence": 189,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 190,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 191,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 13,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#48",
+  "sequence": 192,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 13,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#48",
+  "sequence": 193,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 13,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#48",
+  "sequence": 194,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 13,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#48",
+  "sequence": 195,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 13,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#48",
+  "sequence": 196,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 13,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#48",
+  "sequence": 197,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 13,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"1.000000,2.000000,3.000000,4.000000\"",
+  "sequence": 198,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.ff",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "ff",
+  "pc": 464,
+  "return_value": "",
+  "sequence": 199,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v6",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 468,
+  "return_value": "Ljava/lang/StringBuilder;#47",
+  "sequence": 200,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 472,
+  "return_value": "\"G11 ctorRect g=1.000000,2.000000,3.000000,4.000000\"",
+  "sequence": 201,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 476,
+  "return_value": "",
+  "sequence": 202,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 481,
+  "return_value": "",
+  "sequence": 203,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.sort",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "sort",
+  "pc": 484,
+  "return_value": "void",
+  "sequence": 204,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 491,
+  "return_value": "",
+  "sequence": 205,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 206,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 207,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 14,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#51",
+  "sequence": 208,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 14,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#51",
+  "sequence": 209,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 14,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#51",
+  "sequence": 210,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 14,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#51",
+  "sequence": 211,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 14,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#51",
+  "sequence": 212,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 14,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#51",
+  "sequence": 213,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 14,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"10,20,0,0\"",
+  "sequence": 214,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 494,
+  "return_value": "",
+  "sequence": 215,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v2",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 498,
+  "return_value": "Ljava/lang/StringBuilder;#50",
+  "sequence": 216,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 502,
+  "return_value": "\"G12 sort s=10,20,0,0\"",
+  "sequence": 217,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 506,
+  "return_value": "",
+  "sequence": 218,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 514,
+  "return_value": "",
+  "sequence": 219,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.inset",
+  "arguments": [
+   "p4294967280",
+   "v6",
+   "v11"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(FF)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "inset",
+  "pc": 521,
+  "return_value": "void",
+  "sequence": 220,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 528,
+  "return_value": "",
+  "sequence": 221,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 222,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 223,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 15,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#54",
+  "sequence": 224,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 15,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#54",
+  "sequence": 225,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 15,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#54",
+  "sequence": 226,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 15,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#54",
+  "sequence": 227,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 15,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#54",
+  "sequence": 228,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 15,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#54",
+  "sequence": 229,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 15,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0.000000,0.000000,10.000000,10.000000\"",
+  "sequence": 230,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.ff",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "ff",
+  "pc": 531,
+  "return_value": "",
+  "sequence": 231,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v6",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 535,
+  "return_value": "Ljava/lang/StringBuilder;#53",
+  "sequence": 232,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v6"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 539,
+  "return_value": "\"G13 sfInset=0.000000,0.000000,10.000000,10.000000\"",
+  "sequence": 233,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 543,
+  "return_value": "",
+  "sequence": 234,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.union",
+  "arguments": [
+   "p4294967280",
+   "v6",
+   "v6",
+   "v11",
+   "v11"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(FFFF)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "union",
+  "pc": 550,
+  "return_value": "void",
+  "sequence": 235,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 557,
+  "return_value": "",
+  "sequence": 236,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 237,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 238,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 16,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#56",
+  "sequence": 239,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 16,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#56",
+  "sequence": 240,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 16,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#56",
+  "sequence": 241,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 16,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#56",
+  "sequence": 242,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 16,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#56",
+  "sequence": 243,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 16,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#56",
+  "sequence": 244,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 16,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0.000000,0.000000,10.000000,10.000000\"",
+  "sequence": 245,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.ff",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "ff",
+  "pc": 560,
+  "return_value": "",
+  "sequence": 246,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v15",
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 564,
+  "return_value": "Ljava/lang/StringBuilder;#55",
+  "sequence": 247,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 568,
+  "return_value": "\"G14 sfUnion=0.000000,0.000000,10.000000,10.000000\"",
+  "sequence": 248,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 572,
+  "return_value": "",
+  "sequence": 249,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.intersect",
+  "arguments": [
+   "p4294967280",
+   "v6",
+   "v6",
+   "v11",
+   "v11"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(FFFF)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "intersect",
+  "pc": 575,
+  "return_value": "1",
+  "sequence": 250,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 583,
+  "return_value": "",
+  "sequence": 251,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 252,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 253,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 17,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#58",
+  "sequence": 254,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 17,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#58",
+  "sequence": 255,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 17,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#58",
+  "sequence": 256,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 17,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#58",
+  "sequence": 257,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 17,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#58",
+  "sequence": 258,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 17,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#58",
+  "sequence": 259,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 17,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"5.000000,5.000000,10.000000,10.000000\"",
+  "sequence": 260,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.ff",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "ff",
+  "pc": 586,
+  "return_value": "",
+  "sequence": 261,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v15",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 590,
+  "return_value": "Ljava/lang/StringBuilder;#57",
+  "sequence": 262,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v7"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 594,
+  "return_value": "Ljava/lang/StringBuilder;#57",
+  "sequence": 263,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 598,
+  "return_value": "Ljava/lang/StringBuilder;#57",
+  "sequence": 264,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 602,
+  "return_value": "\"G15 sfInt=5.000000,5.000000,10.000000,10.000000 ret=true\"",
+  "sequence": 265,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 606,
+  "return_value": "",
+  "sequence": 266,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 613,
+  "return_value": "",
+  "sequence": 267,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 268,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 269,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 18,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#60",
+  "sequence": 270,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 18,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#60",
+  "sequence": 271,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 18,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#60",
+  "sequence": 272,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 18,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#60",
+  "sequence": 273,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 18,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#60",
+  "sequence": 274,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 18,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#60",
+  "sequence": 275,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 18,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"5.000000,5.000000,10.000000,10.000000\"",
+  "sequence": 276,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.ff",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "ff",
+  "pc": 616,
+  "return_value": "",
+  "sequence": 277,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 620,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 278,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 626,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 279,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.contains",
+  "arguments": [
+   "p4294967280",
+   "v11",
+   "v11"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(FF)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "contains",
+  "pc": 632,
+  "return_value": "false",
+  "sequence": 280,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v15"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 636,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 281,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v15"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 642,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 282,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.contains",
+  "arguments": [
+   "p4294967280",
+   "v15",
+   "v11"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(FF)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "contains",
+  "pc": 648,
+  "return_value": "false",
+  "sequence": 283,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 652,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 284,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 658,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 285,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.width",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "()F",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "width",
+  "pc": 662,
+  "return_value": "5.000000f",
+  "sequence": 286,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 666,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 287,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 672,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 288,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.height",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "()F",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "height",
+  "pc": 676,
+  "return_value": "5.000000f",
+  "sequence": 289,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 680,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 290,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 684,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 291,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.centerX",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "()F",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "centerX",
+  "pc": 688,
+  "return_value": "0.000000f",
+  "sequence": 292,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 692,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 293,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v14"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 696,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 294,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.centerY",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "()F",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "centerY",
+  "pc": 700,
+  "return_value": "0.000000f",
+  "sequence": 295,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 704,
+  "return_value": "Ljava/lang/StringBuilder;#59",
+  "sequence": 296,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 708,
+  "return_value": "\"G16 sf=5.000000,5.000000,10.000000,10.000000 contains(6,6)=false contains(4,6)=false w=5.000000 h=5.000000 cx=0.000000 cy=0.000000\"",
+  "sequence": 297,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 712,
+  "return_value": "",
+  "sequence": 298,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Point;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Point;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 717,
+  "return_value": "",
+  "sequence": 299,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Point;.set",
+  "arguments": [
+   "p4294967280",
+   "v11",
+   "p4294967281"
+  ],
+  "class": "Landroid/graphics/Point;",
+  "descriptor": "(II)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "set",
+  "pc": 722,
+  "return_value": "void",
+  "sequence": 300,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Point;.offset",
+  "arguments": [
+   "p4294967280",
+   "v8",
+   "v8"
+  ],
+  "class": "Landroid/graphics/Point;",
+  "descriptor": "(II)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "offset",
+  "pc": 725,
+  "return_value": "void",
+  "sequence": 301,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Landroid/graphics/Point;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Point;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 730,
+  "return_value": "",
+  "sequence": 302,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 737,
+  "return_value": "",
+  "sequence": 303,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 304,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 305,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967294",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 19,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#64",
+  "sequence": 306,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967294",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 19,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#64",
+  "sequence": 307,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 19,
+  "method": "toString",
+  "pc": 23,
+  "return_value": "\"5,6\"",
+  "sequence": 308,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.pp",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "pp",
+  "pc": 740,
+  "return_value": "",
+  "sequence": 309,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 744,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 310,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 750,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 311,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 312,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 313,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967294",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 20,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#65",
+  "sequence": 314,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967294",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 20,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#65",
+  "sequence": 315,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 20,
+  "method": "toString",
+  "pc": 23,
+  "return_value": "\"0,0\"",
+  "sequence": 316,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.pp",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "pp",
+  "pc": 754,
+  "return_value": "",
+  "sequence": 317,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 758,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 318,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 764,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 319,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Point;.equals",
+  "arguments": [
+   "p4294967280",
+   "p4294967281"
+  ],
+  "class": "Landroid/graphics/Point;",
+  "descriptor": "(Ljava/lang/Object;)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "equals",
+  "pc": 768,
+  "return_value": "false",
+  "sequence": 320,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 772,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 321,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 778,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 322,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Point;.equals",
+  "arguments": [
+   "p4294967280",
+   "v11",
+   "v14"
+  ],
+  "class": "Landroid/graphics/Point;",
+  "descriptor": "(II)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "equals",
+  "pc": 784,
+  "return_value": "false",
+  "sequence": 323,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 788,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 324,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 794,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 325,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Point;.hashCode",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Point;",
+  "descriptor": "()I",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "hashCode",
+  "pc": 798,
+  "return_value": "1145056949",
+  "sequence": 326,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 807,
+  "return_value": "Ljava/lang/StringBuilder;#63",
+  "sequence": 327,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 811,
+  "return_value": "\"G17 p=5,6 q=0,0 eq=false eq(int,int)=false hx=true\"",
+  "sequence": 328,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 815,
+  "return_value": "",
+  "sequence": 329,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/PointF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/PointF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 822,
+  "return_value": "",
+  "sequence": 330,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/PointF;.set",
+  "arguments": [
+   "p4294967280",
+   "p4294967281",
+   "v11"
+  ],
+  "class": "Landroid/graphics/PointF;",
+  "descriptor": "(FF)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "set",
+  "pc": 829,
+  "return_value": "void",
+  "sequence": 331,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/PointF;.offset",
+  "arguments": [
+   "p4294967280",
+   "p4294967281",
+   "p4294967281"
+  ],
+  "class": "Landroid/graphics/PointF;",
+  "descriptor": "(FF)V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "offset",
+  "pc": 834,
+  "return_value": "void",
+  "sequence": 332,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Landroid/graphics/PointF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/PointF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 841,
+  "return_value": "",
+  "sequence": 333,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 848,
+  "return_value": "",
+  "sequence": 334,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 335,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 336,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967294",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 21,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#69",
+  "sequence": 337,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967294",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 21,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#69",
+  "sequence": 338,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 21,
+  "method": "toString",
+  "pc": 23,
+  "return_value": "\"3.500000,4.500000\"",
+  "sequence": 339,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.pf",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "pf",
+  "pc": 851,
+  "return_value": "",
+  "sequence": 340,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v14"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 855,
+  "return_value": "Ljava/lang/StringBuilder;#68",
+  "sequence": 341,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 859,
+  "return_value": "Ljava/lang/StringBuilder;#68",
+  "sequence": 342,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/PointF;.equals",
+  "arguments": [
+   "p4294967280",
+   "p4294967281"
+  ],
+  "class": "Landroid/graphics/PointF;",
+  "descriptor": "(Ljava/lang/Object;)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "equals",
+  "pc": 863,
+  "return_value": "false",
+  "sequence": 343,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 867,
+  "return_value": "Ljava/lang/StringBuilder;#68",
+  "sequence": 344,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 871,
+  "return_value": "\"G18 pf=3.500000,4.500000 eq=false\"",
+  "sequence": 345,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 875,
+  "return_value": "",
+  "sequence": 346,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 880,
+  "return_value": "",
+  "sequence": 347,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 885,
+  "return_value": "",
+  "sequence": 348,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 892,
+  "return_value": "",
+  "sequence": 349,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 350,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 351,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 22,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#73",
+  "sequence": 352,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 22,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#73",
+  "sequence": 353,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 22,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#73",
+  "sequence": 354,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 22,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#73",
+  "sequence": 355,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 22,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#73",
+  "sequence": 356,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(I)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 22,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#73",
+  "sequence": 357,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 22,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"1,2,3,4\"",
+  "sequence": 358,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.rr",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "rr",
+  "pc": 895,
+  "return_value": "",
+  "sequence": 359,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v14"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 899,
+  "return_value": "Ljava/lang/StringBuilder;#72",
+  "sequence": 360,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "v13"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 903,
+  "return_value": "Ljava/lang/StringBuilder;#72",
+  "sequence": 361,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.equals",
+  "arguments": [
+   "p4294967280",
+   "p4294967281"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "(Ljava/lang/Object;)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "equals",
+  "pc": 907,
+  "return_value": "false",
+  "sequence": 362,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v11",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 911,
+  "return_value": "Ljava/lang/StringBuilder;#72",
+  "sequence": 363,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 915,
+  "return_value": "\"G19 e1=1,2,3,4 eq=false\"",
+  "sequence": 364,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 919,
+  "return_value": "",
+  "sequence": 365,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 924,
+  "return_value": "",
+  "sequence": 366,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 929,
+  "return_value": "",
+  "sequence": 367,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 936,
+  "return_value": "",
+  "sequence": 368,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.setIntersect",
+  "arguments": [
+   "p4294967280",
+   "p4294967281",
+   "v2"
+  ],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "(Landroid/graphics/RectF;Landroid/graphics/RectF;)Z",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "setIntersect",
+  "pc": 939,
+  "return_value": "false",
+  "sequence": 369,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 947,
+  "return_value": "",
+  "sequence": 370,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/String;.valueOf",
+  "arguments": [],
+  "class": "Ljava/lang/String;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "valueOf",
+  "pc": 4,
+  "return_value": "",
+  "sequence": 371,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 8,
+  "return_value": "",
+  "sequence": 372,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 23,
+  "method": "append",
+  "pc": 13,
+  "return_value": "Ljava/lang/StringBuilder;#78",
+  "sequence": 373,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 23,
+  "method": "append",
+  "pc": 19,
+  "return_value": "Ljava/lang/StringBuilder;#78",
+  "sequence": 374,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 23,
+  "method": "append",
+  "pc": 23,
+  "return_value": "Ljava/lang/StringBuilder;#78",
+  "sequence": 375,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 23,
+  "method": "append",
+  "pc": 29,
+  "return_value": "Ljava/lang/StringBuilder;#78",
+  "sequence": 376,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v1"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 23,
+  "method": "append",
+  "pc": 33,
+  "return_value": "Ljava/lang/StringBuilder;#78",
+  "sequence": 377,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967293",
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(F)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 23,
+  "method": "append",
+  "pc": 39,
+  "return_value": "Ljava/lang/StringBuilder;#78",
+  "sequence": 378,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "v3"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 23,
+  "method": "toString",
+  "pc": 43,
+  "return_value": "\"0.000000,0.000000,0.000000,0.000000\"",
+  "sequence": 379,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.ff",
+  "arguments": [],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "ff",
+  "pc": 950,
+  "return_value": "",
+  "sequence": 380,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "v2",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 954,
+  "return_value": "Ljava/lang/StringBuilder;#77",
+  "sequence": 381,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "v7"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 958,
+  "return_value": "Ljava/lang/StringBuilder;#77",
+  "sequence": 382,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Z)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 962,
+  "return_value": "Ljava/lang/StringBuilder;#77",
+  "sequence": 383,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 966,
+  "return_value": "\"G20 setIntersect out=0.000000,0.000000,0.000000,0.000000 ret=false\"",
+  "sequence": 384,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 970,
+  "return_value": "",
+  "sequence": 385,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 975,
+  "return_value": "",
+  "sequence": 386,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 982,
+  "return_value": "",
+  "sequence": 387,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 985,
+  "return_value": "Ljava/lang/StringBuilder;#80",
+  "sequence": 388,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "v2"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 991,
+  "return_value": "Ljava/lang/StringBuilder;#80",
+  "sequence": 389,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/Rect;.toShortString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Landroid/graphics/Rect;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toShortString",
+  "pc": 995,
+  "return_value": "null",
+  "sequence": 390,
+  "status": "STUBBED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 999,
+  "return_value": "Ljava/lang/StringBuilder;#80",
+  "sequence": 391,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 1005,
+  "return_value": "Ljava/lang/StringBuilder;#80",
+  "sequence": 392,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 1009,
+  "return_value": "\"G21 toString=[Landroid/graphics/Rect;@79] toShort=[null]\"",
+  "sequence": 393,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 1013,
+  "return_value": "",
+  "sequence": 394,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/graphics/RectF;.<init>",
+  "arguments": [],
+  "class": "Landroid/graphics/RectF;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1024,
+  "return_value": "",
+  "sequence": 395,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.<init>",
+  "arguments": [],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "<init>",
+  "pc": 1031,
+  "return_value": "",
+  "sequence": 396,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967281",
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 1034,
+  "return_value": "Ljava/lang/StringBuilder;#82",
+  "sequence": 397,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.append",
+  "arguments": [
+   "p4294967280",
+   "p4294967281"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "append",
+  "pc": 1040,
+  "return_value": "Ljava/lang/StringBuilder;#82",
+  "sequence": 398,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Ljava/lang/StringBuilder;.toString",
+  "arguments": [
+   "p4294967280"
+  ],
+  "class": "Ljava/lang/StringBuilder;",
+  "descriptor": "()Ljava/lang/String;",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "toString",
+  "pc": 1044,
+  "return_value": "\"G22 toStringF=[Landroid/graphics/RectF;@81]\"",
+  "sequence": 399,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 1048,
+  "return_value": "",
+  "sequence": 400,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Landroid/util/Log;.i",
+  "arguments": [],
+  "class": "Landroid/util/Log;",
+  "descriptor": "",
+  "execution_us": 0.0,
+  "frame_id": 0,
+  "method": "i",
+  "pc": 1053,
+  "return_value": "",
+  "sequence": 401,
+  "status": "IMPLEMENTED"
+ },
+ {
+  "api": "Lcom/example/m49geo/GeoActivity;.finish",
+  "arguments": [
+   "Lcom/example/m49geo/GeoActivity;#15"
+  ],
+  "class": "Lcom/example/m49geo/GeoActivity;",
+  "descriptor": "()V",
+  "execution_us": 0.0,
+  "frame_id": 2,
+  "method": "finish",
+  "pc": 1056,
+  "return_value": "void",
+  "sequence": 402,
+  "status": "IMPLEMENTED"
+ }
+]

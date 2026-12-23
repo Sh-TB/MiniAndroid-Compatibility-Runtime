@@ -111,9 +111,31 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                           method == "equals" || method == "negate")) {
             if (method == "<init>") {
                 // Point() → (0,0) / (0f,0f); Point(x,y) → the given pair.
+                // F-NEW-938b (M49): Point(Point)/PointF(Point) copy ctors —
+                // the probe pinned q=0,0 for `new Point(p)`; copy both
+                // coordinates off the source object (type-flexible read).
                 if (args.size() >= 3) {
                     heap_.set_object_field(recv, "x", args[1]);
                     heap_.set_object_field(recv, "y", args[2]);
+                } else if (args.size() == 2 &&
+                           args[1].type == DalvikType::OBJECT_REF &&
+                           args[1].object_id != 0) {
+                    const uint32_t src = args[1].object_id;
+                    for (const char* f : {"x", "y"}) {
+                        auto v = heap_.get_object_field(src, f);
+                        if (v.has_value()) {
+                            heap_.set_object_field(
+                                recv, f,
+                                is_ptf ? DalvikValue::make_float(
+                                             v->type == DalvikType::FLOAT32
+                                                 ? v->float_val
+                                                 : (float)v->int_val)
+                                       : DalvikValue::make_int(
+                                             v->type == DalvikType::INT32
+                                                 ? v->int_val
+                                                 : (int32_t)v->float_val));
+                        }
+                    }
                 } else {
                     heap_.set_object_field(
                         recv, "x",
@@ -186,6 +208,33 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 // AOSP Point.equals: same class && x==x && y==y (Object
                 // identity law first — different runtime classes are never
                 // equal; the engine's heap classes carry the exact type).
+                // F-NEW-938c (M49): the 2-scalar overloads
+                // equals(int x, int y) / equals(float x, float y) — the
+                // probe pinned them answering false (typed-default tail).
+                if (args.size() >= 3 &&
+                    (args[1].type == DalvikType::INT32 ||
+                     args[1].type == DalvikType::FLOAT32) &&
+                    (args[2].type == DalvikType::INT32 ||
+                     args[2].type == DalvikType::FLOAT32)) {
+                    auto as_f = [](const DalvikValue& v) -> float {
+                        if (v.type == DalvikType::FLOAT32) return v.float_val;
+                        if (v.type == DalvikType::INT32) return (float)v.int_val;
+                        return 0.f;
+                    };
+                    auto ax = heap_.get_object_field(recv, "x");
+                    auto ay = heap_.get_object_field(recv, "y");
+                    const bool eqs =
+                        ax.has_value() && ay.has_value() &&
+                        as_f(args[1]) == (ax->type == DalvikType::FLOAT32
+                                              ? ax->float_val
+                                              : (float)ax->int_val) &&
+                        as_f(args[2]) == (ay->type == DalvikType::FLOAT32
+                                              ? ay->float_val
+                                              : (float)ay->int_val);
+                    result = DalvikValue::make_bool(eqs);
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
                 bool eq = false;
                 if (args.size() >= 2 &&
                     args[1].type == DalvikType::OBJECT_REF &&
@@ -400,6 +449,378 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             }
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // F-NEW-938 (M49, the F777-3 follow-up): the Rect/RectF/Point/PointF
+    // GEOMETRY-MUTATOR FAMILY law. Probe-pinned on main `0b104aa8`
+    // (m49geo_probe.apk, run/m49/probe_geo2): pre-law, every mutator
+    // below was a SILENT NO-OP (fields untouched) or a typed-default —
+    // union(IIII) kept (0,0,10,10); offset/offsetTo/inset no-ops;
+    // contains answered false; centerX/centerY answered 0; equals
+    // answered false on identical rects; toString printed the default
+    // object form; toShortString answered null; round/roundOut left the
+    // out-rect (0,0,0,0); sort no-op; setIntersect answered false;
+    // Point(Point)/PointF(Point) copy ctors stored (0,0); Point.offset/
+    // PointF.offset no-ops. Only set() (F-NEW-897), intersect booleans
+    // (this TU), width/height, isEmpty and RectF(Rect) worked.
+    // AOSP sources: Rect.java / RectF.java / Point.java / PointF.java.
+    // ────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/graphics/Rect;" ||
+        class_name == "Landroid/graphics/RectF;") {
+        const bool is_rectf_938 = class_name == "Landroid/graphics/RectF;";
+        const uint32_t recv938 =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        // Type-flexible field readers/writers (the intersect-law shape).
+        auto num_of_938 = [&](uint32_t obj, const char* f) -> float {
+            if (obj == 0) return 0.f;
+            auto v = heap_.get_object_field(obj, f);
+            if (!v.has_value()) return 0.f;
+            if (v->type == DalvikType::FLOAT32) return v->float_val;
+            if (v->type == DalvikType::INT32) return (float)v->int_val;
+            return 0.f;
+        };
+        auto self_num_938 = [&](const char* f) -> float {
+            return num_of_938(recv938, f);
+        };
+        auto num_arg_938 = [&](size_t i) -> float {
+            if (i >= args.size()) return 0.f;
+            const DalvikValue& v = args[i];
+            if (v.type == DalvikType::FLOAT32) return v.float_val;
+            if (v.type == DalvikType::INT32) return (float)v.int_val;
+            return 0.f;
+        };
+        auto arg_is_obj_938 = [&](size_t i) -> bool {
+            return i < args.size() && args[i].type == DalvikType::OBJECT_REF &&
+                   args[i].object_id != 0;
+        };
+        auto store_938 = [&](const char* f, float value) {
+            if (recv938 == 0) return;
+            heap_.set_object_field(
+                recv938, f,
+                is_rectf_938 ? DalvikValue::make_float(value)
+                             : DalvikValue::make_int((int32_t)value));
+        };
+        if (recv938 != 0) {
+            // -- mutators --------------------------------------------------
+            if (method == "union") {
+                // AOSP union(x,y): expand to contain the point.
+                // union(l,t,r,b): expand to contain the rect.
+                // union(Rect o): read the operand's fields.
+                float l, t, r, b;
+                if (args.size() >= 5) {
+                    l = num_arg_938(1); t = num_arg_938(2);
+                    r = num_arg_938(3); b = num_arg_938(4);
+                } else if (args.size() >= 3) {
+                    l = num_arg_938(1); t = num_arg_938(2);
+                    r = l; b = t;
+                } else if (arg_is_obj_938(1)) {
+                    const uint32_t o = args[1].object_id;
+                    l = num_of_938(o, "left");  t = num_of_938(o, "top");
+                    r = num_of_938(o, "right"); b = num_of_938(o, "bottom");
+                } else {
+                    return false;  // unrecognized shape → honest fall-through
+                }
+                if (l < self_num_938("left"))   store_938("left", l);
+                if (t < self_num_938("top"))    store_938("top", t);
+                if (r > self_num_938("right"))  store_938("right", r);
+                if (b > self_num_938("bottom")) store_938("bottom", b);
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "offset" && (args.size() >= 3)) {
+                const float dx = num_arg_938(1), dy = num_arg_938(2);
+                store_938("left",   self_num_938("left") + dx);
+                store_938("top",    self_num_938("top") + dy);
+                store_938("right",  self_num_938("right") + dx);
+                store_938("bottom", self_num_938("bottom") + dy);
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "offsetTo" && (args.size() >= 3)) {
+                // AOSP order: right/bottom computed from the OLD width/
+                // height first, then left/top overwritten.
+                const float x = num_arg_938(1), y = num_arg_938(2);
+                const float w = self_num_938("right") - self_num_938("left");
+                const float h = self_num_938("bottom") - self_num_938("top");
+                store_938("right",  x + w);
+                store_938("bottom", y + h);
+                store_938("left",   x);
+                store_938("top",    y);
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "inset") {
+                if (args.size() >= 5) {  // inset(l,t,r,b)
+                    const float dl = num_arg_938(1), dt = num_arg_938(2);
+                    const float dr = num_arg_938(3), db = num_arg_938(4);
+                    store_938("left",   self_num_938("left") + dl);
+                    store_938("top",    self_num_938("top") + dt);
+                    store_938("right",  self_num_938("right") - dr);
+                    store_938("bottom", self_num_938("bottom") - db);
+                } else if (args.size() >= 3) {  // inset(dx,dy)
+                    const float dx = num_arg_938(1), dy = num_arg_938(2);
+                    store_938("left",   self_num_938("left") + dx);
+                    store_938("top",    self_num_938("top") + dy);
+                    store_938("right",  self_num_938("right") - dx);
+                    store_938("bottom", self_num_938("bottom") - dy);
+                } else {
+                    return false;
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "sort") {  // AOSP: swap inverted axes only.
+                const float l = self_num_938("left"), r = self_num_938("right");
+                const float t = self_num_938("top"),  b = self_num_938("bottom");
+                if (l > r) { store_938("left", r); store_938("right", l); }
+                if (t > b) { store_938("top", b);  store_938("bottom", t); }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "setIntersect" && args.size() >= 3 &&
+                arg_is_obj_938(1) && arg_is_obj_938(2)) {
+                const uint32_t a_id = args[1].object_id;
+                const uint32_t b_id = args[2].object_id;
+                const float al = num_of_938(a_id, "left"), at = num_of_938(a_id, "top");
+                const float ar = num_of_938(a_id, "right"), ab = num_of_938(a_id, "bottom");
+                const float bl = num_of_938(b_id, "left"), bt = num_of_938(b_id, "top");
+                const float br = num_of_938(b_id, "right"), bb = num_of_938(b_id, "bottom");
+                if (al < br && bl < ar && at < bb && bt < ab) {
+                    float l = bl > al ? bl : al;  float t = bt > at ? bt : at;
+                    float r = br < ar ? br : ar;  float b = bb < ab ? bb : ab;
+                    store_938("left", l);   store_938("top", t);
+                    store_938("right", r);  store_938("bottom", b);
+                    result = DalvikValue::make_int(1);
+                } else {
+                    result = DalvikValue::make_int(0);
+                }
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            // -- accessors -------------------------------------------------
+            if (method == "contains") {
+                bool hit = false;
+                const float sl = self_num_938("left"), st = self_num_938("top");
+                const float sr = self_num_938("right"), sb = self_num_938("bottom");
+                if (args.size() >= 5) {  // contains(l,t,r,b)
+                    const float l = num_arg_938(1), t = num_arg_938(2);
+                    const float r = num_arg_938(3), b = num_arg_938(4);
+                    // AOSP: this.left <= l && t <= this.bottom && r <=
+                    // this.right && b <= this.bottom && this.left <= r &&
+                    // r <= this.right && this.top <= t && t <= this.bottom
+                    // && this.left <= l && l <= this.right && this.top <=
+                    // b && b <= this.bottom
+                    hit = sl <= l && t <= sb && r <= sr && b <= sb &&
+                          sl <= r && r <= sr && st <= t && t <= sb &&
+                          sl <= l && l <= sr && st <= b && b <= sb;
+                } else if (args.size() >= 3) {  // contains(x,y)
+                    const float x = num_arg_938(1), y = num_arg_938(2);
+                    hit = sl <= x && x <= sr && st <= y && y <= sb;
+                } else if (arg_is_obj_938(1)) {
+                    const float l = num_of_938(args[1].object_id, "left");
+                    const float t = num_of_938(args[1].object_id, "top");
+                    const float r = num_of_938(args[1].object_id, "right");
+                    const float b = num_of_938(args[1].object_id, "bottom");
+                    hit = sl <= l && t <= sb && r <= sr && b <= sb &&
+                          sl <= r && r <= sr && st <= t && t <= sb &&
+                          sl <= l && l <= sr && st <= b && b <= sb;
+                }
+                result = DalvikValue::make_int(hit ? 1 : 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "centerX" || method == "centerY") {
+                const bool x_axis = method == "centerX";
+                float v;
+                if (is_rectf_938) {
+                    v = x_axis ? (self_num_938("left") + self_num_938("right")) * 0.5f
+                               : (self_num_938("top") + self_num_938("bottom")) * 0.5f;
+                    result = DalvikValue::make_float(v);
+                } else {
+                    // AOSP: (left + right) >> 1 — arithmetic shift.
+                    const int32_t a = x_axis ? (int32_t)self_num_938("left")
+                                             : (int32_t)self_num_938("top");
+                    const int32_t c = x_axis ? (int32_t)self_num_938("right")
+                                             : (int32_t)self_num_938("bottom");
+                    result = DalvikValue::make_int((a + c) >> 1);
+                }
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "exactCenterX" || method == "exactCenterY") {
+                const bool x_axis = method == "exactCenterX";
+                const float v = x_axis
+                    ? (self_num_938("left") + self_num_938("right")) * 0.5f
+                    : (self_num_938("top") + self_num_938("bottom")) * 0.5f;
+                result = DalvikValue::make_float(v);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "equals" && args.size() >= 2) {
+                bool eq = false;
+                if (arg_is_obj_938(1)) {
+                    const uint32_t o = args[1].object_id;
+                    // Heap classes carry the exact type — different
+                    // runtime classes are never equal.
+                    eq = num_of_938(o, "left") == self_num_938("left") &&
+                         num_of_938(o, "top") == self_num_938("top") &&
+                         num_of_938(o, "right") == self_num_938("right") &&
+                         num_of_938(o, "bottom") == self_num_938("bottom");
+                }
+                result = DalvikValue::make_int(eq ? 1 : 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "hashCode") {
+                // AOSP Rect: 31-chain over the 4 ints (seed left).
+                // AOSP RectF: 31 + floatToBits(left != +0.0f), chained.
+                int32_t h;
+                if (is_rectf_938) {
+                    auto bits = [](float f) -> int32_t {
+                        int32_t i;
+                        std::memcpy(&i, &f, sizeof i);
+                        return i;
+                    };
+                    h = 31 + (self_num_938("left") != 0.0f
+                                  ? bits(self_num_938("left")) : 0);
+                    h = 31 * h + (self_num_938("top") != 0.0f
+                                      ? bits(self_num_938("top")) : 0);
+                    h = 31 * h + (self_num_938("right") != 0.0f
+                                      ? bits(self_num_938("right")) : 0);
+                    h = 31 * h + (self_num_938("bottom") != 0.0f
+                                      ? bits(self_num_938("bottom")) : 0);
+                } else {
+                    h = (int32_t)self_num_938("left");
+                    h = 31 * h + (int32_t)self_num_938("top");
+                    h = 31 * h + (int32_t)self_num_938("right");
+                    h = 31 * h + (int32_t)self_num_938("bottom");
+                }
+                result = DalvikValue::make_int(h);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "toString" || method == "toShortString") {
+                // Java-float shortest-form for the common corpus values:
+                // integral → "N.0"; else %.6g (Java prints e.g. "0.5").
+                auto jf = [](float v) -> std::string {
+                    if (v == (float)((int64_t)v) &&
+                        (v > -1e9f && v < 1e9f)) {
+                        char buf[32];
+                        snprintf(buf, sizeof buf, "%lld.0",
+                                 (long long)(int64_t)v);
+                        return buf;
+                    }
+                    char buf[32];
+                    snprintf(buf, sizeof buf, "%.6g", (double)v);
+                    return buf;
+                };
+                auto coord = [&](const char* f) -> std::string {
+                    return is_rectf_938 ? jf(self_num_938(f))
+                                        : std::to_string((int32_t)self_num_938(f));
+                };
+                std::string out;
+                if (method == "toString") {
+                    out = (is_rectf_938 ? "RectF(" : "Rect(") +
+                          coord("left") + ", " + coord("top") + ", " +
+                          coord("right") + ", " + coord("bottom") + ")";
+                } else {
+                    out = "[" + coord("left") + "," + coord("top") + "," +
+                          coord("right") + "," + coord("bottom") + "]";
+                }
+                result = DalvikValue::make_string(out, 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (is_rectf_938 && (method == "round" || method == "roundOut") &&
+                args.size() >= 2 && arg_is_obj_938(1)) {
+                const uint32_t dst = args[1].object_id;
+                if (dst != 0) {
+                    const float l = self_num_938("left"), t = self_num_938("top");
+                    const float r = self_num_938("right"), b = self_num_938("bottom");
+                    auto out_store = [&](const char* f, float v) {
+                        heap_.set_object_field(dst, f,
+                                                DalvikValue::make_int((int32_t)v));
+                    };
+                    if (method == "round") {  // AOSP: (int)floor(x + 0.5f)
+                        out_store("left",   std::floor(l + 0.5f));
+                        out_store("top",    std::floor(t + 0.5f));
+                        out_store("right",  std::floor(r + 0.5f));
+                        out_store("bottom", std::floor(b + 0.5f));
+                    } else {  // roundOut: floor(l/t), ceil(r/b)
+                        out_store("left",   std::floor(l));
+                        out_store("top",    std::floor(t));
+                        out_store("right",  std::ceil(r));
+                        out_store("bottom", std::ceil(b));
+                    }
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+    }
+    // F-NEW-938b: Point/PointF offset + the copy ctors (the F-NEW-776b
+    // <init> arm stored (0,0) for the 1-arg copy shape; offset had no arm
+    // at all — probe: G17 q=0,0 / p stayed (5,6) after offset).
+    if (class_name == "Landroid/graphics/Point;" ||
+        class_name == "Landroid/graphics/PointF;") {
+        const bool is_ptf_938 = class_name == "Landroid/graphics/PointF;";
+        const uint32_t recv938 =
+            (!args.empty() && args[0].type == DalvikType::OBJECT_REF)
+                ? args[0].object_id : 0;
+        auto pt_num_of = [&](uint32_t obj, const char* f) -> float {
+            if (obj == 0) return 0.f;
+            auto v = heap_.get_object_field(obj, f);
+            if (!v.has_value()) return 0.f;
+            if (v->type == DalvikType::FLOAT32) return v->float_val;
+            if (v->type == DalvikType::INT32) return (float)v->int_val;
+            return 0.f;
+        };
+        if (recv938 != 0) {
+            if (method == "<init>" && args.size() == 2 &&
+                args[1].type == DalvikType::OBJECT_REF && args[1].object_id != 0) {
+                // Point(Point p) / PointF(Point p): copy both coordinates.
+                const uint32_t src = args[1].object_id;
+                const float x = pt_num_of(src, "x"), y = pt_num_of(src, "y");
+                heap_.set_object_field(recv938, "x",
+                    is_ptf_938 ? DalvikValue::make_float(x)
+                               : DalvikValue::make_int((int32_t)x));
+                heap_.set_object_field(recv938, "y",
+                    is_ptf_938 ? DalvikValue::make_float(y)
+                               : DalvikValue::make_int((int32_t)y));
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "offset" && args.size() >= 3) {
+                auto arg_f = [&](size_t i) -> float {
+                    const DalvikValue& v = args[i];
+                    if (v.type == DalvikType::FLOAT32) return v.float_val;
+                    if (v.type == DalvikType::INT32) return (float)v.int_val;
+                    return 0.f;
+                };
+                const float ddx = arg_f(1), ddy = arg_f(2);
+                auto cur = [&](const char* f) -> float {
+                    return pt_num_of(recv938, f);
+                };
+                heap_.set_object_field(recv938, "x",
+                    is_ptf_938 ? DalvikValue::make_float(cur("x") + ddx)
+                               : DalvikValue::make_int((int32_t)(cur("x") + ddx)));
+                heap_.set_object_field(recv938, "y",
+                    is_ptf_938 ? DalvikValue::make_float(cur("y") + ddy)
+                               : DalvikValue::make_int((int32_t)(cur("y") + ddy)));
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
         }
     }
 

@@ -19930,6 +19930,29 @@ bool DalvikExecutionEngine::dispatch_view_lifecycle_once(
     }
     node->f096_lifecycle_done = true;
 
+    // ── F-NEW-934 (M49; recovered from the independent A1 lab's #695
+    // evidence, commit 391473bb — push-blocked 403, never on main):
+    // AOSP View.layout(l,t,r,b) runs setFrame(l,t,r,b) BEFORE onLayout —
+    // View.java: `boolean changed = setFrame(l, t, r, b); if (changed
+    // || …) onLayout(changed, l, t, r, b);`. Pre-law this dispatcher
+    // invoked the DEX onMeasure/onLayout WITHOUT materializing the
+    // frame, so every getWidth()/getHeight() INSIDE the DEX layout code
+    // (the chess evidence: GridLayoutManager.o1 built every card's
+    // height spec from RecyclerView.getHeight()==0 → 72 zero-height
+    // views) answered 0. Write the frame first — the engine layout
+    // stage re-writes the same values later (idempotent, same store).
+    node->measured_left = l;
+    node->measured_top = t;
+    node->measured_right = r;
+    node->measured_bottom = b;
+    node->measured_width = r - l;
+    node->measured_height = b - t;
+    node->x = l;
+    node->y = t;
+    node->width = r - l;
+    node->height = b - t;
+    node->laid_out = true;
+
     std::string cls = node->class_desc;
     if (!cls.empty() && cls[0] == 'L' && cls.find('.') != std::string::npos) {
         std::string norm = "L";
@@ -20023,6 +20046,20 @@ bool DalvikExecutionEngine::dispatch_view_relayout(
     // R-NEW-441 degenerate-frame gate (same law as the one-shot dispatch):
     // a 0x0 frame is never a laid-out window on real Android.
     if (r - l <= 0 && b - t <= 0) return false;
+    // ── F-NEW-934 (M49, the same recovered law on the R-466 relayout
+    // arm): setFrame BEFORE the DEX onLayout — see the one-shot
+    // dispatcher for the AOSP derivation (View.java layout order).
+    node->measured_left = l;
+    node->measured_top = t;
+    node->measured_right = r;
+    node->measured_bottom = b;
+    node->measured_width = r - l;
+    node->measured_height = b - t;
+    node->x = l;
+    node->y = t;
+    node->width = r - l;
+    node->height = b - t;
+    node->laid_out = true;
     // Only views whose DEX chain actually overrides onLayout.
     std::string cls = node->class_desc;
     if (!cls.empty() && cls[0] == 'L' && cls.find('.') != std::string::npos) {

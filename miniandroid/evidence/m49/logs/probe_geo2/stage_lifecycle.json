@@ -1,0 +1,26 @@
+{
+ "schema": "miniandroid.stage_lifecycle.v1",
+ "package": "com.example.m49geo",
+ "apk_path": "/home/z/my-project/run/m49/probes/m49geo_probe.apk",
+ "stages": [
+  {"stage": "APK_DISCOVERY", "state": "PASSED", "detail": "", "settled_ms": 0},
+  {"stage": "ZIP_INSPECTION", "state": "PASSED", "detail": "", "settled_ms": 0},
+  {"stage": "MANIFEST_DECODE", "state": "PASSED", "detail": "com.example.m49geo", "settled_ms": 0},
+  {"stage": "RESOURCE_TABLE_DECODE", "state": "PASSED", "detail": "resources.arsc parsed (564 bytes)", "settled_ms": 2},
+  {"stage": "DEX_PARSE", "state": "PASSED", "detail": "1 DEX file(s)", "settled_ms": 1},
+  {"stage": "CLASS_LOADING", "state": "PASSED", "detail": "", "settled_ms": 59},
+  {"stage": "APP_INSTANTIATION", "state": "PASSED", "detail": "application bound (R341-APP law; 971 instructions executed)", "settled_ms": 83},
+  {"stage": "APP_INITIALIZATION", "state": "PASSED", "detail": "application <init>/attach/onCreate executed", "settled_ms": 83},
+  {"stage": "ACTIVITY_RESOLUTION", "state": "PASSED", "detail": "com.example.m49geo.GeoActivity", "settled_ms": 59},
+  {"stage": "ACTIVITY_CONSTRUCTION", "state": "PASSED", "detail": "activity <init> + attachBaseContext (performLaunchActivity law)", "settled_ms": 83},
+  {"stage": "ACTIVITY_LIFECYCLE", "state": "PASSED", "detail": "onCreate/onStart/onResume executed as DEX bytecode (entry-time provenance)", "settled_ms": 83},
+  {"stage": "VIEW_CONSTRUCTION", "state": "PASSED", "detail": "content view tree built from DEX execution", "settled_ms": 83},
+  {"stage": "VIEW_MEASUREMENT", "state": "PARTIAL", "detail": "content view exists; no measure pass recorded (census)", "settled_ms": 95},
+  {"stage": "VIEW_LAYOUT", "state": "PARTIAL", "detail": "content view exists; no layout pass recorded (census)", "settled_ms": 95},
+  {"stage": "WINDOW_ATTACHMENT", "state": "PARTIAL", "detail": "content view present; authoritative root not resolved", "settled_ms": 95},
+  {"stage": "FIRST_RENDER", "state": "PARTIAL", "detail": "render stage passed; census recorded no draw walk", "settled_ms": 95},
+  {"stage": "FIRST_VISIBLE_FRAME", "state": "PARTIAL", "detail": "frame analysis: NO_ROOT", "settled_ms": 304},
+  {"stage": "INTERACTION", "state": "PARTIAL", "detail": "interaction stages ran — see trace.jsonl interaction rows and frames/manifest.json for the per-gesture outcomes", "settled_ms": 1787}
+ ],
+ "failure_frontier": { "state": "none (no stage failed)"}
+}

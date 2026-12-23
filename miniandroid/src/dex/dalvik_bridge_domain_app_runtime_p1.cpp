@@ -3464,6 +3464,87 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── F-NEW-935 (M49; recovered from the independent A1 lab's #695
+    // evidence, commit 391473bb — push-blocked 403, never on main; the
+    // A1 first cut landed in the dead w19 chain and never routed):
+    // RecyclerView.setAdapter — the AOSP adapter protocol, driven on the
+    // REAL DEX through the LIVE p1 chain:
+    //   getItemCount() → onCreateViewHolder(parent, 0) → the ViewHolder's
+    //   itemView field → onBindViewHolder(vh, pos) → addChild(rv, view),
+    // bounded 32 rows (the A1 bound). Chess evidence pre-law: setAdapter
+    // invoked by real androidx DEX but the adapter protocol methods ran
+    // ZERO times (the app pre-populates its menu via addView; the law
+    // serves adapter-driven apps).
+    if (method == "setAdapter" && args.size() >= 2 &&
+        args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0 &&
+        args[1].type == DalvikType::OBJECT_REF && args[1].object_id != 0 &&
+        class_name.find("RecyclerView") != std::string::npos) {
+        uint32_t rv_id = args[0].object_id;
+        uint32_t ad_id = args[1].object_id;
+        std::string ad_cls;
+        heap_.get_object_class(ad_id, ad_cls);
+        if (shadow_registry_) {
+            auto* vs = shadow_registry_->find_as<framework::ViewShadow>();
+            if (vs) {
+                auto* n = vs->get_or_create_node(rv_id, class_name);
+                if (n) {
+                    n->adapter_id = ad_id;
+                    n->adapter_class = ad_cls;
+                }
+            }
+        }
+        int count = 0;
+        if (!ad_cls.empty()) {
+            DalvikValue cret = DalvikValue::make_void();
+            DalvikExecutionResult cres;
+            std::vector<DalvikValue> cargs{
+                DalvikValue::make_object(ad_id, ad_cls)};
+            if (try_recursive_invoke(s130_norm_cls(ad_cls), "getItemCount",
+                                     cargs, cret, cres) &&
+                (cret.type == DalvikType::INT32 ||
+                 cret.type == DalvikType::BOOLEAN))
+                count = (int)cret.int_val;
+        }
+        int materialized = 0;
+        for (int i = 0; i < count && i < 32; i++) {
+            if (ad_cls.empty()) break;
+            DalvikValue hret = DalvikValue::make_void();
+            DalvikExecutionResult hres;
+            std::vector<DalvikValue> hargs{
+                DalvikValue::make_object(ad_id, ad_cls),
+                DalvikValue::make_object(rv_id, class_name),
+                DalvikValue::make_int(0)};
+            if (!try_recursive_invoke(s130_norm_cls(ad_cls),
+                                      "onCreateViewHolder", hargs, hret,
+                                      hres) ||
+                hret.type != DalvikType::OBJECT_REF || hret.object_id == 0)
+                continue;
+            // The ViewHolder's itemView field is the row view.
+            auto iv = heap_.get_object_field(hret.object_id, "itemView");
+            if (!iv.has_value() || iv->type != DalvikType::OBJECT_REF ||
+                iv->object_id == 0)
+                continue;
+            DalvikValue bret = DalvikValue::make_void();
+            DalvikExecutionResult bres;
+            std::vector<DalvikValue> bargs{
+                DalvikValue::make_object(ad_id, ad_cls),
+                DalvikValue::make_object(
+                    hret.object_id,
+                    "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;"),
+                DalvikValue::make_int(i)};
+            try_recursive_invoke(s130_norm_cls(ad_cls), "onBindViewHolder",
+                                 bargs, bret, bres);
+            if (shadow_registry_) {
+                auto* vs = shadow_registry_->find_as<framework::ViewShadow>();
+                if (vs) vs->add_child(rv_id, iv->object_id);
+            }
+            materialized++;
+        }
+        std::cerr << "[F935-ADAPTER] setAdapter count=" << count
+                  << " materialized=" << materialized << std::endl;
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (method == "getCount" &&
         args.size() >= 1 && args[0].type == DalvikType::OBJECT_REF &&
         args[0].object_id != 0 &&
