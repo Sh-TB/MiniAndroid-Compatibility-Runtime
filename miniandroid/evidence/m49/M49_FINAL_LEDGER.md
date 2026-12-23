@@ -94,3 +94,34 @@ MATCH-PIN a0fae907.**
 All five byte-verified by read-back (marker checks passed; the #387
 marker discrepancy was a checker typo — `fossify.clock_10` vs
 `fossify clock_10` — the comment itself is complete).
+
+## Wave-4 evidence (session 2, evidence/m49/wave4/)
+
+| Item | Required evidence | Result | Class |
+|---|---|---|---|
+| Phase 0 re-audit | live issue read | **#775 NEW** (independent ANDROID-RUNTIME-04 campaign, 6 verified laws, branch `agent/background-runtime-independent` GONE from remote — laws exist as documented contracts only); CODER-05 W32 register (380 items) on #573 at 17:52; all 9 target issues carry the Wave-3 publications | OBSERVED |
+| Clean build | RC=0 | binary SHA-16 `faa4d73c4f45b48f` on the Wave-4 tree | TESTED |
+| The tictactoe decode | DEX forensics | R8 override-rename + param-trim decoded (`t` = 2-param onCreateView); the double-fragment wall; the TypedArray string wall — all three documented with live stderr | OBSERVED |
+| F-NEW-946a shape resolve | probe A/B | base: view#0 (the name-miss) → fix5: `structural onCreateView t(...)` + view#1524 materialized | TESTED |
+| F-NEW-946a inflater context | probe A/B + law test I1-I4 | base: NPE "inflater.context must not be null" → fixed; battery #110 4/4 | TESTED |
+| F-NEW-946c catch-up | code law + census | the started/resumed windows run the created-advance (bounded 4 rounds) | IMPLEMENTED |
+| F-NEW-946d real-pipeline | probe A/B | base: the hook preempted the ctor's transaction → fix: `[F-NEW-946d] ... synthetic add SKIPPED` + the REAL NavHostFragment factory-instantiated + UserRegistrationFragment + the real view tree | TESTED |
+| F-NEW-946e string stage | probe A/B + law test T1-T4 | base: "null cannot be cast to NavHostFragment" (the ctor skipped) → fix: the FCV ctor's real transaction ran; battery #110 3/4→fixed (T4 int-family unchanged) | TESTED |
+| F-NEW-946f result listener | probe A/B | base: NPE at MainActivity.onCreate pc=41 (libretorrent) → `[F-NEW-946f] registered` + the statement survived | TESTED |
+| F-NEW-946g child-FM bridge | code law + probe | implemented; the canonical child FM receives dispatchStateChange at every drain hop (no live corpus app reached it this wave — the libretorrent lazy ISE precedes its child FM creation) | IMPLEMENTED |
+| 946b alias REJECTED | A/B evidence | "Already attached" ISE + depth-10 cycle-stub inside the aliased FM — reverted with evidence (`logs/tictactoe_946def_stderr.log.gz` carries the pre-reject state) | REJECTED |
+| Corpus census | 42-APK before/after | **34/42 REAL both, zero regressions, zero face changes** (`logs/census_wave4.json`) | TESTED |
+| Gates (final tree) | 13 anchors + hashlaw2 + FT-21 | 9 MATCH-PIN; 4 DRIFT all documented (dooz23 = Wave-3's own recorded face; 3 host-class); hashlaw2 7/7; FT-21 OK (`logs/gates_final.txt`) | TESTED |
+| Battery member #110 | m49_wave4_fragment_pipeline_law_test | the law test built + I/T rows green | TESTED |
+| Full battery | 110 members | IN PROGRESS at session close — the resumable run continued past this ledger's cut (see `logs/battery_progress.log`); the pre-Wave-4 tree's 109/109 stands as the baseline (battery_w4) | PARTIAL |
+| Remote publication | push + read-back | (this commit) | TESTED |
+
+## Wave-4 recovery map for the next session
+
+- The compose-in-fragment family is THE frontier (tictactoe-5's fragment
+  UI is Compose — decoded; the composition gate is the view-lifecycle
+  owner chain).
+- The #775 laws need REIMPLEMENTATION from the issue record (the branch
+  is gone).
+- The 4 host-class pins (anothermon10/diceroller1/slot5/tripeaks4) and
+  the dooz23 stale pin remain open re-baselining items.

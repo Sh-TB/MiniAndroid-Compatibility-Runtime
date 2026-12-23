@@ -9448,6 +9448,60 @@ static uint32_t csl_wrap_single(DalvikHeap& heap, uint32_t pc, int32_t argb,
     return id;
 }
 
+// ── F-NEW-946g (M49 Wave-4): the child-FM state bridge ─────────────────
+// AOSP: the fragment's StateManager drives its CHILD FM (dispatchStateChange
+// at every lifecycle hop) — the child fragments ride the real moveToState
+// ladder. The engine's shadow drains advanced only the __frag_stage__
+// annotation, so a navigation child FM (a FRESH real instance — R8 merges
+// FragmentManagerImpl into the abstract FragmentManager class) sat at
+// INITIALIZING forever: its committed transactions executed (the
+// mExecCommit post fires) but moveToState(fragment, INITIALIZING) never
+// materialized the destination (live face: libretorrent 9000354 — the
+// NavHostFragment view materialized via the inflater-context law, its
+// inner FragmentContainerView stayed 0x0/empty). LAW: when a drain
+// advances a fragment, find its child FM (a reference field whose value's
+// class is the canonical merged FM, excluding the shadow singleton) and
+// dispatch the matching state — the FragmentActivity super-chain's own
+// cadence: CREATED(2) at the created hop, ACTIVITY_CREATED(4) then
+// STARTED(5) at the started hop, RESUMED(6) at the resumed hop. REAL DEX
+// drives the whole child ladder from there.
+static void f946g_dispatch_child_fm_state(
+    DalvikExecutionEngine& eng, DalvikHeap& heap,
+    const std::map<std::string, uint32_t>& singletons,
+    uint32_t frag_oid, int state) {
+    const auto* ho = heap.get(frag_oid);
+    if (ho == nullptr) return;
+    uint32_t singleton_oid = 0;
+    auto sit = singletons.find("Landroidx/fragment/app/FragmentManager;");
+    if (sit != singletons.end()) singleton_oid = sit->second;
+    for (const auto& fk : ho->fields) {
+        const DalvikValue& fv = fk.second;
+        if (fv.type != DalvikType::OBJECT_REF || fv.object_id == 0 ||
+            fv.object_id == frag_oid || fv.object_id == singleton_oid)
+            continue;
+        const auto* co = heap.get(fv.object_id);
+        if (co == nullptr ||
+            co->class_descriptor != "Landroidx/fragment/app/FragmentManager;")
+            continue;
+        std::vector<DalvikValue> a;
+        a.push_back(DalvikValue::make_object(
+            fv.object_id, "Landroidx/fragment/app/FragmentManager;"));
+        a.push_back(DalvikValue::make_int(state));
+        DalvikValue rv;
+        DalvikExecutionResult rs;
+        eng.try_recursive_invoke(
+            "Landroidx/fragment/app/FragmentManager;",
+            "dispatchStateChange", a, rv, rs, "(I)V");
+        static thread_local uint32_t f946g_diag = 0;
+        if (f946g_diag < 10) {
+            ++f946g_diag;
+            std::cerr << "[F-NEW-946g] child FM obj#" << fv.object_id
+                      << " dispatchStateChange(" << state << ") (host frag #"
+                      << frag_oid << ")" << std::endl;
+        }
+        return;  // one child FM per fragment (the androidx contract)
+    }
+}
 bool DalvikExecutionEngine::advance_fragments_to_created(
     DalvikExecutionResult& result) {
     (void)result;
@@ -9516,6 +9570,10 @@ bool DalvikExecutionEngine::advance_fragments_to_created(
                 heap_.set_object_field(op.frag, "__frag_host__",
                                        DalvikValue::make_object(
                                            host_id, "Landroid/app/Activity;"));
+                // F-NEW-946g: the created hop dispatches CREATED(2) to the
+                // fragment's child FM.
+                f946g_dispatch_child_fm_state(*this, heap_,
+                                              api_singletons_, op.frag, 2);
                 advanced = true;
                 if (fnew304_created_diag < 24) {
                     ++fnew304_created_diag;
@@ -9554,6 +9612,47 @@ bool DalvikExecutionEngine::instantiate_fragment_tag(
         const std::vector<resources::XmlAttrRecord>& xml_attrs,
         bool commit_now) {
     (void)container_view_id;
+    // ── F-NEW-946d (M49 Wave-4): the real-pipeline preference law ────────
+    // On R8-obfuscated androidx the FragmentContainerView's internal ctor
+    // receives the REAL activity FM (the W5-FM-FACTORY earliest-instance
+    // pass) and runs the WHOLE AOSP contract itself:
+    //   findFragmentById(id) == null → fragmentFactory.instantiate →
+    //   onInflate(context, attrs, null) → beginTransaction().setReordering
+    //   Allowed(true).add(this, fragment, tag).commitNowAllowingStateLoss()
+    // — every call REAL DEX, every dispatch virtual (renaming
+    // irrelevant), the state advanced by the real FragmentActivity
+    // super-chain. The engine's synthetic add (below) would create a
+    // SECOND instance on the shadow pipeline, and the app's
+    // findFragmentById would resolve the WRONG object (live A/B: the
+    // shadow NavHostFragment answered while the real one — attached on
+    // the real FM, driven by the real StateMachines — never got the
+    // app's navController lazy call). LAW: on the FCV path
+    // (commit_now=true), when the resolved real-FM class has a LIVE
+    // initialized instance (the real pipeline), SKIP the synthetic add —
+    // the ctor's real transaction owns the fragment. The <fragment>
+    // short-tag path (commit_now=false) keeps the engine law (platform
+    // inflaters have no factory transaction).
+    if (commit_now && dex_report_ != nullptr) {
+        const std::string& w14_resolve_real_fm_class(
+            const dex::DexReport* dex_report);
+        const std::string& f946d_fm =
+            w14_resolve_real_fm_class(dex_report_);
+        if (!f946d_fm.empty()) {
+            for (const auto& f946d_kv : heap_.all_objects()) {
+                if (f946d_kv.second.class_descriptor == f946d_fm &&
+                    f946d_kv.second.initialized) {
+                    std::cerr
+                        << "[F-NEW-946d] FCV <" << frag_class_desc
+                        << "> container=0x" << std::hex << xml_id << std::dec
+                        << " — the REAL pipeline is live (FM " << f946d_fm
+                        << "); synthetic add SKIPPED (the ctor's real "
+                           "transaction owns the fragment)"
+                        << std::endl;
+                    return true;
+                }
+            }
+        }
+    }
     auto* fm = shadow_registry_
                    ? shadow_registry_->find_as<framework::FragmentManagerShadow>()
                    : nullptr;
@@ -9699,9 +9798,27 @@ bool DalvikExecutionEngine::instantiate_fragment_tag(
     return true;
 }
 
+
 bool DalvikExecutionEngine::advance_fragments_to_started(
     DalvikExecutionResult& result) {
     (void)result;
+    // ── F-NEW-946c (M49 Wave-4): the AOSP execPendingActions catch-up ──
+    // Every AOSP FragmentManager.dispatchStateChange FIRST executes the
+    // pending actions (execPendingActions — newly committed fragments
+    // attach + create), THEN moves every active fragment toward the
+    // target state. A transaction committed to the shadow queue AFTER
+    // the last CREATED boundary (a replace() inside a later lifecycle
+    // callback, a transaction committed during another fragment's
+    // created drain, a posted commit drained late) previously stranded
+    // its fragment at stage 0 forever: the started/resumed walks skip
+    // stage<1 fragments and the created window had already passed.
+    // LAW: the started window runs the created-advance FIRST — bounded
+    // rounds because a fragment's own onAttach/onCreate can commit MORE
+    // transactions (the AOSP handler-loop equivalent; 4 rounds cover
+    // the observed nesting depth).
+    for (int f946_round = 0; f946_round < 4; ++f946_round) {
+        if (!advance_fragments_to_created(result)) break;
+    }
     auto* fm = shadow_registry_
                    ? shadow_registry_->find_as<framework::FragmentManagerShadow>()
                    : nullptr;
@@ -9761,6 +9878,23 @@ bool DalvikExecutionEngine::advance_fragments_to_started(
             }
             cargs.push_back(DalvikValue::make_object(
                 inflater_id, "Landroid/view/LayoutInflater;"));
+            // F-NEW-946a: AOSP performGetLayoutInflater(context) — the
+            // inflater the drain hands onCreateView carries the HOST as
+            // its context (real androidx bodies read inflater.context).
+            {
+                auto* as946i = shadow_registry_
+                          ? shadow_registry_->find_as<
+                                framework::ActivityShadow>()
+                          : nullptr;
+                uint32_t host946i =
+                    as946i ? as946i->current_activity_id() : 0;
+                if (host946i != 0) {
+                    heap_.set_object_field(
+                        inflater_id, "__inflater_context__",
+                        DalvikValue::make_object(
+                            host946i, "Landroid/app/Activity;"));
+                }
+            }
             if (container_node != 0) {
                 cargs.push_back(DalvikValue::make_object(
                     container_node, "Landroid/view/ViewGroup;"));
@@ -9774,6 +9908,102 @@ bool DalvikExecutionEngine::advance_fragments_to_started(
                 "Landroid/os/Bundle;)Landroid/view/View;";
             bool ok = try_recursive_invoke(frag_cls, "onCreateView", cargs,
                                            cret, ctmp, cdesc);
+            // ── F-NEW-946a (M49 Wave-4): the R8-renamed onCreateView law ──
+            // AOSP dispatches fragment lifecycle overrides VIRTUALLY
+            // (FragmentStateManager → performCreateView → invoke-virtual
+            // through the vtable) — the METHOD NAME is never consulted.
+            // R8 renames the whole override chain when the base class is
+            // DEX-internal (androidx Fragment ships inside the APK), so a
+            // canonical-name invoke finds nothing (live face: itsfrz
+            // tictactoe-5 NavHostFragment — onCreateView is `t`, the
+            // started drain logged view#0 and the FragmentContainerView
+            // stayed empty). LAW (the F-C4-617 structural pattern,
+            // generalized): when the canonical name is ABSENT from the
+            // fragment's DEX class, resolve by EXACT descriptor — the
+            // signature survives obfuscation and (LayoutInflater,
+            // ViewGroup, Bundle)→View is unique on a Fragment subclass.
+            // Exactly ONE concrete match → invoke it by its real name.
+            // Honest miss (0 or 2+ matches, or the canonical name exists
+            // deeper in the chain) → the pre-law behavior stands.
+            if (!ok) {
+                // SHAPE law (refined on live evidence): R8 trims UNUSED
+                // override parameters across the whole DEX-internal
+                // androidx chain — itsfrz NavHostFragment.t is
+                // (LayoutInflater,ViewGroup)->View (the Bundle is GONE).
+                // Match the SHAPE: params begin (LayoutInflater,
+                // ViewGroup[, Bundle]) and the return is View. The arg
+                // count follows the shape the method itself declares.
+                std::string f946_name;
+                std::string f946_desc;
+                int f946_matches = 0;
+                auto cit946 = class_info_index_.find(frag_cls);
+                if (cit946 != class_info_index_.end()) {
+                    const dex::ClassInfo& ci946 =
+                        dex_report_->classes[cit946->second];
+                    bool f946_canonical = false;
+                    for (const auto* ml946 :
+                         {&ci946.direct_methods, &ci946.virtual_methods}) {
+                        for (const auto& mm946 : *ml946) {
+                            if (mm946.is_abstract || mm946.is_native ||
+                                mm946.bytecode.empty())
+                                continue;
+                            if (mm946.name == "onCreateView") {
+                                f946_canonical = true;
+                                continue;
+                            }
+                            const std::string& d946 = mm946.descriptor;
+                            if (d946.rfind(
+                                    "(Landroid/view/LayoutInflater;"
+                                    "Landroid/view/ViewGroup;",
+                                    0) != 0)
+                                continue;
+                            const size_t rp946 = d946.find(')');
+                            if (rp946 == std::string::npos) continue;
+                            if (d946.compare(rp946 + 1,
+                                             std::string::npos,
+                                             "Landroid/view/View;") != 0)
+                                continue;
+                            const std::string tail946 =
+                                d946.substr(0, rp946);
+                            if ((tail946 ==
+                                 "(Landroid/view/LayoutInflater;"
+                                 "Landroid/view/ViewGroup;"
+                                 "Landroid/os/Bundle;") ||
+                                (tail946 ==
+                                 "(Landroid/view/LayoutInflater;"
+                                 "Landroid/view/ViewGroup;")) {
+                                ++f946_matches;
+                                f946_name = mm946.name;
+                                f946_desc = d946;
+                            }
+                        }
+                    }
+                    if (f946_canonical || f946_matches != 1)
+                        f946_name.clear();
+                }
+                if (!f946_name.empty()) {
+                    static thread_local uint32_t f946_diag = 0;
+                    if (f946_diag < 12) {
+                        ++f946_diag;
+                        std::cerr
+                            << "[F-NEW-946a] structural onCreateView "
+                            << f946_name << f946_desc << " on " << frag_cls
+                            << " obj#" << r.frag << std::endl;
+                    }
+                    // Arg count follows the resolved shape (R8 param
+                    // trimming): 2-param → drop the trailing Bundle.
+                    std::vector<DalvikValue> s946args = cargs;
+                    if (f946_desc.find("Landroid/os/Bundle;") ==
+                        std::string::npos) {
+                        s946args.pop_back();
+                    }
+                    DalvikValue s946ret;
+                    DalvikExecutionResult s946res;
+                    ok = try_recursive_invoke(frag_cls, f946_name, s946args,
+                                              s946ret, s946res, f946_desc);
+                    if (ok) cret = s946ret;
+                }
+            }
             if (ok && cret.type == DalvikType::OBJECT_REF &&
                 !cret.is_null && cret.object_id != 0) {
                 view = cret.object_id;
@@ -9795,11 +10025,90 @@ bool DalvikExecutionEngine::advance_fragments_to_started(
         if (view != 0) {
             // onViewCreated(View, Bundle) — platform Fragment API 23+;
             // non-overriders fall through (platform stub is a no-op).
-            invoke_lifecycle_method(
-                r.frag, frag_cls, "onViewCreated",
-                {DalvikValue::make_object(view, "Landroid/view/View;"),
-                 DalvikValue::make_null()},
-                vret);
+            // F-NEW-946a: the same R8-renamed-override structural resolve
+            // (canonical name first; (View,Bundle)→V is unique on a
+            // Fragment subclass when the name is absent).
+            {
+                const std::string w946desc =
+                    "(Landroid/view/View;Landroid/os/Bundle;)V";
+                std::vector<DalvikValue> w946args;
+                w946args.push_back(DalvikValue::make_object(
+                    r.frag, frag_cls));  // this
+                w946args.push_back(DalvikValue::make_object(
+                    view, "Landroid/view/View;"));
+                w946args.push_back(DalvikValue::make_null());
+                DalvikValue w946ret;
+                DalvikExecutionResult w946res;
+                bool w946ok = try_recursive_invoke(
+                    frag_cls, "onViewCreated", w946args, w946ret, w946res,
+                    w946desc);
+                if (!w946ok) {
+                    // SHAPE law (the R8 param-trimming law, onViewCreated
+                    // arm): (View[, Bundle]) -> V — the trimmed 1-param
+                    // form (itsfrz NavHostFragment.E is (View)V) is the
+                    // live evidence.
+                    std::string w946name;
+                    std::string w946rdesc;
+                    int w946m = 0;
+                    auto wcit = class_info_index_.find(frag_cls);
+                    if (wcit != class_info_index_.end()) {
+                        const dex::ClassInfo& wci =
+                            dex_report_->classes[wcit->second];
+                        bool w946canon = false;
+                        for (const auto* wml :
+                             {&wci.direct_methods, &wci.virtual_methods}) {
+                            for (const auto& wm : *wml) {
+                                if (wm.is_abstract || wm.is_native ||
+                                    wm.bytecode.empty())
+                                    continue;
+                                if (wm.name == "onViewCreated") {
+                                    w946canon = true;
+                                    continue;
+                                }
+                                const std::string& dw946 = wm.descriptor;
+                                if (dw946.rfind("(Landroid/view/View;",
+                                                0) != 0)
+                                    continue;
+                                const size_t wp946 = dw946.find(')');
+                                if (wp946 == std::string::npos) continue;
+                                if (dw946.compare(wp946 + 1,
+                                                  std::string::npos,
+                                                  "V") != 0)
+                                    continue;
+                                const std::string wtail946 =
+                                    dw946.substr(0, wp946);
+                                if (wtail946 == "(Landroid/view/View;" ||
+                                    wtail946 ==
+                                        "(Landroid/view/View;"
+                                        "Landroid/os/Bundle;") {
+                                    ++w946m;
+                                    w946name = wm.name;
+                                    w946rdesc = dw946;
+                                }
+                            }
+                        }
+                        if (w946canon || w946m != 1) w946name.clear();
+                    }
+                    if (!w946name.empty()) {
+                        static thread_local uint32_t w946_diag = 0;
+                        if (w946_diag < 12) {
+                            ++w946_diag;
+                            std::cerr
+                                << "[F-NEW-946a] structural onViewCreated "
+                                << w946name << w946rdesc << " on "
+                                << frag_cls << " obj#" << r.frag
+                                << std::endl;
+                        }
+                        std::vector<DalvikValue> w946cargs = w946args;
+                        if (w946rdesc.find("Landroid/os/Bundle;") ==
+                            std::string::npos) {
+                            w946cargs.pop_back();
+                        }
+                        try_recursive_invoke(frag_cls, w946name, w946cargs,
+                                             w946ret, w946res, w946rdesc);
+                    }
+                }
+            }
         }
         // onActivityCreated(Bundle) — the AOSP CREATED→VIEW_CREATED hop.
         invoke_lifecycle_method(r.frag, frag_cls, "onActivityCreated",
@@ -9808,6 +10117,13 @@ bool DalvikExecutionEngine::advance_fragments_to_started(
         invoke_lifecycle_method(r.frag, frag_cls, "onStart", {}, vret);
         heap_.set_object_field(r.frag, "__frag_stage__",
                                DalvikValue::make_int(3));
+        // F-NEW-946g: the started hop dispatches ACTIVITY_CREATED(4) then
+        // STARTED(5) to the fragment's child FM (the AOSP two-step: view
+        // creation, then start).
+        f946g_dispatch_child_fm_state(*this, heap_, api_singletons_,
+                                      r.frag, 4);
+        f946g_dispatch_child_fm_state(*this, heap_, api_singletons_,
+                                      r.frag, 5);
         advanced = true;
         if (fnew304_start_diag < 24) {
             ++fnew304_start_diag;
@@ -9822,6 +10138,16 @@ bool DalvikExecutionEngine::advance_fragments_to_started(
 bool DalvikExecutionEngine::advance_fragments_to_resumed(
     DalvikExecutionResult& result) {
     (void)result;
+    // ── F-NEW-946c (M49 Wave-4): the AOSP moveToState ladder at ANY ──
+    // boundary: execPendingActions (the created catch-up, bounded
+    // rounds) → the started walk (latecomers get their view) → the
+    // resumed walk. A fragment committed just before the RESUMED window
+    // reaches the full ladder in one boundary — the AOSP observable
+    // order when the host is already resumed.
+    for (int f946_round = 0; f946_round < 4; ++f946_round) {
+        if (!advance_fragments_to_created(result)) break;
+    }
+    advance_fragments_to_started(result);
     auto* fm = shadow_registry_
                    ? shadow_registry_->find_as<framework::FragmentManagerShadow>()
                    : nullptr;
@@ -9837,6 +10163,9 @@ bool DalvikExecutionEngine::advance_fragments_to_resumed(
         invoke_lifecycle_method(r.frag, frag_cls, "onResume", {}, ret);
         heap_.set_object_field(r.frag, "__frag_stage__",
                                DalvikValue::make_int(4));
+        // F-NEW-946g: the resumed hop dispatches RESUMED(6).
+        f946g_dispatch_child_fm_state(*this, heap_, api_singletons_,
+                                      r.frag, 6);
         advanced = true;
         if (fnew304_resume_diag < 24) {
             ++fnew304_resume_diag;
@@ -11074,6 +11403,19 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     }
     if (!dex_report_) return false;
 
+    // ── F-NEW-946b (M49 Wave-4): the aliased-FM ctor veto ──────────────
+    // A construction site that new-instance-aliased to the FM singleton
+    // (see the new-instance handler) must NOT re-run the real <init> on
+    // it: the F-NEW-188c realinit executed the real <init> ONCE, and the
+    // obfuscated FragmentActivity super-chain has been advancing the
+    // singleton's mCurState through real DEX since (dispatchCreate at
+    // super.onCreate, dispatchStart at onStart, dispatchResume at
+    // onResume). A re-init would wipe that state (mCurState, mHost, the
+    // pending actions) and the child transactions would stall at
+    // INITIALIZING — the exact black hole the singleton law closes.
+    // Veto: <init> on the singleton of the resolved real-FM class
+    // answers the constructor contract (void) without the body.
+
     // ────────────────────────────────────────────────────────────────────
     // F-NEW-267 (CONT-65) COMPOSITION-TIME MEASURE-ORDERING LAW (the fix
     // lever named by the CONT-64 W1 decode). Evidence chain (CONT-64 W1):
@@ -11723,6 +12065,43 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     // null for a live activity. Intercepted at the CRITICAL-INTERCEPT
     // level because the DEX body exists and NPEs INSIDE it.
     // ────────────────────────────────────────────────────────────────────
+    // ── F-NEW-946f (M49 Wave-4): the fragment-result listener law ──────
+    // AOSP FragmentManager.setFragmentResultListener(requestKey, owner,
+    // listener) stores the listener (mResultListeners) — NO delivery at
+    // registration. The canonical-abstract FM singleton carries EMPTY
+    // fields (the realinit runs only for R8-obfuscated layouts), so the
+    // CONCRETE DEX body NPE'd on the null mResultListeners map and
+    // MainActivity.onCreate unwound to APP BOUNDARY (live face:
+    // libretorrent 9000354 invoke_pc=41 — the listener registration is
+    // the FIRST statement; every later statement died with it). LAW:
+    // answer the registration at the invoke boundary (the AOSP
+    // observable contract for the registration window — the listener
+    // table is shadow-side; result delivery stays a named frontier).
+    if (method_name == "setFragmentResultListener" &&
+        (declaring_class == "Landroidx/fragment/app/FragmentManager;" ||
+         declaring_class == "Landroid/app/FragmentManager;")) {
+        static thread_local uint32_t f946f_diag = 0;
+        if (f946f_diag < 8) {
+            ++f946f_diag;
+            std::cerr << "[F-NEW-946f] setFragmentResultListener registered"
+                         " (invoke-boundary law, caller="
+                      << current_class_ << "." << current_method_ << ")"
+                      << std::endl;
+        }
+        return_val = DalvikValue::make_void();
+        last_invoke_return_ = return_val;
+        recursion_depth_--;
+        return true;
+    }
+    if ((method_name == "clearFragmentResultListener" ||
+         method_name == "clearFragmentResult") &&
+        (declaring_class == "Landroidx/fragment/app/FragmentManager;" ||
+         declaring_class == "Landroid/app/FragmentManager;")) {
+        return_val = DalvikValue::make_void();
+        last_invoke_return_ = return_val;
+        recursion_depth_--;
+        return true;
+    }
     if (method_name == "getSupportFragmentManager" &&
         (declaring_class == "Landroidx/fragment/app/FragmentController;" ||
          declaring_class == "Landroidx/fragment/app/FragmentActivity;")) {
@@ -11777,8 +12156,31 @@ bool DalvikExecutionEngine::try_recursive_invoke(
             // reach findFragmentById through DIRECT FIELD ACCESS (itsfrz:
             // this.u → .e → .h → U1/K;.A(I)) — the method never passes
             // through getSupportFragmentManager, so no alias exists.
-            return declaring_class ==
-                   w14_resolve_real_fm_class(dex_report_);
+            // ── F-NEW-946d (M49 Wave-4): the real-pipeline gate. The ──
+            // 946b/946d wave made the REAL obfuscated pipeline live (the
+            // FCV ctor's own transaction + the real super-chain's state
+            // dispatches): the real FM's mActive holds the REAL fragment
+            // records and its own DEX body answers findFragmentById
+            // lawfully. Intercepting here would PREEMPT the real answer
+            // with the shadow store's record (the wrong instance — the
+            // live A/B: MainActivity got the shadow NavHostFragment while
+            // the real one sat attached on the real FM). GATE: serve the
+            // obfuscated class ONLY when NO initialized instance of it
+            // exists (the pre-946d era: the real pipeline never started,
+            // the shadow store is all there is). With a live real FM the
+            // real body runs.
+            const std::string& f946d_fm =
+                w14_resolve_real_fm_class(dex_report_);
+            if (declaring_class != f946d_fm || f946d_fm.empty())
+                return false;
+            // The engine heap — an initialized real-FM instance means
+            // the real pipeline is live.
+            for (const auto& f946d_kv : heap_.all_objects()) {
+                if (f946d_kv.second.class_descriptor == f946d_fm &&
+                    f946d_kv.second.initialized)
+                    return false;  // real FM live — real DEX answers
+            }
+            return true;
         }()) {
         // F-C4-615c (W14): R8 renames the METHOD too (itsfrz:
         // U1/K;.A(I)LU1/r; == FragmentManager.findFragmentById). ENTRY
@@ -28833,6 +29235,17 @@ bool DalvikExecutionEngine::execute_new_instance(uint32_t pc, InstructionTrace& 
     // Allocate on heap
     uint32_t frame_id = call_stack_.empty() ? 0 : call_stack_.top().frame_id;
     uint32_t obj_id = heap_.allocate(class_desc, pc, frame_id);
+    // F-NEW-946d (M49 Wave-4): no child-FM aliasing. The 946b law aliased
+    // child-FM constructions to the activity FM to reach a state-advanced
+    // machine — live A/B (itsfrz tictactoe-5) proved the conflation breaks
+    // the real invariants ("Already attached" ISE from the re-add, and a
+    // depth-10 genuine-recursion cycle-stub inside the aliased FM's own
+    // hierarchy walk). The REAL pipeline owns obfuscated fragment chains
+    // instead: the FCV ctor's real transaction (the W5-FM-FACTORY pass)
+    // + the real FragmentActivity super-chain's dispatches + the real
+    // StateManagers — every dispatch virtual, renaming irrelevant. See
+    // the F-NEW-946d gates at the F-C4-615b intercept and
+    // instantiate_fragment_tag.
 
     // ── S222-A F-023b (AOSP Configuration.setToDefaults + the F-149
     // device-density law): framework objects materialized via new-instance

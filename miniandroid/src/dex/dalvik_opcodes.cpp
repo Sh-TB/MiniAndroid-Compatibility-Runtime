@@ -204,6 +204,17 @@ bool DalvikExecutionEngine::execute_new_instance(uint32_t pc, InstructionTrace& 
     // Allocate on heap
     uint32_t frame_id = call_stack_.empty() ? 0 : call_stack_.top().frame_id;
     uint32_t obj_id = heap_.allocate(class_desc, pc, frame_id);
+    // F-NEW-946d (M49 Wave-4): no child-FM aliasing. The 946b law aliased
+    // child-FM constructions to the activity FM to reach a state-advanced
+    // machine — live A/B (itsfrz tictactoe-5) proved the conflation breaks
+    // the real invariants ("Already attached" ISE from the re-add, and a
+    // depth-10 genuine-recursion cycle-stub inside the aliased FM's own
+    // hierarchy walk). The REAL pipeline owns obfuscated fragment chains
+    // instead: the FCV ctor's real transaction (the W5-FM-FACTORY pass)
+    // + the real FragmentActivity super-chain's dispatches + the real
+    // StateManagers — every dispatch virtual, renaming irrelevant. See
+    // the F-NEW-946d gates at the F-C4-615b intercept and
+    // instantiate_fragment_tag.
 
     // ── S222-A F-023b (AOSP Configuration.setToDefaults + the F-149
     // device-density law): framework objects materialized via new-instance

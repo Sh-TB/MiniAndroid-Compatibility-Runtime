@@ -1103,6 +1103,19 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     }
     if (!dex_report_) return false;
 
+    // ── F-NEW-946b (M49 Wave-4): the aliased-FM ctor veto ──────────────
+    // A construction site that new-instance-aliased to the FM singleton
+    // (see the new-instance handler) must NOT re-run the real <init> on
+    // it: the F-NEW-188c realinit executed the real <init> ONCE, and the
+    // obfuscated FragmentActivity super-chain has been advancing the
+    // singleton's mCurState through real DEX since (dispatchCreate at
+    // super.onCreate, dispatchStart at onStart, dispatchResume at
+    // onResume). A re-init would wipe that state (mCurState, mHost, the
+    // pending actions) and the child transactions would stall at
+    // INITIALIZING — the exact black hole the singleton law closes.
+    // Veto: <init> on the singleton of the resolved real-FM class
+    // answers the constructor contract (void) without the body.
+
     // ────────────────────────────────────────────────────────────────────
     // F-NEW-267 (CONT-65) COMPOSITION-TIME MEASURE-ORDERING LAW (the fix
     // lever named by the CONT-64 W1 decode). Evidence chain (CONT-64 W1):
@@ -1797,6 +1810,43 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     // null for a live activity. Intercepted at the CRITICAL-INTERCEPT
     // level because the DEX body exists and NPEs INSIDE it.
     // ────────────────────────────────────────────────────────────────────
+    // ── F-NEW-946f (M49 Wave-4): the fragment-result listener law ──────
+    // AOSP FragmentManager.setFragmentResultListener(requestKey, owner,
+    // listener) stores the listener (mResultListeners) — NO delivery at
+    // registration. The canonical-abstract FM singleton carries EMPTY
+    // fields (the realinit runs only for R8-obfuscated layouts), so the
+    // CONCRETE DEX body NPE'd on the null mResultListeners map and
+    // MainActivity.onCreate unwound to APP BOUNDARY (live face:
+    // libretorrent 9000354 invoke_pc=41 — the listener registration is
+    // the FIRST statement; every later statement died with it). LAW:
+    // answer the registration at the invoke boundary (the AOSP
+    // observable contract for the registration window — the listener
+    // table is shadow-side; result delivery stays a named frontier).
+    if (method_name == "setFragmentResultListener" &&
+        (declaring_class == "Landroidx/fragment/app/FragmentManager;" ||
+         declaring_class == "Landroid/app/FragmentManager;")) {
+        static thread_local uint32_t f946f_diag = 0;
+        if (f946f_diag < 8) {
+            ++f946f_diag;
+            std::cerr << "[F-NEW-946f] setFragmentResultListener registered"
+                         " (invoke-boundary law, caller="
+                      << current_class_ << "." << current_method_ << ")"
+                      << std::endl;
+        }
+        return_val = DalvikValue::make_void();
+        last_invoke_return_ = return_val;
+        recursion_depth_--;
+        return true;
+    }
+    if ((method_name == "clearFragmentResultListener" ||
+         method_name == "clearFragmentResult") &&
+        (declaring_class == "Landroidx/fragment/app/FragmentManager;" ||
+         declaring_class == "Landroid/app/FragmentManager;")) {
+        return_val = DalvikValue::make_void();
+        last_invoke_return_ = return_val;
+        recursion_depth_--;
+        return true;
+    }
     if (method_name == "getSupportFragmentManager" &&
         (declaring_class == "Landroidx/fragment/app/FragmentController;" ||
          declaring_class == "Landroidx/fragment/app/FragmentActivity;")) {
@@ -1851,8 +1901,31 @@ bool DalvikExecutionEngine::try_recursive_invoke(
             // reach findFragmentById through DIRECT FIELD ACCESS (itsfrz:
             // this.u → .e → .h → U1/K;.A(I)) — the method never passes
             // through getSupportFragmentManager, so no alias exists.
-            return declaring_class ==
-                   w14_resolve_real_fm_class(dex_report_);
+            // ── F-NEW-946d (M49 Wave-4): the real-pipeline gate. The ──
+            // 946b/946d wave made the REAL obfuscated pipeline live (the
+            // FCV ctor's own transaction + the real super-chain's state
+            // dispatches): the real FM's mActive holds the REAL fragment
+            // records and its own DEX body answers findFragmentById
+            // lawfully. Intercepting here would PREEMPT the real answer
+            // with the shadow store's record (the wrong instance — the
+            // live A/B: MainActivity got the shadow NavHostFragment while
+            // the real one sat attached on the real FM). GATE: serve the
+            // obfuscated class ONLY when NO initialized instance of it
+            // exists (the pre-946d era: the real pipeline never started,
+            // the shadow store is all there is). With a live real FM the
+            // real body runs.
+            const std::string& f946d_fm =
+                w14_resolve_real_fm_class(dex_report_);
+            if (declaring_class != f946d_fm || f946d_fm.empty())
+                return false;
+            // The engine heap — an initialized real-FM instance means
+            // the real pipeline is live.
+            for (const auto& f946d_kv : heap_.all_objects()) {
+                if (f946d_kv.second.class_descriptor == f946d_fm &&
+                    f946d_kv.second.initialized)
+                    return false;  // real FM live — real DEX answers
+            }
+            return true;
         }()) {
         // F-C4-615c (W14): R8 renames the METHOD too (itsfrz:
         // U1/K;.A(I)LU1/r; == FragmentManager.findFragmentById). ENTRY

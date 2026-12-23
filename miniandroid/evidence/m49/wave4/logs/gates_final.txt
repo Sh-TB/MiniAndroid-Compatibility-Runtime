@@ -1,0 +1,6 @@
+=== M49 WAVE-4 FINAL GATES (binary faa4d73c4f45b48f, tree at commit time) ===
+9 MATCH-PIN: cpustats26 dooz24 tictactoe5 mancala12 suntimes135 ballbreak10 notepad122 cpustats31 ballbreak_tap
+4 DRIFT (all documented): dooz23=Wave-3 recorded face a0fae907 (script pin stale) | anothermon10/slot5/tripeaks4/diceroller1 = the M41 host-class faces (3x consistent)
+hashlaw2: 7/7 PASS
+FT-21: ctor fields survived: list=true who=xmlprobe-ctor
+=== run 2026-12-23T21:57:32Z ===

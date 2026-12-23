@@ -8842,6 +8842,30 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                             slot_type = (int32_t)r->type;
                             slot_present = true;
                         }
+                        // ── F-NEW-946e (M49 Wave-4): the STRING stage ──
+                        // AOSP AttributeResolution serves EVERY attr type
+                        // from the XML stage — the pre-law shape served
+                        // int-family only, so a real-Dex constructor
+                        // reading a STRING attr (the FragmentContainerView
+                        // internal ctor's android:name —
+                        // "attrs.classAttribute ?: ta.getString(0)")
+                        // answered NULL and the ctor's WHOLE fragment
+                        // transaction block skipped (live face: itsfrz
+                        // tictactoe-5 — no factory instantiate, no add,
+                        // no commitNow; findFragmentById answered null
+                        // and MainActivity died at the NavHostFragment
+                        // cast). LAW: STRING-typed XML recs land in
+                        // array_string[i] (the F-M41-911c reader slot).
+                        else if (r &&
+                                 r->type == resources::DataType::STRING) {
+                            heap_->set_object_string_field(
+                                ta_id,
+                                "array_string[" +
+                                    std::to_string(i) + "]",
+                                r->str);
+                            slot_type = (int32_t)r->type;
+                            slot_present = true;
+                        }
                     }
                     // ── F-NEW-327 (CONT-55): the AOSP AttributeResolution
                     // DEF-STYLE stages — (2) the tag XML's style= reference,
@@ -9575,9 +9599,55 @@ CallResult LayoutInflaterShadow::dispatch(const CallContext& ctx) {
         // static LayoutInflater.from(Context) — shared singleton.
         if (!heap_) return CallResult::not_handled();
         uint32_t id = heap_->get_or_create("Landroid/view/LayoutInflater;");
+        // F-NEW-946a (M49 Wave-4): bind the caller's Context — AOSP
+        // LayoutInflater.from wraps it and getContext() answers it. Real
+        // androidx onCreateView bodies read inflater.context as their
+        // FIRST statement (itsfrz NavHostFragment.t's Kotlin intrinsic:
+        // "inflater.context must not be null").
+        if (ctx.args.size() >= 1 &&
+            ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
+            ctx.args[0].object_id != 0) {
+            heap_->set_object_ref_field(
+                id, "__inflater_context__", ctx.args[0].object_id,
+                ctx.args[0].object_class.empty()
+                    ? "Landroid/content/Context;"
+                    : ctx.args[0].object_class,
+                "", false);
+        }
         return CallResult::handled_object(id, "Landroid/view/LayoutInflater;");
     }
+    if (m == "getContext") {
+        // F-NEW-946a: the inflater context law — answer the bound
+        // Context (from()/cloneInContext() bind it; the fragment drains
+        // bind the HOST activity per AOSP performGetLayoutInflater).
+        if (!heap_) return CallResult::not_handled();
+        uint32_t c946 = 0;
+        heap_->get_object_ref_field(ctx.receiver_id,
+                                    "__inflater_context__", c946);
+        if (c946 != 0 && heap_->has_object(c946)) {
+            std::string c946cls;
+            heap_->get_object_class(c946, c946cls);
+            return CallResult::handled_object(
+                c946, c946cls.empty() ? "Landroid/content/Context;"
+                                      : c946cls);
+        }
+        return CallResult::not_handled();
+    }
     if (m == "cloneInContext") {
+        // F-NEW-946a: the clone binds the requested context too (the
+        // same law as from()).
+        if (heap_ && ctx.args.size() >= 1 &&
+            ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
+            ctx.args[0].object_id != 0) {
+            uint32_t id946c =
+                heap_->get_or_create("Landroid/view/LayoutInflater;");
+            heap_->set_object_ref_field(
+                id946c, "__inflater_context__", ctx.args[0].object_id,
+                ctx.args[0].object_class.empty()
+                    ? "Landroid/content/Context;"
+                    : ctx.args[0].object_class,
+                "", false);
+        }
         // F-NEW-313 (CONT-47): AOSP LayoutInflater.cloneInContext(Context)
         // returns a functional inflater bound to the cloned context
         // (PhoneLayoutInflater returns a new instance of its own class).
