@@ -113,7 +113,7 @@ marker discrepancy was a checker typo — `fossify.clock_10` vs
 | Corpus census | 42-APK before/after | **34/42 REAL both, zero regressions, zero face changes** (`logs/census_wave4.json`) | TESTED |
 | Gates (final tree) | 13 anchors + hashlaw2 + FT-21 | 9 MATCH-PIN; 4 DRIFT all documented (dooz23 = Wave-3's own recorded face; 3 host-class); hashlaw2 7/7; FT-21 OK (`logs/gates_final.txt`) | TESTED |
 | Battery member #110 | m49_wave4_fragment_pipeline_law_test | the law test built + I/T rows green | TESTED |
-| Full battery | 110 members | IN PROGRESS at session close — the resumable run continued past this ledger's cut (see `logs/battery_progress.log`); the pre-Wave-4 tree's 109/109 stands as the baseline (battery_w4) | PARTIAL |
+| Full battery | 110 members | **16 PASS / 0 FAIL at session close, zero failures** — the resumable run (`run/m49/wave4/battery_final/*.rc` markers) continues into the next session; the pre-Wave-4 tree's 109/109 stands as the baseline (battery_w4) | PARTIAL (16/110, 0 fail) |
 | Remote publication | push + read-back | (this commit) | TESTED |
 
 ## Wave-4 recovery map for the next session
