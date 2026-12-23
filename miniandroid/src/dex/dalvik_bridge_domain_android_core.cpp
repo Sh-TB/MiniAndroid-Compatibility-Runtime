@@ -2483,6 +2483,10 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
             // receivers). The W8 tree ignored the filter: every foreign
             // setPackage send delivered to the running app's receivers.
             std::string c7_intent_pkg_filter;
+            // ── F-BG-12 (ANDROID-RUNTIME-04): the intent's EXPLICIT
+            // component (setComponent/setClassName) — the explicit-target
+            // law resolves the receiver DIRECTLY, bypassing filter match.
+            std::string c7_intent_component;
             // ── CODER7 WAVE-11: the intent's URI-GRANT payload (AOSP
             // FLAG_GRANT_READ_URI_PERMISSION=0x1 / FLAG_GRANT_WRITE_
             // URI_PERMISSION=0x2) + the data-uri raw string the grant
@@ -2502,7 +2506,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                         c7_intent_host = pi->data_host;
                         c7_intent_path = pi->data_path;
                         c7_intent_pkg_filter = pi->package_name;
-                        c7_intent_grant_flags = pi->flags & 0x3;
+                        c7_intent_component = pi->component_class;
                         if (pi->data_uri_object != 0 &&
                             heap_.has_object(pi->data_uri_object)) {
                             auto grv = heap_.get_object_field(
@@ -2709,7 +2713,163 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 std::string pkg;   // owning package (ComponentInfo.packageName)
             };
             std::vector<C7XRcv> c7_xrcvs;
+            // ── F-BG-12 (ANDROID-RUNTIME-04): the EXPLICIT-COMPONENT law
+            // (AOSP IntentResolver: an intent with an explicit component
+            // resolves DIRECTLY to that component — filter matching is
+            // bypassed; the gates — enabled/override/exported/permission/
+            // setPackage — still apply). The pre-F-BG-12 law resolved only
+            // through filters, so an explicitly targeted broadcast whose
+            // action was absent from the filter VANISHED while the alarm
+            // path still reported dispatch=delivered (issue #775 F-BG-12:
+            // measured on the base). The pre-pass owns the candidate list
+            // when an explicit component is present.
+            bool c7_explicit_done = false;
+            if (!c7_intent_component.empty()) {
+                auto c7_to_lform = [](std::string s) {
+                    for (auto& ch : s) if (ch == '.') ch = '/';
+                    return "L" + s + ";";
+                };
+                auto c7_to_dotted = [](std::string s) {
+                    if (!s.empty() && s[0] == 'L') s = s.substr(1);
+                    if (s.size() > 1 && s.back() == ';') s.pop_back();
+                    for (auto& ch : s) if (ch == '/') ch = '.';
+                    return s;
+                };
+                const std::string c7_xl =
+                    c7_intent_component.rfind("L", 0) == 0
+                        ? c7_intent_component
+                        : c7_to_lform(c7_intent_component);
+                const std::string c7_xd = c7_to_dotted(c7_xl);
+                bool c7_found = false;
+                // 1) dynamic registrations (registration order)
+                for (size_t i = 0;
+                     i < dynamic_receivers_.size() && !c7_found; ++i) {
+                    const auto& dr = dynamic_receivers_[i];
+                    if (dr.cls != c7_xd && c7_to_lform(dr.cls) != c7_xl)
+                        continue;
+                    if (c7_override_state(dr.cls) == 2) {
+                        miniandroid::diagnostics::FileIoTrace::instance()
+                            .record("BCAST-SKIP", dr.cls, false,
+                                    "explicit target disabled by override",
+                                    current_class_ + "." + current_method_);
+                        continue;
+                    }
+                    if (!c7_intent_pkg_filter.empty() &&
+                        c7_intent_pkg_filter != package_name_) {
+                        miniandroid::diagnostics::FileIoTrace::instance()
+                            .record("BCAST-SKIP", dr.cls, false,
+                                    "explicit target excluded by setPackage",
+                                    current_class_ + "." + current_method_);
+                        continue;
+                    }
+                    if (!dr.permission.empty() &&
+                        !c7_sender_holds(dr.permission)) {
+                        miniandroid::diagnostics::FileIoTrace::instance()
+                            .record("BCAST-DENY", dr.cls, false,
+                                    "explicit target: sender lacks "
+                                        "registration permission",
+                                    current_class_ + "." + current_method_);
+                        continue;
+                    }
+                    c7_cands.push_back({dr.priority, true, i, true, -1});
+                    c7_found = true;
+                }
+                // 2) manifest receivers (parse order)
+                for (size_t i = 0;
+                     i < manifest_receivers_.size() && !c7_found; ++i) {
+                    const auto& mr = manifest_receivers_[i];
+                    if (mr.cls != c7_xl && c7_to_dotted(mr.cls) != c7_xd)
+                        continue;
+                    int ov = c7_override_state(mr.cls);
+                    if (ov == 2 || (!ov && !mr.enabled)) {
+                        miniandroid::diagnostics::FileIoTrace::instance()
+                            .record("BCAST-SKIP", mr.cls, false,
+                                    "explicit target disabled",
+                                    current_class_ + "." + current_method_);
+                        continue;
+                    }
+                    if (!c7_intent_pkg_filter.empty() &&
+                        c7_intent_pkg_filter != package_name_) {
+                        miniandroid::diagnostics::FileIoTrace::instance()
+                            .record("BCAST-SKIP", mr.cls, false,
+                                    "explicit target excluded by setPackage",
+                                    current_class_ + "." + current_method_);
+                        continue;
+                    }
+                    if (c7_foreign && !mr.exported) {
+                        miniandroid::diagnostics::FileIoTrace::instance()
+                            .record("BCAST-DENY", mr.cls, false,
+                                    "explicit target not exported to "
+                                        "foreign sender " + c7_sender_pkg,
+                                    current_class_ + "." + current_method_);
+                        continue;
+                    }
+                    if (!mr.permission.empty() &&
+                        !c7_sender_holds(mr.permission)) {
+                        miniandroid::diagnostics::FileIoTrace::instance()
+                            .record("BCAST-DENY", mr.cls, false,
+                                    "explicit target: sender lacks "
+                                        "receiver permission",
+                                    current_class_ + "." + current_method_);
+                        continue;
+                    }
+                    c7_cands.push_back({mr.filters.empty()
+                                            ? 0 : mr.filters[0].priority,
+                                        false, i, true, -1});
+                    c7_found = true;
+                }
+                // 3) foreign store receivers (the WAVE-6 pool)
+                if (!c7_found && c7_pkg_index_ && !c7_pkg_index_->empty()) {
+                    const std::string c7_xpkg_name = c7_xd.rfind(
+                        '.', std::string::npos) == std::string::npos
+                        ? c7_xd
+                        : c7_xd.substr(0, c7_xd.rfind('.'));
+                    if (const auto* c7_xpkg =
+                            c7_pkg_index_->find_package(c7_xpkg_name)) {
+                        for (const auto& c7_r : c7_xpkg->receivers) {
+                            if (c7_r.cls != c7_xd &&
+                                c7_to_lform(c7_r.cls) != c7_xl)
+                                continue;
+                            if (!c7_r.exported) {
+                                miniandroid::diagnostics::FileIoTrace::
+                                    instance().record(
+                                        "BCAST-DENY",
+                                        c7_xpkg_name + "/" + c7_r.cls, false,
+                                        "explicit foreign target not exported",
+                                        current_class_ + "." + current_method_);
+                                continue;
+                            }
+                            if (!c7_r.permission.empty() &&
+                                !c7_sender_holds(c7_r.permission)) {
+                                miniandroid::diagnostics::FileIoTrace::
+                                    instance().record(
+                                        "BCAST-DENY",
+                                        c7_xpkg_name + "/" + c7_r.cls, false,
+                                        "explicit foreign target: sender "
+                                            "lacks receiver permission",
+                                        current_class_ + "." + current_method_);
+                                continue;
+                            }
+                            c7_xrcvs.push_back({c7_r.cls, c7_r.cls,
+                                                c7_xpkg_name});
+                            c7_cands.push_back({0, false, 0, true,
+                                                (int)c7_xrcvs.size() - 1});
+                            c7_found = true;
+                            break;
+                        }
+                    }
+                }
+                c7_explicit_done = true;
+                miniandroid::diagnostics::FileIoTrace::instance().record(
+                    "BCAST-EXPLICIT", c7_xd, c7_found,
+                    c7_found ? "explicit component resolved DIRECTLY "
+                               "(filter match bypassed — F-BG-12)"
+                             : "explicit component NOT FOUND — no delivery "
+                               "(AOSP law)",
+                    current_class_ + "." + current_method_);
+            }
             for (size_t i = 0; i < dynamic_receivers_.size(); ++i) {
+                if (c7_explicit_done) break;
                 const auto& dr = dynamic_receivers_[i];
                 bool match = false;
                 for (const auto& a : dr.actions)
@@ -2758,6 +2918,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 c7_cands.push_back({dr.priority, true, i, match, -1});
             }
             for (size_t i = 0; i < manifest_receivers_.size(); ++i) {
+                if (c7_explicit_done) break;  // F-BG-12: explicit law owns the list
                 const auto& mr = manifest_receivers_[i];
                 // ── CODER7 WAVE-3 disabled-components law: a manifest
                 // receiver with android:enabled="false" is NOT a dispatch
@@ -2873,7 +3034,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
             //      the sender (c7_sender_holds) ⇒ BCAST-DENY on miss;
             //   3. enabled gate: disabled receivers are invisible (the W5
             //      index never publishes them — enforced at ingest).
-            if (c7_pkg_index_ && !c7_pkg_index_->empty()) {
+            if (!c7_explicit_done && c7_pkg_index_ && !c7_pkg_index_->empty()) {
                 auto c7_xrcv_list = c7_pkg_index_->query_receivers(
                     action, c7_intent_cats, c7_intent_type, c7_intent_scheme,
                     c7_intent_host, c7_intent_path, false);

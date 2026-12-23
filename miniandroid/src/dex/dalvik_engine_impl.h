@@ -581,6 +581,31 @@ public:
     bool c7_send_pending_intent(const std::string& kind,
                                 uint32_t intent_oid, std::string& err);
 
+    // ── F-BG-11/F-BG-14 (ANDROID-RUNTIME-04): alarm delivery + the
+    // system-owned registry ─────────────────────────────────────────────
+    // AOSP keeps pending alarms in system_server (AlarmManagerService),
+    // so they outlive the app process. The engine owns the pump (due
+    // alarms deliver through the SAME gated send pipeline an app-context
+    // send() uses) and the registry file (<data-root>/system/
+    // alarm_manager.json); the shadow owns the table semantics.
+    void install_alarm_clock_law();
+    int pump_due_alarms();
+    size_t live_alarms() const;
+    std::string alarm_registry_path() const;
+    std::string alarm_intent_identity(uint32_t intent_oid);
+    void persist_alarm_registry();
+    size_t restore_alarm_registry();
+    uint32_t synthesize_intent(const nlohmann::json& spec);
+    bool alarm_restore_in_progress_ = false;
+    bool alarm_registry_loaded_ = false;
+    // The deterministic wall clock the java.lang.System.currentTimeMillis()
+    // law answers with (one formula, one authority) — wired by
+    // install_alarm_clock_law from the HandlerShadow device clock.
+    std::function<int64_t()> w23_wall_provider_;
+    int64_t w23_wall_now_ms() const {
+        return w23_wall_provider_ ? w23_wall_provider_() : 0;
+    }
+
     /**
      * Execute APK through real DEX bytecode interpretation
      */

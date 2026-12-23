@@ -36,6 +36,10 @@
                                    // shaper the drawText replay uses — the
                                    // single source of truth (box == pixels).
 #include <nlohmann/json.hpp>  // F-NEW-243: org.json real laws (ordered_json)
+#include "../framework/pending_intent_shadow.h"  // F-BG-11 (ANDROID-RUNTIME-04)
+#include "../framework/shadow_threading.h"  // F-BG-11: HandlerShadow clocks
+#include "../framework/shadow_activity.h"  // F-BG-14: IntentShadow records
+#include "../framework/shadow_registry.h"  // F-BG-11: find_as law access
 // EXP-051: Shadow registry integration.
 // S13 split: shadow_registry.h include removed (zero shadow symbols in this TU).
 #include <functional>
@@ -635,6 +639,335 @@ json DalvikExecutionResult::to_full_report() const {
     report["final_registers"] = final_registers;
     
     return report;
+}
+
+// ── F-BG-11 (ANDROID-RUNTIME-04): the alarm clock law + the delivery pump
+// ═══════════════════════════════════════════════════════════════════════════
+// AOSP law: AlarmManagerService owns the pending-alarm table; the app
+// process only ARMS it. MiniAndroid's split:
+//   * PendingIntentShadow owns the TABLE semantics (one alarm per sender
+//     identity, scheduling-replaces, deterministic pop order).
+//   * THE ENGINE owns the clocks (one authority per clock), the PUMP and
+//     the delivery: a due alarm routes through the SAME gated send
+//     pipeline (c7_send_pending_intent) an app-context send() uses —
+//     BROADCAST → ContextWrapper.sendBroadcast (own + xpkg resolution,
+//     exported/permission gates), SERVICE → startService, ACTIVITY → the
+//     resolve + gate + queue law.
+//   * F-BG-14: the engine also owns the REGISTRY FILE
+//     (<data-root>/system/alarm_manager.json — platform state, not app
+//     data) so a SIGKILL cannot lose pending alarms.
+
+void DalvikExecutionEngine::install_alarm_clock_law() {
+    if (shadow_registry_ == nullptr) return;
+    auto* pis = shadow_registry_->find_as<framework::PendingIntentShadow>();
+    auto* hs = shadow_registry_->find_as<framework::HandlerShadow>();
+    if (pis == nullptr || hs == nullptr) return;
+    if (pis->has_now_providers()) return;  // one wiring, one authority
+    // One clock, one authority: wall = the device clock (boot base +
+    // virtual — the System.currentTimeMillis law), elapsed/virtual = the
+    // deterministic Looper time.
+    pis->set_clock_providers(
+        [hs]() { return hs->device_now_ms(); },
+        [hs]() { return hs->virtual_now_ms(); },
+        [hs]() { return hs->virtual_now_ms(); });
+    w23_wall_provider_ = [hs]() { return hs->device_now_ms(); };
+    // F-BG-14: platform-owned alarm table. Identity comes from the Intent
+    // record (filterEquals fields), and every mutation flushes the registry
+    // so a SIGKILL cannot lose the alarms.
+    pis->set_intent_identity_provider(
+        [this](uint32_t intent_oid) { return alarm_intent_identity(intent_oid); });
+    pis->set_on_alarm_change([this]() { persist_alarm_registry(); });
+    std::cerr << "[ALARM-MANAGER] clock providers installed (wall, "
+                 "elapsed, virtual) — alarms deliver on the virtual "
+                 "timeline" << std::endl;
+}
+
+size_t DalvikExecutionEngine::live_alarms() const {
+    if (shadow_registry_ == nullptr) return 0;
+    auto* pis = shadow_registry_->find_as<framework::PendingIntentShadow>();
+    return pis ? pis->live_alarms() : 0;
+}
+
+int DalvikExecutionEngine::pump_due_alarms() {
+    if (shadow_registry_ == nullptr) return 0;
+    auto* pis = shadow_registry_->find_as<framework::PendingIntentShadow>();
+    auto* hs = shadow_registry_->find_as<framework::HandlerShadow>();
+    if (pis == nullptr || hs == nullptr) return 0;
+    // F-BG-14: the registry is loaded on the first pump — the earliest point
+    // where the heap and the IntentShadow records are both live (the alarm
+    // table must be rebuilt into REAL Intent objects, not fake ids).
+    if (!alarm_registry_loaded_) {
+        alarm_registry_loaded_ = true;
+        restore_alarm_registry();
+    }
+    const int64_t now_ms = hs->virtual_now_ms();
+    std::vector<framework::PendingIntentShadow::FiredAlarm> fired;
+    if (pis->pop_due_alarms(now_ms, &fired) == 0) return 0;
+    int delivered = 0;
+    static thread_local uint64_t fbg11_fire_log = 0;
+    for (const auto& fa : fired) {
+        // AOSP delivery: the alarm fires its PendingIntent — the SAME
+        // gated pipeline the app-context send() law uses (BROADCAST →
+        // sendBroadcast resolution/gates, SERVICE → startService,
+        // ACTIVITY → resolve + gate + queue).
+        std::string err;
+        const bool ok = c7_send_pending_intent(fa.kind, fa.intent_oid, err);
+        if (fbg11_fire_log++ < 64)
+            std::cerr << "[ALARM-FIRE] kind=" << fa.kind
+                      << " rc=" << fa.request_code
+                      << " intent=" << fa.intent_oid
+                      << " dispatch=" << (ok ? "delivered" : "refused")
+                      << (ok ? "" : (" (" + err + ")")) << std::endl;
+        if (ok) ++delivered;
+    }
+    return delivered;
+}
+
+// ── F-BG-14 (ANDROID-RUNTIME-04) — PERSISTENT SYSTEM-OWNED ALARM REGISTRY
+//
+// AOSP law: alarms live in system_server (AlarmManagerService.mAlarmList over
+// PendingIntentRecord keys), NOT in the app process. Killing the app therefore
+// does not lose them; the service re-launches the owner when one is due.
+// MiniAndroid kept the table in PendingIntentShadow (process-local) and the
+// frozen Intent as a heap object id, so SIGKILL lost both
+// (F-BG-13-PD-1, measured: 0 deliveries after relaunch).
+//
+// This registry gives the runtime the AOSP ownership split:
+//   <data-root>/system/alarm_manager.json   ← platform state, not app data
+//   {"version":1,"alarms":[{identity,kind,requestCode,flags,type,
+//                           triggerMillis,intervalMillis,intent:{...}}]}
+//
+// * No heap object id is ever persisted — the Intent is serialized by VALUE
+//   (action, component, package, categories, type, data, string extras) and
+//   re-synthesized into a fresh heap Intent + IntentShadow record on load.
+// * Writes are atomic (tmp file + rename) so an interrupted flush leaves the
+//   previous registry intact (interrupted-write law).
+// * A corrupt/unknown-version file is quarantined as .corrupt and ignored —
+//   the device boots with an empty alarm table instead of dying (AOSP:
+//   a bad AlarmManagerService state is dropped, the device still boots).
+// * Alarms whose trigger is already past fire at the next pump (AOSP
+//   past-due delivery law), which is what "kill → relaunch → DELIVERED"
+//   means in practice.
+// ═══════════════════════════════════════════════════════════════════════════
+namespace {
+std::string fbg14_registry_path() {
+    return (std::filesystem::path(Storage::app_data_root()) /
+            "system" / "alarm_manager.json").string();
+}
+}  // namespace
+
+std::string DalvikExecutionEngine::alarm_registry_path() const {
+    return fbg14_registry_path();
+}
+
+// Canonical sender identity used by the shadow's arm/cancel reconciliation.
+std::string DalvikExecutionEngine::alarm_intent_identity(uint32_t intent_oid) {
+    if (shadow_registry_ == nullptr) return std::string();
+    auto* ish = shadow_registry_->find_as<framework::IntentShadow>();
+    if (ish == nullptr || intent_oid == 0) return std::string();
+    auto rec = ish->get_or_create_intent(intent_oid);
+    if (!rec) return std::string();
+    return rec->action + "|" + rec->component_package + "|" +
+           rec->component_class + "|" + rec->type + "|" + rec->data_scheme +
+           rec->data_host + rec->data_path;
+}
+
+// Persist the live alarm table. Called from the shadow after every mutation.
+void DalvikExecutionEngine::persist_alarm_registry() {
+    if (alarm_restore_in_progress_ || shadow_registry_ == nullptr) return;
+    auto* pis = shadow_registry_->find_as<framework::PendingIntentShadow>();
+    auto* ish = shadow_registry_->find_as<framework::IntentShadow>();
+    if (pis == nullptr || ish == nullptr) return;
+    nlohmann::json doc;
+    doc["version"] = 1;
+    doc["alarms"] = nlohmann::json::array();
+    // The registry is DEVICE state (system_server), but this process only
+    // owns its own rows: keep every row another package owns verbatim.
+    {
+        std::ifstream prev(fbg14_registry_path());
+        if (prev.good()) {
+            try {
+                nlohmann::json old_doc = nlohmann::json::parse(prev);
+                for (auto& row : old_doc.value("alarms", nlohmann::json::array())) {
+                    const std::string owner = row.value("owner", std::string());
+                    if (!owner.empty() && owner != package_name_)
+                        doc["alarms"].push_back(row);
+                }
+            } catch (...) { /* a corrupt file is replaced, never trusted */ }
+        }
+    }
+    for (const auto& a : pis->alarms()) {
+        nlohmann::json row;
+        row["identity"] = a.identity;
+        row["kind"] = a.kind;
+        row["requestCode"] = a.request_code;
+        row["flags"] = a.pi_flags;
+        row["type"] = a.type;
+        row["triggerMillis"] = a.trigger_ms;
+        row["intervalMillis"] = a.interval_ms;
+        const uint32_t ioid = pis->live_intent_oid(a.pi_oid);
+        auto rec = ish->get_or_create_intent(ioid != 0 ? ioid : a.intent_oid);
+        nlohmann::json in = nlohmann::json::object();
+        if (rec) {
+            in["action"] = rec->action;
+            in["componentPackage"] = rec->component_package;
+            in["componentClass"] = rec->component_class;
+            in["packageName"] = rec->package_name;
+            in["type"] = rec->type;
+            in["dataScheme"] = rec->data_scheme;
+            in["dataHost"] = rec->data_host;
+            in["dataPath"] = rec->data_path;
+            in["categories"] = rec->categories;
+            nlohmann::json ex = nlohmann::json::object();
+            for (const auto& [k, v] : rec->extras_string) ex[k] = v;
+            in["extrasString"] = ex;
+            nlohmann::json ei = nlohmann::json::object();
+            for (const auto& [k, v] : rec->extras_int) ei[k] = v;
+            in["extrasInt"] = ei;
+        }
+        row["owner"] = package_name_;
+        row["intent"] = in;
+        doc["alarms"].push_back(row);
+    }
+    const std::string path = fbg14_registry_path();
+    const std::string tmp = path + ".tmp";
+    std::error_code ec;
+    std::filesystem::create_directories(
+        std::filesystem::path(path).parent_path(), ec);
+    {
+        std::ofstream out(tmp, std::ios::trunc);
+        if (!out.good()) return;  // never disturb a working registry
+        out << doc.dump(2);
+        out.flush();
+        if (!out.good()) return;
+    }
+    std::filesystem::rename(tmp, path, ec);
+    if (ec) std::filesystem::remove(tmp, ec);
+    static thread_local uint64_t fbg14_persist_log = 0;
+    if (fbg14_persist_log++ < 24)
+        std::cerr << "[ALARM-REGISTRY] persisted " << doc["alarms"].size()
+                  << " alarm(s) -> " << path << std::endl;
+}
+
+// Rebuild the heap Intent the way the app would have built it: a real
+// Landroid/content/Intent; object plus its IntentShadow record. This is the
+// engine Intent factory the F-BG-13 design was missing.
+uint32_t DalvikExecutionEngine::synthesize_intent(const nlohmann::json& in) {
+    if (shadow_registry_ == nullptr) return 0;
+    auto* ish = shadow_registry_->find_as<framework::IntentShadow>();
+    if (ish == nullptr) return 0;
+    const uint32_t ioid = heap_.allocate("Landroid/content/Intent;", pc_, 0);
+    auto rec = ish->get_or_create_intent(ioid);
+    if (!rec) return 0;
+    rec->intent_object_id = ioid;
+    rec->action = in.value("action", std::string());
+    rec->component_package = in.value("componentPackage", std::string());
+    rec->component_class = in.value("componentClass", std::string());
+    rec->package_name = in.value("packageName", std::string());
+    rec->type = in.value("type", std::string());
+    rec->data_scheme = in.value("dataScheme", std::string());
+    rec->data_host = in.value("dataHost", std::string());
+    rec->data_path = in.value("dataPath", std::string());
+    if (in.contains("categories") && in["categories"].is_array())
+        for (const auto& c : in["categories"])
+            rec->categories.push_back(c.get<std::string>());
+    if (in.contains("extrasString") && in["extrasString"].is_object())
+        for (auto it = in["extrasString"].begin();
+             it != in["extrasString"].end(); ++it)
+            rec->extras_string[it.key()] = it.value().get<std::string>();
+    if (in.contains("extrasInt") && in["extrasInt"].is_object())
+        for (auto it = in["extrasInt"].begin(); it != in["extrasInt"].end();
+             ++it)
+            rec->extras_int[it.key()] = it.value().get<int32_t>();
+    return ioid;
+}
+
+// Startup restoration: re-arm every persisted alarm onto the virtual timeline.
+size_t DalvikExecutionEngine::restore_alarm_registry() {
+    if (shadow_registry_ == nullptr) return 0;
+    auto* pis = shadow_registry_->find_as<framework::PendingIntentShadow>();
+    auto* hs = shadow_registry_->find_as<framework::HandlerShadow>();
+    if (pis == nullptr || hs == nullptr || !pis->has_now_providers()) return 0;
+    const std::string path = fbg14_registry_path();
+    std::ifstream in(path);
+    if (!in.good()) return 0;
+    nlohmann::json doc;
+    try {
+        in >> doc;
+    } catch (const std::exception& e) {
+        in.close();
+        std::error_code ec;
+        std::filesystem::rename(path, path + ".corrupt", ec);
+        std::cerr << "[ALARM-REGISTRY] corrupt registry quarantined ("
+                  << e.what() << ") -> " << path << ".corrupt" << std::endl;
+        return 0;
+    }
+    if (!doc.is_object() || doc.value("version", 0) != 1 ||
+        !doc.contains("alarms") || !doc["alarms"].is_array()) {
+        std::cerr << "[ALARM-REGISTRY] unknown format ignored (version="
+                  << doc.value("version", -1) << ")" << std::endl;
+        return 0;
+    }
+    alarm_restore_in_progress_ = true;
+    size_t restored = 0;
+    for (const auto& row : doc["alarms"]) {
+        const std::string kind = row.value("kind", std::string());
+        const std::string owner = row.value("owner", package_name_);
+        if (owner != package_name_) continue;  // another app's alarm
+        // A row this process armed moments ago is already live: it is not a
+        // resurrection. Only rows from an earlier process count as restored.
+        const std::string id = row.value("identity", std::string());
+        bool already_live = false;
+        for (const auto& live : pis->alarms())
+            if (!id.empty() && live.identity == id) { already_live = true; break; }
+        if (already_live) continue;
+        const int32_t rc = row.value("requestCode", 0);
+        const int32_t flags = row.value("flags", 0);
+        if (kind.empty()) continue;
+        const uint32_t ioid =
+            synthesize_intent(row.value("intent", nlohmann::json::object()));
+        if (ioid == 0) {
+            std::cerr << "[ALARM-REGISTRY] skip rc=" << rc
+                      << " (no Intent object synthesized)" << std::endl;
+            continue;
+        }
+        framework::CallResult pi = pis->record_from(kind, rc, ioid, flags);
+        const uint32_t pi_oid = pi.object_id;
+        if (pi_oid == 0) {
+            std::cerr << "[ALARM-REGISTRY] skip rc=" << rc
+                      << " (PendingIntent record not rebuilt)" << std::endl;
+            continue;
+        }
+        framework::PendingIntentShadow::Alarm a;
+        a.pi_oid = pi_oid;
+        a.kind = kind;
+        a.request_code = rc;
+        a.pi_flags = flags;
+        a.intent_oid = ioid;
+        a.type = row.value("type", 0);
+        a.trigger_ms = row.value("triggerMillis", (int64_t)0);
+        a.interval_ms = row.value("intervalMillis", (int64_t)0);
+        a.identity = row.value("identity", std::string());
+        if (a.identity.empty()) a.identity = pis->identity_for(pi_oid);
+        // AOSP clock law, same conversion as schedule_alarm_from_ctx: the
+        // delay is recomputed against the restored device clock, and a
+        // past-due trigger lands at "now" (deliver on the next pump).
+        const bool rtc = (a.type == 0 || a.type == 1);
+        const int64_t now = rtc ? w23_wall_now_ms() : hs->device_now_ms();
+        int64_t delay = a.trigger_ms - now;
+        if (delay < 0 || delay > 100LL * 24 * 3600 * 1000) delay = 0;
+        a.due_virtual_ms = hs->virtual_now_ms() + delay;
+        pis->restore_alarm(a);
+        ++restored;
+        std::cerr << "[ALARM-REGISTRY] restored kind=" << kind << " rc=" << rc
+                  << " type=" << a.type << " delay=" << delay
+                  << "ms interval=" << a.interval_ms
+                  << " identity=" << a.identity << std::endl;
+    }
+    alarm_restore_in_progress_ = false;
+    std::cerr << "[ALARM-REGISTRY] " << restored
+              << " alarm(s) restored from " << path << std::endl;
+    return restored;
 }
 
 } // namespace dalvik

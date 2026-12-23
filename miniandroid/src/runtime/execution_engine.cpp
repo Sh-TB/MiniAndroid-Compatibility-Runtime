@@ -2325,6 +2325,10 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
                                         .c7_send_pending_intent(
                                             c7_kind, c7_oid, c7_err);
                                 });
+                            // F-BG-11 (ANDROID-RUNTIME-04): the alarm
+                            // clock law — clock providers + F-BG-14
+                            // registry hooks (idempotent, one wiring).
+                            dalvik_engine_.install_alarm_clock_law();
                         }
                         // CODER7 WAVE-12: the TaskStackBuilder callbacks —
                         // the addParentStack walk consults the engine's

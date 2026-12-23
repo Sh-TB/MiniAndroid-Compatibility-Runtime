@@ -22946,6 +22946,12 @@ void DalvikExecutionEngine::vsync_keepalive_tick(uint64_t /*total_insns*/) {
     if (++vsync_insn_acc_ < vsync_tick_interval_) return;
     vsync_insn_acc_ = 0;
     if (vsync_tick_active_) return;  // reentrancy guard (the pump interprets)
+    vsync_tick_active_ = true;
+    // F-BG-11 (ANDROID-RUNTIME-04): the alarm pump runs on every tick
+    // cadence, BEFORE the compose/handler scope guard — an armed alarm
+    // must deliver even when the app idles with an empty queue (AOSP:
+    // AlarmManagerService owns delivery, independent of the app's Looper).
+    pump_due_alarms();
     // Scope guard: the keep-alive only matters while the compose family
     // actually owns (part of) the screen — pending frame callbacks — or
     // while the handler queue holds work the pipeline must drain.
@@ -22955,8 +22961,7 @@ void DalvikExecutionEngine::vsync_keepalive_tick(uint64_t /*total_insns*/) {
     auto* hs = registry ? registry->find_as<framework::HandlerShadow>() : nullptr;
     const bool cb_pending = cs && cs->has_pending_callbacks();
     const bool queue_work = hs && hs->queue_size() > 0;
-    if (!cb_pending && !queue_work) return;
-    vsync_tick_active_ = true;
+    if (!cb_pending && !queue_work) { vsync_tick_active_ = false; return; }
     // INTERACTIVE-SESSION CLOCK (row #22 law): when a frame callback is
     // pending AND the handler queue head is future-due, ONE bounded
     // deterministic advance(next_ready - now) before the pump — the
@@ -33200,6 +33205,31 @@ bool DalvikExecutionEngine::execute_sget_object(uint32_t pc, InstructionTrace& t
                     }
                 }
                 } else if (field_res.class_descriptor ==
+                               "Landroid/os/Bundle;" &&
+                           field_res.field_name == "EMPTY") {
+                    // F-BG-13 (ANDROID-RUNTIME-04): android.os.Bundle
+                    // declares `public static final Bundle EMPTY = new
+                    // Bundle();` (API 21+). The engine runs no framework
+                    // <clinit> for android.os, so the sget answered
+                    // typed-zero NULL — and every consumer that passes
+                    // Bundle.EMPTY into a Bundle read NPE'd
+                    // (at.bitfire.icsdroid: sget Bundle.EMPTY →
+                    // BaseBundle.getString on a null receiver inside
+                    // ComposerImpl.doCompose → APP BOUNDARY unwind).
+                    // Law: the sentinel is ONE empty Bundle identity,
+                    // minted on first read and cached — the Bundle field
+                    // convention ("bundle:<key>" on the heap object) makes
+                    // it a fully functional empty BaseBundle.
+                    uint32_t beid = heap_.allocate("Landroid/os/Bundle;",
+                                                   pc_, 0);
+                    result_value = DalvikValue::make_object(
+                        beid, "Landroid/os/Bundle;");
+                    static_field_storage_[static_key] = result_value;
+                    std::cerr << "[F-BG-13-BUNDLE-EMPTY] android.os.Bundle."
+                                 "EMPTY minted o"
+                              << beid << " (AOSP identity object law)"
+                              << std::endl;
+                                } else if (field_res.class_descriptor ==
                            "Ljava/nio/charset/StandardCharsets;") {
                 // FINAL-CAMPAIGN PHASE 3 (F-NEW-169 face-1):
                 // java.nio.charset.StandardCharsets is a JDK platform-constant

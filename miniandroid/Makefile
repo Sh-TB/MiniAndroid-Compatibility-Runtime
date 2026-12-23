@@ -595,7 +595,7 @@ $(KOTLIN_EXECUTABLE): $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(KOTLI
 TEST_CORE = simple_test s130_laws_test gp582_engine_probe_test \
             w15_dalvik_lit_from16_law_test
 TEST_HOSTILE = g04_hostile_test g06g08_hostile_test resource_hostile_test m3_laneb_index_bound_law_test
-TEST_LAW = lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
+TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear_layout_law_test \
 	t280_rectf_choreo_law_test \
 	s260_oi04_animation_family_contract_test \
 	s261_array_adapter_store_test \

@@ -4318,6 +4318,31 @@ bool DalvikExecutionEngine::execute_sget_object(uint32_t pc, InstructionTrace& t
                     }
                 }
                 } else if (field_res.class_descriptor ==
+                               "Landroid/os/Bundle;" &&
+                           field_res.field_name == "EMPTY") {
+                    // F-BG-13 (ANDROID-RUNTIME-04): android.os.Bundle
+                    // declares `public static final Bundle EMPTY = new
+                    // Bundle();` (API 21+). The engine runs no framework
+                    // <clinit> for android.os, so the sget answered
+                    // typed-zero NULL — and every consumer that passes
+                    // Bundle.EMPTY into a Bundle read NPE'd
+                    // (at.bitfire.icsdroid: sget Bundle.EMPTY →
+                    // BaseBundle.getString on a null receiver inside
+                    // ComposerImpl.doCompose → APP BOUNDARY unwind).
+                    // Law: the sentinel is ONE empty Bundle identity,
+                    // minted on first read and cached — the Bundle field
+                    // convention ("bundle:<key>" on the heap object) makes
+                    // it a fully functional empty BaseBundle.
+                    uint32_t beid = heap_.allocate("Landroid/os/Bundle;",
+                                                   pc_, 0);
+                    result_value = DalvikValue::make_object(
+                        beid, "Landroid/os/Bundle;");
+                    static_field_storage_[static_key] = result_value;
+                    std::cerr << "[F-BG-13-BUNDLE-EMPTY] android.os.Bundle."
+                                 "EMPTY minted o"
+                              << beid << " (AOSP identity object law)"
+                              << std::endl;
+                                } else if (field_res.class_descriptor ==
                            "Ljava/nio/charset/StandardCharsets;") {
                 // FINAL-CAMPAIGN PHASE 3 (F-NEW-169 face-1):
                 // java.nio.charset.StandardCharsets is a JDK platform-constant

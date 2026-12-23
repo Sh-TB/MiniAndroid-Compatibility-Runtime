@@ -64,6 +64,7 @@
 #include <functional>
 #include <map>
 #include <string>
+#include <vector>
 
 namespace miniandroid { namespace framework {
 
@@ -136,6 +137,87 @@ public:
         return it == oid_index_.end() ? nullptr : it->second;
     }
 
+    // ── F-BG-11 (ANDROID-RUNTIME-04): the alarm scheduling family ───────
+    // AOSP law (frameworks/base AlarmManager.java + AlarmManagerService):
+    //   * set*/setExact*/setAndAllowWhileIdle*/setExactAndAllowWhileIdle*
+    //     arm ONE alarm per sender on the RTC/ELAPSED timeline;
+    //     setRepeating*/setInexactRepeating* arm a repeating alarm whose
+    //     due time self-advances by intervalMillis.
+    //   * SCHEDULING REPLACES: arming with the same sender replaces the
+    //     previous alarm of that sender, ACROSS types (one alarm per
+    //     PendingIntentRecord key).
+    //   * ELAPSED_REALTIME(+WAKEUP) triggers are elapsed-since-boot
+    //     milliseconds; RTC(+WAKEUP) triggers are wall-clock milliseconds.
+    //     The runtime maps both onto ONE deterministic virtual timeline:
+    //     due_virtual_ms = virtual_now + (trigger - clock_now), clamped to
+    //     a 100-day horizon (the patch-era kAlarmHorizonMs law).
+    //   * Delivery: the engine pumps due alarms (pump_due_alarms) and
+    //     routes each through the SAME gated send pipeline
+    //     (c7_send_pending_intent) an app-context send() uses.
+    // The engine supplies the clocks (one authority per clock) and —
+    // F-BG-14 — an identity provider + change callback for the
+    // platform-owned alarm registry (<data-root>/system/alarm_manager.json).
+    struct Alarm {
+        uint32_t pi_oid = 0;
+        std::string kind;         // BROADCAST / SERVICE / ACTIVITY
+        int32_t request_code = 0;
+        uint32_t intent_oid = 0;
+        int32_t type = 0;         // 0/1 ELAPSED, 2/3 RTC (AOSP constants)
+        int64_t trigger_ms = 0;   // the app's trigger value (persisted law)
+        int64_t due_virtual_ms = 0;
+        int64_t interval_ms = 0;  // > 0 → repeating
+        uint64_t seq = 0;         // scheduling order (deterministic tie-break)
+        int32_t pi_flags = 0;     // the sender's flags (persisted identity half)
+        // F-BG-14: the sender identity that outlives the process — the
+        // fields AOSP Intent.filterEquals + requestCode + flags compare.
+        // A restored alarm and a post-relaunch cancel()/re-schedule must
+        // reconcile on THIS string, not on heap object ids.
+        std::string identity;
+    };
+    struct FiredAlarm {
+        uint32_t pi_oid = 0;
+        std::string kind;
+        int32_t request_code = 0;
+        uint32_t intent_oid = 0;
+    };
+    using ClockFn = std::function<int64_t()>;
+    void set_clock_providers(ClockFn wall, ClockFn elapsed, ClockFn virt) {
+        wall_now_ms_ = std::move(wall);
+        elapsed_now_ms_ = std::move(elapsed);
+        virtual_now_ms_ = std::move(virt);
+    }
+    bool has_now_providers() const {
+        return wall_now_ms_ && elapsed_now_ms_ && virtual_now_ms_;
+    }
+    // F-BG-14: identity + change hooks (the engine owns the registry file).
+    using IdentityFn = std::function<std::string(uint32_t intent_oid)>;
+    void set_intent_identity_provider(IdentityFn fn) {
+        identity_provider_ = std::move(fn);
+    }
+    void set_on_alarm_change(std::function<void()> fn) {
+        on_change_ = std::move(fn);
+    }
+    /// Canonical sender identity for a live PendingIntent object ("" when
+    /// the record/intent is unknown). Same shape the registry stores.
+    std::string identity_for(uint32_t pi_oid) const;
+    /// AOSP arm law (one alarm per sender identity, scheduling replaces).
+    void schedule_alarm(Alarm a);
+    /// AOSP-compatible arm of a RESTORED alarm: same table law as
+    /// schedule_alarm, keeps the persisted order.
+    void restore_alarm(Alarm a) { schedule_alarm(std::move(a)); }
+    /// AlarmManager.cancel(PendingIntent): remove the sender's alarms.
+    size_t cancel_alarms_for(uint32_t pi_oid);
+    /// Pop every alarm due at now_ms (deterministic earliest-due first,
+    /// scheduling order breaks ties; ≤64 per pump — AOSP coalescing law).
+    size_t pop_due_alarms(int64_t now_ms, std::vector<FiredAlarm>* out);
+    const std::vector<Alarm>& alarms() const { return alarms_; }
+    size_t live_alarms() const { return alarms_.size(); }
+    /// The frozen intent of a live record (0 when unknown) — the delivery
+    /// law dispatches through the intent, never through the heap id.
+    uint32_t live_intent_oid(uint32_t pi_oid) const;
+    /// The AlarmManager.set* dispatch law (called from dispatch()).
+    CallResult schedule_alarm_from_ctx(const CallContext& ctx);
+
 private:
     // IntentSenderRecord cache: (kind|requestCode|intent-oid|flags) → record.
     std::map<std::string, Record> records_;
@@ -144,6 +226,15 @@ private:
     bool manifest_exact_alarm_capable_ = false;
     SendDispatcher send_dispatcher_;
     size_t sends_executed_ = 0;
+
+    // ── F-BG-11 alarm table + clock providers ───────────────────────────
+    std::vector<Alarm> alarms_;
+    uint64_t alarm_seq_ = 0;
+    ClockFn wall_now_ms_;
+    ClockFn elapsed_now_ms_;
+    ClockFn virtual_now_ms_;
+    IdentityFn identity_provider_;
+    std::function<void()> on_change_;
 
     CallResult factory(const CallContext& ctx, const std::string& kind);
     CallResult record_for(Record rec);

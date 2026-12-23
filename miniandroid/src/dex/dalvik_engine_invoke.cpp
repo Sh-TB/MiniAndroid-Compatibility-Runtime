@@ -12906,6 +12906,12 @@ void DalvikExecutionEngine::vsync_keepalive_tick(uint64_t /*total_insns*/) {
     if (++vsync_insn_acc_ < vsync_tick_interval_) return;
     vsync_insn_acc_ = 0;
     if (vsync_tick_active_) return;  // reentrancy guard (the pump interprets)
+    vsync_tick_active_ = true;
+    // F-BG-11 (ANDROID-RUNTIME-04): the alarm pump runs on every tick
+    // cadence, BEFORE the compose/handler scope guard — an armed alarm
+    // must deliver even when the app idles with an empty queue (AOSP:
+    // AlarmManagerService owns delivery, independent of the app's Looper).
+    pump_due_alarms();
     // Scope guard: the keep-alive only matters while the compose family
     // actually owns (part of) the screen — pending frame callbacks — or
     // while the handler queue holds work the pipeline must drain.
@@ -12915,8 +12921,7 @@ void DalvikExecutionEngine::vsync_keepalive_tick(uint64_t /*total_insns*/) {
     auto* hs = registry ? registry->find_as<framework::HandlerShadow>() : nullptr;
     const bool cb_pending = cs && cs->has_pending_callbacks();
     const bool queue_work = hs && hs->queue_size() > 0;
-    if (!cb_pending && !queue_work) return;
-    vsync_tick_active_ = true;
+    if (!cb_pending && !queue_work) { vsync_tick_active_ = false; return; }
     // INTERACTIVE-SESSION CLOCK (row #22 law): when a frame callback is
     // pending AND the handler queue head is future-due, ONE bounded
     // deterministic advance(next_ready - now) before the pump — the

@@ -6,6 +6,7 @@
 #include "shadow_allocator.h"  // S13 split: heap_-> field/element access
 
 #include "../diagnostics/file_io_trace.h"
+#include "../dex/dalvik_engine_types.h"  // F-BG-11: DalvikType for the arg law
 
 #include <iostream>
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
@@ -190,6 +191,161 @@ CallResult PendingIntentShadow::send_pending(const CallContext& ctx) {
     return CallResult::handled_void();
 }
 
+// ── F-BG-11 (ANDROID-RUNTIME-04): the alarm table laws ──────────────────
+// One alarm per SENDER (AOSP scheduling-replaces law, across types): the
+// same sender can arrive as a NEW heap object after a relaunch, so the
+// replace matches on the persisted identity string as well as the oid.
+std::string PendingIntentShadow::identity_for(uint32_t pi_oid) const {
+    if (pi_oid == 0) return std::string();
+    auto it = oid_index_.find(pi_oid);
+    if (it == oid_index_.end()) return std::string();
+    const Record* r = it->second;
+    std::string id = r->kind + "|rc" + std::to_string(r->request_code) +
+                     "|f" + std::to_string(r->flags) + "|";
+    id += identity_provider_ ? identity_provider_(r->intent_oid)
+                             : std::string();
+    return id;
+}
+
+void PendingIntentShadow::schedule_alarm(Alarm a) {
+    if (a.identity.empty()) a.identity = identity_for(a.pi_oid);
+    for (auto it = alarms_.begin(); it != alarms_.end();) {
+        // AOSP: one alarm per SENDER — the same sender can arrive as a new
+        // heap object after a relaunch, so match on identity as well.
+        if (it->pi_oid == a.pi_oid ||
+            (!a.identity.empty() && it->identity == a.identity))
+            it = alarms_.erase(it);
+        else
+            ++it;
+    }
+    a.seq = alarm_seq_++;
+    alarms_.push_back(a);
+    if (on_change_) on_change_();
+}
+
+size_t PendingIntentShadow::cancel_alarms_for(uint32_t pi_oid) {
+    const std::string id = identity_for(pi_oid);
+    size_t n = 0;
+    for (auto it = alarms_.begin(); it != alarms_.end();) {
+        if (it->pi_oid == pi_oid || (!id.empty() && it->identity == id)) {
+            it = alarms_.erase(it);
+            ++n;
+        } else {
+            ++it;
+        }
+    }
+    if (n > 0 && on_change_) on_change_();
+    return n;
+}
+
+size_t PendingIntentShadow::pop_due_alarms(int64_t now_ms,
+                                           std::vector<FiredAlarm>* out) {
+    if (out == nullptr) return 0;
+    static const int64_t kMaxPerPump = 64;
+    size_t fired = 0;
+    bool table_changed = false;  // one-shot row removed / repeating re-armed
+    while (fired < static_cast<size_t>(kMaxPerPump)) {
+        // Deterministic order: earliest due first, scheduling order breaks
+        // ties (AOSP AlarmManagerService: delivery order by trigger time).
+        long pick = -1;
+        for (size_t i = 0; i < alarms_.size(); ++i) {
+            if (alarms_[i].due_virtual_ms > now_ms) continue;
+            if (pick < 0 ||
+                alarms_[i].due_virtual_ms < alarms_[pick].due_virtual_ms ||
+                (alarms_[i].due_virtual_ms == alarms_[pick].due_virtual_ms &&
+                 alarms_[i].seq < alarms_[pick].seq))
+                pick = static_cast<long>(i);
+        }
+        if (pick < 0) break;
+        Alarm a = alarms_[pick];
+        out->push_back({a.pi_oid, a.kind, a.request_code, a.intent_oid});
+        ++fired;
+        if (a.interval_ms > 0) {
+            // Repeating: self-advance past now (missed ticks coalesce into
+            // this one delivery — AOSP law).
+            int64_t next = a.due_virtual_ms;
+            while (next <= now_ms) next += a.interval_ms;
+            table_changed = true;
+            alarms_[pick].due_virtual_ms = next;
+        } else {
+            alarms_.erase(alarms_.begin() + pick);
+            table_changed = true;
+        }
+    }
+    if (table_changed && on_change_) on_change_();
+    return fired;
+}
+
+uint32_t PendingIntentShadow::live_intent_oid(uint32_t pi_oid) const {
+    const Record* r = record_by_oid(pi_oid);
+    return r ? r->intent_oid : 0;
+}
+
+CallResult PendingIntentShadow::schedule_alarm_from_ctx(const CallContext& ctx) {
+    // AlarmManager.set*(int type, long triggerAtMillis[, long intervalMillis,]
+    //                   PendingIntent operation) — AOSP AlarmManager.java.
+    // set/setExact/setAndAllowWhileIdle/setExactAndAllowWhileIdle/setWindow:
+    //   (type, trigger, pi); setRepeating/setInexactRepeating:
+    //   (type, trigger, interval, pi).
+    const std::string& m = ctx.method;
+    const bool repeating = (m == "setRepeating" || m == "setInexactRepeating");
+    const int32_t type = ctx.arg_as_int(0, 0);
+    int64_t trigger = 0;
+    if (ctx.args.size() > 1 &&
+        (ctx.args[1].kind == CallContext::Arg::Kind::LONG ||
+         ctx.args[1].kind == CallContext::Arg::Kind::INT))
+        trigger = ctx.args[1].long_val;
+    int64_t interval = 0;
+    if (repeating && ctx.args.size() > 2 &&
+        (ctx.args[2].kind == CallContext::Arg::Kind::LONG ||
+         ctx.args[2].kind == CallContext::Arg::Kind::INT))
+        interval = ctx.args[2].long_val;
+    const uint32_t pi_oid = ctx.arg_as_object(repeating ? 3 : 2, 0);
+    const Record* r = record_by_oid(pi_oid);
+    if (pi_oid == 0 || r == nullptr) {
+        std::cerr << "[ALARM-MANAGER][BOUNDARY] " << m
+                  << " with no live PendingIntent record (arg index "
+                  << (repeating ? 3 : 2) << ") — recorded, not armed"
+                  << std::endl;
+        return CallResult::handled_void();
+    }
+    if (!has_now_providers()) {
+        // No clocks wired (pre-wiring shapes): the LOUD documented boundary.
+        std::cerr << "[ALARM-MANAGER][BOUNDARY] " << m
+                  << " recorded (no clock providers — alarms do not fire; "
+                  << "documented boundary)" << std::endl;
+        return CallResult::handled_void();
+    }
+    static const int64_t kAlarmHorizonMs =
+        1000LL * 60 * 60 * 24 * 100;  // 100 days
+    // Trigger-clock law: ELAPSED_REALTIME(+WAKEUP) = type 0/1 (elapsed
+    // since boot); RTC(+WAKEUP) = type 2/3 (wall clock). Both map onto the
+    // ONE deterministic virtual timeline.
+    const bool elapsed_family = (type == 0 || type == 1);
+    const int64_t clock_now = elapsed_family ? elapsed_now_ms_()
+                                             : wall_now_ms_();
+    int64_t delay = trigger - clock_now;
+    if (delay < 0 || delay > kAlarmHorizonMs) delay = 0;
+    Alarm a;
+    a.pi_oid = pi_oid;
+    a.kind = r->kind;
+    a.request_code = r->request_code;
+    a.intent_oid = r->intent_oid;
+    a.type = type;
+    a.trigger_ms = trigger;
+    a.due_virtual_ms = virtual_now_ms_() + delay;
+    a.interval_ms = repeating ? (interval > 0 ? interval : 0) : 0;
+    a.pi_flags = r->flags;
+    schedule_alarm(std::move(a));
+    std::cerr << "[ALARM-MANAGER] " << m << " armed kind=" << r->kind
+              << " rc=" << r->request_code << " type=" << type
+              << " trigger=" << trigger
+              << " delay=" << delay << "ms"
+              << " interval=" << interval << "ms"
+              << " (one-sender identity law)" << std::endl;
+    return CallResult::handled_void();
+}
+
 CallResult PendingIntentShadow::dispatch(const CallContext& ctx) {
     const std::string& cls = ctx.class_name;
     const std::string& m = ctx.method;
@@ -248,9 +404,18 @@ CallResult PendingIntentShadow::dispatch(const CallContext& ctx) {
             return CallResult::handled_bool(capable);
         }
         if (m == "cancel") {
-            // CANCEL LAW: remove the matching record; unknown senders
-            // ignored. Void, no exception.
+            // CANCEL LAW: remove the matching record AND every armed alarm
+            // of that sender (unknown senders ignored). Void, no exception.
             uint32_t pi_oid = ctx.arg_as_object(0, 0);
+            // F-BG-11: the alarm-table half of the cancel law — identity
+            // reconciled (a post-relaunch cancel must kill the RESTORED
+            // alarm even though the sender is a new heap object). Runs
+            // BEFORE the record erase: identity_for needs the live record.
+            const size_t c7_cancelled = cancel_alarms_for(pi_oid);
+            if (c7_cancelled > 0)
+                std::cerr << "[ALARM-MANAGER] cancel removed "
+                          << c7_cancelled << " armed alarm(s) (AOSP law)"
+                          << std::endl;
             auto it = oid_index_.find(pi_oid);
             if (it != oid_index_.end()) {
                 std::cerr << "[ALARM-MANAGER] cancel pi=" << pi_oid
@@ -270,14 +435,12 @@ CallResult PendingIntentShadow::dispatch(const CallContext& ctx) {
             return CallResult::handled_void();
         }
         if (m.rfind("set", 0) == 0) {
-            // SCHEDULING BOUNDARY: set/setExact/setAndAllowWhileIdle/
-            // setExactAndAllowWhileIdle/setRepeating/... record the
-            // schedule and return void. No external alarm dispatch source
-            // exists in-run (documented boundary — loud, never silent).
-            std::cerr << "[ALARM-MANAGER][BOUNDARY] " << m
-                      << " recorded (alarms do not fire in-run — "
-                      << "documented boundary)" << std::endl;
-            return CallResult::handled_void();
+            // F-BG-11 (ANDROID-RUNTIME-04): set/setExact/setAndAllowWhileIdle/
+            // setExactAndAllowWhileIdle/setRepeating/setInexactRepeating/
+            // setWindow arm the alarm on the virtual timeline (the engine
+            // pumps due alarms through the gated send pipeline). An unwired
+            // pre-wiring shape stays a LOUD documented boundary.
+            return schedule_alarm_from_ctx(ctx);
         }
         return CallResult::not_handled();
     }
