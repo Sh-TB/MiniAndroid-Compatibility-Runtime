@@ -29,7 +29,7 @@ first-divergence table recorded; the dooz_24 anchor pin intact.
 | Anchors (final tree) | MATCH-PIN census | MATCH-PIN: cpustats26/cpustats31/mancala/notepad/suntimes/ballbreak×2/dooz23/tictactoe5. Host-settled (M41 class, 3× consistent this session): anothermon10 `4b07e628`, diceroller1 `6566d448`, slot5 `2822353`, tripeaks4 `27143fe3`. dooz_24: pin `a0fae907` REAL in isolation 2/2, white under loaded batches (the M41 late-settling race — `logs/gates_final.log`) | TESTED |
 | Corpus | SHA-pinned fetches | 42 APKs (10 new); cpuspy_204 quarantined (corrupt ZIP) | TESTED |
 | Reference lab | emulator present | NOT present in this sandbox — the CPU Stats reference comparison stays BLOCKED (recorded; API-19 ≠ 4.4.4 rules stand) | BLOCKED |
-| Remote publication | push + read-back | (filled at delivery) | TESTED |
+| Remote publication | push + read-back | `0b104aa8..41363238 main→main`; origin/main == HEAD `41363238`; 6 comments posted + verified read-backs | TESTED |
 
 ## The remaining frontier (next entry points)
 
