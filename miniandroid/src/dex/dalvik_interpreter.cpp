@@ -1116,6 +1116,29 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                     std::cerr << "]" << std::endl;
                 }
                 int32_t array_size = dalvik_int_value(size_val);
+                // ── M56 diagnostic (env-gated, bounded): the #783
+                // investigation — catch every new-array whose SIZE register
+                // carries a NON-INTEGER typed value (an OBJECT_REF/STRING
+                // collapses to 0 through dalvik_int_value and silently
+                // mints a ZERO-LENGTH array where ART would throw or the
+                // register should have held an int).
+                {
+                    static thread_local const bool m56na =
+                        std::getenv("MINIANDROID_M56_NA_PROBE") != nullptr;
+                    if (m56na) {
+                        static thread_local uint64_t m56na_n = 0;
+                        if (m56na_n++ < 30) {
+                            std::cerr << "[M56-NA-PROBE] new-array "
+                                         "type="
+                                      << (int)size_val.type
+                                      << " int=" << size_val.int_val
+                                      << " -> size=" << array_size
+                                      << " site=" << current_class_ << "."
+                                      << current_method_ << " pc=" << pc_
+                                      << std::endl;
+                        }
+                    }
+                }
                 /* R-NEW-549 (CONT-40): the GIANT-ARRAY watch — the telegram
                  * +2.9GB envelope traced to new-array sites whose SIZE
                  * REGISTER carries a garbage huge value (the Lz/f;.<init>(I)

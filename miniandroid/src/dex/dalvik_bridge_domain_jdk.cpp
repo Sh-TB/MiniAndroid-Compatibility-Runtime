@@ -5051,6 +5051,37 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                       << " caller=" << current_class_ << "." << current_method_
                       << " pc=" << pc_ << std::endl; }
     }
+    // ── M56 Koin-index probe (#787, env-gated): the Koin DI miss root —
+    // dump the KEY (and value oid) of every HashMap/ConcurrentHashMap
+    // put/get/containsKey so the declaration-time index keys (b4/l.a —
+    // the R8-obfuscated org.koin.core.module.Module DSL) can be diffed
+    // against the resolution-time keys (org/koin/core/scope/a.c — Scope
+    // resolve). The NoBeanDefFoundException for 'oe.h' is a key-mismatch
+    // until proven otherwise.
+    if (std::getenv("MINIANDROID_M56_KOIN_PROBE") != nullptr &&
+        (class_name.find("HashMap") != std::string::npos ||
+         class_name.find("ConcurrentHashMap") != std::string::npos) &&
+        (method == "put" || method == "get" || method == "containsKey")) {
+        static thread_local uint64_t m56kp_n = 0;
+        const std::string m56kp_key =
+            dalvik_value_to_string(args.size() > 1 ? args[1]
+                                                   : DalvikValue{});
+        const bool m56kp_hot =
+            m56kp_key.find("oe.") != std::string::npos ||
+            current_class_.find("scope") != std::string::npos ||
+            current_class_ == "Lk5/b;" || current_class_ == "Lb4/l;";
+        if (m56kp_hot && m56kp_n++ < 3000) {
+            std::cerr << "[M56-KOIN] " << class_name << "." << method
+                      << " caller=" << current_class_ << "."
+                      << current_method_ << " pc=" << pc_
+                      << " recv=" << (!args.empty() ? args[0].object_id : 0)
+                      << " key=" << m56kp_key
+                      << " val=" << dalvik_value_to_string(
+                                       args.size() > 2 ? args[2]
+                                                       : DalvikValue{})
+                      << std::endl;
+        }
+    }
     // ── F-NEW-806 (TWOAPP-8 WAVE-2e): ConcurrentHashMap.keySet() /
     // KeySetView.contains() — the map entries live as heap fields keyed by
     // name (same carrier as the F-527 HashMap family). Evidence: DroidTop's

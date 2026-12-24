@@ -46057,6 +46057,33 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                       << " caller=" << current_class_ << "." << current_method_
                       << " pc=" << pc_ << std::endl; }
     }
+    // ── M56 Koin-index probe (#787, env-gated) — MIRROR of the split-TU
+    // probe in dalvik_bridge_domain_jdk.cpp (#770 SOURCE MIRROR ONLY law;
+    // the monolith is dormant under DALVIK_SPLIT=1).
+    if (std::getenv("MINIANDROID_M56_KOIN_PROBE") != nullptr &&
+        (class_name.find("HashMap") != std::string::npos ||
+         class_name.find("ConcurrentHashMap") != std::string::npos) &&
+        (method == "put" || method == "get" || method == "containsKey")) {
+        static thread_local uint64_t m56kp_n = 0;
+        const std::string m56kp_key =
+            dalvik_value_to_string(args.size() > 1 ? args[1]
+                                                   : DalvikValue{});
+        const bool m56kp_hot =
+            m56kp_key.find("oe.") != std::string::npos ||
+            current_class_.find("scope") != std::string::npos ||
+            current_class_ == "Lk5/b;" || current_class_ == "Lb4/l;";
+        if (m56kp_hot && m56kp_n++ < 3000) {
+            std::cerr << "[M56-KOIN] " << class_name << "." << method
+                      << " caller=" << current_class_ << "."
+                      << current_method_ << " pc=" << pc_
+                      << " recv=" << (!args.empty() ? args[0].object_id : 0)
+                      << " key=" << m56kp_key
+                      << " val=" << dalvik_value_to_string(
+                                       args.size() > 2 ? args[2]
+                                                       : DalvikValue{})
+                      << std::endl;
+        }
+    }
     // ── S-OBJHASH (GAME-185 ROOT-2b) — Object.hashCode at the framework
     // boundary answers the IDENTITY hash. A DEX collection subclass
     // (chesslib's obfuscated PieceList, Lw1/f; = LinkedList descendant)
@@ -93057,6 +93084,44 @@ measure_cm_done:;
         };
         const bool two_arg =
             args.size() >= 3 && f608d_is_str(args[1]);
+        // ── F-C4-589b (#787, M56) — MIRROR of the split-TU law in
+        // dalvik_bridge.cpp (#770 SOURCE MIRROR ONLY law). The TRUE
+        // OpenJDK resolve law (JDK 21 ground truth, scripts/FileLaw.java):
+        // the parent is NEVER dropped — File("/data/data/pkg/cache",
+        // "/okhttp-lastfm/") = "/data/data/pkg/cache/okhttp-lastfm". The
+        // F-C4-589 absolute-child replacement is retired (it masked the
+        // retromusic Koin #787 family — see the split-TU comment).
+        auto f589b_resolve = [](std::string parent, std::string child) {
+            // JDK 21 ground truth (scripts/FileLaw.java + the fl2.java
+            // 12-case matrix, live on this sandbox's OpenJDK 21.0.13):
+            //   File("", "x")  = "/x"   (the EMPTY parent resolves "/" + x)
+            //   File("", "/x") = "/x"
+            //   File("", "")   = "/"
+            //   File("/", "x") = "/x";  File("/", "/x") = "/x"
+            //   File("/cache", "x") = File("/cache", "/x") = "/cache/x"
+            //   File("/cache/", C)  = "/cache" + C (slash deduped)
+            //   File(P, "")    = P (trailing slash stripped)
+            std::string joined;
+            if (parent.empty()) {
+                joined = child.empty() ? "/" : "/" + child;
+            } else if (child.empty()) {
+                joined = parent;
+            } else if (child[0] == '/') {
+                joined = (parent == "/") ? child : parent + child;
+            } else if (parent == "/") {
+                joined = parent + child;
+            } else {
+                joined = parent + "/" + child;
+            }
+            std::string norm;
+            for (char c : joined) {
+                if (c == '/' && !norm.empty() && norm.back() == '/')
+                    continue;
+                norm.push_back(c);
+            }
+            if (norm.size() > 1 && norm.back() == '/') norm.pop_back();
+            return norm;
+        };
         if (args.size() >= 2 && f608d_is_str(args[1]) &&
             args.size() < 3) {
             // File(String pathname)
@@ -93065,36 +93130,17 @@ measure_cm_done:;
             // File(String parent, String child) — both faces (F-NEW-608d).
             const std::string parent = f608d_string_of(args[1]);
             const std::string child = f608d_string_of(args[2]);
-            // F-C4-589 (W10, 4APP4 Coder-4) — OpenJDK File(File, String)
-            // ABSOLUTE-CHILD law (java.io.File(File parent, String child):
-            // `if (child == null ...) ... else { this.path =
-            // fs.resolve(parent.path, child); }` — UnixFileSystem.resolve:
-            // an ABSOLUTE child REPLACES the parent entirely (same law for
-            // the String,String form: resolve(parent, child) ignores the
-            // parent when child is absolute). Live-proven (Tusky v33.1):
-            // WorkManager's lock helper built File(cacheDir,
-            // "/data/data/<pkg>/no_backup/androidx.work.workdb.lck") and the
-            // old parent+"/"+child concat produced the MIRRORED path
-            // "<pkg>/cache//data/data/…/…lck" — a path that exists nowhere
-            // in the Android namespace.
-            if (!child.empty() && child[0] == '/') {
-                assembled = child;
-            } else if (parent.empty()) assembled = child;
-            else if (child.empty()) assembled = parent;
-            else assembled = parent + "/" + child;
+            // F-C4-589b: the JDK-21-verified resolve law — the F-C4-589
+            // absolute-child replacement is retired.
+            assembled = f589b_resolve(parent, child);
         } else if (args.size() >= 3 && args[1].type == DalvikType::OBJECT_REF &&
                    f608d_is_str(args[2])) {
             // File(File parent, String child) — the child rides either
             // string face (F-NEW-608d).
             const std::string parent = path_field_of(args[1].object_id);
             const std::string child = f608d_string_of(args[2]);
-            // F-C4-589: absolute child ignores the parent (OpenJDK
-            // UnixFileSystem.resolve law — see the String,String arm).
-            if (!child.empty() && child[0] == '/') {
-                assembled = child;
-            } else if (parent.empty()) assembled = child;
-            else if (child.empty()) assembled = parent;
-            else assembled = parent + "/" + child;
+            // F-C4-589b: same JDK resolve law as the String,String arm.
+            assembled = f589b_resolve(parent, child);
         } else if (args.size() >= 3 &&
                    args[1].type == DalvikType::NULL_REF &&
                    f608d_is_str(args[2])) {

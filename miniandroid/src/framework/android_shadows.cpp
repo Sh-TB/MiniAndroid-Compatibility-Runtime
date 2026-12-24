@@ -3211,6 +3211,37 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                               << ctx.method << std::endl;
                 }
             }
+            // ── M56 Koin-index probe (#787, env-gated): every "::"-bearing
+            // index key (Koin's IndexKey format "type::qualifier") — put
+            // AND get — with the shadow store's live state, so a put→get
+            // miss on the same receiver is attributable in ONE run.
+            if (key.find("::") != std::string::npos &&
+                std::getenv("MINIANDROID_M56_KOIN_PROBE") != nullptr) {
+                static thread_local uint64_t m56sh_n = 0;
+                if (m56sh_n++ < 300) {
+                    bool m56sh_hit =
+                        state->map_string_entries.count(key) > 0 ||
+                        (state->map_entries.count(key) > 0 &&
+                         state->map_entries[key] != 0);
+                    std::cerr << "[M56-KOIN-SH] get map=" << obj_id
+                              << " key=\"" << key << "\" hit="
+                              << (m56sh_hit ? 1 : 0)
+                              << " obj_entries="
+                              << state->map_entries.size()
+                              << " str_entries="
+                              << state->map_string_entries.size()
+                              << " caller=" << ctx.caller
+                              << std::endl;
+                    if (!m56sh_hit) {
+                        for (const auto& mk : state->map_entries)
+                            std::cerr << "    M56K-OBJKEY: " << mk.first
+                                      << std::endl;
+                        for (const auto& mk : state->map_string_entries)
+                            std::cerr << "    M56K-STRKEY: " << mk.first
+                                      << std::endl;
+                    }
+                }
+            }
             // EXP-071 diagnostic
             if (key.find("US") != std::string::npos) {
                 std::cerr << "[EXP071-CS-GET] map=" << obj_id
@@ -4837,6 +4868,22 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 // Also remove from string entries if it was previously there.
                 state->map_string_entries.erase(key);
             }
+            // ── M56 Koin-index probe (#787, env-gated): the store's live
+            // state right after a "::"-bearing (Koin IndexKey) put.
+            if (key.find("::") != std::string::npos &&
+                std::getenv("MINIANDROID_M56_KOIN_PROBE") != nullptr) {
+                static thread_local uint64_t m56shp_n = 0;
+                if (m56shp_n++ < 300) {
+                    std::cerr << "[M56-KOIN-SH] put map=" << obj_id
+                              << " key=\"" << key << "\""
+                              << " now_obj_entries="
+                              << state->map_entries.size()
+                              << " now_str_entries="
+                              << state->map_string_entries.size()
+                              << " caller=" << ctx.caller
+                              << std::endl;
+                }
+            }
         }
         return CallResult::handled_null();
     }
@@ -5132,6 +5179,7 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
             }
         }
         uint32_t dst_id = 0;
+        int32_t m56_alen_dbg = -999;
         if (!ctx.args.empty() &&
             ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
             ctx.args[0].object_id != 0) {
@@ -5139,6 +5187,7 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
             int32_t a_len = -1;
             heap_->get_object_int_field(ctx.args[0].object_id,
                                         "__array_length__", a_len);
+            m56_alen_dbg = a_len;
             if (a_len >= 0 && (size_t)a_len >= n) {
                 dst_id = ctx.args[0].object_id;
             }
@@ -5192,8 +5241,88 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                          el.int_val);
             }
         } else {
+            // ── M56 diagnostic (env-gated, bounded): prove the producer of
+            // the #783 typed-zero — the shadow-store loop's kind-blind
+            // element write (kind-2 strings hit the int arm).
+            static thread_local const bool m56tz =
+                std::getenv("MINIANDROID_M56_TZ_PROBE") != nullptr;
+            if (m56tz) {
+                static thread_local uint64_t m56tz_n = 0;
+                if (m56tz_n++ < 40) {
+                    std::string kinds;
+                    for (size_t k = 0;
+                         k < state->elements.size() && k < 8; ++k) {
+                        if (k) kinds += ",";
+                        kinds += std::to_string(
+                            k < state->elem_kinds.size()
+                                ? (int)state->elem_kinds[k] : -1);
+                    }
+                    std::string argd;
+                    for (size_t ak = 0;
+                         ak < ctx.args.size() && ak < 4; ++ak) {
+                        if (ak) argd += ",";
+                        argd += "k" + std::to_string((int)ctx.args[ak].kind) +
+                                "/o" + std::to_string(
+                                           ctx.args[ak].object_id);
+                    }
+                    std::cerr << "[M56-TZ-PROBE] CollectionShadow.toArray "
+                                 "recv=o" << obj_id << " cls="
+                              << ctx.class_name << " n=" << n << " kinds=["
+                              << kinds << "] dst=o" << dst_id
+                              << " reuse_arg="
+                              << (!ctx.args.empty() &&
+                                  ctx.args[0].kind ==
+                                      CallContext::Arg::Kind::OBJECT &&
+                                  ctx.args[0].object_id == dst_id)
+                              << " a_len=" << m56_alen_dbg
+                              << " args=[" << argd << "]" << std::endl;
+                }
+            }
             for (size_t i = 0; i < state->elements.size(); ++i) {
-                put_elem(i, false, state->elements[i], "", 0);
+                // ── F-NEW-953 (#783, M56): TYPED-ELEMENT toArray law.
+                // The shadow-store loop was KIND-BLIND — it wrote
+                // elements[i] (an OBJECT ID) for every slot, but the
+                // parallel stores keep real STRING elements in
+                // elem_strings (kind 2, elements[i]==0) and INT elements
+                // in elem_ints (kind 3). OpenJDK
+                // ArrayList/HashSet.toArray answers the TYPED element, so
+                // every kind-2 slot landed as INT32-0 in the minted
+                // array. Live evidence (clock_3, #783, probe4):
+                // [M56-TZ-PROBE] CollectionShadow.toArray
+                // cls=Ljava/util/HashSet; n=1 kinds=[2] — commons/c/g.b
+                // (SMT getStoragePaths) returned paths.toTypedArray() =
+                // [INT32-0] where ART answers ["/storage/emulated/0"];
+                // g.a's loop fed that element to kotlin trimEnd (h/m.a)
+                // and Intrinsics.checkParameterIsNotNull threw the
+                // recorded IAE (kotlin/d/b/f;.c pc=69, 81 throw traces per
+                // run, verified 81/81/81 across the repro probes; the 81+81
+                // trimEnd census: 81 real-String + 81 typed-zero per
+                // config cycle). LAW: dispatch on
+                // elem_kinds — kind 2 → the string ref, kind 3 → the int,
+                // kind 4 → a TYPED NULL_REF slot (the null-element law,
+                // NOT a lossy int 0), else the object ref (the R360
+                // copy-ctor legacy pushes elements WITHOUT kinds: an
+                // absent kind IS a kind-1 object).
+                const uint8_t k953 =
+                    i < state->elem_kinds.size() ? state->elem_kinds[i] : 1;
+                if (k953 == 2) {
+                    put_elem(i, true, 0,
+                             i < state->elem_strings.size()
+                                 ? state->elem_strings[i]
+                                 : std::string(),
+                             0);
+                } else if (k953 == 3) {
+                    put_elem(i, false, 0, "",
+                             i < state->elem_ints.size()
+                                 ? state->elem_ints[i]
+                                 : 0);
+                } else if (k953 == 4) {
+                    heap_->set_object_ref_field(
+                        dst_id, "array[" + std::to_string(i) + "]", 0,
+                        "Ljava/lang/Object;", "", false);
+                } else {
+                    put_elem(i, false, state->elements[i], "", 0);
+                }
             }
         }
         }  // end F-C4-547 else (shadow-store element path)
