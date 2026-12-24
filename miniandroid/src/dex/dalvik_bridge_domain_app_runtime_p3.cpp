@@ -1741,6 +1741,46 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
     }
 
     // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-954 (M56, #787): the WallpaperManager INSTANCE + COLORS laws.
+    // ROOT (live, retromusic 10.7.0 App.onCreate → me/m.z, the post-Koin
+    // frontier; 13 S186I stub rows per run): WallpaperManager.getInstance
+    // (Context) had NO bridge arm → the fail-soft typed default NULL →
+    // g6/a.a(wm=null) invoked wm.getWallpaperColors(FLAG_SYSTEM) on the
+    // null receiver at me/m.z pc=0xe → NPE → the app's OWN
+    // Application.onCreate died. This is the #787 census tracker's
+    // WallpaperManager row. AOSP laws (frameworks/base WallpaperManager):
+    //   · getInstance(Context) NEVER returns null — the sDefaultInstance
+    //     facade mints on first call (the minimal-service-object model,
+    //     the JobScheduler forNamespace precedent: ONE heap instance);
+    //   · getWallpaperColors(int which) returns the live wallpaper's
+    //     colors or NULL when no wallpaper is set. The caller me/m.z
+    //     EXPLICITLY null-checks (if-eqz at pc=18, before g6/a.d's
+    //     getPrimaryColor), so the honest no-wallpaper null IS the
+    //     complete ART contract for this app family (the deterministic
+    //     device ships no live wallpaper — never fabricate colors).
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/app/WallpaperManager;") {
+        if (method == "getInstance") {
+            static uint32_t f954_wm = 0;
+            if (f954_wm == 0 || !heap_.has_object(f954_wm)) {
+                f954_wm =
+                    heap_.allocate("Landroid/app/WallpaperManager;", 0, 0);
+            }
+            result = DalvikValue::make_object(
+                f954_wm, "Landroid/app/WallpaperManager;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getWallpaperColors") {
+            // AOSP: null when no wallpaper is set (the caller
+            // null-checks — see the law comment above).
+            result = DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
     // R-NEW-559 (CONT-42 TRAIN 7): JobScheduler.forNamespace(String) — AOSP
     // API 34 law: NEVER null. Live face (chompass, this wave): androidx.work
     // getWmJobScheduler → (SDK_INT>=34) JobScheduler34.forNamespace(js) →

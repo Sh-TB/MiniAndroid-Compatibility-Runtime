@@ -950,6 +950,58 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
     }
 
     // ────────────────────────────────────────────────────────────────────
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-956 (M56, #787): the Icon.createWithBitmap law.
+    // ROOT (live, retromusic 10.7.0 App.onCreate → me/m.r → a/a.E
+    // pc=0x1e, the post-LayerDrawable frontier): a/a.E builds
+    // LayerDrawable([vector, vector]).toBitmap() (F-NEW-955 unblocked the
+    // 462x462 dims) then Icon.createWithBitmap(bitmap) — the class had
+    // ZERO bridge coverage → the S186I fail-soft NULL → Kotlin's
+    // checkExpressionValueIsNotNull("createWithBitmap(...)") NPE killed
+    // the app's OWN Application.onCreate. AOSP Icon.java:
+    //   createWithBitmap(Bitmap bits):
+    //     if (bits == null) throw new IllegalArgumentException(
+    //         "bitmap must not be null");
+    //     return new Icon(TYPE_BITMAP, bits);   // NEVER null
+    // LAW: mint a carrier Icon object, bind the bitmap oid under the
+    // R-NEW-360 probe names + mBitmap (AOSP's own field name), answer
+    // the carrier. The null-bitmap argument throws the AOSP IAE.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/graphics/drawable/Icon;" &&
+        method == "createWithBitmap") {
+        const DalvikValue* bmp_arg = nullptr;
+        for (const auto& a : args) {
+            if (a.type == DalvikType::OBJECT_REF ||
+                a.type == DalvikType::NULL_REF) {
+                bmp_arg = &a;
+                break;
+            }
+        }
+        if (bmp_arg == nullptr || bmp_arg->type == DalvikType::NULL_REF ||
+            bmp_arg->object_id == 0) {
+            std::cerr << "[F956-ICON] createWithBitmap(null) → the AOSP "
+                         "IllegalArgumentException"
+                      << std::endl;
+            throw_deferred("Ljava/lang/IllegalArgumentException;",
+                           "bitmap must not be null", "F956-ICON");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_null();
+            return true;
+        }
+        const uint32_t icon_id =
+            heap_.allocate("Landroid/graphics/drawable/Icon;", 0, 0);
+        DalvikValue bv = DalvikValue::make_object(
+            bmp_arg->object_id, "Landroid/graphics/Bitmap;");
+        heap_.set_object_field(icon_id, "mBitmap", bv);
+        heap_.set_object_field(icon_id, "bitmap", bv);
+        std::cerr << "[F956-ICON] createWithBitmap -> Icon o" << icon_id
+                  << " bitmap=o" << bmp_arg->object_id << std::endl;
+        result = DalvikValue::make_object(
+            icon_id, "Landroid/graphics/drawable/Icon;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+
     // S83-B2 §14: code-level LayerDrawable / GradientDrawable capture law.
     // AOSP: LayerDrawable.<init>(Drawable[]) stores the layer array;
     // setLayerInset(i,l,t,r,b) mutates layer i; GradientDrawable setters
@@ -5388,6 +5440,43 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                     if (bd.has_value() && bd->type == DalvikType::INT32 &&
                         bd->int_val > 0)
                         dim = bd->int_val;
+                }
+            }
+            if (dim <= 0 && shadow_registry_ != nullptr) {
+                // ── F-NEW-955 (M56, #787): LayerDrawable intrinsic =
+                // MAX over the LAYER CHILDREN (AOSP law). Live root
+                // (retromusic 10.7.0 App.onCreate → me/m.r → a/a.E
+                // pc=0x14, the post-WallpaperManager frontier):
+                // a/a.E builds LayerDrawable([vectorIcon, vectorBg]) —
+                // both children carry real C9-3 intrinsic dims (462x462,
+                // res/di.xml + res/5d.xml) — but the LayerDrawable shell
+                // had no dims, answered -1, and ze/g.M (Drawable.toBitmap)
+                // called createBitmap(-1,-1) → the honest S109 IAE →
+                // App.onCreate died. AOSP LayerDrawable.getIntrinsicWidth:
+                // `int width = -1; for (layer) { w = d.getIntrinsicWidth();
+                // if (w > width) width = w; } return width;` — the MAX
+                // over children (same for height). The children are the
+                // S83-B2 §14 <init> capture (record_layer_children; one
+                // nesting level — the capture law's own depth contract).
+                auto* vs954 = shadow_registry_->find_as<
+                    framework::ViewShadow>();
+                if (vs954 != nullptr) {
+                    const std::vector<
+                        framework::ViewShadow::ViewNode::CodeLayer>* kids =
+                        vs954->lookup_layer_children(args[0].object_id);
+                    if (kids != nullptr) {
+                        for (const auto& kl : *kids) {
+                            if (kl.drawable_obj == 0) continue;
+                            auto kv = heap_.get_object_field(
+                                kl.drawable_obj,
+                                want_w ? "__dr_width__"
+                                       : "__dr_height__");
+                            if (kv.has_value() &&
+                                kv->type == DalvikType::INT32 &&
+                                kv->int_val > dim)
+                                dim = kv->int_val;
+                        }
+                    }
                 }
             }
             if (dim <= 0) {

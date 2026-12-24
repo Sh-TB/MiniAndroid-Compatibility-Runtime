@@ -60049,6 +60049,61 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     }
 
     // ────────────────────────────────────────────────────────────────────
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-956 (M56, #787): the Icon.createWithBitmap law — MIRROR of
+    // the split-TU law in dalvik_bridge_domain_ui_graphics.cpp
+    // (#770 SOURCE MIRROR ONLY law; the monolith is dormant under
+    // DALVIK_SPLIT=1).
+    // ROOT (live, retromusic 10.7.0 App.onCreate → me/m.r → a/a.E
+    // pc=0x1e, the post-LayerDrawable frontier): a/a.E builds
+    // LayerDrawable([vector, vector]).toBitmap() (F-NEW-955 unblocked the
+    // 462x462 dims) then Icon.createWithBitmap(bitmap) — the class had
+    // ZERO bridge coverage → the S186I fail-soft NULL → Kotlin's
+    // checkExpressionValueIsNotNull("createWithBitmap(...)") NPE killed
+    // the app's OWN Application.onCreate. AOSP Icon.java:
+    //   createWithBitmap(Bitmap bits):
+    //     if (bits == null) throw new IllegalArgumentException(
+    //         "bitmap must not be null");
+    //     return new Icon(TYPE_BITMAP, bits);   // NEVER null
+    // LAW: mint a carrier Icon object, bind the bitmap oid under the
+    // R-NEW-360 probe names + mBitmap (AOSP's own field name), answer
+    // the carrier. The null-bitmap argument throws the AOSP IAE.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/graphics/drawable/Icon;" &&
+        method == "createWithBitmap") {
+        const DalvikValue* bmp_arg = nullptr;
+        for (const auto& a : args) {
+            if (a.type == DalvikType::OBJECT_REF ||
+                a.type == DalvikType::NULL_REF) {
+                bmp_arg = &a;
+                break;
+            }
+        }
+        if (bmp_arg == nullptr || bmp_arg->type == DalvikType::NULL_REF ||
+            bmp_arg->object_id == 0) {
+            std::cerr << "[F956-ICON-M] createWithBitmap(null) → the AOSP "
+                         "IllegalArgumentException"
+                      << std::endl;
+            throw_deferred("Ljava/lang/IllegalArgumentException;",
+                           "bitmap must not be null", "F956-ICON");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_null();
+            return true;
+        }
+        const uint32_t icon_id =
+            heap_.allocate("Landroid/graphics/drawable/Icon;", 0, 0);
+        DalvikValue bv = DalvikValue::make_object(
+            bmp_arg->object_id, "Landroid/graphics/Bitmap;");
+        heap_.set_object_field(icon_id, "mBitmap", bv);
+        heap_.set_object_field(icon_id, "bitmap", bv);
+        std::cerr << "[F956-ICON-M] createWithBitmap -> Icon o" << icon_id
+                  << " bitmap=o" << bmp_arg->object_id << std::endl;
+        result = DalvikValue::make_object(
+            icon_id, "Landroid/graphics/drawable/Icon;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+
     // S83-B2 §14: code-level LayerDrawable / GradientDrawable capture law.
     // AOSP: LayerDrawable.<init>(Drawable[]) stores the layer array;
     // setLayerInset(i,l,t,r,b) mutates layer i; GradientDrawable setters
@@ -66457,6 +66512,37 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                 args[0].object_id, want_w ? "__dr_width__" : "__dr_height__");
             int32_t dim = (v.has_value() && v->type == DalvikType::INT32)
                               ? v->int_val : -1;
+            if (dim <= 0 && shadow_registry_ != nullptr) {
+                // ── F-NEW-955 (M56, #787) — MIRROR of the split-TU law in
+                // dalvik_bridge_domain_ui_graphics.cpp (#770 SOURCE MIRROR
+                // ONLY law; the monolith is dormant under DALVIK_SPLIT=1):
+                // LayerDrawable intrinsic = MAX over the layer children
+                // (AOSP LayerDrawable.getIntrinsicWidth/Height). Live root
+                // (retromusic a/a.E pc=0x14): LayerDrawable([vector,
+                // vector]) answered -1 → createBitmap(-1,-1) → the honest
+                // S109 IAE killed App.onCreate. The children are the
+                // S83-B2 §14 record_layer_children capture.
+                auto* vs954 = shadow_registry_->find_as<
+                    framework::ViewShadow>();
+                if (vs954 != nullptr) {
+                    const std::vector<
+                        framework::ViewShadow::ViewNode::CodeLayer>* kids =
+                        vs954->lookup_layer_children(args[0].object_id);
+                    if (kids != nullptr) {
+                        for (const auto& kl : *kids) {
+                            if (kl.drawable_obj == 0) continue;
+                            auto kv = heap_.get_object_field(
+                                kl.drawable_obj,
+                                want_w ? "__dr_width__"
+                                       : "__dr_height__");
+                            if (kv.has_value() &&
+                                kv->type == DalvikType::INT32 &&
+                                kv->int_val > dim)
+                                dim = kv->int_val;
+                        }
+                    }
+                }
+            }
             if (dim <= 0) {
                 // AOSP minimum* falls back to intrinsic, else 0
                 dim = (method[0] == 'm') ? 0 : -1;
@@ -86004,6 +86090,40 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
         if (method == "isLowRamDevice") {
             result = DalvikValue::make_int(0);  // false — modern device profile
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-954 (M56, #787): the WallpaperManager INSTANCE + COLORS laws —
+    // MIRROR of the split-TU law in dalvik_bridge_domain_app_runtime_p3.cpp
+    // (#770 SOURCE MIRROR ONLY law; the monolith is dormant under
+    // DALVIK_SPLIT=1). ROOT (live, retromusic App.onCreate → me/m.z pc=0xe,
+    // the post-Koin frontier): getInstance had NO arm → the typed default
+    // NULL → g6/a.a invoked getWallpaperColors on the null receiver → NPE
+    // killed the app's OWN Application.onCreate. AOSP laws:
+    //   · getInstance(Context) NEVER null (sDefaultInstance facade; the
+    //     minimal-service-object singleton model);
+    //   · getWallpaperColors(int) → null when no wallpaper is set — the
+    //     caller me/m.z EXPLICITLY null-checks (if-eqz pc=18).
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/app/WallpaperManager;") {
+        if (method == "getInstance") {
+            static uint32_t f954_wm = 0;
+            if (f954_wm == 0 || !heap_.has_object(f954_wm)) {
+                f954_wm =
+                    heap_.allocate("Landroid/app/WallpaperManager;", 0, 0);
+            }
+            result = DalvikValue::make_object(
+                f954_wm, "Landroid/app/WallpaperManager;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getWallpaperColors") {
+            // AOSP: null when no wallpaper is set (the caller
+            // null-checks — see the law comment above).
+            result = DalvikValue::make_null();
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }
