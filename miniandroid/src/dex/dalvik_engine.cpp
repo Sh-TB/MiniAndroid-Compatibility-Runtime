@@ -27429,7 +27429,15 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
         // belongs to the display; a long DEX body must not starve the frame
         // pipeline. BYTE-INERT when no hook is wired (zero-cost: one null
         // check per instruction — the CONT-42 law).
-        vsync_keepalive_tick(result.total_instructions_executed);
+        // F-NEW-958 (M57; mirrored from dalvik_interpreter.cpp per the
+        // #770 SOURCE MIRROR ONLY law): the tick must never fire between a
+        // halt-setting instruction and the loop's halt check — the nested
+        // pump's try_recursive_invoke tail CLEARs halted_ (F-084) and the
+        // loop would fall past the return into dead code (the dooz24
+        // pv0.b pc=4 NPE family).
+        if (!halted_ && !soft_stopped_no_return_) {
+            vsync_keepalive_tick(result.total_instructions_executed);
+        }
 
         // EXP-045 Phase 2: Global instruction counter — log every 100K instructions
         // to track execution speed and progress.

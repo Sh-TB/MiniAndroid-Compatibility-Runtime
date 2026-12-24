@@ -665,6 +665,125 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ────────────────────────────────────────────────────────────────────────
+    // F-NEW-959 (M57, the #783 clock_3 ringtone-title family): the
+    // RingtoneManager.getRingtone + Ringtone.getTitle AOSP laws.
+    //
+    // Live defect (clock_3, `com/simplemobiletools/clock/c/b;.f pc=13`):
+    // getRingtone had NO bridge arm → the S186I typed-default NULL → the
+    // caller's own `ringtone.getTitle(context)` invoked on the null → the
+    // f141 NPE "Attempt to invoke virtual method
+    // 'Landroid/media/Ringtone;.getTitle' on a null object reference" —
+    // 1 uncaught → ART thread death in the alarm-alert family (the
+    // recorded post-F-NEW-953 #783 frontier).
+    //
+    // AOSP laws (RingtoneManager.java / Ringtone.java):
+    //   * getRingtone(Context, Uri) NEVER answers null for a passed uri —
+    //     AOSP constructs a Ringtone and binds it (`new Ringtone(ctx)`
+    //     + setUriInternal); the ringtone OBJECT exists even when no
+    //     audio backend can play it. (Corpus: 4 apps — clock_3/clock_8
+    //     alarm flows, suntimes 10 sites.)
+    //   * Ringtone.getTitle(Context) answers a NON-NULL display title.
+    //     AOSP resolves the media-provider TITLE column; for the
+    //     settings-default URIs (content://settings/system/…, the
+    //     F-NEW-942 family) a device resolves its factory default's
+    //     name. MiniAndroid has no media store: the honest model is the
+    //     URI's last path segment (the documented display-fallback shape
+    //     — "alarm_alert" for the default alarm), never null.
+    // The Ringtone carrier binds __ringtone_uri__ + __ringtone_title__;
+    // getTitle answers the bound title. No play-audio fabrication: play()
+    // stays an honest recorded void (the C10 law pattern).
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/media/RingtoneManager;" &&
+        method == "getRingtone" &&
+        !args.empty()) {
+        // Resolve the uri argument (2-arg form: ctx, uri). The 1-arg
+        // form (ctx only) uses the manager's default — model it as the
+        // settings ringtone default (the F-NEW-942 TYPE_RINGTONE uri).
+        std::string f959_scheme = "content", f959_auth = "settings",
+                    f959_path = "/system/ringtone";
+        uint32_t f959_uri_oid = 0;
+        for (size_t f959_i = args.size(); f959_i-- > 0;) {
+            if (args[f959_i].type == DalvikType::OBJECT_REF &&
+                args[f959_i].object_id != 0 &&
+                heap_.has_object(args[f959_i].object_id)) {
+                const auto* f959_obj = heap_.get(args[f959_i].object_id);
+                if (f959_obj &&
+                    f959_obj->class_descriptor == "Landroid/net/Uri;") {
+                    f959_uri_oid = args[f959_i].object_id;
+                    auto f959_sv = [&](const char* f, std::string& out) {
+                        auto v = heap_.get_object_field(f959_uri_oid, f);
+                        if (v.has_value() &&
+                            v->type == DalvikType::STRING_REF)
+                            out = v->string_val;
+                    };
+                    f959_sv("scheme", f959_scheme);
+                    f959_sv("authority", f959_auth);
+                    f959_sv("path", f959_path);
+                    break;
+                }
+            }
+        }
+        // Title = the uri's last path segment (AOSP display fallback).
+        std::string f959_title = f959_path;
+        const size_t f959_slash = f959_title.find_last_of('/');
+        if (f959_slash != std::string::npos)
+            f959_title = f959_title.substr(f959_slash + 1);
+        if (f959_title.empty()) f959_title = "unknown";
+        uint32_t f959_rid = heap_.allocate("Landroid/media/Ringtone;", pc_,
+                                           call_stack_.empty()
+                                               ? 0
+                                               : call_stack_.top().frame_id);
+        DalvikValue f959_t;
+        f959_t.type = DalvikType::STRING_REF;
+        f959_t.string_val = f959_title;
+        heap_.set_object_field(f959_rid, "__ringtone_title__", f959_t);
+        DalvikValue f959_u;
+        if (f959_uri_oid != 0) {
+            f959_u = DalvikValue::make_object(f959_uri_oid,
+                                              "Landroid/net/Uri;");
+        } else {
+            f959_u.type = DalvikType::STRING_REF;
+            f959_u.string_val =
+                f959_scheme + "://" + f959_auth + f959_path;
+        }
+        heap_.set_object_field(f959_rid, "__ringtone_uri__", f959_u);
+        static thread_local uint64_t f959_log = 0;
+        if (f959_log++ < 8) {
+            std::cerr << "[F959-RINGTONE] getRingtone -> Ringtone o"
+                      << f959_rid << " title=\"" << f959_title
+                      << "\" (uri " << f959_scheme << "://" << f959_auth
+                      << f959_path << ")" << std::endl;
+        }
+        result = DalvikValue::make_object(f959_rid,
+                                          "Landroid/media/Ringtone;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    if (class_name == "Landroid/media/Ringtone;" &&
+        method == "getTitle") {
+        // Receiver-bound title (the getRingtone arm set it); never null.
+        std::string f959_title = "unknown";
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0 &&
+            heap_.has_object(args[0].object_id)) {
+            auto f959_tv = heap_.get_object_field(args[0].object_id,
+                                                  "__ringtone_title__");
+            if (f959_tv.has_value() &&
+                f959_tv->type == DalvikType::STRING_REF)
+                f959_title = f959_tv->string_val;
+        }
+        static thread_local uint64_t f959_gt_log = 0;
+        if (f959_gt_log++ < 8)
+            std::cerr << "[F959-RINGTONE] getTitle -> \"" << f959_title
+                      << "\"" << std::endl;
+        DalvikValue f959_out;
+        f959_out.type = DalvikType::STRING_REF;
+        f959_out.string_val = f959_title;
+        result = f959_out;
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     // C10-HW wave 2 — AudioManager.playSoundEffect(I) (#373 4H, 63 corpus
     // refs): void in AOSP, so the typed default already answered void —
     // but with NO record that haptic/audio feedback was requested (the

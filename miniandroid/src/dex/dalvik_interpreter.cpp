@@ -891,6 +891,41 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                           << " op=0x" << std::hex << opcode << std::dec
                           << std::endl;
         }
+        // ── M57 RECV-WATCH probe (env-gated, evidence-only): print one
+        // watched register at every instruction boundary of a watched
+        // method — pins the EXACT boundary where a suspended frame's
+        // receiver flips (the dooz24 pv0.b v9-null corruption during the
+        // vsync-keepalive nested pump). Env: MINIANDROID_RECV_WATCH=
+        // "class;method" + MINIANDROID_RECV_WATCH_REG=<idx>. Zero cost
+        // when unset; bounded to 4096 rows per thread.
+        {
+            static thread_local const char* m57_rw =
+                std::getenv("MINIANDROID_RECV_WATCH");
+            if (m57_rw && current_registers_) {
+                static thread_local std::string m57_rw_key;
+                if (m57_rw_key.empty())
+                    m57_rw_key = std::string(m57_rw);
+                if (current_class_ + "." + current_method_ == m57_rw_key) {
+                    static thread_local int m57_reg = [] {
+                        const char* r = std::getenv("MINIANDROID_RECV_WATCH_REG");
+                        return r ? atoi(r) : 0;
+                    }();
+                    static thread_local uint64_t m57_n = 0;
+                    if (m57_n++ < 4096) {
+                        const DalvikValue m57_v =
+                            current_registers_->read_v(
+                                static_cast<uint8_t>(m57_reg));
+                        std::cerr << "[M57-RW] pc=" << pc_
+                                  << " op=0x" << std::hex << opcode
+                                  << std::dec << " v" << m57_reg
+                                  << " tag=" << static_cast<int>(m57_v.type)
+                                  << " obj=" << m57_v.object_id
+                                  << " depth=" << call_stack_.depth()
+                                  << std::endl;
+                    }
+                }
+            }
+        }
         // EXP-042 Phase 1: Per-instruction register snapshots are the #1 OOM
         // offender (5 KB per instruction). Capture them ONLY when explicitly
         // enabled via config_.trace_register_snapshots. Default is false.
@@ -5446,7 +5481,25 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
         // belongs to the display; a long DEX body must not starve the frame
         // pipeline. BYTE-INERT when no hook is wired (zero-cost: one null
         // check per instruction — the CONT-42 law).
-        vsync_keepalive_tick(result.total_instructions_executed);
+        // ── F-NEW-958 (M57, dooz_24 #573-family): the tick must NEVER fire
+        // between a halt-setting instruction and the loop's halt check.
+        // Live defect (the dooz24 pv0.b NPE at pc=4): the frame's `return`
+        // opcode set halted_+halted_on_return_; the tick fired in THIS
+        // epilogue; the tick's nested pump (pump_compose_frames →
+        // try_recursive_invoke) CLEARed halted_ at its F-084 tail — and the
+        // loop's `while (!halted_ …)` re-check then saw a LIVE frame, fell
+        // past the return into the R8 dead-code path (pv0.b 0x38..0x3c →
+        // goto 0x4), and re-ran the loop-body iget on the return-path
+        // move-result-clobbered receiver (v9 = INT32-0) → the fabricated
+        // "read field Lpv0;->a on a null object reference" NPE → the whole
+        // 59-frame recomposition chain unwound → DEFAULT_BACKGROUND_ONLY.
+        // ART law: a return completes its frame ATOMICALLY — nothing may
+        // run between the halt and the loop exit. Gate the tick on the
+        // frame not being mid-halt (the accumulator keeps counting, so the
+        // cadence is unchanged; the pump fires at the next live boundary).
+        if (!halted_ && !soft_stopped_no_return_) {
+            vsync_keepalive_tick(result.total_instructions_executed);
+        }
 
         // EXP-045 Phase 2: Global instruction counter — log every 100K instructions
         // to track execution speed and progress.

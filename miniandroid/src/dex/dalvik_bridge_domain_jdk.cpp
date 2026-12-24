@@ -1013,6 +1013,91 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                             f947c_cur = f947c_ci.superclass_name;
                         }
                     }
+                    // ── F-NEW-957 (M57, the dooz_24 #573/#787-family
+                    // copy-ctor TOARRAY law). ART truth: `new ArrayList(
+                    // Collection c)` copies `c.toArray()` — and for an
+                    // APP-DEFINED collection the toArray() that answers is
+                    // the APP'S OWN DEX OVERRIDE, never a raw field read.
+                    // dooz_24's back-stack source (kotlin ArrayDeque,
+                    // obfuscated Lad; extends c0; extends AbstractList,
+                    // implements List — the F947c guard correctly passes)
+                    // declares its own toArray: a CIRCULAR buffer (head e,
+                    // tail g, capacity = f.length) whose live count is
+                    // g-e (wrapped). The M50-era F947 field-scan below
+                    // copied the raw backing array's full CAPACITY (10) as
+                    // the element count, so the receiver carried phantom
+                    // tail slots; kotlin last() (= get(size-1)) then read
+                    // slot 9 = null → the iget Lvw0;->f NPE at cx0.r
+                    // pc=0x14 → the navigation chain died (the recorded
+                    // "Flow-cancellation family" terminal — the AbortFlow
+                    // unwinds were properly handled; this NPE was the
+                    // killer). LAW: when the DEX source declares its own
+                    // toArray()[Ljava/lang/Object; (on the class or a
+                    // DEX-parsed ancestor), RUN IT (receiver-preserving
+                    // recursive invoke) and copy the RESULT array —
+                    // exactly c.toArray()'s ART contract. Fall through to
+                    // the field-scan only when no DEX toArray exists or
+                    // the invoke cannot produce an array.
+                    if (f947c_is_list) {
+                        std::vector<DalvikValue> f957_args;
+                        f957_args.push_back(DalvikValue::make_object(
+                            s27_src, f947_src_cls));
+                        DalvikValue f957_rv;
+                        DalvikExecutionResult f957_res;
+                        bool f957_ran = try_recursive_invoke(
+                            f947_src_cls, "toArray", f957_args, f957_rv,
+                            f957_res, "()[Ljava/lang/Object;");
+                        if (!f957_ran)
+                            f957_ran = try_recursive_invoke_on_super(
+                                f947_src_cls, "toArray", f957_args,
+                                f957_rv, f957_res,
+                                "()[Ljava/lang/Object;");
+                        if (f957_ran &&
+                            f957_rv.type == DalvikType::OBJECT_REF &&
+                            f957_rv.object_id != 0 &&
+                            heap_.has_object(f957_rv.object_id)) {
+                            const uint32_t f957_arr = f957_rv.object_id;
+                            auto f957_lenv = heap_.get_object_field(
+                                f957_arr, "__array_length__");
+                            int32_t f957_n =
+                                (f957_lenv.has_value() &&
+                                 f957_lenv->type == DalvikType::INT32)
+                                    ? f957_lenv->int_val
+                                    : 0;
+                            if (f957_n > 0) {
+                                for (int32_t f957_i = 0; f957_i < f957_n;
+                                     ++f957_i) {
+                                    auto f957_ev =
+                                        heap_.get_object_field(
+                                            f957_arr,
+                                            "array[" +
+                                                std::to_string(f957_i) +
+                                                "]");
+                                    heap_.set_object_field(
+                                        s24_obj,
+                                        s24_slot_name(f957_i),
+                                        f957_ev.has_value()
+                                            ? *f957_ev
+                                            : DalvikValue::make_null());
+                                }
+                                heap_.set_object_field(
+                                    s24_obj, "__al_n__",
+                                    DalvikValue::make_int(f957_n));
+                                static thread_local uint64_t f957_log = 0;
+                                if (f957_log++ < 12)
+                                    fprintf(
+                                        stderr,
+                                        "[F957-TOARRAY] src=o%u(%s) "
+                                        "toArray -> o%u n=%d (the app's "
+                                        "own toArray ran)\n",
+                                        s27_src, f947_src_cls.c_str(),
+                                        f957_arr, f957_n);
+                                result = DalvikValue::make_void();
+                                status = ApiCallTrace::Status::IMPLEMENTED;
+                                return true;
+                            }
+                        }
+                    }
                     auto f947_cit = f947c_is_list
                         ? class_info_index_.find(f947_src_cls)
                         : class_info_index_.end();
