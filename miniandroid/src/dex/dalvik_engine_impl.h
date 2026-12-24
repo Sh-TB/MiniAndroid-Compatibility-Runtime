@@ -663,6 +663,19 @@ public:
     // (long_click → OnItemLongClick.onItemLongClick(...)Z).
     bool dispatch_item_click(uint32_t adapter_id, uint32_t view_id,
                              int position, bool long_click);
+    // S653 (R-NEW-LGEO-ADAPTER-ITEMID, #759): the click `id` argument is
+    // mAdapter.getItemId(position) (AOSP AbsListView PerformClick.run →
+    // performItemClick(child, pos, mAdapter.getItemId(pos))), NOT position.
+    // ArrayAdapter.getItemId defaults to position, CursorAdapter to the
+    // row's `_id` column, any BaseAdapter override to its own key. Arm
+    // order: (1) the app's own DEX getItemId override, (2) cursor-backed
+    // adapter → the `_id` column at `position` from the real
+    // DatabaseShadow (bridge_to_api is NOT used — a broad earlier arm
+    // answers the inherited getItemId with a fabricated void, the same
+    // dispatch-order trap as the S652 addAll bug), (3) ArrayAdapter
+    // default → position. `source` reports the arm that answered.
+    int64_t adapter_item_id(uint32_t adapter_id, int position,
+                            const char** source);
     // S191 F-NEW-601: adapter-row (re)materialization — the shared body of
     // ListView.setAdapter (CONT-102), ListActivity.setListAdapter identity
     // binding, ArrayAdapter.add/notifyDataSetChanged (AOSP: every adapter

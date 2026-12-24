@@ -897,39 +897,27 @@ CallResult ArrayAdapterShadow::dispatch(const CallContext& ctx) {
         // dialog row chain (DialogShadow windows) stays consistent.
         return CallResult::not_handled();
     }
-    if (m == "insert" || m == "addLast") {
-        std::string s = ctx.arg_as_string(0);
-        // rare faces (no runtime corpus receipt): keep the dialog-chain
-        // store warm; the heap sync rides the same pattern as add when a
-        // live app exercises them (registered as a follow-up).
-        if (!s.empty() && s.rfind("[obj:", 0) != 0) {
-            items_[recv].push_back(s);
-            return CallResult::handled_void();
-        }
-        items_[recv].push_back(s);
-        return CallResult::handled_void();
-    }
-    if (m == "addAll") {
-        for (auto& a : ctx.args) {
-            std::string s = a.kind == CallContext::Arg::Kind::STRING ? a.string_val : "";
-            if (!s.empty()) items_[recv].push_back(s);
-        }
-        return CallResult::handled_void();
-    }
-    if (m == "clear") {
-        items_[recv].clear();
-        return CallResult::handled_void();
-    }
-    if (m == "getCount" || m == "size") {
-        return CallResult::handled_int(static_cast<int32_t>(items_[recv].size()));
-    }
-    if (m == "getItem") {
-        int i = ctx.arg_as_int(0);
-        auto it = items_.find(recv);
-        if (it != items_.end() && i >= 0 && i < (int)it->second.size()) {
-            return CallResult::handled_string(it->second[i]);
-        }
-        return CallResult::handled_null();
+    if (m == "insert" || m == "addLast" || m == "addAll" || m == "clear" ||
+        m == "remove" || m == "getCount" || m == "size" || m == "getItem" ||
+        m == "isEmpty" || m == "sort" || m == "setNotifyOnChange" ||
+        m == "setDropDownViewResource") {
+        // ── R-NEW-LGEO-ADAPTER-ONE-STORE: ONE adapter store, one law ─────
+        // The #706 closure gave `add` the right treatment (defer to the
+        // S191 F-NEW-602 domain law) but left EVERY other content
+        // mutator/accessor answering from this shadow's private string
+        // map. Two stores for one adapter object diverge the moment the
+        // app uses anything but add():
+        //   uNote NoteMain.onResume → adapter.clear(); adapter.addAll(list)
+        //   → this shadow's addAll only collected STRING args (the real
+        //   arg is a Collection object) → stored nothing, and because the
+        //   shadow CLAIMED the call (handled_void) the domain law never
+        //   ran either → getCount()=0 → ListView rows=0 while SQLite had
+        //   already returned 5 rows (frame byte-identical to an empty DB).
+        // AOSP has ONE mObjects list behind all of these methods. Defer
+        // them all to the domain law, which writes/reads the canonical
+        // heap backing (__ad_objects__ + array[i]/__array_length__) that
+        // items_for() and the row materializer already prefer.
+        return CallResult::not_handled();
     }
     if (m == "getContext") {
         return CallResult::handled_int(0);  // caller expects the Activity — rare in dialogs

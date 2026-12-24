@@ -5167,6 +5167,66 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
     // receiver's longest STRING_REF field (constructed by the generic
     // <init> argument capture).
     // ────────────────────────────────────────────────────────────────────────
+    // ── S654 (R-NEW-LGEO-FILEURI, #759): File.toURI() NEVER null ──────
+    // OpenJDK law: File.toURI() = getAbsoluteFile().toURI() → a URI with
+    // scheme "file", NO authority (one slash after the scheme), never
+    // null:
+    //     file:/data/data/<pkg>/cache/index.html
+    // The exact spelling WebView.loadUrl receives — NOT file:///android_asset.
+    // ROOT (live, com.sanskritbasics.memory — the corpus's one hybrid
+    // WebView app): the S186I stub answered null → the app's
+    // `f.toURI().toString()` NPE'd and was swallowed → loadUrl NEVER ran
+    // → verdict DEFAULT_BACKGROUND_ONLY with 8686 IMPLEMENTED / 349
+    // STUBBED / 0 MISSING (a null return is not an error — one stubbed
+    // JDK method silently killed an entire app class). Relative paths
+    // resolve under the ONE app-data root (data_root.h law), then
+    // std::filesystem::absolute (a host launch can carry a relative
+    // data root).
+    if (class_name == "Ljava/io/File;" && method == "toURI") {
+        std::string fpath;
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            heap_.has_object(args[0].object_id)) {
+            const auto& fobj = heap_.all_objects().at(args[0].object_id);
+            for (const auto& [fname, fval] : fobj.fields) {
+                if (fval.type == DalvikType::STRING_REF &&
+                    fval.string_val.size() > fpath.size()) {
+                    fpath = fval.string_val;  // longest string field = path
+                }
+            }
+        }
+        std::string abspath;
+        if (!fpath.empty() && fpath[0] == '/') {
+            abspath = fpath;
+        } else {
+            std::error_code s654_ec;
+            abspath = std::filesystem::absolute(
+                          std::filesystem::path(Storage::app_data_root()) /
+                          fpath,
+                          s654_ec)
+                          .string();
+            if (s654_ec) {
+                abspath = (std::filesystem::path(Storage::app_data_root()) /
+                           fpath)
+                              .string();
+            }
+        }
+        const uint32_t uid = heap_.allocate(
+            "Ljava/net/URI;", pc_,
+            call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+        heap_.set_object_field(
+            uid, "__uri__",
+            DalvikValue::make_string("file:" + abspath, 0));
+        static thread_local uint64_t s654_log = 0;
+        if (s654_log < 12) {
+            ++s654_log;
+            std::cerr << "[S654-FILEURI] toURI path=\"" << fpath
+                      << "\" -> \"file:" << abspath
+                      << "\" (never-null law)" << std::endl;
+        }
+        result = DalvikValue::make_object(uid, "Ljava/net/URI;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     if (class_name == "Ljava/io/File;" &&
         (method == "getName" || method == "getPath" || method == "getParent" ||
          method == "getParentFile" || method == "isAbsolute" ||

@@ -477,6 +477,12 @@ namespace miniandroid { namespace framework {
         // onEditorAction(view, IME_ACTION_DONE=6, null) through it.
         uint32_t editor_action_listener_id = 0;    // TextView.OnEditorActionListener
         std::string editor_action_listener_class;
+        // ── S652 (R-NEW-LGEO-TEXTWATCHER): TextView.addTextChangedListener.
+        // AOSP TextView keeps an ArrayList<TextWatcher> (mListeners) and
+        // fans out in REGISTRATION order around every setText. Stored as a
+        // vector, not a single id: apps register several watchers on one
+        // field (uNote registers 3 in NoteMain.onCreate).
+        std::vector<uint32_t> text_watchers;
         // S130: View.alpha (View.java mTransformationInfo mAlpha, 0..1 —
         // stored 0..255; renderer consumption is the recorded frontier).
         uint8_t alpha = 255;

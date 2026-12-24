@@ -9320,6 +9320,51 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         result = DalvikValue::make_void();
         return true;
     }
+    // ── S652 (R-NEW-LGEO-TEXTWATCHER): TextView.addTextChangedListener /
+    // removeTextChangedListener. AOSP TextView.setText drives
+    // sendBeforeTextChanged → sendOnTextChanged → sendAfterTextChanged over
+    // mListeners (an ArrayList, REGISTRATION order). Pre-fix BOTH calls
+    // were silent no-ops: uNote NoteMain.onCreate registered three watchers
+    // ([REC-MISS] ×3 + [S186I-STUB]) and its incremental search never ran —
+    // --type left the note list untouched (max_changed_px=0, frame hash
+    // unchanged). A void-returning registration that is dropped is
+    // indistinguishable from success; the callback plane is simply dead.
+    if ((method == "addTextChangedListener" ||
+         method == "removeTextChangedListener") &&
+        (class_name.find("Landroid/widget/TextView;") == 0 ||
+         class_name.find("Landroid/widget/EditText;") == 0 ||
+         is_subclass_of(class_name, "Landroid/widget/TextView;")) &&
+        args.size() >= 2 && args[0].type == DalvikType::OBJECT_REF &&
+        args[1].type == DalvikType::OBJECT_REF && args[1].object_id != 0) {
+        auto* vs_tw = shadow_registry_
+                          ? shadow_registry_->find_as<framework::ViewShadow>()
+                          : nullptr;
+        if (auto* n_tw = vs_tw ? vs_tw->get_or_create_node(
+                                    args[0].object_id, class_name)
+                               : nullptr) {
+            // AOSP TextView is a plain ArrayList<TextWatcher>: add appends
+            // UNCONDITIONALLY (a re-registered watcher fires TWICE) and
+            // remove deletes the FIRST occurrence only. Dedupe/erase-all
+            // would be a friendlier runtime, not the Android contract.
+            auto& tws = n_tw->text_watchers;
+            if (method == "addTextChangedListener") {
+                tws.push_back(args[1].object_id);
+            } else {
+                auto it = std::find(tws.begin(), tws.end(),
+                                    args[1].object_id);
+                if (it != tws.end()) tws.erase(it);
+            }
+            std::string tw_cls;
+            heap_.get_object_class(args[1].object_id, tw_cls);
+            std::cerr << "[S652-TEXTWATCHER] " << method << " view=o"
+                      << args[0].object_id << " watcher=o"
+                      << args[1].object_id << " " << tw_cls
+                      << " count=" << tws.size() << std::endl;
+        }
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
     if (method == "getPaint" &&
         (class_name.find("Landroid/widget/TextView;") == 0 ||
          class_name.find("Landroid/widget/Button;") == 0 ||

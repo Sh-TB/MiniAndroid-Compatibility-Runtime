@@ -599,6 +599,9 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	t280_rectf_choreo_law_test \
 	s260_oi04_animation_family_contract_test \
 	s261_array_adapter_store_test \
+	s652_arrayadapter_addall_store_law_test \
+	s653_adapter_item_id_law_test \
+	s654_file_touri_law_test \
 	s262_menu_subsystem_test \
 	t283_tablelayout_law_test \
 	g10_layout_law_test g11_ctor_law_test \

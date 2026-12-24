@@ -2778,6 +2778,20 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             if (sp != std::string::npos) {
                 scheme = rest.substr(0, sp);
                 rest = rest.substr(sp + 3);
+            } else {
+                // ── S654 (R-NEW-LGEO-FILEURI, #759): RFC 3986 §3.1 —
+                // authority-less URIs (file:/data/…, mailto:…) carry a
+                // scheme too. The ':' split applies when no '://' exists
+                // and the ':' precedes any '/?#' — pre-law getScheme()
+                // on "file:/x" answered null (the S652/S653 join-class
+                // defect: every component exists, the split did not).
+                auto s654_q = rest.find_first_of("/?#");
+                auto s654_c = rest.find(':');
+                if (s654_c != std::string::npos && s654_c != 0 &&
+                    (s654_q == std::string::npos || s654_c < s654_q)) {
+                    scheme = rest.substr(0, s654_c);
+                    rest = rest.substr(s654_c + 1);
+                }
             }
             std::string query, frag;
             auto hpos = rest.find('#');

@@ -4209,6 +4209,84 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
             result = DalvikValue::make_void();
             return true;
         }
+        // ── R-NEW-LGEO-ADAPTER-ADDALL: ArrayAdapter.addAll bulk-append law ──
+        // AOSP ArrayAdapter.java:
+        //   addAll(Collection<? extends T> c)      → mObjects.addAll(c)
+        //   addAll(int index, Collection<? extends T> c)
+        //                                          → mObjects.addAll(index, c)
+        // both followed by `if (mNotifyOnChange) notifyDataSetChanged()`.
+        // The S191 law set implemented add/remove/insert/clear but NOT the
+        // bulk forms — and the generic-miss policy fabricates a *successful
+        // void* for an unimplemented method, so `adapter.clear(); adapter.
+        // addAll(list); notifyDataSetChanged();` (the canonical post-query
+        // population sequence) silently emptied the adapter and left it
+        // empty: uNote read 5 rows from SQLite, cleared, dropped addAll, and
+        // the ListView re-materialized count=0 (frame byte-identical to a
+        // truly empty database). Source order is preserved; the source
+        // collection uses the same canonical store as every other law
+        // (__array_length__ + array[i]), so an ArrayList built by DEX add()
+        // reads back exactly as the app wrote it.
+        // JDK collections keep their own addAll law (ui_graphics domain,
+        // which runs BEFORE this one): never treat a List/Collection as an
+        // adapter backing store.
+        if (method == "addAll" && class_name.rfind("Ljava/util/", 0) != 0 &&
+            args.size() >= 2 && args[0].type == DalvikType::OBJECT_REF) {
+            uint32_t src_oid = 0;
+            int32_t at = -1;
+            if (args.size() >= 3 && args[1].type == DalvikType::INT32 &&
+                args[2].type == DalvikType::OBJECT_REF) {
+                at = args[1].int_val;
+                src_oid = args[2].object_id;
+            } else if (args[1].type == DalvikType::OBJECT_REF) {
+                src_oid = args[1].object_id;
+            }
+            uint32_t backing = s191_backing(args[0].object_id);
+            if (backing == 0) {
+                backing = heap_.allocate(
+                    "Ljava/util/ArrayList;", pc_,
+                    call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+                heap_.set_object_field(args[0].object_id, "__ad_objects__",
+                                       DalvikValue::make_object(
+                                           backing, "Ljava/util/ArrayList;"));
+            }
+            int32_t n = s191_ad_len(backing);
+            int32_t src_n = src_oid != 0 ? s191_ad_len(src_oid) : 0;
+            if (at < 0 || at > n) at = n;
+            // Shift the tail right once, then splice the source range in.
+            for (int32_t j = n - 1; j >= at; --j) {
+                auto pv = heap_.get_object_field(
+                    backing, "array[" + std::to_string(j) + "]");
+                if (pv.has_value())
+                    heap_.set_object_field(
+                        backing, "array[" + std::to_string(j + src_n) + "]",
+                        *pv);
+            }
+            for (int32_t i = 0; i < src_n; ++i) {
+                auto el = heap_.get_object_field(
+                    src_oid, "array[" + std::to_string(i) + "]");
+                if (el.has_value())
+                    heap_.set_object_field(
+                        backing, "array[" + std::to_string(at + i) + "]",
+                        *el);
+            }
+            heap_.set_object_field(backing, "__array_length__",
+                                   DalvikValue::make_int(n + src_n));
+            n = n + src_n;
+            auto nf = heap_.get_object_field(args[0].object_id,
+                                             "__ad_notify__");
+            bool notify = !(nf.has_value() && nf->type == DalvikType::INT32 &&
+                            nf->int_val == 0);
+            int rows = 0;
+            if (notify) rows = materialize_adapter_rows_for(args[0].object_id);
+            std::cerr << "[S191-ARRAYADAPTER] addAll ad=o"
+                      << args[0].object_id << " src=o" << src_oid
+                      << " at=" << at << " added=" << src_n
+                      << " size=" << n << " notify=" << notify
+                      << " rows=" << rows << std::endl;
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
         if ((method == "clear" || method == "remove" ||
              method == "insert") &&
             args.size() >= 1 && args[0].type == DalvikType::OBJECT_REF) {

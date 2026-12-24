@@ -10746,6 +10746,68 @@ void DalvikExecutionEngine::dispatch_scroll_changed(uint32_t view_object_id,
     }
 }
 
+// S653 (R-NEW-LGEO-ADAPTER-ITEMID, #759): resolve the AdapterView click
+// `id` argument through the AOSP contract — mAdapter.getItemId(position).
+// See dalvik_engine_impl.h for the arm-order law.
+int64_t DalvikExecutionEngine::adapter_item_id(uint32_t adapter_id,
+                                                int position,
+                                                const char** source) {
+    if (source) *source = "position";  // the AOSP ArrayAdapter default
+    int64_t id = (int64_t)position;
+    if (adapter_id == 0) return id;
+    std::string ad_cls;
+    if (!heap_.get_object_class(adapter_id, ad_cls) || ad_cls.empty()) {
+        if (const auto* n = shadow_registry_
+                               ? shadow_registry_->find_as<
+                                     framework::ViewShadow>()
+                               : nullptr) {
+            if (const auto* an = n->find_node(adapter_id))
+                ad_cls = an->class_desc;
+        }
+    }
+    // Arm 1 — the app's own DEX getItemId override (BaseAdapter.getItemId
+    // is framework-owned; class_chain_defines_method answers true only
+    // when the APP chain declares it).
+    if (!ad_cls.empty() &&
+        class_chain_defines_method(s130_norm_cls(ad_cls), "getItemId")) {
+        std::vector<DalvikValue> args{
+            DalvikValue::make_object(adapter_id, ad_cls),
+            DalvikValue::make_int(position)};
+        DalvikValue ret = DalvikValue::make_void();
+        DalvikExecutionResult res;
+        if (try_recursive_invoke(s130_norm_cls(ad_cls), "getItemId", args,
+                                 ret, res, "(I)J") &&
+            (ret.type == DalvikType::INT64 || ret.type == DalvikType::INT32)) {
+            id = ret.type == DalvikType::INT64 ? ret.long_val
+                                               : (int64_t)ret.int_val;
+            if (source) *source = "dex";
+            return id;
+        }
+    }
+    // Arm 2 — cursor-backed adapter: the `_id` column at `position` from
+    // the REAL DatabaseShadow materialization (never bridge_to_api: a
+    // broad earlier arm answers the inherited getItemId with a fabricated
+    // void — the S652 dispatch-order trap).
+    auto cf = heap_.get_object_field(adapter_id, "__ca_cursor__");
+    if (cf.has_value() && cf->type == DalvikType::OBJECT_REF &&
+        cf->object_id != 0) {
+        if (auto* dbs = shadow_registry_
+                            ? shadow_registry_->find_as<
+                                  storage::DatabaseShadow>()
+                            : nullptr) {
+            std::string ids;
+            if (dbs->cursor_value_string(cf->object_id, position, "_id",
+                                         ids)) {
+                id = strtoll(ids.c_str(), nullptr, 10);
+                if (source) *source = "cursor-_id";
+                return id;
+            }
+        }
+    }
+    // Arm 3 — ArrayAdapter/ListView default: id := position.
+    return id;
+}
+
 // R-NEW-433: AdapterView.OnItemClickListener / OnItemLongClickListener.
 bool DalvikExecutionEngine::dispatch_item_click(uint32_t adapter_id,
                                                 uint32_t view_id, int position,
@@ -10762,6 +10824,16 @@ bool DalvikExecutionEngine::dispatch_item_click(uint32_t adapter_id,
     std::string lcls;
     if (HeapObject* lo = heap_.get(listener)) lcls = lo->class_descriptor;
     if (lcls.empty()) return false;
+    // ── S653 (R-NEW-LGEO-ADAPTER-ITEMID): AOSP performItemClick(view,
+    // position, mAdapter.getItemId(position)) — the `id` is the adapter's
+    // stable row key (the _id column for cursor adapters, the app's own
+    // getItemId override for BaseAdapter subclasses), never a raw
+    // position alias. Apps do db.getNoteById(id)/putExtra("id", id) with
+    // this value — the old id:=position opened the wrong row after any
+    // deletion from an autoincrement table (no exception, wrong screen).
+    const char* s653_source = "position";
+    const int64_t s653_id = adapter_item_id(adapter_id, position,
+                                             &s653_source);
     std::vector<DalvikValue> args{
         // ── CONT-102 (F-NEW-433 companion): args[0] is the RECEIVER slot —
         // the LISTENER instance (try_recursive_invoke binds `this` from
@@ -10772,7 +10844,7 @@ bool DalvikExecutionEngine::dispatch_item_click(uint32_t adapter_id,
         DalvikValue::make_object(adapter_id, adapter->class_desc),
         DalvikValue::make_object(view_id, child->class_desc),
         DalvikValue::make_int(position),
-        DalvikValue::make_long(int64_t(position))};
+        DalvikValue::make_long(s653_id)};
     DalvikValue ret = DalvikValue::make_void();
     DalvikExecutionResult res;
     const char* method = long_click ? "onItemLongClick" : "onItemClick";
@@ -10804,8 +10876,10 @@ bool DalvikExecutionEngine::dispatch_item_click(uint32_t adapter_id,
                           << std::endl;
         }
     }
-    std::cerr << "[UI-EVENT] event=" << (long_click ? "ITEM_LONG_CLICK" : "ITEM_CLICK")
+    std::cerr << "[UI-EVENT] event="
+              << (long_click ? "ITEM_LONG_CLICK" : "ITEM_CLICK")
               << " adapter=" << adapter_id << " position=" << position
+              << " item_id=" << s653_id << " id_source=" << s653_source
               << " result=" << (ok ? "DISPATCHED" : "FAILED") << std::endl;
     return ok;
 }
@@ -10849,6 +10923,17 @@ int DalvikExecutionEngine::materialize_adapter_rows_for(uint32_t adapter_id) {
             adapter_scrap_.stash(lv_id, c,
                                  tit != adapter_row_type_.end()
                                      ? tit->second : 0);
+            // ── S652 (R-NEW-LGEO-ADAPTER-SHRINK): AOSP ListView.layoutChildren
+            // detaches EVERY child before the rebuild (detachAllViewsFromParent
+            // → RecycleBin). The stash above preserved the views for reuse, but
+            // nothing ever UNLINKED them: children only ever grew. A rebuild
+            // that produced FEWER rows (adapter.clear() + addAll(filtered) —
+            // uNote's search) left the old rows attached, so the renderer kept
+            // drawing deleted notes (frame byte-identical after a filter that
+            // emptied the model: [S191-ADAPTER] count=0 rows=0 while
+            // EXP092-RENDER still walked ListView children=5). Detach here;
+            // the loop below re-attaches exactly `count` rows in index order.
+            vs->remove_child(lv_id, c);
         }
         // getViewTypeCount once per rebuild (AOSP: adapter metadata queried
         // per layout pass; bounded-lenient default 1 when the DEX chain
@@ -12556,6 +12641,42 @@ bool DalvikExecutionEngine::dispatch_text_input(uint32_t view_object_id,
               << " new_text=\"" << text << "\""
               << std::endl;
 
+    // ── S652 (R-NEW-LGEO-TEXTWATCHER): the TextWatcher callback plane ────
+    // AOSP TextView.setText drives sendBeforeTextChanged → (replace) →
+    // sendOnTextChanged → sendAfterTextChanged over mListeners in
+    // REGISTRATION order. The registration law (S652, android_core) stores
+    // the watcher ids on the ViewNode; this is the fan-out. The CharSequence
+    // argument follows the engine's existing convention for getText(): an
+    // inline STRING_REF (apps call s.toString() on it — uNote's search
+    // watcher does exactly that).
+    const std::string s652_old_text = node->text;
+    auto s652_fan = [&](const char* m) {
+        std::vector<uint32_t> tws;
+        if (const auto* n2 = view_shadow->find_node(view_object_id))
+            tws = n2->text_watchers;
+        for (uint32_t w : tws) {
+            std::string wcls;
+            if (!heap_.get_object_class(w, wcls) || wcls.empty()) continue;
+            std::vector<DalvikValue> wargs;
+            wargs.push_back(DalvikValue::make_object(w, wcls));
+            wargs.push_back(DalvikValue::make_string(text, 0));
+            if (std::string(m) != "afterTextChanged") {
+                wargs.push_back(DalvikValue::make_int(0));
+                wargs.push_back(
+                    DalvikValue::make_int((int32_t)s652_old_text.size()));
+                wargs.push_back(DalvikValue::make_int((int32_t)text.size()));
+            }
+            DalvikValue wret = DalvikValue::make_void();
+            DalvikExecutionResult wres;
+            bool wok = try_recursive_invoke(wcls, m, wargs, wret, wres);
+            std::cerr << "[S652-TEXTWATCHER] " << m << " watcher=o" << w
+                      << " " << wcls << " text=\"" << text
+                      << "\" dispatched=" << (wok ? "YES" : "NO")
+                      << std::endl;
+        }
+    };
+    s652_fan("beforeTextChanged");
+
     // Dispatch to ViewShadow.setText — this stores the text on the ViewNode.
     // We use the shadow dispatch path (same as what DEX setText would use).
     framework::CallContext ctx;
@@ -12580,6 +12701,9 @@ bool DalvikExecutionEngine::dispatch_text_input(uint32_t view_object_id,
     // The ViewShadow stores text on the ViewNode, but DEX bytecode that calls
     // getText() would go through the shadow dispatch which reads from ViewNode.
     // So this is already covered by the shadow dispatch above.
+
+    s652_fan("onTextChanged");
+    s652_fan("afterTextChanged");
 
     std::cerr << "[UI-EVENT] event=TEXT_INPUT result=DISPATCHED"
               << " view=" << view_object_id
