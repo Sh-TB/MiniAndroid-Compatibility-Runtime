@@ -1,0 +1,3 @@
+=== check-source-parity ===
+[PASS] check-source-parity
+=== M55 BATTERY RESULT: total=110 pass=109 fail=1 ===

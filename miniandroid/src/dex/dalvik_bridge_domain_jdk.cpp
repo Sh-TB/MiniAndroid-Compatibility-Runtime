@@ -974,7 +974,48 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     std::string f947_src_cls;
                     if (const auto* f947_obj = heap_.get(s27_src))
                         f947_src_cls = f947_obj->class_descriptor;
-                    auto f947_cit = class_info_index_.find(f947_src_cls);
+                    // ── F-NEW-947c (M55 Wave-C rev 2): the List-family
+                    // guard. Without it the F947 law fired on ANY
+                    // DEX-defined source with a [L-typed instance field —
+                    // dooz_24's Lad; is an AppInfo-style data holder
+                    // (sourceDir/lastUpdateTime/signatures), not a List;
+                    // the materialized "elements" then copied through the
+                    // F947b pass and the app's flow logic saw 10 phantom
+                    // elements → the dooz24 face regressed a0fae907
+                    // (REAL_APP_CONTENT) → d602648e (white). ART law:
+                    // new ArrayList(Collection c) copies a COLLECTION —
+                    // the copy-ctor path only applies to List/Collection
+                    // implementations. GUARD: the source class (or a
+                    // DEX-parsed ancestor, 12-hop cap) must declare
+                    // Ljava/util/List; or Ljava/util/Collection; among
+                    // its interfaces. kotlin's Lkotlin/a/a; family
+                    // (CollectionsKt) implements List → passes.
+                    bool f947c_is_list = false;
+                    {
+                        std::string f947c_cur = f947_src_cls;
+                        int f947c_hops = 0;
+                        while (!f947c_cur.empty() && f947c_hops++ < 12) {
+                            auto f947c_cit =
+                                class_info_index_.find(f947c_cur);
+                            if (f947c_cit == class_info_index_.end()) break;
+                            const auto& f947c_ci =
+                                dex_report_->classes[f947c_cit->second];
+                            for (const auto& f947c_if :
+                                 f947c_ci.interfaces) {
+                                if (f947c_if == "Ljava/util/List;" ||
+                                    f947c_if ==
+                                        "Ljava/util/Collection;") {
+                                    f947c_is_list = true;
+                                    break;
+                                }
+                            }
+                            if (f947c_is_list) break;
+                            f947c_cur = f947c_ci.superclass_name;
+                        }
+                    }
+                    auto f947_cit = f947c_is_list
+                        ? class_info_index_.find(f947_src_cls)
+                        : class_info_index_.end();
                     if (f947_cit != class_info_index_.end()) {
                         const auto& f947_ci =
                             dex_report_->classes[f947_cit->second];
@@ -1030,6 +1071,42 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                             break;  // ONE backing-array field, ONE value
                         }
                     }
+                }
+                // ── F-NEW-947b (M55 Wave-C, #783): the copy-order fix.
+                // The F947 arm above materialized the app-defined source's
+                // backing-array elements into the SOURCE's slot store and
+                // refreshed src_n — but the slot-copy block sits ABOVE the
+                // F947 arm (the W4 branch), so the re-landed tree fell
+                // straight through and the RECEIVER stayed EMPTY (live:
+                // [F947-COPY] len=21 copied followed by [S27-W5-COPY-
+                // FALLTHROUGH] receiver stays EMPTY — clock_3's
+                // commons/c/g.<clinit> empty copy → kotlin h/m.a null →
+                // Intrinsics IAE at Lkotlin/d/b/f;.c pc=69, #783). Run the
+                // ONE slot-copy pass here; the S27-W5 instrument below then
+                // only fires when ALL THREE materialization paths failed.
+                if (src_n.has_value() &&
+                    src_n->type == DalvikType::INT32 &&
+                    src_n->int_val > 0) {
+                    const int32_t sn = src_n->int_val;
+                    for (int32_t k = 0; k < sn; ++k) {
+                        auto v = heap_.get_object_field(
+                            s27_src, s24_slot_name(k));
+                        heap_.set_object_field(
+                            s24_obj, s24_slot_name(k),
+                            v.has_value() ? *v : DalvikValue::make_null());
+                    }
+                    heap_.set_object_field(s24_obj, "__al_n__",
+                                           DalvikValue::make_int(sn));
+                    static thread_local uint64_t f947b_n = 0;
+                    if (f947b_n++ < 12)
+                        fprintf(stderr,
+                                "[F947-COPY-TO-RECV] recv=o%u src=o%u "
+                                "copied=%d (the app-defined backing-array "
+                                "copy landed)\n",
+                                s24_obj, s27_src, sn);
+                    result = DalvikValue::make_void();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
                 }
                 // ── S27-W5 instrument: the copy-ctor fall-through is the
                 // measured empty-list minting signature (the pz tap path:

@@ -42746,6 +42746,113 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                           DalvikValue& result,
                                           ApiCallTrace::Status& status,
                                           uint32_t method_idx_hint) {
+    // ── F-NEW-952 (M55 Wave-C, #787 remaining family; retromusic 10.7.0
+    // white-screen root): getSavedStateRegistry() must answer the
+    // receiver's REAL SavedStateRegistry. The call previously walked the
+    // ancestry to Landroid/content/Context; and hit the S186I typed-default
+    // stub → null; androidx SavedStateRegistryController.performAttach
+    // (retromusic's obfuscated y.d) then invoked the registry's
+    // performAttach (p4/d.b) on the null → a FABRICATED NPE inside
+    // ComponentActivity's <init> (c/k) — the uncaught unwind then skipped
+    // every enclosing frame's post-super body (correct ART unwind
+    // semantics, wrong exception: no NPE exists on ART there), so
+    // FragmentActivity's (h0) <init> field initializers never ran, h0.E
+    // stayed null, the F274-CTORGATE minted honest-null, a second NPE
+    // fired at h0.onCreate pc=3, and the whole onCreate chain died before
+    // AbsSlidingMusicPanelActivity's (m5/j) layout inflate — the
+    // `binding` lateinit was never assigned and MainActivity.Z's read
+    // threw UninitializedPropertyAccessException (the recorded
+    // white-screen face).
+    // ART truth: ComponentActivity implements SavedStateRegistryOwner;
+    // getSavedStateRegistry() returns the SAME SavedStateRegistry the ctor
+    // chain created (the owner's <init> creates the controller; the
+    // controller's <init> creates the registry). LAW: resolve the DECLARED
+    // return type from the call-site method reference (the DEX's own
+    // reference is the class-exact authority — R8 renames the class
+    // per-app, e.g. Lp4/d;, so only the call site carries the name), then
+    // find the receiver's field value of EXACTLY that class at depth 1,
+    // else at depth 2 (a field's field — the controller holds the registry
+    // its <init> constructed). Implemented HERE (not the shadow) because
+    // only the engine can resolve the method_idx hint. Honest fall-through
+    // (the old stub behavior) when the hint does not resolve or nothing
+    // matches.
+    if (method == "getSavedStateRegistry" && method_idx_hint != 0 &&
+        method_idx_hint != 0xFFFFFFFFu && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0) {
+        const auto& f952_mre =
+            method_resolve_entry(current_dex_index_, method_idx_hint);
+        std::string f952_want;
+        if (f952_mre.name == method && f952_mre.proto.size() > 4 &&
+            f952_mre.proto.rfind("()L", 0) == 0 &&
+            f952_mre.proto.back() == ';') {
+            f952_want = f952_mre.proto.substr(2);
+        }
+        if (!f952_want.empty()) {
+            const uint32_t f952_recv = args[0].object_id;
+            uint32_t f952_found = 0;
+            // f952_fields_walk: HeapObject::fields iteration (the engine's
+            // DalvikHeap exposes get() + the fields map; the shadow-side
+            // enumeration helpers don't exist here).
+            const auto* f952_recv_obj = heap_.get(f952_recv);
+            if (f952_recv_obj) {
+                for (const auto& f952_kv : f952_recv_obj->fields) {
+                    const DalvikValue& f952_v = f952_kv.second;
+                    if (f952_v.type != DalvikType::OBJECT_REF ||
+                        f952_v.object_id == 0 ||
+                        f952_v.object_id == f952_recv)
+                        continue;
+                    const auto* f952_cobj = heap_.get(f952_v.object_id);
+                    if (f952_cobj &&
+                        f952_cobj->class_descriptor == f952_want) {
+                        f952_found = f952_v.object_id;
+                        break;
+                    }
+                }
+            }
+            // depth 2: the controller → the registry its <init> built
+            if (f952_found == 0 && f952_recv_obj) {
+                for (const auto& f952_kv1 : f952_recv_obj->fields) {
+                    const DalvikValue& f952_v1v = f952_kv1.second;
+                    if (f952_v1v.type != DalvikType::OBJECT_REF ||
+                        f952_v1v.object_id == 0 ||
+                        f952_v1v.object_id == f952_recv)
+                        continue;
+                    const auto* f952_v1obj = heap_.get(f952_v1v.object_id);
+                    if (!f952_v1obj) continue;
+                    for (const auto& f952_kv2 : f952_v1obj->fields) {
+                        const DalvikValue& f952_v2 = f952_kv2.second;
+                        if (f952_v2.type != DalvikType::OBJECT_REF ||
+                            f952_v2.object_id == 0 ||
+                            f952_v2.object_id == f952_recv ||
+                            f952_v2.object_id == f952_v1v.object_id)
+                            continue;
+                        const auto* f952_cobj = heap_.get(f952_v2.object_id);
+                        if (f952_cobj &&
+                            f952_cobj->class_descriptor == f952_want) {
+                            f952_found = f952_v2.object_id;
+                            break;
+                        }
+                    }
+                    if (f952_found != 0) break;
+                }
+            }
+            if (f952_found != 0) {
+                static thread_local uint64_t f952_n = 0;
+                if (f952_n < 12) {
+                    ++f952_n;
+                    std::cerr << "[F-NEW-952] getSavedStateRegistry recv=o"
+                              << f952_recv << " -> " << f952_want << " o"
+                              << f952_found << " (class-exact depth-2 walk)"
+                              << std::endl;
+                }
+                result = DalvikValue::make_object(f952_found, f952_want);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+    }
+
     // ── W23-1 (mc2, PART 5): the deterministic execution tick (the
     // monolith mirror of the app_runtime-domain law; one counter, one
     // truth — see dalvik_engine_impl.h for the full law note).
