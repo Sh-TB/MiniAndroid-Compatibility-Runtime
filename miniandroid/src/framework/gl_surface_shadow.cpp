@@ -627,6 +627,49 @@ CallResult dispatch_gles20_static(HeapAllocator* heap, const CallContext& ctx) {
             return CallResult::handled_void();
         }
     }
+    // ── M57c F-NEW-960 — the shader/program INFO-LOG String laws ──────
+    // AOSP GLES20.glGetShaderInfoLog(int)/glGetProgramInfoLog(int) return
+    // the driver's info log as a Java String — NEVER null (a driver with
+    // no diagnostics returns the empty string). ROOT CAUSE this replaces:
+    // the family had NO arm here → the call fell through the shadow to
+    // the S186I typed-default stub which answered NULL for the ()Ljava/
+    // lang/String; return — arc's Shader.loadShader (mindustry's libGDX
+    // fork, arc/graphics/gl/Shader.java:223) calls Gl.getShaderInfoLog
+    // UNCONDITIONALLY and invokes .isEmpty() on the answer (libGDX proper
+    // guards the null; arc does NOT) → the f141 null-receiver NPE at
+    // loadShader pc=29 unwound mindustry's AndroidLauncher.onCreate at
+    // the LoadRenderer shader (invoke_pc=214, APP BOUNDARY). Law: the
+    // answer is the engine-tracked object's honest log — "" when the
+    // shader compiled / the program linked (no diagnostics — the same
+    // truth the 503b COMPILE_STATUS answer encodes), a one-line
+    // diagnostic naming the handle when the family gate rejected the
+    // source, "" for untracked handles (no fabricated errors). The arc
+    // caller appends a non-empty log to its `log` and continues — the
+    // compiled==0 check is the separate gate (the 503b law), so the
+    // empty-string answer keeps the compile decision where it belongs.
+    if (ctx.method == "glGetShaderInfoLog" || ctx.method == "glGetProgramInfoLog") {
+        std::string log960;
+        if (!ctx.args.empty() &&
+            ctx.args[0].kind == CallContext::Arg::Kind::INT) {
+            const uint32_t handle = (uint32_t)ctx.args[0].int_val;
+            int32_t ok = 0;
+            if (ctx.method == "glGetShaderInfoLog") {
+                if (gles::GLES20Bridge::instance().shader_query(
+                        handle, 0x8B81u /* GL_COMPILE_STATUS */, &ok) && !ok)
+                    log960 = "shader " + std::to_string(handle) +
+                             " not compiled (unsupported source family)";
+            } else {
+                if (gles::GLES20Bridge::instance().program_query(
+                        handle, 0x8B82u /* GL_LINK_STATUS */, &ok) && !ok)
+                    log960 = "program " + std::to_string(handle) +
+                             " not linked (unsupported shader pair)";
+            }
+        }
+        gfx::GfxTrace::instance().gl_call(
+            "GLES20", ctx.method, true, (int)ctx.args.size(),
+            "info-log-string-law");
+        return CallResult::handled_string(log960);
+    }
     // ── S199 W19a F-NEW-620b — glGetActiveAttrib canonical-name law ────
     // The companion of the 620 GL_ACTIVE_ATTRIBUTES answer: gdx's
     // fetchAttributes() loop calls glGetActiveAttrib(program, index,
@@ -912,8 +955,12 @@ CallResult dispatch_gles20_static(HeapAllocator* heap, const CallContext& ctx) {
     // heap arrays via the array[i] field convention (the read_array_elems
     // mirror), F-NEW-463 Buffer views via the __bb_b<i>__ element run (the
     // glGetIntegerv precedent — the same storage the typed-view get reads).
+    // M57c F-NEW-960c: glGenFramebuffers joins the family (arc's
+    // GLFrameBuffer.build reads the generated id right back — without the
+    // write-back it stays 0 and bind/check operate on the default FB).
     if (handled && !m.hold.empty() &&
-        (ctx.method == "glGenBuffers" || ctx.method == "glGenTextures")) {
+        (ctx.method == "glGenBuffers" || ctx.method == "glGenTextures" ||
+         ctx.method == "glGenFramebuffers")) {
         for (size_t ai = 0; ai < ctx.args.size(); ++ai) {
             if (ctx.args[ai].kind != CallContext::Arg::Kind::OBJECT) continue;
             const uint32_t holder = ctx.args[ai].object_id;

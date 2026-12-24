@@ -165,6 +165,11 @@ struct FamilySig {
     // fragment uniforms (uColorM+uColorA).
     int n_mat4 = 1;
     int n_frag_vec4 = 0;
+    // ── M57c F-NEW-961: allowed NON-SAMPLER extra vertex uniforms the C
+    // pair ignores (arc default.vert carries u_viewportInverse vec2 — a
+    // screen-space effect input; position/color/tex0 rendering does not
+    // read it). 0 for every pre-961 family (their contracts unchanged).
+    int n_vert_vec2 = 0;
 };
 const FamilySig kFamilySigs[] = {
     {GLES20Bridge::ShaderFamily::SPRITEBATCH,
@@ -194,6 +199,23 @@ const FamilySig kFamilySigs[] = {
     {GLES20Bridge::ShaderFamily::PD_TEXTURE_QUAD,
      {"aXYZW", "aUV"},
      {0x8B52u, 0x8B51u}, 2, true, 2, 2},
+    // ── M57c F-NEW-961 (#553 Mindustry): arc's default sprite shader
+    // (Anuken's libGDX fork — assets/shaders/default.vert|frag). Attrib
+    // order per the app asset (the matcher is positional); ONE mat4
+    // (u_projTrans); ONE extra vec2 vertex uniform (u_viewportInverse);
+    // the fragment side (sampler + v_color/v_mix_color/v_texCoords) fits
+    // the SPRITEBATCH fragment sig, so the pair reconciles at link.
+    {GLES20Bridge::ShaderFamily::ARC_SPRITEBATCH,
+     {"a_position", "a_texCoord0", "a_color"},
+     {0x8B52u, 0x8B53u, 0x8B52u}, 3, true, 1, 0, 1},
+    // ── M57c F-NEW-961b (#553 Mindustry): the arc FLAT texture-quad sig —
+    // LoadRenderer's screen pass: a_position (vec4, clip-space passthrough)
+    // + a_texCoord0 (vec2), ZERO mat4s (gl_Position = a_position directly).
+    // The fragment (v_texCoords + sampler u_texture0) matches the
+    // SPRITEBATCH fragment sig — pair reconciles at link like ARC_*.
+    {GLES20Bridge::ShaderFamily::FLAT_TEXTURE_QUAD,
+     {"a_position", "a_texCoord0"},
+     {0x8B52u, 0x8B53u}, 2, true, 0, 0, 0},
 };
 
 // Is this VERTEX source a member of the family? Structural checks only —
@@ -204,15 +226,18 @@ bool vertex_matches_family(const GlslFace& f, const FamilySig& sig) {
     if ((int)f.attributes.size() != sig.n_attribs) return false;
     for (int i = 0; i < sig.n_attribs; ++i)
         if (f.attributes[i] != sig.attribs[i]) return false;
-    // exactly one mat4 uniform, no sampler in a vertex shader
+    // exactly the sig's mat4 count, no sampler in a vertex shader, and
+    // at most the sig's allowance of extra vec2 uniforms (F-NEW-961: the
+    // arc family's u_viewportInverse — a C-pair no-op)
     // (uniform pairs are (type, name) — the TYPE is first)
-    int mat4 = 0;
+    int mat4 = 0, vec2 = 0;
     for (const auto& u : f.uniforms) {
         if (u.first == "sampler2D") return false;
-        if (u.first == "mat4") ++mat4;
-        else return false;  // any other uniform type is outside the families
+        if (u.first == "mat4") { ++mat4; continue; }
+        if (u.first == "vec2") { ++vec2; continue; }
+        return false;  // any other uniform type is outside the families
     }
-    return mat4 == sig.n_mat4;
+    return mat4 == sig.n_mat4 && vec2 <= sig.n_vert_vec2;
 }
 
 bool fragment_matches_family(const GlslFace& f, const FamilySig& sig) {
@@ -536,6 +561,22 @@ bool GLES20Bridge::dispatch(const std::string& method,
                  fvert == ShaderFamily::BOUNCY_CIRCLE) &&
                 ffrag == ShaderFamily::SHAPERENDERER)
                 ffrag = fvert;
+            // ── M57c F-NEW-961 pair reconciliation ────────────────────
+            // arc's default.frag (sampler + v_color/v_mix_color/v_texCoords)
+            // structurally matches the SPRITEBATCH fragment sig; its vertex
+            // is ARC_SPRITEBATCH (the arc attrib order + u_viewportInverse
+            // vec2). The C pair is the SAME SB pair (pgl_sb_attrib_location
+            // binds a_position/a_color/a_texCoord0 BY NAME — order-blind),
+            // so the pair reconciles to the vertex family like BOUNCY_*.
+            if (fvert != ffrag && fvert == ShaderFamily::ARC_SPRITEBATCH &&
+                ffrag == ShaderFamily::SPRITEBATCH)
+                ffrag = fvert;
+            // ── M57c F-NEW-961b: the FLAT quad's fragment (v_texCoords +
+            // u_texture0) also matches the SPRITEBATCH fragment sig — same
+            // SB C pair with identity projection reconciliation.
+            if (fvert != ffrag && fvert == ShaderFamily::FLAT_TEXTURE_QUAD &&
+                ffrag == ShaderFamily::SPRITEBATCH)
+                ffrag = fvert;
             pit->second.family = fvert;
             pit->second.supported =
                 all_compiled && nv == 1 && nf == 1 &&
@@ -601,7 +642,7 @@ bool GLES20Bridge::dispatch(const std::string& method,
                 trace = "glUseProgram: unsupported-program "
                         "(family unverified; PGL executes C-function shaders "
                         "only; SpriteBatch/ShapeRenderer/Bouncy/"
-                        "PD_TEXTURE_QUAD families supported)";
+                        "PD_TEXTURE_QUAD/ARC_SPRITEBATCH families supported)";
                 cur_engine_prog_ = 0;
                 stats_.state_ops++;
                 return true;
@@ -968,6 +1009,53 @@ bool GLES20Bridge::dispatch(const std::string& method,
         } else {
             trace = "glGenTextures: null out-buffer (ids lost, no crash)";
         }
+        stats_.state_ops++;
+        return true;
+    }
+    // ── M57c F-NEW-960c (#553 Mindustry): the FBO family routed to PGL's
+    // real software implementation. ROOT CAUSE this replaces: the family
+    // had NO arms → every call fell to the S186I typed-default stub →
+    // glCheckFramebufferStatus answered int-0 → arc's GLFrameBuffer.build
+    // saw 0 != GL_FRAMEBUFFER_COMPLETE (0x8CD5) and threw
+    // IllegalStateException "Frame buffer couldn't be constructed: unknown
+    // error 0" → AndroidLauncher.onCreate death at the LoadRenderer FBO.
+    // PGL implements the whole FBO object model (portablegl.h 14515+:
+    // gen/bind/attach/status with real completeness tracking); the enum
+    // slots already translate (pgl_const_map: GL_FRAMEBUFFER 0x8D40→16,
+    // GL_FRAMEBUFFER_COMPLETE 0x8CD5→37, GL_COLOR_ATTACHMENT0 0x8CE0→22).
+    // The status answer is pgl_to_spec(PGL's real verdict) — the spec
+    // constant the app compares against.
+    if (method == "glGenFramebuffers") {
+        const void* gen_fbo_ptr = P(0);
+        if (gen_fbo_ptr != nullptr) {
+            glGenFramebuffers((GLsizei)I(0), (GLuint*)gen_fbo_ptr);
+        } else {
+            trace = "glGenFramebuffers: null out-buffer (ids lost, no crash)";
+        }
+        stats_.state_ops++;
+        return true;
+    }
+    if (method == "glBindFramebuffer") {
+        glBindFramebuffer(S(0), (GLuint)I(1));
+        stats_.state_ops++;
+        return true;
+    }
+    if (method == "glFramebufferTexture2D") {
+        glFramebufferTexture2D(S(0), S(1), S(2), (GLuint)I(3), (GLint)I(4));
+        stats_.state_ops++;
+        return true;
+    }
+    if (method == "glCheckFramebufferStatus") {
+        if (int_ret)
+            *int_ret = (int32_t)pgl_to_spec(
+                (uint32_t)glCheckFramebufferStatus(S(0)));
+        stats_.state_ops++;
+        return true;
+    }
+    if (method == "glDeleteFramebuffers") {
+        const void* del_fbo_ptr = P(0);
+        if (del_fbo_ptr != nullptr)
+            glDeleteFramebuffers((GLsizei)I(0), (GLuint*)del_fbo_ptr);
         stats_.state_ops++;
         return true;
     }

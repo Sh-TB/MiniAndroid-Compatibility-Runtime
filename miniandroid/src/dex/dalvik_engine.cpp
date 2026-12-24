@@ -57785,6 +57785,40 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                 const std::string f639_seq = stringify_arg(args[1]);
                 const int32_t f639_st = dalvik_int_value(args[2]);
                 const int32_t f639_en = dalvik_int_value(args[3]);
+                // M57c diagnostic (env-gated): dump what the char[] arg
+                // actually stringified to + its array[i] element reality.
+                {
+                    static const bool f639c_dbg =
+                        std::getenv("MINIANDROID_APPEND_TRACE") != nullptr;
+                    if (f639c_dbg) {
+                        const uint32_t d_oid =
+                            args[1].type == DalvikType::OBJECT_REF
+                                ? args[1].object_id : 0;
+                        std::string d_cls;
+                        if (d_oid) heap_.get_object_class(d_oid, d_cls);
+                        std::string d_elems;
+                        for (int i = 0; i < 12; ++i) {
+                            auto ev = heap_.get_object_field(
+                                d_oid, "array[" + std::to_string(i) + "]");
+                            if (!ev.has_value()) { d_elems += "<miss>"; break; }
+                            if (ev->type == DalvikType::CHAR)
+                                d_elems += std::string(1, (char)ev->int_val);
+                            else d_elems += "?";
+                        }
+                        auto d_len = heap_.get_object_field(d_oid, "__array_length__");
+                        std::cerr << "[F639C] a1type=" << (int)args[1].type
+                                  << " oid=" << d_oid << " cls=" << d_cls
+                                  << " seq_len=" << f639_seq.size()
+                                  << " seq=\"" << f639_seq.substr(0, 24) << "\""
+                                  << " elems12=\"" << d_elems << "\""
+                                  << " arrlen=" << (d_len.has_value() &&
+                                    d_len->type == DalvikType::INT32 ?
+                                    std::to_string(d_len->int_val) : "?")
+                                  << " st=" << f639_st << " en=" << f639_en
+                                  << " argc=" << args.size()
+                                  << std::endl;
+                    }
+                }
                 if (f639_st < 0 ||
                     f639_en > static_cast<int32_t>(f639_seq.size()) ||
                     f639_st > f639_en) {
@@ -57804,6 +57838,89 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     result = DalvikValue::make_null();
                     status = ApiCallTrace::Status::IMPLEMENTED;
                     return true;
+                }
+                // ── M57c F-NEW-962 — the CHAR[] append overload (the engine
+                // twin of the bridge_domain law; same overload split:
+                // append(char[], offset, LEN) bounds on the ARRAY LENGTH —
+                // see the bridge_domain comment for the full root cause).
+                if (args[1].type == DalvikType::OBJECT_REF) {
+                    std::string c962;
+                    if (heap_.get_object_class(args[1].object_id, c962) &&
+                        c962 == "[C") {
+                        const uint32_t a962 = args[1].object_id;
+                        int64_t n962 = 0;
+                        auto lf962 = heap_.get_object_field(a962, "__array_length__");
+                        if (lf962.has_value() && lf962->type == DalvikType::INT32)
+                            n962 = lf962->int_val;
+                        if (n962 <= 0) {
+                            auto lf962b = heap_.get_object_field(a962, "__new_array_length__");
+                            if (lf962b.has_value() && lf962b->type == DalvikType::INT32)
+                                n962 = lf962b->int_val;
+                        }
+                        if (n962 <= 0) {
+                            while (heap_.get_object_field(
+                                       a962, "array[" +
+                                             std::to_string((int)n962) + "]")
+                                       .has_value())
+                                ++n962;
+                        }
+                        const int64_t off962 = f639_st;
+                        const int64_t len962 = f639_en;  // char[] form: LEN
+                        std::string slice962;
+                        const bool oob962 = off962 < 0 || len962 < 0 ||
+                                            off962 + len962 > n962;
+                        if (oob962) {
+                            static thread_local uint64_t f962_throws = 0;
+                            if (f962_throws++ < 8)
+                                std::cerr << "[F-NEW-962] char[] append bounds"
+                                          << " offset=" << off962 << " len="
+                                          << len962 << " of array " << n962
+                                          << " (caller " << current_class_
+                                          << "." << current_method_ << ")"
+                                          << std::endl;
+                            throw_deferred(
+                                "Ljava/lang/IndexOutOfBoundsException;",
+                                "offset " + std::to_string(off962) + ", len " +
+                                    std::to_string(len962) + ", array length " +
+                                    std::to_string(n962),
+                                "F-NEW-962");
+                            result = DalvikValue::make_null();
+                            status = ApiCallTrace::Status::IMPLEMENTED;
+                            return true;
+                        }
+                        slice962.reserve((size_t)len962);
+                        for (int64_t i = 0; i < len962; ++i) {
+                            auto ev962 = heap_.get_object_field(
+                                a962, "array[" +
+                                          std::to_string(
+                                              (int)(off962 + i)) + "]");
+                            slice962.push_back(
+                                ev962.has_value() &&
+                                        ev962->type == DalvikType::CHAR
+                                    ? (char)ev962->int_val : '\0');
+                        }
+                        static thread_local uint64_t f962_appends = 0;
+                        if (f962_appends++ < 6)
+                            std::cerr << "[F-NEW-962] char[] append ["
+                                      << off962 << ",+" << len962 << ") of "
+                                      << n962 << " -> \""
+                                      << slice962.substr(0, 32) << "\" (caller "
+                                      << current_class_ << "."
+                                      << current_method_ << ")" << std::endl;
+                        cur += slice962;
+                        if (sb_id != 0 && heap_.has_object(sb_id)) {
+                            heap_.set_object_field(
+                                sb_id, "sb_value",
+                                DalvikValue::make_string(cur, 0));
+                        }
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        DalvikValue r962;
+                        r962.type = DalvikType::OBJECT_REF;
+                        r962.object_id = sb_id;
+                        r962.class_desc = class_name.c_str();
+                        result = r962;
+                        return true;
+                    }
                 }
                 static thread_local uint64_t f639_slices = 0;
                 if (f639_slices++ < 8)

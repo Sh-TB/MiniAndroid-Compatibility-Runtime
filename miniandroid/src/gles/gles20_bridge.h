@@ -64,6 +64,30 @@ public:
         // law as the four existing families); executes as the registered C
         // pair (pd_vert/pd_frag).
         PD_TEXTURE_QUAD = 5,
+        // ── M57c F-NEW-961 (#553 Mindustry route): the arc SpriteBatch
+        // family — Anuken's libGDX fork ships its default sprite shader
+        // (assets/shaders/default.vert|frag) with the SAME functional C
+        // pair contract as gdx SPRITEBATCH (a_position/a_color/a_texCoord0
+        // bound BY NAME through pgl_sb_attrib_location, one projection
+        // mat4 u_projTrans, sampler u_texture) but with (a) arc's declared
+        // attrib ORDER (a_texCoord0 before a_color), (b) one extra vec2
+        // vertex uniform u_viewportInverse (screen-space effects — a no-op
+        // for the C pair), and (c) a three-varying fragment (v_color +
+        // v_mix_color + v_texCoords — the mix_color tint is the C pair's
+        // documented non-goal, geometry+texture+color render). The
+        // declared-interface law admits it as its own sig; the SB C pair
+        // executes it (name-based bind, order-insensitive).
+        ARC_SPRITEBATCH = 6,
+        // ── M57c F-NEW-961b (#553 Mindustry): the arc FLAT texture-quad
+        // family — LoadRenderer's first shader pair (mindustry's screen/
+        // fullscreen pass): vertex `gl_Position = a_position` (clip-space
+        // PASSTHROUGH — no projection uniform at all) + a_texCoord0 (vec2)
+        // piped to v_texCoords; fragment samples u_texture0 at v_texCoords.
+        // The C pair is the SB pair with an IDENTITY projection (the app
+        // sets no matrix — PGL programs init matrices to identity, so the
+        // passthrough is exact) — the simplest member of the SB family
+        // contract (attribs bound by name, sampler = bound unit 0).
+        FLAT_TEXTURE_QUAD = 7,
     };
 
     // ── GP583-GLES-008: PER-PROGRAM introspection (was canned/global) ──
