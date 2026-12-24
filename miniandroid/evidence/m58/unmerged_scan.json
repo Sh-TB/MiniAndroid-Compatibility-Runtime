@@ -1,0 +1,6153 @@
+[
+ {
+  "issue": 9,
+  "title": "MASTER-ROADMAP v3 \u2014 MiniAndroid Compatibility Runtime \u2014 100% Base Execution Closure System",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-287",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5633188112"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 19,
+  "title": "[EXEC] FishRings \u2014 APK Execution & Gameplay Proof",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-400",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5768180163"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 35,
+  "title": "[GAME-011] com.ivylopez.authsrng \u2014 compatibility report",
+  "state": "open",
+  "n_missing": 5,
+  "missing_laws": [
+   {
+    "law": "F-NEW-725",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7172815628"
+   },
+   {
+    "law": "F-NEW-728",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7173001594"
+   },
+   {
+    "law": "F-NEW-729",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7173695930"
+   },
+   {
+    "law": "F-NEW-730",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7174462606"
+   },
+   {
+    "law": "F-NEW-731",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7174462606"
+   }
+  ],
+  "n_total_claimed": 8
+ },
+ {
+  "issue": 39,
+  "title": "[GAME-015] eu.quelltext.memory \u2014 compatibility report",
+  "state": "closed",
+  "n_missing": 6,
+  "missing_laws": [
+   {
+    "law": "F-NEW-754",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7202339737"
+   },
+   {
+    "law": "F-NEW-755",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7202339737"
+   },
+   {
+    "law": "F-NEW-756",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7202339737"
+   },
+   {
+    "law": "F-NEW-824",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7243493285"
+   },
+   {
+    "law": "F-NEW-834",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7251833451"
+   },
+   {
+    "law": "F-NEW-835",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7251833451"
+   }
+  ],
+  "n_total_claimed": 9
+ },
+ {
+  "issue": 51,
+  "title": "[GAME-027] com.dozingcatsoftware.dodge \u2014 compatibility report",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-724",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7045558138"
+   },
+   {
+    "law": "F-NEW-729",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7050387563"
+   },
+   {
+    "law": "F-NEW-729b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7050387563"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 59,
+  "title": "[GAME-035] com.willie.mancala \u2014 compatibility report",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-759c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7359972018"
+   },
+   {
+    "law": "F-NEW-770",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7813724150"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 67,
+  "title": "[GAME-043] com.sanskritbasics.memory \u2014 compatibility report",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-775",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7546615214"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 101,
+  "title": "[GAME-077] com.dozingcatsoftware.mouse_pounce \u2014 compatibility report",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-725",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7046378614"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 124,
+  "title": "[GAME-100] eu.veldsoft.tuty.fruty.slot \u2014 compatibility report",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S294",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7661506774"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 234,
+  "title": "[MG-051] Font fallback selection \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 235,
+  "title": "[MG-073] ellipsize \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 236,
+  "title": "[MG-080] Unicode combining marks \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 237,
+  "title": "[MG-081] RTL basic shaping \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 238,
+  "title": "[MG-082] Arabic joining \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 239,
+  "title": "[MG-083] emoji fallback \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 240,
+  "title": "[MG-084] surrogate pairs \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 241,
+  "title": "[MG-085] UTF-8/UTF-16 boundary \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 242,
+  "title": "[MG-115] requestLayout propagation \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 243,
+  "title": "[MG-123] scroll offset \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 244,
+  "title": "[MG-124] translationX \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 245,
+  "title": "[MG-125] translationY \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 246,
+  "title": "[MG-126] scaleX \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 247,
+  "title": "[MG-127] scaleY \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 248,
+  "title": "[MG-128] rotation \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 249,
+  "title": "[MG-129] pivot \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 250,
+  "title": "[MG-171] SharedPreferences default file \u2014 storage/state (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 251,
+  "title": "[MG-172] custom file \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 252,
+  "title": "[MG-173] boolean persistence \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 253,
+  "title": "[MG-174] int persistence \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 254,
+  "title": "[MG-175] long persistence \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 255,
+  "title": "[MG-176] float persistence \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 256,
+  "title": "[MG-177] string persistence \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 257,
+  "title": "[MG-178] editor apply \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 258,
+  "title": "[MG-179] editor commit \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 259,
+  "title": "[MG-180] remove \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 260,
+  "title": "[MG-181] clear \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 261,
+  "title": "[MG-182] contains \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 262,
+  "title": "[MG-183] preference process persistence \u2014 storage/state (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 263,
+  "title": "[MG-214] GIF disposal NONE \u2014 animation (OBSERVED)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 264,
+  "title": "[MG-215] GIF disposal BACKGROUND \u2014 animation (OBSERVED)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 265,
+  "title": "[MG-216] GIF disposal PREVIOUS \u2014 animation (OBSERVED)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 269,
+  "title": "[MG-052] Missing glyph detection \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 270,
+  "title": "[MG-053] tofu detection \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 271,
+  "title": "[MG-058] Typeface inheritance \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 272,
+  "title": "[MG-060] letterSpacing \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 273,
+  "title": "[MG-061] lineSpacing \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 274,
+  "title": "[MG-062] includeFontPadding \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 275,
+  "title": "[MG-067] font ascent \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 276,
+  "title": "[MG-068] font descent \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 277,
+  "title": "[MG-071] whitespace handling \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 278,
+  "title": "[MG-072] tab handling \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 279,
+  "title": "[MG-074] maxLines \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 280,
+  "title": "[MG-075] singleLine \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 281,
+  "title": "[MG-076] textColor alpha \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 282,
+  "title": "[MG-077] Spannable basic spans \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 283,
+  "title": "[MG-078] foreground color span \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 284,
+  "title": "[MG-079] style span \u2014 text/font (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 285,
+  "title": "[MG-086] font file loading failure semantics \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 286,
+  "title": "[MG-087] Android resource font family \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 287,
+  "title": "[MG-088] downloadable-font failure fallback \u2014 text/font (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 288,
+  "title": "[MG-116] invalidate propagation \u2014 layout/geometry (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 289,
+  "title": "[MG-130] ViewGroup child ordering \u2014 layout/geometry (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 304,
+  "title": "[MG-015] Drawable alpha inheritance \u2014 resource/asset (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 305,
+  "title": "[MG-016] Layer-list ordering \u2014 resource/asset (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 306,
+  "title": "[MG-017] Layer-list inset \u2014 resource/asset (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 315,
+  "title": "[MG-207] canvas translation \u2014 graphics/render (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 316,
+  "title": "[MG-208] canvas scale \u2014 graphics/render (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 317,
+  "title": "[MG-209] canvas rotation \u2014 graphics/render (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 318,
+  "title": "[MG-210] nested transforms \u2014 graphics/render (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 319,
+  "title": "[MG-146] event cancellation \u2014 input (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 320,
+  "title": "[MG-147] multiple pointer IDs \u2014 input (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 321,
+  "title": "[MG-149] touch outside bounds \u2014 input (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 322,
+  "title": "[MG-150] translated view hit testing \u2014 input (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 326,
+  "title": "[MG-298] timezone \u2014 system/edge (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 327,
+  "title": "[MG-299] locale \u2014 system/edge (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 328,
+  "title": "[MG-310] class initialization ordering \u2014 system/edge (PARTIAL)",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 331,
+  "title": "[MG-231] SoundPool initialization \u2014 audio (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 332,
+  "title": "[MG-232] MediaPlayer initialization \u2014 audio (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 333,
+  "title": "[MG-233] resource audio loading \u2014 audio (PARTIAL)",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S97",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 348,
+  "title": "[F-NEW-170] appcompat decor-toolbar construction family (mykanji, post theme-gate fix)",
+  "state": "open",
+  "n_missing": 6,
+  "missing_laws": [
+   {
+    "law": "S267",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7259466375"
+   },
+   {
+    "law": "S268",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7268789886"
+   },
+   {
+    "law": "S269",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7260832446"
+   },
+   {
+    "law": "S271",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c7269362327"
+   },
+   {
+    "law": "S272",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7269694395"
+   },
+   {
+    "law": "S273",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7270024075"
+   }
+  ],
+  "n_total_claimed": 9
+ },
+ {
+  "issue": 354,
+  "title": "[GAMES] Native game family \u2014 gameplay GIFs, 5 engine-bug laws, verified 3-run titles + the",
+  "state": "open",
+  "n_missing": 12,
+  "missing_laws": [
+   {
+    "law": "F-NEW-208",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5948009668"
+   },
+   {
+    "law": "F-NEW-225a",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5953996260"
+   },
+   {
+    "law": "F-NEW-229",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5955153028"
+   },
+   {
+    "law": "R-NEW-397",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5953996260"
+   },
+   {
+    "law": "R-NEW-423",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5919982161"
+   },
+   {
+    "law": "R-NEW-424",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5920405435"
+   },
+   {
+    "law": "R-NEW-426",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5923930014"
+   },
+   {
+    "law": "R-NEW-427",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5935846456"
+   },
+   {
+    "law": "R-NEW-430",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5935845846"
+   },
+   {
+    "law": "R-NEW-432",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5935845846"
+   },
+   {
+    "law": "R-NEW-433",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5935845846"
+   },
+   {
+    "law": "R-NEW-435",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5935845846"
+   }
+  ],
+  "n_total_claimed": 44
+ },
+ {
+  "issue": 364,
+  "title": "MASTER EXECUTION REQUEST \u2014 Upstream Reuse + Complete Compatibility Campaign",
+  "state": "open",
+  "n_missing": 7,
+  "missing_laws": [
+   {
+    "law": "F-NEW-374",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6203183051"
+   },
+   {
+    "law": "F-NEW-508",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6342299975"
+   },
+   {
+    "law": "R-NEW-018",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6309676140"
+   },
+   {
+    "law": "R-NEW-133",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6309676140"
+   },
+   {
+    "law": "R-NEW-458",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5966306728"
+   },
+   {
+    "law": "R-NEW-459",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5966306728"
+   },
+   {
+    "law": "R-NEW-460",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5966306728"
+   }
+  ],
+  "n_total_claimed": 16
+ },
+ {
+  "issue": 366,
+  "title": "DIFFERENTIAL EXECUTION \u2014 Why 4 apps work and 5 installed apps stay white",
+  "state": "open",
+  "n_missing": 4,
+  "missing_laws": [
+   {
+    "law": "R-NEW-458",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5966306539"
+   },
+   {
+    "law": "R-NEW-459",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5966306539"
+   },
+   {
+    "law": "R-NEW-461",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5966306539"
+   },
+   {
+    "law": "R-NEW-462",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5966306539"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 367,
+  "title": "CLOSED ISSUE FORENSIC PROGRAM \u2014 BATCH 1/3 \u2014 50 HIGH/HARD CASES",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-201",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5967124655"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 370,
+  "title": "INSTALL-ENVIRONMENT CAPABILITY GATE \u2014 Complete post-install Android inspection surface for",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "R-NEW-347",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5969304151"
+   },
+   {
+    "law": "R-NEW-457",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5968329605"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 371,
+  "title": "MASTER CONTINUATION \u2014 Independent verification #364\u2013#369 + full execution #370",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "R-NEW-347",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5969300444"
+   },
+   {
+    "law": "R-NEW-465",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5976953710"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 372,
+  "title": "SUPPLEMENTARY DEEP ROOT-CAUSE CLOSEOUT \u2014 330-point black/white/partial/load audit",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-465",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5976955695"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 373,
+  "title": "ENV-PREREQUISITES \u2014 Android API / CPU / ABI / hardware / software compatibility matrix",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-465",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5976958059"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 375,
+  "title": "BASE + CAMPAIGN COMPLETION \u2014 Execute all prior/next missing foundation work and close ever",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "R-NEW-381",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5981994071"
+   },
+   {
+    "law": "R-NEW-462",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c5981994071"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 380,
+  "title": "CONT-11 / WAVE 7 \u2014 Kotlin stdlib semantic backend investigation + Compose draw frontier",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-374",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6350484070"
+   },
+   {
+    "law": "F-NEW-489",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6350484070"
+   },
+   {
+    "law": "F-NEW-498",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6350484070"
+   }
+  ],
+  "n_total_claimed": 8
+ },
+ {
+  "issue": 381,
+  "title": "Unverified Claims \u2014 Complete Runtime Evidence Audit",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-841",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7597824751"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 384,
+  "title": "ARCH-001: Execution Family Matrix for Generic App/Game Compatibility",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "R-NEW-331",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6070235958"
+   },
+   {
+    "law": "R-NEW-345",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6070235958"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 386,
+  "title": "REPO-HYGIENE \u2014 Evidence-Driven Repository Cleanup, Artifact Governance, and Canonical Stru",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S230",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6866307444"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 387,
+  "title": "CONT-11 RECURRING TASK: cross-app loading-screen blockers \u2014 register, root-cause, fix, re-",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-523",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6404092319"
+   },
+   {
+    "law": "F-NEW-523b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6404092319"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 389,
+  "title": "F-NEW-562 dooz board frame-clock starvation \u2014 chrome renders (231K px), 3x3 board absent (",
+  "state": "closed",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "S158",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6677837073"
+   },
+   {
+    "law": "S159",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6677837073"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 405,
+  "title": "com.dozingcatsoftware.dodge",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-726",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7048117321"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 408,
+  "title": "de.georgsieber.ballbreak",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-821",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7524743477"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 438,
+  "title": "Coder 6 | Case File \u2014 VLC for Android (org.videolan.vlc) \u00b7 ladder V0\u2013V6",
+  "state": "closed",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-531g",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6712218422"
+   },
+   {
+    "law": "W12-CHILDFM",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6681276054"
+   },
+   {
+    "law": "W12-TASTRING",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6653109952"
+   }
+  ],
+  "n_total_claimed": 7
+ },
+ {
+  "issue": 439,
+  "title": "Coder 6 | Case File \u2014 Termux (com.termux) \u00b7 ladder T0\u2013T5",
+  "state": "open",
+  "n_missing": 4,
+  "missing_laws": [
+   {
+    "law": "W10-COLL",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6639169831"
+   },
+   {
+    "law": "W10-ENTRY",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6681230165"
+   },
+   {
+    "law": "W10-STORECHK",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6638839132"
+   },
+   {
+    "law": "W11-ITER",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6681230165"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 441,
+  "title": "Coder 6 | Case File \u2014 Mindustry (io.anuke.mindustry) \u00b7 ladder M0\u2013M6",
+  "state": "open",
+  "n_missing": 21,
+  "missing_laws": [
+   {
+    "law": "C6-COMBINE-TEX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6679131009"
+   },
+   {
+    "law": "C6-PRESENT-POST",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7225361712"
+   },
+   {
+    "law": "C6-UVFIX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6678764624"
+   },
+   {
+    "law": "C6-UVFIX-A",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6678951813"
+   },
+   {
+    "law": "C6-UVFIX-SKIP",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6678951813"
+   },
+   {
+    "law": "C6-W20-INTERCOMB",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6681722975"
+   },
+   {
+    "law": "C6-W21-ATTR",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6683263101"
+   },
+   {
+    "law": "C6-W22-BOOLMARSH",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6683263101"
+   },
+   {
+    "law": "F-C4-594",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6713255826"
+   },
+   {
+    "law": "F-NEW-604a",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725786984"
+   },
+   {
+    "law": "W20-INTERCOMB",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6681722975"
+   },
+   {
+    "law": "W21-ATTR",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6683263101"
+   },
+   {
+    "law": "W22-BOOLMARSH",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6683263101"
+   },
+   {
+    "law": "W28-STRIDENT",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6709505003"
+   },
+   {
+    "law": "W28-STRWINDOW",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6709505003"
+   },
+   {
+    "law": "W28-SUBCFUT",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6709505003"
+   },
+   {
+    "law": "W29-DATAIN",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6710518680"
+   },
+   {
+    "law": "W29-DEXBODY",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6710518680"
+   },
+   {
+    "law": "W29-FILTERIN",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6710518680"
+   },
+   {
+    "law": "W29-INFLATE",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6710518680"
+   },
+   {
+    "law": "W30-FASTPATH",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6710743169"
+   }
+  ],
+  "n_total_claimed": 24
+ },
+ {
+  "issue": 475,
+  "title": "[Coder 2] TicTacToe (emmanuelmess) (com.emmanuelmess.tictactoe) v3 \u2014 app tracker \u00b7 living ",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "S261",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c7459192356"
+   },
+   {
+    "law": "S262",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c7459192356"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 492,
+  "title": "Coder 3 | Master Dashboard \u2014 every Issue, every app, one glance (progress % + statistics) ",
+  "state": "open",
+  "n_missing": 4,
+  "missing_laws": [
+   {
+    "law": "S181",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6684134987"
+   },
+   {
+    "law": "S189",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6695236841"
+   },
+   {
+    "law": "S207",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6772606499"
+   },
+   {
+    "law": "S208",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6772606499"
+   }
+  ],
+  "n_total_claimed": 11
+ },
+ {
+  "issue": 494,
+  "title": "[4APP-EPIC][Coder-5] FOUR-TITLE FULL-COMPATIBILITY PROGRAM \u2014 Material Files \u00b7 NewPipe \u00b7 Jo",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-543",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6616045348"
+   },
+   {
+    "law": "F-NEW-544",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6616045348"
+   },
+   {
+    "law": "F-NEW-545",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6616045348"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 505,
+  "title": "[CONT-4APP RECURRING][Coder-5] \u2014 per-session wave log: register \u2192 root-cause \u2192 fix \u2192 re-ce",
+  "state": "open",
+  "n_missing": 6,
+  "missing_laws": [
+   {
+    "law": "F-NEW-530",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6613626365"
+   },
+   {
+    "law": "F-NEW-545",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6616042264"
+   },
+   {
+    "law": "F-NEW-557",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6689214411"
+   },
+   {
+    "law": "F-NEW-560",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6650930439"
+   },
+   {
+    "law": "F-NEW-565",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6653928247"
+   },
+   {
+    "law": "S187",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6689214411"
+   }
+  ],
+  "n_total_claimed": 10
+ },
+ {
+  "issue": 506,
+  "title": "[W2][Coder-4] Nine generic laws \u2014 4APP4 arrest chain broken: ConnectBot 10\u21921 errors \u00b7 Next",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-544",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6595812286"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 510,
+  "title": "[W3][Coder-4] Three verified laws \u2014 NC Dagger graph BUILDS (5730\u21928111 stubs) \u00b7 CB runs the",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-544",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6607956575"
+   },
+   {
+    "law": "F-C4-562",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 517,
+  "title": "[W6][Coder-4] TB NDFE \u00d732 root CHAINED to a HOLLOW includes list (full forensic path, ever",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-C4-544",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6634649953"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 518,
+  "title": "[W7][Coder-4] TB Koin NDFE x32 KILLED \u2014 root: SecureRandom REC-MISS minted ONE uuid for AL",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-572",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6638731163"
+   },
+   {
+    "law": "R-NEW-382",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6638731163"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 519,
+  "title": "CODER 8 \u2014 Base Concurrency & Scheduling Runtime | Achievement Log (living reference, no-pu",
+  "state": "open",
+  "n_missing": 23,
+  "missing_laws": [
+   {
+    "law": "R-NEW-319",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6710219759"
+   },
+   {
+    "law": "R-NEW-345",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6638746104"
+   },
+   {
+    "law": "S163",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S170",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S174",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S175",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S176",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "W2-FIX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "W3-FIX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6642932247"
+   },
+   {
+    "law": "W4-FIX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6665855736"
+   },
+   {
+    "law": "W5-FIX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6667665109"
+   },
+   {
+    "law": "W6-AT",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670042572"
+   },
+   {
+    "law": "W6-CF",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670041873"
+   },
+   {
+    "law": "W6-DQ",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670041873"
+   },
+   {
+    "law": "W6-DT",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670041873"
+   },
+   {
+    "law": "W6-EXC",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670041873"
+   },
+   {
+    "law": "W6-FIX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670041873"
+   },
+   {
+    "law": "W6-LTQ",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670041873"
+   },
+   {
+    "law": "W6-PBQ",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670041873"
+   },
+   {
+    "law": "W6-TU",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6670042572"
+   },
+   {
+    "law": "W7-ECS-POLL",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6678616406"
+   },
+   {
+    "law": "W7-FIX",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6678616406"
+   },
+   {
+    "law": "W7-TLR-SETSEED",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6678616406"
+   }
+  ],
+  "n_total_claimed": 38
+ },
+ {
+  "issue": 520,
+  "title": "CODER 7 \u2014 Base Android Component Runtime: WAVE-5 PMS-LITE (cross-package component index +",
+  "state": "open",
+  "n_missing": 11,
+  "missing_laws": [
+   {
+    "law": "S170",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S177",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S179",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "W1-W3",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6742742510"
+   },
+   {
+    "law": "W10-W14",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6799412327"
+   },
+   {
+    "law": "W21-P4",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7013587545"
+   },
+   {
+    "law": "W4-L2",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "W8-L1",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6742742510"
+   },
+   {
+    "law": "W8-L2",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6742742510"
+   },
+   {
+    "law": "W8-L3",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6742742510"
+   },
+   {
+    "law": "W8-L4",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 17
+ },
+ {
+  "issue": 521,
+  "title": "CODER 9 \u2014 Base Resources, Assets & Image Pipeline | Achievement Log (living reference, no-",
+  "state": "open",
+  "n_missing": 7,
+  "missing_laws": [
+   {
+    "law": "R-NEW-438",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6693555251"
+   },
+   {
+    "law": "S179",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6712765885"
+   },
+   {
+    "law": "S187",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6694411987"
+   },
+   {
+    "law": "S189",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6723650802"
+   },
+   {
+    "law": "S190",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6712765885"
+   },
+   {
+    "law": "S212",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c7017570981"
+   },
+   {
+    "law": "W2-ATTR",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6694411987"
+   }
+  ],
+  "n_total_claimed": 12
+ },
+ {
+  "issue": 522,
+  "title": "[W8][Coder-4] FIVE generic laws close the 20-problem work list \u2014 TB storage UPGRADES (setV",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-C4-561",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6642962656"
+   },
+   {
+    "law": "F-C4-574",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-C4-577",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6642962656"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 525,
+  "title": "[W9][Coder-4] NINE generic laws \u2014 TB command-queue spin DEAD (PBQ family law) \u00b7 Room conve",
+  "state": "open",
+  "n_missing": 4,
+  "missing_laws": [
+   {
+    "law": "F-C4-582",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6661159076"
+   },
+   {
+    "law": "F-C4-584",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6661159076"
+   },
+   {
+    "law": "F-C4-585",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6661159076"
+   },
+   {
+    "law": "F-C4-586",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6661159076"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 526,
+  "title": "[W10][Coder-4] NINE generic laws \u2014 conscrypt natives EXECUTE for real (RegisterNatives dis",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-587",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-C4-594",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 530,
+  "title": "Coder 3 | Achievement 18 \u2014 S180: Coder-D CONFIRMED findings fix batch \u2014 21 laws at base e0",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "S178",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S180",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6681462363"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 532,
+  "title": "Coder 3 | A20 \u00b7 S182 \u2014 L1 android.graphics.Insets law (Family-3 of the S181 census): the s",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "S180",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6684121477"
+   },
+   {
+    "law": "S181",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 533,
+  "title": "CODER 8 \u2014 Base Concurrency & Scheduling Runtime Engineering Worklog",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-593",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S184",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 534,
+  "title": "[W12][Coder-4] SEVEN generic laws \u2014 Collections.sort natural-order RESTORED (TK MainActivi",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-601",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6684811959"
+   },
+   {
+    "law": "F-C4-607",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6684811959"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 536,
+  "title": "S185 \u2014 THE SQLITE RULE (standing law for all Coders): VEND, DON'T REWRITE \u00b7 LOAD-FIRST \u00b7 T",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S205",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6771180657"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 538,
+  "title": "[W13][Coder-4] FOUR generic laws from the stuck-corpus directive \u2014 ParcelUuid/UUID.fromStr",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-601",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6688993050"
+   },
+   {
+    "law": "F-C4-607",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6688993050"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 540,
+  "title": "Coder 3 | S187 \u2014 THREE generic silent-null laws (String.replaceAll family \u00b7 java.util.Stac",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S187",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 556,
+  "title": "MINIANDROID \u2014 UNIFIED RUNTIME INTEGRATION, ROUTE-AWARE EXECUTION GRAPH, AND REAL APPLICATI",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-574",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6707265344"
+   },
+   {
+    "law": "S189",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6707265344"
+   }
+  ],
+  "n_total_claimed": 7
+ },
+ {
+  "issue": 557,
+  "title": "A24 \u00b7 S188 \u2014 tictactoe_3 FULL EXECUTION (first new app to SUCCESS, rc=0): eleven generic l",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-C4-594",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6695210437"
+   },
+   {
+    "law": "F-NEW-62x",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6736706008"
+   },
+   {
+    "law": "S189",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6707480969"
+   }
+  ],
+  "n_total_claimed": 28
+ },
+ {
+  "issue": 558,
+  "title": "[W14][Coder-4] F-C4-613 unified <init> ARITY CLASSIFIER (sunpiano 576,907 px restored with",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-601",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6695716795"
+   },
+   {
+    "law": "F-C4-607",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6695716795"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 562,
+  "title": "[W15][Coder-4] THREE new laws + the W11-14 stack RE-LANDED on current main (d3a8d0e): sunp",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-601",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6708454699"
+   },
+   {
+    "law": "F-C4-607",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6708454699"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 564,
+  "title": "[W16][Coder-4] SEVEN generic laws \u2014 four 4APP walls fall at the base layer (String.regionM",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-C4-601",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6724020133"
+   },
+   {
+    "law": "F-C4-623",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6724020133"
+   },
+   {
+    "law": "F-C4-626",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6724020133"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 566,
+  "title": "[W17][Coder-4] ELEVEN base-layer laws \u2014 CB NavHost + TSK okhttp + NC Conscrypt/provider wa",
+  "state": "open",
+  "n_missing": 5,
+  "missing_laws": [
+   {
+    "law": "F-C4-622b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6724011758"
+   },
+   {
+    "law": "F-C4-622c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6724011758"
+   },
+   {
+    "law": "F-C4-623",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-C4-627",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6724011304"
+   },
+   {
+    "law": "F-C4-628b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6724011758"
+   }
+  ],
+  "n_total_claimed": 7
+ },
+ {
+  "issue": 567,
+  "title": "[W18][Coder-4] androguard demand census + F-C4-633 GENERIC-STUB CENSUS oracle + fifteen la",
+  "state": "open",
+  "n_missing": 23,
+  "missing_laws": [
+   {
+    "law": "F-C4-633",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-635",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-636",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-640",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-640b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-642",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-643",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-645",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-646b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-646c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-648",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-650",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-652",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-653",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725934490"
+   },
+   {
+    "law": "F-C4-655",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-656",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-658",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-659",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-662",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "F-C4-663",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "S239",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6892891757"
+   },
+   {
+    "law": "W18-W2",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   },
+   {
+    "law": "W18-W3",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6725935241"
+   }
+  ],
+  "n_total_claimed": 27
+ },
+ {
+  "issue": 569,
+  "title": "[S196][Coder-5] getSupportFragmentManager identity-first repair (F-NEW-629) + Godot IO cha",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-629",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-NEW-631",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 570,
+  "title": "[RESEARCH] External Tool Audit \u2014 independent tool validation for DEX/native/GL (60-sec rep",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-557",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-NEW-561",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 571,
+  "title": "[W19][Coder-4] UriMatcher Java-split ROOT (NC uncaught KILLED) + 28-item law stack + appco",
+  "state": "open",
+  "n_missing": 23,
+  "missing_laws": [
+   {
+    "law": "F-C4-667",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-668",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-669",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-670",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-671",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-672",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-674",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-675",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-676",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-677",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-678",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-679",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-680",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-681",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-682",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-683",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-684",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-686",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-687",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-688",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-689",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-691",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   },
+   {
+    "law": "F-C4-695",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6727391742"
+   }
+  ],
+  "n_total_claimed": 23
+ },
+ {
+  "issue": 573,
+  "title": "S168 \u2014 THE 20-PROBLEM RENDER LADDER for dooz full render (#1 CLOSED: framework-table resto",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "W23-3",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7661506384"
+   },
+   {
+    "law": "W23-4",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7725938733"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 574,
+  "title": "[W20][Coder-4] The COMPLETE dagger DI chain LIVE \u2014 base-onCreate fan-out + activity-identi",
+  "state": "open",
+  "n_missing": 11,
+  "missing_laws": [
+   {
+    "law": "F-C4-698",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-699",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-700",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-701",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-702",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-706",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-707",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-708",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-709",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-711",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   },
+   {
+    "law": "F-C4-715",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6745594400"
+   }
+  ],
+  "n_total_claimed": 11
+ },
+ {
+  "issue": 575,
+  "title": "W21 \u2014 The W17-W20 stack LANDED ON S206 + the dooz F720 ZOMBIE root-cause + the gated landi",
+  "state": "open",
+  "n_missing": 68,
+  "missing_laws": [
+   {
+    "law": "F-C4-561",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753501628"
+   },
+   {
+    "law": "F-C4-582",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-584",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753500280"
+   },
+   {
+    "law": "F-C4-585",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-586",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753500280"
+   },
+   {
+    "law": "F-C4-601",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753516289"
+   },
+   {
+    "law": "F-C4-622b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-622c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-623",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753516289"
+   },
+   {
+    "law": "F-C4-626",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753516289"
+   },
+   {
+    "law": "F-C4-627",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753501628"
+   },
+   {
+    "law": "F-C4-628b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-633",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753509177"
+   },
+   {
+    "law": "F-C4-635",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753501628"
+   },
+   {
+    "law": "F-C4-636",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753506755"
+   },
+   {
+    "law": "F-C4-640",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753505553"
+   },
+   {
+    "law": "F-C4-640b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-642",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753506755"
+   },
+   {
+    "law": "F-C4-643",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753505553"
+   },
+   {
+    "law": "F-C4-646b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753505553"
+   },
+   {
+    "law": "F-C4-646c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753505553"
+   },
+   {
+    "law": "F-C4-648",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753505553"
+   },
+   {
+    "law": "F-C4-650",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753506755"
+   },
+   {
+    "law": "F-C4-653",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753506755"
+   },
+   {
+    "law": "F-C4-655",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-656",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-658",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-659",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-663",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-665",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "F-C4-667",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753496481"
+   },
+   {
+    "law": "F-C4-669",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753496481"
+   },
+   {
+    "law": "F-C4-670",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-671",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-672",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-674",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-675",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-676",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-677",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-678",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-679",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-680",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-681",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-682",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-683",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-684",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-686",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-687",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-688",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-689",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753497728"
+   },
+   {
+    "law": "F-C4-691",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-695",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-698",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-699",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-700",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-701",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-702",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-706",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-707",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-708",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-709",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-711",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "F-C4-715",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753499032"
+   },
+   {
+    "law": "R-NEW-397-EMPTY-ITER",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753502865"
+   },
+   {
+    "law": "R-NEW-397-EMPTY-LIST-GET",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753502865"
+   },
+   {
+    "law": "W17-W20",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6771180003"
+   },
+   {
+    "law": "W18-W2",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   },
+   {
+    "law": "W18-W3",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6753507922"
+   }
+  ],
+  "n_total_claimed": 78
+ },
+ {
+  "issue": 576,
+  "title": "A-R1 \u2014 KNOWLEDGE TRANSFER: the base families no coder owned (roadmap \u00a730 AB \u00b7 \u00a732 AD \u00b7 \u00a737",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-427",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "R-NEW-382",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6776590612"
+   },
+   {
+    "law": "S206",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6776590612"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 577,
+  "title": "S211 KT \u2014 Never-reviewed interpreter residue verified: move-wide/16 (0x06) method-death, r",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "R-NEW-382",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6777331964"
+   },
+   {
+    "law": "S180",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6775290044"
+   },
+   {
+    "law": "S206",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6777332548"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 581,
+  "title": "A-R4 \u2014 KNOWLEDGE TRANSFER: the last never-audited base families (roadmap \u00a77 E \u00b7 \u00a710 H \u00b7 \u00a75",
+  "state": "open",
+  "n_missing": 4,
+  "missing_laws": [
+   {
+    "law": "R-NEW-382",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6787429768"
+   },
+   {
+    "law": "S180",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6787429768"
+   },
+   {
+    "law": "S206",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6787429768"
+   },
+   {
+    "law": "S212",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6787989040"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 583,
+  "title": "[GP MASTER AUDIT] Why Coder 2\u20139 Work Does Not Reliably Reach the Main Runtime \u2014 Cross-Lane",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "R-NEW-464",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6890270598"
+   },
+   {
+    "law": "S187B",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6890270598"
+   },
+   {
+    "law": "S187D",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6890270598"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 585,
+  "title": "[LEGACY-100] Oldest open compatibility issues \u2014 root-cause audit and shared runtime recove",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-603",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6861818272"
+   },
+   {
+    "law": "R-NEW-438",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6861818272"
+   }
+  ],
+  "n_total_claimed": 7
+ },
+ {
+  "issue": 586,
+  "title": "S226 TRANSFER \u2014 the S156 4-canonical-F-Droid-app wave (Thunderbird/Tusky/Nextcloud/Connect",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S233",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c7016068809"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 587,
+  "title": "RELEASE-0.0.6.2 \u2014 Repository cleanup, canonical structure, professional README & reproduci",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "S212",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6856290771"
+   },
+   {
+    "law": "S213",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6856290771"
+   },
+   {
+    "law": "S229",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6856290771"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 588,
+  "title": "[Coder-4] ACHIEVEMENTS REPORT \u2014 verified 20-title list (old/famous/lightweight open-source",
+  "state": "open",
+  "n_missing": 21,
+  "missing_laws": [
+   {
+    "law": "F-C4-6x",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6890650285"
+   },
+   {
+    "law": "F-NEW-629",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6890650285"
+   },
+   {
+    "law": "F-NEW-631",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6890650285"
+   },
+   {
+    "law": "F-NEW-661b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6883132123"
+   },
+   {
+    "law": "F-NEW-669b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889371784"
+   },
+   {
+    "law": "F-NEW-670",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889371784"
+   },
+   {
+    "law": "F-NEW-675a",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889826441"
+   },
+   {
+    "law": "F-NEW-675c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889371784"
+   },
+   {
+    "law": "F-NEW-675d",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889371784"
+   },
+   {
+    "law": "F-NEW-677",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889826441"
+   },
+   {
+    "law": "F-NEW-678",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889826441"
+   },
+   {
+    "law": "F-NEW-724",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7069240935"
+   },
+   {
+    "law": "F-NEW-725",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7069240935"
+   },
+   {
+    "law": "F-NEW-726",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7074812089"
+   },
+   {
+    "law": "F-NEW-727",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7122710654"
+   },
+   {
+    "law": "R-NEW-418",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889371784"
+   },
+   {
+    "law": "S212",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c6877896950"
+   },
+   {
+    "law": "S238",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6890650285"
+   },
+   {
+    "law": "S243",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889826441"
+   },
+   {
+    "law": "S244",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6889826441"
+   },
+   {
+    "law": "W17-W20",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6890650285"
+   }
+  ],
+  "n_total_claimed": 36
+ },
+ {
+  "issue": 590,
+  "title": "[W22][Coder-4] S210 merged + the dooz post-nav corruption ROOT-CAUSED: the NO-RETURN compl",
+  "state": "open",
+  "n_missing": 64,
+  "missing_laws": [
+   {
+    "law": "F-C4-561",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859345656"
+   },
+   {
+    "law": "F-C4-601",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859360219"
+   },
+   {
+    "law": "F-C4-622b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-622c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-623",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859360219"
+   },
+   {
+    "law": "F-C4-626",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859360219"
+   },
+   {
+    "law": "F-C4-627",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859344130"
+   },
+   {
+    "law": "F-C4-628b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-633",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-635",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859344130"
+   },
+   {
+    "law": "F-C4-636",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859350767"
+   },
+   {
+    "law": "F-C4-640",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859348941"
+   },
+   {
+    "law": "F-C4-640b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859350767"
+   },
+   {
+    "law": "F-C4-642",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859350767"
+   },
+   {
+    "law": "F-C4-643",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859348941"
+   },
+   {
+    "law": "F-C4-646b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859348941"
+   },
+   {
+    "law": "F-C4-646c",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859348941"
+   },
+   {
+    "law": "F-C4-648",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859348941"
+   },
+   {
+    "law": "F-C4-650",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859348941"
+   },
+   {
+    "law": "F-C4-653",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859348941"
+   },
+   {
+    "law": "F-C4-655",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859350767"
+   },
+   {
+    "law": "F-C4-656",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859350767"
+   },
+   {
+    "law": "F-C4-658",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-659",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-663",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-665",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   },
+   {
+    "law": "F-C4-667",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859339858"
+   },
+   {
+    "law": "F-C4-669",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-670",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-671",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-672",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-674",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-675",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-676",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-677",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-678",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-679",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-680",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-681",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-682",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-683",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-684",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-686",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-687",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-688",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-689",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859341397"
+   },
+   {
+    "law": "F-C4-691",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-695",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-698",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-699",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-700",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-701",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-702",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-706",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-707",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-708",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-709",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-711",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-715",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859342757"
+   },
+   {
+    "law": "F-C4-723",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "R-NEW-397-EMPTY-ITER",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859347176"
+   },
+   {
+    "law": "R-NEW-397-EMPTY-LIST-GET",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859345656"
+   },
+   {
+    "law": "W18-W2",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859350767"
+   },
+   {
+    "law": "W18-W3",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6859352428"
+   }
+  ],
+  "n_total_claimed": 72
+ },
+ {
+  "issue": 594,
+  "title": "[W26][Coder-4] OpenCalc COMPLETE INTERACTIVE RENDERING \u2014 3 engine laws (Gson framework get",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S234",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6872384365"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 597,
+  "title": "[W27][Coder-4] The \"777\" root-caused & fixed \u2014 F-NEW-639 StringBuilder.append(CharSequence",
+  "state": "open",
+  "n_missing": 24,
+  "missing_laws": [
+   {
+    "law": "F-NEW-744",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7619033267"
+   },
+   {
+    "law": "F-NEW-794",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7233868757"
+   },
+   {
+    "law": "F-NEW-795",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7234132796"
+   },
+   {
+    "law": "F-NEW-823",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7243493065"
+   },
+   {
+    "law": "F-NEW-828",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7244462995"
+   },
+   {
+    "law": "W28-N65",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7057418707"
+   },
+   {
+    "law": "W30-REGIONMATCHES",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7057418707"
+   },
+   {
+    "law": "W32-CLIP",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7058444809"
+   },
+   {
+    "law": "W33-RB",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7138317891"
+   },
+   {
+    "law": "W38-B",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7615292516"
+   },
+   {
+    "law": "W38-D",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7615292516"
+   },
+   {
+    "law": "W39-1",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7622276227"
+   },
+   {
+    "law": "W39-3",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7623336997"
+   },
+   {
+    "law": "W39-4",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7622276227"
+   },
+   {
+    "law": "W39-6",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7622276227"
+   },
+   {
+    "law": "W39-7",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7623336997"
+   },
+   {
+    "law": "W39-9",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7632099680"
+   },
+   {
+    "law": "W40-1",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7625844565"
+   },
+   {
+    "law": "W40-5",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7628159310"
+   },
+   {
+    "law": "W41-1",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7628159310"
+   },
+   {
+    "law": "W41-8",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7628159310"
+   },
+   {
+    "law": "W45-2",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7726694011"
+   },
+   {
+    "law": "W46-6",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7726694011"
+   },
+   {
+    "law": "W54-2",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7677626287"
+   }
+  ],
+  "n_total_claimed": 34
+ },
+ {
+  "issue": 598,
+  "title": "A-R7 \u2014 KNOWLEDGE TRANSFER: the two forgotten Coder-2 S187 laws (S187-B AnnotationDefault d",
+  "state": "open",
+  "n_missing": 6,
+  "missing_laws": [
+   {
+    "law": "F-C4-544",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6890264713"
+   },
+   {
+    "law": "R-NEW-464",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S187",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S187B",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S187C",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S187D",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 10
+ },
+ {
+  "issue": 599,
+  "title": "[CS-100][Coder jp.takke.cpustats] jp.takke.cpustats \u2014 COMPLETE source-code knowledge trans",
+  "state": "open",
+  "n_missing": 15,
+  "missing_laws": [
+   {
+    "law": "F-C4-599",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-NEW-303",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-NEW-645b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6901258209"
+   },
+   {
+    "law": "F-NEW-678",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7185773250"
+   },
+   {
+    "law": "F-NEW-679",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7185773250"
+   },
+   {
+    "law": "F-NEW-690",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7234291600"
+   },
+   {
+    "law": "F-NEW-880",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7632063398"
+   },
+   {
+    "law": "F-NEW-883",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7632063398"
+   },
+   {
+    "law": "R-NEW-302",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7212973854"
+   },
+   {
+    "law": "R-NEW-399",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7833240659"
+   },
+   {
+    "law": "W3-PROC",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7593987736"
+   },
+   {
+    "law": "W3-SVCTIMING",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7589383211"
+   },
+   {
+    "law": "W34-LIST",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7234291600"
+   },
+   {
+    "law": "W34-TOP",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7234291600"
+   },
+   {
+    "law": "W7-RENDER-EXPANSION-SESSION-REPORT",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7833240659"
+   }
+  ],
+  "n_total_claimed": 45
+ },
+ {
+  "issue": 600,
+  "title": "S242 \u2014 com.better.alarm (Simple Alarm Clock 3.15.04, F-Droid) \u2014 F-NEW-661 ENGINE-ARRAY-BAC",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-661",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "S242",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7352493557"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 602,
+  "title": "[CS-101][Coder de.huepping.wortmuehle] de.huepping.wortmuehle \u2014 COMPLETE source-code knowl",
+  "state": "open",
+  "n_missing": 4,
+  "missing_laws": [
+   {
+    "law": "R-NEW-537",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "R-NEW-538",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "R-NEW-550",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "R-NEW-551",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 11
+ },
+ {
+  "issue": 609,
+  "title": "R090 companion | Blockinger 1.8.2 \u2014 complete gameplay source-to-runtime handoff",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-345",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6946904943"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 617,
+  "title": "Next simple game | Minos 1.0.4 \u2014 source-pinned drag-to-goal maze gameplay",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-661g",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7201561812"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 618,
+  "title": "Next easiest app | Android Counter \u2014 one Activity, two XML onClick buttons, TextView + Toa",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-310x",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6993235207"
+   },
+   {
+    "law": "F-NEW-661",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6993235207"
+   },
+   {
+    "law": "F-NEW-661b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6993235207"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 619,
+  "title": "Next easiest game | Tic Tac Toe \u2014 Java 3\u00d73 button grid, two-player wins/draw/reset",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-661",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6993231999"
+   },
+   {
+    "law": "F-NEW-661b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6993231999"
+   },
+   {
+    "law": "F-NEW-675",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7257331899"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 620,
+  "title": "MAIN CODER DIRECTIVE \u2014 finish #618 Android Counter + #619 Tic Tac Toe end-to-end before ex",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-661",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6993238789"
+   },
+   {
+    "law": "F-NEW-661b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c6993238789"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 623,
+  "title": "Next simple app | Random Number Generator \u2014 EditText + Button + bounded Random + result Te",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-438",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7029059712"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 627,
+  "title": "[RESEARCH HUB] Independent Engineering Findings, Dalvik Correctness, Build Optimization & ",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-744",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7173735675"
+   },
+   {
+    "law": "S256",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7173735675"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 635,
+  "title": "MASTER CROSS-CODER ACHIEVEMENT AUDIT \u2014 item-by-item verification ledger (50 claims: 30 con",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "W23-E",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7075491289"
+   }
+  ],
+  "n_total_claimed": 7
+ },
+ {
+  "issue": 636,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Build 10 original Android layout test apps from scratch (indepe",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "R-NEW-462",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7133997780"
+   },
+   {
+    "law": "R-NEW-463",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7133997780"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 638,
+  "title": "Next simple game | Snake Game (codepath) \u2014 custom-View 2D snake on a game loop, zero permi",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-720",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7233958352"
+   },
+   {
+    "law": "S256",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7173923712"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 639,
+  "title": "Next simple game | Minesweeper (orangemako) \u2014 classic grid minesweeper with custom Beveled",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-765",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7244838208"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 642,
+  "title": "Next simple game | Tetris (DonggeunJung) \u2014 plain-Activity Tetris with RelativeLayout canva",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-738",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7142275449"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 643,
+  "title": "Next simple game | Flappy Cow 3.4.0 \u2014 SurfaceView flappy game: Game view loop, toast login",
+  "state": "open",
+  "n_missing": 5,
+  "missing_laws": [
+   {
+    "law": "F-NEW-765",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7288372284"
+   },
+   {
+    "law": "F-NEW-837",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7259412967"
+   },
+   {
+    "law": "F-NEW-841",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7260671762"
+   },
+   {
+    "law": "F-NEW-842",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7260671762"
+   },
+   {
+    "law": "F-NEW-843",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7261101857"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 676,
+  "title": "[S83-CONTENT-CHILD] findViewById(android.R.id.content).getChildAt(0) returns null \u2014 inflat",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-703",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7058327485"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 677,
+  "title": "[WS-18][JNI] F-JNI-1 regression ladder execution on current main \u2014 close the S228 fix clai",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S228",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7050011887"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 695,
+  "title": "[WS-43][EXEC] Next-simple series execution program \u2014 the 50 registered targets (#610-#674)",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-729",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7174465908"
+   },
+   {
+    "law": "F-NEW-730",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7174465908"
+   },
+   {
+    "law": "S638",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7138608687"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 696,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Programmatic View trees ignore layout_gravity (LinearLayout / G",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-462",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7058914897"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 698,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 GridLayout ignores layout_gravity and applies the RTL direction",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "S698",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7172809582"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 699,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Independent coder mission: build 10 original Android layout tes",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-467",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7175069485"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 704,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 View.setRotation() never reaches the framebuffer: rotated views",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-776f",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7814162792"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 709,
+  "title": "[KYK-LEGACY-001] QUAL-COMPOSE-001 evidence record \u2014 dooz Compose blank first frame: two sh",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-714a",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "W11-THROW",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 2
+ },
+ {
+  "issue": 712,
+  "title": "[KYK-001][P0] Independently verify View.draw \u2192 onDraw \u2192 framebuffer dispatch on current ma",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-344",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7225389458"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 714,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Independent coder mission: build 10 original Android layout tes",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-714a",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7234290015"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 718,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Build 10 original Android layout test apps from scratch (consol",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-714e",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7244098232"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 719,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 Mission tracker with buildable convergence: 84/84 law battery g",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-467",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7251267523"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 720,
+  "title": "[CPU-CODER][TRANSFER] CPU Spy \u2014 reuse CPU Stats laws on closest monitor app; source-first,",
+  "state": "closed",
+  "n_missing": 11,
+  "missing_laws": [
+   {
+    "law": "F-NEW-671e",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7257858882"
+   },
+   {
+    "law": "F-NEW-682",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7270121007"
+   },
+   {
+    "law": "F-NEW-742",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7257858882"
+   },
+   {
+    "law": "F-NEW-743",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7257858882"
+   },
+   {
+    "law": "F-NEW-744",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7258047258"
+   },
+   {
+    "law": "F-NEW-745",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7270121007"
+   },
+   {
+    "law": "F-NEW-746",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7258137786"
+   },
+   {
+    "law": "F-NEW-749",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7270121007"
+   },
+   {
+    "law": "F-NEW-753",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7288138292"
+   },
+   {
+    "law": "F-NEW-754",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7288138292"
+   },
+   {
+    "law": "F-NEW-755",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7290526444"
+   }
+  ],
+  "n_total_claimed": 16
+ },
+ {
+  "issue": 722,
+  "title": "[CODER-B][TITLE-OWNERSHIP] Memory Game #39 \u2014 preserve full gameplay, recover source proven",
+  "state": "closed",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-835",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c7779477201"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 744,
+  "title": "[CODER-06] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-441",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 1
+ },
+ {
+  "issue": 745,
+  "title": "[CODER-06] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "R-NEW-441",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 747,
+  "title": "[CODER-02] Return to Issue-First Workflow \u2014 Knowledge Recovery & Resumption",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-661",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   }
+  ],
+  "n_total_claimed": 4
+ },
+ {
+  "issue": 757,
+  "title": "[P1] Nine small-API silent-no-op gaps \u2014 tree-verified fall-through evidence (performClick ",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-421-era",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7745693613"
+   },
+   {
+    "law": "S261",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c7459192637"
+   },
+   {
+    "law": "S262",
+    "in_src": false,
+    "in_tests": true,
+    "agent": false,
+    "where": "c7459192637"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 759,
+  "title": "[P0] LAYOUT-GEOMETRY-001 \u2014 MISSION CHARTER: build 10 original Android layout test apps fro",
+  "state": "open",
+  "n_missing": 8,
+  "missing_laws": [
+   {
+    "law": "F-NEW-776f",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7814177434"
+   },
+   {
+    "law": "R-NEW-467",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c8005835132"
+   },
+   {
+    "law": "R-NEW-468",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c8005835132"
+   },
+   {
+    "law": "R-NEW-LGEO-ADAPTER-ITEMID",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c8024347063"
+   },
+   {
+    "law": "R-NEW-LGEO-FILEURI",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c8025144256"
+   },
+   {
+    "law": "S652",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c8023026597"
+   },
+   {
+    "law": "S653",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c8024347063"
+   },
+   {
+    "law": "S654",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c8025144256"
+   }
+  ],
+  "n_total_claimed": 11
+ },
+ {
+  "issue": 761,
+  "title": "X-plore 4.53.08 (com.lonelycatgames.Xplore) real-world compatibility campaign \u2014 10 AOSP la",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "F-NEW-831",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7461096679"
+   },
+   {
+    "law": "F-NEW-843",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7506715134"
+   },
+   {
+    "law": "F-NEW-844",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7506715134"
+   }
+  ],
+  "n_total_claimed": 5
+ },
+ {
+  "issue": 762,
+  "title": "CAMPAIGN \u2014 Opera Mini (com.opera.mini.native 61.0.2254.59937): reach 100% execution",
+  "state": "open",
+  "n_missing": 3,
+  "missing_laws": [
+   {
+    "law": "S292",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7473031150"
+   },
+   {
+    "law": "S294",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7491112680"
+   },
+   {
+    "law": "S295",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7612544161"
+   }
+  ],
+  "n_total_claimed": 10
+ },
+ {
+  "issue": 765,
+  "title": "[APP-100%][VLC] org.videolan.vlc 3.7.2 (13070208, x86_64) \u2014 full application compatibility",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-NEW-833",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "body"
+   },
+   {
+    "law": "F-NEW-834",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7489290546"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 770,
+  "title": "SESSION 15 \u2014 Build Architecture Evolution, Knowledge Preservation & Remaining Regression W",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "W4-COPY",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7592767952"
+   },
+   {
+    "law": "W5-COPY-FALLTHROUGH",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7592767952"
+   }
+  ],
+  "n_total_claimed": 18
+ },
+ {
+  "issue": 774,
+  "title": "[P0][REFERENCE LAB] Boot Android 4.4, install + render Dooz, deep-trace execution, replay ",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-NEW-936",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c7992245316"
+   }
+  ],
+  "n_total_claimed": 6
+ },
+ {
+  "issue": 775,
+  "title": "ANDROID-RUNTIME-04 \u2014 AlarmManager delivery on the virtual clock, background component life",
+  "state": "open",
+  "n_missing": 2,
+  "missing_laws": [
+   {
+    "law": "F-C4-599",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c8024382365"
+   },
+   {
+    "law": "W10-NCG",
+    "in_src": false,
+    "in_tests": false,
+    "agent": true,
+    "where": "c8024382365"
+   }
+  ],
+  "n_total_claimed": 3
+ },
+ {
+  "issue": 787,
+  "title": "[LAW] F-NEW-951 \u2014 getLifecycle ownership (ActivityShadow answers the DEX-assigned Lifecycl",
+  "state": "open",
+  "n_missing": 1,
+  "missing_laws": [
+   {
+    "law": "F-C4-589b",
+    "in_src": false,
+    "in_tests": false,
+    "agent": false,
+    "where": "c8031897655"
+   }
+  ],
+  "n_total_claimed": 3
+ }
+]

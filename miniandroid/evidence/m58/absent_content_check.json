@@ -1,0 +1,1733 @@
+{
+ "F-NEW-725": {
+  "issues": [
+   35,
+   101,
+   588
+  ],
+  "verdict": "PARTIAL-CONTENT (1/5 sigs: Ljava/lang/NullPointerException;)",
+  "agent": true
+ },
+ "F-NEW-728": {
+  "issues": [
+   35
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": true
+ },
+ "F-NEW-729": {
+  "issues": [
+   35,
+   51,
+   695
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: Context,Landroid/os/Build$VERSION;)",
+  "agent": true
+ },
+ "F-NEW-730": {
+  "issues": [
+   35,
+   695
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/6 sigs in main: checkNotNull,createPackageContext,createConfigurationContext)",
+  "agent": true
+ },
+ "F-NEW-731": {
+  "issues": [
+   35
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/6 sigs in main: checkNotNull,createPackageContext,createConfigurationContext)",
+  "agent": true
+ },
+ "F-NEW-754": {
+  "issues": [
+   39,
+   720
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: opacity,text-align)",
+  "agent": true
+ },
+ "F-NEW-755": {
+  "issues": [
+   39,
+   720
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: opacity,text-align)",
+  "agent": true
+ },
+ "F-NEW-756": {
+  "issues": [
+   39
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: opacity,text-align)",
+  "agent": true
+ },
+ "F-NEW-824": {
+  "issues": [
+   39
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/6 sigs in main: opacity,Activity.onPostCreate,S186I-STUB)",
+  "agent": true
+ },
+ "F-NEW-834": {
+  "issues": [
+   39,
+   765
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/5 sigs in main: cl_toggle,cl_remove,cl_add)",
+  "agent": true
+ },
+ "F-NEW-835": {
+  "issues": [
+   39,
+   722
+  ],
+  "verdict": "PARTIAL-CONTENT (1/4 sigs: auto)",
+  "agent": true
+ },
+ "F-NEW-724": {
+  "issues": [
+   51,
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/5 sigs in main: wrap_content,IMPLEMENTED,MATCH_PARENT)",
+  "agent": false
+ },
+ "F-NEW-729b": {
+  "issues": [
+   51
+  ],
+  "verdict": "ABSENT (0/3 sigs in main)",
+  "agent": true
+ },
+ "F-NEW-759c": {
+  "issues": [
+   59
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-770": {
+  "issues": [
+   59
+  ],
+  "verdict": "ABSENT (0/5 sigs in main)",
+  "agent": true
+ },
+ "F-NEW-775": {
+  "issues": [
+   67
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/4 sigs in main: block,undefined,done,location.reload)",
+  "agent": true
+ },
+ "S97": {
+  "issues": [
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   304,
+   305,
+   306,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320,
+   321,
+   322,
+   326,
+   327,
+   328,
+   331,
+   332,
+   333
+  ],
+  "verdict": "NOT-A-LAW (s97 is a milestone label)"
+ },
+ "S267": {
+  "issues": [
+   348
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: unified)",
+  "agent": false
+ },
+ "S268": {
+  "issues": [
+   348
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "S269": {
+  "issues": [
+   348
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S271": {
+  "issues": [
+   348
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: MenuItem.setVisible)",
+  "agent": false
+ },
+ "S272": {
+  "issues": [
+   348
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/4 sigs in main: RecyclerView,onCreate,setAdapter)",
+  "agent": false
+ },
+ "S273": {
+  "issues": [
+   348
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: onCreateOptionsMenu)",
+  "agent": false
+ },
+ "F-NEW-208": {
+  "issues": [
+   354
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-225a": {
+  "issues": [
+   354
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-229": {
+  "issues": [
+   354
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-374": {
+  "issues": [
+   364,
+   380
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-508": {
+  "issues": [
+   364
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: BitmapFontData.load,parseInt)",
+  "agent": false
+ },
+ "R-NEW-458": {
+  "issues": [
+   364,
+   366
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "R-NEW-459": {
+  "issues": [
+   364,
+   366
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "R-NEW-461": {
+  "issues": [
+   366
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: WindowInsets.CONSUMED)",
+  "agent": false
+ },
+ "R-NEW-462": {
+  "issues": [
+   366,
+   375,
+   636,
+   696
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: Provider;)",
+  "agent": false
+ },
+ "F-NEW-201": {
+  "issues": [
+   367
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "R-NEW-457": {
+  "issues": [
+   370
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "R-NEW-465": {
+  "issues": [
+   371,
+   372,
+   373
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-489": {
+  "issues": [
+   380
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-498": {
+  "issues": [
+   380
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-841": {
+  "issues": [
+   381,
+   643
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": true
+ },
+ "R-NEW-331": {
+  "issues": [
+   384
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S230": {
+  "issues": [
+   386
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-523": {
+  "issues": [
+   387
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: libtmessages.49.so)",
+  "agent": false
+ },
+ "F-NEW-523b": {
+  "issues": [
+   387
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: libtmessages.49.so)",
+  "agent": false
+ },
+ "S158": {
+  "issues": [
+   389
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/3 sigs in main: Lbw0;,aput,aget)",
+  "agent": false
+ },
+ "S159": {
+  "issues": [
+   389
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Lbw0;)",
+  "agent": false
+ },
+ "F-NEW-726": {
+  "issues": [
+   405,
+   588
+  ],
+  "verdict": "ABSENT (0/7 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-821": {
+  "issues": [
+   408
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: Paint.getTextBounds)",
+  "agent": true
+ },
+ "F-NEW-531g": {
+  "issues": [
+   438
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: notification)",
+  "agent": false
+ },
+ "W12-CHILDFM": {
+  "issues": [
+   438
+  ],
+  "verdict": "ABSENT (0/5 sigs in main)",
+  "agent": false
+ },
+ "W12-TASTRING": {
+  "issues": [
+   438
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (5/8 sigs in main: getText,NO_ROOT,android_shadows.cpp,getString)",
+  "agent": false
+ },
+ "W10-COLL": {
+  "issues": [
+   439
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "W10-ENTRY": {
+  "issues": [
+   439
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/4 sigs in main: ImmutableMap$Builder,aput-object-store-check)",
+  "agent": false
+ },
+ "W10-STORECHK": {
+  "issues": [
+   439
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/5 sigs in main: java/util/AbstractMap$SimpleImmutableEntry,Ljava/util/Map$Entry;,Ljava/util/AbstractMap$SimpleImmutableEntry;)",
+  "agent": false
+ },
+ "W11-ITER": {
+  "issues": [
+   439
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: MainDispatcherFactory)",
+  "agent": false
+ },
+ "C6-COMBINE-TEX": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "C6-PRESENT-POST": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/3 sigs in main)",
+  "agent": false
+ },
+ "C6-UVFIX": {
+  "issues": [
+   441
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: fs_input,texture2D)",
+  "agent": false
+ },
+ "C6-UVFIX-A": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "C6-UVFIX-SKIP": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "C6-W20-INTERCOMB": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "C6-W21-ATTR": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "C6-W22-BOOLMARSH": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-604a": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W20-INTERCOMB": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W21-ATTR": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W22-BOOLMARSH": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W28-STRIDENT": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W28-STRWINDOW": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W28-SUBCFUT": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W29-DATAIN": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W29-DEXBODY": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W29-FILTERIN": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W29-INFLATE": {
+  "issues": [
+   441
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W30-FASTPATH": {
+  "issues": [
+   441
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "S261": {
+  "issues": [
+   475,
+   757
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S262": {
+  "issues": [
+   475,
+   757
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S181": {
+  "issues": [
+   492,
+   532
+  ],
+  "verdict": "PARTIAL-CONTENT (2/6 sigs: IMPLEMENTED,a0fae9072313e2d1)",
+  "agent": false
+ },
+ "S189": {
+  "issues": [
+   492,
+   521,
+   556,
+   557
+  ],
+  "verdict": "PARTIAL-CONTENT (3/8 sigs: supportsExtension,DEFAULT_BACKGROUND_ONLY,IMPLEMENTED)",
+  "agent": false
+ },
+ "S207": {
+  "issues": [
+   492
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S208": {
+  "issues": [
+   492
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-543": {
+  "issues": [
+   494
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-544": {
+  "issues": [
+   494,
+   506
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-545": {
+  "issues": [
+   494,
+   505
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-530": {
+  "issues": [
+   505
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: Window.setContentView)",
+  "agent": false
+ },
+ "F-NEW-557": {
+  "issues": [
+   505,
+   570
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-560": {
+  "issues": [
+   505
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-565": {
+  "issues": [
+   505
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: View.inflate)",
+  "agent": false
+ },
+ "S187": {
+  "issues": [
+   505,
+   521,
+   540,
+   598
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "S163": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/6 sigs in main: PENDING,PARTIAL,IMPLEMENTED,OBSERVED)",
+  "agent": false
+ },
+ "S170": {
+  "issues": [
+   519,
+   520
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/6 sigs in main: PENDING,PARTIAL,IMPLEMENTED,OBSERVED)",
+  "agent": false
+ },
+ "S174": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: IMPLEMENTED)",
+  "agent": false
+ },
+ "S175": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: IMPLEMENTED)",
+  "agent": false
+ },
+ "S176": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: IMPLEMENTED)",
+  "agent": false
+ },
+ "W2-FIX": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/6 sigs in main: Thread.State,Thread.java,getState,IMPLEMENTED)",
+  "agent": false
+ },
+ "W3-FIX": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/4 sigs in main: IMPLEMENTED,IllegalArgumentException,CountDownLatch)",
+  "agent": false
+ },
+ "W4-FIX": {
+  "issues": [
+   519
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W5-FIX": {
+  "issues": [
+   519
+  ],
+  "verdict": "PARTIAL-CONTENT (2/6 sigs: LinkedBlockingDeque,IMPLEMENTED)",
+  "agent": false
+ },
+ "W6-AT": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/IllegalArgumentException;)",
+  "agent": false
+ },
+ "W6-CF": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: Ljava/util/concurrent/CancellationException;,Ljava/util/concurrent/CompletionException;)",
+  "agent": false
+ },
+ "W6-DQ": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/InterruptedException;)",
+  "agent": false
+ },
+ "W6-DT": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/IllegalArgumentException;)",
+  "agent": false
+ },
+ "W6-EXC": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/IllegalArgumentException;)",
+  "agent": false
+ },
+ "W6-FIX": {
+  "issues": [
+   519
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W6-LTQ": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/InterruptedException;)",
+  "agent": false
+ },
+ "W6-PBQ": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/InterruptedException;)",
+  "agent": false
+ },
+ "W6-TU": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/NullPointerException;)",
+  "agent": false
+ },
+ "W7-ECS-POLL": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/IllegalArgumentException;)",
+  "agent": false
+ },
+ "W7-FIX": {
+  "issues": [
+   519
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W7-TLR-SETSEED": {
+  "issues": [
+   519
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/4 sigs in main: Ljava/util/concurrent/ThreadLocalRandom;,Ljava/security/SecureRandom;,Ljava/lang/UnsupportedOperationException;,Ljava/util/Random;)",
+  "agent": false
+ },
+ "S177": {
+  "issues": [
+   520
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S179": {
+  "issues": [
+   520,
+   521
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W1-W3": {
+  "issues": [
+   520
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W10-W14": {
+  "issues": [
+   520
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "W21-P4": {
+  "issues": [
+   520
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W4-L2": {
+  "issues": [
+   520
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/5 sigs in main: UUID.fromString,checkNotNullExpressionValue)",
+  "agent": false
+ },
+ "W8-L2": {
+  "issues": [
+   520
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W8-L4": {
+  "issues": [
+   520
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: onTimeout)",
+  "agent": false
+ },
+ "S190": {
+  "issues": [
+   521
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S212": {
+  "issues": [
+   521,
+   581,
+   587,
+   588
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S178": {
+  "issues": [
+   530
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: move/16)",
+  "agent": false
+ },
+ "S180": {
+  "issues": [
+   530,
+   532,
+   577,
+   581
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S184": {
+  "issues": [
+   533
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/6 sigs in main: b5a7a35d,NO_ROOT,emmanuelttt,IMPLEMENTED)",
+  "agent": false
+ },
+ "S205": {
+  "issues": [
+   536
+  ],
+  "verdict": "PARTIAL-CONTENT (1/5 sigs: landed)",
+  "agent": false
+ },
+ "F-NEW-574": {
+  "issues": [
+   556
+  ],
+  "verdict": "PARTIAL-CONTENT (1/4 sigs: d3a8d0ec)",
+  "agent": false
+ },
+ "F-NEW-62x": {
+  "issues": [
+   557
+  ],
+  "verdict": "PARTIAL-CONTENT (1/5 sigs: dalvik_engine.cpp)",
+  "agent": false
+ },
+ "F-C4-623": {
+  "issues": [
+   564,
+   566,
+   575,
+   590
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "F-C4-626": {
+  "issues": [
+   564,
+   575,
+   590
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "S239": {
+  "issues": [
+   567
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: dalvik_engine.cpp)",
+  "agent": false
+ },
+ "F-NEW-629": {
+  "issues": [
+   569,
+   588
+  ],
+  "verdict": "PARTIAL-CONTENT (1/4 sigs: Landroidx/fragment/app/FragmentManager;)",
+  "agent": false
+ },
+ "F-NEW-631": {
+  "issues": [
+   569,
+   588
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-561": {
+  "issues": [
+   570
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: main)",
+  "agent": false
+ },
+ "W17-W20": {
+  "issues": [
+   575,
+   588
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-427": {
+  "issues": [
+   576
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S206": {
+  "issues": [
+   576,
+   577,
+   581
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S187B": {
+  "issues": [
+   583,
+   598
+  ],
+  "verdict": "ABSENT (0/4 sigs in main)",
+  "agent": false
+ },
+ "S187D": {
+  "issues": [
+   583,
+   598
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "S233": {
+  "issues": [
+   586
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S213": {
+  "issues": [
+   587
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "S229": {
+  "issues": [
+   587
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "F-C4-6x": {
+  "issues": [
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: F720)",
+  "agent": false
+ },
+ "F-NEW-661b": {
+  "issues": [
+   588,
+   618,
+   619,
+   620
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (6/6 sigs in main: is_subclass_of_impl,MINIANDROID_CANVAS_OP_TRACE,MINIANDROID_DRAW_CALLER_TRACE,removeDoubleSpaces)",
+  "agent": false
+ },
+ "F-NEW-669b": {
+  "issues": [
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: getItemIdAtPosition)",
+  "agent": false
+ },
+ "F-NEW-670": {
+  "issues": [
+   588
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-675a": {
+  "issues": [
+   588
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-675c": {
+  "issues": [
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/3 sigs in main: getInstance,getAppWidgetIds,Landroid/appwidget/AppWidgetManager;)",
+  "agent": false
+ },
+ "F-NEW-675d": {
+  "issues": [
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: getInstance,Landroid/appwidget/AppWidgetManager;)",
+  "agent": false
+ },
+ "F-NEW-677": {
+  "issues": [
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: transform)",
+  "agent": false
+ },
+ "F-NEW-678": {
+  "issues": [
+   588,
+   599
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-727": {
+  "issues": [
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/3 sigs in main: insert,insertOrThrow,insertWithOnConflict)",
+  "agent": false
+ },
+ "S238": {
+  "issues": [
+   588
+  ],
+  "verdict": "ABSENT (0/3 sigs in main)",
+  "agent": false
+ },
+ "S243": {
+  "issues": [
+   588
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S244": {
+  "issues": [
+   588
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: transform)",
+  "agent": false
+ },
+ "S234": {
+  "issues": [
+   594
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/5 sigs in main: main,framework_direct_superclass,Class.getSuperclass,a72afc56)",
+  "agent": false
+ },
+ "F-NEW-744": {
+  "issues": [
+   597,
+   627,
+   720
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": true
+ },
+ "F-NEW-794": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: java_format_walk)",
+  "agent": false
+ },
+ "F-NEW-795": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/3 sigs in main: CharSequence,drawText)",
+  "agent": false
+ },
+ "F-NEW-823": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: Paint.measureText,Paint.getTextBounds)",
+  "agent": true
+ },
+ "F-NEW-828": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: S186I-STUB)",
+  "agent": true
+ },
+ "W28-N65": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: Ljava/lang/ArithmeticException;)",
+  "agent": false
+ },
+ "W30-REGIONMATCHES": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Ljava/lang/NullPointerException;)",
+  "agent": false
+ },
+ "W32-CLIP": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: Ljava/lang/IndexOutOfBoundsException;,getItemCount)",
+  "agent": false
+ },
+ "W33-RB": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: Landroid/view/KeyEvent;,__action__)",
+  "agent": false
+ },
+ "W38-B": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W38-D": {
+  "issues": [
+   597
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W39-1": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W39-3": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W39-4": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W39-6": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W39-7": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W39-9": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W40-1": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W40-5": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W41-1": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "W41-8": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W45-2": {
+  "issues": [
+   597
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "W46-6": {
+  "issues": [
+   597
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "W54-2": {
+  "issues": [
+   597
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: inline,decode_22t)",
+  "agent": false
+ },
+ "S187C": {
+  "issues": [
+   598
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/3 sigs in main: getResourcesForApplication,Landroid/net/nsd/NsdManager;)",
+  "agent": false
+ },
+ "F-NEW-303": {
+  "issues": [
+   599
+  ],
+  "verdict": "PARTIAL-CONTENT (1/5 sigs: Notification$Builder)",
+  "agent": false
+ },
+ "F-NEW-645b": {
+  "issues": [
+   599
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-679": {
+  "issues": [
+   599
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: Notification)",
+  "agent": false
+ },
+ "F-NEW-690": {
+  "issues": [
+   599
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-880": {
+  "issues": [
+   599
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-883": {
+  "issues": [
+   599
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "W34-LIST": {
+  "issues": [
+   599
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/4 sigs in main: __array_length__,s24_sync_mirror)",
+  "agent": false
+ },
+ "W34-TOP": {
+  "issues": [
+   599
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/4 sigs in main: __array_length__,s24_sync_mirror)",
+  "agent": false
+ },
+ "W7-RENDER-EXPANSION-SESSION-REPORT": {
+  "issues": [
+   599
+  ],
+  "verdict": "ABSENT (0/3 sigs in main)",
+  "agent": true
+ },
+ "F-NEW-661": {
+  "issues": [
+   600,
+   618,
+   619,
+   620,
+   747
+  ],
+  "verdict": "ABSENT (0/3 sigs in main)",
+  "agent": false
+ },
+ "S242": {
+  "issues": [
+   600
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-661g": {
+  "issues": [
+   617
+  ],
+  "verdict": "ABSENT (0/6 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-310x": {
+  "issues": [
+   618
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: AppCompatActivity.setContentView)",
+  "agent": false
+ },
+ "F-NEW-675": {
+  "issues": [
+   619
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "S256": {
+  "issues": [
+   627,
+   638
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/2 sigs in main: CSSStyleDeclaration,define_own_property)",
+  "agent": true
+ },
+ "W23-E": {
+  "issues": [
+   635
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: dalvik_bridge.cpp)",
+  "agent": false
+ },
+ "R-NEW-463": {
+  "issues": [
+   636
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/5 sigs in main: RelativeLayout,mRules)",
+  "agent": false
+ },
+ "F-NEW-720": {
+  "issues": [
+   638
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/3 sigs in main: bool_val,DalvikValue,defValue)",
+  "agent": false
+ },
+ "F-NEW-765": {
+  "issues": [
+   639,
+   643
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": true
+ },
+ "F-NEW-738": {
+  "issues": [
+   642
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: drawBitmap)",
+  "agent": true
+ },
+ "F-NEW-837": {
+  "issues": [
+   643
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: dalvik_bridge_domain_ui_graphics.cpp)",
+  "agent": true
+ },
+ "F-NEW-842": {
+  "issues": [
+   643
+  ],
+  "verdict": "ABSENT (0/4 sigs in main)",
+  "agent": true
+ },
+ "F-NEW-843": {
+  "issues": [
+   643,
+   761
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/5 sigs in main: sendMessage,true,sendEmptyMessage)",
+  "agent": true
+ },
+ "F-NEW-703": {
+  "issues": [
+   676
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (6/8 sigs in main: setAccessible,Class[],getParameterTypes,Class)",
+  "agent": false
+ },
+ "S228": {
+  "issues": [
+   677
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": false
+ },
+ "S638": {
+  "issues": [
+   695
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "S698": {
+  "issues": [
+   698
+  ],
+  "verdict": "ABSENT (0/2 sigs in main)",
+  "agent": true
+ },
+ "F-NEW-776f": {
+  "issues": [
+   704,
+   759
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-714a": {
+  "issues": [
+   709,
+   714
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/2 sigs in main: makeSafeMeasureSpec)",
+  "agent": true
+ },
+ "F-NEW-714e": {
+  "issues": [
+   718
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: layout_inflater.cpp)",
+  "agent": true
+ },
+ "F-NEW-671e": {
+  "issues": [
+   720
+  ],
+  "verdict": "PARTIAL-CONTENT (3/8 sigs: LinearLayout,addView,Menu)",
+  "agent": false
+ },
+ "F-NEW-682": {
+  "issues": [
+   720
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/6 sigs in main: onKeyUp,Landroid/view/Menu;,onCreateOptionsMenu)",
+  "agent": false
+ },
+ "F-NEW-742": {
+  "issues": [
+   720
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/6 sigs in main: scaling_cur_freq,AsyncTask,SharedPreferences)",
+  "agent": false
+ },
+ "F-NEW-743": {
+  "issues": [
+   720
+  ],
+  "verdict": "PARTIAL-CONTENT (3/8 sigs: AsyncTask,layout_weight,SharedPreferences)",
+  "agent": false
+ },
+ "F-NEW-745": {
+  "issues": [
+   720
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (5/8 sigs in main: onKeyUp,MenuItem,Landroid/view/Menu;,Menu)",
+  "agent": false
+ },
+ "F-NEW-746": {
+  "issues": [
+   720
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (6/7 sigs in main: BigTextStyle,MessagingStyle,BigPictureStyle,InboxStyle)",
+  "agent": false
+ },
+ "F-NEW-749": {
+  "issues": [
+   720
+  ],
+  "verdict": "ABSENT (0/3 sigs in main)",
+  "agent": false
+ },
+ "F-NEW-753": {
+  "issues": [
+   720
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: LinearLayout.getLayoutParams)",
+  "agent": false
+ },
+ "F-NEW-421-era": {
+  "issues": [
+   757
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/3 sigs in main: setPaintFlags,setHintTextColor,setClipChildren)",
+  "agent": false
+ },
+ "R-NEW-468": {
+  "issues": [
+   759
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "R-NEW-LGEO-ADAPTER-ITEMID": {
+  "issues": [
+   759
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: dispatch_item_click)",
+  "agent": true
+ },
+ "R-NEW-LGEO-FILEURI": {
+  "issues": [
+   759
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/4 sigs in main: null,memory,com.sanskritbasics.memory)",
+  "agent": true
+ },
+ "S652": {
+  "issues": [
+   759
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": true
+ },
+ "S653": {
+  "issues": [
+   759
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/1 sigs in main: dispatch_item_click)",
+  "agent": true
+ },
+ "S654": {
+  "issues": [
+   759
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (3/4 sigs in main: null,memory,com.sanskritbasics.memory)",
+  "agent": true
+ },
+ "F-NEW-831": {
+  "issues": [
+   761
+  ],
+  "verdict": "NO-SIGNATURE (declaration-only reference)",
+  "agent": false
+ },
+ "F-NEW-844": {
+  "issues": [
+   761
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ },
+ "S292": {
+  "issues": [
+   762
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (4/6 sigs in main: run_thread_start_body,UncaughtExceptionHandler,RuntimeInit$KillApplicationHandler,dalvik_opcodes_invoke.cpp)",
+  "agent": false
+ },
+ "S295": {
+  "issues": [
+   762
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (2/5 sigs in main: __al_n__,addAll)",
+  "agent": false
+ },
+ "F-NEW-833": {
+  "issues": [
+   765
+  ],
+  "verdict": "CONTENT-PRESENT-OR-SUPERSEDED (1/3 sigs in main: b5a7a35d5fe0)",
+  "agent": false
+ },
+ "F-NEW-936": {
+  "issues": [
+   774
+  ],
+  "verdict": "ABSENT (0/1 sigs in main)",
+  "agent": false
+ }
+}

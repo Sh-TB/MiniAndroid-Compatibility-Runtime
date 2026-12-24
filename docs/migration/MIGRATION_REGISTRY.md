@@ -67,3 +67,24 @@ row can leave PENDING.
   — the rows above are now NOTICED; they stay PENDING until each coder
   posts their acknowledgement + reconciliation result per protocol §3.
   The final acceptance report: #770 issuecomment-7581181684.
+
+## 5. Change log (M58, 2026-12-25)
+
+- **M58 repository-wide issue audit** (784 issues; every claimed law
+  cross-checked against `main` @ `e1805a23` by ID + content signature):
+  the S652/S653/S654 deliveries from #759 (the LAYOUT-GEOMETRY
+  campaign's adapter data-plane, click-id, and file-URI laws —
+  delivered as an applyable patch + specs, publication-blocked) were
+  verified missing, applied per the no-expansion delivery gate, and
+  LANDED as `e1805a23` (batteries 65/65 + 13/13 + 23/23; live proofs
+  on uNote/memory/gmdice; gates 16/16 byte-identical; battery 116/117
+  with only the pre-existing m49w4 flake).
+- The audit's unmerged ledger (per-issue disposition comments posted):
+  58 true delivery gaps recorded (largest: #597 W38–W45, #441 C6-*
+  Mindustry, #637 S637/S638), 99 superseded/content-present, 12
+  partial, 58 declaration-only. #637 is the clearest spec-complete
+  next candidate.
+- Coder rows: #743 (coder-20261202-160224) verified RECONCILED-IN-MAIN
+  at content level (TableLayout laws present via F-NEW-228/t283); the
+  other coder-record rows keep their PENDING status with the audit
+  comments as the current state record.

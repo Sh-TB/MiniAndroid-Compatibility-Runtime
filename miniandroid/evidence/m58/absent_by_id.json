@@ -1,0 +1,1506 @@
+{
+ "F-NEW-725": {
+  "issues": [
+   35,
+   101,
+   588
+  ],
+  "agent": true
+ },
+ "F-NEW-728": {
+  "issues": [
+   35
+  ],
+  "agent": true
+ },
+ "F-NEW-729": {
+  "issues": [
+   35,
+   51,
+   695
+  ],
+  "agent": true
+ },
+ "F-NEW-730": {
+  "issues": [
+   35,
+   695
+  ],
+  "agent": true
+ },
+ "F-NEW-731": {
+  "issues": [
+   35
+  ],
+  "agent": true
+ },
+ "F-NEW-754": {
+  "issues": [
+   39,
+   720
+  ],
+  "agent": true
+ },
+ "F-NEW-755": {
+  "issues": [
+   39,
+   720
+  ],
+  "agent": true
+ },
+ "F-NEW-756": {
+  "issues": [
+   39
+  ],
+  "agent": true
+ },
+ "F-NEW-824": {
+  "issues": [
+   39
+  ],
+  "agent": true
+ },
+ "F-NEW-834": {
+  "issues": [
+   39,
+   765
+  ],
+  "agent": true
+ },
+ "F-NEW-835": {
+  "issues": [
+   39,
+   722
+  ],
+  "agent": true
+ },
+ "F-NEW-724": {
+  "issues": [
+   51,
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-729b": {
+  "issues": [
+   51
+  ],
+  "agent": true
+ },
+ "F-NEW-759c": {
+  "issues": [
+   59
+  ],
+  "agent": false
+ },
+ "F-NEW-770": {
+  "issues": [
+   59
+  ],
+  "agent": true
+ },
+ "F-NEW-775": {
+  "issues": [
+   67
+  ],
+  "agent": true
+ },
+ "S97": {
+  "issues": [
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   304,
+   305,
+   306,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320,
+   321,
+   322,
+   326,
+   327,
+   328,
+   331,
+   332,
+   333
+  ],
+  "agent": false
+ },
+ "S267": {
+  "issues": [
+   348
+  ],
+  "agent": false
+ },
+ "S268": {
+  "issues": [
+   348
+  ],
+  "agent": false
+ },
+ "S269": {
+  "issues": [
+   348
+  ],
+  "agent": false
+ },
+ "S271": {
+  "issues": [
+   348
+  ],
+  "agent": false
+ },
+ "S272": {
+  "issues": [
+   348
+  ],
+  "agent": false
+ },
+ "S273": {
+  "issues": [
+   348
+  ],
+  "agent": false
+ },
+ "F-NEW-208": {
+  "issues": [
+   354
+  ],
+  "agent": false
+ },
+ "F-NEW-225a": {
+  "issues": [
+   354
+  ],
+  "agent": false
+ },
+ "F-NEW-229": {
+  "issues": [
+   354
+  ],
+  "agent": false
+ },
+ "F-NEW-374": {
+  "issues": [
+   364,
+   380
+  ],
+  "agent": false
+ },
+ "F-NEW-508": {
+  "issues": [
+   364
+  ],
+  "agent": false
+ },
+ "R-NEW-458": {
+  "issues": [
+   364,
+   366
+  ],
+  "agent": false
+ },
+ "R-NEW-459": {
+  "issues": [
+   364,
+   366
+  ],
+  "agent": false
+ },
+ "R-NEW-461": {
+  "issues": [
+   366
+  ],
+  "agent": false
+ },
+ "R-NEW-462": {
+  "issues": [
+   366,
+   375,
+   636,
+   696
+  ],
+  "agent": false
+ },
+ "F-NEW-201": {
+  "issues": [
+   367
+  ],
+  "agent": false
+ },
+ "R-NEW-457": {
+  "issues": [
+   370
+  ],
+  "agent": false
+ },
+ "R-NEW-465": {
+  "issues": [
+   371,
+   372,
+   373
+  ],
+  "agent": false
+ },
+ "F-NEW-489": {
+  "issues": [
+   380
+  ],
+  "agent": false
+ },
+ "F-NEW-498": {
+  "issues": [
+   380
+  ],
+  "agent": false
+ },
+ "F-NEW-841": {
+  "issues": [
+   381,
+   643
+  ],
+  "agent": true
+ },
+ "R-NEW-331": {
+  "issues": [
+   384
+  ],
+  "agent": false
+ },
+ "S230": {
+  "issues": [
+   386
+  ],
+  "agent": false
+ },
+ "F-NEW-523": {
+  "issues": [
+   387
+  ],
+  "agent": false
+ },
+ "F-NEW-523b": {
+  "issues": [
+   387
+  ],
+  "agent": false
+ },
+ "S158": {
+  "issues": [
+   389
+  ],
+  "agent": false
+ },
+ "S159": {
+  "issues": [
+   389
+  ],
+  "agent": false
+ },
+ "F-NEW-726": {
+  "issues": [
+   405,
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-821": {
+  "issues": [
+   408
+  ],
+  "agent": true
+ },
+ "F-NEW-531g": {
+  "issues": [
+   438
+  ],
+  "agent": false
+ },
+ "W12-CHILDFM": {
+  "issues": [
+   438
+  ],
+  "agent": false
+ },
+ "W12-TASTRING": {
+  "issues": [
+   438
+  ],
+  "agent": false
+ },
+ "W10-COLL": {
+  "issues": [
+   439
+  ],
+  "agent": false
+ },
+ "W10-ENTRY": {
+  "issues": [
+   439
+  ],
+  "agent": false
+ },
+ "W10-STORECHK": {
+  "issues": [
+   439
+  ],
+  "agent": false
+ },
+ "W11-ITER": {
+  "issues": [
+   439
+  ],
+  "agent": false
+ },
+ "C6-COMBINE-TEX": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "C6-PRESENT-POST": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "C6-UVFIX": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "C6-UVFIX-A": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "C6-UVFIX-SKIP": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "C6-W20-INTERCOMB": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "C6-W21-ATTR": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "C6-W22-BOOLMARSH": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "F-NEW-604a": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W20-INTERCOMB": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W21-ATTR": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W22-BOOLMARSH": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W28-STRIDENT": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W28-STRWINDOW": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W28-SUBCFUT": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W29-DATAIN": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W29-DEXBODY": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W29-FILTERIN": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W29-INFLATE": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "W30-FASTPATH": {
+  "issues": [
+   441
+  ],
+  "agent": false
+ },
+ "S261": {
+  "issues": [
+   475,
+   757
+  ],
+  "agent": false
+ },
+ "S262": {
+  "issues": [
+   475,
+   757
+  ],
+  "agent": false
+ },
+ "S181": {
+  "issues": [
+   492,
+   532
+  ],
+  "agent": false
+ },
+ "S189": {
+  "issues": [
+   492,
+   521,
+   556,
+   557
+  ],
+  "agent": false
+ },
+ "S207": {
+  "issues": [
+   492
+  ],
+  "agent": false
+ },
+ "S208": {
+  "issues": [
+   492
+  ],
+  "agent": false
+ },
+ "F-NEW-543": {
+  "issues": [
+   494
+  ],
+  "agent": false
+ },
+ "F-NEW-544": {
+  "issues": [
+   494,
+   506
+  ],
+  "agent": false
+ },
+ "F-NEW-545": {
+  "issues": [
+   494,
+   505
+  ],
+  "agent": false
+ },
+ "F-NEW-530": {
+  "issues": [
+   505
+  ],
+  "agent": false
+ },
+ "F-NEW-557": {
+  "issues": [
+   505,
+   570
+  ],
+  "agent": false
+ },
+ "F-NEW-560": {
+  "issues": [
+   505
+  ],
+  "agent": false
+ },
+ "F-NEW-565": {
+  "issues": [
+   505
+  ],
+  "agent": false
+ },
+ "S187": {
+  "issues": [
+   505,
+   521,
+   540,
+   598
+  ],
+  "agent": false
+ },
+ "S163": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "S170": {
+  "issues": [
+   519,
+   520
+  ],
+  "agent": false
+ },
+ "S174": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "S175": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "S176": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W2-FIX": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W3-FIX": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W4-FIX": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W5-FIX": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-AT": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-CF": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-DQ": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-DT": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-EXC": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-FIX": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-LTQ": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-PBQ": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W6-TU": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W7-ECS-POLL": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W7-FIX": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "W7-TLR-SETSEED": {
+  "issues": [
+   519
+  ],
+  "agent": false
+ },
+ "S177": {
+  "issues": [
+   520
+  ],
+  "agent": false
+ },
+ "S179": {
+  "issues": [
+   520,
+   521
+  ],
+  "agent": false
+ },
+ "W1-W3": {
+  "issues": [
+   520
+  ],
+  "agent": false
+ },
+ "W10-W14": {
+  "issues": [
+   520
+  ],
+  "agent": false
+ },
+ "W21-P4": {
+  "issues": [
+   520
+  ],
+  "agent": false
+ },
+ "W4-L2": {
+  "issues": [
+   520
+  ],
+  "agent": false
+ },
+ "W8-L2": {
+  "issues": [
+   520
+  ],
+  "agent": false
+ },
+ "W8-L4": {
+  "issues": [
+   520
+  ],
+  "agent": false
+ },
+ "S190": {
+  "issues": [
+   521
+  ],
+  "agent": false
+ },
+ "S212": {
+  "issues": [
+   521,
+   581,
+   587,
+   588
+  ],
+  "agent": false
+ },
+ "S178": {
+  "issues": [
+   530
+  ],
+  "agent": false
+ },
+ "S180": {
+  "issues": [
+   530,
+   532,
+   577,
+   581
+  ],
+  "agent": false
+ },
+ "S184": {
+  "issues": [
+   533
+  ],
+  "agent": false
+ },
+ "S205": {
+  "issues": [
+   536
+  ],
+  "agent": false
+ },
+ "F-NEW-574": {
+  "issues": [
+   556
+  ],
+  "agent": false
+ },
+ "F-NEW-62x": {
+  "issues": [
+   557
+  ],
+  "agent": false
+ },
+ "F-C4-623": {
+  "issues": [
+   564,
+   566,
+   575,
+   590
+  ],
+  "agent": false
+ },
+ "F-C4-626": {
+  "issues": [
+   564,
+   575,
+   590
+  ],
+  "agent": false
+ },
+ "S239": {
+  "issues": [
+   567
+  ],
+  "agent": false
+ },
+ "F-NEW-629": {
+  "issues": [
+   569,
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-631": {
+  "issues": [
+   569,
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-561": {
+  "issues": [
+   570
+  ],
+  "agent": false
+ },
+ "W17-W20": {
+  "issues": [
+   575,
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-427": {
+  "issues": [
+   576
+  ],
+  "agent": false
+ },
+ "S206": {
+  "issues": [
+   576,
+   577,
+   581
+  ],
+  "agent": false
+ },
+ "S187B": {
+  "issues": [
+   583,
+   598
+  ],
+  "agent": false
+ },
+ "S187D": {
+  "issues": [
+   583,
+   598
+  ],
+  "agent": false
+ },
+ "S233": {
+  "issues": [
+   586
+  ],
+  "agent": false
+ },
+ "S213": {
+  "issues": [
+   587
+  ],
+  "agent": false
+ },
+ "S229": {
+  "issues": [
+   587
+  ],
+  "agent": false
+ },
+ "F-C4-6x": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-661b": {
+  "issues": [
+   588,
+   618,
+   619,
+   620
+  ],
+  "agent": false
+ },
+ "F-NEW-669b": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-670": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-675a": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-675c": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-675d": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-677": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "F-NEW-678": {
+  "issues": [
+   588,
+   599
+  ],
+  "agent": false
+ },
+ "F-NEW-727": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "S238": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "S243": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "S244": {
+  "issues": [
+   588
+  ],
+  "agent": false
+ },
+ "S234": {
+  "issues": [
+   594
+  ],
+  "agent": false
+ },
+ "F-NEW-744": {
+  "issues": [
+   597,
+   627,
+   720
+  ],
+  "agent": true
+ },
+ "F-NEW-794": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "F-NEW-795": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "F-NEW-823": {
+  "issues": [
+   597
+  ],
+  "agent": true
+ },
+ "F-NEW-828": {
+  "issues": [
+   597
+  ],
+  "agent": true
+ },
+ "W28-N65": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W30-REGIONMATCHES": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W32-CLIP": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W33-RB": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W38-B": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W38-D": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W39-1": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W39-3": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W39-4": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W39-6": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W39-7": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W39-9": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W40-1": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W40-5": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W41-1": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W41-8": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W45-2": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W46-6": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "W54-2": {
+  "issues": [
+   597
+  ],
+  "agent": false
+ },
+ "S187C": {
+  "issues": [
+   598
+  ],
+  "agent": false
+ },
+ "F-NEW-303": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "F-NEW-645b": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "F-NEW-679": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "F-NEW-690": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "F-NEW-880": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "F-NEW-883": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "W34-LIST": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "W34-TOP": {
+  "issues": [
+   599
+  ],
+  "agent": false
+ },
+ "W7-RENDER-EXPANSION-SESSION-REPORT": {
+  "issues": [
+   599
+  ],
+  "agent": true
+ },
+ "F-NEW-661": {
+  "issues": [
+   600,
+   618,
+   619,
+   620,
+   747
+  ],
+  "agent": false
+ },
+ "S242": {
+  "issues": [
+   600
+  ],
+  "agent": false
+ },
+ "F-NEW-661g": {
+  "issues": [
+   617
+  ],
+  "agent": false
+ },
+ "F-NEW-310x": {
+  "issues": [
+   618
+  ],
+  "agent": false
+ },
+ "F-NEW-675": {
+  "issues": [
+   619
+  ],
+  "agent": false
+ },
+ "S256": {
+  "issues": [
+   627,
+   638
+  ],
+  "agent": true
+ },
+ "W23-E": {
+  "issues": [
+   635
+  ],
+  "agent": false
+ },
+ "R-NEW-463": {
+  "issues": [
+   636
+  ],
+  "agent": false
+ },
+ "F-NEW-720": {
+  "issues": [
+   638
+  ],
+  "agent": false
+ },
+ "F-NEW-765": {
+  "issues": [
+   639,
+   643
+  ],
+  "agent": true
+ },
+ "F-NEW-738": {
+  "issues": [
+   642
+  ],
+  "agent": true
+ },
+ "F-NEW-837": {
+  "issues": [
+   643
+  ],
+  "agent": true
+ },
+ "F-NEW-842": {
+  "issues": [
+   643
+  ],
+  "agent": true
+ },
+ "F-NEW-843": {
+  "issues": [
+   643,
+   761
+  ],
+  "agent": true
+ },
+ "F-NEW-703": {
+  "issues": [
+   676
+  ],
+  "agent": false
+ },
+ "S228": {
+  "issues": [
+   677
+  ],
+  "agent": false
+ },
+ "S638": {
+  "issues": [
+   695
+  ],
+  "agent": false
+ },
+ "S698": {
+  "issues": [
+   698
+  ],
+  "agent": true
+ },
+ "F-NEW-776f": {
+  "issues": [
+   704,
+   759
+  ],
+  "agent": false
+ },
+ "F-NEW-714a": {
+  "issues": [
+   709,
+   714
+  ],
+  "agent": true
+ },
+ "F-NEW-714e": {
+  "issues": [
+   718
+  ],
+  "agent": true
+ },
+ "F-NEW-671e": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-682": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-742": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-743": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-745": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-746": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-749": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-753": {
+  "issues": [
+   720
+  ],
+  "agent": false
+ },
+ "F-NEW-421-era": {
+  "issues": [
+   757
+  ],
+  "agent": false
+ },
+ "R-NEW-468": {
+  "issues": [
+   759
+  ],
+  "agent": false
+ },
+ "R-NEW-LGEO-ADAPTER-ITEMID": {
+  "issues": [
+   759
+  ],
+  "agent": true
+ },
+ "R-NEW-LGEO-FILEURI": {
+  "issues": [
+   759
+  ],
+  "agent": true
+ },
+ "S652": {
+  "issues": [
+   759
+  ],
+  "agent": true
+ },
+ "S653": {
+  "issues": [
+   759
+  ],
+  "agent": true
+ },
+ "S654": {
+  "issues": [
+   759
+  ],
+  "agent": true
+ },
+ "F-NEW-831": {
+  "issues": [
+   761
+  ],
+  "agent": false
+ },
+ "F-NEW-844": {
+  "issues": [
+   761
+  ],
+  "agent": false
+ },
+ "S292": {
+  "issues": [
+   762
+  ],
+  "agent": false
+ },
+ "S295": {
+  "issues": [
+   762
+  ],
+  "agent": false
+ },
+ "F-NEW-833": {
+  "issues": [
+   765
+  ],
+  "agent": false
+ },
+ "F-NEW-936": {
+  "issues": [
+   774
+  ],
+  "agent": false
+ }
+}
