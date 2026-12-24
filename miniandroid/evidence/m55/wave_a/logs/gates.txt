@@ -1,0 +1,17 @@
+cpustats26 face=410d4bd375a001d4 MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+mancala12 face=488a1463c834801c MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+anothermon10 face=4b07e6286232bcc3 DRIFT(want=9c6bdb7234879be7) verdict=REAL_APP_CONTENT rc=0
+slot5 face=282235370e4ef0f3 DRIFT(want=3dcfb5ed329ff7e8) verdict=REAL_APP_CONTENT rc=0
+tripeaks4 face=27143fe3e803470a DRIFT(want=5811e7a42dc98676) verdict=REAL_APP_CONTENT rc=0
+suntimes135 face=efaa38717b0808ae MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+ballbreak10 face=5eb62d4d075a7bdf MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+notepad122 face=5bb9a8e1c66dd077 MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+cpustats31 face=99f13d8c785aee1d MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+dooz24 face=a0fae9072313e2d1 MATCH-PIN verdict=REAL_APP_CONTENT rc=1
+dooz23 face=a0fae9072313e2d1 DRIFT(want=d602648e8e401895) verdict=REAL_APP_CONTENT rc=1
+tictactoe5 face=d55056a8928a26ff MATCH-PIN verdict=DEFAULT_BACKGROUND_ONLY rc=1
+ballbreak_tap face=a18ae36c59d13ccf MATCH-PIN verdict=REAL_APP_CONTENT rc=0
+diceroller1 face=6566d448efdd36e8 DRIFT(want=abdac12cf298a0d8) verdict=REAL_APP_CONTENT rc=0
+hashlaw2: 7 PASS lines
+FT-21: ctor fields survived: list=true who=xmlprobe-ctor
+=== M55 GATES DONE 2026-12-24T07:04:00Z ===

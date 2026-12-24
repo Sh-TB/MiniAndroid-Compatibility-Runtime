@@ -3224,6 +3224,102 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                     }
                 }
             }
+            // ── F-NEW-949 (M50/M53 recovery, M55 re-land; #781): a
+            // subList VIEW receiver's toArray answers the parent's window
+            // [__sublist_off__, __sublist_to__) — a LIVE view, mirroring
+            // java.util.AbstractList$SubList (element access delegates to
+            // the parent with the offset). The view box itself carries no
+            // elements (cascade 1-3 all miss → null → the
+            // Throwable.setStackTrace sanitize chain died on clock_3).
+            if (f238_n < 0 && f238_recv) {
+                auto f949_par = f238_recv->fields.find("__sublist_parent__");
+                auto f949_off = f238_recv->fields.find("__sublist_off__");
+                if (f949_par != f238_recv->fields.end() &&
+                    f949_par->second.type == DalvikType::INT32 &&
+                    f949_par->second.int_val != 0 &&
+                    f949_off != f238_recv->fields.end() &&
+                    f949_off->second.type == DalvikType::INT32) {
+                    const uint32_t f949_parent =
+                        static_cast<uint32_t>(f949_par->second.int_val);
+                    int32_t f949_from = f949_off->second.int_val;
+                    int32_t f949_to = -1;
+                    auto f949_tof =
+                        f238_recv->fields.find("__sublist_to__");
+                    if (f949_tof != f238_recv->fields.end() &&
+                        f949_tof->second.type == DalvikType::INT32)
+                        f949_to = f949_tof->second.int_val;
+                    const auto* f949_pobj = heap_.get(f949_parent);
+                    if (f949_pobj) {
+                        if (f949_to < 0) {
+                            auto f949_pl =
+                                f949_pobj->fields.find("__array_length__");
+                            if (f949_pl != f949_pobj->fields.end() &&
+                                f949_pl->second.type == DalvikType::INT32)
+                                f949_to = f949_pl->second.int_val;
+                        }
+                        if (f949_to < 0 && shadow_registry_ != nullptr) {
+                            auto* f949_csh = shadow_registry_->find_as<
+                                framework::CollectionShadow>();
+                            if (f949_csh) {
+                                auto* f949_pst = f949_csh->get_or_create(
+                                    f949_parent, /*is_map=*/false);
+                                if (f949_pst)
+                                    f949_to = static_cast<int32_t>(
+                                        f949_pst->elements.size());
+                            }
+                        }
+                        if (f949_to >= f949_from) {
+                            f238_n = f949_to - f949_from;
+                            for (int32_t f949_i = f949_from;
+                                 f949_i < f949_to; ++f949_i) {
+                                // Parent shadow store first, then the
+                                // parent's array[i] fields (asList dual).
+                                DalvikValue f949_ev =
+                                    DalvikValue::make_null();
+                                bool f949_got = false;
+                                if (shadow_registry_ != nullptr) {
+                                    auto* f949_csh =
+                                        shadow_registry_->find_as<
+                                            framework::CollectionShadow>();
+                                    if (f949_csh) {
+                                        auto* f949_pst =
+                                            f949_csh->get_or_create(
+                                                f949_parent,
+                                                /*is_map=*/false);
+                                        if (f949_pst &&
+                                            static_cast<size_t>(f949_i) <
+                                                f949_pst->elements.size()) {
+                                            f949_ev = DalvikValue::make_object(
+                                                f949_pst->elements[f949_i],
+                                                "Ljava/lang/Object;");
+                                            f949_got = true;
+                                        }
+                                    }
+                                }
+                                if (!f949_got) {
+                                    auto f949_av = heap_.get_object_field(
+                                        f949_parent,
+                                        "array[" +
+                                            std::to_string(f949_i) + "]");
+                                    if (f949_av.has_value()) {
+                                        f949_ev = *f949_av;
+                                        f949_got = true;
+                                    }
+                                }
+                                f238_elems.push_back(f949_ev);
+                            }
+                            static thread_local uint64_t f949_log = 0;
+                            if (f949_log++ < 12)
+                                fprintf(stderr,
+                                        "[F-NEW-238] subList view obj#%u -> "
+                                        "parent o%u window[%d,%d) %d "
+                                        "element(s) via array obj\n",
+                                        args[0].object_id, f949_parent,
+                                        f949_from, f949_to, f238_n);
+                        }
+                    }
+                }
+            }
             if (f238_n < 0) {
                 // No authoritative element source — stay honestly unhandled.
                 // (F-NEW-200 census keeps the STUBBED trace; IFACE-FAIL diag

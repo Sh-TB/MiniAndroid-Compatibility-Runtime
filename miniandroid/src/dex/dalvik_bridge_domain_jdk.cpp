@@ -956,6 +956,81 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                     status = ApiCallTrace::Status::IMPLEMENTED;
                     return true;
                 }
+                // ── F-NEW-947 (M50/M53 recovery, M55 re-land; #779):
+                // APP-defined List copy-ctor. A DEX/app-defined List class
+                // (kotlin's Lkotlin/a/a; family: one Object[] instance
+                // field + the List method set) carries its elements in its
+                // OWN backing-array instance field — none of the three
+                // modeled stores (shadow elements / slot store / array
+                // mirror on the source itself) holds them, so the copy
+                // fell through EMPTY (clock_3: new ArrayList<>(src) → 0
+                // elements → downstream subList(4,11) IOOBE). LAW: when the
+                // copy-constructor source's class is DEX-defined, read the
+                // FIRST [L-typed instance field's array object as the
+                // element source (AOSP: new ArrayList(Collection c) copies
+                // c.toArray()).
+                if (!src_n.has_value() || src_n->type != DalvikType::INT32 ||
+                    src_n->int_val == 0) {
+                    std::string f947_src_cls;
+                    if (const auto* f947_obj = heap_.get(s27_src))
+                        f947_src_cls = f947_obj->class_descriptor;
+                    auto f947_cit = class_info_index_.find(f947_src_cls);
+                    if (f947_cit != class_info_index_.end()) {
+                        const auto& f947_ci =
+                            dex_report_->classes[f947_cit->second];
+                        for (const auto& f947_f : f947_ci.instance_fields) {
+                            if (f947_f.type.size() < 3 ||
+                                f947_f.type[0] != '[' || f947_f.type[1] != 'L')
+                                continue;
+                            auto f947_arrv = heap_.get_object_field(
+                                s27_src, f947_f.name);
+                            if (!f947_arrv.has_value() ||
+                                f947_arrv->type != DalvikType::OBJECT_REF ||
+                                f947_arrv->object_id == 0)
+                                continue;
+                            const uint32_t f947_arr = f947_arrv->object_id;
+                            int32_t f947_len = -1;
+                            auto f947_lenv = heap_.get_object_field(
+                                f947_arr, "__array_length__");
+                            if (f947_lenv.has_value() &&
+                                f947_lenv->type == DalvikType::INT32)
+                                f947_len = f947_lenv->int_val;
+                            if (f947_len > 0) {
+                                // Materialize into the SOURCE's slot store
+                                // (the W4 doctrine) so the existing
+                                // slot-copy block below performs ONE copy.
+                                int32_t f947_copied = 0;
+                                for (int32_t f947_i = 0; f947_i < f947_len;
+                                     ++f947_i) {
+                                    auto f947_ev = heap_.get_object_field(
+                                        f947_arr,
+                                        "array[" + std::to_string(f947_i) +
+                                            "]");
+                                    heap_.set_object_field(
+                                        s27_src,
+                                        s24_slot_name(f947_i),
+                                        f947_ev.has_value()
+                                            ? *f947_ev
+                                            : DalvikValue::make_null());
+                                    ++f947_copied;
+                                }
+                                heap_.set_object_field(
+                                    s27_src, "__al_n__",
+                                    DalvikValue::make_int(f947_copied));
+                                src_n = heap_.get_object_field(s27_src,
+                                                               "__al_n__");
+                                static thread_local uint64_t f947_n = 0;
+                                if (f947_n++ < 12)
+                                    fprintf(stderr,
+                                            "[F947-COPY] src=o%u(%s) field="
+                                            "\"%s\" len=%d copied\n",
+                                            s27_src, f947_src_cls.c_str(),
+                                            f947_f.name.c_str(), f947_copied);
+                            }
+                            break;  // ONE backing-array field, ONE value
+                        }
+                    }
+                }
                 // ── S27-W5 instrument: the copy-ctor fall-through is the
                 // measured empty-list minting signature (the pz tap path:
                 // Board.placeTilesRandom's iterator hit cursor=0 live_n=0 —

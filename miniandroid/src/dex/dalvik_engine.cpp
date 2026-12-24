@@ -30015,6 +30015,72 @@ static DalvikValue s134_field_default(const std::string& type_desc) {
     }
 }
 
+/* F-NEW-950 dormant monolith mirror — the ACTIVE implementation
+ * lives in dalvik_opcodes.cpp (split TU). Guarded bare-name field
+ * fallback on qualified iget miss; identical law text there. */
+#if 0
+
+// ── F-NEW-950 (M51/M53 recovery, M55 re-land; #782): guarded bare-name
+// field fallback. Two field-key conventions coexist: S134 iget/iput keys
+// instance fields QUALIFIED ("Lcls;->name") while other writers (the R414
+// captured-clone materialization for thread-captured this, legacy
+// semantic write-backs) land on the BARE slot ("name"). When a qualified
+// read misses, retry the bare name — ONE field, ONE value. GUARDED: only
+// real reference values (OBJECT_REF oid!=0 / STRING_REF / CLASS_REF) — a
+// degenerate placeholder (an INT32 sitting on an object field) must be
+// rejected or it preempts the default-init below it.
+static inline bool f950_bare_field_fallback(
+    dalvik::DalvikHeap& heap, uint32_t obj_id, const std::string& qualified,
+    const std::string& bare, std::optional<dalvik::DalvikValue>& field_val) {
+    if (field_val.has_value() || qualified == bare) return false;
+    auto bare_v = heap.get_object_field(obj_id, bare);
+    if (!bare_v.has_value()) return false;
+    const auto& t = bare_v->type;
+    const bool real_ref =
+        (t == dalvik::DalvikType::OBJECT_REF && bare_v->object_id != 0) ||
+        t == dalvik::DalvikType::STRING_REF ||
+        t == dalvik::DalvikType::CLASS_REF;
+    if (!real_ref) return false;
+    field_val = bare_v;
+    return true;
+}
+
+            // ── F-NEW-950: guarded bare-name fallback (see the helper).
+            if (!field_val.has_value()) {
+                if (f950_bare_field_fallback(heap_, obj_ref.object_id,
+                                             s134_fkey,
+                                             field_res.field_name,
+                                             field_val)) {
+                    static thread_local uint64_t f950a = 0;
+                    if (f950a++ < 12)
+                        std::cerr << "[F-NEW-950] iget bare-name hit \""
+                                  << field_res.field_name << "\" obj#"
+                                  << obj_ref.object_id << " caller="
+                                  << current_class_ << "."
+                                  << current_method_ << " pc=" << pc
+                                  << std::endl;
+                }
+            }
+
+            // ── F-NEW-950: guarded bare-name fallback (see the helper).
+            if (!field_val.has_value()) {
+                if (f950_bare_field_fallback(heap_, obj_ref.object_id,
+                                             s134_fkey,
+                                             field_res.field_name,
+                                             field_val)) {
+                    static thread_local uint64_t f950b = 0;
+                    if (f950b++ < 12)
+                        std::cerr << "[F-NEW-950] iget-object bare-name hit \""
+                                  << field_res.field_name << "\" obj#"
+                                  << obj_ref.object_id << " caller="
+                                  << current_class_ << "."
+                                  << current_method_ << " pc=" << pc
+                                  << std::endl;
+                }
+            }
+
+#endif
+
 bool DalvikExecutionEngine::execute_iget(uint32_t pc, InstructionTrace& trace) {
     // Format: 22c iget vA, vB, field@CCCC (2 code units)
     // EXP-042 Phase 2 FIX: same advance-pc-on-failure strategy as iget-object.

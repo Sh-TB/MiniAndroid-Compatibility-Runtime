@@ -2455,9 +2455,26 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
         const int32_t to = ctx.arg_as_int(1, -1);
         // The bounds check runs against the RECEIVER's own window size
         // (AOSP: SubList.size() == to - off of the receiver's window).
-        const int32_t n = (win_to >= 0)
-                              ? (win_to - win_off)
-                              : static_cast<int32_t>(parent->elements.size());
+        int32_t n = (win_to >= 0)
+                       ? (win_to - win_off)
+                       : static_cast<int32_t>(parent->elements.size());
+        // ── F-NEW-948 (M50/M53 recovery, M55 re-land; #780): the
+        // bounds-check size must be the AUTHORITATIVE size mirror, not the
+        // shadow elements vector alone. Arrays.asList products (S25-W1c
+        // dual store: slot store + elements vector) carry an EMPTY shadow
+        // vector while __array_length__ holds the truth — subList(4, 11)
+        // answered "with size 0" and the kotlin Intrinsics sanitize died
+        // (clock_3 config thread). ART contract: AbstractList.subList
+        // validates against the parent's size().
+        if (win_to < 0) {
+            int32_t f948_alen = -1;
+            if (parent->elements.empty() && heap_ &&
+                heap_->get_object_array_length(
+                    static_cast<uint32_t>(root_parent), f948_alen) &&
+                f948_alen >= 0) {
+                n = f948_alen;
+            }
+        }
         // OpenJDK AbstractList.subList bounds law: outOfRange(from, to, size)
         // throws IndexOutOfBoundsException (from < 0, to > size, from > to).
         if (from < 0 || to > n || from > to)
@@ -3094,6 +3111,42 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                           << " obj_entries=" << state->map_entries.size()
                           << " caller=" << ctx.caller
                           << std::endl;
+            }
+        }
+        // ── F-NEW-946 (M50/M53 recovery, M55 re-land; #778): Map-class
+        // receiver — the receiver's class IS the map contract. A Map-family
+        // receiver whose CollectionState materialized lazily (the R414
+        // default-init path: no prior put → is_map=false, an empty
+        // List-shaped store) must NEVER take the int-key-as-index path
+        // (F-NEW-259g-a converts the key into an index against size 0 →
+        // IndexOutOfBoundsException "Index: 2131230808, Size: 0" — ART
+        // answers null for a missing key). Branch on the receiver class
+        // BEFORE any range/index law can fire.
+        if (!state->is_map && !ctx.receiver_class.empty()) {
+            static const char* const kF946MapFamily[] = {
+                "Ljava/util/WeakHashMap;",   "Ljava/util/HashMap;",
+                "Ljava/util/LinkedHashMap;", "Ljava/util/TreeMap;",
+                "Ljava/util/Hashtable;",     "Ljava/util/IdentityHashMap;",
+                "Ljava/util/EnumMap;",
+                "Ljava/util/concurrent/ConcurrentHashMap;",
+                "Ljava/util/concurrent/ConcurrentSkipListMap;",
+                "Landroid/util/ArrayMap;",   "Landroid/util/SimpleArrayMap;",
+                "Landroid/util/ArraySet;"};
+            for (const char* mk : kF946MapFamily) {
+                if (ctx.receiver_class == mk) {
+                    // Map semantics: string/object entry lookup, null on
+                    // miss — the is_map branch below, verbatim.
+                    std::string f946_key = map_key_value_law(ctx, 0, heap_);
+                    auto f946_sit = state->map_string_entries.find(f946_key);
+                    if (f946_sit != state->map_string_entries.end())
+                        return CallResult::handled_string(f946_sit->second);
+                    auto f946_it = state->map_entries.find(f946_key);
+                    if (f946_it != state->map_entries.end() &&
+                        f946_it->second != 0)
+                        return CallResult::handled_object(
+                            f946_it->second, "Ljava/lang/Object;");
+                    return CallResult::handled_null();
+                }
             }
         }
         // EXP-071 Phase 7: For Map collections (HashMap, ConcurrentHashMap),
@@ -7674,7 +7727,56 @@ CallResult IntentShadow::dispatch(const CallContext& ctx) {
 // ActivityShadow
 // ─────────────────────────────────────────────────────────────────────────
 CallResult ActivityShadow::dispatch(const CallContext& ctx) {
-    const auto& m = ctx.method;
+    const auto& m = ctx.method;    // ── F-NEW-951 (M54; #787; retromusic 10.7.0 root): getLifecycle() must
+    // answer the activity's OWN androidx LifecycleRegistry. The receiver's
+    // DEX ctor chain (ComponentActivity — obfuscated per-app, e.g. Lc/k;)
+    // assigns the registry in <init>; when the invoke resolution misses
+    // the deep DEX chain (MainActivity → m5/c → m5/j → h0 → c/k) this
+    // dispatch answered null, and the app stored the null into helper
+    // fields (q4.<init>) whose later field reads NPE'd
+    // ("read from field 'Landroidx/lifecycle/a0;.d' on a null object
+    // reference") — MainActivity.onCreate died before setContentView.
+    // ART truth: ComponentActivity.getLifecycle() returns the SAME
+    // LifecycleRegistry instance the ctor created. LAW: scan the
+    // receiver's own fields for the androidx/lifecycle object with the
+    // most fields (the registry: state + observer map + pending...);
+    // the base Lifecycle type has no instance state. Falls through
+    // honestly (old null behavior) when no candidate exists.
+    if (m == "getLifecycle" && ctx.has_receiver && ctx.receiver_id != 0 &&
+        heap_) {
+        uint32_t best_oid = 0;
+        std::string best_cls;
+        size_t best_nfields = 0;
+        for (const auto& fname :
+             heap_->get_object_field_names(ctx.receiver_id)) {
+            uint32_t cand = 0;
+            if (!heap_->get_object_ref_field(ctx.receiver_id, fname, cand))
+                continue;
+            std::string cand_cls;
+            if (!heap_->get_object_class(cand, cand_cls) ||
+                cand_cls.rfind("Landroidx/lifecycle/", 0) != 0)
+                continue;
+            const size_t nfields =
+                heap_->get_object_field_names(cand).size();
+            if (nfields > best_nfields) {
+                best_nfields = nfields;
+                best_oid = cand;
+                best_cls = cand_cls;
+            }
+        }
+        if (best_oid != 0) {
+            static thread_local uint64_t f951_n = 0;
+            if (f951_n < 12) {
+                ++f951_n;
+                std::cerr << "[F-NEW-951] getLifecycle recv=" << ctx.receiver_id
+                          << " -> " << best_cls << " o" << best_oid
+                          << " (" << best_nfields << " fields) caller="
+                          << ctx.caller << std::endl;
+            }
+            return CallResult::handled_object(best_oid, best_cls);
+        }
+    }
+
     // EXP-088 Phase B debug
     std::cerr << "[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=" << m
               << " class=" << ctx.class_name << std::endl;
