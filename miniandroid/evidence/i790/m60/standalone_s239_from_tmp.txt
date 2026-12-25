@@ -1,0 +1,22 @@
+== s239_wave_stack_audit ==
+[S186I-STUB] Landroidx/fragment/app/Fragment;.getActivity argc=1 caller=<unknown>.<unknown>
+[LANE-B-OOB] method_resolve dex_index=0 >= dex_count=0 caller=<unknown>.<unknown>
+  PASS  u1_f642_fragment_get_activity_honest_null — handled_null without a recorded host (the arm answers, never crashes)
+[S186I-STUB] Ljava/util/ResourceBundle;.getBundle argc=1 caller=<unknown>.<unknown>
+[F-NEW-645] getBundle base="messages" lang="" MISS (no entry messages.properties in ) → MissingResourceException (AOSP contract)
+[SYNTH-EXC] F-NEW-645 (deferred): Ljava/util/MissingResourceException; (Can't find bundle for base name messages) method=<unknown>.<unknown> pc=0 → uncaught (deferred frame unwind + propagate)
+  PASS  u2_f645_resource_bundle_get_bundle — dispatched (APK-present -> object; no-APK -> honest null; the arm answers, never the stub tail)
+[F-NEW-188c] no obfuscated FM signature found (canonical androidx layout) — real-init skipped
+  PASS  u3_f629_support_fragment_manager — manager obj#11 (the S196 identity-first law)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=openOrCreateDatabase class=Landroid/app/Activity;
+[F-C4-588] DENIED absolute db name "/tmp/s239_test.db" (outside the Android app namespace)
+[AUDIT-C7] sandbox-escape standalone db DENIED: "/tmp/s239_test.db" -> :memory:
+[F944-COLLATION] UNICODE/PHONEBOOK/LOCALIZED registered (Android collations law)
+[SQLITE-SHADOW] standalone-open db oid=13 path=:memory:
+  PASS  u5_f658_sqlite_insert_rowid — db obj#13 rowId=1 (the real-sqlite INSERT contract)
+  PASS  u6_f658_insert_or_throw — rowId=2 (the variant arm, ids advance)
+[SQLITE-QB] query sql="SELECT * FROM puzzles WHERE stars = 5" caller=<unknown>.<unknown> pc=1
+[SQLITE-SHADOW] rawQuery rows=2 cols=2 sql="SELECT * FROM puzzles WHERE stars = 5"
+  PASS  u4_fsqlqb_build_and_query — cursor obj#16 (setTables+appendWhere compiled into the query — S233)
+  PASS  u7_bundle_getbundle_roundtrip — the SAME inner bundle obj#18 (identity round-trip)
+== 7 passed / 0 failed ==

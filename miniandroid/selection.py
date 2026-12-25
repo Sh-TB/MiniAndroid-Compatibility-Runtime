@@ -736,8 +736,13 @@ def build_plan(changed: list[ChangedPath], selmap: SelectionMap,
 
 
 def render_plan(plan: Plan, makefile_lists: dict, test_timeout: int,
-                dry_run: bool) -> str:
-    """Human-readable plan: closure → families → tests + reasons → builds."""
+                dry_run: bool, link_mode: str = "static") -> str:
+    """Human-readable plan: closure → families → tests + reasons → builds.
+
+    `link_mode` changes ONLY the presentation of the build/run steps
+    (static DEV=1 closure links vs the support-so shared-Runtime lane);
+    the SELECTED TESTS AND REASONS are identical in both modes — one
+    selector, one selection policy (#790 M60)."""
     out: list[str] = []
     law_count = len(makefile_lists["lists"]["TEST_LAW"])
     if plan.dep_index_size:
@@ -771,18 +776,39 @@ def render_plan(plan: Plan, makefile_lists: dict, test_timeout: int,
             out.append(f"      {g['detail']}")
     if plan.objects:
         out.append("")
-        out.append("Objects to compile (DEV=1 → build_dev/):")
-        out.extend("  - " + o for o in plan.objects)
+        if link_mode == "support-so":
+            out.append("Runtime TUs in the selection (recompiled as PIC "
+                       "objects inside the shared library ONLY when changed "
+                       "— production profile, never DEV=1):")
+            for o in plan.objects:
+                tu = object_to_tu(o)
+                out.append("  - " + (tu if tu else o))
+        else:
+            out.append("Objects to compile (DEV=1 → build_dev/):")
+            out.extend("  - " + o for o in plan.objects)
     out.append("")
     if dry_run:
-        if plan.objects:
-            out.append("Would build: make DEV=1 " + " ".join(plan.objects) + " -j2")
-        for name in sorted(plan.tests):
-            out.append(f"Would run:   make DEV=1 build_dev/tests/{name} -j2  "
-                       f"&&  ./build_dev/tests/{name}   "
-                       f"(timeout {test_timeout}s)")
-        if not plan.objects and not plan.tests:
-            out.append("Would run:   nothing (see notes)")
+        if link_mode == "support-so":
+            out.append("Would prepare: make support-so -j2   (build/reuse the "
+                       "shared Runtime; cold ~19 min once per worktree, warm "
+                       "= changed PIC objects + ~2 s .so relink)")
+            for name in sorted(plan.tests):
+                out.append(f"Would build:   make SUPPORT_SO_TESTS={name} "
+                           f"support-so-build-tests -j2")
+                out.append(f"Would run:     ./build_support_so/tests/{name}   "
+                           f"(timeout {test_timeout}s, LD_LIBRARY_PATH unset "
+                           f"— $ORIGIN rpath resolves the .so)")
+            if not plan.objects and not plan.tests:
+                out.append("Would run:     nothing (see notes)")
+        else:
+            if plan.objects:
+                out.append("Would build: make DEV=1 " + " ".join(plan.objects) + " -j2")
+            for name in sorted(plan.tests):
+                out.append(f"Would run:   make DEV=1 build_dev/tests/{name} -j2  "
+                           f"&&  ./build_dev/tests/{name}   "
+                           f"(timeout {test_timeout}s)")
+            if not plan.objects and not plan.tests:
+                out.append("Would run:   nothing (see notes)")
     out.append(
         f"Reminder: focused mode SUPPLEMENTS the full regression — "
         f"`python3 dev.py test regression` (make test-all -j1, "

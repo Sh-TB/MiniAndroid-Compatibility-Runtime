@@ -1,0 +1,18 @@
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -fPIC -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build_support_so/objects/dex/dalvik_bridge_domain_jdk.o src/dex/dalvik_bridge_domain_jdk.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_jdk.cpp:12:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_jdk.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_jdk(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_jdk.cpp:9061:14: warning: variable ‘string_array_of’ set but not used [-Wunused-but-set-variable]
+ 9061 |         auto string_array_of = [&](const DalvikValue& v) -> std::vector<std::string> {
+      |              ^~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_jdk.cpp: In instantiation of ‘miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_jdk(miniandroid::dalvik::DalvikBridgeFrame&)::<lambda(auto:6&&, const miniandroid::dalvik::DalvikValue&, int)> [with auto:6 = miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_jdk(miniandroid::dalvik::DalvikBridgeFrame&)::<lambda(auto:6&&, const miniandroid::dalvik::DalvikValue&, int)>&; std::string = std::__cxx11::basic_string<char>]’:
+src/dex/dalvik_bridge_domain_jdk.cpp:8310:39:   required from here
+ 8310 |                     tuj_out += tuj_str(tuj_str, *el, 0);
+      |                                ~~~~~~~^~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_jdk.cpp:8259:35: warning: unused parameter ‘tuj_self’ [-Wunused-parameter]
+ 8259 |         auto tuj_str = [&](auto&& tuj_self, const DalvikValue& a,
+      |                            ~~~~~~~^~~~~~~~

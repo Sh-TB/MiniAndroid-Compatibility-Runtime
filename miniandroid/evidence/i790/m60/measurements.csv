@@ -1,0 +1,14 @@
+scenario,link_mode,profile,wall_seconds,detail,source_log
+cold init (empty build_dev; jdk.cpp trio),static,-O0 DEV=1,213.44,full build_dev core build + 3 full-closure links + 3 runs; 3/3 PASS,static_cold_run.txt
+warm edit cycle (touch jdk.cpp),static,-O0 DEV=1,11.07,8.33s object recompile + 3x (TU -O0 compile + ~1.7s full-closure link) + runs,measured externally (run_m60)
+no-edit rerun,static,-O0 DEV=1,0.50,all up to date; 3 no-op makes + 3 runs,measured externally (run_m60)
+cold init (PIC .so absent; fresh worktree),support-so,-O2 production,~1140,HISTORICAL A/B: 98 PIC objects + .so at -j2, 17:12->17:31 on this host class,AB_TEN_TEST_SHARED_LINK.md
+warm edit cycle (touch jdk.cpp),support-so,-O2 production,51.75,34.54s PIC recompile (jdk TU) + 1.86s .so relink + 15.0s 3x (TU -O2 compile + ~0.16s link) + runs; 3/3 PASS,warm_pic_recompile.txt + warm_supportso_run.txt
+no-edit rerun,support-so,-O2 production,0.59,.so REUSED (0.11s) + 3 no-op links (0.06s each) + 3 runs,supportso_noedit_rerun.txt
+pure test link (HISTORICAL A/B),static,-O2 production,0.917,mean of 10 LAW tests; binary 112-114 MB each,AB_TEN_TEST_SHARED_LINK.md
+pure test link (HISTORICAL A/B),support-so,-O2 production,0.156,mean of 10 LAW tests (-83% 5.9x); binaries 0.17-7 MB,AB_TEN_TEST_SHARED_LINK.md
+production static t9 build (2 objects missing + TU + full-closure link),static,-O2 production,41.37,binary 112.4 MB,prod_static_t9.txt
+full production tree rebuild (make -B),static,-O2 production,425.78,bonus data point: whole -O2 object tree + quickjs,prod_static_t9.txt
+test binary size (this selection),static -O0 DEV=1,,28.3 MB each,ls build_dev/tests
+test binary size (this selection),support-so,,0.17-7.0 MB each,ls build_support_so/tests
+shared artifact,support-so,,226035520 bytes,.so one-time per worktree (sha16 41bed5388131be52),elf_facts_m60.txt

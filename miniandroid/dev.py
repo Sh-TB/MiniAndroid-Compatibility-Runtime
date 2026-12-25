@@ -6,7 +6,8 @@ The original ISSUE-612 WAVE-2 surface is preserved:
   python3 dev.py build module <name>          # -O0 objects of ONE src module
   python3 dev.py test component <name>        # component test (mutf8)
   python3 dev.py test module <name>           # the module's semantic families
-  python3 dev.py test affected [--dry-run] [<path>...]
+  python3 dev.py test affected [--dry-run] [--link-mode static|support-so]
+                                              [<path>...]
                                               # REAL focused selector (issue #790)
   python3 dev.py run-apk <apk> [args...]      # build (prod profile) + run APK
   python3 dev.py test regression              # FULL battery (make test-all -j1)
@@ -22,7 +23,16 @@ The original ISSUE-612 WAVE-2 surface is preserved:
     to battery tests — each selected test prints WHY it was selected;
   * no dedicated test → explicit "no dedicated test; selected <conservative
     fallback>" (module subsystem group or the FULL LAW tier);
-  * --dry-run prints what it WOULD build/run without building anything.
+  * --dry-run prints what it WOULD build/run without building anything;
+  * --link-mode static (DEFAULT, unchanged): every test binary links the
+    full core closure (the DEV=1 -O0 object tree);
+  * --link-mode support-so (opt-in, #790 P0-C): build/reuse ONE PIC
+    libminiandroid_runtime.so, then each SELECTED test links ONLY its own
+    TU against it and runs standalone ($ORIGIN rpath, LD_LIBRARY_PATH
+    removed). The link mode changes the test-link TOPOLOGY ONLY -- selected
+    test IDs, reasons and fallbacks are identical to the static mode (one
+    selector, one selection_map.json); the full regression route
+    (`test regression`) always stays Static.
 
 Process hygiene (audit #11/#12/#13): subprocess output is streamed LIVE
 line-by-line while still captured (tail printed on failure); every
@@ -36,6 +46,7 @@ replaces it.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import select
 import subprocess
@@ -62,17 +73,28 @@ T_OBJECT_BUILD = 1800      # one focused object compile batch (-O0)
 T_TEST_BUILD = 2400        # test binary link (pulls the core closure once)
 T_REGRESSION = 7200        # make test-all -j1
 T_TIMINGS = 900
+T_SO_BUILD = 2400           # shared support-so Runtime: cold PIC build ~19 min
+
+# I790 M60 (#790): the opt-in shared-Runtime link mode (--link-mode
+# support-so). Paths are ROOT-relative (make runs with cwd=ROOT).
+LINK_MODES = ("static", "support-so")
+SUPPORT_SO_DIR = "build_support_so"
+SUPPORT_SO_LIB = SUPPORT_SO_DIR + "/libminiandroid_runtime.so"
+SUPPORT_SO_LOG_DIR = SUPPORT_SO_DIR + "/logs"
 
 
 # ── live-streaming subprocess runner (audit #11 + #12) ───────────────────────
 def run(cmd, timeout=900, echo=True, cwd=None, env=None,
-        timeout_hint=None):
+        timeout_hint=None, log_file=None):
     """Run `cmd`, streaming stdout+stderr LIVE line-by-line while capturing.
 
     Returns (rc, elapsed_seconds). On timeout: kills the process, prints a
     durable status line (elapsed + command + `timeout_hint`, the resume
     instruction) and returns (EXIT_TIMEOUT, elapsed) — never raises, never
     tracebacks (audit #11 + #12).
+
+    `log_file` (optional, absolute path): every captured line is ALSO
+    written there as it streams (durable per-test log even on timeout).
     """
     cmd = [str(c) for c in cmd]
     print(f"$ {' '.join(cmd)}"
@@ -91,6 +113,10 @@ def run(cmd, timeout=900, echo=True, cwd=None, env=None,
     fd = p.stdout.fileno()
     deadline = t0 + timeout
     timed_out = False
+    log_fh = None
+    if log_file:
+        os.makedirs(os.path.dirname(log_file) or ".", exist_ok=True)
+        log_fh = open(log_file, "w", encoding="utf-8")
 
     def consume(chunk: bytes) -> None:
         buf.extend(chunk)
@@ -98,6 +124,9 @@ def run(cmd, timeout=900, echo=True, cwd=None, env=None,
             raw, _, buf[:] = buf.partition(b"\n")
             text = raw.decode("utf-8", errors="replace").rstrip("\r")
             lines.append(text)
+            if log_fh is not None:
+                log_fh.write(text + "\n")
+                log_fh.flush()
             if echo:
                 print("  |", text)
 
@@ -130,6 +159,9 @@ def run(cmd, timeout=900, echo=True, cwd=None, env=None,
         text = bytes(buf).decode("utf-8", errors="replace").rstrip("\r")
         if text:
             lines.append(text)
+            if log_fh is not None:
+                log_fh.write(text + "\n")
+                log_fh.flush()
             if echo:
                 print("  |", text)
 
@@ -140,6 +172,12 @@ def run(cmd, timeout=900, echo=True, cwd=None, env=None,
         except OSError:
             pass
         p.wait()
+        try:
+            p.stdout.close()
+        except OSError:
+            pass
+        if log_fh is not None:
+            log_fh.close()
         print(f"  ! TIMEOUT after {dt:.0f}s (limit {timeout:.0f}s): "
               f"{' '.join(cmd)}")
         print("  ! durable state: subprocess killed; partial artifacts are "
@@ -151,6 +189,12 @@ def run(cmd, timeout=900, echo=True, cwd=None, env=None,
         return EXIT_TIMEOUT, dt
 
     rc = p.wait()
+    try:
+        p.stdout.close()
+    except OSError:
+        pass
+    if log_fh is not None:
+        log_fh.close()
     if rc != 0:
         print(f"  ! rc={rc} — output tail:")
         for line in lines[-12:]:
@@ -262,17 +306,39 @@ def _gather_changed(explicit):
 
 
 def cmd_test_affected(args):
-    """`test affected [--dry-run] [path...]` — the focused selector."""
+    """`test affected [--dry-run] [--link-mode MODE] [path...]` — the
+    focused selector. The link mode changes the TEST-LINK TOPOLOGY only;
+    selection (tests, reasons, fallbacks) is identical in both modes."""
     dry_run = False
+    link_mode = "static"
     explicit = []
-    for a in args:
+    i = 0
+    while i < len(args):
+        a = args[i]
         if a == "--dry-run":
             dry_run = True
+        elif a == "--link-mode" or a.startswith("--link-mode="):
+            if a == "--link-mode":
+                i += 1
+                if i >= len(args):
+                    print("flag --link-mode requires a value "
+                          f"(one of: {', '.join(LINK_MODES)})")
+                    return EXIT_USAGE
+                val = args[i]
+            else:
+                val = a.split("=", 1)[1]
+            if val not in LINK_MODES:
+                print(f"unknown link mode {val!r} "
+                      f"(known: {', '.join(LINK_MODES)})")
+                return EXIT_USAGE
+            link_mode = val
         elif a.startswith("-"):
-            print(f"unknown flag {a!r} (known: --dry-run)")
+            print(f"unknown flag {a!r} (known: --dry-run, "
+                  f"--link-mode {'|'.join(LINK_MODES)})")
             return EXIT_USAGE
         else:
             explicit.append(a)
+        i += 1
 
     paths = _gather_changed(explicit)
     if paths is None:
@@ -294,23 +360,36 @@ def cmd_test_affected(args):
     plan = selection.build_plan(changed, selmap, lists, index)
 
     label = "test affected --dry-run" if dry_run else "test affected"
+    if link_mode != "static":
+        label += f" --link-mode {link_mode}"
     print(f"[{label}] {len(paths)} changed path(s):")
     for cp in changed:
         print(f"    {cp.status:12s} {cp.raw}")
     print()
-    print(selection.render_plan(plan, lists, timeout, dry_run=dry_run))
+    print(selection.render_plan(plan, lists, timeout, dry_run=dry_run,
+                                link_mode=link_mode))
     if dry_run:
         return EXIT_OK
     if not plan.tests and not plan.objects:
         print("\nnothing to build or run — see the notes above")
         return EXIT_OK
     print()
-    print("NOTE: each test binary links the full core closure (Makefile "
-          "pattern rule) — the first focused run pays one full -O0 build.")
-    return _run_plan(plan, timeout)
+    if link_mode == "static":
+        print("NOTE: each test binary links the full core closure (Makefile "
+              "pattern rule) — the first focused run pays one full -O0 build.")
+    else:
+        print("NOTE: support-so lane — each test binary links ONLY its own TU "
+              "against the shared Runtime; a fresh worktree pays the one-time "
+              "PIC library build (measured ~19 min cold on the 2-vCPU host) "
+              "before the first focused run.")
+    return _run_plan(plan, timeout, link_mode)
 
 
-def _run_plan(plan, timeout):
+def _run_plan(plan, timeout, link_mode="static"):
+    if link_mode == "support-so":
+        return _run_focused_support_so(
+            {name: sel.reasons for name, sel in plan.tests.items()},
+            timeout, objects=plan.objects, header="affected")
     rc = _run_focused({name: sel.reasons for name, sel in plan.tests.items()},
                       timeout, objects=plan.objects, header="affected")
     return rc
@@ -370,6 +449,121 @@ def _run_test_binary(name, env, timeout):
                   timeout_hint=f"`./build_dev/tests/{name}` or "
                                f"`make DEV=1 run-battery TESTS=\"{name}\"`")
     return rc
+
+
+# ── I790 M60 (#790): the support-so focused lane ─────────────────────────────
+def _so_fingerprint():
+    """(size, mtime_ns) of the shared Runtime, or None when absent — the
+    cheap reuse/rebuild detector (any relink rewrites mtime; hashing the
+    ~226 MB library twice per run would cost seconds against 0.16 s test
+    links). The sha16 identity is hashed ONCE per run, after phase 1."""
+    try:
+        st = os.stat(os.path.join(ROOT, SUPPORT_SO_LIB))
+    except OSError:
+        return None
+    return (st.st_size, st.st_mtime_ns)
+
+
+def _sha16_file(path):
+    """First 16 hex of sha256 — the shared-lib identity printed in every
+    support-so run so its results can never be mistaken for static ones."""
+    h = hashlib.sha256()
+    with open(os.path.join(ROOT, path), "rb") as fh:
+        for blk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(blk)
+    return h.hexdigest()[:16]
+
+
+def _run_focused_support_so(tests, timeout, objects, header):
+    """support-so focused lane: build/reuse the ONE shared Runtime, link
+    ONLY each selected test TU against it, run each test individually.
+
+    Topology-safety contract (#790):
+      * production profile ONLY (no DEV=1 — a -O0 object must never mix
+        into the shared PIC library; the PIC tree mirrors the production
+        per-TU contracts);
+      * execution is STANDALONE: LD_LIBRARY_PATH is REMOVED from the
+        environment — the $ORIGIN/.. RUNPATH resolves the .so;
+      * every label, log path and summary carries 'support-so' + the
+        shared-lib sha16, so Static binaries/PASS records can never be
+        mistaken for support-so results (and vice versa);
+      * per-test logs land in build_support_so/logs/<name>.log; per-phase
+        durations (shared runtime / link / run) are printed separately.
+    """
+    failed = []
+    so_before = _so_fingerprint()
+    print(f"[{header}/support-so] phase 1/2: shared test-support Runtime "
+          "(make support-so — production profile, NEVER DEV=1)")
+    rc, dt = run(MAKE + ["version-header", "support-so", "-j2"],
+                 timeout=T_SO_BUILD,
+                 timeout_hint="`make support-so -j2` (the PIC tree resumes "
+                              "incrementally; see #790)")
+    print(f"  shared runtime rc={rc}  {dt:.2f}s")
+    if rc != EXIT_OK:
+        print("  ! shared Runtime build failed — not linking tests")
+        return EXIT_TIMEOUT if rc == EXIT_TIMEOUT else EXIT_FAIL
+    so_after = _so_fingerprint()
+    so_sha16 = _sha16_file(SUPPORT_SO_LIB)
+    decision = ("REUSED (up to date)" if so_before == so_after
+                else "REBUILT/RELINKED")
+    print(f"  shared runtime: {decision} — {SUPPORT_SO_LIB} sha16={so_sha16}")
+    if not tests:
+        if objects:
+            print(f"  no tests selected; {len(objects)} runtime TU(s) in the "
+                  "selection were compiled/linked into the shared library")
+        print()
+        print(f"FOCUSED SUMMARY ({header}/support-so): 0/0 passed"
+              f"  [link-mode=support-so, shared-lib sha16={so_sha16}]")
+        print("Reminder: focused mode SUPPLEMENTS the full regression — run "
+              "`python3 dev.py test regression` (make test-all -j1) before "
+              "merge.")
+        return EXIT_OK
+
+    env = os.environ.copy()
+    # Standalone by construction: the .so is resolved through the binary's
+    # own $ORIGIN/.. RUNPATH — never through an inherited library path.
+    if "LD_LIBRARY_PATH" in env:
+        print("  (LD_LIBRARY_PATH present in the environment — REMOVED for "
+              "standalone $ORIGIN rpath execution)")
+    env.pop("LD_LIBRARY_PATH", None)
+    env["MINIANDROID_VERSION_HEADER"] = "build/generated/miniandroid_version.h"
+
+    for name in sorted(tests):
+        print(f"\n[{header}/support-so] test {name}")
+        for r in sorted(tests[name]):
+            print(f"    reason: {r}")
+        rc, dt = run(MAKE + [f"SUPPORT_SO_TESTS={name}",
+                             "support-so-build-tests", "-j2"],
+                     timeout=T_TEST_BUILD)
+        print(f"  link rc={rc}  {dt:.2f}s (own TU + -lminiandroid_runtime)")
+        if rc != EXIT_OK:
+            print(f"  LINK/BUILD FAILED for {name} ({dt:.1f}s)")
+            failed.append((name, rc))
+            if rc == EXIT_TIMEOUT:
+                return EXIT_TIMEOUT
+            continue
+        rc, dt = run([f"./{SUPPORT_SO_DIR}/tests/{name}"], timeout=timeout,
+                     env=env,
+                     timeout_hint=f"`./{SUPPORT_SO_DIR}/tests/{name}` or "
+                                  f"`make support-so-test "
+                                  f"SUPPORT_SO_TESTS=\"{name}\"`",
+                     log_file=os.path.join(ROOT, SUPPORT_SO_LOG_DIR,
+                                           f"{name}.log"))
+        print(f"  run rc={rc}  {dt:.2f}s")
+        if rc != EXIT_OK:
+            failed.append((name, rc))
+            if rc == EXIT_TIMEOUT:
+                return EXIT_TIMEOUT
+
+    print()
+    total = len(tests)
+    ok = total - len(failed)
+    print(f"FOCUSED SUMMARY ({header}/support-so): {ok}/{total} passed"
+          + (f", failed: {[n for n, _ in failed]}" if failed else "")
+          + f"  [link-mode=support-so, shared-lib sha16={so_sha16}]")
+    print("Reminder: focused mode SUPPLEMENTS the full regression — run "
+          "`python3 dev.py test regression` (make test-all -j1) before merge.")
+    return EXIT_FAIL if failed else EXIT_OK
 
 
 def cmd_run_apk(apk, *args):
