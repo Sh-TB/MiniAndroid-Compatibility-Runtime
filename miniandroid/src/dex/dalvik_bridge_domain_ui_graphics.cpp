@@ -9005,6 +9005,166 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
     // PowerManager.newWakeLock(...).setReferenceCounted(false) — the
     // newWakeLock bridge answered null. ContactsController's account check
     // called AccountManager.get().getAccountsByType() on a null manager.
+    // ────────────────────────────────────────────────────────────────────────
+    // S597 (#597, W40-1..4) — the android.view.ActionMode family.
+    // AOSP Activity/View.startActionMode(callback): mint the mode + a
+    // REAL menu (the MenuShadow pack laws — apps populate it through
+    // Menu.add), dispatch the callback's REAL onCreateActionMode(mode,
+    // menu) body; the AOSP null contract: a false return FAILS the
+    // create → startActionMode answers null. setTitle/setSubtitle/
+    // setCustomView are fluent (return this) + round-trip getters;
+    // finish() → isFinishing true + onDestroyActionMode dispatch;
+    // invalidate() → onPrepareActionMode dispatch.
+    // ────────────────────────────────────────────────────────────────────────
+    if (method == "startActionMode" && args.size() >= 2) {
+        // receiver (Activity/View) in args[0]; the callback in args[1].
+        if (args[1].type == DalvikType::OBJECT_REF &&
+            args[1].object_id != 0) {
+            uint32_t cb = args[1].object_id;
+            std::string cb_cls = "Landroid/view/ActionMode$Callback;";
+            heap_.get_object_class(cb, cb_cls);
+            auto& amheap = heap_;
+            uint32_t mode = amheap.allocate("Landroid/view/ActionMode;", 0, 0);
+            uint32_t menu = amheap.allocate(
+                "Landroidx/appcompat/view/menu/MenuBuilder;", 0, 0);
+            amheap.set_object_field(mode, "__am_callback__",
+                                    DalvikValue::make_object(cb, cb_cls));
+            amheap.set_object_field(
+                mode, "__am_menu__",
+                DalvikValue::make_object(
+                    menu, "Landroidx/appcompat/view/menu/MenuBuilder;"));
+            amheap.set_object_field(mode, "__am_finishing__",
+                                    DalvikValue::make_int(0));
+            // the REAL onCreateActionMode(mode, menu) DEX dispatch; a
+            // false return FAILS the create → AOSP answers null.
+            bool created = true;
+            {
+                std::vector<DalvikValue> cargs;
+                cargs.push_back(DalvikValue::make_object(cb, cb_cls));
+                cargs.push_back(DalvikValue::make_object(
+                    mode, "Landroid/view/ActionMode;"));
+                cargs.push_back(DalvikValue::make_object(
+                    menu, "Landroidx/appcompat/view/menu/MenuBuilder;"));
+                DalvikValue cret;
+                DalvikExecutionResult cres;
+                if (try_recursive_invoke(cb_cls, "onCreateActionMode",
+                                         cargs, cret, cres) &&
+                    cret.type == DalvikType::INT32 && cret.int_val == 0) {
+                    created = false;
+                }
+            }
+            if (created) {
+                result = DalvikValue::make_object(mode,
+                                                  "Landroid/view/ActionMode;");
+            } else {
+                result = DalvikValue::make_null();
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            static thread_local uint64_t w40_am_n = 0;
+            if (w40_am_n++ < 8) {
+                std::cerr << "[W40-ACTIONMODE] startActionMode cb=o" << cb
+                          << " → mode=o" << mode << " created="
+                          << (created ? 1 : 0)
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << std::endl;
+            }
+            return true;
+        }
+    }
+    if (class_name == "Landroid/view/ActionMode;") {
+        if ((method == "setTitle" || method == "setSubtitle") &&
+            args.size() >= 2) {
+            heap_.set_object_field(
+                args[0].object_id,
+                method == "setTitle" ? "__am_title__" : "__am_subtitle__",
+                args[1]);
+            result = args[0];
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setCustomView" && args.size() >= 2) {
+            heap_.set_object_field(args[0].object_id, "__am_custom_view__",
+                                   args[1]);
+            result = args[0];
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getTitle" || method == "getSubtitle") {
+            auto v = heap_.get_object_field(
+                args[0].object_id,
+                method == "getTitle" ? "__am_title__" : "__am_subtitle__");
+            result = v.has_value() ? *v : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getCustomView") {
+            auto v = heap_.get_object_field(args[0].object_id,
+                                            "__am_custom_view__");
+            result = v.has_value() ? *v : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getMenu") {
+            auto v = heap_.get_object_field(args[0].object_id,
+                                            "__am_menu__");
+            result = (v.has_value() && v->type == DalvikType::OBJECT_REF)
+                         ? *v
+                         : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "isFinishing") {
+            auto v = heap_.get_object_field(args[0].object_id,
+                                            "__am_finishing__");
+            result = DalvikValue::make_bool(
+                v.has_value() && v->type == DalvikType::INT32 &&
+                v->int_val != 0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "finish") {
+            heap_.set_object_field(args[0].object_id, "__am_finishing__",
+                                   DalvikValue::make_int(1));
+            auto cb = heap_.get_object_field(args[0].object_id,
+                                             "__am_callback__");
+            if (cb.has_value() && cb->type == DalvikType::OBJECT_REF &&
+                cb->object_id != 0) {
+                std::string cb_cls = "Landroid/view/ActionMode$Callback;";
+                heap_.get_object_class(cb->object_id, cb_cls);
+                std::vector<DalvikValue> cargs;
+                cargs.push_back(DalvikValue::make_object(cb->object_id,
+                                                         cb_cls));
+                cargs.push_back(args[0]);
+                DalvikValue cret;
+                DalvikExecutionResult cres;
+                try_recursive_invoke(cb_cls, "onDestroyActionMode", cargs,
+                                     cret, cres);
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "invalidate") {
+            auto cb = heap_.get_object_field(args[0].object_id,
+                                             "__am_callback__");
+            if (cb.has_value() && cb->type == DalvikType::OBJECT_REF &&
+                cb->object_id != 0) {
+                std::string cb_cls = "Landroid/view/ActionMode$Callback;";
+                heap_.get_object_class(cb->object_id, cb_cls);
+                std::vector<DalvikValue> cargs;
+                cargs.push_back(DalvikValue::make_object(cb->object_id,
+                                                         cb_cls));
+                cargs.push_back(args[0]);
+                DalvikValue cret;
+                DalvikExecutionResult cres;
+                try_recursive_invoke(cb_cls, "onPrepareActionMode", cargs,
+                                     cret, cres);
+            }
+            result = DalvikValue::make_void();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
     if (class_name == "Landroid/os/PowerManager;") {
         if (method == "newWakeLock" || method == "createWakeLock") {
             uint32_t wid = heap_.allocate("Landroid/os/PowerManager$WakeLock;", 0, 0);

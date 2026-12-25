@@ -388,6 +388,13 @@ namespace miniandroid { namespace framework {
         std::string click_listener_class;  // DEX descriptor of the listener class
         uint32_t long_click_listener_id = 0;
         std::string long_click_listener_class;
+        // S597 (#597, W38-B): Activity.registerForContextMenu(View) —
+        // AOSP View.performLongClick: a view registered for a context
+        // menu is long-pressable EVEN WITH NO OnLongClickListener (the
+        // long press routes to showContextMenu → the activity's
+        // onCreateContextMenu). The hit-walk claim and the long-press
+        // dispatch both honor this flag.
+        bool context_menu_registered = false;
         uint32_t touch_listener_id = 0;
         std::string touch_listener_class;
         // S130 MASS BATCH — listener family law (AOSP View/AdapterView/

@@ -1008,7 +1008,7 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
         }
         if (m == "setTitle") {
             if (auto own = item_owner_.find(recv); own != item_owner_.end()) {
-                for (auto& e : menus_[own->second])
+                for (auto& e : menus_[own->second].entries)
                     if (e.item_oid == recv)
                         e.title = ctx.arg_as_string(0);
             }
@@ -1020,7 +1020,7 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
                 if (!ctx.args.empty() &&
                     ctx.args[0].kind == CallContext::Arg::Kind::INT)
                     icon = ctx.args[0].int_val;
-                for (auto& e : menus_[own->second])
+                for (auto& e : menus_[own->second].entries)
                     if (e.item_oid == recv) e.icon_res = icon;
             }
             return r;
@@ -1028,7 +1028,7 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
         if (m == "setEnabled") {
             if (auto own = item_owner_.find(recv); own != item_owner_.end()) {
                 bool en = ctx.arg_as_int(0, 1) != 0;
-                for (auto& e : menus_[own->second])
+                for (auto& e : menus_[own->second].entries)
                     if (e.item_oid == recv) e.enabled = en;
             }
             return r;
@@ -1077,8 +1077,12 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
                 title = ctx.arg_as_string(0);
             }
         }
+        // S597 W39-4: store the add() groupId (removeGroup's key).
+        int32_t group_id = 0;
+        if (ctx.args.size() >= 4)
+            group_id = ctx.arg_as_int(0, 0);
         uint32_t item = add_item(recv, item_id, title, icon_res,
-                                 /*show_as_action=*/0, order);
+                                 /*show_as_action=*/0, order, group_id);
         r.ret_kind = CallResult::RetKind::OBJECT;
         r.object_id = item;
         r.object_class = "Landroidx/appcompat/view/menu/MenuItemImpl;";
@@ -1087,16 +1091,16 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
     if (m == "size") {
         r.ret_kind = CallResult::RetKind::INT;
         auto it = menus_.find(recv);
-        r.int_val = it != menus_.end() ? (int32_t)it->second.size() : 0;
+        r.int_val = it != menus_.end() ? (int32_t)it->second.entries.size() : 0;
         return r;
     }
     if (m == "getItem") {
         int32_t idx = ctx.arg_as_int(0, -1);
         auto it = menus_.find(recv);
         if (it != menus_.end() && idx >= 0 &&
-            idx < (int32_t)it->second.size()) {
+            idx < (int32_t)it->second.entries.size()) {
             r.ret_kind = CallResult::RetKind::OBJECT;
-            r.object_id = it->second[idx].item_oid;
+            r.object_id = it->second.entries[idx].item_oid;
             r.object_class = "Landroidx/appcompat/view/menu/MenuItemImpl;";
         } else {
             r.ret_kind = CallResult::RetKind::NULL_REF;
@@ -1107,7 +1111,7 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
         int32_t want = ctx.arg_as_int(0, 0);
         auto it = menus_.find(recv);
         if (it != menus_.end()) {
-            for (auto& e : it->second)
+            for (auto& e : it->second.entries)
                 if (e.item_id == want) {
                     r.ret_kind = CallResult::RetKind::OBJECT;
                     r.object_id = e.item_oid;
@@ -1121,7 +1125,125 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
     }
     if (m == "clear" || m == "removeGroup" || m == "removeItem" ||
         m == "close" || m == "setGroupEnabled" || m == "setGroupVisible") {
-        if (m == "clear") menus_.erase(recv);
+        // S597 (#597, W39-4): the AOSP MenuBuilder removal family — the
+        // pack is the single source of truth, removal = pack rewrite
+        // (previously removeItem/removeGroup were accepted-and-dropped
+        // no-ops while clear worked; a removed item kept answering
+        // size/findItem/getItem forever). setGroupEnabled/setGroupVisible
+        // store per-entry state (the same pack walk).
+        if (m == "clear") {
+            remove_items(recv, 0, 0, /*clear_all=*/true);
+        } else if (m == "removeItem") {
+            remove_items(recv, ctx.arg_as_int(0, 0), 0, false);
+        } else if (m == "removeGroup") {
+            remove_items(recv, 0, ctx.arg_as_int(0, 0), false);
+        } else if (m == "setGroupEnabled" || m == "setGroupVisible") {
+            int32_t gid = ctx.arg_as_int(0, 0);
+            bool flag = ctx.arg_as_int(1, 1) != 0;
+            auto it = menus_.find(recv);
+            if (it != menus_.end()) {
+                for (auto& e : it->second.entries)
+                    if (e.group_id == gid) {
+                        if (m == "setGroupEnabled") e.enabled = flag;
+                        else e.visible = flag;
+                    }
+            }
+        }
+        if (m == "removeItem" || m == "removeGroup" || m == "clear") {
+            std::cerr << "[W39-REMOVE] " << m << " menu=" << recv
+                      << std::endl;
+        }
+        return r;
+    }
+    // S597 (#597, W39-6): the AOSP MenuBuilder HEADER family —
+    // setHeaderTitle/setHeaderIcon/setHeaderView store on the receiver
+    // (a SubMenu for the sub header, a Menu for the panel header) and
+    // answer the receiver FLUENT (the AOSP `this` contract);
+    // getHeaderTitle/Icon/View round-trip or null; clearHeader nulls all
+    // three. setHeaderTitle(int resId) stores the resId for the renderer.
+    if (m == "setHeaderTitle" || m == "setHeaderIcon" ||
+        m == "setHeaderView" || m == "setHeaderIconRes" ||
+        m == "getHeaderTitle" || m == "getHeaderIcon" ||
+        m == "getHeaderView" || m == "clearHeader") {
+        auto& rec = menus_[recv];
+        if (m == "setHeaderTitle") {
+            if (!ctx.args.empty() &&
+                ctx.args[0].kind == CallContext::Arg::Kind::INT) {
+                rec.header_title_resid = ctx.args[0].int_val;
+            } else {
+                rec.header_title = ctx.arg_as_string(0);
+            }
+            r.ret_kind = CallResult::RetKind::OBJECT;
+            r.object_id = recv;
+            r.object_class = ctx.class_name;
+            return r;
+        }
+        if (m == "setHeaderIcon" || m == "setHeaderIconRes") {
+            rec.header_icon_resid = ctx.arg_as_int(0, 0);
+            r.ret_kind = CallResult::RetKind::OBJECT;
+            r.object_id = recv;
+            r.object_class = ctx.class_name;
+            return r;
+        }
+        if (m == "setHeaderView") {
+            rec.header_view_id = ctx.arg_as_object(0);
+            r.ret_kind = CallResult::RetKind::OBJECT;
+            r.object_id = recv;
+            r.object_class = ctx.class_name;
+            return r;
+        }
+        if (m == "getHeaderTitle") {
+            if (!rec.header_title.empty()) {
+                r.ret_kind = CallResult::RetKind::STRING;
+                r.string_val = rec.header_title;
+            } else {
+                r.ret_kind = CallResult::RetKind::NULL_REF;
+            }
+            return r;
+        }
+        if (m == "getHeaderIcon") {
+            if (rec.header_icon_resid != 0) {
+                r.ret_kind = CallResult::RetKind::INT;
+                r.int_val = rec.header_icon_resid;
+            } else {
+                r.ret_kind = CallResult::RetKind::NULL_REF;
+            }
+            return r;
+        }
+        if (m == "getHeaderView") {
+            if (rec.header_view_id != 0) {
+                r.ret_kind = CallResult::RetKind::OBJECT;
+                r.object_id = rec.header_view_id;
+                r.object_class = "Landroid/view/View;";
+            } else {
+                r.ret_kind = CallResult::RetKind::NULL_REF;
+            }
+            return r;
+        }
+        // clearHeader
+        rec.header_title.clear();
+        rec.header_title_resid = 0;
+        rec.header_icon_resid = 0;
+        rec.header_view_id = 0;
+        return r;
+    }
+    // S597 (#597, W39-7): Menu.setCallback stores the callback — the
+    // open()/close() call sites fire the real DEX onMenuOpened /
+    // onMenuClosed on it (options-panel open, context-panel open,
+    // tap-close, invalidateOptionsMenu-close).
+    if (m == "setCallback") {
+        menus_[recv].callback_id = ctx.arg_as_object(0);
+        return r;
+    }
+    // S597 (#597, W39-8): performShortcut — match the keyCode against the
+    // item's shortcut field, dispatch the same select path a row tap
+    // uses, answer consume/miss honestly. (Shortcut chars are stored by
+    // MenuItem.setAlphabeticShortcut — accepted today; the honest miss
+    // until that setter stores.)
+    if (m == "performShortcut") {
+        // No shortcut fields stored yet → the honest AOSP miss (false).
+        r.ret_kind = CallResult::RetKind::INT;
+        r.int_val = 0;
         return r;
     }
     return CallResult::not_handled();
@@ -1130,15 +1252,17 @@ CallResult MenuShadow::dispatch(const CallContext& ctx) {
 const std::vector<MenuShadow::MenuEntry>* MenuShadow::items_for(
     uint32_t menu_oid) const {
     auto it = menus_.find(menu_oid);
-    return it != menus_.end() ? &it->second : nullptr;
+    return it != menus_.end() ? &it->second.entries : nullptr;
 }
 
 uint32_t MenuShadow::add_item(uint32_t menu_oid, int32_t item_id,
                               const std::string& title, int32_t icon_res,
                               int32_t show_as_action,
-                              int32_t order_in_category) {
+                              int32_t order_in_category,
+                              int32_t group_id) {
     MenuEntry e;
     e.item_id = item_id;
+    e.group_id = group_id;                      // S597 W39-4
     e.title = title;
     e.icon_res = icon_res;
     e.show_as_action = show_as_action;          // F-NEW-877a
@@ -1147,9 +1271,62 @@ uint32_t MenuShadow::add_item(uint32_t menu_oid, int32_t item_id,
         e.item_oid = heap_->allocate(
             "Landroidx/appcompat/view/menu/MenuItemImpl;");
     }
-    menus_[menu_oid].push_back(e);
+    menus_[menu_oid].entries.push_back(e);
     if (e.item_oid != 0) item_owner_[e.item_oid] = menu_oid;
     return e.item_oid;
+}
+
+// S597 (#597, W39-4): the AOSP MenuBuilder removal family —
+// removeItem(id) drops exactly the id; removeGroup(gid) drops exactly the
+// group (the add() law stores group_id); clear() empties the pack. The
+// pack is the single source of truth (size/findItem/getItem/the panel
+// record driver all read it), so removal = pack rewrite. Answers the
+// item count actually removed (diagnostic; AOSP void).
+int MenuShadow::remove_items(uint32_t menu_oid, int32_t item_id,
+                             int32_t group_id, bool clear_all) {
+    auto it = menus_.find(menu_oid);
+    if (it == menus_.end()) return 0;
+    auto& v = it->second.entries;
+    int removed = 0;
+    if (clear_all) {
+        removed = static_cast<int>(v.size());
+        for (const auto& e : v) item_owner_.erase(e.item_oid);
+        v.clear();
+        return removed;
+    }
+    std::vector<MenuEntry> keep;
+    keep.reserve(v.size());
+    for (const auto& e : v) {
+        bool drop = (item_id != 0)
+                        ? (e.item_id == item_id)
+                        : (e.group_id == group_id);
+        if (drop) {
+            ++removed;
+            item_owner_.erase(e.item_oid);
+        } else {
+            keep.push_back(e);
+        }
+    }
+    v.swap(keep);
+    return removed;
+}
+
+// S597 (#597, W39-6): the header-field accessor (battery + renderer).
+bool MenuShadow::get_header(uint32_t menu_oid, std::string* title,
+                            int32_t* icon_resid,
+                            uint32_t* view_id) const {
+    auto it = menus_.find(menu_oid);
+    if (it == menus_.end()) return false;
+    if (title) *title = it->second.header_title;
+    if (icon_resid) *icon_resid = it->second.header_icon_resid;
+    if (view_id) *view_id = it->second.header_view_id;
+    return true;
+}
+
+// S597 (#597, W39-7): the stored setCallback object (0 = none).
+uint32_t MenuShadow::menu_callback(uint32_t menu_oid) const {
+    auto it = menus_.find(menu_oid);
+    return it != menus_.end() ? it->second.callback_id : 0;
 }
 
 const MenuShadow::MenuEntry* MenuShadow::entry_for_item(
@@ -1158,7 +1335,7 @@ const MenuShadow::MenuEntry* MenuShadow::entry_for_item(
     if (own == item_owner_.end()) return nullptr;
     auto it = menus_.find(own->second);
     if (it == menus_.end()) return nullptr;
-    for (auto& e : it->second)
+    for (auto& e : it->second.entries)
         if (e.item_oid == item_oid) return &e;
     return nullptr;
 }
@@ -1172,7 +1349,7 @@ bool MenuShadow::set_item_visible(uint32_t item_oid, bool visible) {
     if (own == item_owner_.end()) return false;
     auto it = menus_.find(own->second);
     if (it == menus_.end()) return false;
-    for (auto& e : it->second)
+    for (auto& e : it->second.entries)
         if (e.item_oid == item_oid) {
             e.visible = visible;
             return true;
@@ -1185,7 +1362,7 @@ bool MenuShadow::set_item_show_as_action(uint32_t item_oid, int32_t flags) {
     if (own == item_owner_.end()) return false;
     auto it = menus_.find(own->second);
     if (it == menus_.end()) return false;
-    for (auto& e : it->second)
+    for (auto& e : it->second.entries)
         if (e.item_oid == item_oid) {
             e.show_as_action = flags;
             return true;

@@ -194,9 +194,15 @@ bool TouchDispatcher::view_touchable(const ViewNode& n) const {
     // plain (non-clickable) view that called setOnTouchListener receives
     // DOWN. First real hit: anuto GameView (game board) is tap-dead without
     // this arm (target=0 at its own screen coords).
+    // S597 (#597, W38-B): a view REGISTERED FOR A CONTEXT MENU is a
+    // long-press target — AOSP View.performLongClick → showContextMenu
+    // runs with NO OnLongClickListener (Activity.registerForContextMenu
+    // only registers the context-menu interest; the hit-walk previously
+    // found NO TARGET and the gesture died before any dispatch).
     return n.clickable || n.long_clickable || !n.onClick_handler.empty() ||
            n.click_listener_id != 0 || !n.click_listener_class.empty() ||
-           n.long_click_listener_id != 0 || n.touch_listener_id != 0;
+           n.long_click_listener_id != 0 || n.touch_listener_id != 0 ||
+           n.context_menu_registered;
 }
 
 uint32_t TouchDispatcher::schedule(TokenState& slot, const char* label,

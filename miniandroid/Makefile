@@ -602,6 +602,7 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	s652_arrayadapter_addall_store_law_test \
 	s653_adapter_item_id_law_test \
 	s654_file_touri_law_test \
+	s597_menu_subsystem_law_test \
 	s262_menu_subsystem_test \
 	t283_tablelayout_law_test \
 	g10_layout_law_test g11_ctor_law_test \
