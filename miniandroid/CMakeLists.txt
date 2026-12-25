@@ -194,6 +194,20 @@ set(MINIANDROID_BIG_TUS
 set_source_files_properties(${MINIANDROID_BIG_TUS} PROPERTIES
     COMPILE_OPTIONS "-g0")
 
+# M61 (#612 sec.11/12): the four MEASURED heavy generic-rule TUs join the
+# CONT-37 -g0 contract on the CMake side too (Make/CMake per-TU parity).
+# Their objects carried 20.4/14.4/9.9/9.0 MB of debug sections into every
+# link; .text byte-equality vs the -g builds is proven per TU
+# (evidence/i790/m61). -g0 appends AFTER config flags, overriding any -g.
+set(MINIANDROID_M61_G0_TUS
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/runtime/execution_engine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/runtime/application_runtime.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/webview/webview_engine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
+)
+set_source_files_properties(${MINIANDROID_M61_G0_TUS} PROPERTIES
+    COMPILE_OPTIONS "-g0")
+
 # W15 (#627 C-01): per-TU compile CONTRACT parity with the Makefile.
 # Restored verbatim from wave10/dalvik-accel @ 671d2577 in W21 (the
 # checkpoint-committed main tree had lost this block during the sandbox
