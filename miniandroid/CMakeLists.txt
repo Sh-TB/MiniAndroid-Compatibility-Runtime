@@ -208,6 +208,29 @@ set(MINIANDROID_M61_G0_TUS
 set_source_files_properties(${MINIANDROID_M61_G0_TUS} PROPERTIES
     COMPILE_OPTIONS "-g0")
 
+# M62 (#612): the fourteen next-tier heavy TUs (all generic-rule objects
+# measured >5MB on the current tree; .text byte-equality proven per TU —
+# evidence/i790/m62/g0_gate_results.json) join the same -g0 contract.
+# Mirrors the Makefile M62_G0_TUS list (Make/CMake per-TU parity law).
+set(MINIANDROID_M62_G0_TUS
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/layout_inflater.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/diagnostics/trace_engine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/diagnostics/install_inspection.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/canvas_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/resource_parser.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/shadow_registry.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/dlopen_exec.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/resource_runtime.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/apk/manifest_reader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/renderer/software_renderer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/bitmap_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/dialog_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/gl_surface_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/arsc_parser.cpp
+)
+set_source_files_properties(${MINIANDROID_M62_G0_TUS} PROPERTIES
+    COMPILE_OPTIONS "-g0")
+
 # W15 (#627 C-01): per-TU compile CONTRACT parity with the Makefile.
 # Restored verbatim from wave10/dalvik-accel @ 671d2577 in W21 (the
 # checkpoint-committed main tree had lost this block during the sandbox

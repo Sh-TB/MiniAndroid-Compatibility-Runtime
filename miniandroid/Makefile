@@ -646,6 +646,26 @@ $(BUILDDIR)/webview/webview_engine.o: $(SRCDIR)/webview/webview_engine.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
+# M62 (#612 sec.4): the FOURTEEN next-tier heavy generic-rule TUs join the
+# same -g0 contract. Re-profiled on the current tree: every generic-rule
+# object >5MB (the M61 audit list — layout_inflater, trace_engine,
+# install_inspection, canvas_shadow, resource_parser, shadow_registry,
+# dlopen_exec, resource_runtime — plus the next measured tier
+# manifest_reader, software_renderer, bitmap_shadow, dialog_shadow,
+# gl_surface_shadow, arsc_parser). Same gate as M61 Phase D: per-TU
+# .text/.rodata/.data/.eh_frame BYTE-EQUALITY proven for all fourteen
+# (evidence/i790/m62/g0_gate_results.json — identical code sections =
+# identical codegen); -O2 unchanged, debug sections dropped for THESE TUs
+# only. Delivered via target-specific CXXFLAGS (the -g0 stays a frozen
+# literal contract OUTSIDE the config-stamp system, exactly like M61's
+# per-rule suffixes; the generic rule/recipe is unchanged). The two test
+# TUs >5MB (s652/s239 objects) are deliberately NOT touched: a test
+# object's debug lands in exactly ONE binary (its own), not in every
+# battery member — the battery-wide lever is the core closure, and test
+# debuggability stays intact.
+M62_G0_TUS = resources/layout_inflater diagnostics/trace_engine 	diagnostics/install_inspection framework/canvas_shadow 	resources/resource_parser framework/shadow_registry 	jni/dlopen_exec resources/resource_runtime 	apk/manifest_reader renderer/software_renderer 	framework/bitmap_shadow framework/dialog_shadow 	framework/gl_surface_shadow resources/arsc_parser
+$(foreach tu,$(M62_G0_TUS),$(eval $(BUILDDIR)/$(tu).o: CXXFLAGS += -g0))
+
 $(BUILDDIR)/jni/bionic_compat.o: $(SRCDIR)/jni/bionic_compat.c
 	@mkdir -p $(dir $@)
 	gcc -O2 -fPIC -MMD -MP -c -o $@ $<
@@ -1364,18 +1384,20 @@ $(SUPPORT_SO_THUNK_PIC): $(SRCDIR)/jni/native_thunk.S
 
 # The .so carries the system libs as DT_NEEDED so a test executable needs
 # NOTHING but its own TU + this library at link time.
-# M61: the three heavy TUs mirror their production -g0 contract in the
-# PIC lane (the lane's law: same per-TU contracts as production, only
-# -fPIC added) — the shared .so carried the same ~45 MB of debug mass.
-$(SUPPORT_SO_DIR)/objects/runtime/execution_engine.o: $(SRCDIR)/runtime/execution_engine.cpp $(CXX_CONF_STAMP)
-	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
-$(SUPPORT_SO_DIR)/objects/runtime/application_runtime.o: $(SRCDIR)/runtime/application_runtime.cpp $(CXX_CONF_STAMP)
-	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
-$(SUPPORT_SO_DIR)/objects/webview/webview_engine.o: $(SRCDIR)/webview/webview_engine.cpp $(CXX_CONF_STAMP)
-	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+# M61+M62: the heavy TUs (M61: execution_engine/application_runtime/
+# webview_engine; M62: the fourteen next-tier objects) mirror their
+# production -g0 contract in the PIC lane (the lane's law: same per-TU
+# contracts as production, only -fPIC added) — the shared .so carried the
+# same debug mass. M62 unifies M61's three EXPLICIT rules into the same
+# target-specific-CXXFLAGS mechanism used for the fourteen: ONE rule (the
+# static pattern rule above) builds every PIC object, eliminating M61's
+# 'overriding recipe' warnings. Command equivalence: the old explicit
+# rules appended '-g0' before '-fPIC'; the unified form appends it after
+# CXXFLAGS — independent flags, byte-identical object (verified
+# sha256-equal on rebuild; evidence/i790/m62/logs/pic_g0_unify_*).
+PIC_G0_TUS = runtime/execution_engine runtime/application_runtime \
+	webview/webview_engine
+$(foreach tu,$(PIC_G0_TUS) $(M62_G0_TUS),$(eval $(SUPPORT_SO_DIR)/objects/$(tu).o: CXXFLAGS += -g0))
 
 $(SUPPORT_SO_LIB): $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PIC) $(LINK_CONF_STAMP)
 	@mkdir -p $(SUPPORT_SO_DIR)
