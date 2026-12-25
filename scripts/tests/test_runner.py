@@ -440,6 +440,56 @@ class TestFingerprintReuse(MockRepoTest):
         rec = led["tests"]["golf_ok_test"]
         self.assertIn("git-head", rec.get("fingerprint_missing", []))
 
+    def test_prior_pass_not_invalidated_by_later_test_builds(self):
+        # regression (i790 retry): the dep closure must be PER-TEST. A
+        # builddir-wide closure let every later test's build (its own new .d /
+        # objects appearing in the tree) invalidate every earlier PASS row —
+        # a resumed 122-test campaign would have re-run everything.
+        r1 = self.repo.run("--only", "alpha_ok_test,golf_ok_test")
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        led1 = self.repo.ledger()
+        self.assertEqual(led1["summary"]["processed"], 2)
+        r2 = self.repo.run("--only", "alpha_ok_test,golf_ok_test")
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        led2 = self.repo.ledger()
+        self.assertEqual(led2["summary"]["reused"], 2,
+                         led2.get("invalidations"))
+        self.assertEqual(led2["summary"]["processed"], 0)
+        self.assertEqual(led2["invalidations"], [])
+        # and the reverse order keeps both stable too
+        r3 = self.repo.run("--only", "golf_ok_test,alpha_ok_test")
+        led3 = self.repo.ledger()
+        self.assertEqual(led3["summary"]["reused"], 2)
+        self.assertEqual(led3["invalidations"], [])
+
+    def test_dependency_content_change_invalidates(self):
+        # the fake make's .d lists src/core1.h as a dependency of every test;
+        # the header is UNTRACKED (not in the mock git commit), so only the
+        # per-test dep closure can see it appear/change.
+        self.repo.run("--only", "alpha_ok_test")
+        led1 = self.repo.ledger()
+        self.assertEqual(led1["tests"]["alpha_ok_test"]["status"], "PASS")
+        rec1 = led1["tests"]["alpha_ok_test"]
+        # the closure recorded the header as MISSING at build time
+        self.assertTrue(rec1["fingerprint"])
+        hdr = os.path.join(self.repo.root, "miniandroid", "src", "core1.h")
+        os.makedirs(os.path.dirname(hdr), exist_ok=True)
+        with open(hdr, "w") as f:
+            f.write("// header appears after the first run\n")
+        r = self.repo.run("--only", "alpha_ok_test")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        led2 = self.repo.ledger()
+        self.assertEqual(led2["summary"]["processed"], 1)
+        self.assertEqual(len(led2["invalidations"]), 1,
+                         led2["invalidations"])
+        self.assertEqual(led2["tests"]["alpha_ok_test"]["status"], "PASS")
+        # …and mutating its content invalidates again
+        with open(hdr, "a") as f:
+            f.write("// mutated\n")
+        self.repo.run("--only", "alpha_ok_test")
+        led3 = self.repo.ledger()
+        self.assertEqual(len(led3["invalidations"]), 2)
+
 
 class TestNeedsFixture(MockRepoTest):
 
