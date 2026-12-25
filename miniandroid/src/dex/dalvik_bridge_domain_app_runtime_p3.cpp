@@ -1016,6 +1016,9 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
     {"Landroid/view/textservice/TextServicesManager;", "textservices"},
     {"Landroid/content/RestrictionsManager;", "restrictions"},
     {"Landroid/os/DropBoxManager;", "dropbox"},
+    // S637 (#637, F-SVC-USER): UserManager — the class-view mirror of the
+    // "user" row below (getSystemService(UserManager::class.java)).
+    {"Landroid/os/UserManager;", "user"},
 };
             const char* scn = kv_table_find(t_service_class_map,
                     sizeof(t_service_class_map) / sizeof(t_service_class_map[0]),
@@ -1080,6 +1083,13 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
     // answer: "null cannot be cast to non-null type android.os.
     // VibratorManager"). Never-null row per the F-C4-542 family.
     {"vibrator_manager", "Landroid/os/VibratorManager;"},
+    // S637 (#637, F-SVC-USER): AOSP Context.USER_SERVICE = "user" →
+    // UserManager. Simple-keyboard commons (Ll3/g;.p) resolves the manager
+    // and Kotlin-casts it non-null; the missing row answered null and the
+    // cast NPE killed App.onCreate at the APP-BOUNDARY (live run
+    // m59/s637_pristine: "null cannot be cast to non-null type
+    // android.os.UserManager"). Never-null row per the F-C4-542 family.
+    {"user", "Landroid/os/UserManager;"},
 };
 
         // ── S23-W3 (easy-APK campaign): the AOSP getSystemService(Class)

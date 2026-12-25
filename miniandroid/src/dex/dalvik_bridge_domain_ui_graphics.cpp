@@ -3636,7 +3636,36 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
     // backing byte-array field __bb_data__ (heap [B-style array object);
     // put*/get* advance position per OpenJDK; order(bo) returns THIS;
     // flip/clear/rewind/compact implement the standard buffer algebra.
-    if (class_name == "Ljava/nio/ByteBuffer;") {
+    // S638 (#637): the flatbuffer reader family invokes the buffer
+    // algebra THROUGH THE DECLARED SUPERCLASS — `Ljava/nio/Buffer;->position`
+    // (both the getter and the (I) setter, androidx emoji2 y8/f;.j0 pc=48/
+    // 51/56). The receiver is a real ByteBuffer heap object, but the old
+    // byte-exact gate never fired for the Buffer-declared spelling: the
+    // position setter was a silent no-op, getInt read at a stale position,
+    // and the metadata walk re-assembled garbage (the 2048-deep emoji-trie
+    // recursion — the S638 frontier). AOSP law: ByteBuffer inherits the
+    // position/limit/capacity/remaining/flip/clear/rewind/position(I)/
+    // limit(I) algebra from Buffer; the declared spelling must reach the
+    // SAME law when the receiver is a ByteBuffer.
+    bool bb_gate637 = (class_name == "Ljava/nio/ByteBuffer;");
+    if (!bb_gate637 && class_name == "Ljava/nio/Buffer;" &&
+        !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0) {
+        std::string rc637;
+        if (heap_.get_object_class(args[0].object_id, rc637))
+            bb_gate637 = (rc637 == "Ljava/nio/ByteBuffer;");
+    }
+    if (bb_gate637) {
+        static thread_local uint64_t s638_bb_n = 0;
+        static thread_local const bool s638_bb_dbg =
+            std::getenv("MINIANDROID_S638_BB") != nullptr;
+        if (s638_bb_dbg && s638_bb_n++ < 400) {
+            std::cerr << "[S638-BB] declared=" << class_name << " m="
+                      << method << " argc=" << args.size()
+                      << " recv=" << (args.empty() ? 0 : args[0].object_id)
+                      << " caller=" << current_class_ << "."
+                      << current_method_ << std::endl;
+        }
         auto bb_field = [&](uint32_t oid, const char* f) -> int32_t {
             auto v = heap_.get_object_field(oid, f);
             return (v.has_value() && v->type == DalvikType::INT32) ? v->int_val : 0;
@@ -3709,6 +3738,22 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             }
             // backing store: per-object byte fields are impractical; store
             // as a run of __bb_b<i>__ int fields lazily on write.
+            // S637 (#637, F-BB-ARRAY): OpenJDK allocate() IS array-backed —
+            // a heap byte[] of exactly cap, born ZERO. Mint the real array
+            // object and link it, so array()/hasArray() and every
+            // backing-array reader (the F-BB-ARRAY-READ hop) hold the
+            // AOSP contract. allocateDirect stays array-LESS (its store is
+            // the calloc'd direct memory — hasArray() false, per OpenJDK).
+            if (method == "allocate" || method == "allocateHeapBuffer") {
+                if (cap > 0) {
+                    uint32_t a637 = heap_.allocate("[B", 0, 0);
+                    heap_.set_object_field(a637, "__array_length__",
+                                           DalvikValue::make_int(cap));
+                    heap_.set_object_field(
+                        bid, "__bb_array__",
+                        DalvikValue::make_object(a637, "[B"));
+                }
+            }
             result = DalvikValue::make_object(bid, "Ljava/nio/ByteBuffer;");
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -3844,7 +3889,24 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 return -1;
             };
             // read byte k of ANY buffer (direct memory first, then the
-            // lazy field store) — one identity for every reader.
+            // lazy field store, then the wrap'd/allocated BACKING ARRAY)
+            // — one identity for every reader.
+            // S637 (#637, F-BB-ARRAY-READ): the backing-array hop. A
+            // wrap([B) buffer's content lives in the ARRAY — before this
+            // hop, get/getInt/getShort on a wrap'd buffer read the empty
+            // lazy-field store and answered zeros (the emoji2 sfnt walk
+            // re-assembled garbage table records). OpenJDK heap-buffer
+            // law: the array IS the store; a Java array is born ZERO —
+            // an absent slot reads 0, never -1.
+            auto bb_backing_arr = [&](uint32_t boid) -> uint32_t {
+                auto av = heap_.get_object_field(boid, "__bb_array__");
+                if (av.has_value() &&
+                    (av->type == DalvikType::OBJECT_REF) &&
+                    av->object_id != 0 &&
+                    heap_.has_object(av->object_id))
+                    return av->object_id;
+                return 0u;
+            };
             auto buf_byte_read = [&](uint32_t boid, int32_t k) -> int {
                 int32_t dcap = 0;
                 unsigned char* mem = bb_direct_mem(boid, &dcap);
@@ -3860,10 +3922,19 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 auto lv = heap_.get_object_field(boid, lo);
                 if (lv.has_value() && lv->type == DalvikType::INT32)
                     return (int)(lv->int_val & 0xFF);
+                // S637 F-BB-ARRAY-READ: the backing array hop (zero-fill
+                // for absent slots — a Java array is born zero).
+                uint32_t abak = bb_backing_arr(boid);
+                if (abak != 0) {
+                    int v = byte_arr_read(abak, k);
+                    if (v >= 0) return v;
+                    return 0;  // fresh-array zero-fill law
+                }
                 return -1;
             };
             // write byte k of a buffer: real memory AND the lazy field store
-            // (the mirror keeps every existing engine-side reader honest).
+            // AND the backing array (the mirror keeps every existing
+            // engine-side reader honest).
             auto buf_byte_write = [&](uint32_t boid, int32_t k, int v) {
                 int32_t dcap = 0;
                 unsigned char* mem = bb_direct_mem(boid, &dcap);
@@ -3872,6 +3943,14 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 heap_.set_object_field(
                     boid, "__bb_b" + std::to_string(k) + "__",
                     DalvikValue::make_int(v & 0xFF));
+                // S637 F-BB-ARRAY-READ: write-through to the backing array
+                // (OpenJDK heap-buffer law — both views stay consistent).
+                uint32_t wbak = bb_backing_arr(boid);
+                if (wbak != 0)
+                    heap_.set_object_field(
+                        wbak, "array[" + std::to_string(k) + "]",
+                        DalvikValue::make_byte(
+                            static_cast<int8_t>(v & 0xFF)));
             };
             auto put_wide = [&](int size, int64_t value) {
                 int32_t pos = bb_field(bb, "__bb_pos__");
@@ -3911,10 +3990,35 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 heap_.set_object_field(bb, hi,
                     DalvikValue::make_int(static_cast<int32_t>(
                         static_cast<uint64_t>(value) >> 32)));
+                // S637 F-BB-ARRAY-READ: write-through to the backing array
+                // per the buffer's byte order (OpenJDK heap-buffer law —
+                // the array and the field view stay consistent; a later
+                // array() reader or direct array-slot read sees the put).
+                if (uint32_t pw637 = bb_backing_arr(bb); pw637 != 0) {
+                    int32_t pw_ord = bb_field(bb, "__bb_order__");
+                    for (int b = 0; b < size; ++b) {
+                        int shift = (pw_ord == 1) ? (8 * b)
+                                                  : (8 * (size - 1 - b));
+                        heap_.set_object_field(
+                            pw637, "array[" + std::to_string(pos + b) + "]",
+                            DalvikValue::make_byte(static_cast<int8_t>(
+                                (value >> shift) & 0xFF)));
+                    }
+                }
                 bb_set(bb, "__bb_pos__", pos + size <= cap ? pos + size : pos);
             };
-            auto get_wide = [&](int size) -> int64_t {
-                int32_t pos = bb_field(bb, "__bb_pos__");
+            auto get_wide = [&](int size, int32_t at = -1) -> int64_t {
+                // S638 (#637, F-BB-INDEXED-GET): `at >= 0` is the INDEXED
+                // form (ByteBuffer.getInt(int index) & kin — the flatbuffer
+                // generated code reads EXCLUSIVELY indexed:
+                // `bb.getInt(bb_pos + offset)`): read at `index`, DO NOT
+                // advance position. `at < 0` is the relative form: read at
+                // __bb_pos__ and advance (OpenJDK). The pre-S638 law served
+                // the indexed calls with the relative reader — every read
+                // consumed a fresh position and answered a wrong slot (the
+                // emoji-trie length read garbage → the 2048-deep recursion).
+                const bool idx637 = (at >= 0);
+                int32_t pos = idx637 ? at : bb_field(bb, "__bb_pos__");
                 // F-NEW-582 (S196, C3): read the REAL host memory first
                 // (direct form).
                 {
@@ -3938,7 +4042,8 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                             if (dcap == 0 || o < dcap)
                                 raw |= ((uint64_t)mem[o]) << (8 * b);
                         }
-                        bb_set(bb, "__bb_pos__", pos + size);
+                        if (!idx637)
+                            bb_set(bb, "__bb_pos__", pos + size);
                         return (int64_t)raw;
                     }
                 }
@@ -3947,11 +4052,35 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 std::snprintf(hi, sizeof(hi), "__bb_w%d_hi__", pos);
                 auto l = heap_.get_object_field(bb, lo);
                 auto h = heap_.get_object_field(bb, hi);
+                if (!l.has_value()) {
+                    // S637 (#637, F-BB-ARRAY-READ): no engine write ever
+                    // landed at this position — the wrap'd/allocated
+                    // BACKING ARRAY is the store. Reassemble per the
+                    // buffer's byte order (__bb_order__: 0 = BIG_ENDIAN
+                    // the OpenJDK default, 1 = LITTLE_ENDIAN; the
+                    // order(ByteOrder) law records the enum ordinal).
+                    uint32_t gbak = bb_backing_arr(bb);
+                    if (gbak != 0) {
+                        int32_t ord = bb_field(bb, "__bb_order__");
+                        uint64_t raw = 0;
+                        for (int b = 0; b < size; ++b) {
+                            int v = buf_byte_read(bb, pos + b);
+                            if (v < 0) v = 0;
+                            int shift = (ord == 1) ? (8 * b)
+                                                   : (8 * (size - 1 - b));
+                            raw |= ((uint64_t)(v & 0xFF)) << shift;
+                        }
+                        if (!idx637)
+                            bb_set(bb, "__bb_pos__", pos + size);
+                        return (int64_t)raw;
+                    }
+                }
                 int32_t lv = (l.has_value() && l->type == DalvikType::INT32)
                                  ? l->int_val : 0;
                 int32_t hv = (h.has_value() && h->type == DalvikType::INT32)
                                  ? h->int_val : 0;
-                bb_set(bb, "__bb_pos__", pos + size);
+                if (!idx637)
+                    bb_set(bb, "__bb_pos__", pos + size);
                 return (static_cast<int64_t>(
                             static_cast<uint64_t>(static_cast<uint32_t>(hv)) << 32)) |
                        static_cast<uint32_t>(lv);
@@ -4207,14 +4336,68 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 return true;
             }
             if (method == "getInt" || method == "readInt") {
+                // S638 F-BB-INDEXED-GET: getInt(int index) — the indexed
+                // form reads at the index WITHOUT advancing position.
+                int32_t idx637 = -1;
+                if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                    idx637 = args[1].int_val;
                 result = DalvikValue::make_int(
-                    static_cast<int32_t>(get_wide(4) & 0xFFFFFFFF));
+                    static_cast<int32_t>(get_wide(4, idx637) & 0xFFFFFFFF));
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            // S637 (#637, F-BB-SHORT): getShort — the 2-byte get. The arm
+            // was absent (only putShort existed); every flatbuffer/sfnt
+            // reader that reads a 16-bit field through the buffer fell to
+            // the generic tail (null). OpenJDK: reads 2 bytes at position
+            // (or at the given index) per the buffer's byte order, answers
+            // a SIGN-EXTENDED short.
+            if (method == "getShort") {
+                int32_t idx637 = -1;
+                if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                    idx637 = args[1].int_val;
+                result = DalvikValue::make_int(
+                    static_cast<int32_t>(
+                        static_cast<int16_t>(get_wide(2, idx637) & 0xFFFF)));
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
             }
             if (method == "getLong") {
-                DalvikValue v; v.type = DalvikType::INT64; v.long_val = get_wide(8);
+                int32_t idx637 = -1;
+                if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                    idx637 = args[1].int_val;
+                DalvikValue v; v.type = DalvikType::INT64;
+                v.long_val = get_wide(8, idx637);
                 result = v;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            // S637 (#637, F-BB-ARRAY): array()/hasArray() — the OpenJDK
+            // heap-buffer contract. wrap([B) (R-NEW-133) and allocate()
+            // (the F-BB-ARRAY arm below mints the backing byte[]) are
+            // array-backed: array() answers the REAL array object,
+            // hasArray() true. A direct buffer (allocateDirect /
+            // native-minted) has NO backing array: hasArray() false and
+            // array() throws UnsupportedOperationException — the honest
+            // AOSP failure, never a silent null.
+            if (method == "array" || method == "hasArray") {
+                uint32_t a637 = bb_backing_arr(bb);
+                if (method == "hasArray") {
+                    result = DalvikValue::make_bool(a637 != 0);
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                if (a637 != 0) {
+                    std::string a637_cls = "[B";
+                    heap_.get_object_class(a637, a637_cls);
+                    result = DalvikValue::make_object(a637, a637_cls);
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                throw_deferred(
+                    "Ljava/lang/UnsupportedOperationException;",
+                    "array() on a buffer with no accessible backing array",
+                    "S637-BB-ARRAY");
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
             }
@@ -9027,6 +9210,86 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         if (method == "isIgnoringBatteryOptimizations" ||
             method == "isPowerSaveMode" || method == "isDeviceIdleMode") {
             result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ────────────────────────────────────────────────────────────────────────
+    // S637 (#637, F-USERMGR) — android.os.UserManager law. The Simple
+    // Keyboard 5.4.9 boot (commons Ll3/g;.p) resolves
+    // getSystemService("user") and Kotlin-casts it non-null, then asks
+    // isUserUnlocked(). AOSP contract: the manager for the running user
+    // exists on every live Context (never null; enabled-ness is internal
+    // state), and a foreground user of a booted device IS unlocked
+    // (UserManager.isUserUnlocked answers true once the user's
+    // credential-encrypted storage is mounted — always the case for the
+    // running process). The virtual device has exactly one running,
+    // unlocked user.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/os/UserManager;") {
+        if (method == "isUserUnlocked") {
+            // both overloads (): 1-arg (UserHandle) — the running user is
+            // unlocked either way.
+            result = DalvikValue::make_bool(true);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "isSystemUser" || method == "isDemoUser" ||
+            method == "isUserAdmin") {
+            // one user, uid 10000-series app — not the system/demo/admin user
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "getSerialNumber") {
+            // AOSP: the running user's serial — USER_SERIAL = 0
+            result = DalvikValue::make_int(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ────────────────────────────────────────────────────────────────────────
+    // S637 (#637, F-IME-LIST) — the InputMethodManager picker plane. The
+    // Simple Keyboard commons handler (Lp6/m;.x, live NPE: "must not be
+    // null") calls getEnabledInputMethodList() and Kotlin-asserts the
+    // List non-null. AOSP contract (InputMethodManager): the enabled-IME
+    // list is NEVER null — an empty list is the honest answer when no IME
+    // is enabled (the app then redirects to ACTION_INPUT_METHOD_SETTINGS,
+    // which is the correct per-issue behavior, not a render failure).
+    // showSoftInput/hideSoftInput answer false (request not honored — no
+    // bound IME); isActive false; the update* callbacks are void no-ops.
+    // The IME service itself (InputMethodService/onStartInput binding) is
+    // the issue's SEPARATE milestone — deliberately NOT modeled here.
+    // ────────────────────────────────────────────────────────────────────────
+    if (class_name == "Landroid/view/inputmethod/InputMethodManager;") {
+        if (method == "getEnabledInputMethodList" ||
+            method == "getInputMethodList") {
+            uint32_t ilid = heap_.allocate("Ljava/util/ArrayList;", 0, 0);
+            heap_.set_object_field(ilid, "__array_length__",
+                                   DalvikValue::make_int(0));
+            result = DalvikValue::make_object(ilid, "Ljava/util/ArrayList;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            static thread_local uint64_t s637_ime_n = 0;
+            if (s637_ime_n++ < 8) {
+                std::cerr << "[S637-IME] " << method
+                          << "() → empty non-null List (no enabled IME on"
+                             " the virtual device) caller="
+                          << current_class_ << "." << current_method_
+                          << std::endl;
+            }
+            return true;
+        }
+        if (method == "showSoftInput" || method == "hideSoftInputFromWindow" ||
+            method == "isActive") {
+            result = DalvikValue::make_bool(false);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "showInputMethodPicker" ||
+            method == "restartInput" || method == "updateSelection" ||
+            method == "updateExtractedText" ||
+            method == "updateCursorAnchorInfo") {
+            result = DalvikValue::make_void();
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
         }

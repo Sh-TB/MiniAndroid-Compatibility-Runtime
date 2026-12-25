@@ -293,6 +293,44 @@ uint32_t DialogShadow::decor_root_at(int x, int y) {
     return 0;
 }
 
+bool DialogShadow::route_outside_tap(int x, int y) {
+    // S638 (#637, F-DIALOG-OUTSIDE-TAP): the AOSP outside-touch cancel
+    // law. The tap point lies OUTSIDE every showing dialog frame → the
+    // TOPMOST showing window receives ACTION_OUTSIDE (its own window law,
+    // FLAG_WATCH_OUTSIDE_TOUCH); when it is cancelable AND
+    // canceledOnTouchOutside, Dialog.cancel() runs: the window stops
+    // showing, OnCancel then OnDismiss deliver (the W20-K exactly-once
+    // tokens), and the gesture is consumed (never forwarded to the
+    // activity beneath). Evidence (Simple Keyboard 5.4.9): the commons
+    // enable-keyboard dialog covers the change-keyboard row; with the
+    // dismissal law absent, the row was tap-dead forever (tap 2 target=0
+    // twice, run m59/s637_tap6).
+    for (auto it = windows_.rbegin(); it != windows_.rend(); ++it) {
+        if (!it->showing || it->decor_root_id == 0) continue;
+        // The TOPMOST showing window owns this outside event; if it does
+        // not cancel, the touch flows on to the activity (AOSP
+        // WindowManager z-order — deeper windows never see it first).
+        layout_window(*it, 1080, 1920);
+        const int l = it->frame_left, t = it->frame_top;
+        const bool inside = x >= l && x < l + it->frame_w &&
+                            y >= t && y < t + it->frame_h;
+        if (inside) return false;  // R394 owns this tap (decor routing)
+        if (!it->cancelable || !it->cancel_on_touch_outside) return false;
+        // cancel(): showing=false + the two lifecycle tokens (W20-K).
+        it->showing = false;
+        it->dismissed = true;
+        if (it->on_cancel_listener != 0) it->pending_cancel_cb = true;
+        if (it->on_dismiss_listener != 0) it->pending_dismiss_cb = true;
+        std::cerr << "[S638-OUTSIDE-TAP] tap (" << x << "," << y
+                  << ") outside dialog frame (" << l << "," << t << " "
+                  << it->frame_w << "x" << it->frame_h
+                  << ") → cancel() + dismiss (obj=" << it->dialog_obj_id
+                  << ")" << std::endl;
+        return true;
+    }
+    return false;
+}
+
 CallResult DialogShadow::dispatch(const CallContext& ctx) {
     const std::string& cls = ctx.class_name;
     const std::string& m = ctx.method;
@@ -526,6 +564,16 @@ CallResult DialogShadow::dispatch_dialog(const CallContext& ctx, DialogWindow& w
         return CallResult::handled_void();
     }
     if (m == "setCanceledOnTouchOutside" || m == "setCancelable") {
+        // S638 (#637, F-DIALOG-OUTSIDE-TAP): STORE the flag (the old
+        // identity-only law dropped it). AOSP Dialog.setCancelable /
+        // setCanceledOnTouchOutside record the boolean; the outside-tap
+        // cancel law (route_outside_tap) reads it.
+        bool flag = true;
+        if (!ctx.args.empty() && ctx.args[0].kind ==
+                framework::CallContext::Arg::Kind::INT)
+            flag = ctx.args[0].int_val != 0;
+        if (m == "setCancelable") win.cancelable = flag;
+        else win.cancel_on_touch_outside = flag;
         return CallResult::handled_void();
     }
     // ── F-NEW-290: AOSP Dialog object law (getWindow / getContext) ──────

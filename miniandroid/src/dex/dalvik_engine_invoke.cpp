@@ -2645,14 +2645,106 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     // Real Android semantics: read() → next byte 0..255, -1 at EOF;
     // read(byte[] b, int off, int len) → count filled, -1 at EOF;
     // available() → bytes remaining; close() → later reads see EOF.
+    // S637 (#637, F-SKIP-STREAM): skip(long n) — libcore InputStream
+    // semantics: skip forward min(n, remaining) bytes and answer the
+    // count actually skipped (a SHORT skip is legal; 0 at EOF); negative
+    // n → IllegalArgumentException (libcore's "negative skip length").
+    // THE emoji2 sfnt-walk idiom (Simple Keyboard b4/g;.m/.u: open the
+    // NotoColorEmojiCompat.ttf asset, skip to the meta-table offset
+    // 10,375,636) — the prior fall-through answered the stub 0 and the
+    // walk re-read the sfnt header at the wrong offsets forever.
     if (declaring_class.find("InputStream") != std::string::npos &&
         (method_name == "read" || method_name == "available" ||
-         method_name == "close")) {
+         method_name == "close" || method_name == "skip")) {
         if (!args.empty() && args[0].type == DalvikType::OBJECT_REF) {
             uint32_t is_id = args[0].object_id;
             std::string asset_path;
             size_t* pos_ptr = nullptr;
             resolve_asset_stream(is_id, asset_path, pos_ptr);
+            // S637 F-SKIP-STREAM: skip needs NO registered stream for the
+            // negative-n IllegalArgumentException contract — libcore
+            // checks the argument before touching the stream.
+            if (method_name == "skip") {
+                int64_t skip_n = 0;
+                bool skip_have_n = false;
+                for (size_t si = 1; si < args.size(); ++si) {
+                    if (args[si].type == DalvikType::INT64) {
+                        skip_n = args[si].long_val; skip_have_n = true; break;
+                    }
+                    if (args[si].type == DalvikType::INT32) {
+                        skip_n = args[si].int_val; skip_have_n = true; break;
+                    }
+                }
+                if (!skip_have_n) {
+                    // S637 diag: the long arg never materialized — print the
+                    // arg shape so the glue convention is visible.
+                    static thread_local uint64_t s637_sk0_n = 0;
+                    if (s637_sk0_n++ < 8) {
+                        std::cerr << "[S637-SKIP-NOARG] argc="
+                                  << args.size();
+                        for (size_t di = 0; di < args.size() && di < 4; ++di)
+                            std::cerr << " a" << di << ":t"
+                                      << static_cast<int>(args[di].type);
+                        std::cerr << " caller=" << current_class_ << "."
+                                  << current_method_ << std::endl;
+                    }
+                    return_val = DalvikValue::make_long(0);
+                    recursion_depth_--;
+                    return true;
+                }
+                if (skip_n < 0) {
+                    throw_deferred(
+                        "Ljava/lang/IllegalArgumentException;",
+                        "negative skip length: " +
+                            std::to_string(skip_n),
+                        "S637-SKIP-NEG");
+                    recursion_depth_--;
+                    return true;
+                }
+                if (asset_path.empty() || pos_ptr == nullptr) {
+                    // unregistered stream: the count is min(n, 0) — nothing
+                    // provable to skip; honest 0 (never an exception).
+                    static thread_local uint64_t s637_skn_n = 0;
+                    if (s637_skn_n++ < 8) {
+                        std::cerr << "[S637-SKIP-UNREG] n=" << skip_n
+                                  << " recv=" << is_id << " cls="
+                                  << (args.empty()
+                                          ? std::string("<none>")
+                                          : std::string(args[0].class_desc))
+                                  << " caller=" << current_class_ << "."
+                                  << current_method_ << std::endl;
+                    }
+                    return_val = DalvikValue::make_long(0);
+                    recursion_depth_--;
+                    return true;
+                }
+                const std::string& content = cached_asset_bytes(asset_path);
+                size_t p = *pos_ptr;
+                if (p == static_cast<size_t>(-1) || p >= content.size()) {
+                    return_val = DalvikValue::make_long(0);
+                    recursion_depth_--;
+                    return true;
+                }
+                size_t remaining = content.size() - p;
+                size_t skipped = std::min(static_cast<size_t>(skip_n), remaining);
+                *pos_ptr = p + skipped;
+                // F-SKIP-STREAM: the method descriptor is (J)J — the
+                // return MUST be wide (INT64); MOVE_RESULT_WIDE zeroes
+                // every non-wide return (the measured "Skip didn't move
+                // at least 1 byte forward" IOException was exactly this
+                // INT32→0 truncation, live twice).
+                return_val = DalvikValue::make_long(
+                    static_cast<int64_t>(skipped));
+                static thread_local uint64_t s637_skip_n = 0;
+                if (s637_skip_n++ < 16) {
+                    std::cerr << "[S637-SKIP] asset=" << asset_path
+                              << " skip(" << skip_n << ") → " << skipped
+                              << " pos " << p << "→" << (p + skipped)
+                              << std::endl;
+                }
+                recursion_depth_--;
+                return true;
+            }
             if (method_name == "close") {
                 if (pos_ptr != nullptr) *pos_ptr = static_cast<size_t>(-1);
                 return_val = DalvikValue::make_void();

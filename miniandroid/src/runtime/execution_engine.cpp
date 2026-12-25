@@ -10778,6 +10778,27 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
                 }
                 continue;  // the dispatcher never sees the gesture
             }
+            // S638 (#637, F-DIALOG-OUTSIDE-TAP): the AOSP outside-touch
+            // cancel law — a tap OUTSIDE every showing dialog frame is the
+            // topmost dialog's ACTION_OUTSIDE; when the dialog is
+            // cancelable + canceledOnTouchOutside it cancels itself and
+            // the gesture is CONSUMED (never forwarded to the activity
+            // beneath). Without this law the Simple-Keyboard enable
+            // dialog (shown by the app's own no-IME path) sat over the
+            // change-keyboard row forever — the row was tap-dead.
+            if (auto* dsh638 =
+                    shadow_registry_->find_as<framework::DialogShadow>()) {
+                if (dsh638->route_outside_tap((int)tpx, (int)tpy)) {
+                    hs->advance_virtual(50);  // the gesture window
+                    dalvik_engine_.deliver_pending_dialog_callbacks();
+                    if (!stage_render_frame(result, config)) {
+                        std::cerr << "[P1-6-RENDER] outside-tap dismiss "
+                                     "render FAILED"
+                                  << std::endl;
+                    }
+                    continue;
+                }
+            }
             auto down_rec = touch_dispatcher_->dispatch(
                 tap_root, {framework::TouchAction::DOWN, tpx, tpy});
             const uint32_t tap_target = down_rec.value("target_view_id", 0u);

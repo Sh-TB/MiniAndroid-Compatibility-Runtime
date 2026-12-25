@@ -76,6 +76,16 @@ struct DialogWindow {
     bool ever_shown = false;
     bool dismissed = false;
 
+    // S638 (#637, F-DIALOG-OUTSIDE-TAP): AOSP Dialog cancelable state.
+    // Dialog.setCancelable(boolean) / setCanceledOnTouchOutside(boolean)
+    // — AOSP defaults: cancelable = true, canceledOnTouchOutside = true
+    // (Dialog.java: mCancelable = true; setCanceledOnTouchOutside(true)
+    // is called by the PhoneWindow when cancelable). A tap OUTSIDE the
+    // showing window's frame (FLAG_WATCH_OUTSIDE_TOUCH + the Dialog
+    // input event law) cancels the dialog when both flags hold.
+    bool cancelable = true;
+    bool cancel_on_touch_outside = true;
+
     // Synthesized DecorView content root (ViewShadow node id). Created by
     // build_decor_tree() on first show().
     uint32_t decor_root_id = 0;
@@ -196,6 +206,16 @@ public:
     // (x,y), or 0 when no dialog covers the point (the tap then flows to
     // the activity tree as before).
     uint32_t decor_root_at(int x, int y);
+
+    // S638 (#637, F-DIALOG-OUTSIDE-TAP): the AOSP outside-touch cancel
+    // law. A tap landing OUTSIDE every showing dialog's frame is
+    // delivered to the topmost showing window as ACTION_OUTSIDE; when
+    // that window is cancelable AND canceledOnTouchOutside, the Dialog
+    // cancels itself (cancel(): OnCancel then OnDismiss; the window stops
+    // showing). The gesture is CONSUMED by the dismissal — AOSP does not
+    // forward the outside touch to the underlying activity. Returns true
+    // when a dismissal happened (caller consumes the gesture).
+    bool route_outside_tap(int x, int y);
 
     // CAMPAIGN 013 B1: paint every showing dialog window onto the current
     // frame: dim overlay + window frame + REAL recorded content
