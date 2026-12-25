@@ -10,7 +10,11 @@ The original ISSUE-612 WAVE-2 surface is preserved:
                                               [<path>...]
                                               # REAL focused selector (issue #790)
   python3 dev.py run-apk <apk> [args...]      # build (prod profile) + run APK
-  python3 dev.py test regression              # FULL battery (make test-all -j1)
+  python3 dev.py test regression              # FULL battery via the safe
+                                              # sequential runner (parity gate
+                                              # -> one-test-at-a-time build/
+                                              # run/cleanup -> durable ledger;
+                                              # #790 M61, #612 section 6)
   python3 dev.py timings                      # acceptance-table probes
 
 `test affected` (issue #790, audit defects #2-#13):
@@ -47,6 +51,7 @@ replaces it.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import select
 import subprocess
@@ -71,7 +76,9 @@ COMPONENT_TESTS = {"mutf8": "mutf8_component"}   # the one L0 component test
 # EXIT_TIMEOUT instead of raising.
 T_OBJECT_BUILD = 1800      # one focused object compile batch (-O0)
 T_TEST_BUILD = 2400        # test binary link (pulls the core closure once)
-T_REGRESSION = 7200        # make test-all -j1
+T_REGRESSION = 14400       # full battery via the sequential runner (each of
+                           # the 122 members: build + run + log + cleanup)
+T_PARITY = 300             # make check-source-parity
 T_TIMINGS = 900
 T_SO_BUILD = 2400           # shared support-so Runtime: cold PIC build ~19 min
 
@@ -579,13 +586,85 @@ def cmd_run_apk(apk, *args):
     return rc
 
 
+# I790 M61 (#612 section 6): the canonical regression route. The old route
+# (`make test-all -j1`) pre-linked ALL battery executables as prerequisites
+# before the first test ran — every ~112 MB binary held on disk together
+# (~13.7-13.9 GB projected for 122 comparable members), exactly the
+# page-cache/disk-pressure trap the M59 battery recorded. The #790 batch
+# runner already implements the safe contract (one test built, run, logged,
+# cleaned at a time; per-test fingerprints; resume after interruption). The
+# canonical command now dispatches through it instead. Membership stays the
+# Makefile's TEST_CORE/TEST_HOSTILE/TEST_LAW (the runner parses them — the
+# single source of truth; no second battery implementation), the parity gate
+# runs first exactly as `make test-all` does, and the profile is PINNED to
+# the production build tree (a DEV=1/UBSAN=1 env var cannot silently
+# redirect the canonical regression into a non-production tree; run the
+# runner directly with --builddir for a non-production battery).
+REGRESSION_PROFILE = "build"
+REGRESSION_WORKDIR = ("t282_work", "canonical_regression")
+
+
 def cmd_test_regression():
-    print("[test regression] FULL battery, production profile (make test-all -j1)")
+    print("[test regression] FULL battery, production profile — sequential "
+          "durable runner (#790)")
     print("  (the focused `test affected` selector SUPPLEMENTS this — it "
           "never replaces the full regression)")
-    rc, dt = run(MAKE + ["test-all", "-j1"], timeout=T_REGRESSION)
-    print(f"  => rc={rc}  {dt:.1f}s")
-    return rc
+    # 1. Source-parity gate — the same gate `make test-all` runs first.
+    rc, dt = run(MAKE + ["check-source-parity"], timeout=T_PARITY)
+    print(f"  parity: rc={rc}  {dt:.1f}s")
+    if rc != EXIT_OK:
+        return rc
+    # 2. The runner: discovers exactly the Makefile battery, builds ONE test
+    #    at a time, runs it with its own timeout, persists its complete log
+    #    + result, cleans only the verified disposable binary, checkpoints
+    #    every result, and resumes safely after interruption.
+    repo_root = os.path.dirname(ROOT)
+    work = os.path.join(repo_root, *REGRESSION_WORKDIR)
+    cmd = [sys.executable,
+           os.path.join(repo_root, "scripts", "batch_test_runner.py"),
+           "--root", repo_root,
+           "--builddir", REGRESSION_PROFILE,
+           "--timeout", "300",            # = Makefile TEST_TIMEOUT
+           # A prior run killed by an interruption/sandbox recycle leaves a
+           # stale lock; --recover-lock removes ONLY verified-stale locks
+           # (dead/recycled PID via the runner's starttime check) so the
+           # canonical command resumes instead of deadlocking. A LIVE
+           # runner always keeps its lock.
+           "--recover-lock",
+           "--ledger", os.path.join(work, "ledger.json"),
+           "--logdir", os.path.join(work, "logs"),
+           "--lifecycle", os.path.join(work, "lifecycle.jsonl")]
+    rc, dt = run(cmd, timeout=T_REGRESSION,
+                 timeout_hint="re-run the SAME command to resume — completed "
+                              "tests whose fingerprints match are reused, "
+                              "nothing proven is repeated")
+    # 3. Gate verdict from the ledger over the FULL discovered set (the
+    #    runner exits 0 on process health; the battery verdict is computed
+    #    here). Every discovered member must be PASS.
+    ledger_path = os.path.join(work, "ledger.json")
+    try:
+        with open(ledger_path, encoding="utf-8") as fh:
+            led = json.load(fh)
+        rows = led.get("tests", {})
+        counts: dict[str, int] = {}
+        for rec in rows.values():
+            st = rec.get("status", "?")
+            counts[st] = counts.get(st, 0) + 1
+        total = led.get("summary", {}).get("total_discovered", len(rows))
+        print(f"  battery ledger: discovered={total} " +
+              " ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+        not_pass = {k: v for k, v in counts.items() if k != "PASS"}
+        gate_ok = (rc == EXIT_OK and total > 0 and not not_pass
+                   and sum(counts.values()) == total)
+        if not gate_ok:
+            print(f"  => REGRESSION GATE: FAIL (rc={rc}, non-PASS: "
+                  f"{not_pass or 'incomplete sweep'})")
+            return rc if rc != EXIT_OK else EXIT_FAIL
+        print(f"  => REGRESSION GATE: PASS ({total}/{total} PASS)  {dt:.1f}s")
+        return EXIT_OK
+    except (OSError, ValueError) as e:
+        print(f"  ! cannot read the battery ledger for the gate verdict: {e}")
+        return rc if rc != EXIT_OK else EXIT_FAIL
 
 
 def cmd_timings():
