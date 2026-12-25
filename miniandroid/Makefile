@@ -944,8 +944,15 @@ DORMANT_SOURCES += src/dex/dalvik_engine.cpp
 else
 DORMANT_SOURCES += $(addprefix src/,$(DALVIK_SPLIT_PARTS))
 endif
+# M61 (#612 section 8): the old loop ran TWO `echo | tr | grep` pipelines
+# per source file (~300+ external process launches per invocation on the
+# 106-file tree). Membership is now ONE in-process `case` word-match per
+# file against the space-padded lists — zero external processes in the
+# loop, identical decisions and diagnostic lines (verified byte-identical
+# output on this tree: 92 manifest entries + 7 dormant rows + PARITY-OK).
 check-source-parity:
 	@status=0; \
+	core=" $(CORE_SOURCES) "; dormant=" $(DORMANT_SOURCES) "; \
 	for f in $(CORE_SOURCES); do \
 		[ -f "$$f" ] || { echo "[PARITY-FAIL] manifest entry missing: $$f"; status=1; }; \
 	done; \
@@ -953,8 +960,8 @@ check-source-parity:
 		case "$$f" in \
 			src/main.cpp|src/exp007_012_megabatch_main.cpp|src/exp*) continue;; \
 		esac; \
-		if echo "$(CORE_SOURCES)" | tr ' ' '\n' | grep -qx "$$f"; then continue; fi; \
-		if echo "$(DORMANT_SOURCES)" | tr ' ' '\n' | grep -qx "$$f"; then echo "[PARITY-DORMANT] $$f (documented dormant — not linked)"; continue; fi; \
+		case "$$core" in *" $$f "*) continue;; esac; \
+		case "$$dormant" in *" $$f "*) echo "[PARITY-DORMANT] $$f (documented dormant — not linked)"; continue;; esac; \
 		echo "[PARITY-FAIL] unclassified source (not in manifest, not exp-main, not dormant): $$f"; status=1; \
 	done; \
 	if [ $$status -eq 0 ]; then echo "[PARITY-OK] $(words $(CORE_SOURCES)) core sources manifest-parity"; fi; \
