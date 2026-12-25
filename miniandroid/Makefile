@@ -847,15 +847,51 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	m49_wave3_lifecycle_law_test 	m49_wave4_fragment_pipeline_law_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
+# M62 (#612/#790, P0): PERSISTENT PER-TEST OBJECTS. The old one-step rule
+# (further below) passed tests/%.cpp directly to the final link command, so
+# ANY Runtime object change that staled a test executable also RECOMPILED
+# its unchanged test translation unit (across a 122-member battery this
+# multiplied real compile work after every Runtime edit; before/after
+# measurements in evidence/i790/m62). The TU now compiles ONCE into
+# $(BUILDDIR)/tests/obj/<name>.o with its own .d (from -MMD -MP in
+# CXXFLAGS) and the C++ config stamp; the executable links from that object
+# plus the exact existing Runtime/QuickJS/thunk closure and the link stamp.
+#   test source edit          -> 1 test-object compile + 1 link (that test)
+#   test-private header edit  -> 1 test-object compile + 1 link (that test)
+#   Runtime object edit       -> affected binaries RELINK, 0 test-TU compiles
+#   flags change (CXX stamp)  -> test objects recompile (compile config)
+#   LIBS change (link stamp)  -> relink only, 0 recompiles
+# The test object stays FIRST on the link line, matching the old rule's
+# object order ($< was the test TU). CMake needs no change: its per-target
+# compilation already isolates test TUs. (Defined HERE - before the first
+# consumer rule - because GNU Make expands prerequisites at parse time.)
+TEST_OBJECT_DIR = $(BUILDDIR)/tests/obj
+$(TEST_OBJECT_DIR)/%.o: $(TESTDIR)/%.cpp $(CXX_CONF_STAMP) | $(VERSION_HEADER)
+	@mkdir -p $(TEST_OBJECT_DIR)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+# GNU Make classifies pattern-built files that appear only as prerequisites
+# of other pattern rules as INTERMEDIATE and DELETES them after the link —
+# exactly what would defeat the persistent-object contract (observed in
+# `make -n`: the link is followed by `rm build/tests/obj/<name>.o`; a
+# PATTERN .SECONDARY did NOT suppress it on GNU Make 4.4.1, the EXPLICIT
+# enumeration does — verified both ways in the M62 evidence). Enumerated
+# over every tests/*.cpp so ad-hoc non-battery tests keep their objects
+# too. Unlike .PRECIOUS, .SECONDARY does NOT weaken .DELETE_ON_ERROR (a
+# failed compile still removes the partial object).
+.SECONDARY: $(patsubst $(TESTDIR)/%.cpp,$(TEST_OBJECT_DIR)/%.o,$(wildcard $(TESTDIR)/*.cpp))
+
 # S225-M wave law test links pthread_shadow.o (the interposition object the
 # real binary links) so the POSIX-error-semantics laws (findings 6+7) run
 # against the SHADOW registry, not raw glibc.
-$(BUILDDIR)/tests/s225m_wave_law_test: $(TESTDIR)/s225m_wave_law_test.cpp \
+# M62: uses the persistent test object like every other battery member
+# (only the LINK closure differs: + pthread_shadow.o, + LINK_CONF_STAMP).
+$(BUILDDIR)/tests/s225m_wave_law_test: $(TEST_OBJECT_DIR)/s225m_wave_law_test.o \
 		$(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
-		$(BUILDDIR)/jni/pthread_shadow.o
+		$(BUILDDIR)/jni/pthread_shadow.o $(LINK_CONF_STAMP)
 	@mkdir -p $(BUILDDIR)/tests
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
-		$(filter-out $<,$^) $(LIBS) $(FONTS_LIBS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $(TEST_OBJECT_DIR)/s225m_wave_law_test.o \
+		$(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
+		$(BUILDDIR)/jni/pthread_shadow.o $(LIBS) $(FONTS_LIBS)
 
 # AUD-47 (#627 E-05) standalone shift-law probes — deliberately NOT battery
 # members (TEST_* groups untouched, the battery stays 49). The fixed-form
@@ -905,13 +941,17 @@ ubsan-e05: $(BUILDDIR)/tests/w22_e05_ubshift_probe $(BUILDDIR)/tests/w22_e05_ubs
 	test $$rc_fixed -eq 0 && test $$rc_old -ne 0
 TEST_TIMEOUT = 300
 
-# Audit #26: the ordinary test pattern rule carries LINK_CONF_STAMP like
-# the EXECUTABLE (a LIBS/FONTS_LIBS-only change must re-link test binaries
+# Audit #26: the ordinary test link carries LINK_CONF_STAMP like the
+# EXECUTABLE (a LIBS/FONTS_LIBS-only change must re-link test binaries
 # too). The recipe names its inputs explicitly (never $^) so the stamp
 # file can never leak into the linker command line.
-$(BUILDDIR)/tests/%: $(TESTDIR)/%.cpp $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP) | $(VERSION_HEADER)
+# M62 (P0): the executable now links the PERSISTENT TEST OBJECT, not the
+# test source — a Runtime-object change relinks affected binaries with
+# ZERO test-TU recompiles; a test-source/private-header change compiles
+# exactly that test object and relinks exactly that test.
+$(BUILDDIR)/tests/%: $(TEST_OBJECT_DIR)/%.o $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP)
 	@mkdir -p $(BUILDDIR)/tests
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $(TEST_OBJECT_DIR)/$*.o \
 		$(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LIBS) $(FONTS_LIBS)
 
 # Run one battery with per-test timeout + PASS/FAIL lines + exit status.
@@ -1123,21 +1163,20 @@ $(MEGABATCH_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
 -include $(QUICKJS_OBJECTS:.o=.d)
 -include $(BUILDDIR)/jni/bionic_compat.d
 -include $(BUILDDIR)/jni/pthread_shadow.d
-# M61 (#612 section 3): the ordinary Static battery test depfiles. The test
-# pattern rule compiles with -MMD -MP (CXXFLAGS) and emits
-# $(BUILDDIR)/tests/<name>.d next to each binary, but those files were
-# never included here — a header included only by a test TU could change
-# while its test binary silently stayed stale (reproduced on this tree:
-# touch src/dex/anim_exec_law.h -> `make build/tests/t9_anim_exec_test`
-# reported up-to-date in 0.10s with an identical executable hash, while
-# build/tests/t9_anim_exec_test.d is the ONLY depfile in the tree listing
-# that header). The dev-so and support-so lanes already include their test
-# depfiles (below); the ordinary Static lane now does too. -include
-# tolerates depfiles that do not exist yet (the first build has no .d; the
-# .cpp prerequisite covers that build), and a test-private header still
-# invalidates ONLY the tests whose own .d lists it — never the whole
-# battery.
--include $(addprefix $(BUILDDIR)/tests/,$(TEST_BATTERY:=.d))
+# M61 (#612 section 3) + M62: the ordinary Static battery test depfiles.
+# M61 proved the original defect (the test .d files were never included —
+# a test-private header edit left a silently stale binary) and wired the
+# include; M62 moved the .d with the persistent test objects (see the
+# M62 block above TEST_BATTERY). -include tolerates depfiles that do not
+# exist yet (the first build has no .d; the .cpp prerequisite covers that
+# build), and a test-private header still invalidates ONLY the tests whose
+# own .d lists it — never the whole battery.
+# M62 (P0): the test depfiles moved with the persistent test objects —
+# they are emitted at $(BUILDDIR)/tests/obj/<name>.d beside each object
+# (the old one-step rule emitted $(BUILDDIR)/tests/<name>.d beside the
+# binary). Same M61 semantics: a header listed only by a test TU's .d
+# invalidates exactly that test object — never the whole battery.
+-include $(addprefix $(TEST_OBJECT_DIR)/,$(TEST_BATTERY:=.d))
 
 # GOLDEN-03 §12: reusable resource trace facility (resource -> chain -> value)
 resource_trace:

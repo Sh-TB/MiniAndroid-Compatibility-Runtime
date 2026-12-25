@@ -333,21 +333,41 @@ class DepIndex:
 
 
 def object_to_tu(target: str) -> str | None:
-    """build/dex/mutf8.o (or build_dev/...) → src/dex/mutf8.cpp."""
+    """build/dex/mutf8.o (or build_dev/...) → src/dex/mutf8.cpp.
+
+    M62: test objects (build*/tests/obj/<name>.o) are deliberately NOT
+    mapped here — they are test translation units, not core Runtime TUs;
+    mapping them to src/tests/obj/... would fabricate a nonexistent source
+    path. test_target_name() classifies them instead."""
     t = normalize_dep_path(target)
     for prefix in ("build/", "build_dev/"):
         if t.startswith(prefix):
-            return "src/" + t[len(prefix):][:-len(".o")] + ".cpp" \
-                if t.endswith(".o") else None
+            if not t.endswith(".o"):
+                return None
+            # test objects live under <prefix>tests/obj/ — not core TUs
+            rest = t[len(prefix):]
+            if rest.startswith("tests/"):
+                return None
+            return "src/" + rest[:-len(".o")] + ".cpp"
     return None
 
 
 def test_target_name(target: str) -> str | None:
-    """build/tests/foo_test (a linked test binary's .d target) → 'foo_test'."""
+    """A test's .d target → the battery test name.
+
+    M62 persistent test objects: build/tests/obj/foo_test.o → 'foo_test'
+    (the object's .d lists the test TU's header dependencies — exactly what
+    the reverse closure needs). The legacy one-step rule's shape
+    (build/tests/foo_test, the binary itself as .d target) stays recognized
+    so a tree with pre-M62 depfiles keeps resolving."""
     t = normalize_dep_path(target)
     for prefix in ("build/tests/", "build_dev/tests/"):
-        if t.startswith(prefix) and not t.endswith(".o"):
-            return t[len(prefix):]
+        if t.startswith(prefix):
+            rest = t[len(prefix):]
+            if rest.endswith(".o") and rest.startswith("obj/"):
+                return rest[len("obj/"):-len(".o")]
+            if not rest.endswith(".o") and "/" not in rest:
+                return rest
     return None
 
 

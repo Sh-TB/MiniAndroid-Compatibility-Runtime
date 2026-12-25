@@ -575,10 +575,19 @@ def _run_focused_support_so(tests, timeout, objects, header):
 
 def cmd_run_apk(apk, *args):
     print("[run-apk] production profile build (required for L3 fidelity)")
-    rc, dt = run(MAKE + ["all", "-j1"], timeout=2400)
+    # M62 (#612 audit #4C): the build is PINNED to the production profile.
+    # The old call inherited the environment: an exported DEV=1/UBSAN=1
+    # made `make all` populate build_dev/build_ubsan while this command
+    # then executed the STALE ./build/miniandroid — a profile/binary
+    # mismatch. Command-line DEV=/UBSAN= (empty) override the environment
+    # and match the executed binary's resolved BUILDDIR (build/).
+    rc, dt = run(MAKE + ["DEV=", "UBSAN=", "all", "-j2"], timeout=2400)
     print(f"  build rc={rc}  {dt:.1f}s")
     if rc:
         return EXIT_TIMEOUT if rc == EXIT_TIMEOUT else EXIT_FAIL
+    if not os.path.isfile("./build/miniandroid"):
+        print("  ! production binary ./build/miniandroid missing after build")
+        return EXIT_FAIL
     rc, dt = run(["./build/miniandroid", "run", apk, "--max-seconds", "70",
                   "--frames", "3", "--frame-delay", "400",
                   "--dump-view-tree", *args], timeout=600)

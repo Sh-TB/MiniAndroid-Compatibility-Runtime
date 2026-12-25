@@ -166,6 +166,8 @@ SAMPLE_DEP_TEXT = (
     "build/tests/s248_sqlite_cursor_contract_test: "
     "tests/s248_sqlite_cursor_contract_test.cpp "
     "tests/../src/storage/sqlite_shadow.h\n"
+    "build/tests/obj/s239_wave_stack_audit_test.o: "
+    "tests/s239_wave_stack_audit_test.cpp src/dex/dalvik_engine_impl.h\n"
 )
 
 
@@ -213,12 +215,29 @@ class TestDepParsing(unittest.TestCase):
                          "src/dex/mutf8.cpp")
         self.assertIsNone(selection.object_to_tu("src/dex/mutf8.h"))
         self.assertIsNone(selection.object_to_tu("build/tests/foo"))
+        # M62 persistent test objects are TEST translation units — never
+        # mapped to a (nonexistent) src/tests/obj/*.cpp core TU.
+        self.assertIsNone(selection.object_to_tu(
+            "build/tests/obj/s248_sqlite_cursor_contract_test.o"))
+        self.assertIsNone(selection.object_to_tu(
+            "build_dev/tests/obj/t9_anim_exec_test.o"))
 
     def test_test_target_name(self):
         self.assertEqual(
             selection.test_target_name("build/tests/s248_sqlite_cursor_contract_test"),
             "s248_sqlite_cursor_contract_test")
         self.assertIsNone(selection.test_target_name("build/dex/mutf8.o"))
+        # M62: the persistent test OBJECT's .d target resolves to the test
+        # name (a changed header now reaches the test through the object's
+        # depfile, not the old binary-shape depfile).
+        self.assertEqual(
+            selection.test_target_name(
+                "build/tests/obj/s248_sqlite_cursor_contract_test.o"),
+            "s248_sqlite_cursor_contract_test")
+        self.assertEqual(
+            selection.test_target_name(
+                "build_dev/tests/obj/t9_anim_exec_test.o"),
+            "t9_anim_exec_test")
 
 
 class TestReverseClosure(unittest.TestCase):
@@ -239,6 +258,16 @@ class TestReverseClosure(unittest.TestCase):
         closure = selection.reverse_closure("src/storage/sqlite_shadow.h", idx)
         self.assertIn("src/dex/a.cpp", closure.tus)
         self.assertIn("s248_sqlite_cursor_contract_test", closure.tests)
+
+    def test_m62_persistent_test_object_depfile_reaches_the_test(self):
+        # M62: the test TU's header dependencies are recorded by the
+        # persistent test OBJECT's depfile (build/tests/obj/<name>.d) — a
+        # changed header must reach the test through that shape.
+        idx = self._index()
+        closure = selection.reverse_closure("src/dex/dalvik_engine_impl.h", idx)
+        self.assertIn("s239_wave_stack_audit_test", closure.tests)
+        self.assertNotIn("src/tests/obj/s239_wave_stack_audit_test.cpp",
+                         closure.tus)  # never a fabricated src/tests/ path
 
     def test_unknown_header_has_no_consumers(self):
         idx = self._index()

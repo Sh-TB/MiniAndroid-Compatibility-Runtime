@@ -110,8 +110,13 @@ def main():
     with open(exe, "w") as f:
         f.write(FAKE_EXE)
     os.chmod(exe, 0o755)
-    with open(exe + ".d", "w") as f:
-        f.write("%s: tests/%s.cpp src/core1.h\n" % (name, name))
+    # M62 persistent test objects: the test .d is emitted beside the
+    # OBJECT at <builddir>/tests/obj/<name>.d (the real Makefile's object
+    # rule compiles with -MMD -MP and -o tests/obj/<name>.o).
+    testobjdir = os.path.join(tests, "obj")
+    os.makedirs(testobjdir, exist_ok=True)
+    with open(os.path.join(testobjdir, name + ".d"), "w") as f:
+        f.write("%s.o: tests/%s.cpp src/core1.h\n" % (name, name))
     for o in ("core1", "core2"):
         with open(os.path.join(objs, o + ".d"), "w") as f:
             f.write("%s.o: src/%s.cpp src/%s.h\n" % (o, o, o))
@@ -681,7 +686,7 @@ class TestBuilddir(unittest.TestCase):
         self.assertTrue(os.path.isdir(
             os.path.join(self.repo.root, "miniandroid", "build_dev", "tests")))
         self.assertTrue(os.path.isfile(os.path.join(
-            self.repo.root, "miniandroid", "build_dev", "tests",
+            self.repo.root, "miniandroid", "build_dev", "tests", "obj",
             "alpha_ok_test.d")))
         self.assertFalse(os.path.exists(self.repo.exe_path("alpha_ok_test",
                                                            "build_dev")))

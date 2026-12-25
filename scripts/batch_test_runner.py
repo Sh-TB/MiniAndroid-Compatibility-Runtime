@@ -473,7 +473,7 @@ def deps_digest(makedir, builddir, name, max_deps=256):
     122-test battery would re-run from scratch each invocation. Cross-test
     inputs (core TUs, headers, Makefile flags) are covered by the git
     HEAD + dirty-diff + make-plan components instead."""
-    d_path = os.path.join(makedir, builddir, "tests", name + ".d")
+    d_path = os.path.join(makedir, builddir, "tests", "obj", name + ".d")
     test_d = _sha_file(d_path)
     if test_d is None:
         return None, None
