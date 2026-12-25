@@ -630,6 +630,22 @@ $(BUILDDIR)/framework/android_shadows.o: $(SRCDIR)/framework/android_shadows.cpp
 	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 
+# M61 (#612 sec.11/12): the four MEASURED heavy generic-rule TUs join the
+# CONT-37 -g0 contract (same optimization level, debug sections dropped for
+# THESE TUs only; .text byte-equality proven per TU — see
+# evidence/i790/m61). Their objects carried 20.4/14.4/9.9/9.0 MB of debug
+# sections (99:1..139:1 debug:text) into every static link — the
+# production executable was 112.2 MB of which 98.5 MB was debug info.
+$(BUILDDIR)/runtime/execution_engine.o: $(SRCDIR)/runtime/execution_engine.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+$(BUILDDIR)/runtime/application_runtime.o: $(SRCDIR)/runtime/application_runtime.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+$(BUILDDIR)/webview/webview_engine.o: $(SRCDIR)/webview/webview_engine.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+
 $(BUILDDIR)/jni/bionic_compat.o: $(SRCDIR)/jni/bionic_compat.c
 	@mkdir -p $(dir $@)
 	gcc -O2 -fPIC -MMD -MP -c -o $@ $<
@@ -648,7 +664,7 @@ $(BUILDDIR)/quickjs/%.o: $(QUICKJS_DIR)/%.c
 
 $(BUILDDIR)/main.o: $(MAIN_SOURCE)
 	@mkdir -p $(BUILDDIR)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 # Tests
 # ===== ISSUE-612 WAVE-2: independent module build targets (Phase 3) =====
@@ -1309,6 +1325,19 @@ $(SUPPORT_SO_THUNK_PIC): $(SRCDIR)/jni/native_thunk.S
 
 # The .so carries the system libs as DT_NEEDED so a test executable needs
 # NOTHING but its own TU + this library at link time.
+# M61: the three heavy TUs mirror their production -g0 contract in the
+# PIC lane (the lane's law: same per-TU contracts as production, only
+# -fPIC added) — the shared .so carried the same ~45 MB of debug mass.
+$(SUPPORT_SO_DIR)/objects/runtime/execution_engine.o: $(SRCDIR)/runtime/execution_engine.cpp $(CXX_CONF_STAMP)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+$(SUPPORT_SO_DIR)/objects/runtime/application_runtime.o: $(SRCDIR)/runtime/application_runtime.cpp $(CXX_CONF_STAMP)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+$(SUPPORT_SO_DIR)/objects/webview/webview_engine.o: $(SRCDIR)/webview/webview_engine.cpp $(CXX_CONF_STAMP)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+
 $(SUPPORT_SO_LIB): $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PIC) $(LINK_CONF_STAMP)
 	@mkdir -p $(SUPPORT_SO_DIR)
 	$(CXX) -shared -o $@ $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PIC) \
