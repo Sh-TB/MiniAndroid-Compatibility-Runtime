@@ -1,0 +1,47 @@
+section,case,baseline,improved,unit,evidence
+1 clean build,"fresh clean production make -j2 all (M61 tip 4641ebef, pre-M62)",418.05 (user 594.6 sys 18.8; maxrss 1.30GB; 102 compiler invocations),see m62 final clean build row,s,logs/baseline_clean_build.log(.time)
+1 clean build,warm no-op make all (post-baseline),0.129 / 0.096 / 0.096 (3 runs),unchanged by M62 (test-rule scope only),s,logs/baseline_noop_[123].log.time
+2 persistent test objects,Runtime leaf edit (touch src/dex/mutf8.cpp) + 3-test rebuild BEFORE (M61 one-step rule),16.3 s wall (1 legit recompile + 3 test-TU recompiles; maxrss 696MB),2.6 s wall (1 legit recompile + 3 pure LINKS; 0 test-TU compiles; maxrss 137MB) = 6.3x,s,logs/p0a_before_runtime_edit3.* + p0a_after_runtime_edit3.*
+2 persistent test objects,same A/B: g++ driver invocations carrying a test .cpp,3,0,count,same logs
+3 depgraph matrix,S1 leaf edit: planned core compiles (make all),1 (+main.o in -n only: FORCE-chain over-approximation; real build compiles 0 extra),1,s,logs/depgraph/s1_*
+3 depgraph matrix,S2 unrelated edit (audio_engine.cpp): unrelated test binaries rebuilt / t9 hash,3 relinks / byte-identical,unchanged (correct: closure relink only; TU untouched),,logs/depgraph/s2_*
+3 depgraph matrix,S3 test-private header (anim_exec_law.h): test-object compiles / core compiles,n/a,1 test object + 1 link; 0 core compiles,,logs/depgraph/s3_*
+3 depgraph matrix,S5 shared header (dalvik_engine_impl.h): core dependents rebuilt / test consumers rebuilt / non-consumer t9,n/a,18 core + both test consumers (s239 s652) recompile; t9 relinks only (0 recompile),,logs/depgraph/s5_t3.dry
+3 depgraph matrix,S6 compiler identity (CXX=g++-14): planned recompiles,n/a,93 (full C++ set) + 1 link,,logs/depgraph/s6_t9.dry
+3 depgraph matrix,S7 DEV=1 profile isolation: production-tree references in DEV build,n/a,0 (own BUILDDIR + own objects),,logs/depgraph/s7_dev.dry
+3 depgraph matrix,S8 LIBS-only change (FONTS_LIBS): recompiles / relinks,n/a,0 / 1,,logs/depgraph/s8_t9.dry
+3 depgraph matrix,S9 fresh BUILDDIR: cross-tree references / own compiles,n/a,0 / 93,,logs/depgraph/s9_fresh.dry
+3 depgraph matrix,ABI probe: member-add to DalvikExecutionEngine,n/a,all 18 core dependents + both test consumers planned; real rebuild verified; reverted,,logs/depgraph/abi_probe.*
+4 g0 extension,14 next-tier TUs: .text/.rodata/.data/.eh_frame byte-equality gate,n/a,14/14 PASS (identical codegen),,g0_gate_results.json + logs/g0_gate_run.log
+4 g0 extension,14-TU sequential compile,112.3,74.5 (-34%),s,logs/g0_gate_run.log
+4 g0 extension,14 object sizes (sum),105.5 MB,4.8 MB,,g0_gate_results.json
+4 g0 extension,production executable,81.7 MB (M61 state),48.2 MB (-41%),,stat build/miniandroid
+4 g0 extension,battery test binaries (per member),~78 MB,47.3-51.3 MB (t9/s130/simple/s239 measured),,logs/g0_test_core.log
+4 g0 extension,rebuild+relink after adoption (14 objects),n/a,51.2 s,,logs/g0_rebuild14.*
+4 g0 extension,gates after adoption,n/a,CORE 4/4 PASS; LAW spots 4/4 PASS (s239 s652 t9 s130),,logs/g0_test_core.log
+4c split dwarf,SPLITDWARF=1 full build (exe; dwo sidecars; tree total),n/a,exe 40.2 MB + 53.2 MB .dwo (93 files); build_sd 161.9 MB; wall 398.3 s,,logs/splitdwarf_build2.*
+4c split dwarf,all-no-debug floor (accidental first probe: -gsplit-dwarf WITHOUT -g),n/a,exe 14.3 MB; build tree 46.2 MB (the -O2 code-size floor),,logs/splitdwarf_build.*
+4c split dwarf,default comparison at same tree state,exe 81.7->48.2 MB (embedded),split-dwarf exe 40.2 MB but +53.2 MB sidecars (report BOTH),,see M62_CAMPAIGN.md
+5 defects,config-stamp parallel write race (4 stamps),fixed-name $@.tmp (M61 latent),$@.tmp.$$PPID (unique per writer),,Makefile diff (6ed02e7e)
+5 defects,CMake battery: missing group / missing source / duplicates,WARNING + silent shrink,FATAL_ERROR (configure fails),,CMakeLists.txt (6ed02e7e-adjacent; neg tests in logs/cmake_neg*.txt via session log)
+5 defects,CMake reconfigure on Makefile membership edit,manual reconfigure needed,automatic (CMAKE_CONFIGURE_DEPENDS; 123->124 members proven),,CMakeLists.txt
+5 defects,CMake version header stale-HEAD hazard,stale HEAD could persist across commits,always-run write-if-changed target,,CMakeLists.txt
+5 defects,dev.py run-apk profile pinning,inherited DEV=1/UBSAN=1 could execute stale ./build/miniandroid,pinned DEV= UBSAN= + binary existence check,,dev.py (68b548c6)
+5 defects,stale '(make test-all -j1)' hints (4 sites),misleading post-M61 route,safe-sequential-runner wording (69/69 + 16/16 self-tests),,dev.py + selection.py (6ed02e7e)
+5 defects,M61 PIC explicit-rule override warnings (3 per invocation),3 warnings,0 (unified target-specific CXXFLAGS; byte-identical object proven),,logs/pic_g0_unify_proof.txt
+7 linker,GNU ld 2.44 pure exe link (median of 3),0.50 s (exe 48206488 B),kept as default,,logs/linker_times.txt + linker_ab_summary.txt
+7 linker,lld 19.1.7 pure exe link (median of 3),n/a,0.13 s (3.8x; exe +0.27 MB; s130 output byte-identical),,same
+7 linker,mold 2.40.1 pure exe link (median of 3),n/a,0.13 s (3.8x; exe +1.37 MB; s130 output byte-identical),,same
+8 ccache,no-cache clean -j2 all,418.1 s,,-,logs/baseline_clean_build.*
+8 ccache,cold cache clean build (CXX='ccache g++'),411.3 s (cache fill ~neutral; 93 misses; 27 MB cache),,logs/ccache_cold.*
+8 ccache,warm full rebuild (make clean + all),17.6 s (23.7x; 93/93 cache hits),,logs/ccache_warm.*
+8 ccache,second fresh worktree same cache,17.5 s (cross-worktree reuse proven; CCACHE_NOHASHDIR=1),,logs/ccache_worktree2.*
+6 compiler,GCC 14.2 baseline (clean -j2 all),418.05 s,BLOCKED: GCC 14.4/15.3/16.2 not installable (no packages in trixie repos; no root),s,logs/baseline_clean_build.*
+6 compiler,clang 19.1.7 (clean -j2 all),n/a,see logs/clang_build3.* (result recorded post-run),s,logs/clang_build3.*
+9 jobs,-j2 clean build,418.1 s (tree peak RSS 2.30 GB),safe default on 2 vCPU / 3.9 GB,,logs/baseline_clean_build.*
+9 jobs,-j3,n/a,see M62_CAMPAIGN.md (OOM probe),,see campaign doc
+11 battery,"full 122-member regression (dev.py test regression, sequential runner)",M61: 739 s total / 656.8 s build phase (their session),"1157.9 s total / 1143.0 s build phase - INCLUDES the one-time 541 s core rebuild (config-identity transition after the ccache experiments, not an M62 regression); excluding it ~602 s for 122 object-compile+link cycles (median 6 s/test; binaries 48 MB vs 78 MB); execution 1.0 s; fingerprint_plan 12.1 s; min_free disk 3.18 GB",s,logs/battery_full.* + t282_work/canonical_regression/
+11 battery,battery verdict,M61: 121/122 (known m49_wave4),"121 PASS / 1 FAIL (m49_wave4_fragment_pipeline_law_test - the EXACT documented pre-existing I3b+T4 signature, preserved unfixed per directive)",,t282_work/canonical_regression/ledger.json
+10 focused,"1 selected test (test-source edit, warm DEV tree)",> 8 s (M60-era estimate n/a),2.1 s (object compile + link + run),s,logs/focused_1test_warm.*
+10 focused,"3 selected tests (jdk.cpp Runtime edit, warm)",11.1 s (M60 measurement),12.6 s (selector 0.4 + TU -O0 recompile 8.1 + 3 links+runs 4.1); cold first run 209.8 s (one-time -O0 DEV closure),s,logs/focused_3tests_*.log*
+10 focused,"10 selected tests (10 test-source edits, warm)",n/a,"33.9 s, 10/10 PASS",s,logs/focused_10tests_warm.*

@@ -1,0 +1,8 @@
+command: make SPLITDWARF=1 BUILDDIR=build_sd -j2 all
+wall_s: 384.214
+user_s: 550.768
+sys_s: 17.154
+maxrss_kb: 1296576
+sampled_tree_peak_rss_kb: 2295648
+exit_code: 0
+date_utc: 2026-12-25T21:42:16Z

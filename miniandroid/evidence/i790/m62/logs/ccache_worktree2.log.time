@@ -1,0 +1,8 @@
+command: make -j2 CXX=ccache g++ CCACHE_BASEDIR=/tmp/m62wt2/miniandroid CCACHE_NOHASHDIR=1 all
+wall_s: 17.462
+user_s: 19.631
+sys_s: 1.043
+maxrss_kb: 344284
+sampled_tree_peak_rss_kb: 354544
+exit_code: 0
+date_utc: 2026-12-25T22:07:29Z

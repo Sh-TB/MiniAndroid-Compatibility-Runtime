@@ -1,0 +1,7 @@
+job1 rc=1
+job2 rc=0
+job3 rc=0
+wall=101s
+               total        used        free      shared  buff/cache   available
+Mem:           3.9Gi       719Mi       3.2Gi        52Ki       168Mi       3.2Gi
+Swap:             0B          0B          0B

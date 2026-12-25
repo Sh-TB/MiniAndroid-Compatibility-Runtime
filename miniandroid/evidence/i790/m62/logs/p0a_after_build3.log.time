@@ -1,0 +1,8 @@
+command: make build/tests/t9_anim_exec_test build/tests/s652_arrayadapter_addall_store_law_test build/tests/s239_wave_stack_audit_test
+wall_s: 16.528
+user_s: 15.382
+sys_s: 1.147
+maxrss_kb: 713424
+sampled_tree_peak_rss_kb: 719848
+exit_code: 0
+date_utc: 2026-12-25T21:20:01Z
