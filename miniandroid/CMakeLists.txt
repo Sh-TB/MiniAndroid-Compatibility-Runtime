@@ -266,20 +266,25 @@ target_link_libraries(miniandroid PRIVATE miniandroid_core miniandroid_quickjs m
 # ISSUE-607 item 8 (W22): ONE generated version/commit header (VERSION + git
 # HEAD) into the binary dir (never the source tree). Mirrors the Makefile's
 # version-header rule so both build systems pin the same identity.
+# M62 (#612 audit #4E): the old `add_custom_command(OUTPUT ...)` only reran
+# when VERSION / the generator script changed mtimes — reusing a CMake binary
+# dir across a commit switch left a STALE git HEAD baked into the header
+# (the Makefile path had the same hazard before M61's .id fast path). The
+# check is now an ALWAYS-RUN custom target: the generator is write-if-changed
+# (it compares against the existing header and returns without touching
+# mtime when the identity is identical), so consumers rebuild ONLY on a real
+# VERSION/HEAD change while the header can never retain an outdated commit.
 set(MINIANDROID_GENERATED_DIR ${CMAKE_BINARY_DIR}/generated)
 set(MINIANDROID_VERSION_HEADER ${MINIANDROID_GENERATED_DIR}/miniandroid_version.h)
-add_custom_command(
-    OUTPUT ${MINIANDROID_VERSION_HEADER}
+add_custom_target(version-header
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MINIANDROID_GENERATED_DIR}
     COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_version_header.py
             --version-file ${CMAKE_CURRENT_SOURCE_DIR}/VERSION
             --out ${MINIANDROID_VERSION_HEADER}
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/VERSION
-            ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_version_header.py
-    COMMENT "Generating authoritative version/commit header (ISSUE-607 item 8)"
+    BYPRODUCTS ${MINIANDROID_VERSION_HEADER}
+    COMMENT "Checking version/commit header (regenerates on VERSION/HEAD change; M62 audit #4E)"
     VERBATIM
 )
-add_custom_target(version-header DEPENDS ${MINIANDROID_VERSION_HEADER})
 target_include_directories(miniandroid PRIVATE ${MINIANDROID_GENERATED_DIR})
 add_dependencies(miniandroid version-header)
 
@@ -507,6 +512,13 @@ if(BUILD_TESTS)
 
     file(READ "${CMAKE_CURRENT_SOURCE_DIR}/Makefile" _mkfile)
     string(REGEX REPLACE "\\\\\r?\n" " " _mkfile "${_mkfile}")
+    # M62 (#612 audit #4D): the Makefile is the battery's single source of
+    # truth, but file(READ) is invisible to CMake's dependency scanner — an
+    # already-configured tree silently kept the OLD battery after a Makefile
+    # membership edit. Registering it in CMAKE_CONFIGURE_DEPENDS makes the
+    # next build re-configure automatically.
+    set_property(DIRECTORY APPEND PROPERTY
+        CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Makefile")
 
     set(_battery_tests "")
     foreach(_grp TEST_CORE TEST_HOSTILE TEST_LAW)
@@ -522,10 +534,27 @@ if(BUILD_TESTS)
                 endif()
             endforeach()
         else()
-            message(WARNING "ISSUE-607 parity: ${_grp} not found in Makefile")
+            # M62 (#612 audit #4D): a missing group used to be a WARNING and
+            # the tree configured with a silently SMALLER CTest battery — a
+            # false-green path for battery maintenance. Hard-fail instead.
+            message(FATAL_ERROR
+                "ISSUE-607 parity: TEST group ${_grp} not found in Makefile — "
+                "refusing to configure a silently smaller CTest battery")
         endif()
     endforeach()
+    # M62 (#612 audit #4D): duplicates used to be silently deduplicated —
+    # a test listed in two groups is a Makefile classification error and
+    # must fail configuration, not silently shrink the battery.
+    list(LENGTH _battery_tests _battery_len_raw)
     list(REMOVE_DUPLICATES _battery_tests)
+    list(LENGTH _battery_tests _battery_len_dedup)
+    if(NOT _battery_len_raw EQUAL _battery_len_dedup)
+        message(FATAL_ERROR
+            "ISSUE-607 parity: duplicate battery test names across "
+            "TEST_CORE/TEST_HOSTILE/TEST_LAW (raw ${_battery_len_raw} != "
+            "deduplicated ${_battery_len_dedup}) — fix the Makefile "
+            "classification; refusing to silently shrink the battery")
+    endif()
 
     set(_battery_missing "")
     set(_battery_targets "")
@@ -562,7 +591,13 @@ if(BUILD_TESTS)
         list(APPEND _battery_targets ${_t})
     endforeach()
     if(_battery_missing)
-        message(WARNING "ISSUE-607 parity: battery entries with no tests/<name>.cpp: ${_battery_missing}")
+        # M62 (#612 audit #4D): a battery entry without a tests/<name>.cpp
+        # used to be a WARNING + silent skip — the CTest battery silently
+        # shrank. Hard-fail instead: membership parity is a hard contract.
+        message(FATAL_ERROR
+            "ISSUE-607 parity: battery entries with no tests/<name>.cpp: "
+            "${_battery_missing} — refusing to configure a silently smaller "
+            "CTest battery")
     endif()
     list(LENGTH _battery_tests _battery_n)
     message(STATUS "ISSUE-607 parity: registered ${_battery_n} battery tests with CTest (source of truth: Makefile TEST_CORE/TEST_HOSTILE/TEST_LAW)")
