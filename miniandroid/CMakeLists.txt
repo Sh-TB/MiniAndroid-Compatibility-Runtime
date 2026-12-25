@@ -242,7 +242,12 @@ add_executable(miniandroid
     src/main.cpp
 )
 
-target_link_libraries(miniandroid PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native)
+# M61: miniandroid_thunk linked DIRECTLY — OBJECT libraries place their
+# files on the link line of DIRECT consumers only (a PUBLIC link on the
+# OBJECT miniandroid_native does NOT propagate the thunk's objects
+# transitively; measured: the exe link died on `miniandroid_native_thunk`
+# until this became a direct dependency).
+target_link_libraries(miniandroid PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native miniandroid_thunk)
 
 # ISSUE-607 item 8 (W22): ONE generated version/commit header (VERSION + git
 # HEAD) into the binary dir (never the source tree). Mirrors the Makefile's
@@ -309,11 +314,20 @@ add_library(miniandroid_quickjs OBJECT ${MINIANDROID_QUICKJS_SOURCES})
 # (dlopen_exec.cpp.o -> miniandroid_native_thunk), so they must exist for ANY
 # target linking the core archive, not only the miniandroid executable.
 # Shared OBJECT library: compiled once, reused everywhere.
-add_library(miniandroid_native OBJECT
+# M61 (#612 section 5): the thunk assembly moved into its own OBJECT
+# library so the TEST graph can reuse the SAME thunk objects (BUILD_TESTS=ON
+# used to compile native_thunk.S a second time inside
+# miniandroid_test_native). miniandroid_native links it PUBLIC — the
+# production executable receives the IDENTICAL object set as before.
+add_library(miniandroid_thunk OBJECT
     ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/native_thunk.S
+)
+add_library(miniandroid_native OBJECT
     ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/bionic_compat.c
     ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/pthread_shadow.c
 )
+# (the thunk is a direct dependency of every native consumer instead of a
+# PUBLIC link here: OBJECT-library objects do not propagate transitively)
 
 # ============== EXP-002 Executable (Class Resolution) ==============
 add_executable(miniandroid_exp002 EXCLUDE_FROM_ALL
@@ -380,7 +394,7 @@ add_executable(miniandroid_megabatch EXCLUDE_FROM_ALL
     src/exp007_012_megabatch_main.cpp
 )
 
-target_link_libraries(miniandroid_megabatch PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native)
+target_link_libraries(miniandroid_megabatch PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native miniandroid_thunk)
 
 # Install targets
 install(TARGETS miniandroid
@@ -459,15 +473,23 @@ if(BUILD_TESTS)
     # registered while the Makefile advertised the battery — a green ctest hid
     # every unrun test.) A test added to the Makefile therefore appears in
     # CTest automatically; it cannot silently disappear.
-    # OBJECT (not STATIC) so the QuickJS/thunk objects land directly on each
-    # test's link line — a static archive here would be processed BEFORE
-    # miniandroid_core's webview_engine references to the JS_* symbols and the
-    # link would fail with undefined references.
-    add_library(miniandroid_test_native OBJECT
-        ${MINIANDROID_QUICKJS_SOURCES}
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/native_thunk.S
-    )
-    target_link_libraries(miniandroid_test_native PUBLIC miniandroid_core)
+    # M61 (#612 section 5): this target used to be an OBJECT library that
+    # listed ${MINIANDROID_QUICKJS_SOURCES} + native_thunk.S AGAIN — every
+    # BUILD_TESTS=ON tree compiled the five QuickJS C files and the thunk
+    # a SECOND time (the runtime's own miniandroid_quickjs /
+    # miniandroid_native already compile them). It is now an INTERFACE
+    # library carrying the ALREADY-BUILT object libraries to each test:
+    # miniandroid_thunk (thunk.S, once), miniandroid_quickjs (5 C files,
+    # once) and the miniandroid_core archive. The QuickJS/thunk objects
+    # still land DIRECTLY on each test's link line — a static archive here
+    # would be processed BEFORE miniandroid_core's webview_engine
+    # references to the JS_* symbols and the link would fail with
+    # undefined references (that trap is why OBJECT libraries, not one
+    # STATIC archive, remain the carriers). Per-test object set is
+    # identical to the previous graph; each source now compiles ONCE per
+    # configured tree.
+    add_library(miniandroid_test_native INTERFACE)
+    target_link_libraries(miniandroid_test_native INTERFACE miniandroid_core)
 
     file(READ "${CMAKE_CURRENT_SOURCE_DIR}/Makefile" _mkfile)
     string(REGEX REPLACE "\\\\\r?\n" " " _mkfile "${_mkfile}")
@@ -499,7 +521,12 @@ if(BUILD_TESTS)
             continue()
         endif()
         add_executable(${_t} tests/${_t}.cpp)
-        target_link_libraries(${_t} PRIVATE miniandroid_test_native)
+        # M61: the QuickJS/thunk OBJECT libraries are linked DIRECTLY by
+        # each test (OBJECT-library objects reach DIRECT consumers only —
+        # through an INTERFACE carrier they silently vanish from the link
+        # line and the link dies on JS_*/miniandroid_native_thunk). The
+        # core ARCHIVE still arrives transitively via test_native.
+        target_link_libraries(${_t} PRIVATE miniandroid_test_native miniandroid_quickjs miniandroid_thunk)
         if(_t STREQUAL "s225m_wave_law_test")
             # Makefile: this test also links pthread_shadow.o so its POSIX
             # error-semantics laws run against the shadow registry.
