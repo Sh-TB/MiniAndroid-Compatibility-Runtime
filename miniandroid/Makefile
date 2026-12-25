@@ -101,8 +101,18 @@ LIBS = -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsnd
 # W15 (#627 D-04/H-02): std::filesystem lives in libstdc++fs on GCC < 9
 # (Debian 10 / g++-8). Version-conditional — newest libstdc++ may not
 # ship the archive, so never add it unconditionally.
-GCC_MAJOR := $(shell $(CXX) -dumpversion 2>/dev/null | cut -d. -f1)
-ifeq ($(shell test "$(GCC_MAJOR)" -lt 9 && echo yes),yes)
+# M61 (#612 section 7): ONE shell expansion fetches BOTH compiler
+# identities (was: g++ started twice — the GCC_MAJOR -dumpversion query
+# here plus the CXX_VERSION -dumpfullversion query further down — and a
+# `test` shell for the <9 comparison). GCC_MAJOR is now Make-string
+# derived from the full version: `$(word 1,$(subst ., ,14.2.0))` = 14;
+# the filter-based comparison keeps the exact old semantics (empty/
+# unparseable version -> no -lstdc++fs, exactly like the failed `test`).
+TOOLCHAIN_VERSIONS := $(shell _v1=$$($(CXX) -dumpfullversion 2>/dev/null || $(CXX) -dumpversion 2>/dev/null); _v2=$$(gcc -dumpfullversion 2>/dev/null || gcc -dumpversion 2>/dev/null); printf '%s %s' "$$_v1" "$$_v2")
+CXX_VERSION := $(word 1,$(TOOLCHAIN_VERSIONS))
+CC_VERSION := $(word 2,$(TOOLCHAIN_VERSIONS))
+GCC_MAJOR := $(word 1,$(subst ., ,$(CXX_VERSION)))
+ifneq ($(filter 1 2 3 4 5 6 7 8,$(GCC_MAJOR)),)
 LIBS += -lstdc++fs
 endif
 ifeq ($(MINIANDROID_HAVE_WEBP),1)
@@ -367,16 +377,30 @@ JSON_INCLUDE = -I$(JSON_DIR)/include
 # Per-rule literal suffixes (CONT-37 -g0, WAVE-7 params, tier -O1) are
 # frozen contracts layered on the variable config; they cannot change
 # through variables, so the base-config fingerprint covers them.
-CXX_VERSION := $(shell $(CXX) -dumpfullversion 2>/dev/null || $(CXX) -dumpversion 2>/dev/null)
-CC_VERSION := $(shell gcc -dumpfullversion 2>/dev/null || gcc -dumpversion 2>/dev/null)
-CXX_CONF_HASH := $(shell printf '%s' "cxx=$(CXX)|v=$(CXX_VERSION)|flags=$(CXXFLAGS)|inc=$(INCLUDES)|$(JSON_INCLUDE)" | sha256sum | cut -c1-16)
-CC_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC -MMD -MP" | sha256sum | cut -c1-16)
-QJS_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=$(QUICKJS_CFLAGS)" | sha256sum | cut -c1-16)
-LINK_CONF_HASH := $(shell printf '%s' "ld=$(CXX)|v=$(CXX_VERSION)|$(CXXFLAGS)|-rdynamic|libs=$(LIBS) $(FONTS_LIBS)" | sha256sum | cut -c1-16)
+# M61 (#612 section 7): the FIVE configuration hashes in ONE shell
+# expansion (was: five separate printf|sha256sum|cut pipelines = 15 process
+# launches per Make process, on every invocation including no-ops). The
+# hash INPUT BYTES are identical to the previous separate pipelines — the
+# inner arguments are double-quoted exactly as before, so the escaped
+# quotes in QUICKJS_CFLAGS collapse the same way — and the C++, C, QuickJS,
+# link and anchor identities remain SEPARATE hashes (stamp filenames are
+# byte-identical on this tree; verified no object rebuilds from this
+# change). Version identities come from the single TOOLCHAIN_VERSIONS
+# expansion near the top of the file.
+CONF_HASHES := $(shell _h() { printf '%s' "$$1" | sha256sum | cut -c1-16; }; printf '%s %s %s %s %s' \
+	"$$(_h "cxx=$(CXX)|v=$(CXX_VERSION)|flags=$(CXXFLAGS)|inc=$(INCLUDES)|$(JSON_INCLUDE)")" \
+	"$$(_h "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC -MMD -MP")" \
+	"$$(_h "cc=gcc|v=$(CC_VERSION)|flags=$(QUICKJS_CFLAGS)")" \
+	"$$(_h "ld=$(CXX)|v=$(CXX_VERSION)|$(CXXFLAGS)|-rdynamic|libs=$(LIBS) $(FONTS_LIBS)")" \
+	"$$(_h "cc=gcc|v=$(CC_VERSION)|flags=-shared -fPIC -O2")")
+CXX_CONF_HASH := $(word 1,$(CONF_HASHES))
+CC_CONF_HASH := $(word 2,$(CONF_HASHES))
+QJS_CONF_HASH := $(word 3,$(CONF_HASHES))
+LINK_CONF_HASH := $(word 4,$(CONF_HASHES))
 # M61 (#612 section 2): the anchor toolchain identity - gcc version + the
 # fixed anchor flags - is part of the anchor outputs' validity contract,
 # exactly like the C/C++/QuickJS/link stamps above.
-ANCHOR_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-shared -fPIC -O2" | sha256sum | cut -c1-16)
+ANCHOR_CONF_HASH := $(word 5,$(CONF_HASHES))
 CONF_DIR = $(BUILDDIR)/.config
 CXX_CONF_STAMP = $(CONF_DIR)/cxx_$(CXX_CONF_HASH).stamp
 CC_CONF_STAMP = $(CONF_DIR)/c_$(CC_CONF_HASH).stamp
@@ -546,11 +570,22 @@ $(BUILDDIR)/%.o: $(SRCDIR)/%.cpp
 # ISSUE-607 item 8 (W22): generate the authoritative version/commit header
 # before compiling anything that consumes it. Forced (FORCE prerequisite) so a
 # moved HEAD regenerates it; the script rewrites only on change (incremental).
+# M61 (#612 section 9): the forced check keeps its exact contract but the
+# common nothing-changed path is now ONE shell test (git rev-parse + two
+# sha256sum + cat, ~8ms) against the .id record of the last generation;
+# the Python generator (measured 0.030s per invocation: interpreter
+# startup + git + write-if-changed) runs only when the VERSION content,
+# the git HEAD, the generator script, or the header itself actually
+# changed. The .id line records "<version> <head> <script_sha16>
+# <header_sha16>" — a hand-edited header fails the sha comparison and is
+# regenerated (the old write-if-changed self-healing, preserved); a HEAD
+# change always re-runs the generator, so a stale commit identity can
+# never ship.
 .PHONY: version-header
 version-header: $(VERSION_HEADER)
 $(VERSION_HEADER): $(VERSION_FILE) scripts/generate_version_header.py FORCE
 	@mkdir -p $(GENERATED_DIR)
-	@python3 scripts/generate_version_header.py --version-file $(VERSION_FILE) --out $(VERSION_HEADER)
+	@_id="$$(cat $(VERSION_FILE) 2>/dev/null) $$(git rev-parse HEAD 2>/dev/null || echo unknown) $$(sha256sum scripts/generate_version_header.py 2>/dev/null | cut -c1-16) $$(sha256sum $@ 2>/dev/null | cut -c1-16)"; 	if [ -f "$@.id" ] && [ "$$(cat $@.id)" = "$$_id" ]; then exit 0; fi; 	python3 scripts/generate_version_header.py --version-file $(VERSION_FILE) --out $@ && 	printf '%s\n' "$$_id" > "$@.id"
 FORCE:
 $(MAIN_OBJECT): $(VERSION_HEADER)
 
