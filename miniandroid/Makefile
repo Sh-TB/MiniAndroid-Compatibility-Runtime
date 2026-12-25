@@ -1163,7 +1163,7 @@ $(SUPPORT_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(SUPPORT_SO_LIB) $(LINK_CONF_STAMP)
 -include $(SUPPORT_SO_PIC:.o=.d)
 -include $(SUPPORT_SO_TEST_EXES:=.d)
 
-.PHONY: support-so support-so-test support-so-clean
+.PHONY: support-so support-so-test support-so-build-tests support-so-clean
 support-so: $(SUPPORT_SO_LIB)
 support-so-test: $(SUPPORT_SO_LIB) $(SUPPORT_SO_TEST_EXES)
 	@set -e; failed=0; total=0; \
@@ -1179,5 +1179,12 @@ support-so-test: $(SUPPORT_SO_LIB) $(SUPPORT_SO_TEST_EXES)
 	done; \
 	echo "SUPPORT-SO SUMMARY: total=$$total passed=$$((total-failed)) failed=$$failed"; \
 	test $$failed -eq 0
+# I790 M60 (#790): BUILD-ONLY companion for the focused driver. Builds the
+# shared Runtime + ONLY the test executables named in SUPPORT_SO_TESTS --
+# no batch execution, no per-test logs (dev.py --link-mode support-so runs
+# each test individually with live output). The test list comes from the
+# REAL focused-selector result (dev.py test affected), never a hard-coded
+# list here. With an empty list this degenerates to `support-so` itself.
+support-so-build-tests: $(SUPPORT_SO_LIB) $(SUPPORT_SO_TEST_EXES)
 support-so-clean:
 	rm -rf $(SUPPORT_SO_DIR)
