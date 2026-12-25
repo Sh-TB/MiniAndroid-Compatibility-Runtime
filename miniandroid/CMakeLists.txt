@@ -35,7 +35,14 @@ endif()
 # Compiler flags
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra")
 set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -O0")
-set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O2")
+# PATCH-20 (#754, 2026-12-04): explicit -O2. The old append
+# ("${CMAKE_CXX_FLAGS_RELEASE} -O2") ran on top of CMake's default Release
+# flags ("-O3 -DNDEBUG"), so the effective flags were "-O3 -DNDEBUG -O2";
+# last-flag-wins kept -O2 codegen, but the dead -O3 flips silently to -O3
+# codegen if the line is ever reordered (measured +1.66% object size on
+# android_shadows.cpp). NO NDEBUG: the Makefile path builds with asserts
+# active (W15 parity).
+set(CMAKE_CXX_FLAGS_RELEASE "-O2")
 
 # Find required packages
 find_package(ZLIB REQUIRED)
