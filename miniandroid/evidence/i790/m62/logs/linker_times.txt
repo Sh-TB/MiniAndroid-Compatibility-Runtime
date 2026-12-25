@@ -1,0 +1,18 @@
+# canonical run (final, with working lld symlink) — see linker_ab_summary.txt
+bfd run1 0.51
+bfd run2 0.50
+bfd run3 0.50
+bfd size 48206488
+bfd sha16 a53560e7c73aa16a
+lld run1 0.15
+lld run2 0.13
+lld run3 0.13
+lld size 48476616
+lld sha16 3bbe9d188498ed7f
+mold run1 0.13
+mold run2 0.13
+mold run3 0.15
+mold size 49581472
+mold sha16 9df2c7a9c1d6bd9c
+# s130_laws_test parity (run once each; byte-identical output sha16 3523373991a9c64d)
+# bfd exe 47483152 | lld exe 47752776 | mold exe 48837848

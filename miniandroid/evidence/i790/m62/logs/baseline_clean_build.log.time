@@ -1,0 +1,8 @@
+command: make -j2 all
+wall_s: 418.050
+user_s: 594.583
+sys_s: 18.801
+maxrss_kb: 1296264
+sampled_tree_peak_rss_kb: 12916
+exit_code: 0
+date_utc: 2026-12-25T21:18:01Z

@@ -1,0 +1,8 @@
+command: make run-battery TESTS=s239_wave_stack_audit_test s652_arrayadapter_addall_store_law_test t9_anim_exec_test s130_laws_test
+wall_s: 0.108
+user_s: 0.085
+sys_s: 0.025
+maxrss_kb: 16300
+sampled_tree_peak_rss_kb: 1080
+exit_code: 0
+date_utc: 2026-12-25T21:33:44Z

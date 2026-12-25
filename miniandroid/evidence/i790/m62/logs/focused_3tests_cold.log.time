@@ -1,0 +1,8 @@
+command: python3 dev.py test affected src/dex/dalvik_bridge_domain_jdk.cpp
+wall_s: 209.780
+user_s: 283.345
+sys_s: 15.849
+maxrss_kb: 1259184
+sampled_tree_peak_rss_kb: 2403564
+exit_code: 0
+date_utc: 2026-12-25T22:30:45Z

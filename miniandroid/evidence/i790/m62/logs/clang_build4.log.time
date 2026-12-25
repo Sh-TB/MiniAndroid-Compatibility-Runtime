@@ -1,0 +1,8 @@
+command: make CXX=clang++-19 BUILDDIR=build_clang -j2 all
+wall_s: 290.394
+user_s: 421.334
+sys_s: 11.638
+maxrss_kb: 647360
+sampled_tree_peak_rss_kb: 1140332
+exit_code: 2
+date_utc: 2026-12-25T22:22:47Z
