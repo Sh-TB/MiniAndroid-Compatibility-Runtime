@@ -202,7 +202,13 @@ $(DALVIK_SPLIT_STAMP):
 QUICKJS_DIR = third_party/quickjs
 QUICKJS_SOURCES = $(QUICKJS_DIR)/quickjs.c $(QUICKJS_DIR)/libregexp.c $(QUICKJS_DIR)/libunicode.c $(QUICKJS_DIR)/cutils.c $(QUICKJS_DIR)/libbf.c
 QUICKJS_OBJECTS = $(patsubst $(QUICKJS_DIR)/%.c,$(BUILDDIR)/quickjs/%.o,$(QUICKJS_SOURCES))
-QUICKJS_CFLAGS = -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -I$(QUICKJS_DIR)
+# M61 (#612 section 4.1): -MMD -MP emits per-object C depfiles so a
+# QuickJS header-only change rebuilds exactly its genuine consumers
+# (previously the QJS stamp tracked compiler+flags but NOT header
+# contents — a quickjs.h edit left the five objects stale). The flag
+# is part of QUICKJS_CFLAGS, hence part of the QJS config hash: the
+# objects rebuild once per tree under the new stamp, then track.
+QUICKJS_CFLAGS = -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -I$(QUICKJS_DIR)
 
 CORE_OBJECTS = $(patsubst $(SRCDIR)/%.cpp,$(BUILDDIR)/%.o,$(CORE_SOURCES))
 
@@ -364,7 +370,7 @@ JSON_INCLUDE = -I$(JSON_DIR)/include
 CXX_VERSION := $(shell $(CXX) -dumpfullversion 2>/dev/null || $(CXX) -dumpversion 2>/dev/null)
 CC_VERSION := $(shell gcc -dumpfullversion 2>/dev/null || gcc -dumpversion 2>/dev/null)
 CXX_CONF_HASH := $(shell printf '%s' "cxx=$(CXX)|v=$(CXX_VERSION)|flags=$(CXXFLAGS)|inc=$(INCLUDES)|$(JSON_INCLUDE)" | sha256sum | cut -c1-16)
-CC_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC" | sha256sum | cut -c1-16)
+CC_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC -MMD -MP" | sha256sum | cut -c1-16)
 QJS_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=$(QUICKJS_CFLAGS)" | sha256sum | cut -c1-16)
 LINK_CONF_HASH := $(shell printf '%s' "ld=$(CXX)|v=$(CXX_VERSION)|$(CXXFLAGS)|-rdynamic|libs=$(LIBS) $(FONTS_LIBS)" | sha256sum | cut -c1-16)
 # M61 (#612 section 2): the anchor toolchain identity - gcc version + the
@@ -591,7 +597,7 @@ $(BUILDDIR)/framework/android_shadows.o: $(SRCDIR)/framework/android_shadows.cpp
 
 $(BUILDDIR)/jni/bionic_compat.o: $(SRCDIR)/jni/bionic_compat.c
 	@mkdir -p $(dir $@)
-	gcc -O2 -fPIC -c -o $@ $<
+	gcc -O2 -fPIC -MMD -MP -c -o $@ $<
 
 # S188-W8 F-NEW-585: bionic pthread-attr shadow family — the exe exports
 # the attr-family symbols (-rdynamic) so bionic-compiled libraries
@@ -599,7 +605,7 @@ $(BUILDDIR)/jni/bionic_compat.o: $(SRCDIR)/jni/bionic_compat.c
 # corruption; hot-path lock/unlock pass straight through (RTLD_NEXT).
 $(BUILDDIR)/jni/pthread_shadow.o: $(SRCDIR)/jni/pthread_shadow.c
 	@mkdir -p $(dir $@)
-	gcc -O2 -fPIC -c -o $@ $<
+	gcc -O2 -fPIC -MMD -MP -c -o $@ $<
 
 $(BUILDDIR)/quickjs/%.o: $(QUICKJS_DIR)/%.c
 	@mkdir -p $(dir $@)
@@ -1050,6 +1056,15 @@ $(MEGABATCH_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
 -include $(MAIN_OBJECT:.o=.d)
 -include $(TEST_OBJECT:.o=.d)
 -include $(MEGABATCH_OBJECT:.o=.d)
+# M61 (#612 section 4): the QuickJS C objects and the two bionic C shims
+# now emit depfiles (-MMD -MP above); include them so a header-only change
+# in third_party/quickjs/*.h or the shims' own headers rebuilds exactly the
+# objects whose .d lists that header. The native thunk (native_thunk.S) has
+# ZERO #include directives (verified) — a depfile for it would always be
+# empty, so it keeps its source-only prerequisite.
+-include $(QUICKJS_OBJECTS:.o=.d)
+-include $(BUILDDIR)/jni/bionic_compat.d
+-include $(BUILDDIR)/jni/pthread_shadow.d
 # M61 (#612 section 3): the ordinary Static battery test depfiles. The test
 # pattern rule compiles with -MMD -MP (CXXFLAGS) and emits
 # $(BUILDDIR)/tests/<name>.d next to each binary, but those files were
@@ -1269,6 +1284,7 @@ $(SUPPORT_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(SUPPORT_SO_LIB) $(LINK_CONF_STAMP)
 		-L$(SUPPORT_SO_DIR) -lminiandroid_runtime -Wl,-rpath,'$$ORIGIN/..' $(LIBS) $(FONTS_LIBS)
 
 -include $(SUPPORT_SO_PIC:.o=.d)
+-include $(SUPPORT_SO_QJS_PIC:.o=.d)
 -include $(SUPPORT_SO_TEST_EXES:=.d)
 
 .PHONY: support-so support-so-test support-so-build-tests support-so-clean
