@@ -1,0 +1,14 @@
+== building t9_anim_exec_test + t9_device_screen_test in build_dev (-O0)
+dev_tree_build wall=288.067
+== touch header; rebuild check in DEV tree (with the .d fix active)
+dev_t9_after_touch wall=23.626
+g++ commands: 3
+build_dev/tests/t9_anim_exec_test
+build_dev/tests/t9_device_screen_test
+== hashes (touch is content-preserving; mtime must change for t9):
+build_dev/tests/t9_anim_exec_test 1798227725
+build_dev/tests/t9_device_screen_test 1798227726
+== now a line-shifting content edit
+g++ commands: 1
+IDENTICAL (unexpected)
+header reverted; DEV probe done

@@ -1,0 +1,2 @@
+parity_oldparity wall=0.271
+parity_new wall=0.001

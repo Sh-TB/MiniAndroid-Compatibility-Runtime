@@ -1,0 +1,11 @@
+build/anchor_libs/libEGL.so 1798227248
+build/anchor_libs/libGLESv2.so 1798227248
+build/anchor_libs/libOpenSLES.so 1798227248
+build/anchor_libs/libandroid.so 1798227248
+build/anchor_libs/libc.so 1798227247
+build/anchor_libs/libdl.so 1798227247
+build/anchor_libs/libjnigraphics.so 1798227248
+build/anchor_libs/liblog.so 1798227247
+build/anchor_libs/libm.so 1798227247
+build/anchor_libs/libstdc++.so 1798227247
+build/anchor_libs/libz.so 1798227248
