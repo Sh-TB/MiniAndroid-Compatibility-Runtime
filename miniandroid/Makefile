@@ -40,6 +40,22 @@ ifeq ($(FASTPROFILE),1)
 CXXFLAGS := $(subst -g , -g1 ,$(CXXFLAGS))
 endif
 
+# M62 EXPERIMENTAL OPT-IN (#612 sec.4C): `make SPLITDWARF=1` compiles the
+# same -O2 code with -gsplit-dwarf — debug sections move into .dwo files
+# BESIDE the objects instead of embedding in every linked binary. A/B
+# measurements in evidence/i790/m62/logs/splitdwarf_*. The per-TU -g0
+# targets append -g0 AFTER this (last flag wins — those TUs emit no debug
+# at all, unchanged). NOT the default: the default profile keeps full
+# embedded debug; this is the measured candidate for battery-disk
+# reduction (122 binaries each embedding the core debug closure today).
+ifeq ($(SPLITDWARF),1)
+# -gsplit-dwarf is a MODE, not a level: without -g it produces NO debug
+# info at all (measured: empty .dwo files, zero .debug sections — the
+# first attempt replaced -g instead of extending it). Keep the -g and ADD
+# the mode.
+CXXFLAGS := $(subst -g ,-g -gsplit-dwarf ,$(CXXFLAGS))
+endif
+
 # BP-05 (#754 Artifact #30, opt-in ccache layer): documentation + ccache-info
 # target ONLY — no default target, flag, or path below changes unless the
 # operator explicitly sets CXX/CCACHE_* on the make command line.
@@ -411,27 +427,27 @@ ANCHOR_CC_STAMP = $(CONF_DIR)/anchor_$(ANCHOR_CONF_HASH).stamp
 $(CXX_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/cxx_*.stamp
-	@printf 'cxx=%s\nversion=%s\nflags=%s\nincludes=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(INCLUDES)' '$(JSON_INCLUDE)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'cxx=%s\nversion=%s\nflags=%s\nincludes=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(INCLUDES)' '$(JSON_INCLUDE)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 $(CC_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/c_*.stamp
-	@printf 'cc=gcc\nversion=%s\nflags=-O2 -fPIC\n' '$(CC_VERSION)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'cc=gcc\nversion=%s\nflags=-O2 -fPIC\n' '$(CC_VERSION)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 $(QJS_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/qjs_*.stamp
-	@printf 'cc=gcc\nversion=%s\nflags=%s\n' '$(CC_VERSION)' '$(QUICKJS_CFLAGS)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'cc=gcc\nversion=%s\nflags=%s\n' '$(CC_VERSION)' '$(QUICKJS_CFLAGS)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 $(LINK_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/link_*.stamp
-	@printf 'ld=%s\nversion=%s\nflags=%s\nlibs=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(LIBS)' '$(FONTS_LIBS)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'ld=%s\nversion=%s\nflags=%s\nlibs=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(LIBS)' '$(FONTS_LIBS)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 # M61: the anchor stamp writes through a UNIQUE tmp name - parallel
 # `make -j` may create several config stamps at once and a fixed `$@.tmp`
-# is a write race between them (the older stamps share that latent race;
-# this new one does not).
+# is a write race between them. M62 closed the latent race this comment
+# recorded: ALL config stamps now write through $@.tmp.$$PPID.
 $(ANCHOR_CC_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/anchor_*.stamp

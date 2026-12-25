@@ -283,7 +283,7 @@ def cmd_test_module(module, dry_run=False):
         print("Would run:   " + " ".join(
             f"make DEV=1 build_dev/tests/{n}" for n in sorted(tests)))
         print("Reminder: focused mode SUPPLEMENTS the full regression — "
-              "`python3 dev.py test regression` (make test-all -j1).")
+              "`python3 dev.py test regression` (the safe sequential runner).")
         return EXIT_OK
     return _run_focused(dict(sorted(tests.items())), timeout,
                         objects=[], header=module)
@@ -445,7 +445,7 @@ def _run_focused(tests, timeout, objects, header):
     print(f"FOCUSED SUMMARY ({header}): {ok}/{total} passed"
           + (f", failed: {[n for n, _ in failed]}" if failed else ""))
     print("Reminder: focused mode SUPPLEMENTS the full regression — run "
-          "`python3 dev.py test regression` (make test-all -j1) before merge.")
+          "`python3 dev.py test regression` (the safe sequential runner) before merge.")
     return EXIT_FAIL if failed else EXIT_OK
 
 
@@ -522,7 +522,7 @@ def _run_focused_support_so(tests, timeout, objects, header):
         print(f"FOCUSED SUMMARY ({header}/support-so): 0/0 passed"
               f"  [link-mode=support-so, shared-lib sha16={so_sha16}]")
         print("Reminder: focused mode SUPPLEMENTS the full regression — run "
-              "`python3 dev.py test regression` (make test-all -j1) before "
+              "`python3 dev.py test regression` (the safe sequential runner) before "
               "merge.")
         return EXIT_OK
 
@@ -569,7 +569,7 @@ def _run_focused_support_so(tests, timeout, objects, header):
           + (f", failed: {[n for n, _ in failed]}" if failed else "")
           + f"  [link-mode=support-so, shared-lib sha16={so_sha16}]")
     print("Reminder: focused mode SUPPLEMENTS the full regression — run "
-          "`python3 dev.py test regression` (make test-all -j1) before merge.")
+          "`python3 dev.py test regression` (the safe sequential runner) before merge.")
     return EXIT_FAIL if failed else EXIT_OK
 
 
