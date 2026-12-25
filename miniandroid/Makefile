@@ -367,11 +367,16 @@ CXX_CONF_HASH := $(shell printf '%s' "cxx=$(CXX)|v=$(CXX_VERSION)|flags=$(CXXFLA
 CC_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC" | sha256sum | cut -c1-16)
 QJS_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=$(QUICKJS_CFLAGS)" | sha256sum | cut -c1-16)
 LINK_CONF_HASH := $(shell printf '%s' "ld=$(CXX)|v=$(CXX_VERSION)|$(CXXFLAGS)|-rdynamic|libs=$(LIBS) $(FONTS_LIBS)" | sha256sum | cut -c1-16)
+# M61 (#612 section 2): the anchor toolchain identity - gcc version + the
+# fixed anchor flags - is part of the anchor outputs' validity contract,
+# exactly like the C/C++/QuickJS/link stamps above.
+ANCHOR_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-shared -fPIC -O2" | sha256sum | cut -c1-16)
 CONF_DIR = $(BUILDDIR)/.config
 CXX_CONF_STAMP = $(CONF_DIR)/cxx_$(CXX_CONF_HASH).stamp
 CC_CONF_STAMP = $(CONF_DIR)/c_$(CC_CONF_HASH).stamp
 QJS_CONF_STAMP = $(CONF_DIR)/qjs_$(QJS_CONF_HASH).stamp
 LINK_CONF_STAMP = $(CONF_DIR)/link_$(LINK_CONF_HASH).stamp
+ANCHOR_CC_STAMP = $(CONF_DIR)/anchor_$(ANCHOR_CONF_HASH).stamp
 
 $(CXX_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
@@ -393,6 +398,15 @@ $(LINK_CONF_STAMP):
 	@rm -f $(CONF_DIR)/link_*.stamp
 	@printf 'ld=%s\nversion=%s\nflags=%s\nlibs=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(LIBS)' '$(FONTS_LIBS)' > $@.tmp
 	@mv $@.tmp $@
+# M61: the anchor stamp writes through a UNIQUE tmp name - parallel
+# `make -j` may create several config stamps at once and a fixed `$@.tmp`
+# is a write race between them (the older stamps share that latent race;
+# this new one does not).
+$(ANCHOR_CC_STAMP):
+	@mkdir -p $(CONF_DIR)
+	@rm -f $(CONF_DIR)/anchor_*.stamp
+	@printf 'cc=gcc\nversion=%s\nflags=-shared -fPIC -O2\n' '$(CC_VERSION)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 
 # Wire every command that embeds a config to that config's stamp. Core,
 # main and test objects carry the C++ stamp; the two C shims and quickjs
@@ -419,17 +433,96 @@ $(EXECUTABLE): $(LINK_CONF_STAMP)
 # every libGDX-family APK dies with "dlopen failed: ... invalid ELF
 # header" (the host libm.so is a GNU ld script, not an ELF). `all` builds
 # them so the anchor set can never go stale/missing again.
-.PHONY: all clean test test-core test-hostile test-law test-all run-battery battery-seq check-source-parity run help version megabatch run-megabatch anchors laws130
+# M61 (#612 section 2 - anchor output-aware dependency tracking): `anchors`
+# used to be PHONY with no file prerequisites, so ALL ELEVEN GCC
+# shared-library links ran on EVERY `make all`, including a no-change
+# build. Each anchor is now a FILE target produced by its own rule: it
+# relinks only when (a) its own C sources, (b) the generator script, or
+# (c) the anchor toolchain stamp (compiler identity + effective flags)
+# change. A warm no-op `make all` runs ZERO anchor GCC commands. Missing
+# individual outputs and interrupted partial sets regenerate per-file.
+#
+# Output location: $(BUILDDIR)/anchor_libs - the loader's OWN resolution
+# (native_dep.cpp anchor_dir(): $MINIANDROID_ANCHOR_DIR, else
+# <binary_dir>/anchor_libs, i.e. anchors live BESIDE the runtime binary).
+# The old script hardcoded build/anchor_libs for every profile, so a DEV=1
+# build overwrote the production anchor set while the DEV binary itself
+# looked in build_dev/anchor_libs (which nothing ever populated).
+# Production output is byte-identical to before (build/anchor_libs); DEV
+# trees are now self-contained and can never clobber production anchors.
+.PHONY: all clean test test-core test-hostile test-law test-all run-battery battery-seq check-source-parity run help version megabatch run-megabatch anchors anchor-facts laws130
 
 # Explicit default goal: rule order must not silently demote `all`.
 .DEFAULT_GOAL := all
 
 ANCHOR_LIBS = $(BUILDDIR)/anchor_libs
+ANCHOR_DIR = $(BUILDDIR)/anchor_libs
+ANCHOR_SCRIPT = ../scripts/cont83_build_anchors.sh
+ANCHOR_LOG_SRC = ../scripts/cont83_log_shim.c
+ANCHOR_EMPTY_SRC = ../scripts/cont83_anchor_empty.c
+ANCHOR_LIBC_SRCS = src/jni/bionic_compat.c src/jni/pthread_shadow.c
+ANCHOR_SLES_SRC = ../scripts/cont83_sles_anchor.c
+ANCHOR_JNIG_SRC = ../scripts/cont83_jnig_anchor.c
+ANCHOR_EGL_SRC = ../scripts/cont83_egl_anchor.c
+ANCHOR_GLESV2_SRC = ../scripts/cont83_glesv2_anchor.c
+ANCHOR_ANDROID_SRC = ../scripts/cont83_android_anchor.c
+# The Make-side manifest of every generated anchor (F-NEW-387 contract):
+# `make anchors` fails if any output is missing, so a partial/interrupted
+# set is always detected and regenerated.
+ANCHOR_OUTPUTS = $(addprefix $(ANCHOR_DIR)/,liblog.so libm.so libdl.so \
+		libstdc++.so libc.so libOpenSLES.so libjnigraphics.so libEGL.so \
+		libGLESv2.so libandroid.so libz.so)
 
-anchors:
-	@bash ../scripts/cont83_build_anchors.sh
+anchors: $(ANCHOR_OUTPUTS)
+
+# Evidence walk (explicit): the old script printed soname+sha16 for all
+# outputs on EVERY build; the per-anchor rules now assert their own SONAME
+# on rebuild, so the full listing is an opt-in evidence target.
+anchor-facts:
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --print-facts
 
 all: $(EXECUTABLE) anchors
+
+# Per-anchor file rules. Prerequisites: the anchor's own C sources, the
+# generator script (a script change invalidates every output it can
+# build), and the anchor toolchain stamp. The script builds EXACTLY the
+# named output (--only) through its own mktemp workspace, so parallel
+# `make -j` anchor recipes never share temp files.
+$(ANCHOR_DIR)/liblog.so: $(ANCHOR_LOG_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only liblog.so
+$(ANCHOR_DIR)/libm.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libm.so
+$(ANCHOR_DIR)/libdl.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libdl.so
+$(ANCHOR_DIR)/libstdc++.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libstdc++.so
+# libc.so carries the copied bionic C shims - a change to either shim
+# invalidates exactly this output.
+$(ANCHOR_DIR)/libc.so: $(ANCHOR_LIBC_SRCS) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libc.so
+$(ANCHOR_DIR)/libOpenSLES.so: $(ANCHOR_SLES_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libOpenSLES.so
+$(ANCHOR_DIR)/libjnigraphics.so: $(ANCHOR_JNIG_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libjnigraphics.so
+$(ANCHOR_DIR)/libEGL.so: $(ANCHOR_EGL_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libEGL.so
+$(ANCHOR_DIR)/libGLESv2.so: $(ANCHOR_GLESV2_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libGLESv2.so
+$(ANCHOR_DIR)/libandroid.so: $(ANCHOR_ANDROID_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libandroid.so
+$(ANCHOR_DIR)/libz.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libz.so
 
 $(EXECUTABLE): $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o
 	@mkdir -p $(BUILDDIR)
