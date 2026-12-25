@@ -16,7 +16,9 @@ Issue #790 fixes implemented here (audit IDs):
   #34/#36 build+run output streamed live AND kept complete on disk (no tails)
   #35 build timeouts caught → durable BUILD_TIMEOUT rows (+ partial output)
   #37 run timeouts recorded as RUN_TIMEOUT (not generic TIMEOUT/-9)
-  #38/#39 PASS reuse requires a matching fingerprint; NEEDS_FIXTURE is never
+  #38/#39 PASS reuse requires a matching fingerprint (git HEAD + dirty diff
+      + test source + PER-TEST dep closure from the test's own .d + compiler
+      + make -n plan + env/run contract + fixtures); NEEDS_FIXTURE is never
       treated as PASS and is retried as soon as a fixture file appears
   #40 build_seconds persisted separately from run seconds
   #41 versioned JSONL lifecycle events with heartbeats (BUILD/RUN_HEARTBEAT)
@@ -68,7 +70,9 @@ import uuid
 
 # Bump whenever runner behavior that can change results changes; part of the
 # result fingerprint, so old rows invalidate instead of being silently reused.
-RUNNER_VERSION = "i790-2.0"
+# 2.1: dep closure made PER-TEST (a builddir-wide closure let every later
+# test's build invalidate all prior PASS rows — resume regressed to re-runs).
+RUNNER_VERSION = "i790-2.1"
 
 SCHEMA_V = 1  # JSONL lifecycle event schema version (field "v")
 
@@ -373,23 +377,49 @@ def make_plan_hash(makedir, builddir, name):
     return _sha(("\n".join(cmd) + "\n--stdout--\n" + out + "--stderr--\n" + err).encode())
 
 
-def deps_digest(makedir, builddir, name, max_files=5000):
-    """(test .d hash or None, builddir-wide *.d closure hash or None)."""
-    test_d = _sha_file(os.path.join(makedir, builddir, "tests", name + ".d"))
-    entries, root = [], os.path.join(makedir, builddir)
-    if os.path.isdir(root):
-        for dirpath, _dirs, files in os.walk(root):
-            for f in files:
-                if not f.endswith(".d"):
-                    continue
-                p = os.path.join(dirpath, f)
-                h = _sha_file(p)
-                if h:
-                    entries.append(os.path.relpath(p, makedir) + ":" + h)
-                    if len(entries) >= max_files:
-                        break
+def parse_make_deps(text):
+    """Dependency paths listed in a gcc -MMD/-MP style .d file. Backslash
+    continuations are joined first; -MP phony header rules (`foo.h:`) carry no
+    dependencies and contribute nothing."""
+    deps = set()
+    for line in text.replace("\\\n", " ").splitlines():
+        line = line.strip()
+        if not line or ":" not in line:
+            continue
+        _target, _sep, rest = line.partition(":")
+        for tok in rest.split():
+            deps.add(tok)
+    return sorted(deps)
+
+
+def deps_digest(makedir, builddir, name, max_deps=256):
+    """(test .d content hash, PER-TEST dependency-closure hash); (None, None)
+    when the .d has not been produced yet ("if present").
+
+    The closure is the content hash of every file the TEST'S OWN .d lists as a
+    dependency (missing files hash as MISSING, so a dep appearing/disappearing
+    changes the fingerprint). It is deliberately NOT builddir-wide: another
+    test's build adds its own .d/objects to the tree, and a campaign-scoped
+    closure would invalidate every prior PASS row on every resume — the
+    122-test battery would re-run from scratch each invocation. Cross-test
+    inputs (core TUs, headers, Makefile flags) are covered by the git
+    HEAD + dirty-diff + make-plan components instead."""
+    d_path = os.path.join(makedir, builddir, "tests", name + ".d")
+    test_d = _sha_file(d_path)
+    if test_d is None:
+        return None, None
+    try:
+        with open(d_path) as fh:
+            text = fh.read()
+    except OSError:
+        return test_d, None
+    entries = []
+    for dep in parse_make_deps(text)[:max_deps]:
+        p = dep if os.path.isabs(dep) else os.path.join(makedir, dep)
+        h = _sha_file(p)
+        entries.append(os.path.normpath(p) + ":" + (h if h else "MISSING"))
     entries.sort()
-    closure = _sha("\n".join(entries).encode()) if entries else None
+    closure = _sha(("\n".join(entries) + "\n").encode())
     return test_d, closure
 
 
