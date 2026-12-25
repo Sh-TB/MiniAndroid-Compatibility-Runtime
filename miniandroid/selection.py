@@ -831,6 +831,6 @@ def render_plan(plan: Plan, makefile_lists: dict, test_timeout: int,
                 out.append("Would run:   nothing (see notes)")
     out.append(
         f"Reminder: focused mode SUPPLEMENTS the full regression — "
-        f"`python3 dev.py test regression` (make test-all -j1, "
+        f"`python3 dev.py test regression` (the safe sequential runner, "
         f"{law_count} TEST_LAW members) still gates every merge.")
     return "\n".join(out)

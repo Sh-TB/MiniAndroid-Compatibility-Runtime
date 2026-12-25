@@ -617,7 +617,7 @@ class TestRenderAndCLI(PlanTestBase):
         self.assertIn("Would run:", text)
         self.assertIn("Would build:", text)
         self.assertIn("test regression", text)
-        self.assertIn("test-all", text)
+        self.assertIn("test regression", text)  # the canonical full-battery route
 
     def _dev_py(self, *args):
         return subprocess.run(
