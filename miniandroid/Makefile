@@ -1057,3 +1057,77 @@ gate:
 
 cycle: build_dev_so/libminiandroid_dalvik.so
 	$(MAKE) -j1 dev-so-test
+
+# ============================================================================
+# I790 P0-C (#790/#612) — SHARED TEST-SUPPORT RUNTIME (opt-in, additive).
+# One PIC shared library containing the ENTIRE test-link closure (stable
+# core + split Dalvik + QuickJS + native thunk); each test executable then
+# links ONLY its own TU against -lminiandroid_runtime. Motivation: the
+# ordinary rule statically links ~92 core objects + QuickJS + thunk into
+# EVERY test executable (~112-114 MB each; measured warm-cache 2.2-13.8s
+# per link, and 3.5+ min per member under the M59 battery's real
+# page-cache/memory pressure — see run/i790/ evidence, #790). The STATIC
+# path above is UNCHANGED: it stays the default and the full-regression
+# gate; this lane is the focused-loop candidate. Rollback:
+# make support-so-clean (removes build_support_so/ entirely; nothing else
+# references it).
+# ============================================================================
+SUPPORT_SO_DIR = build_support_so
+SUPPORT_SO_PIC = $(patsubst $(SRCDIR)/%.cpp,$(SUPPORT_SO_DIR)/objects/%.o,$(CORE_SOURCES))
+SUPPORT_SO_QJS_PIC = $(patsubst $(QUICKJS_DIR)/%.c,$(SUPPORT_SO_DIR)/objects/quickjs/%.o,$(QUICKJS_SOURCES))
+SUPPORT_SO_THUNK_PIC = $(SUPPORT_SO_DIR)/objects/jni/native_thunk.o
+SUPPORT_SO_LIB = $(SUPPORT_SO_DIR)/libminiandroid_runtime.so
+SUPPORT_SO_TEST_EXES = $(addprefix $(SUPPORT_SO_DIR)/tests/,$(SUPPORT_SO_TESTS))
+
+# PIC objects mirror the production per-TU contracts (same CXXFLAGS,
+# INCLUDES, JSON_INCLUDE — only -fPIC added), so codegen is the production
+# codegen modulo PIC addressing. Config stamps are prerequisites (never on
+# the command line): a compiler/flag change recompiles the PIC tree too.
+$(SUPPORT_SO_PIC): $(SUPPORT_SO_DIR)/objects/%.o: $(SRCDIR)/%.cpp $(CXX_CONF_STAMP)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+
+$(SUPPORT_SO_QJS_PIC): $(SUPPORT_SO_DIR)/objects/quickjs/%.o: $(QUICKJS_DIR)/%.c $(QJS_CONF_STAMP)
+	@mkdir -p $(dir $@)
+	gcc $(QUICKJS_CFLAGS) -fPIC -I$(QUICKJS_DIR) -c -o $@ $<
+
+$(SUPPORT_SO_THUNK_PIC): $(SRCDIR)/jni/native_thunk.S
+	@mkdir -p $(dir $@)
+	gcc -fPIC -c -o $@ $<
+
+# The .so carries the system libs as DT_NEEDED so a test executable needs
+# NOTHING but its own TU + this library at link time.
+$(SUPPORT_SO_LIB): $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PIC) $(LINK_CONF_STAMP)
+	@mkdir -p $(SUPPORT_SO_DIR)
+	$(CXX) -shared -o $@ $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PIC) \
+		-Wl,-soname,libminiandroid_runtime.so -Wl,-rpath,'$$ORIGIN' $(LIBS) $(FONTS_LIBS)
+
+# Test exes: own TU + the shared runtime. $ORIGIN/.. from tests/ resolves
+# the .so next to it. Inputs named explicitly (never $^) so stamps can
+# never leak onto the link line.
+$(SUPPORT_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(SUPPORT_SO_LIB) $(LINK_CONF_STAMP)
+	@mkdir -p $(SUPPORT_SO_DIR)/tests
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
+		-L$(SUPPORT_SO_DIR) -lminiandroid_runtime -Wl,-rpath,'$$ORIGIN/..'
+
+-include $(SUPPORT_SO_PIC:.o=.d)
+-include $(SUPPORT_SO_TEST_EXES:=.d)
+
+.PHONY: support-so support-so-test support-so-clean
+support-so: $(SUPPORT_SO_LIB)
+support-so-test: $(SUPPORT_SO_LIB) $(SUPPORT_SO_TEST_EXES)
+	@set -e; failed=0; total=0; \
+	for t in $(SUPPORT_SO_TESTS); do \
+		exe="$(SUPPORT_SO_DIR)/tests/$$t"; total=$$((total+1)); \
+		if MINIANDROID_VERSION_HEADER="$(BUILDDIR)/generated/miniandroid_version.h" \
+			LD_LIBRARY_PATH=$(SUPPORT_SO_DIR) timeout $(TEST_TIMEOUT) ./"$$exe" \
+			> "$(SUPPORT_SO_DIR)/tests/$$t.log" 2>&1; then \
+			echo "[PASS] $$t"; \
+		else \
+			rc=$$?; echo "[FAIL] $$t (rc=$$rc)"; failed=$$((failed+1)); \
+		fi; \
+	done; \
+	echo "SUPPORT-SO SUMMARY: total=$$total passed=$$((total-failed)) failed=$$failed"; \
+	test $$failed -eq 0
+support-so-clean:
+	rm -rf $(SUPPORT_SO_DIR)
