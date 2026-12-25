@@ -1050,6 +1050,21 @@ $(MEGABATCH_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
 -include $(MAIN_OBJECT:.o=.d)
 -include $(TEST_OBJECT:.o=.d)
 -include $(MEGABATCH_OBJECT:.o=.d)
+# M61 (#612 section 3): the ordinary Static battery test depfiles. The test
+# pattern rule compiles with -MMD -MP (CXXFLAGS) and emits
+# $(BUILDDIR)/tests/<name>.d next to each binary, but those files were
+# never included here — a header included only by a test TU could change
+# while its test binary silently stayed stale (reproduced on this tree:
+# touch src/dex/anim_exec_law.h -> `make build/tests/t9_anim_exec_test`
+# reported up-to-date in 0.10s with an identical executable hash, while
+# build/tests/t9_anim_exec_test.d is the ONLY depfile in the tree listing
+# that header). The dev-so and support-so lanes already include their test
+# depfiles (below); the ordinary Static lane now does too. -include
+# tolerates depfiles that do not exist yet (the first build has no .d; the
+# .cpp prerequisite covers that build), and a test-private header still
+# invalidates ONLY the tests whose own .d lists it — never the whole
+# battery.
+-include $(addprefix $(BUILDDIR)/tests/,$(TEST_BATTERY:=.d))
 
 # GOLDEN-03 §12: reusable resource trace facility (resource -> chain -> value)
 resource_trace:
