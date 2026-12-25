@@ -1,0 +1,472 @@
+[simple_test] BUILD_FAIL (0s)
+  | g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/runtime/execution_engine.o src/runtime/execution_engine.cpp
+  | In file included from src/runtime/../resources/resource_runtime.h:19,
+  |                  from src/runtime/execution_engine.cpp:33:
+  | src/runtime/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+  | src/runtime/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  |   114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+  |       |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_initialize_runtime(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+  | src/runtime/execution_engine.cpp:834:65: warning: unused parameter ‘result’ [-Wunused-parameter]
+  |   834 | bool ExecutionEngine::stage_initialize_runtime(ExecutionResult& result, const ExecutionConfig& config) {
+  |       |                                                ~~~~~~~~~~~~~~~~~^~~~~~
+  | src/runtime/execution_engine.cpp: In function ‘bool miniandroid::runtime::{anonymous}::f053_draw_shape_background(const miniandroid::framework::ViewShadow::ViewNode&, miniandroid::renderer::FrameBuffer&, int, int, int, int, int, int, int, int)’:
+  | src/runtime/execution_engine.cpp:3882:19: warning: unused variable ‘right’ [-Wunused-variable]
+  |  3882 |         const int right = left + (int)w - 1, bottom = top + (int)h - 1;
+  |       |                   ^~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘int miniandroid::runtime::ExecutionEngine::pump_compose_frames(int)’:
+  | src/runtime/execution_engine.cpp:10250:9: warning: unused variable ‘clock_advances_’ [-Wunused-variable]
+  | 10250 |     int clock_advances_ = 0;  // F-115b: virtual-clock advance budget
+  |       |         ^~~~~~~~~~~~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_long_press(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+  | src/runtime/execution_engine.cpp:11811:10: warning: unused variable ‘saved’ [-Wunused-variable]
+  | 11811 |     bool saved = save_frame(frames_dir + "/frame_001.png", &png_sha);
+  |       |          ^~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘nlohmann::json_abi_v3_11_3::json miniandroid::runtime::ExecutionEngine::consume_pending_intent()’:
+  | src/runtime/execution_engine.cpp:12105:27: warning: unused variable ‘c7_heap’ [-Wunused-variable]
+  | 12105 |                     auto& c7_heap = dalvik_engine_.get_heap_public();
+  |       |                           ^~~~~~~
+  | src/runtime/execution_engine.cpp: In lambda function:
+  | src/runtime/execution_engine.cpp:12170:31: warning: unused variable ‘c7_heap’ [-Wunused-variable]
+  | 12170 |                         auto& c7_heap = dalvik_engine_.get_heap_public();
+  |       |                               ^~~~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘nlohmann::json_abi_v3_11_3::json miniandroid::runtime::ExecutionEngine::consume_finish_cascade()’:
+  | src/runtime/execution_engine.cpp:12712:27: warning: unused variable ‘heap3’ [-Wunused-variable]
+  | 12712 |                     auto& heap3 = dalvik_engine_.get_heap_public();
+  |       |                           ^~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_tap(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+  | src/runtime/execution_engine.cpp:13234:14: warning: unused variable ‘saved’ [-Wunused-variable]
+  | 13234 |         bool saved = save_frame(frames_dir + "/" + name, &png_sha);
+  |       |              ^~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘std::shared_ptr<miniandroid::api::View> miniandroid::runtime::ExecutionEngine::create_view_from_layout(const miniandroid::dex::DexReport&)’:
+  | src/runtime/execution_engine.cpp:13432:52: warning: suggest parentheses around ‘&&’ within ‘||’ [-Wparentheses]
+  | 13432 |             str.length() > 5 && str.length() < 100 &&
+  |       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+  | 13433 |             std::all_of(str.begin(), str.end(), [](char c) {
+  |       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  | 13434 |                 return std::isalnum(c) || std::isspace(c);
+  |       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  | 13435 |             })) {
+  |       |             ~~                                      
+  | src/runtime/execution_engine.cpp: In member function ‘std::shared_ptr<miniandroid::api::View> miniandroid::runtime::ExecutionEngine::create_view_from_dalvik_result(const miniandroid::dalvik::DalvikExecutionResult&, const miniandroid::dex::DexReport&)’:
+  | src/runtime/execution_engine.cpp:13453:27: warning: unused parameter ‘dex_report’ [-Wunused-parameter]
+  | 13453 |     const dex::DexReport& dex_report
+  |       |     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+  | src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_render_frame_impl(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+  | src/runtime/execution_engine.cpp:7283:73: warning: ‘ch’ may be used uninitialized [-Wmaybe-uninitialized]
+  |  7283 |                                               << " -> " << cw << "x" << ch
+  |       |                                                                         ^~
+  | src/runtime/execution_engine.cpp:7258:41: note: ‘ch’ was declared here
+  |  7258 |                                 int cw, ch;
+  |       |                                         ^~
+  | g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/webview/webview_engine.o src/webview/webview_engine.cpp
+  | In file included from src/webview/../resources/resource_runtime.h:19,
+  |                  from src/webview/webview_engine.cpp:4:
+  | src/webview/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+  | src/webview/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  |   114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+  |       |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+  | In file included from src/webview/webview_engine.cpp:20:
+  | src/../third_party/quickjs/quickjs.h: In function ‘JSValue JS_NewCFunctionMagic(JSContext*, JSValue (*)(JSContext*, JSValue, int, JSValue*, int), const char*, int, JSCFunctionEnum, int)’:
+  | src/../third_party/quickjs/quickjs.h:969:34: warning: cast between incompatible function types from ‘JSValue (*)(JSContext*, JSValue, int, JSValue*, int)’ to ‘JSValue (*)(JSContext*, JSValue, int, JSValue*)’ [-Wcast-function-type]
+  |   969 |     return JS_NewCFunction2(ctx, (JSCFunction *)func, name, length, cproto, magic);
+  |       |                                  ^~~~~~~~~~~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘int miniandroid::webview::style_define_own_property(JSContext*, JSValue, JSAtom, JSValue, JSValue, JSValue, int)’:
+  | src/webview/webview_engine.cpp:606:51: warning: unused parameter ‘getter’ [-Wunused-parameter]
+  |   606 |                                      JSValueConst getter, JSValueConst setter, int flags) {
+  | src/webview/webview_engine.cpp:606:72: warning: unused parameter ‘setter’ [-Wunused-parameter]
+  |   606 |                                      JSValueConst getter, JSValueConst setter, int flags) {
+  | src/webview/webview_engine.cpp:606:84: warning: unused parameter ‘flags’ [-Wunused-parameter]
+  |   606 |                                      JSValueConst getter, JSValueConst setter, int flags) {
+  |       |                                                                                ~~~~^~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::el_set_canvas_w(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:858:73: warning: unused parameter ‘argc’ [-Wunused-parameter]
+  |   858 | static JSValue el_set_canvas_w(JSContext* ctx, JSValueConst this_v, int argc, JSValueConst* argv) {
+  |       |                                                                     ~~~~^~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::el_set_canvas_h(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:874:73: warning: unused parameter ‘argc’ [-Wunused-parameter]
+  |   874 | static JSValue el_set_canvas_h(JSContext* ctx, JSValueConst this_v, int argc, JSValueConst* argv) {
+  |       |                                                                     ~~~~^~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_begin_path(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1018:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1018 | C2D_METHOD(begin_path, { c->begin_path(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1018:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1018 | C2D_METHOD(begin_path, { c->begin_path(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_close_path(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1019:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1019 | C2D_METHOD(close_path, { c->close_path(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1019:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1019 | C2D_METHOD(close_path, { c->close_path(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_fill(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1032:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1032 | C2D_METHOD(fill, { c->fill(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1032:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1032 | C2D_METHOD(fill, { c->fill(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_stroke(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1033:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1033 | C2D_METHOD(stroke, { c->stroke(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1033:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1033 | C2D_METHOD(stroke, { c->stroke(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_clip(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1034:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1034 | C2D_METHOD(clip, { c->clip(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1034:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1034 | C2D_METHOD(clip, { c->clip(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_save(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1035:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1035 | C2D_METHOD(save, { c->save(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1035:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1035 | C2D_METHOD(save, { c->save(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_restore(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1036:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1036 | C2D_METHOD(restore, { c->restore(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1036:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1036 | C2D_METHOD(restore, { c->restore(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::c2d_reset_transform(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1003:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1003 |     static JSValue c2d_##name(JSContext* ctx, JSValueConst this_v,          \
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1046:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1046 | C2D_METHOD(reset_transform, { c->reset_transform(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:1004:55: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1004 |                               int argc, JSValueConst* argv) {               \
+  | src/webview/webview_engine.cpp:1046:1: note: in expansion of macro ‘C2D_METHOD’
+  |  1046 | C2D_METHOD(reset_transform, { c->reset_transform(); })
+  |       | ^~~~~~~~~~
+  | src/webview/webview_engine.cpp: In function ‘void miniandroid::webview::setup_style_class(JSRuntime*)’:
+  | src/webview/webview_engine.cpp:1124:62: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1124 |         JSClassDef d = {"CSSStyleDeclaration", noop_finalizer};
+  |       |                                                              ^
+  | src/webview/webview_engine.cpp:1124:62: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1124:62: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1124:20: warning: variable ‘d’ set but not used [-Wunused-but-set-variable]
+  |  1124 |         JSClassDef d = {"CSSStyleDeclaration", noop_finalizer};
+  |       |                    ^
+  | src/webview/webview_engine.cpp:1128:58: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1128 |     JSClassDef d = {"CSSStyleDeclaration", noop_finalizer};
+  |       |                                                          ^
+  | src/webview/webview_engine.cpp:1128:58: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1128:58: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp: In function ‘void miniandroid::webview::register_js_classes(JSRuntime*)’:
+  | src/webview/webview_engine.cpp:1134:54: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1134 |     JSClassDef dElem = {"HTMLElement", noop_finalizer};
+  |       |                                                      ^
+  | src/webview/webview_engine.cpp:1134:54: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1134:54: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1137:67: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1137 |     JSClassDef dCtx = {"CanvasRenderingContext2D", ctx2d_finalizer};
+  |       |                                                                   ^
+  | src/webview/webview_engine.cpp:1137:67: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1137:67: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1140:51: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1140 |     JSClassDef dStore = {"Storage", noop_finalizer};
+  |       |                                                   ^
+  | src/webview/webview_engine.cpp:1140:51: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1140:51: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1143:55: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1143 |     JSClassDef dPat = {"CanvasPattern", noop_finalizer};
+  |       |                                                       ^
+  | src/webview/webview_engine.cpp:1143:55: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1143:55: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1146:59: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1146 |     JSClassDef dImg = {"HTMLImageElement", image_finalizer};
+  |       |                                                           ^
+  | src/webview/webview_engine.cpp:1146:59: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1146:59: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1149:57: warning: missing initializer for member ‘JSClassDef::gc_mark’ [-Wmissing-field-initializers]
+  |  1149 |     JSClassDef dGrad = {"CanvasGradient", noop_finalizer};
+  |       |                                                         ^
+  | src/webview/webview_engine.cpp:1149:57: warning: missing initializer for member ‘JSClassDef::call’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp:1149:57: warning: missing initializer for member ‘JSClassDef::exotic’ [-Wmissing-field-initializers]
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:1650:58: warning: unused parameter ‘c’ [-Wunused-parameter]
+  |  1650 |     JSValue catchfn = JS_NewCFunction(ctx, [](JSContext* c, JSValueConst, int,
+  |       |                                               ~~~~~~~~~~~^
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:1654:57: warning: unused parameter ‘c’ [-Wunused-parameter]
+  |  1654 |     JSValue thenfn = JS_NewCFunction(ctx, [](JSContext* c, JSValueConst, int,
+  |       |                                              ~~~~~~~~~~~^
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::el_media_pause(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1660:42: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+  |  1660 | static JSValue el_media_pause(JSContext* ctx, JSValueConst this_v, int, JSValueConst*) {
+  |       |                               ~~~~~~~~~~~^~~
+  | src/webview/webview_engine.cpp:1660:60: warning: unused parameter ‘this_v’ [-Wunused-parameter]
+  |  1660 | static JSValue el_media_pause(JSContext* ctx, JSValueConst this_v, int, JSValueConst*) {
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::el_getContext(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:1828:71: warning: unused parameter ‘argc’ [-Wunused-parameter]
+  |  1828 | static JSValue el_getContext(JSContext* ctx, JSValueConst this_v, int argc, JSValueConst* argv) {
+  |       |                                                                   ~~~~^~~~
+  | src/webview/webview_engine.cpp:1828:91: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  1828 | static JSValue el_getContext(JSContext* ctx, JSValueConst this_v, int argc, JSValueConst* argv) {
+  | src/webview/webview_engine.cpp: In function ‘JSValue miniandroid::webview::storage_getItem(JSContext*, JSValue, int, JSValue*)’:
+  | src/webview/webview_engine.cpp:2099:61: warning: unused parameter ‘this_v’ [-Wunused-parameter]
+  |  2099 | static JSValue storage_getItem(JSContext* ctx, JSValueConst this_v, int argc, JSValueConst* argv) {
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3261:73: warning: unused parameter ‘this_v’ [-Wunused-parameter]
+  |  3261 |         JSValue url_ctor = make_ctor(ctx, [](JSContext* c, JSValueConst this_v, int argc, JSValueConst* argv) {
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3367:52: warning: unused parameter ‘this_v’ [-Wunused-parameter]
+  |  3367 |                     [](JSContext* c2, JSValueConst this_v, int argc2, JSValueConst* argv2) {
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3381:52: warning: unused parameter ‘this_v’ [-Wunused-parameter]
+  |  3381 |                     [](JSContext* c2, JSValueConst this_v, int, JSValueConst*) {
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3361:63: warning: unused parameter ‘argc’ [-Wunused-parameter]
+  |  3361 |             make_ctor(ctx, [](JSContext* c, JSValueConst, int argc, JSValueConst* argv) {
+  |       |                                                           ~~~~^~~~
+  | src/webview/webview_engine.cpp:3361:83: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  |  3361 |             make_ctor(ctx, [](JSContext* c, JSValueConst, int argc, JSValueConst* argv) {
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3463:52: warning: unused parameter ‘this_v’ [-Wunused-parameter]
+  |  3463 |                     [](JSContext* c2, JSValueConst this_v, int argc2, JSValueConst* argv2) {
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3493:31: warning: unused parameter ‘c2’ [-Wunused-parameter]
+  |  3493 |                 [](JSContext* c2, JSValueConst, int, JSValueConst*) {
+  |       |                    ~~~~~~~~~~~^~
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3497:31: warning: unused parameter ‘c2’ [-Wunused-parameter]
+  |  3497 |                 [](JSContext* c2, JSValueConst, int, JSValueConst*) {
+  |       |                    ~~~~~~~~~~~^~
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:3485:74: warning: unused parameter ‘this_v’ [-Wunused-parameter]
+  |  3485 |         JSValue cap = JS_NewCFunction(ctx, [](JSContext* c, JSValueConst this_v, int, JSValueConst*) {
+  | src/webview/webview_engine.cpp: In member function ‘void miniandroid::webview::WebViewEngine::Impl::setup_bindings()’:
+  | src/webview/webview_engine.cpp:3485:17: warning: variable ‘cap’ set but not used [-Wunused-but-set-variable]
+  |  3485 |         JSValue cap = JS_NewCFunction(ctx, [](JSContext* c, JSValueConst this_v, int, JSValueConst*) {
+  |       |                 ^~~
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:5578:17: warning: unused variable ‘extra’ [-Wunused-variable]
+  |  5578 |             int extra = c->border_box ? 0 : 2 * c->border_w + c->pad_l + c->pad_r;
+  |       |                 ^~~~~
+  | src/webview/webview_engine.cpp: In member function ‘void miniandroid::webview::WebViewEngine::render(uint8_t*, int, int)’:
+  | src/webview/webview_engine.cpp:6484:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  |  6484 |     for (int i = 0; i < size_t(w) * h && i < int(px.size()); ++i) {
+  |       |                     ~~^~~~~~~~~~~~~~~
+  | src/webview/webview_engine.cpp: At global scope:
+  | src/webview/webview_engine.cpp:6841:23: warning: declaration ‘struct miniandroid::webview::WebViewEngine::Impl’ does not declare anything
+  |  6841 | struct WebViewEngine::Impl;   // fwd (defined below)
+  |       |                       ^~~~
+  | src/webview/webview_engine.cpp:90:31: warning: ‘miniandroid::renderer::FrameBuffer* miniandroid::webview::canvas_bitmap_of(DomNode*)’ declared ‘static’ but never defined [-Wunused-function]
+  |    90 | static renderer::FrameBuffer* canvas_bitmap_of(DomNode* n);
+  |       |                               ^~~~~~~~~~~~~~~~
+  | src/webview/webview_engine.cpp:3899:14: warning: ‘float miniandroid::webview::css_len_px(const std::string&, float, float)’ defined but not used [-Wunused-function]
+  |  3899 | static float css_len_px(const std::string& v, float viewport, float dflt) {
+  |       |              ^~~~~~~~~~
+  | src/webview/webview_engine.cpp:2154:16: warning: ‘JSValue miniandroid::webview::win_get_devicePixelRatio(JSContext*, JSValue, int, JSValue*)’ defined but not used [-Wunused-function]
+  |  2154 | static JSValue win_get_devicePixelRatio(JSContext* ctx, JSValueConst, int, JSValueConst*) {
+  |       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+  | src/webview/webview_engine.cpp:1351:16: warning: ‘JSValue miniandroid::webview::el_get_class_list(JSContext*, JSValue, int, JSValue*)’ defined but not used [-Wunused-function]
+  |  1351 | static JSValue el_get_class_list(JSContext* ctx, JSValueConst this_v, int, JSValueConst*) {
+  |       |                ^~~~~~~~~~~~~~~~~
+  | src/webview/webview_engine.cpp: In lambda function:
+  | src/webview/webview_engine.cpp:6147:68: warning: ‘%g’ directive output may be truncated writing between 1 and 13 bytes into a region of size between 0 and 48 [-Wformat-truncation=]
+  |  6147 |                     snprintf(buf, sizeof buf, "M %g %g H %g V %g H %g Z",
+  |       |                                                                    ^~
+  | src/webview/webview_engine.cpp:6147:47: note: assuming directive output of 12 bytes
+  |  6147 |                     snprintf(buf, sizeof buf, "M %g %g H %g V %g H %g Z",
+  |       |                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+  | src/webview/webview_engine.cpp:6147:29: note: ‘snprintf’ output between 20 and 80 bytes into a destination of size 64
+  |  6147 |                     snprintf(buf, sizeof buf, "M %g %g H %g V %g H %g Z",
+  |       |                     ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  |  6148 |                              x, y, x + w2, y + h2, x);
+  |       |                              ~~~~~~~~~~~~~~~~~~~~~~~~
+  | g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/storage/sqlite_shadow.o src/storage/sqlite_shadow.cpp
+  | g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -o build/tests/w15_dalvik_lit_from16_law_test tests/w15_dalvik_lit_from16_law_test.cpp \
+  | 	build/apk/apk_parser.o build/apk/manifest_reader.o build/dex/dex_parser.o build/dex/mutf8.o build/dex/class_resolver.o build/dex/dex_interpreter_batch.o build/dex/dalvik_engine_core.o build/dex/dalvik_engine_invoke.o build/dex/dalvik_interpreter.o build/dex/dalvik_opcodes.o build/dex/dalvik_opcodes_invoke.o build/dex/dalvik_bridge.o build/dex/dalvik_bridge_domain_jdk.o build/dex/dalvik_bridge_domain_android_core.o build/dex/dalvik_bridge_domain_ui_graphics.o build/dex/dalvik_bridge_domain_app_runtime.o build/dex/dalvik_bridge_domain_app_runtime_p1.o build/dex/dalvik_bridge_domain_app_runtime_p2.o build/dex/dalvik_bridge_domain_app_runtime_p3.o build/dex/dalvik_bridge_domain_app_runtime_p4.o build/dex/dalvik_bridge_domain_io_lang.o build/dex/dalvik_engine_tail.o build/dex/c7_package_index.o build/dex/trace_exporter.o build/runtime/execution_engine.o build/runtime/application_runtime.o build/runtime/route_law.o build/diagnostics/trace_engine.o build/diagnostics/crash_forensics.o build/diagnostics/trace_overlay.o build/diagnostics/install_inspection.o build/resources/res_id.o build/resources/res_config.o build/resources/resource_parser.o build/resources/string_pool.o build/resources/arsc_parser.o build/resources/axml_parser.o build/resources/layout_inflater.o build/resources/vector_inflater.o build/resources/s132_svg_reader.o build/resources/resource_runtime.o build/resources/font_family.o build/resources/plurals.o build/renderer/software_renderer.o build/renderer/vector_decode.o build/renderer/gif_decoder.o build/gles/pgl_backend.o build/gles/gles20_bridge.o build/gles/gl_copy_bridge.o build/fonts/text_shaper.o build/framework/vector_raster.o build/framework/executor_shadow.o build/framework/kotlin_shadow.o build/framework/matrix_shadow.o build/framework/locale_insets_shadow.o build/framework/window_insets_shadow.o build/framework/display_shadow.o build/framework/gl_surface_shadow.o build/framework/surface_view_shadow.o build/framework/android_shadows.o build/framework/shadow_registry.o build/framework/choreographer_shadow.o build/framework/dialog_shadow.o build/framework/clipboard_shadow.o build/framework/canvas_shadow.o build/framework/bitmap_shadow.o build/framework/velocity_tracker.o build/framework/scroller_shadow.o build/framework/gesture_detector_shadow.o build/framework/key_event_shadow.o build/framework/touch_dispatcher.o build/framework/state_list.o build/framework/lifecycle_controller.o build/framework/locks_shadow.o build/framework/atomic_shadow.o build/framework/pending_intent_shadow.o build/framework/task_stack_builder_shadow.o build/framework/animator_shadow.o build/audio/audio_engine.o build/api/application_context.o build/api/shared_prefs.o build/api/http_client.o build/webview/webview_engine.o build/webview/html_dom.o build/webview/canvas2d.o build/storage/data_root.o build/storage/file_sandbox.o build/storage/sqlite_shadow.o build/jni/dlopen_exec.o build/jni/native_dep.o build/jni/ma_native_bridge.o build/dex/dalvik_value_glue.o build/quickjs/quickjs.o build/quickjs/libregexp.o build/quickjs/libunicode.o build/quickjs/cutils.o build/quickjs/libbf.o build/jni/native_thunk.o -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsndfile   -lwebp -lwebpdemux -lfreetype -lharfbuzz -lfribidi -lpng
+  | == w15_dalvik_lit_from16_law_test — #627 E-01/E-02 ==
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  | [MEM] method_exit: LW15Test;.lit8_div_int32min_by_minus1_is_int32min insns=3 RSS=8.03125 MB
+  |   PASS  lit8_div_int32min_by_minus1_is_int32min — expected -2147483648, got -2147483648
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  lit16_rem_int32min_by_minus1_is_zero — expected 0, got 0
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  lit16_add_int32max_plus1_wraps_to_min — expected -2147483648, got -2147483648
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  lit8_mul_2_to_the_31_wraps_to_min — expected -2147483648, got -2147483648
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  | [MEM] method_exit: LW15Test;.const_high16_8000_is_0x80000000 insns=2 RSS=10.8203 MB
+  |   PASS  const_high16_8000_is_0x80000000 — expected -2147483648, got -2147483648
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  const_high16_abcd_is_0xabcd0000 — expected -1412628480, got -1412628480
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  const_high16_7fff_is_0x7fff0000 — expected 2147418112, got 2147418112
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  const_high16_0000_is_0x00000000 — expected 0, got 0
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  const_high16_0001_is_0x00010000 — expected 65536, got 65536
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  const_high16_8001_is_0x80010000 — expected -2147418112, got -2147418112
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  const_high16_ffff_is_0xffff0000 — expected -65536, got -65536
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  | [W15-M16S] src=301 val_type=1 int_val=777 dest=0 rf_size=302
+  |   PASS  move_from16_reads_param_v301 — expected 777, got 777
+  | [EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  |   PASS  move_wide_from16_reads_param_v300 — expected 1234, got 1234
+  |   summary: 13 passed, 0 failed
+[w15_dalvik_lit_from16_law_test] PASS exit=0 build=73.5s run=0.0s free=3.31G
+  | g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -o build/tests/g04_hostile_test tests/g04_hostile_test.cpp \
+  | 	build/apk/apk_parser.o build/apk/manifest_reader.o build/dex/dex_parser.o build/dex/mutf8.o build/dex/class_resolver.o build/dex/dex_interpreter_batch.o build/dex/dalvik_engine_core.o build/dex/dalvik_engine_invoke.o build/dex/dalvik_interpreter.o build/dex/dalvik_opcodes.o build/dex/dalvik_opcodes_invoke.o build/dex/dalvik_bridge.o build/dex/dalvik_bridge_domain_jdk.o build/dex/dalvik_bridge_domain_android_core.o build/dex/dalvik_bridge_domain_ui_graphics.o build/dex/dalvik_bridge_domain_app_runtime.o build/dex/dalvik_bridge_domain_app_runtime_p1.o build/dex/dalvik_bridge_domain_app_runtime_p2.o build/dex/dalvik_bridge_domain_app_runtime_p3.o build/dex/dalvik_bridge_domain_app_runtime_p4.o build/dex/dalvik_bridge_domain_io_lang.o build/dex/dalvik_engine_tail.o build/dex/c7_package_index.o build/dex/trace_exporter.o build/runtime/execution_engine.o build/runtime/application_runtime.o build/runtime/route_law.o build/diagnostics/trace_engine.o build/diagnostics/crash_forensics.o build/diagnostics/trace_overlay.o build/diagnostics/install_inspection.o build/resources/res_id.o build/resources/res_config.o build/resources/resource_parser.o build/resources/string_pool.o build/resources/arsc_parser.o build/resources/axml_parser.o build/resources/layout_inflater.o build/resources/vector_inflater.o build/resources/s132_svg_reader.o build/resources/resource_runtime.o build/resources/font_family.o build/resources/plurals.o build/renderer/software_renderer.o build/renderer/vector_decode.o build/renderer/gif_decoder.o build/gles/pgl_backend.o build/gles/gles20_bridge.o build/gles/gl_copy_bridge.o build/fonts/text_shaper.o build/framework/vector_raster.o build/framework/executor_shadow.o build/framework/kotlin_shadow.o build/framework/matrix_shadow.o build/framework/locale_insets_shadow.o build/framework/window_insets_shadow.o build/framework/display_shadow.o build/framework/gl_surface_shadow.o build/framework/surface_view_shadow.o build/framework/android_shadows.o build/framework/shadow_registry.o build/framework/choreographer_shadow.o build/framework/dialog_shadow.o build/framework/clipboard_shadow.o build/framework/canvas_shadow.o build/framework/bitmap_shadow.o build/framework/velocity_tracker.o build/framework/scroller_shadow.o build/framework/gesture_detector_shadow.o build/framework/key_event_shadow.o build/framework/touch_dispatcher.o build/framework/state_list.o build/framework/lifecycle_controller.o build/framework/locks_shadow.o build/framework/atomic_shadow.o build/framework/pending_intent_shadow.o build/framework/task_stack_builder_shadow.o build/framework/animator_shadow.o build/audio/audio_engine.o build/api/application_context.o build/api/shared_prefs.o build/api/http_client.o build/webview/webview_engine.o build/webview/html_dom.o build/webview/canvas2d.o build/storage/data_root.o build/storage/file_sandbox.o build/storage/sqlite_shadow.o build/jni/dlopen_exec.o build/jni/native_dep.o build/jni/ma_native_bridge.o build/dex/dalvik_value_glue.o build/quickjs/quickjs.o build/quickjs/libregexp.o build/quickjs/libunicode.o build/quickjs/cutils.o build/quickjs/libbf.o build/jni/native_thunk.o -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsndfile   -lwebp -lwebpdemux -lfreetype -lharfbuzz -lfribidi -lpng
+  | In file included from tests/g04_hostile_test.cpp:17:
+  | tests/synthetic_arsc.h: In function ‘std::vector<unsigned char> synthetic_arsc::build(const std::vector<std::__cxx11::basic_string<char> >&, const std::vector<TypeVariant>&, uint32_t, const std::string&)’:
+  | tests/synthetic_arsc.h:137:34: warning: unused variable ‘e’ [-Wunused-variable]
+  |   137 |                 for (const auto& e : w.entries) count++;
+  |       |                                  ^
+  | tests/g04_hostile_test.cpp: In function ‘int main()’:
+  | tests/g04_hostile_test.cpp:108:23: warning: missing initializer for member ‘synthetic_arsc::EntrySpec::bag’ [-Wmissing-field-initializers]
+  |   108 |         vars.push_back({1, "drawable", 0, {
+  |       |         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+  |   109 |             {"a", false, 0, 0x01, B},                  // REFERENCE → B
+  |       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  |   110 |             {"b", false, 0, 0x01, A},                  // REFERENCE → A (cycle)
+  |       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  |   111 |             {"c", false, 0, 0x01, 0x7f010999},         // dangling target
+  |       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  |   112 |             {"self", false, 0, 0x01, A},               // self-cycle via alias? A→B→A covers
+  |       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  |   113 |         }});
+  |       |         ~~~            
+  | tests/g04_hostile_test.cpp:108:23: warning: missing initializer for member ‘synthetic_arsc::EntrySpec::bag’ [-Wmissing-field-initializers]
+  | tests/g04_hostile_test.cpp:108:23: warning: missing initializer for member ‘synthetic_arsc::EntrySpec::bag’ [-Wmissing-field-initializers]
+  | tests/g04_hostile_test.cpp:108:23: warning: missing initializer for member ‘synthetic_arsc::EntrySpec::bag’ [-Wmissing-field-initializers]
+  | tests/g04_hostile_test.cpp:137:94: warning: missing initializer for member ‘synthetic_arsc::EntrySpec::bag’ [-Wmissing-field-initializers]
+  |   137 |                                        {2, "layout", 0, {{"terminal", false, 0, 0x03, 0, 0}}}};
+  |       |                                                                                              ^
+  | libpng error: IHDR: CRC error
+  | libpng error: IHDR: CRC error
+  | [U007-LAYOUT] ERROR: measure depth > 100 at view 102 (Landroid/widget/LinearLayout;) — cycle suspected
+  | == G04/G05 §16: hostile drawable/image/layout safety ==
+  | [1] probe_image_size hostile boundaries
+  |   PASS: PNG signature-only rejected
+  |   PASS: 0xFFFFFFFF dims do not crash probe (declared dims bounded by int)
+  |   PASS: 0x0 dims rejected
+  |   PASS: truncated WebP header rejected
+  |   PASS: garbage JPEG rejected
+  |   PASS: empty buffer rejected
+  | [2] PNGDecoder fail-safe boundaries
+  |   PASS: declared 60000x60000 + 100B payload → ok=false
+  |   PASS: decode attempt bounded (0 ms)
+  |   PASS: truncated IDAT → ok=false (no OOB)
+  | [3] fit_center_rect degenerate inputs
+  |   PASS: zero src → empty rect
+  |   PASS: zero box → empty rect
+  |   PASS: negative src → empty rect
+  |   PASS: extreme upscale stays in int range
+  | [4] resolver hostile reference chains
+  |   PASS: hostile table parses (structure legal)
+  |   PASS: A→B→A → named CYCLE error
+  |   PASS: dangling reference → named MISSING_REFERENCE_TARGET
+  |   PASS: package byte 0 → named INVALID_ID
+  |   PASS: 20-hop chain → bounded DEPTH_EXCEEDED (cap 16)
+  |   PASS: select_file on cycle → nullopt (no hang)
+  | [5] pathological layout depth
+  |   PASS: 150-deep tree measured without crash (depth cap 100 logs)
+  | [6] excessive child count
+  |   PASS: 10000-child measure bounded (48 ms)
+  | [7] invalid weight values
+  |   PASS: negative + huge weights → finite, non-negative geometry
+  | [8] unknown lp sentinel + missing drawable fallback
+  |   PASS: unknown sentinel behaves as wrap (empty leaf → 0, no spec leak)
+  |   PASS: missing drawable → 48dp fallback (126px)
+  | RESULT: 24 checks, 0 failures
+[g04_hostile_test] PASS exit=0 build=8.9s run=0.1s free=3.31G
+  | g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -o build/tests/lifecycle_law_test tests/lifecycle_law_test.cpp \
+  | 	build/apk/apk_parser.o build/apk/manifest_reader.o build/dex/dex_parser.o build/dex/mutf8.o build/dex/class_resolver.o build/dex/dex_interpreter_batch.o build/dex/dalvik_engine_core.o build/dex/dalvik_engine_invoke.o build/dex/dalvik_interpreter.o build/dex/dalvik_opcodes.o build/dex/dalvik_opcodes_invoke.o build/dex/dalvik_bridge.o build/dex/dalvik_bridge_domain_jdk.o build/dex/dalvik_bridge_domain_android_core.o build/dex/dalvik_bridge_domain_ui_graphics.o build/dex/dalvik_bridge_domain_app_runtime.o build/dex/dalvik_bridge_domain_app_runtime_p1.o build/dex/dalvik_bridge_domain_app_runtime_p2.o build/dex/dalvik_bridge_domain_app_runtime_p3.o build/dex/dalvik_bridge_domain_app_runtime_p4.o build/dex/dalvik_bridge_domain_io_lang.o build/dex/dalvik_engine_tail.o build/dex/c7_package_index.o build/dex/trace_exporter.o build/runtime/execution_engine.o build/runtime/application_runtime.o build/runtime/route_law.o build/diagnostics/trace_engine.o build/diagnostics/crash_forensics.o build/diagnostics/trace_overlay.o build/diagnostics/install_inspection.o build/resources/res_id.o build/resources/res_config.o build/resources/resource_parser.o build/resources/string_pool.o build/resources/arsc_parser.o build/resources/axml_parser.o build/resources/layout_inflater.o build/resources/vector_inflater.o build/resources/s132_svg_reader.o build/resources/resource_runtime.o build/resources/font_family.o build/resources/plurals.o build/renderer/software_renderer.o build/renderer/vector_decode.o build/renderer/gif_decoder.o build/gles/pgl_backend.o build/gles/gles20_bridge.o build/gles/gl_copy_bridge.o build/fonts/text_shaper.o build/framework/vector_raster.o build/framework/executor_shadow.o build/framework/kotlin_shadow.o build/framework/matrix_shadow.o build/framework/locale_insets_shadow.o build/framework/window_insets_shadow.o build/framework/display_shadow.o build/framework/gl_surface_shadow.o build/framework/surface_view_shadow.o build/framework/android_shadows.o build/framework/shadow_registry.o build/framework/choreographer_shadow.o build/framework/dialog_shadow.o build/framework/clipboard_shadow.o build/framework/canvas_shadow.o build/framework/bitmap_shadow.o build/framework/velocity_tracker.o build/framework/scroller_shadow.o build/framework/gesture_detector_shadow.o build/framework/key_event_shadow.o build/framework/touch_dispatcher.o build/framework/state_list.o build/framework/lifecycle_controller.o build/framework/locks_shadow.o build/framework/atomic_shadow.o build/framework/pending_intent_shadow.o build/framework/task_stack_builder_shadow.o build/framework/animator_shadow.o build/audio/audio_engine.o build/api/application_context.o build/api/shared_prefs.o build/api/http_client.o build/webview/webview_engine.o build/webview/html_dom.o build/webview/canvas2d.o build/storage/data_root.o build/storage/file_sandbox.o build/storage/sqlite_shadow.o build/jni/dlopen_exec.o build/jni/native_dep.o build/jni/ma_native_bridge.o build/dex/dalvik_value_glue.o build/quickjs/quickjs.o build/quickjs/libregexp.o build/quickjs/libunicode.o build/quickjs/cutils.o build/quickjs/libbf.o build/jni/native_thunk.o -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsndfile   -lwebp -lwebpdemux -lfreetype -lharfbuzz -lfribidi -lpng
+  | tests/lifecycle_law_test.cpp: In function ‘int main()’:
+  | tests/lifecycle_law_test.cpp:156:18: warning: ‘void miniandroid::framework::HandlerShadow::settle()’ is deprecated: F-NEW-197: idle-settle must not fast-forward the Looper clock; drain due-only instead [-Wdeprecated-declarations]
+  |   156 |         h2.settle();
+  |       |         ~~~~~~~~~^~
+  | In file included from tests/../src/framework/android_shadows.h:22,
+  |                  from tests/lifecycle_law_test.cpp:16:
+  | tests/../src/framework/shadow_threading.h:655:10: note: declared here
+  |   655 |     void settle();                       // legacy +1e9 ms jump — DO NOT USE
+  |       |          ^~~~~~
+  | ── G07 §10: canonical launch sequence ───────────────────────────
+  | ── G07 §10: finish cascade order ─────────────────────────────────
+  | ── G07 §10: hostile transitions rejected + recorded ─────────────
+  | ── G07 §10: restart law (STOPPED → STARTED) ──────────────────────
+  | ── G07 §8: MessageQueue (when, seq) ordering law ─────────────────
+  | [QUEUE] Runnable id=101 enqueued (delay=1000ms, ready_at=1000ms virtual, queue_depth=1, source=A)
+  | [QUEUE] Runnable id=102 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=2, source=B)
+  | [QUEUE] Runnable id=102 dequeued (ready_at=0ms <= now=100ms virtual, thread=main)
+  | [QUEUE] Runnable id=101 dequeued (ready_at=1000ms <= now=1000ms virtual, thread=main)
+  | [QUEUE] Runnable id=201 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=1, source=A)
+  | [QUEUE] Runnable id=202 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=2, source=B)
+  | [QUEUE] Runnable id=203 enqueued (delay=400ms, ready_at=400ms virtual, queue_depth=3, source=C)
+  | [QUEUE] Runnable id=201 dequeued (ready_at=0ms <= now=400ms virtual, thread=main)
+  | [QUEUE] Runnable id=202 dequeued (ready_at=0ms <= now=400ms virtual, thread=main)
+  | [QUEUE] Runnable id=203 dequeued (ready_at=400ms <= now=400ms virtual, thread=main)
+  | ── G09 §6: corpus-derived boot/finish law (FIND-G09-LC-001) ─────
+  | ════════════════════════════════════════════════════
+  | RESULT: 25 checks, 0 failures
+  | LIFECYCLE LAW: ALL PASS
+[lifecycle_law_test] PASS exit=0 build=6.7s run=0.0s free=3.31G
+  | g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -o build/tests/s254_version_identity_law_test tests/s254_version_identity_law_test.cpp \
+  | 	build/apk/apk_parser.o build/apk/manifest_reader.o build/dex/dex_parser.o build/dex/mutf8.o build/dex/class_resolver.o build/dex/dex_interpreter_batch.o build/dex/dalvik_engine_core.o build/dex/dalvik_engine_invoke.o build/dex/dalvik_interpreter.o build/dex/dalvik_opcodes.o build/dex/dalvik_opcodes_invoke.o build/dex/dalvik_bridge.o build/dex/dalvik_bridge_domain_jdk.o build/dex/dalvik_bridge_domain_android_core.o build/dex/dalvik_bridge_domain_ui_graphics.o build/dex/dalvik_bridge_domain_app_runtime.o build/dex/dalvik_bridge_domain_app_runtime_p1.o build/dex/dalvik_bridge_domain_app_runtime_p2.o build/dex/dalvik_bridge_domain_app_runtime_p3.o build/dex/dalvik_bridge_domain_app_runtime_p4.o build/dex/dalvik_bridge_domain_io_lang.o build/dex/dalvik_engine_tail.o build/dex/c7_package_index.o build/dex/trace_exporter.o build/runtime/execution_engine.o build/runtime/application_runtime.o build/runtime/route_law.o build/diagnostics/trace_engine.o build/diagnostics/crash_forensics.o build/diagnostics/trace_overlay.o build/diagnostics/install_inspection.o build/resources/res_id.o build/resources/res_config.o build/resources/resource_parser.o build/resources/string_pool.o build/resources/arsc_parser.o build/resources/axml_parser.o build/resources/layout_inflater.o build/resources/vector_inflater.o build/resources/s132_svg_reader.o build/resources/resource_runtime.o build/resources/font_family.o build/resources/plurals.o build/renderer/software_renderer.o build/renderer/vector_decode.o build/renderer/gif_decoder.o build/gles/pgl_backend.o build/gles/gles20_bridge.o build/gles/gl_copy_bridge.o build/fonts/text_shaper.o build/framework/vector_raster.o build/framework/executor_shadow.o build/framework/kotlin_shadow.o build/framework/matrix_shadow.o build/framework/locale_insets_shadow.o build/framework/window_insets_shadow.o build/framework/display_shadow.o build/framework/gl_surface_shadow.o build/framework/surface_view_shadow.o build/framework/android_shadows.o build/framework/shadow_registry.o build/framework/choreographer_shadow.o build/framework/dialog_shadow.o build/framework/clipboard_shadow.o build/framework/canvas_shadow.o build/framework/bitmap_shadow.o build/framework/velocity_tracker.o build/framework/scroller_shadow.o build/framework/gesture_detector_shadow.o build/framework/key_event_shadow.o build/framework/touch_dispatcher.o build/framework/state_list.o build/framework/lifecycle_controller.o build/framework/locks_shadow.o build/framework/atomic_shadow.o build/framework/pending_intent_shadow.o build/framework/task_stack_builder_shadow.o build/framework/animator_shadow.o build/audio/audio_engine.o build/api/application_context.o build/api/shared_prefs.o build/api/http_client.o build/webview/webview_engine.o build/webview/html_dom.o build/webview/canvas2d.o build/storage/data_root.o build/storage/file_sandbox.o build/storage/sqlite_shadow.o build/jni/dlopen_exec.o build/jni/native_dep.o build/jni/ma_native_bridge.o build/dex/dalvik_value_glue.o build/quickjs/quickjs.o build/quickjs/libregexp.o build/quickjs/libunicode.o build/quickjs/cutils.o build/quickjs/libbf.o build/jni/native_thunk.o -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsndfile   -lwebp -lwebpdemux -lfreetype -lharfbuzz -lfribidi -lpng
+  |   PASS  L1.0 generated miniandroid_version.h exists
+  |   PASS  L1.1 header defines MINIANDROID_VERSION
+  |   PASS  L1.2 header defines MINIANDROID_COMMIT
+  |   PASS  L2.0 VERSION file exists
+  |   PASS  L2.1 VERSION (0.0.7.1) == header (0.0.7.1)
+  |   PASS  L3.1 header commit == git HEAD (83188e9c284d...)
+  |   PASS  L3.2 commit is a 40-hex SHA or 'unknown'
+  |   PASS  L4.0 CHANGELOG.md exists
+  |   PASS  L4.1 CHANGELOG mentions [0.0.7.1] (or [v0.0.7.1])
+  |   PASS  L5.0 README.md exists
+  |   PASS  L5.1 README drops the stale UNIFIED_011.1 identity
+  |   PASS  L5.2 README drops the stale 'v0.1' literal
+  | == 12 passed / 0 failed ==
+  | VERSION IDENTITY DOMAIN CLOSED
+[s254_version_identity_law_test] PASS exit=0 build=1.5s run=0.0s free=3.31G
+── session: simple_test:BUILD_FAIL w15_dalvik_lit_from16_law_test:PASS(0) g04_hostile_test:PASS(0) lifecycle_law_test:PASS(0) s254_version_identity_law_test:PASS(0)
+── counts: {"BUILD_FAIL": 1, "NOT_RUN": 117, "PASS": 4} processed=5 reused=0 min_free 3.31G

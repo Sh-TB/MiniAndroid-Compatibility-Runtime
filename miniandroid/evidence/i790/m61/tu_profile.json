@@ -1,0 +1,817 @@
+{
+ "host": {
+  "vcpu": 2
+ },
+ "compile_seconds_total": 623.8,
+ "link_seconds": 1.0,
+ "tus": [
+  {
+   "tu": "src/runtime/execution_engine.cpp",
+   "object": "build/runtime/execution_engine.o",
+   "seconds": 42.97,
+   "peak_mb": 1468.0,
+   "obj_kb": 39078,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_ui_graphics.cpp",
+   "object": "build/dex/dalvik_bridge_domain_ui_graphics.o",
+   "seconds": 35.8,
+   "peak_mb": 1267.0,
+   "obj_kb": 1578,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_io_lang.cpp",
+   "object": "build/dex/dalvik_bridge_domain_io_lang.o",
+   "seconds": 31.32,
+   "peak_mb": 1221.0,
+   "obj_kb": 1411,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_android_core.cpp",
+   "object": "build/dex/dalvik_bridge_domain_android_core.o",
+   "seconds": 28.19,
+   "peak_mb": 1170.0,
+   "obj_kb": 1612,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_interpreter.cpp",
+   "object": "build/dex/dalvik_interpreter.o",
+   "seconds": 26.27,
+   "peak_mb": 1171.0,
+   "obj_kb": 935,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_engine_invoke.cpp",
+   "object": "build/dex/dalvik_engine_invoke.o",
+   "seconds": 24.68,
+   "peak_mb": 1106.0,
+   "obj_kb": 1517,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_jdk.cpp",
+   "object": "build/dex/dalvik_bridge_domain_jdk.o",
+   "seconds": 24.47,
+   "peak_mb": 1184.0,
+   "obj_kb": 1057,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_engine_core.cpp",
+   "object": "build/dex/dalvik_engine_core.o",
+   "seconds": 22.89,
+   "peak_mb": 1061.0,
+   "obj_kb": 1419,
+   "rc": 0
+  },
+  {
+   "tu": "src/runtime/application_runtime.cpp",
+   "object": "build/runtime/application_runtime.o",
+   "seconds": 20.25,
+   "peak_mb": 1262.0,
+   "obj_kb": 25801,
+   "rc": 0
+  },
+  {
+   "tu": "src/webview/webview_engine.cpp",
+   "object": "build/webview/webview_engine.o",
+   "seconds": 19.58,
+   "peak_mb": 830.0,
+   "obj_kb": 19586,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/android_shadows.cpp",
+   "object": "build/framework/android_shadows.o",
+   "seconds": 17.49,
+   "peak_mb": 728.0,
+   "obj_kb": 1138,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_opcodes_invoke.cpp",
+   "object": "build/dex/dalvik_opcodes_invoke.o",
+   "seconds": 15.17,
+   "peak_mb": 1022.0,
+   "obj_kb": 931,
+   "rc": 0
+  },
+  {
+   "tu": "third_party/quickjs/quickjs.c",
+   "object": "build/quickjs/quickjs.o",
+   "seconds": 14.92,
+   "peak_mb": 332.0,
+   "obj_kb": 1052,
+   "rc": 0
+  },
+  {
+   "tu": "src/main.cpp",
+   "object": "build/main.o",
+   "seconds": 12.8,
+   "peak_mb": 900.0,
+   "obj_kb": 15560,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_app_runtime_p1.cpp",
+   "object": "build/dex/dalvik_bridge_domain_app_runtime_p1.o",
+   "seconds": 12.36,
+   "peak_mb": 979.0,
+   "obj_kb": 482,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_app_runtime_p4.cpp",
+   "object": "build/dex/dalvik_bridge_domain_app_runtime_p4.o",
+   "seconds": 12.23,
+   "peak_mb": 997.0,
+   "obj_kb": 551,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/layout_inflater.cpp",
+   "object": "build/resources/layout_inflater.o",
+   "seconds": 11.93,
+   "peak_mb": 703.0,
+   "obj_kb": 10831,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_app_runtime_p2.cpp",
+   "object": "build/dex/dalvik_bridge_domain_app_runtime_p2.o",
+   "seconds": 10.82,
+   "peak_mb": 955.0,
+   "obj_kb": 475,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_app_runtime_p3.cpp",
+   "object": "build/dex/dalvik_bridge_domain_app_runtime_p3.o",
+   "seconds": 10.78,
+   "peak_mb": 952.0,
+   "obj_kb": 496,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_opcodes.cpp",
+   "object": "build/dex/dalvik_opcodes.o",
+   "seconds": 10.06,
+   "peak_mb": 885.0,
+   "obj_kb": 510,
+   "rc": 0
+  },
+  {
+   "tu": "src/diagnostics/trace_engine.cpp",
+   "object": "build/diagnostics/trace_engine.o",
+   "seconds": 9.82,
+   "peak_mb": 487.0,
+   "obj_kb": 10321,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_engine_tail.cpp",
+   "object": "build/dex/dalvik_engine_tail.o",
+   "seconds": 9.6,
+   "peak_mb": 896.0,
+   "obj_kb": 582,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/canvas_shadow.cpp",
+   "object": "build/framework/canvas_shadow.o",
+   "seconds": 8.88,
+   "peak_mb": 482.0,
+   "obj_kb": 7897,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge.cpp",
+   "object": "build/dex/dalvik_bridge.o",
+   "seconds": 8.16,
+   "peak_mb": 841.0,
+   "obj_kb": 314,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/resource_parser.cpp",
+   "object": "build/resources/resource_parser.o",
+   "seconds": 6.86,
+   "peak_mb": 471.0,
+   "obj_kb": 7595,
+   "rc": 0
+  },
+  {
+   "tu": "src/diagnostics/install_inspection.cpp",
+   "object": "build/diagnostics/install_inspection.o",
+   "seconds": 6.43,
+   "peak_mb": 367.0,
+   "obj_kb": 7931,
+   "rc": 0
+  },
+  {
+   "tu": "src/jni/dlopen_exec.cpp",
+   "object": "build/jni/dlopen_exec.o",
+   "seconds": 5.72,
+   "peak_mb": 462.0,
+   "obj_kb": 6174,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/c7_package_index.cpp",
+   "object": "build/dex/c7_package_index.o",
+   "seconds": 5.58,
+   "peak_mb": 347.0,
+   "obj_kb": 496,
+   "rc": 0
+  },
+  {
+   "tu": "src/gles/pgl_backend.cpp",
+   "object": "build/gles/pgl_backend.o",
+   "seconds": 5.43,
+   "peak_mb": 267.0,
+   "obj_kb": 2144,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/dialog_shadow.cpp",
+   "object": "build/framework/dialog_shadow.o",
+   "seconds": 5.38,
+   "peak_mb": 518.0,
+   "obj_kb": 5095,
+   "rc": 0
+  },
+  {
+   "tu": "src/storage/sqlite_shadow.cpp",
+   "object": "build/storage/sqlite_shadow.o",
+   "seconds": 5.29,
+   "peak_mb": 503.0,
+   "obj_kb": 4838,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/pending_intent_shadow.cpp",
+   "object": "build/framework/pending_intent_shadow.o",
+   "seconds": 5.26,
+   "peak_mb": 510.0,
+   "obj_kb": 3234,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/bitmap_shadow.cpp",
+   "object": "build/framework/bitmap_shadow.o",
+   "seconds": 5.24,
+   "peak_mb": 447.0,
+   "obj_kb": 5259,
+   "rc": 0
+  },
+  {
+   "tu": "src/renderer/software_renderer.cpp",
+   "object": "build/renderer/software_renderer.o",
+   "seconds": 5.08,
+   "peak_mb": 446.0,
+   "obj_kb": 5565,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/gl_surface_shadow.cpp",
+   "object": "build/framework/gl_surface_shadow.o",
+   "seconds": 5.04,
+   "peak_mb": 425.0,
+   "obj_kb": 5098,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/shadow_registry.cpp",
+   "object": "build/framework/shadow_registry.o",
+   "seconds": 4.81,
+   "peak_mb": 553.0,
+   "obj_kb": 6985,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_bridge_domain_app_runtime.cpp",
+   "object": "build/dex/dalvik_bridge_domain_app_runtime.o",
+   "seconds": 4.8,
+   "peak_mb": 726.0,
+   "obj_kb": 4,
+   "rc": 0
+  },
+  {
+   "tu": "src/fonts/text_shaper.cpp",
+   "object": "build/fonts/text_shaper.o",
+   "seconds": 4.48,
+   "peak_mb": 393.0,
+   "obj_kb": 3871,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/resource_runtime.cpp",
+   "object": "build/resources/resource_runtime.o",
+   "seconds": 4.47,
+   "peak_mb": 349.0,
+   "obj_kb": 5989,
+   "rc": 0
+  },
+  {
+   "tu": "src/apk/manifest_reader.cpp",
+   "object": "build/apk/manifest_reader.o",
+   "seconds": 4.28,
+   "peak_mb": 321.0,
+   "obj_kb": 5676,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/arsc_parser.cpp",
+   "object": "build/resources/arsc_parser.o",
+   "seconds": 4.26,
+   "peak_mb": 315.0,
+   "obj_kb": 4955,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/trace_exporter.cpp",
+   "object": "build/dex/trace_exporter.o",
+   "seconds": 4.23,
+   "peak_mb": 436.0,
+   "obj_kb": 235,
+   "rc": 0
+  },
+  {
+   "tu": "src/webview/html_dom.cpp",
+   "object": "build/webview/html_dom.o",
+   "seconds": 4.22,
+   "peak_mb": 363.0,
+   "obj_kb": 4000,
+   "rc": 0
+  },
+  {
+   "tu": "src/jni/native_dep.cpp",
+   "object": "build/jni/native_dep.o",
+   "seconds": 4.19,
+   "peak_mb": 396.0,
+   "obj_kb": 4306,
+   "rc": 0
+  },
+  {
+   "tu": "src/runtime/route_law.cpp",
+   "object": "build/runtime/route_law.o",
+   "seconds": 4.16,
+   "peak_mb": 330.0,
+   "obj_kb": 3811,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/task_stack_builder_shadow.cpp",
+   "object": "build/framework/task_stack_builder_shadow.o",
+   "seconds": 4.06,
+   "peak_mb": 508.0,
+   "obj_kb": 2040,
+   "rc": 0
+  },
+  {
+   "tu": "src/renderer/vector_decode.cpp",
+   "object": "build/renderer/vector_decode.o",
+   "seconds": 3.95,
+   "peak_mb": 345.0,
+   "obj_kb": 2837,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dex_interpreter_batch.cpp",
+   "object": "build/dex/dex_interpreter_batch.o",
+   "seconds": 3.94,
+   "peak_mb": 326.0,
+   "obj_kb": 288,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/touch_dispatcher.cpp",
+   "object": "build/framework/touch_dispatcher.o",
+   "seconds": 3.57,
+   "peak_mb": 397.0,
+   "obj_kb": 3415,
+   "rc": 0
+  },
+  {
+   "tu": "src/api/shared_prefs.cpp",
+   "object": "build/api/shared_prefs.o",
+   "seconds": 3.5,
+   "peak_mb": 308.0,
+   "obj_kb": 4433,
+   "rc": 0
+  },
+  {
+   "tu": "src/diagnostics/trace_overlay.cpp",
+   "object": "build/diagnostics/trace_overlay.o",
+   "seconds": 3.46,
+   "peak_mb": 356.0,
+   "obj_kb": 2409,
+   "rc": 0
+  },
+  {
+   "tu": "src/apk/apk_parser.cpp",
+   "object": "build/apk/apk_parser.o",
+   "seconds": 3.3,
+   "peak_mb": 259.0,
+   "obj_kb": 4030,
+   "rc": 0
+  },
+  {
+   "tu": "src/storage/data_root.cpp",
+   "object": "build/storage/data_root.o",
+   "seconds": 3.03,
+   "peak_mb": 257.0,
+   "obj_kb": 3763,
+   "rc": 0
+  },
+  {
+   "tu": "src/storage/file_sandbox.cpp",
+   "object": "build/storage/file_sandbox.o",
+   "seconds": 2.77,
+   "peak_mb": 243.0,
+   "obj_kb": 3332,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dex_parser.cpp",
+   "object": "build/dex/dex_parser.o",
+   "seconds": 2.58,
+   "peak_mb": 197.0,
+   "obj_kb": 188,
+   "rc": 0
+  },
+  {
+   "tu": "src/webview/canvas2d.cpp",
+   "object": "build/webview/canvas2d.o",
+   "seconds": 2.44,
+   "peak_mb": 320.0,
+   "obj_kb": 1934,
+   "rc": 0
+  },
+  {
+   "tu": "src/api/http_client.cpp",
+   "object": "build/api/http_client.o",
+   "seconds": 2.3,
+   "peak_mb": 208.0,
+   "obj_kb": 2321,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/lifecycle_controller.cpp",
+   "object": "build/framework/lifecycle_controller.o",
+   "seconds": 2.16,
+   "peak_mb": 313.0,
+   "obj_kb": 2302,
+   "rc": 0
+  },
+  {
+   "tu": "src/gles/gles20_bridge.cpp",
+   "object": "build/gles/gles20_bridge.o",
+   "seconds": 2.02,
+   "peak_mb": 201.0,
+   "obj_kb": 1800,
+   "rc": 0
+  },
+  {
+   "tu": "third_party/quickjs/libbf.c",
+   "object": "build/quickjs/libbf.o",
+   "seconds": 1.89,
+   "peak_mb": 84.0,
+   "obj_kb": 128,
+   "rc": 0
+  },
+  {
+   "tu": "src/renderer/gif_decoder.cpp",
+   "object": "build/renderer/gif_decoder.o",
+   "seconds": 1.81,
+   "peak_mb": 307.0,
+   "obj_kb": 851,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/atomic_shadow.cpp",
+   "object": "build/framework/atomic_shadow.o",
+   "seconds": 1.78,
+   "peak_mb": 181.0,
+   "obj_kb": 1519,
+   "rc": 0
+  },
+  {
+   "tu": "src/api/application_context.cpp",
+   "object": "build/api/application_context.o",
+   "seconds": 1.77,
+   "peak_mb": 223.0,
+   "obj_kb": 2206,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/vector_inflater.cpp",
+   "object": "build/resources/vector_inflater.o",
+   "seconds": 1.71,
+   "peak_mb": 254.0,
+   "obj_kb": 2074,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/s132_svg_reader.cpp",
+   "object": "build/resources/s132_svg_reader.o",
+   "seconds": 1.71,
+   "peak_mb": 252.0,
+   "obj_kb": 1864,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/class_resolver.cpp",
+   "object": "build/dex/class_resolver.o",
+   "seconds": 1.62,
+   "peak_mb": 172.0,
+   "obj_kb": 105,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/surface_view_shadow.cpp",
+   "object": "build/framework/surface_view_shadow.o",
+   "seconds": 1.47,
+   "peak_mb": 303.0,
+   "obj_kb": 775,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/vector_raster.cpp",
+   "object": "build/framework/vector_raster.o",
+   "seconds": 1.43,
+   "peak_mb": 168.0,
+   "obj_kb": 804,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/locks_shadow.cpp",
+   "object": "build/framework/locks_shadow.o",
+   "seconds": 1.43,
+   "peak_mb": 210.0,
+   "obj_kb": 1042,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/axml_parser.cpp",
+   "object": "build/resources/axml_parser.o",
+   "seconds": 1.33,
+   "peak_mb": 160.0,
+   "obj_kb": 1265,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/choreographer_shadow.cpp",
+   "object": "build/framework/choreographer_shadow.o",
+   "seconds": 1.09,
+   "peak_mb": 153.0,
+   "obj_kb": 878,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/gesture_detector_shadow.cpp",
+   "object": "build/framework/gesture_detector_shadow.o",
+   "seconds": 1.07,
+   "peak_mb": 167.0,
+   "obj_kb": 1008,
+   "rc": 0
+  },
+  {
+   "tu": "src/audio/audio_engine.cpp",
+   "object": "build/audio/audio_engine.o",
+   "seconds": 1.0,
+   "peak_mb": 144.0,
+   "obj_kb": 1035,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/executor_shadow.cpp",
+   "object": "build/framework/executor_shadow.o",
+   "seconds": 0.99,
+   "peak_mb": 191.0,
+   "obj_kb": 605,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/matrix_shadow.cpp",
+   "object": "build/framework/matrix_shadow.o",
+   "seconds": 0.96,
+   "peak_mb": 144.0,
+   "obj_kb": 612,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/velocity_tracker.cpp",
+   "object": "build/framework/velocity_tracker.o",
+   "seconds": 0.88,
+   "peak_mb": 152.0,
+   "obj_kb": 761,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/state_list.cpp",
+   "object": "build/framework/state_list.o",
+   "seconds": 0.85,
+   "peak_mb": 154.0,
+   "obj_kb": 974,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/kotlin_shadow.cpp",
+   "object": "build/framework/kotlin_shadow.o",
+   "seconds": 0.78,
+   "peak_mb": 133.0,
+   "obj_kb": 525,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/locale_insets_shadow.cpp",
+   "object": "build/framework/locale_insets_shadow.o",
+   "seconds": 0.72,
+   "peak_mb": 133.0,
+   "obj_kb": 653,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/scroller_shadow.cpp",
+   "object": "build/framework/scroller_shadow.o",
+   "seconds": 0.71,
+   "peak_mb": 143.0,
+   "obj_kb": 491,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/font_family.cpp",
+   "object": "build/resources/font_family.o",
+   "seconds": 0.69,
+   "peak_mb": 125.0,
+   "obj_kb": 691,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/clipboard_shadow.cpp",
+   "object": "build/framework/clipboard_shadow.o",
+   "seconds": 0.68,
+   "peak_mb": 132.0,
+   "obj_kb": 517,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/animator_shadow.cpp",
+   "object": "build/framework/animator_shadow.o",
+   "seconds": 0.67,
+   "peak_mb": 135.0,
+   "obj_kb": 594,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/res_config.cpp",
+   "object": "build/resources/res_config.o",
+   "seconds": 0.55,
+   "peak_mb": 86.0,
+   "obj_kb": 477,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/window_insets_shadow.cpp",
+   "object": "build/framework/window_insets_shadow.o",
+   "seconds": 0.52,
+   "peak_mb": 121.0,
+   "obj_kb": 331,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/display_shadow.cpp",
+   "object": "build/framework/display_shadow.o",
+   "seconds": 0.51,
+   "peak_mb": 121.0,
+   "obj_kb": 340,
+   "rc": 0
+  },
+  {
+   "tu": "third_party/quickjs/libregexp.c",
+   "object": "build/quickjs/libregexp.o",
+   "seconds": 0.47,
+   "peak_mb": 44.0,
+   "obj_kb": 38,
+   "rc": 0
+  },
+  {
+   "tu": "src/jni/ma_native_bridge.cpp",
+   "object": "build/jni/ma_native_bridge.o",
+   "seconds": 0.42,
+   "peak_mb": 117.0,
+   "obj_kb": 184,
+   "rc": 0
+  },
+  {
+   "tu": "third_party/quickjs/libunicode.c",
+   "object": "build/quickjs/libunicode.o",
+   "seconds": 0.4,
+   "peak_mb": 40.0,
+   "obj_kb": 68,
+   "rc": 0
+  },
+  {
+   "tu": "src/gles/gl_copy_bridge.cpp",
+   "object": "build/gles/gl_copy_bridge.o",
+   "seconds": 0.36,
+   "peak_mb": 89.0,
+   "obj_kb": 143,
+   "rc": 0
+  },
+  {
+   "tu": "src/framework/key_event_shadow.cpp",
+   "object": "build/framework/key_event_shadow.o",
+   "seconds": 0.29,
+   "peak_mb": 86.0,
+   "obj_kb": 131,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/string_pool.cpp",
+   "object": "build/resources/string_pool.o",
+   "seconds": 0.28,
+   "peak_mb": 74.0,
+   "obj_kb": 187,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/mutf8.cpp",
+   "object": "build/dex/mutf8.o",
+   "seconds": 0.23,
+   "peak_mb": 59.0,
+   "obj_kb": 7,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/res_id.cpp",
+   "object": "build/resources/res_id.o",
+   "seconds": 0.19,
+   "peak_mb": 65.0,
+   "obj_kb": 52,
+   "rc": 0
+  },
+  {
+   "tu": "src/resources/plurals.cpp",
+   "object": "build/resources/plurals.o",
+   "seconds": 0.19,
+   "peak_mb": 62.0,
+   "obj_kb": 100,
+   "rc": 0
+  },
+  {
+   "tu": "src/diagnostics/crash_forensics.cpp",
+   "object": "build/diagnostics/crash_forensics.o",
+   "seconds": 0.18,
+   "peak_mb": 46.0,
+   "obj_kb": 81,
+   "rc": 0
+  },
+  {
+   "tu": "src/jni/pthread_shadow.c",
+   "object": "build/jni/pthread_shadow.o",
+   "seconds": 0.15,
+   "peak_mb": 32.0,
+   "obj_kb": 23,
+   "rc": 0
+  },
+  {
+   "tu": "third_party/quickjs/cutils.c",
+   "object": "build/quickjs/cutils.o",
+   "seconds": 0.14,
+   "peak_mb": 31.0,
+   "obj_kb": 8,
+   "rc": 0
+  },
+  {
+   "tu": "src/jni/bionic_compat.c",
+   "object": "build/jni/bionic_compat.o",
+   "seconds": 0.11,
+   "peak_mb": 31.0,
+   "obj_kb": 18,
+   "rc": 0
+  },
+  {
+   "tu": "src/dex/dalvik_value_glue.cpp",
+   "object": "build/dex/dalvik_value_glue.o",
+   "seconds": 0.01,
+   "peak_mb": 13.0,
+   "obj_kb": 0,
+   "rc": 0
+  },
+  {
+   "tu": "src/jni/native_thunk.S",
+   "object": "build/jni/native_thunk.o",
+   "seconds": 0.01,
+   "peak_mb": 11.0,
+   "obj_kb": 1,
+   "rc": 0
+  }
+ ]
+}

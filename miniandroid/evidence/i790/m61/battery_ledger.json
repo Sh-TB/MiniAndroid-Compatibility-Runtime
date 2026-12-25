@@ -1,0 +1,5891 @@
+{
+ "invalidations": [],
+ "peak": {
+  "min_free_gb": 3.719524383544922
+ },
+ "reserve_gb": 2.0,
+ "run_ids": [
+  "f5926fed92f7",
+  "81299ba7699a",
+  "01054bf48d52"
+ ],
+ "runner_version": "i790-2.1",
+ "schema": "i790/2",
+ "started": "2026-12-25T19:47:04",
+ "summary": {
+  "battery_groups": {
+   "TEST_CORE": 4,
+   "TEST_HOSTILE": 4,
+   "TEST_LAW": 114
+  },
+  "builddir": "build",
+  "counts": {
+   "FAIL": 1,
+   "PASS": 121
+  },
+  "processed": 1,
+  "reused": 121,
+  "run_id": "01054bf48d52",
+  "runner_version": "i790-2.1",
+  "total_discovered": 122
+ },
+ "tests": {
+  "c9_bitmap_density_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/c9_bitmap_density_law_test.build.raw.log",
+   "build_seconds": 1.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "74e25beb65282a4c9ffac6696f08d42edd8de1d240ffb81ed3d6225de4d6c37f",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "36ab0e76920c052720aeccb6d3eddacb42abeb35e68f7a39a154f1267fbaea16",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "3d781880f68ac865f6692b1abfcfc765e20e24823ba7982d2d41742c7ee90f95",
+     "test_d": "2b27e77f92e88b6febaa6764bc12387b5cc5344994678e732c5582feb5261928"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/c9_bitmap_density_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/c9_bitmap_density_law_test.cpp",
+     "8be366eb190d9ce0f8fdcb3dece65c6652a002fe945faf9d8556a3f7e04ca6bd"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/c9_bitmap_density_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/c9_bitmap_density_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:17"
+  },
+  "encoded_value_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/encoded_value_law_test.build.raw.log",
+   "build_seconds": 1.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "425bf9251598d4e51f608dffa8bf5df44985c6fc3c59d49ba39a8b505870f84c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "07f9eeffa05ba50e9c2f00df2cfa4cec4a267b46302f49ee124e071b71c095ec",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "a91d35e7a786822fa421286853a86f9e1d2471086daf493d67f93947c26c5a18",
+     "test_d": "b15ce45cf28148d01bf3ce95a1f6be181a8f502f569df45b625def39955d25ec"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/encoded_value_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/encoded_value_law_test.cpp",
+     "cb32a5e1e655ea73f00352aa27c79f3810ea9cc7ea64930a258ed20dd2b8945f"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/encoded_value_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/encoded_value_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:13"
+  },
+  "f590_primitive_array_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/f590_primitive_array_law_test.build.raw.log",
+   "build_seconds": 7.1,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "26069cf6f80e0b7cc7a82650d5707c95a6a66483bcb2f061cae0cc455c299b3a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "20ace6efa3e9550fa603ccf75860504db5de37b1051e5b142ddf68e540893f6b",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "8e96dd547d90fe30174cecc7fdad1cb8d5a5316347eaf9f1d20276381ca4e074",
+     "test_d": "08b82ef91b72e92c7fa35c6f59cbf084ba17ccbd2dff7bab85d37c258cf7860d"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/f590_primitive_array_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/f590_primitive_array_law_test.cpp",
+     "dd5251c3b386f0edf88906075a6e38b56a0c2c3b0807a7065ffefad1c77f0e4e"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/f590_primitive_array_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/f590_primitive_array_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:06"
+  },
+  "f_bg_alarm_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/f_bg_alarm_law_test.build.raw.log",
+   "build_seconds": 9.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "76c42041e2e58c61d489f279d93ae22913ec06753935e804f0563cb9fb296448",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ef7c6b0517c7b4d977616dedecbaad908afef67bb1f3cc07e08818e834079dfa",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "85bbb9c266a88852c879133b64b9789d6aacc2ec4b2ca1d5a432cb96a38016da",
+     "test_d": "f15894146d62afaefd3f19808c345924914f803f955ded35cae27d6d2a8e4b92"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/f_bg_alarm_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/f_bg_alarm_law_test.cpp",
+     "27b19f6e066e6b3a2d8a4e64ee137964e5af6dd9628e814e142d4ae7cb651dea"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/f_bg_alarm_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/f_bg_alarm_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:48"
+  },
+  "g04_hostile_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/g04_hostile_test.build.raw.log",
+   "build_seconds": 8.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "0f48498f0f87d323a1af9ab92a865575b36e1c395c67ebd012abe22b7a1933be",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "2007a3e5a5f545f4dd7d3a43ed3f44660ce653732077578d090deb7678f9cb90",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "245c2c1e91599b379613be4efcc408d2a4a0be9f751f06d30e60a21aa633e252",
+     "test_d": "797079898bf127605690ab4136e6d4f36bee9af4da65db3f269798b7208de5e1"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/g04_hostile_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/g04_hostile_test.cpp",
+     "3f842e6441ddf66ab00d82a24f2373ea7b8c524b08bf6a129098c342d39bfbfe"
+    ]
+   },
+   "group": "TEST_HOSTILE",
+   "log": "t282_work/canonical_regression/logs/g04_hostile_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/g04_hostile_test.run.raw.log",
+   "run_seconds": 0.1,
+   "seconds": 0.1,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:23"
+  },
+  "g06g08_hostile_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/g06g08_hostile_test.build.raw.log",
+   "build_seconds": 7.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "71636aa7d0e6059dffa27849a9a38745050c0d2249919a5c245b1dcf76040cb4",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "676cda4a95010459991aad92c5013560e545a365a6c5531f67a6f2c9fcb9afbf",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "5736eb918656b818250bb2c77ec6ec3797ee99a3d2afed7fa2a616ced6867ccc",
+     "test_d": "42e079b0bf9c4ba4d5ba3bea90253da527f1bdda49792d9d6a6b1623199ea734"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/g06g08_hostile_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/g06g08_hostile_test.cpp",
+     "a7a07e7a87ede7e4bd80f67389e07ee1b00a29b94f9a1986da54b1942a761583"
+    ]
+   },
+   "group": "TEST_HOSTILE",
+   "log": "t282_work/canonical_regression/logs/g06g08_hostile_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/g06g08_hostile_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:32"
+  },
+  "g10_layout_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/g10_layout_law_test.build.raw.log",
+   "build_seconds": 8.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "b2d01ef312d4a1c58ccbc7bc1f538d7db3628739206f64a0890e244f46412773",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "1b3c6dfce487c409c7b1398ce1b3aa846a7f31a7a892ae18f1ad44782d66426c",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "575a95cd8b094757c04ccb7552d1b8377d37523aad29e2deebeb19555cd83ebb",
+     "test_d": "de2d57c1dc81b6358f0694f5e6f6abe76a04b600bf8e868ea8396c3a0ea4ec01"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/g10_layout_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/g10_layout_law_test.cpp",
+     "d8e8ac1150ee5b505f3d2f423bab1878a11cb9d7416feead8b7a7d3e08be1f91"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/g10_layout_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/g10_layout_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:19"
+  },
+  "g11_ctor_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/g11_ctor_law_test.build.raw.log",
+   "build_seconds": 8.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "2499a189f4f7d06a3d27f3c58ce9ed43f99b885665da663c51b46a2549cc8490",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "8490fbb8b93c8e20e8adbc89873db4ff1619befa914b6e7ee709a3e5f4405ac0",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b871eeee6fa082b524de3ad71ef97454a7c5a1adde3da5d64bb4b21165eeda05",
+     "test_d": "2b0a92caf211ddb3b8f703fb1b66c7330b47b9cd422bee167d127a592b1f8f05"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/g11_ctor_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/g11_ctor_law_test.cpp",
+     "08f5c2dbae260d6c64e63c60a4c90ce4fc45c046ef43032f5372a926a3392f01"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/g11_ctor_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/g11_ctor_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:27"
+  },
+  "gp582_engine_probe_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/gp582_engine_probe_test.build.raw.log",
+   "build_seconds": 5.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "00fb107271a35a4bdd8b08285eadf3525c3649bf1fa031e59dce55c3a4035f1a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "598c25ee50ce4b2043c18038ba447609e913f318916a86b3373a037dc948508b",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "1e129f9211180ee13f3dd7029d5ceabe78c489df45113371e5646f5e03de2ec9",
+     "test_d": "bb140747bdbde095a67e1e986f1bdafe276821db5129540a0611256ab52caed1"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/gp582_engine_probe_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/gp582_engine_probe_test.cpp",
+     "50661594037efa63c8431c846b54b13bd55c752b5c373d4822cc9f7219da2a96"
+    ]
+   },
+   "group": "TEST_CORE",
+   "log": "t282_work/canonical_regression/logs/gp582_engine_probe_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/gp582_engine_probe_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:11"
+  },
+  "gp583_gles_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/gp583_gles_law_test.build.raw.log",
+   "build_seconds": 1.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "b9672dbf230c5b6cdd8c1d91e32b08dad48d043c15538264e16cf56cc9676a6f",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b2d4aa792a38f43881b18b263d29ec5ff72dff9d59bb4b9257ec75b243fb7b3c",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "79cb56c59f2c6e4eb7bff96ac7a9f73bded12d2c20f3848c0771a2b9569faaf8",
+     "test_d": "e94aff3bd206a58e0016141e6fde05728ca9cd99bbd3ba06bf3e1bcea1844ea4"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/gp583_gles_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/gp583_gles_law_test.cpp",
+     "c46755534d798afbb05bad12b5ec21080d222662bb93bbdde8b37e3b3697303b"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/gp583_gles_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/gp583_gles_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:15"
+  },
+  "gp583_img004_bounds_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/gp583_img004_bounds_law_test.build.raw.log",
+   "build_seconds": 2.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "3d7ab4f10283e678be16e91d6cd190c1f3c23d70da3d3e0c27843123e9372875",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "5704ae4aef871391397e9ed7543d58633710da9c989f0397e506b03253002630",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "84b9a15b1ee59c3c19298053d37acc0581a5252502e90a4ed9ab7425be7368bd",
+     "test_d": "6df5b5c9bad76038c233a3cea6d172c27514daa688d1843f462080597cb6526b"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/gp583_img004_bounds_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/gp583_img004_bounds_law_test.cpp",
+     "115850c01df2113fcffff72f7ca89c574a1b4ebb6b0dc49158ee6b4513e9322d"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/gp583_img004_bounds_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/gp583_img004_bounds_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:25"
+  },
+  "gp_dex003_fuzz_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/gp_dex003_fuzz_law_test.build.raw.log",
+   "build_seconds": 1.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "c4fda663c77683ac5a01438f38f89301196843a6e6b5e8eef95ce92ecf7b4054",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "321cacb62d9e88a7e27f40409e6a79a0cb225893a4e7263ff0afd07791effb2d",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "5c0256c167fa5a98e57be27773bea7254661ae769aa0fa10f944d4ac62ad804f",
+     "test_d": "ea5873e9a38830c93a3bec0d19102becedefe604fd7bad22d077cc0a95cc12a7"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/gp_dex003_fuzz_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/gp_dex003_fuzz_law_test.cpp",
+     "8a6a37652d466e7ff5ef45a33de41dd3bfa0dd7fb876fa591c504c0c643a3f87"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/gp_dex003_fuzz_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/gp_dex003_fuzz_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:27"
+  },
+  "input_pipeline_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/input_pipeline_law_test.build.raw.log",
+   "build_seconds": 7.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "0251c7afa39a45cfde56c30132e92beb20b3ac99e4bbdacda9265918d821b850",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "e2545b01c1bf02cf4238a2a684dfdd801e748e61ceca079b302d2a3319dece9d",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "92ece8b23b2df31a1a84d7379be2e107f9ec1dcc7de0f158d294a3cf4d2f0ad2",
+     "test_d": "4f669a6905eabb733053d2c7608bfeebe46eae3dd193ecb722190d42fb507d41"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/input_pipeline_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/input_pipeline_law_test.cpp",
+     "33e8c7d1dc282cad5058e271f2b773f95ac107992c178de495ea4c63fd53e190"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/input_pipeline_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/input_pipeline_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:05"
+  },
+  "lifecycle_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/lifecycle_law_test.build.raw.log",
+   "build_seconds": 6.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "f4182e61908155d43f6a89441002a3ccb9ed424bda4ad6044cbc0e35210610a9",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "9e7cb2574b7d93523a45bb092c68af5492531e4f0af36d34b4039a9f8ca8fde4",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "a2dc2bf013e87051485fb62b8a53d1f3914a696cda9284805a90bb7829abf30c",
+     "test_d": "c46fb0f079a26745c2c47b83b3ddc51c2b8237dea255192000d30eab6687ff46"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/lifecycle_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/lifecycle_law_test.cpp",
+     "111edc005062e0932fce00246c281ab10f5f381bf31bfd6e0ceea40f6bbafd7d"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/lifecycle_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/lifecycle_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:58"
+  },
+  "linear_layout_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/linear_layout_law_test.build.raw.log",
+   "build_seconds": 7.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "dc4ce4981b086a5e136c88b7a2826b22fbada44cec4ec1aecfc96218030a18a0",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "5e329453c9320fb788678449d44197d8d664112ee330e98f7c8fd3a5c054fb05",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "7f7c45c14bca6936be28f1804b085efbd2e0bee48b612dcda17c16fa78a5ba35",
+     "test_d": "c9780160dcba4ebe109e744b118fb177c2598ef7131b4bc409af64aca81653ff"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/linear_layout_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/linear_layout_law_test.cpp",
+     "341eb2d9732a51335758d1c26ebe9f8344e983b16913f7e019444e5857452a11"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/linear_layout_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/linear_layout_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:12"
+  },
+  "m26_resource_lifecycle_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m26_resource_lifecycle_law_test.build.raw.log",
+   "build_seconds": 4.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "b3110f026db8ece8c9c85916a634094df05263ffa35cd10e207a617ee8b38f04",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "0e3895960ac1a54ed2f828f0497ba0cf83617f297bb3f3b0e789fa99648254d7",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "3a513dd9fbabb8a6a3ec9e1a598523719e3e977e75333a66fd0a87369e3e0643",
+     "test_d": "aa57fece333be47990d85d2ea00a65daf3e376a5505fb06d93d9fb4bce4cbfab"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m26_resource_lifecycle_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m26_resource_lifecycle_law_test.cpp",
+     "3f46d7e2714434d933a838127a4b4ae2b263d6cb6b1fa4704d6e8f14387ddd30"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m26_resource_lifecycle_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m26_resource_lifecycle_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:13"
+  },
+  "m27_multidex_ordering_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m27_multidex_ordering_law_test.build.raw.log",
+   "build_seconds": 6.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "c127de5d0b63c5be57fb9c1878fce37ccc548b8ee47b995ffadddee9958c7411",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "558a3d2013244191cb712f5729eb4b0a0e1982374931f832b43a6541a765e882",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "50c91f411d7de520054b3014edf3fc113be12d32702ea55ff42a9ab5f68dc2e7",
+     "test_d": "d934898e7615bd1f4ddb066591e4feb5d356333d13800a118dcbfd7e85315d12"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m27_multidex_ordering_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m27_multidex_ordering_law_test.cpp",
+     "f46adb96ff7fa0f934bbc9fe7dcdf9378e09bdf98eca60a15d1529ffa1d28001"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m27_multidex_ordering_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m27_multidex_ordering_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:18"
+  },
+  "m28_757_audit_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m28_757_audit_test.build.raw.log",
+   "build_seconds": 5.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "09b9d7909cbc6361c5806959d856fa4b4b3216e9d32f42a99bb4e52d2df5a696",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "968b7685e6786495846ee7acfd5fefd96fbf19fa17c344a5c0661b8b40b638c9",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "20c59e65126e5a67beeeefdc6a02726f6ad7ac32f026547b3fbec7207b89b2a7",
+     "test_d": "42e9fd3edea8956bda5ecc8f5bb31cc7b71893c46bd8ec24a19b03e1c3edf64d"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m28_757_audit_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m28_757_audit_test.cpp",
+     "d465830c6316599ec812e38fefb1c237d7f43a36cbfcf902d41fa2ddddd8971c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m28_757_audit_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m28_757_audit_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:32"
+  },
+  "m28_array_type_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m28_array_type_law_test.build.raw.log",
+   "build_seconds": 7.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "4816916102b963e5edbff6c0ca8c38c5ed7c99c40a979d564314cd318b915c2f",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "91c093ab55c9d3a15008e1a934406a1635d232208dd34e51143f8654435e99ed",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b767221a80169cbd31e8cc51ef8b668362e2399ff85db66451f984a5a8eb74c8",
+     "test_d": "6a51b31e1c0335c2e12d72da9efa03ae5b424a32c8650e19950fac262aee2185"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m28_array_type_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m28_array_type_law_test.cpp",
+     "7a3d0a8eb6e02a135c2fdd7b4b70f2a9398e0be94c95a1554e8e63db2f7793af"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m28_array_type_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m28_array_type_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:25"
+  },
+  "m29_canvas_alpha_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m29_canvas_alpha_law_test.build.raw.log",
+   "build_seconds": 3.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "84380a27e71b66f84e80a6377d550b3ffc87fac48e74c9389b9dd024385c264a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "7f0c79015a5a5882d0912299caa6eaa4d5041c1f593a64643337766b5a997f85",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b65eafe841ec3f27fe73c2f0b50f7207f179c30778f03ae6867d96548a7d0868",
+     "test_d": "38a59205261ecef51a6107686437369e53cdc77b7b64f6e0125af24c8428e8f5"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m29_canvas_alpha_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m29_canvas_alpha_law_test.cpp",
+     "9cceb6a2637d9a92a95fe219f0b178b7153449a353d38d08b32421b366b2df23"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m29_canvas_alpha_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m29_canvas_alpha_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:45"
+  },
+  "m29_f776_handler_point_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m29_f776_handler_point_law_test.build.raw.log",
+   "build_seconds": 7.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "9877d7872bad1996cc26d80632e079d7ef2b1e71eaa4a5944d4247f4de0b109c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "d1f7ad1f79c25424c6285a144caf5140fa429ac616500bc043eca6bb52ec2cae",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b9d3ca8733292007bce885dbab3dab3485c329a767c3f3d28a96eabe28337cf1",
+     "test_d": "3b86e7fcfc3e7d915e8bdbfab331030d9049f17475d0c3f5679fb4e8b7831c7c"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m29_f776_handler_point_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m29_f776_handler_point_law_test.cpp",
+     "9bbd14dc8579042af161d718eafd9b1018ca59b51b88f0cc3d98ac23ef2601bd"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m29_f776_handler_point_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m29_f776_handler_point_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:38"
+  },
+  "m30_webview_named_access_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m30_webview_named_access_law_test.build.raw.log",
+   "build_seconds": 2.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "020f14928ce930d4893722ce9a01e114b1a265500da11b1ce926f4f04fc1fa9f",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "fb36d4461c2553c0eaf05f354bf63bd21799af655cc7efa9a8ca3d0e27b94368",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b0dae2168ab3ac018b1fd88d94d83819c92d67dfb7b2941003d10c70616fde36",
+     "test_d": "d40908da2d89ae8a21dd00845b179e48af8d6d31df84b545a681c3180deaff15"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m30_webview_named_access_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m30_webview_named_access_law_test.cpp",
+     "c616393165e12c36a022a754d4e218a88331e976dd824769a4a79043ca59230d"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m30_webview_named_access_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m30_webview_named_access_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:54"
+  },
+  "m31_style_setproperty_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m31_style_setproperty_law_test.build.raw.log",
+   "build_seconds": 2.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "d3ecf957d01e1fd53035e6a650fb704c80d225c2ee19d3a6aa4f604fa4971440",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "cae64a2c2bac756f5a9da84cdbc8527bb7cabfcc39b3dcec584e5638f2a42bd0",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "8b65e56633d4e5d33e160c836c6f755ba448273cb63d6a2bba3e6c8cf3c44551",
+     "test_d": "9ee792a7713249e14269ee6c3f3ea16f385671aa21c208734b2589c4e0b00cd9"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m31_style_setproperty_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m31_style_setproperty_law_test.cpp",
+     "5224c9627b6d7761962799c81c6855b5ee4807ee04521ba559613f2bcb70ce7b"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m31_style_setproperty_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m31_style_setproperty_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:57"
+  },
+  "m32_757_clip_children_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m32_757_clip_children_law_test.build.raw.log",
+   "build_seconds": 4.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "e2e39d6b2192bd5be068dad9ab3d5ac72030e5898413d7fadcc295cfe7d8b65d",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "1b2c6ed55f104c14223a789cd9ecb11bb26cd07ad5795af64e28310ef69ba992",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "4f7522f499a4ca2cc27da597894dc8cb9681d02fc616171bece8cbcdc820ed5c",
+     "test_d": "f51ff7dd74c6d72dfb634f3f83f0693ce47951834d68883905ab2b9e5083ef27"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m32_757_clip_children_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m32_757_clip_children_law_test.cpp",
+     "037a359c538967a2560d8e30af1eb7ca281bca7304a5763cf37473a3680f1069"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m32_757_clip_children_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m32_757_clip_children_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:59"
+  },
+  "m3_laneb_index_bound_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m3_laneb_index_bound_law_test.build.raw.log",
+   "build_seconds": 4.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "a1d8ca44d477c0be83955633500f516154f32d2bfbd15f54ce0b62680f1fdc6c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "24241798bbcebf32350675436d1f99885c18ec86f1a982a2c395e727a42d3ece",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "ec6a90209487adc28dd03b2159c388dc42d14962dcdf8b7921316fafda3eaa05",
+     "test_d": "00f2266a33af60086f69706dd1c97d6dbf397955406c6968c132a06b6c433ca3"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m3_laneb_index_bound_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m3_laneb_index_bound_law_test.cpp",
+     "82a0a1ad6ebc010eb4d9e308d89762eaecda1658dcdfcec5ed79e0539a1963c5"
+    ]
+   },
+   "group": "TEST_HOSTILE",
+   "log": "t282_work/canonical_regression/logs/m3_laneb_index_bound_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m3_laneb_index_bound_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:43"
+  },
+  "m43_f921_prefix_once_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m43_f921_prefix_once_law_test.build.raw.log",
+   "build_seconds": 8.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "e6a0d8c9d93afc31c0c10037c49b7c7052825a4773125baecff7ca559df733bb",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "9a69f50efafb667cfa9bd4e701466e9aaac88024be585bf89d4f2d5f0915cb2e",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "a722b3dd3fb36cc839f86defa8df6d47bf4fd88c5b094afb1f68c807075d9734",
+     "test_d": "9ac9d99b347d458c9c31d58dad84265558afc62053c1d57dfa2729dcba164a3e"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m43_f921_prefix_once_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m43_f921_prefix_once_law_test.cpp",
+     "b0d1aa2dda05d18ca9698797983ce1caecb84c55771f8f0b3d9d9afeba45567c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m43_f921_prefix_once_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m43_f921_prefix_once_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:19"
+  },
+  "m46_service_lifecycle_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m46_service_lifecycle_law_test.build.raw.log",
+   "build_seconds": 8.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "07467afe951db41162b6170c777979250b3364f17686fc80de5bc22bcddb5963",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "bbe2148c4adc26cef366985e1af4a48f0313fddf002727127a4bcba38107c4a3",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "bfacaf4d63d24885042d55aa2e0de14461c24cc93996c4a075b3f10df637d5eb",
+     "test_d": "cf5ee222591dfbdf1b5036185ff408e482ddb025299b908bb505f409b137f077"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m46_service_lifecycle_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m46_service_lifecycle_law_test.cpp",
+     "aeb272363eb4d85ed4823504b876afca91ad448ddfa7f116f525db19d101609b"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m46_service_lifecycle_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m46_service_lifecycle_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:27"
+  },
+  "m47_decimalformat_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m47_decimalformat_law_test.build.raw.log",
+   "build_seconds": 7.1,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "997088de52429001618115fc65d222b02b369b5e2c56a6feee5dc75c63308cf8",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "e1b46f9dae38195b0de2953e39fd9e1909a7245b4bee09702b7389cfc3b3407f",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "1b9ac3232b40e56b9c4f998063acfe39fa92bc23dde1cb45de7111543f0a5f28",
+     "test_d": "156d3347e0334be62d2e14bc766466275042ac2c824f630e6582304dbfe91840"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m47_decimalformat_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m47_decimalformat_law_test.cpp",
+     "2d0ff726cc7e77bd81d578e14a00ba7a9a656b6602c494b097e0498dfbcf8c27"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m47_decimalformat_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m47_decimalformat_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:36"
+  },
+  "m48_proc_table_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m48_proc_table_law_test.build.raw.log",
+   "build_seconds": 7.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "3f3de36724d04533b5431ecf6df38552bc5c3e95bac53686f29b898d2270fb11",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "420d88a9067dc7ae84993fc1763bf6cf93400d3932dbd93a48f3a731047d8937",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "453fad419c8e323302320aa2f1763a7a89b36f984c690034f5b1b2d24dba5093",
+     "test_d": "1a4c5abe2317e83f3ea81020979a8851164fbb1d2a210bab45f0546451bb799c"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m48_proc_table_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m48_proc_table_law_test.cpp",
+     "d359b321151195c9848e91b165b226d9a96aa9d6c4753d54351daf03ab6d03b0"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m48_proc_table_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m48_proc_table_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:43"
+  },
+  "m49_geometry_family_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m49_geometry_family_law_test.build.raw.log",
+   "build_seconds": 7.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "9367f6d47b566751089d355827f8f4a9c06cda295753bed2465525f0747c014d",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "43d627f7bcdc95f2c391fc348260505ae5bcf0b1f2257c8809eb652782a3fead",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "76ec18565e73f42b4f976dfe1ed89b971f911078dc494076b8f9af9b727ed240",
+     "test_d": "26f82b74a75c705d564dd461fa0a289d0ab88eb697b16a75def7f154b04cc401"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m49_geometry_family_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m49_geometry_family_law_test.cpp",
+     "fff8fd44eccc63286fcd922f16da310cc7dde26bf354c64d12ebb223b127a69a"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m49_geometry_family_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m49_geometry_family_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:51"
+  },
+  "m49_wave3_lifecycle_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/m49_wave3_lifecycle_law_test.build.raw.log",
+   "build_seconds": 7.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "f9364c32a78db672d0c706fe15c419cd917635f143090e6ac8d089a1b01789bf",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "16fe0eec174557958ad62094357be63e9c5c51826c5657fa437c21bbcdd7e262",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "29ccc364d3a842dccc86feb93839fbb7fe491ab5c2d8e364ac764d0ff21a3273",
+     "test_d": "f80ed150b7984eda46b82ca61c009f85b664d2b6befae75c819d5141936a594f"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m49_wave3_lifecycle_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m49_wave3_lifecycle_law_test.cpp",
+     "561ccdd7f2099d92a8e031767d8f2b6810b3b595bc053738d916d493a37ddb01"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m49_wave3_lifecycle_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/m49_wave3_lifecycle_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:59"
+  },
+  "m49_wave4_fragment_pipeline_law_test": {
+   "attempt": 2,
+   "build_log": "t282_work/canonical_regression/logs/m49_wave4_fragment_pipeline_law_test.build.raw.log",
+   "build_seconds": 7.7,
+   "cleanup": "deleted",
+   "exit": 1,
+   "fingerprint": "ea5f522efdbc4c593d9301c02168439c73d5bb7aeec9a485ddd6da012586c738",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b3c56b2ffcf269c49a3917c4d58af70e32dd7467bdc09efc5274546bafd92ffc",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "6a361ce213ced59f1d3f2eae6f4c61881da8fcb04f7a19a6d31d641ce3d640c2",
+     "test_d": "2023d87366f534ac5f3a38f7febb5f8144295744907d0051fec24f6fe342c20d"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/m49_wave4_fragment_pipeline_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/m49_wave4_fragment_pipeline_law_test.cpp",
+     "3877da2665ff9d2cf739c4a578963fbaff68ef7ea74271dcd12b6217c505f8eb"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/m49_wave4_fragment_pipeline_law_test.log",
+   "run_id": "01054bf48d52",
+   "run_log": "t282_work/canonical_regression/logs/m49_wave4_fragment_pipeline_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "FAIL",
+   "tail": "Array STRING stage\n[PASS] T1 obtainStyledAttributes answers a TypedArray\n[PASS] T2 the STRING slot holds the XML value \u2014 androidx.navigation.fragment.NavHostFragment\n[PASS] T3 presence=1 and type=STRING recorded\n[FAIL] T4 int-family slots unchanged (no string slot, raw data)\n=== m49_wave4: 7 pass, 2 fail ===\n[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=obtainStyledAttributes class=\n[F-NEW-175] obtainStyledAttributes attrs=1 theme-backed (apk=)\n[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=obtainStyledAttributes class=\n[F-NEW-175] obtainStyledAttributes attrs=1 theme-backed (apk=)\n",
+   "timed_out": false,
+   "ts": "2026-12-25T20:00:49"
+  },
+  "mutf8_string_pool_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/mutf8_string_pool_test.build.raw.log",
+   "build_seconds": 2.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "7d6d0453bec8990c7e7dd576df0d92e82c5255df6a1de6910a57362a9262246c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "f42c69b37cf3501b5017ffe75aee48b38624e1f62615aeb7f4733832476f5fc1",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c3e0d77c202772e664c200dcd2d667f6b7eca979c312104b1806b5ea12913a72",
+     "test_d": "abb4854fa81ce5fd9ce8b915143f3f01c7a264b54c3f6f0e6ea227997a1e3aa8"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/mutf8_string_pool_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/mutf8_string_pool_test.cpp",
+     "cc85db8d06ec5bec382885f5d13c9e63847faf9bf6621024c182a931c570459f"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/mutf8_string_pool_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/mutf8_string_pool_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:36"
+  },
+  "n62_activity_context_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/n62_activity_context_test.build.raw.log",
+   "build_seconds": 2.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "48a3c5acf2850e56d7fca47c10b395e0f3b2c45286d7f7ceedc2e3df8251017e",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "96e8fc4c8bade29e04bb6fe78fc93cf475bcf771d1d4807d6891ed6110f2307d",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "fbe727d97a87a8baaec24d50f7a1cb55f0a90e5a908e0ca07680aa82525fb93c",
+     "test_d": "0cead249e606edb298b9461ffd98eb331b57b833c69cabaf5aad69fb66131535"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/n62_activity_context_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/n62_activity_context_test.cpp",
+     "833606b4a6cc92ee8235cffc67e461f5499a31f6296643fbd33e6b6f8233b770"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/n62_activity_context_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/n62_activity_context_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:08"
+  },
+  "n63_savedstate_family_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/n63_savedstate_family_test.build.raw.log",
+   "build_seconds": 2.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "c81b2380f240082f53c278010878c0e619fecbc5ebde73563079e41597db3804",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "98bfdf5a64a812c33745bc0f46971b9f0a292afa3b41fc901d8ed9a371732cfc",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "a283572ed3c4646671900616d1de8de28376f07bafea678f4360d2060e7e91eb",
+     "test_d": "4989f77d935b9c988e22fa2a7ff82f46214d5d3327381af0bf65d46d77ca0167"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/n63_savedstate_family_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/n63_savedstate_family_test.cpp",
+     "b06fec5437f9c3d999172fc712a99564eab9fea29b68b3f797b684480fd25b60"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/n63_savedstate_family_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/n63_savedstate_family_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:11"
+  },
+  "r25_dispatch_matrix_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/r25_dispatch_matrix_test.build.raw.log",
+   "build_seconds": 6.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "44bb5805ab5d6ef94323f0ac5ba4c422ad8c7fe9db268cc1e88d2357b5da060c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "10d5b5d9b515e78ecd66c4ec730347ea77a1d051ed9e813888b6b1f670d9809b",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b5f1b6d55fbad7580c01ce40a31596582a16a86aa78507c5a466420592002f8c",
+     "test_d": "79b2aa071dabef4b4618e9e8e516f9e50b5594e4a2e484b58a27fa4a43dcf7d8"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/r25_dispatch_matrix_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/r25_dispatch_matrix_test.cpp",
+     "79af7f95e45d28a60d4a911125af7986225be40f96c4cd4e1f9e305f397f6556"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/r25_dispatch_matrix_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/r25_dispatch_matrix_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:18"
+  },
+  "resource_config_selection_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/resource_config_selection_test.build.raw.log",
+   "build_seconds": 2.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "3cf59d2b709c90bbd3066fb721b5ccfa4530b90dc7b24dd3f06534d36c207e5a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "2f030c42cd478ca99b349bc9a1a75d287c46d24b21b6a79cc2db00bc104749a0",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "90496a7759aaf2c2a0b95442d3334eeff16e16bab6709d1f171fd5161858bcc6",
+     "test_d": "523471b5b1cf79427256d8714b49e5d7802a1c1585a7917f7658cec328ece09a"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/resource_config_selection_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/resource_config_selection_test.cpp",
+     "bc605b887f786ac2c5a83db2c269f875f0d7c64f0431fe4558e23ecafc16306a"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/resource_config_selection_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/resource_config_selection_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:41"
+  },
+  "resource_core_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/resource_core_law_test.build.raw.log",
+   "build_seconds": 3.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "2d2a1a0c347df0dee33dbf7121e15488ba0af30f90b178faa8673941046dc66e",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "3d7d5fcbd62e1183aecd87eca3d1caa7ec4e4654cdee734d45f3c4fcfb785f27",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "8fb49d2ca7a6ceb1b30a42761713b5c05372e70e35df9ad870f546323ce089ec",
+     "test_d": "5940c54bd1241d315a3a5719882d238036f286cf264aebf2d6114a1615ae3ea1"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/resource_core_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/resource_core_law_test.cpp",
+     "48aa0f41456160aa21d369626fed122bdeddbefdd98893c0928168e922a66b3c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/resource_core_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/resource_core_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:38"
+  },
+  "resource_hostile_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/resource_hostile_test.build.raw.log",
+   "build_seconds": 3.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "36d2d605f404304e27e67e44d71787eb1f6b757c923bfd234cd2376999ef366c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "d3b0c8ebc92929c261223da980690b8523a2f5069da8fb7f404236dca69af2e5",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "5e606bd1d527209fb0d520a9c3fb06c12b524849aa0b281d313b2c7e9981eb8a",
+     "test_d": "1b4bff252ca4a0d52b9fa55b4aca9a558afad0962a83aaa2f543abde3815d546"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/resource_hostile_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/resource_hostile_test.cpp",
+     "11710a8fedbbcc2aeb35255d8a5dc7eca5624f29f910304d0a926a2a4972e519"
+    ]
+   },
+   "group": "TEST_HOSTILE",
+   "log": "t282_work/canonical_regression/logs/resource_hostile_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/resource_hostile_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:40"
+  },
+  "s106_cia_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s106_cia_law_test.build.raw.log",
+   "build_seconds": 8.1,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "4784dc0cdc8270c7ac0c656536b7b3122d44a3cf3314c5f688d88b483b512753",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ee0c9e88110ccd94c0df1a3cc64a0c9707af44e5f596fc93a9b2b92de0cce3bc",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "89a6757426f8ffa2eeb4065d300af3627f4e8f7fc53f4b16ae3b9bcf86c5314b",
+     "test_d": "bc68dee71705a29d1102b7a1deb95461c66d27ec70cf7bfcd7c56e12b1f91f02"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s106_cia_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s106_cia_law_test.cpp",
+     "8549a350a91ff19782b42dbb72e7b94a37a867e138b0ffc0cb1c0e8c7656e9ec"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s106_cia_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s106_cia_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:52"
+  },
+  "s106_gif_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s106_gif_law_test.build.raw.log",
+   "build_seconds": 2.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "3f767af1cb0aabd6f07736024c0dce68642a5dfaffa2174d6e510c633ecdfff2",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "3e22ef6ea5e87b7291e39bffe544f200bfc93e3a7708526ffec5ea425cdc71a8",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "9fbd1c96d2b3d1b942eed62840ec215dfd110034f5e2d60304adaf44703a789c",
+     "test_d": "3c689687dc1aa5cf3dfae163f3961cb2467ff4c8140cfcc37269909a301bbaeb"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s106_gif_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s106_gif_law_test.cpp",
+     "0c94f5336dae322e8bd1c7e2d576d6c48e127b74b923663cf0dc1e531aac025c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s106_gif_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s106_gif_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:00"
+  },
+  "s106_layout_net_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s106_layout_net_law_test.build.raw.log",
+   "build_seconds": 7.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "057c2165318298b2d2702119cfc6570597d20e9587cc5a5f5c79e5731fc8d86a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "1792a54f35f03a2029e7bbc5399e1172a175a92ef08290c6d675760e6b463816",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "d2545d8e91b27e9f790f04cfe33d0f51dc21e8149536fa99925cf6dc4c65071c",
+     "test_d": "09190719183aa66b9efac734c2b895eeb6ec6f52614b3ce149dfa97b39bad5b7"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s106_layout_net_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s106_layout_net_law_test.cpp",
+     "3a27bf669450a16162d762f813e6871b2222e9001564de3b42e464d94ffdf117"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s106_layout_net_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s106_layout_net_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:03"
+  },
+  "s106_text2_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s106_text2_law_test.build.raw.log",
+   "build_seconds": 2.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "aa52c98e3cca155b5ced1b7c4d0425ab3fb4150cac33bff2173899785e75f23b",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ae0a2e52e19e6357e44e032401580cf97fd7ef82361b1a9d1fca0c62a51240eb",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "466212442745bc3d0809e9f6b798c7a10d46068061e36c1b85e5debe3212f4a7",
+     "test_d": "23a7d988622a755ccee2951b976a17b1dd8baba3e774ac9dda334bc181bc830c"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s106_text2_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s106_text2_law_test.cpp",
+     "ea8d8c99fe541c222ddcf58ae7fc1dcd7dc2d31d5cd09059dd8bddf4d89fa19d"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s106_text2_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s106_text2_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:11"
+  },
+  "s130_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s130_laws_test.build.raw.log",
+   "build_seconds": 1.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "444f6fd543d380742cb5903d61d8531455702ac4cea01ee06eee58942f3ac5cc",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "9fde0fef26561719485961ed471960a89e73a7fe7a637b56e0d83b15b1156c46",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "66c3deac92ae3afb49a3778cc1a8421c0395bb8aef1851a4dceffd841357ab2f",
+     "test_d": "6941113e2e511660f50e73db321b6517ed2f4e2f32aec31ecdb3cbf24706786c"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s130_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s130_laws_test.cpp",
+     "40b9a5320fb6cf6d5336d2fc6f153be76f5a44dd4ec262021526de03f364a7ce"
+    ]
+   },
+   "group": "TEST_CORE",
+   "log": "t282_work/canonical_regression/logs/s130_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s130_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:09"
+  },
+  "s17_focus_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s17_focus_laws_test.build.raw.log",
+   "build_seconds": 8.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "384fb1277abfe29ba2b8ac72b50acb9f09d2051b2b1fa4c51e371bee02a8d3d2",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ba6f9963cfa47cca5dcabbc9ab4cd544f2a931ce1fdb4b527539be3142786390",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "9e3f8eb5a938720b89a0c46b494e8e4136255a553edb51eb9e0ca47c81085e59",
+     "test_d": "b92c810050bd609b82dc3f18efb3aabb6fb2a65a7127d35c8b7d126667397882"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s17_focus_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s17_focus_laws_test.cpp",
+     "4ecdc97f7c38747e4fa59cb0c03614bef3a775a098641163b3276d47189b1981"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s17_focus_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s17_focus_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:31"
+  },
+  "s18_constraint_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_constraint_law_test.build.raw.log",
+   "build_seconds": 8.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "32de77bcc7a7a960e2c025ab5a27bd53b10fa1cbfcc0fa42feb92e067570304b",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "8538cff54231311ec5d233d66364effc21ad03540776c61cd90b762832b54539",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "92f14887cc17bf8d7bcc76181731c3dd9c45e91d385514e7fa48b741a229cf69",
+     "test_d": "1ee18825991c8539005aa3f09b0a7d4e15341d87878973148f3c63068c9871f6"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_constraint_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_constraint_law_test.cpp",
+     "b2bfe5828615730ca770f270678726091df9339a2557a737da73ccc054dda19d"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_constraint_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_constraint_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:17"
+  },
+  "s18_dimension_rounding_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_dimension_rounding_laws_test.build.raw.log",
+   "build_seconds": 1.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "70483bfc819e76c8ba5fc1a3c98d1219f496063d59b4126c23d0e52dd25ead90",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "e07a763f8f2d0dc1a41f2a663e84d0e88019e98c316c1910c56c3fbe7fd191c7",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "ca8653681a069e956ad19409838cb81d358bf2a5e991fa63ad3eb0c71288bfd0",
+     "test_d": "ee28d99b4d5b6881491c509b9c6c6bcaf0765b824a4cf486244ef748810a4987"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_dimension_rounding_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_dimension_rounding_laws_test.cpp",
+     "ba2eb6acdb3f72b21935bc5296b28220cf57f031a9aef9959e7a6749846aed1b"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_dimension_rounding_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_dimension_rounding_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:39"
+  },
+  "s18_gravity_direction_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_gravity_direction_laws_test.build.raw.log",
+   "build_seconds": 8.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "2490d74e4689eaf3f3be6789d402c3a4d632836713ebeaa8ca44cd45658ae78c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b23c778d497f5fa1d5e6aaa2410167a2ce3f4c2bebe36a6a2f4af7e281f65131",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "08ae96fcaa77f9abae7997087460872688947030e5f1ca8d5d4805c51e2d2960",
+     "test_d": "27c5acf4b639e3cb2ebde146f9670ce07306e2fee8de17c9a26780385bc253a1"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_gravity_direction_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_gravity_direction_laws_test.cpp",
+     "55cbf12cb0ea82db4ed9a679aa849b28f87e95f2b711aa0c0cffa4b9dc5b39b7"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_gravity_direction_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_gravity_direction_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:01"
+  },
+  "s18_linear_extras_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_linear_extras_laws_test.build.raw.log",
+   "build_seconds": 8.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "1f41ab8fe1808815dadde1ce27931a84193ed741b71b534c6310acd093bafd6f",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "3610eb104aa9a00ba057870b4b2a51a47989779f8ac82e65546e8496e8055cb0",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "e0294d83f566a55694105a870c66f59f103f9eb7faac7a092ab975c0a10f9671",
+     "test_d": "6a2a84a351102c6a52935267f0cfe145f29b70396165d0b249fe472e8746c2ce"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_linear_extras_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_linear_extras_laws_test.cpp",
+     "ac600c8fcae93aad40e1fb9d9ceb7bbd6a62fb439718419e65adb959f80e9442"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_linear_extras_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_linear_extras_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:09"
+  },
+  "s18_renderer_surface_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_renderer_surface_laws_test.build.raw.log",
+   "build_seconds": 3.0,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "a6a528ad1107a9117543eb5cd9b354fa8828e964bcf9e7bd9ff0891806dfd46c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "6e729590a8aca3a67acea4544c92fafb3e368b71b89cde9983795cd414efb393",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "944735803d85ee892f46a184f5e2d2c1c5f4cfa2b6b238335e94ed1604aacb56",
+     "test_d": "97348525ae1d41698d1e3a9070b163397cb007769638e977329a846300dcc79c"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_renderer_surface_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_renderer_surface_laws_test.cpp",
+     "358047a7fa18a27db571b725d52ee6424ec53235bd33cd77ed5f6a493c2ef4a8"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_renderer_surface_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_renderer_surface_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:58"
+  },
+  "s18_sql_shadow_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_sql_shadow_laws_test.build.raw.log",
+   "build_seconds": 5.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "238c57abf2b212638e3207cb5c32017231f24df77a06466b8353afdce0cb4c07",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b7ffea79addc04ef5f718c8798724aa646e7321828bb60ecc569529c33cbf757",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "ff360b391e6a134ccad42503cc470dbb617fc610163c59365d0a88b1bf215d0c",
+     "test_d": "77e01981351e786e763c07df5fbc29dbc8daef4c1e810dd8999b8e1e1b1b703f"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_sql_shadow_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_sql_shadow_laws_test.cpp",
+     "337bef83bf8942a595364cd9a9782c4d7d666f092424476cb496e0dc1693e037"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_sql_shadow_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_sql_shadow_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:52"
+  },
+  "s18_text_layout_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_text_layout_laws_test.build.raw.log",
+   "build_seconds": 2.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "73e9cd220a2decd208d5a26aae466a272d638e95864ea331c702031d108b977f",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "d678c2266ef5df14dd300f0490a4a92ea23dbe17aac2d3d71b5db1c8eae08f46",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "1b269b550a8efeb30830a8311a2980575ebbed20c392a15690e8b95a9593cf24",
+     "test_d": "32557affb7c5f8279282b346baa9d35b3fc1d1a33cccd3f61a1437cfa643cc1e"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_text_layout_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_text_layout_laws_test.cpp",
+     "4fae6951c7a081a7e25a4ebbd42def8a9af80760bf08d6e98ff4e67fc75c1164"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_text_layout_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_text_layout_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:49"
+  },
+  "s18_weightsum_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s18_weightsum_laws_test.build.raw.log",
+   "build_seconds": 8.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "19f2cc12f81bbd8b7f00a3dfa5452e36b2d0c8ccbe9e9af52e79fbbbd15cef9c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "47db5c8450c3dc4174c94ea08f09f8d2afe9d44faac26cdb027b51dbe57853df",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "f8147821121019b7efde94508ef8d93fb32ef4fc25190a2b796d604af5059e9f",
+     "test_d": "f423a8770ff4cdbaae1efa2a9a91ac09e2e8a574be44c51df23a2a54830bece4"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s18_weightsum_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s18_weightsum_laws_test.cpp",
+     "1de5db15bb786bb4326aa528742c3451a21e3f64c8b7aa7c6e45670c710923e8"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s18_weightsum_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s18_weightsum_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:41"
+  },
+  "s19_grid_scroll_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s19_grid_scroll_laws_test.build.raw.log",
+   "build_seconds": 8.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "5c5a6bb6b103ca7062c914535a6466eab9bec4afa114da9d525ab3d8b63fb4c3",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "9af1e03374ba267d27cbc0d956c636bd7a6c25462eeb2cd9dd3b75879bcfd615",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "68c648f99ba000d209d5dec32d5125bfc8d1cb1cc8b511f471f866d6c3b238e3",
+     "test_d": "2ab3b99e7eadf522a1109e7c42ac7895ba262afdc95134755cd471bef348d673"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s19_grid_scroll_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s19_grid_scroll_laws_test.cpp",
+     "1339bee19c66f431247fc8af4055c5d0884c5b3fb5b3493da716d6afbc6248df"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s19_grid_scroll_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s19_grid_scroll_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:26"
+  },
+  "s20_report_honesty_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s20_report_honesty_law_test.build.raw.log",
+   "build_seconds": 3.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "4da542b49e7e681ec72de6ea7b30ba1e0e12c8c735a15a4c58320276f697c356",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "de756188861cf442353d7731503f6368cf991a606c8d10fa2d0834cdaa7d72c1",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "7b24fed31a4c4a56bb614c40deb4b157ce82809b7c4483bed901bf16b21abf90",
+     "test_d": "046621f114bbc8f72f6b94db7b397d72a82fb0bf02de6e5dde316bd341042aa6"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s20_report_honesty_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s20_report_honesty_law_test.cpp",
+     "9df1c73a5c36edd07f4894e7307c535131ba1bd9fcb3067e2d25b108aa2ff276"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s20_report_honesty_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s20_report_honesty_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:57"
+  },
+  "s20_stage_lifecycle_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s20_stage_lifecycle_law_test.build.raw.log",
+   "build_seconds": 2.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "390171ae081b61e5623a1461e81ee1b0e5ed1571c98157cbdc01e55a30268759",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "a49ebef60c940afa985e274404adbca02464e67df324f242496c92f601c0e31c",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c349669df2b81147433d4d385a113f48eb95720bf3108648b2fe1b22dbb2ddee",
+     "test_d": "1191907f025e5a698b0907cae307554c9bb06c285c7c6d63ecc7a80afb9a7d5b"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s20_stage_lifecycle_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s20_stage_lifecycle_law_test.cpp",
+     "c64cd64b1a7fdf0f36468dd601a51bbf853ce8b5f94e2431299aa2340d09c111"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s20_stage_lifecycle_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s20_stage_lifecycle_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:54"
+  },
+  "s20_viewsize_family_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s20_viewsize_family_law_test.build.raw.log",
+   "build_seconds": 5.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "d737173c545eef3a16a6b0054e9c9ed064cf117030b0f880a9243d7c858885a6",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "4b5fe921bd6c4061015948ae6cd27457eaf1b8844963cfffba83278b9ae27095",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "a1495d793e25030d3d2e7cdf02f63f65e963ed03f284e66618ce5bcc85bc103e",
+     "test_d": "16e558d30170030dce8d7e0787da1cd02c5a61ebdc7929ecb45eae19e0142b8f"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s20_viewsize_family_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s20_viewsize_family_law_test.cpp",
+     "fe8158d77ae70b3101bb85ecde41f2911ee0d1758c6d2165f08e9e8581b595c5"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s20_viewsize_family_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s20_viewsize_family_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:01"
+  },
+  "s225m_wave_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s225m_wave_law_test.build.raw.log",
+   "build_seconds": 2.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "dbafde7f3f8b56793405d328a6faf422a909498bcf5a20631b6608f75b9cb7b0",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "01a7592c8371e332a5b82f30c45f1e109e625d320eb2ccf3c01c97db0de74329",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "77f85afc275271746a1052a72062267734854faa111024ebc2e531c8a53d3adb",
+     "test_d": "e00fd510fd89fb1065aad0c4ac9725bb33787c303310535b5f95f0475dd8f90e"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s225m_wave_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s225m_wave_law_test.cpp",
+     "856d530d3dc8e6903600c38a50e56d62398e8eb95669305e89ad233503fa63c7"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s225m_wave_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s225m_wave_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:29"
+  },
+  "s231_view_resource_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s231_view_resource_law_test.build.raw.log",
+   "build_seconds": 8.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "4cd1288bd76be9bc1495202dea8bb17b68fb12aa50d3e1bea0cb0efe90b791a6",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "022954f638b3a38acb5a3a8f18373a6c5de7571206ad59079e19d046f9f8a0b5",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b981419fc58c77ee4a284cdad5ce8cfd4243bc9211576c0475f410a80b958d41",
+     "test_d": "8b245467e4173502aea1447315710ac104f87c7c5c6895de09ea3c686e4bf538"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s231_view_resource_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s231_view_resource_law_test.cpp",
+     "0cf017139ff141caf9419fb26f0a570ddfa0dd4a51fe5e7fdef0c5be3cf3d962"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s231_view_resource_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s231_view_resource_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:32"
+  },
+  "s234_w26_engine_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s234_w26_engine_laws_test.build.raw.log",
+   "build_seconds": 9.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "c29efc138295239ff0ee7d6707ec6254970372351e49665f43c73fab5ae70b05",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "0e47215de3661851e78fef25c831e3a7e95e66e62ca28f3bfad62ce102bb12f2",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "a1b1db4911b523ea803fabe089c74354d46c0f9fa0f67123312131ed71b5713b",
+     "test_d": "bba937ad788f9472ae3dd3463c00c8c81a557f5ea74bd8dc7f610c103cffd24a"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s234_w26_engine_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s234_w26_engine_laws_test.cpp",
+     "d9977664ca20815b13ceb2553f70f262e71b45742b624473997ec365c37960ca"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s234_w26_engine_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s234_w26_engine_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:41"
+  },
+  "s235_lane_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s235_lane_laws_test.build.raw.log",
+   "build_seconds": 9.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "47ea86925a0e58112d51da625671900b4125694b153cb487767850b1acc80380",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "c3346e6407135f8ed262fc0523153ca7c7e3e09358d9af59990083a0aef5bfa9",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "76422b8ebbbd5525f6ce78aaf09d0ee74a668d577580d8b8849b5a77394cf974",
+     "test_d": "a95da352b09f16a7ba17faeb1f3b94e6f7ac6bfdd6d4e81ae7e886fba64bb551"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s235_lane_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s235_lane_laws_test.cpp",
+     "729ad81d0b01f2a0308e83d695b247ed5b9b2fb46699c71310c1ca5dd6ca67c6"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s235_lane_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s235_lane_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:50:51"
+  },
+  "s236_port_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s236_port_laws_test.build.raw.log",
+   "build_seconds": 9.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "954ff2967d8aa44d8e85f9a3349c4b1c0c1bfc6a318a0581724c1c79642efc68",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "51f36a4975e3cd7cffcddde108d25cdeeb73cdb79aa191e8fd7d8275a6353b5a",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "395306b30b02b959586bb3e392c7d699e50f239ba5db6e2ab9e3bee0ec1dc0e9",
+     "test_d": "bbf808de00419ebd5afea974acc1440688d8bc8d6b4fefe68fc501761b37154d"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s236_port_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s236_port_laws_test.cpp",
+     "d7adefbcaad9d85267ad38544ebc5a706b117bf8240a8688a62d950bca592240"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s236_port_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s236_port_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:00"
+  },
+  "s237_append_bounded_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s237_append_bounded_law_test.build.raw.log",
+   "build_seconds": 7.1,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "913716642fb0e7e253899ffba645de378eb22dd8dbfc20a29a8773d3466d7a08",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "43f308d821e4dd34d87145e91a6e0ece6b285d0299553bc8fe86534bfec874df",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b9ff6bc6c584f411b727827b15f0eac0544d9dc0b2a5a2672aec689d68d58025",
+     "test_d": "ff01d45e46768adfda01bb531c4ef9b7ad2f25b7fd7260ee5bcb0d2e2f2a9c4e"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s237_append_bounded_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s237_append_bounded_law_test.cpp",
+     "d35b06060cd46fc8a2b4d57e49dbd8dbd2842a3b9365debb9f4a86721871513c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s237_append_bounded_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s237_append_bounded_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:10"
+  },
+  "s238_achievements_audit_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s238_achievements_audit_test.build.raw.log",
+   "build_seconds": 8.0,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "9307a61deb5ecd3ba8e94097420ca282c54f004aed76a627004ff09d074c340a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "f472f869a84905513ab0919527f97f2c6fdf77eb82f2bd4271de3ec2d48e3897",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "cfd12b16f15de9a24816324b90f4d39d1e81f7dd00ba66e3659e30e4b5c17a30",
+     "test_d": "ea47c95c5b044a0c6725744420d7a2d56ade5123595f21aa4fcb70e4e7323189"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s238_achievements_audit_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s238_achievements_audit_test.cpp",
+     "2f9a122b49877dd0490786b061ba5ca5a36a3c3278d7781dd5b154db32c93608"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s238_achievements_audit_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s238_achievements_audit_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:17"
+  },
+  "s239_wave_stack_audit_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s239_wave_stack_audit_test.build.raw.log",
+   "build_seconds": 7.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "1b4e827249126e3ccbbbddfe4bc03334c9dc92714f8759b0277ca3f255497167",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "32d319f6041cfaa2d1eecb358c64a69b77282e0da0bf00920c8d3acf75f8cf39",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "a592ac607d3ac4e6a284c5fb9977aaf394da1a258283df40421b8e05352fcc66",
+     "test_d": "79f2bf851d6a48f59fdde8fb695a5fbb1abd2b1e4a7a8867f9bd70a202021cf5"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s239_wave_stack_audit_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s239_wave_stack_audit_test.cpp",
+     "1fba121106e4174bcd16a7846634e3e04538fc2ee4a6a92558c3dbb3c51b6964"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s239_wave_stack_audit_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s239_wave_stack_audit_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:26"
+  },
+  "s240_generic_law_battery_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s240_generic_law_battery_test.build.raw.log",
+   "build_seconds": 5.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "de671d390a207d8888198b00fdd4e7c9fa7b0e58ac882a65c0480121a52be28d",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ef84a6dec70f822c2b2a59370714c4b5647d71edd82f584d706693753da7f719",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "1559755e55a7b3d3c78a77fa73515fd24710d305e7abbeb3fb97dabab6297e7b",
+     "test_d": "1abfdd2f206690876eab181e55a29b81234f533f84023f63190913d962a06eab"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s240_generic_law_battery_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s240_generic_law_battery_test.cpp",
+     "297bcb103959a5d874a89444f4511762e02f52ef66548779dccfdb374c29cb3e"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s240_generic_law_battery_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s240_generic_law_battery_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:33"
+  },
+  "s241_compare_law_battery_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s241_compare_law_battery_test.build.raw.log",
+   "build_seconds": 4.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "a882a848501870d8e67cb9f9127b9c01feb5a46ae569723a7a61940a67042792",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "37b55dce35d82ba03679c98c7310db9d340575236863b36b69edf1900b3ee15d",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "bfa340c88488f624fd19712946235d0b89b3c4a5463cf052e64169544b57cc5a",
+     "test_d": "840d85846132fa5d85fb319c46d314b6625b5f5793b49777237392247d6089e6"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s241_compare_law_battery_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s241_compare_law_battery_test.cpp",
+     "2b7e551ddc3db09e733e5c67ba4f558fe7d5a52efa2b82a47f797284928cb414"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s241_compare_law_battery_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s241_compare_law_battery_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:39"
+  },
+  "s243_font_pipeline_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s243_font_pipeline_law_test.build.raw.log",
+   "build_seconds": 4.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "01232a64c66b33901b5704895cfc6fa7de83edfe2640658409e5d73272cb2daa",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "e08b19546a667cf5c521bf69034fb4eb2f18ead590891964f9616ab32ee02342",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c45159a75b929984358c8d6179a5b081c9bc7de2b03d2b0057c8fcad474f117d",
+     "test_d": "61db0fed1ea34e6a2eaeceed7828aa2beb19e84bf0d9219fb3561efccfd59719"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s243_font_pipeline_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s243_font_pipeline_law_test.cpp",
+     "85c8f32e97a3c2ab8e46155f86739cbd302f64546ac2b24d9edbd044d86a2ea7"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s243_font_pipeline_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s243_font_pipeline_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:43"
+  },
+  "s244_app_font_discovery_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s244_app_font_discovery_law_test.build.raw.log",
+   "build_seconds": 2.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "106df7f0b9d0f2ad667f70719e8b4589ccef7dcd41e9890c083ad029d557b2f9",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "d410d34fbe8fe99d5fbab29017dbeeb964a54bb9e1396a1a3227e4ca00217c3a",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "072353fa3ab5d405144dc1891753fe1da760c9fe3c6faf62f50b2f51c4217a69",
+     "test_d": "14148b6da3a9833ec2dbe30abe774c9374ee376099ef44c6be755ad8167a595c"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s244_app_font_discovery_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s244_app_font_discovery_law_test.cpp",
+     "6b1d5a82b531460c2cdd58e902b3b6115f9d0494c27585acfb37d35de226b9e9"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s244_app_font_discovery_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s244_app_font_discovery_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:47"
+  },
+  "s245_font_final_matrix_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s245_font_final_matrix_test.build.raw.log",
+   "build_seconds": 3.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "677fc43d2de93b8445cd89e00bae3153e37d676d3880d2ef9ee3d3a89b676dad",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "0887b3566b6255289f2f4c81adecf37dfa98148bbf01e9b8f7efce883e163351",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "942f0655517f6907b7e0dfb2a12b51751704a5de97a3995198ae95bd11139dfc",
+     "test_d": "7da3575ad0531a659e140ab512c54d50806b3b3d1599969580bcfca81e7f6514"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s245_font_final_matrix_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s245_font_final_matrix_test.cpp",
+     "357b61a4c713aa54ece3683f20c0d599a02cd60558a462777c1b71e4552e357c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s245_font_final_matrix_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s245_font_final_matrix_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:50"
+  },
+  "s246_layout_closure_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s246_layout_closure_law_test.build.raw.log",
+   "build_seconds": 9.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "ca5189c200e1b938633db0adbc0e0f1d97c1b121c04a10a14ee3878e737f5c25",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "fd627850748cabb821834a640553306fd33d614b0d4604fb871e0137176a3be1",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "19fc70e97a347152653f8753a62e32e49d66520a4c29176fb2dc7dcd35ac898a",
+     "test_d": "5a56d8f43f68ea775fecc3a1f7cabd85e6fd8ceda851a0a539c0a38041c4a5c2"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s246_layout_closure_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s246_layout_closure_law_test.cpp",
+     "435bd9c3310afaa05c731457db36b3e0d749c0375161856f7e3931ee676a02ea"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s246_layout_closure_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s246_layout_closure_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:51:54"
+  },
+  "s247_grid_rtl_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s247_grid_rtl_law_test.build.raw.log",
+   "build_seconds": 8.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "124503e397ed6140832257224186bbbe5c5ba88876a4d5227987d6ac29f873b2",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ec1e5b316ed831ba908aa7359afc699ff7103b6f01dafa33c78da924b3d6fd00",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "0f4950c6f970690d1083dc90736761a0bc7d85deff59e53da1a00bc18ce9dc89",
+     "test_d": "6e4f738621e24a3bcd6a361033613079e6bc2ac045e68d691a83004e44ff7ea0"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s247_grid_rtl_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s247_grid_rtl_law_test.cpp",
+     "3a035f9f470d69e80927c4d755ddc9378c5400be85b1d1e15efd7f6871d3ec82"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s247_grid_rtl_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s247_grid_rtl_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:03"
+  },
+  "s248_sqlite_cursor_contract_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s248_sqlite_cursor_contract_test.build.raw.log",
+   "build_seconds": 5.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "d49a4daa96189643a69b419eb359ea0a16099799cb6eb715bec6014e875fcd69",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b7c643ea044866b9184ca18769c90ddbaabb801e03abd878229b95e706782317",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "648c1e6f9168c81c1aee9336e3a6107e2d0398d3fb85ce2ce41f52ed44c16e41",
+     "test_d": "02278d2bd237470ceaf63b81d64522538f40175a1d43e717cf7dae0818878ad0"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s248_sqlite_cursor_contract_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s248_sqlite_cursor_contract_test.cpp",
+     "2c3790cb91bae4a7b4aac150e64750dac0c6805fa2966f7cfe969801ad2e7761"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s248_sqlite_cursor_contract_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s248_sqlite_cursor_contract_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:11"
+  },
+  "s249_adapter_position_contract_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s249_adapter_position_contract_test.build.raw.log",
+   "build_seconds": 6.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "d91a1ba0602b4ecdc29476ef69ed759d25a7be72e096ff873491f07b4a76b62d",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "8e37a02f62d7663bb0714ad2d45cb3f1c293ecd9479bf86160860876b4b1f442",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "77857ef0579ee26b59030e31f05bfb78a04fe4be2bb371f40c344a1e024ccb26",
+     "test_d": "81cc9ecd15302b4b9b9de5759ed72c4f61fa2d055095e9fa948495352231f5c3"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s249_adapter_position_contract_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s249_adapter_position_contract_test.cpp",
+     "4ad6d0ec2bbb20ce182be9c1c9ddf21b46cf6c000164f8cf16107776371262fa"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s249_adapter_position_contract_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s249_adapter_position_contract_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:17"
+  },
+  "s250_dialog_lifecycle_contract_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s250_dialog_lifecycle_contract_test.build.raw.log",
+   "build_seconds": 5.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "31df98a43384fbf8217cca2366e88a180eb11ba23dfba028a6047bd8a5c02fc3",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "2435deac0b833662f8e0cb13dd4aa78ff621e67c417018c8395859c9aae4b37e",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "084c29cd74d5dd1e8138495ed30e9d42389643331a274c0c63586d012b84e61f",
+     "test_d": "2751c6db06c7ee7078c1fe9293cb74a53bd2016d0d50caa8ca9f6e7ab8fa53fe"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s250_dialog_lifecycle_contract_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s250_dialog_lifecycle_contract_test.cpp",
+     "d4e0d9cc8b8bdeb305aa05e91be3e94f6e27d04fb5f7892329d4bfd674140cfb"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s250_dialog_lifecycle_contract_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s250_dialog_lifecycle_contract_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:24"
+  },
+  "s251_activity_result_contract_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s251_activity_result_contract_test.build.raw.log",
+   "build_seconds": 2.1,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "d19f9c3284f6f9e0fd7b4cb934c7cf5801c248fea84fafada5dbcce1296f220b",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "36f4ba335d22920c2d774f9e8fe6d6501b071465c04a9fca5cd221ec27bb74c1",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c24302f87e5f5e758f6aead15a397d2f7a1e8c74b57b3f5be7f07dbe8989f4bc",
+     "test_d": "eb6c17cfb546a9cb76c6083819a3f0022422f633524a82072531a34294105f06"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s251_activity_result_contract_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s251_activity_result_contract_test.cpp",
+     "cb1ff4457074265db33c338e68c4a1e3518f729409987fe54eb3cb107b8470db"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s251_activity_result_contract_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s251_activity_result_contract_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:29"
+  },
+  "s252_view_state_flags_contract_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s252_view_state_flags_contract_test.build.raw.log",
+   "build_seconds": 2.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "18d05eb51af40c7ca3b97177723cc9cdc65d85bcacd2c96e8f03d81f7ea7760e",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "061d53d42549ed4a3cdf9b4af207bbef34744bd23ca6b4bc97a2bd54249f4d88",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b74b7f0068d4acda1fd884ab6626b5b458cce2b28da22fba47c5a00f70b96aec",
+     "test_d": "60e6a67760b393509bf642c7661706f46fc5c3891495a2ddc2dbb1f5021932b2"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s252_view_state_flags_contract_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s252_view_state_flags_contract_test.cpp",
+     "cec1ef0492354cb8088dd993be00a01be60f3b29c04aeba85884d1a064e61d6f"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s252_view_state_flags_contract_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s252_view_state_flags_contract_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:32"
+  },
+  "s254_version_identity_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s254_version_identity_law_test.build.raw.log",
+   "build_seconds": 1.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "dbacd3c287bd6d275403a2bffd66481f8c77c81222cf5952156a966f537ae3ef",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "9e4661287c9bd3aed9a2192661fc6341bda4462369f6f7733df0980ad0c2de10",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "9285543e50f92152c6c8364a7ca4bd9e7ff2e2fdc5fde1d541bf99c86c050178",
+     "test_d": "76e7a8b732da94bb6cc457f7f0fae11fa3436dc9a33de1609313f9c5d8fb165d"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s254_version_identity_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s254_version_identity_law_test.cpp",
+     "0c76384256f91a2f1eeaf4a36ac682710868ddc9c55b3d8754f750f76a1badd3"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s254_version_identity_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s254_version_identity_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:29"
+  },
+  "s255_viewgroup_remove_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s255_viewgroup_remove_law_test.build.raw.log",
+   "build_seconds": 7.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "4405ad635897ceed6936c8cca376701d9501a604e0a979135af26d03a3cc8cbc",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b419ac8a2c92c59ec41444d562d8e01da4a5221ec31d153139f5f63bd13e09e0",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "6d856f1955e43e39d0198cb710b16fb494eb4b5185e9d0d5a002705b2e8f80e8",
+     "test_d": "cdb9f4e38f68aea6002ac6ba5640ed692b0bdb64d47cb512d0911fca3a113ed0"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s255_viewgroup_remove_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s255_viewgroup_remove_law_test.cpp",
+     "322443ac0c675e49f7573c79b00dae75494cfeb73cd60b33ed9c7a0746f9de56"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s255_viewgroup_remove_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s255_viewgroup_remove_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:46"
+  },
+  "s25_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s25_laws_test.build.raw.log",
+   "build_seconds": 8.6,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "0054534767fe68341c425380a612104a8a56722fe70c310a1f0f60e92f7a6b73",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "2376cf5b2a7bcf75233a5bf9ca114f1d80e0e902b5d027dff4ac2c3f5c48e70f",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "3be2ed97193aa031f777e7a4aadc719115a373f2f1f7c8d2adadb1ec3070ef39",
+     "test_d": "cdd4cd640b5fe39a73e7a275e07355e1a28fe9041e97296a94d014b7d2e1acd1"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s25_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s25_laws_test.cpp",
+     "9190b02fa95ef6873b941d9579db95aa270066c33248876c9fd87c1ecaa0a564"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s25_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s25_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:34"
+  },
+  "s260_oi04_animation_family_contract_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s260_oi04_animation_family_contract_test.build.raw.log",
+   "build_seconds": 6.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "ec853dec564c0ccbd266313a1f312b5d3b54d3e98e9b58d350784e21aa9d13be",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "4cdd10e4c944dc1d597948b7ed3df1861da4274e14aec8a52e1ca3f4a7aa3ded",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c51bf895ab5bad85850724e72aa37e29da5fe06e639c7f9a3778955c807312e1",
+     "test_d": "bfc844f49f7e3486e5a3a0b743f9f2a9ff8a1387b8ff9a966aba8e22bddccfc3"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s260_oi04_animation_family_contract_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s260_oi04_animation_family_contract_test.cpp",
+     "ee8bc2a114a4151e4241b6f65d367cd9b4bc09e52c86ca32245a1e04e479f4aa"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s260_oi04_animation_family_contract_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s260_oi04_animation_family_contract_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:26"
+  },
+  "s261_array_adapter_store_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s261_array_adapter_store_test.build.raw.log",
+   "build_seconds": 7.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "6a8949b8d2cd0603f7120649809fbaa47f542b9510976e661217cd569631b23d",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "5baec4823cec1a5f7f39ff75ea031e0f3c913f7c76cb1fcdd4c30663af430ace",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "dcc8feda85b734c63ff71e7ba14fa46cbafa893af3d8e90992078a9d6e23b631",
+     "test_d": "94c286378d55acfad782568c7e05f558ac72dcb021ecefe6c076634f3a3d463c"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s261_array_adapter_store_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s261_array_adapter_store_test.cpp",
+     "238591cac342d3687f6a76093e7c1d0c08bb1a4f85f9a6aff245897ecd52d347"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s261_array_adapter_store_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s261_array_adapter_store_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:33"
+  },
+  "s262_menu_subsystem_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s262_menu_subsystem_test.build.raw.log",
+   "build_seconds": 7.0,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "027ffb53899e6cf1c567a390fafcc2814de8072029da87e7db0a53f38c8a3084",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "2289c172b8d538fee548745a293ee66885ca3743fc5426efdefaae87e27627f5",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "3eccc79fa92112c6a9061ba7cd40488063d84c30a397425af9f61dce1ac960ba",
+     "test_d": "f3eea7aa78d665fa689699eccdf439748ff15131f22e90a2edd0ac9f8d0de26f"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s262_menu_subsystem_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s262_menu_subsystem_test.cpp",
+     "0f8585c1824d579bdc4f649db8978de097629a4b3860de2725bbc7017a5dc7bb"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s262_menu_subsystem_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s262_menu_subsystem_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:03"
+  },
+  "s263_small_api_gaps_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s263_small_api_gaps_test.build.raw.log",
+   "build_seconds": 2.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "7589aeb575057cb51ef3906f7ce14025398eda16748d0132b8cdb045ca2995df",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "5ca0ddf720586b57037c755d029509e4a239484991cf39fa6f88028d7adf0fb0",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "d9801eee5be70826834f95883e027a8e408df72eee975e1902c80516197c7600",
+     "test_d": "8a293c1a2c91db91307ab07cbd2c6fbd2b16c4f5e0d5cd7d2495d262da19f372"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s263_small_api_gaps_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s263_small_api_gaps_test.cpp",
+     "941753aee56c28d28682a6ccadaef24b8eaa966267a254858d727e1bae7ccadf"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s263_small_api_gaps_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s263_small_api_gaps_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:34"
+  },
+  "s264_f822_consumer_ink_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s264_f822_consumer_ink_laws_test.build.raw.log",
+   "build_seconds": 2.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "41879316e989e481a547d6dce6628aa5b83ef4cd934dc9cee10a2057f98ea1f6",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "56fa9a62babde03f4aed1999e3348a213ecf74212f777240119d867822e2f722",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "8a4d56c799171f9aa934dc563de83a5b7b2d221b643a732153b8900ccb2edf87",
+     "test_d": "c210d3d77fb54ad27012956a67a3b68024062b168e0f592e05e05de279c4c070"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s264_f822_consumer_ink_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s264_f822_consumer_ink_laws_test.cpp",
+     "ea880eed39b08273b708ee473e41cdd29e6bef299e2e639afde9ba825191fbe0"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s264_f822_consumer_ink_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s264_f822_consumer_ink_laws_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:37"
+  },
+  "s271_rect_intersect_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s271_rect_intersect_law_test.build.raw.log",
+   "build_seconds": 7.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "4eafec704c20c6e0256f37f5bbb6d7211037e10c26da84fe7e75e19614372c23",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "c0a3256b1cd69f70661335c06e8e7d78f02015f0eb7effc1192ce1bdccd49982",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "31a4c0953753d9112e53ab716b0120f412da6aa59862fbee893f38befb6ccf35",
+     "test_d": "5d5ec9b9df9b2252df2bab243f47595edf7a334f2ec91c5c4e43c611b392b585"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s271_rect_intersect_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s271_rect_intersect_law_test.cpp",
+     "22b6a29d53f3aff461b341669a6ca9edaa7a75de9cf7e90af1e11b5db7b99263"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s271_rect_intersect_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s271_rect_intersect_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:14"
+  },
+  "s27_audit_laws_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s27_audit_laws_test.build.raw.log",
+   "build_seconds": 3.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "ae6069e58ea2ecdcd4d618c0d05d4a8ca5396f214ef943241d0cf741c92bbf62",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "a77b017fe5d8e97555979e89462a83f5ce39ed1325762726ee1914b9ebdd5236",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "f97150d473965efa228e854df365f8aeb359bb8d8f6f13d209ffa559a1090d3b",
+     "test_d": "b1d3d724ae017aa486ab95b29ae9058794d96d93cf0df972007e3131ff502c69"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s27_audit_laws_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s27_audit_laws_test.cpp",
+     "28ef404d490dc4ae1ce2d5d0a94c1e32c0f05d93542116c6f0949493d2bec5d3"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s27_audit_laws_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s27_audit_laws_test.run.raw.log",
+   "run_seconds": 0.1,
+   "seconds": 0.1,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:55:43"
+  },
+  "s27p0_eventbus_drain_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s27p0_eventbus_drain_law_test.build.raw.log",
+   "build_seconds": 7.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "b077f3a432e436eee5935eb5c50ca5afc92a8eb7baed86fb8c46da7f5b778454",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "7fedb3a2be0df5504e794351deb9b682210f78ada121fb45bac77c0319a365cf",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b946a28cb63d7ff589b84238193b75d51a9e2d60d62df8649e89ddcaf1608b61",
+     "test_d": "26c7d95657b7238635f7e4c316e209f7b545de0d013890235f2152276d204c43"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s27p0_eventbus_drain_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s27p0_eventbus_drain_law_test.cpp",
+     "c1c4a0437c2ea558be8c396458a45cadbe86caf659c2d810c858bf6c278b2aab"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s27p0_eventbus_drain_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s27p0_eventbus_drain_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:04"
+  },
+  "s289_webview_back_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s289_webview_back_law_test.build.raw.log",
+   "build_seconds": 2.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "a4a265434e104d7da5c0dfceafec66dd15196e7171042b625927687f637c2b63",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "156b648903616466aac0cdcefb66822ea3f28b41bc7b4aa945969732d69fa0ff",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "ed562c7ff4b25a3cbe6bf578002a117a0f3077e2646b9b880531a616c8954308",
+     "test_d": "4fbd380fd363543147194a1c5bcf8c884227fac5f7bbb80d6a3aa271860529f9"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s289_webview_back_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s289_webview_back_law_test.cpp",
+     "63cc7723860bd1ef13605e3594416467240bd4723530000feaebb50a7da76d03"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s289_webview_back_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s289_webview_back_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:51"
+  },
+  "s35_tracker_report_honesty_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s35_tracker_report_honesty_test.build.raw.log",
+   "build_seconds": 2.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "e30456250270976ca4b8d6ac461eef03521e3fa61d77a7f604f641a105f1b736",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "7cd2b84c342fa5bcdd50c5a6e78ca91bd4bea82b72df883bdb46dc9d2478c699",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b2422db164611338ad65bc56a3cec408a3257d1e6bfb6fcac42ccfc4e7ea3ff4",
+     "test_d": "ef4929352c8221cd07318318cf41dac0aa4cbba6159b0c9cea18327cd1118f80"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s35_tracker_report_honesty_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s35_tracker_report_honesty_test.cpp",
+     "06eba7c0ac857a3c96241fe645009d627b80a11f065b9c3c9f3cdc112fedba60"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s35_tracker_report_honesty_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s35_tracker_report_honesty_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:12"
+  },
+  "s36_layer_list_decode_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s36_layer_list_decode_test.build.raw.log",
+   "build_seconds": 2.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "288e7667f5b8129b155a78249b52a96e34c869bedd95aab95926b2e00214196d",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "729d414e8672593c1a12e56cad72fe6d2f0c163a93c2bf48d4b75f72bd1e84ea",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "b852de3c6562aee33f3a351736575203e4288b389475155b0005e31535ff1b25",
+     "test_d": "a29ec10085a2249c97abe134bb5758f64d8cfc11511b930c8ebefdf6ac0b51e5"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s36_layer_list_decode_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s36_layer_list_decode_test.cpp",
+     "183003720b4a44fd3ebf3aa08c592fdcda375bad38233a0a86b7345ce09a0cdb"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s36_layer_list_decode_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s36_layer_list_decode_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:15"
+  },
+  "s37_cpufreq_dynamic_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s37_cpufreq_dynamic_law_test.build.raw.log",
+   "build_seconds": 1.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "8c4d4f1148129fb421b4698bb516b0606f006387708e09ea5b050e27a5c91523",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "023267804bf8e53cc54a4a9b1d28fe69a4ed8759387bcad4ba207a32551a73b0",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "d186e2f48f8dca13d5d2b7dfcc585f39fa1b312d1b27d2671cf9ab2c5b7f89dc",
+     "test_d": "d1c90654172add530fc67f6b147451a1ece40b1b0611571a9f0b64ce66bf56c4"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s37_cpufreq_dynamic_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s37_cpufreq_dynamic_law_test.cpp",
+     "3d6a47d30890ce96c31bf67b1ab5a460cbc8cbc73b66eafaa6173d7c589807ba"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s37_cpufreq_dynamic_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s37_cpufreq_dynamic_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:17"
+  },
+  "s38_image_pipeline_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s38_image_pipeline_law_test.build.raw.log",
+   "build_seconds": 8.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "3f2a84c45f96411241de4ddc7a0a36cffc1d7d2259f2879066c3229a3954f4c0",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "17b5c232723001789b32bdda257e54652a6037d8794e021cbfe1a0af25f45629",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "ff6ee4614e73c7aabd780815021861ac287ce1f23a6ca6af29fd629a69e8d6f8",
+     "test_d": "8cfbac54531ad2875e1e544c4bd7509fe932088f1cf778a6da4f85332d97e199"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s38_image_pipeline_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s38_image_pipeline_law_test.cpp",
+     "972d6da1042111aa14c00c8f08b021e416af455b175f5ed3ff9565f76451ac5b"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s38_image_pipeline_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s38_image_pipeline_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:19"
+  },
+  "s39_activity_title_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s39_activity_title_law_test.build.raw.log",
+   "build_seconds": 8.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "6b8533d93218056b4bd19eafec24babddf508353ab4e3d7073142dc831200b0d",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "8f71eecb988d0640b7c33fab797d9337f10e92353240ffffa28a8d1b506b729a",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "19e711e52436f94766c7943be6d9976d2d94c81c5b387266b8350560b9014658",
+     "test_d": "9ccdfc1633ce57d60b347d6f984530b87d0de55fd3046fc3f8230323226010b7"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s39_activity_title_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s39_activity_title_law_test.cpp",
+     "0ce6196af3246c4e853fd98aab317dc0347187a32439ca6ce458999c9346a4f0"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s39_activity_title_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s39_activity_title_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:27"
+  },
+  "s40_toolbar_layout_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s40_toolbar_layout_law_test.build.raw.log",
+   "build_seconds": 7.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "3508d270b9cadfe3746d74d12efe6c958988e3d54528a22712ab21e7594b7428",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "4d883736fb5b95dfd8c7292113b358b63bfded6468ebf4e8356346ce30ffb85c",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c0d052e6a850cd506cdd2654e0b5c3241dbdf6b0c1629b746b9b2b68563ae745",
+     "test_d": "e62c1ab9a9970fbf6675df301996638dbd10476a0a88a375dbf7083a90b3a64e"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s40_toolbar_layout_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s40_toolbar_layout_law_test.cpp",
+     "1235ffb1ebfee33e0514f21a6d58c51fc05a5c31693f71280aa246511a2f6d86"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s40_toolbar_layout_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s40_toolbar_layout_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:35"
+  },
+  "s41_options_menu_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s41_options_menu_law_test.build.raw.log",
+   "build_seconds": 7.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "df438b442f69e4b727ab2ba0ea1e4fce614491e84857e5d0ad9e828e4d8364af",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "1ebc02d530c5dba07a5bb719b2b392ff7e65bc1dd5e5e1c36c307152a7a519cf",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "5f22ba56dbcac0484291812182e90ea1c39b4f722cddfaa125f9ff81adf23d64",
+     "test_d": "2eee692a79a78da95cde98f217aa76e8ac022d305028742ec3c628a92fa37bce"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s41_options_menu_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s41_options_menu_law_test.cpp",
+     "9b5953f14ab6d08f8d7fb59da105abaae29cb6c6b769301ae8f385cd15582b8b"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s41_options_menu_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s41_options_menu_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:52"
+  },
+  "s44_styled_span_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s44_styled_span_law_test.build.raw.log",
+   "build_seconds": 6.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "d8eaa4257f713e445a94025cb904c114e0de661b62dffc720fdb22073a2995f1",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ed01db6e715836714303beed293934e40893591203be95dd2827e261f65cd32b",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "d8d049da17c969f1081dc5103ebbcf19abee41a49206477473552c0b3c84166a",
+     "test_d": "48dd27a8899b4b06c0c914be221fa9d13de7d247bd9417e76bc6619b8c66bd91"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s44_styled_span_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s44_styled_span_law_test.cpp",
+     "49e0afee2f8f7f353dba0c59220a9fdc93bf2995143f812d16fa3b650b5eaec1"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s44_styled_span_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s44_styled_span_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:59"
+  },
+  "s646_boolean_arg_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s646_boolean_arg_law_test.build.raw.log",
+   "build_seconds": 3.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "60f70df2a914be14adab0dfc796ccb9512a73bc7a91b7b8c337d25fdbff1128a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "eddaeab9492a1167a276aa148f031324796da0fa1fcf5147178d56aabd4f72e1",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "288876d6f83a82d7894e2570d0ac737076900065d47f4afbf2faaab8eee030f1",
+     "test_d": "af377d01d46b277b2b4673bf773e6e1fce66df3b271db770e92e03d0979dabb8"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s646_boolean_arg_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s646_boolean_arg_law_test.cpp",
+     "148e80fa4acfa7f03e50da39874cc4afb8da25c2a32034841544be433643a109"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s646_boolean_arg_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s646_boolean_arg_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:42"
+  },
+  "s647_cpustats_runtime_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s647_cpustats_runtime_law_test.build.raw.log",
+   "build_seconds": 7.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "5c14d7e80bdc9e9acc051ac889ea2dff3485adf0a20e9318ccccd69071eeeffa",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "a85066b74b16ba0ca8fa8d05018eec16dae3564367be8c63389613fcd0c53726",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "eda57a1996038956a9398b31889caf4105e00d9ca8263159284bbbf070731130",
+     "test_d": "a6da9e65c0315e709d992a59947ed82d5bb54aa2e2d4069c4a3436135eb5493f"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s647_cpustats_runtime_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s647_cpustats_runtime_law_test.cpp",
+     "b1c9606c42c108ab86e58324209ddf810b9e967dbb894ad9770d38f31e715aac"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s647_cpustats_runtime_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s647_cpustats_runtime_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:46"
+  },
+  "s64_method_resolve_fixture_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s64_method_resolve_fixture_law_test.build.raw.log",
+   "build_seconds": 5.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "adb9aa89480c67c9867f0b234ee721557fa87d396c98ae2250b63f520ad42136",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "d0785c9393c3dc596748f7b793482fc703dd93e05f8d72a5b3ec37898d7fc86a",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "d1cf4fc90cdfe2d426b15e9acc7ed15fc3ee9f7ca038cbdc8a676861408bfb96",
+     "test_d": "533ed93056f889a2f9e20d434ef86ff0cb8adb41acc9607a6f21b34f2d6b70ce"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s64_method_resolve_fixture_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s64_method_resolve_fixture_law_test.cpp",
+     "410d56edead7e83f1637d83d57c709e17f75883c3690617bdfb14b935a9bcf99"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s64_method_resolve_fixture_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s64_method_resolve_fixture_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:54"
+  },
+  "s652_arrayadapter_addall_store_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s652_arrayadapter_addall_store_law_test.build.raw.log",
+   "build_seconds": 8.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "7d51a03d9eefc80261effee6998db08b16a257bce015b22b104352863b5f4a9a",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "e1c0e2528e27a997b64a1cb37b193be7b14c5d3951e1d1b6e112996f4db72288",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "3204c927ad2392051810c82e76eceacc942b24048bb28d7ba27ee1447826e3a9",
+     "test_d": "fd509c465d9485edff4047a6823ab645bfca6c3d212e503671cd224fcadef07e"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s652_arrayadapter_addall_store_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s652_arrayadapter_addall_store_law_test.cpp",
+     "483510eb6379b1727946a05be9b5d76e1951f99338ca8150963bddf2577af8b7"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s652_arrayadapter_addall_store_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s652_arrayadapter_addall_store_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:41"
+  },
+  "s653_adapter_item_id_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s653_adapter_item_id_law_test.build.raw.log",
+   "build_seconds": 7.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "e1b91e7b5d495bec08cc8ad153d5b55df9f49534b2114757e7cdab40d8d8cd94",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "a33fa201fe6671f8be1b5225a40afee67062c26a1f38a4c3dbf0fe9f8427d76f",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "93dde0c0fe3eec4939ab579a7af9b98243e191c1c88482dbb1663f26d414cab1",
+     "test_d": "d7661d7df9390eb2ed5ec441c00ab535917b0cfbf890bdd85f571c73fff62585"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s653_adapter_item_id_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s653_adapter_item_id_law_test.cpp",
+     "2294389c05ceb54dfa1022ccf3edd3da2b34aa5726245d77335441975252afd8"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s653_adapter_item_id_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s653_adapter_item_id_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:49"
+  },
+  "s654_file_touri_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s654_file_touri_law_test.build.raw.log",
+   "build_seconds": 7.1,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "f806f1db49ddb6fcaec94407a3d98ffbcabb6095d62a771b797362e2efeb7f10",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "7299c4fc5154e54c524eedb61f73510567251d142ddc863deb8d12fa3e0d8d17",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "340944b3ec976b7bad2815ac971073d0e61cd8ae4c57bb3b39d1a8da779b05eb",
+     "test_d": "af7acca5cdb0f8df64b449428fc776e1ccf5a9be047dd192d36999f982a21d0d"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s654_file_touri_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s654_file_touri_law_test.cpp",
+     "5543f6b19823f535f7d7cdab85ba0fed6be0ddb8ecd4b1bdbc2812b73ab44088"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s654_file_touri_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s654_file_touri_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:56"
+  },
+  "s762_two_writers_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s762_two_writers_law_test.build.raw.log",
+   "build_seconds": 5.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "369c54b5611280966061ef9a97473b584a2cce05ab26df993647d432e320fcad",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "6e63c0537d62d4bfb0798209ce9464bc7285f4f977602480cf4532a27b1aee7f",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "d8a3120cd8c87e6a49362993a32c2b903ec201ec62674ff31b8bb90445f15f31",
+     "test_d": "84d75ee61cf0245757ea6e4a80f23bc0649d1974a17ea1032da079434aa30b73"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s762_two_writers_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s762_two_writers_law_test.cpp",
+     "26c2ec46bdc88d5a90e11702b3d4eab932e8996afa38bcdb9107f1ca8a00cd2d"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s762_two_writers_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s762_two_writers_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:00"
+  },
+  "s83_content_parent_child_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s83_content_parent_child_law_test.build.raw.log",
+   "build_seconds": 2.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "cff4997dcb94db77d05fb9c214b7aa36900d5aee704cdf103b99d94974567b58",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "5f8e2850e6626fdf1a3559ebbbc16fa40bfc4095063e297c9ec320953adab992",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "d774b01bc72d87a59657c036f165d342381340a922c7a77806dc2606e69d27b2",
+     "test_d": "721cef03245809e87584d091b0cf672e974615a422794079cf498a55c8c3ed4a"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s83_content_parent_child_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s83_content_parent_child_law_test.cpp",
+     "9b17c6ed457578125ff606f4181e85d577904a4bc16e1649c383706708d8f84f"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s83_content_parent_child_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s83_content_parent_child_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:52:40"
+  },
+  "s878_keyset_dual_store_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s878_keyset_dual_store_law_test.build.raw.log",
+   "build_seconds": 6.8,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "0443956f58938b9a720a216a0ca1288ae40a5af5b7f9f4f083fbfb98b111f4cd",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "4b519a687a847af98a6e8dca26b2d74ca631a092248e72f24a34b4540ac45e30",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "bd10646f7706acb72785cc3b09591e2cf68011a788ad0f2fb41125ad75f67fc6",
+     "test_d": "ea68adfe30ccd1069270b210c411e808a82dde2bd3aa529c2fecc284ced46b1b"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s878_keyset_dual_store_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s878_keyset_dual_store_law_test.cpp",
+     "34665f700ac641263bcebcbaf211859da6181bbaf45893858fdb70ba00e1b76e"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s878_keyset_dual_store_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s878_keyset_dual_store_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:05"
+  },
+  "s98_prefs_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s98_prefs_law_test.build.raw.log",
+   "build_seconds": 1.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "68f94da73f51edbf8177be62839c6469399cc0a9e8f6f21d0a0814a93a0c9d1c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b12a42b8cb404eb2871ced57772f12315366241ed3feb81f6120651aa5a438ff",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "074a58a77699f2dce2e5944006046220272d0f1280a5812c5b1fa26219d73fef",
+     "test_d": "8512cd5ded091b7581cb2375ac7f2965dd14e3a0446ac71815a71217ec5d7ab9"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s98_prefs_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s98_prefs_law_test.cpp",
+     "b918043b64ae2f8e618f102490ad436057c86efd5b1847469f208c7b521c044c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s98_prefs_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s98_prefs_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:44"
+  },
+  "s98_scroll_transform_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s98_scroll_transform_law_test.build.raw.log",
+   "build_seconds": 2.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "c2ce2e1dc4db59d1b6721f977e97592416e7ba5164e38adca96faf87f2fc0e9f",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "78b86b1644aba1e97a60ddf20b305b8ab2b202bbfc190152b749dc295b40911f",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "55d1c66b1e124ebe3ce5137945796f43824fc295c38ce39ffa99424f568e2e88",
+     "test_d": "4e8bc5db6557084debebffb3a51995648195928751008cca4f356eabbc35fc49"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s98_scroll_transform_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s98_scroll_transform_law_test.cpp",
+     "2cb55ac2921c45cf2ddf5d3b5dfd64d3e21989478a96c3df2424db9a3ed07236"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s98_scroll_transform_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s98_scroll_transform_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:46"
+  },
+  "s98_text_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s98_text_law_test.build.raw.log",
+   "build_seconds": 2.5,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "d7e8160a6a14c7139a431e3e4851aad641a310229e65db5a5fa3cfc0a5aa767c",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "c8ff3e6f982f3833f80ce0749ce147f10f5048557b8e95f828d6c0b3b59d5ddf",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "be3d084a80f3c55ed596f603376e7e783a35a17eb1e2e8ca553227d51139122c",
+     "test_d": "fd67fe1f309d09c26c51456381f187c403f860a64b8155d9afcf969d3e67406a"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s98_text_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s98_text_law_test.cpp",
+     "7be89410f89bfb1217ca36633af32b6804ad0f61808b61f36b4ecd57f5d23435"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s98_text_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s98_text_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:49"
+  },
+  "s_c10_hardware_pm_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/s_c10_hardware_pm_law_test.build.raw.log",
+   "build_seconds": 8.7,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "c5ac4d3c4ed7b733afad05c7da2d47c716f4c2dc0509ceb4b80f4cd18494db08",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "f97c177fc39ea24e2bb62ef033d2cee9caa6f525eb824d2188bbb24f2cc232e1",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "e9e21d24e285608077cf3d9f8a1ef8537bc1cbde926e52c5b705dfbe3e32f2a6",
+     "test_d": "630c7ca6cc112d98a27d030ddfb16b9edc7f69388d596ad8d47d04717b705073"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/s_c10_hardware_pm_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/s_c10_hardware_pm_law_test.cpp",
+     "6bc544f6e52bcae2fde8af35bcbac6d1badfc39d338fa6d08c07c95f33e01db6"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/s_c10_hardware_pm_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/s_c10_hardware_pm_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:53:43"
+  },
+  "simple_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/simple_test.build.raw.log",
+   "build_seconds": 4.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "16f68fdc3578cfc09f64f4446dfc4a01ed35bca577e9908e861572c79a3ea6c8",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "783559d05831cbec193b9bdd1a69911edc4e142a0151ca2c2909b46fd5707b9f",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "8329a5363dc198493b126ce44d0233a8e4b8a64d673e823a2c195368204afa7c",
+     "test_d": "ea405925bfedb1c6ba8888ce56ecf32172292ffcd1af32842d4b046332591367"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/simple_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/simple_test.cpp",
+     "9871bc16e1e23fc032d4d581e4200d457c0d0993666efffb8d8c813becd39c6b"
+    ]
+   },
+   "group": "TEST_CORE",
+   "log": "t282_work/canonical_regression/logs/simple_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/simple_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:04"
+  },
+  "t280_rectf_choreo_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/t280_rectf_choreo_law_test.build.raw.log",
+   "build_seconds": 5.9,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "ac03a2c02f91c382ee280ba31e01355ff781e0587ba65d2595e4f7fe85403dd3",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "b33c76d6790f2d479a9a714a54e0bda57b7808a0cc624c41bcd74a6ae2be1ee9",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c282d24cfa0a343d73c2cb37eea51dc1e9bf367696d2474c21f8c6a7b824d64d",
+     "test_d": "79e26a151ce3f4969f701f9753787cc3b2eaf2a6b17e32f8fd06af6bd124f5b6"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/t280_rectf_choreo_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/t280_rectf_choreo_law_test.cpp",
+     "9d6b99debef7d6da70e105b4c5fe287a75cd42ed8a535553a62e3f96a9dc6e3a"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/t280_rectf_choreo_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/t280_rectf_choreo_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:48:20"
+  },
+  "t283_tablelayout_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/t283_tablelayout_law_test.build.raw.log",
+   "build_seconds": 8.1,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "b822d60113b3b77e6d3dc55009c925748138f4ce12b1e180ce443d64522797a4",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "2c7022eec4d9b5e7b1d1e7d9bbaba20a0a27d329e0c98bdc648406265148adf7",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "cec0ad07cc257670fd0a1dccce94b3fd15b211acacd78d73fc8de3616d42cad6",
+     "test_d": "f330fe5349645f6b5b36e6ad2c430e57a2133197164646387dd51e535b3e04eb"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/t283_tablelayout_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/t283_tablelayout_law_test.cpp",
+     "9be1956279ff5848fc8db5a3e46d7ad530b72d5458cb642d97dfa48a42b94fa8"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/t283_tablelayout_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/t283_tablelayout_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:49:10"
+  },
+  "t9_anim_exec_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/t9_anim_exec_test.build.raw.log",
+   "build_seconds": 1.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "f8db45538e1633b1cb193d29ff58b68b2c3a67fdb8498ccfcdebfca0c6fba137",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "4b6031e865ee9fbc6f8882ff7f9a7062ea68681f37c734ee2623fffce4246718",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "6e550e535551eefdd6c3c925c8a40ef268b8c2a412733bc09dbfbbbad929f5f1",
+     "test_d": "e869d436dbf401ed6c858bb54bbaadcf61725b9488ec1da35917a0a7add28a33"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/t9_anim_exec_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/t9_anim_exec_test.cpp",
+     "6e13a7fafe327c23a9454f1063128bf2a72900d6e994521ec1ccfefcba9ba2eb"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/t9_anim_exec_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/t9_anim_exec_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:18"
+  },
+  "t9_anim_state_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/t9_anim_state_test.build.raw.log",
+   "build_seconds": 1.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "68a1f7df6f33e746a194f93b39dfe43f733e2ce9c7879bd82c4bd890d79663fd",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "a81b3debfd52fa5f78f7542ba717858d8f275aca393f755e1dce91ce4a59c2b3",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "271aaa5f2a8dab54234b155ce00f98906670e16f895ed224431982a996e82cd5",
+     "test_d": "c27e2f2876e64455a0f31112a041f9b3cb0857529e1ae6922164798975bce0fa"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/t9_anim_state_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/t9_anim_state_test.cpp",
+     "00a6e0362f186eb31d538953f268ce0d80b434d89193d30444dbcf1371fa0307"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/t9_anim_state_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/t9_anim_state_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:12"
+  },
+  "t9_device_screen_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/t9_device_screen_test.build.raw.log",
+   "build_seconds": 1.2,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "ed9635a67a57926e6dcb8d46b643c2ec5db5ffa3f3c341d28e8441bef3fad5d2",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "ddcb81e493248cb0669392fcc71015106bc1852943670a823cf647ddb6baac44",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "dfb5f458acd9a100c7bac97747fa4c4fc7c27e822f0b53202d7d406d75a6ebd9",
+     "test_d": "00bc04037a03468a864ee86405bc65275c824626509a55f10c95ef68999b332b"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/t9_device_screen_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/t9_device_screen_test.cpp",
+     "db809d72f053f2d9b01d305d96a90e33f5ad12e3ec0178ffa90577f5abc4357f"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/t9_device_screen_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/t9_device_screen_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:14"
+  },
+  "t9_list_indexed_add_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/t9_list_indexed_add_test.build.raw.log",
+   "build_seconds": 1.3,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "9df489e2df66b017049573c7baf45f8fc7aa35280ca8ad30c5c0c7aed190f4b0",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "76bf8e85802aa2243929e6dd17675a237cb834f59ee001e6dd511209f771fde5",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "39d9ddab2fccb935dc8a0d2cc5cc556e657f6d3d4c0dac7643bea5aafc3284f5",
+     "test_d": "1c33e391a1e39b3aa1bf2da883aa742505003a4e6593634996fe61608c535e97"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/t9_list_indexed_add_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/t9_list_indexed_add_test.cpp",
+     "6ad6a6b6b23630876d76986370f71b659ff6bede83c4f80a86064f40543902b8"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/t9_list_indexed_add_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/t9_list_indexed_add_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:15"
+  },
+  "t9_meminfo_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/t9_meminfo_law_test.build.raw.log",
+   "build_seconds": 1.0,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "7ac4a715e861e743d5646a0dac13b6926180b627f121a7a6042103a55a3078ed",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "64a9062c3b0fc82b6d006b1db0913031aff9371533c1a16c9f6562a35e343a23",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "c91ea755251f4f179fd55d510e222053a2ff76f3a96d4886f71b004bd5260736",
+     "test_d": "b80e6658b3a134bb19b052e9c968be18f092d3f0eae8fb621448d409cdb3171f"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/t9_meminfo_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/t9_meminfo_law_test.cpp",
+     "391a2190d5775c622200b01fb27182fd3387501b09fccedf579b6c32dd841037"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/t9_meminfo_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/t9_meminfo_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:57:16"
+  },
+  "w15_dalvik_lit_from16_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/w15_dalvik_lit_from16_law_test.build.raw.log",
+   "build_seconds": 6.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "21f9d68d2b87d2e0b23ce746e9edf9a4a9fc7845ff15c08dbc551b815b37f6b8",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "21bf71c08dcca5170cb245e25936fd2fc780836bdedb9a5bdc79124fff7a8494",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "86a902f308d320419ed77710a4157219df6eed5f0f301456a15cde0cf2924b52",
+     "test_d": "788feee3b88b73fdbee276505e08e7c3362fb813dd16f138855c253e9e5ba180"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/w15_dalvik_lit_from16_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/w15_dalvik_lit_from16_law_test.cpp",
+     "77b0339b9509c4a3e851c9513deb021695e916e99fc328e07cd5ac10a02c31bc"
+    ]
+   },
+   "group": "TEST_CORE",
+   "log": "t282_work/canonical_regression/logs/w15_dalvik_lit_from16_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/w15_dalvik_lit_from16_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:47:17"
+  },
+  "w23_nano_family_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/w23_nano_family_test.build.raw.log",
+   "build_seconds": 7.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "8e2a3be9f09de31e68a58201f500e64e8c15e8381fbaa0f3b0cfc52dd06ccf33",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "022b40065d8b7b3214df746ea9a187c681f9d78941faecf49a4279ed5027e698",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "110ce1023027f064f746cd1796ca49ee26469c62cc6d7bf0e3947e62421caa5f",
+     "test_d": "9f2d12d41a9416e20647b24d14da20817fdc937604028cf93c3856c0eb1fcfa6"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/w23_nano_family_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/w23_nano_family_test.cpp",
+     "53e1cb0e54efdceb24477bd35f1c67848426007c5833ba563a763aca32e0c2b2"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/w23_nano_family_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/w23_nano_family_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:22"
+  },
+  "w45_findview_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/w45_findview_law_test.build.raw.log",
+   "build_seconds": 2.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "fc77ef8f274f35e350b31ae913c58b957b782ee923a9239ec50f44323ba7c0a9",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "1f66cadd5b2658e0fa93fd2bef32234c08ce897c4b9ca63c1ca945d00efa5b08",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "4f194b4ffd1ba253ab60803628b2530d3aa3314f47b24b3e5b8848ee8244fe8b",
+     "test_d": "fd3643d6e1f17bad432add220bdc51922b975071a824964a91184f37bfbd8ddc"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/w45_findview_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/w45_findview_law_test.cpp",
+     "2bd732b2d72f9e128c94948a2202e2fffcffa7e19f6445511aa61088d6442ee1"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/w45_findview_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/w45_findview_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:54:06"
+  },
+  "w47_webview_hit_stacking_law_test": {
+   "attempt": 1,
+   "build_log": "t282_work/canonical_regression/logs/w47_webview_hit_stacking_law_test.build.raw.log",
+   "build_seconds": 2.4,
+   "cleanup": "deleted",
+   "exit": 0,
+   "fingerprint": "e84e1e19bea1af1eb2f489b89160c17be2ca1bf074ccf984548b906b2c28bbac",
+   "fixture": null,
+   "fp_components": {
+    "build_cmd": "3504dcf3ae1c481f2d71c992ad9b076c05d8d43fc6dd84bfcf97ea78c0de85fd",
+    "compiler": "14.2.0",
+    "deps": {
+     "closure": "15188961f5da4a7868831aaf4930e043fdc25302767c5bc6f264905f893ba4d4",
+     "test_d": "48464817be47c4efd9b6c8a588f38167977041fce622199f7936062d8e9e30de"
+    },
+    "dirty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env": {
+     "BUILDDIR": "build",
+     "DEV": "",
+     "UBSAN": ""
+    },
+    "fixtures": [],
+    "head": "83188e9c284d1f51c8d5483f9ecd9f64ae109744",
+    "run": {
+     "argv": [
+      "build/tests/w47_webview_hit_stacking_law_test"
+     ],
+     "cwd": "miniandroid",
+     "timeout": 300
+    },
+    "runner_version": "i790-2.1",
+    "schema": 1,
+    "test_src": [
+     "tests/w47_webview_hit_stacking_law_test.cpp",
+     "79e37aeb09b60673e5345a006438455a55c23bbeb99fcc0a84694a219dcb6f1c"
+    ]
+   },
+   "group": "TEST_LAW",
+   "log": "t282_work/canonical_regression/logs/w47_webview_hit_stacking_law_test.log",
+   "run_id": "f5926fed92f7",
+   "run_log": "t282_work/canonical_regression/logs/w47_webview_hit_stacking_law_test.run.raw.log",
+   "run_seconds": 0.0,
+   "seconds": 0.0,
+   "status": "PASS",
+   "tail": "",
+   "timed_out": false,
+   "ts": "2026-12-25T19:56:49"
+  }
+ },
+ "updated": "2026-12-25T20:00:57"
+}
