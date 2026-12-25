@@ -1,0 +1,29 @@
+M62 P1-B LINKER A/B (pure link, same prebuilt object closure, same libs, 3 runs each)
+Host: 2 vCPU, g++ 14.2.0, GNU ld 2.44 / lld 19.1.7 / mold 2.40.1 (local prefixes)
+
+PRODUCTION EXE LINK (build/miniandroid closure, 101 objects, post-M62-g0 objects):
+  GNU ld (bfd): 0.51 / 0.50 / 0.50 s  -> median 0.50 s   exe 48,206,488 B
+  lld-19:       0.15 / 0.13 / 0.13 s  -> median 0.13 s   exe 48,476,616 B (+0.27 MB)
+  mold 2.40.1:  0.13 / 0.13 / 0.15 s  -> median 0.13 s   exe 49,581,472 B (+1.37 MB)
+
+TEST-BINARY LINK (s130_laws_test closure, 99 objects) + RUNTIME PARITY:
+  bfd:  rc=0  output sha16 3523373991a9c64d  exe 47,483,152 B
+  lld:  rc=0  output sha16 3523373991a9c64d  exe 47,752,776 B  (byte-identical output)
+  mold: rc=0  output sha16 3523373991a9c64d  exe 48,837,848 B  (byte-identical output)
+
+DT_NEEDED: identical system-lib set (libz/libjpeg/libstdc++/libsqlite3/libssl/
+libcrypto/... ) for all three; relocations 7388 (bfd) vs 7385 (lld/mold).
+
+CONTEXT: these are WARM-CACHE links of post-M62 binaries (48 MB, debug mass
+already reduced by the M61+M62 -g0 set). The historical multi-minute static
+links were 112 MB debug-laden binaries under battery memory pressure; the
+M62 size work already removed most of that link cost. Remaining per-link
+delta (lld/mold -0.37 s) x 122 battery members ~= 45 s per full battery.
+
+VERDICT: GNU ld STAYS the default. The alternatives are 3.8x faster at pure
+links with byte-identical test output, but (a) the end-to-end warm gain is
+small now that links are already ~0.5 s, (b) both produce slightly larger
+binaries, (c) neither is installed on the shared build hosts — adopting one
+would make the default workflow depend on a non-system toolchain. Recorded
+as MEASURED + REJECTED-for-default (revisit if battery link time again
+dominates after the next size tier).

@@ -1,0 +1,8 @@
+command: make test-core
+wall_s: 16.724
+user_s: 15.534
+sys_s: 1.185
+maxrss_kb: 615128
+sampled_tree_peak_rss_kb: 612868
+exit_code: 0
+date_utc: 2026-12-25T21:33:41Z

@@ -1,0 +1,8 @@
+command: cmake --build . -j2
+wall_s: 380.146
+user_s: 546.771
+sys_s: 15.841
+maxrss_kb: 1295936
+sampled_tree_peak_rss_kb: 2363860
+exit_code: 0
+date_utc: 2026-12-25T23:03:41Z

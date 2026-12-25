@@ -1,0 +1,947 @@
+[
+ {
+  "object": "resources/layout_inflater.o",
+  "total": 11075196,
+  "text": 162781,
+  "debug": 5739259,
+  "text_mb": 0.16,
+  "debug_mb": 5.74,
+  "total_mb": 11.08
+ },
+ {
+  "object": "diagnostics/trace_engine.o",
+  "total": 10524569,
+  "text": 82817,
+  "debug": 5437285,
+  "text_mb": 0.08,
+  "debug_mb": 5.44,
+  "total_mb": 10.52
+ },
+ {
+  "object": "tests/obj/s652_arrayadapter_addall_store_law_test.o",
+  "total": 10254450,
+  "text": 17498,
+  "debug": 6938683,
+  "text_mb": 0.02,
+  "debug_mb": 6.94,
+  "total_mb": 10.25
+ },
+ {
+  "object": "tests/obj/s239_wave_stack_audit_test.o",
+  "total": 8986519,
+  "text": 993,
+  "debug": 6098068,
+  "text_mb": 0.0,
+  "debug_mb": 6.1,
+  "total_mb": 8.99
+ },
+ {
+  "object": "diagnostics/install_inspection.o",
+  "total": 8108806,
+  "text": 103042,
+  "debug": 4108823,
+  "text_mb": 0.1,
+  "debug_mb": 4.11,
+  "total_mb": 8.11
+ },
+ {
+  "object": "framework/canvas_shadow.o",
+  "total": 8063787,
+  "text": 121394,
+  "debug": 4378296,
+  "text_mb": 0.12,
+  "debug_mb": 4.38,
+  "total_mb": 8.06
+ },
+ {
+  "object": "resources/resource_parser.o",
+  "total": 7755328,
+  "text": 55228,
+  "debug": 4338557,
+  "text_mb": 0.06,
+  "debug_mb": 4.34,
+  "total_mb": 7.76
+ },
+ {
+  "object": "framework/shadow_registry.o",
+  "total": 7149138,
+  "text": 15072,
+  "debug": 4928894,
+  "text_mb": 0.02,
+  "debug_mb": 4.93,
+  "total_mb": 7.15
+ },
+ {
+  "object": "jni/dlopen_exec.o",
+  "total": 6305322,
+  "text": 68232,
+  "debug": 3329441,
+  "text_mb": 0.07,
+  "debug_mb": 3.33,
+  "total_mb": 6.31
+ },
+ {
+  "object": "resources/resource_runtime.o",
+  "total": 6125890,
+  "text": 49982,
+  "debug": 3325093,
+  "text_mb": 0.05,
+  "debug_mb": 3.33,
+  "total_mb": 6.13
+ },
+ {
+  "object": "apk/manifest_reader.o",
+  "total": 5799211,
+  "text": 49682,
+  "debug": 2918994,
+  "text_mb": 0.05,
+  "debug_mb": 2.92,
+  "total_mb": 5.8
+ },
+ {
+  "object": "renderer/software_renderer.o",
+  "total": 5683895,
+  "text": 45357,
+  "debug": 3311344,
+  "text_mb": 0.05,
+  "debug_mb": 3.31,
+  "total_mb": 5.68
+ },
+ {
+  "object": "framework/bitmap_shadow.o",
+  "total": 5368060,
+  "text": 45745,
+  "debug": 2987926,
+  "text_mb": 0.05,
+  "debug_mb": 2.99,
+  "total_mb": 5.37
+ },
+ {
+  "object": "framework/dialog_shadow.o",
+  "total": 5206383,
+  "text": 55992,
+  "debug": 3024374,
+  "text_mb": 0.06,
+  "debug_mb": 3.02,
+  "total_mb": 5.21
+ },
+ {
+  "object": "framework/gl_surface_shadow.o",
+  "total": 5195364,
+  "text": 32990,
+  "debug": 2942365,
+  "text_mb": 0.03,
+  "debug_mb": 2.94,
+  "total_mb": 5.2
+ },
+ {
+  "object": "resources/arsc_parser.o",
+  "total": 5063467,
+  "text": 58269,
+  "debug": 2591912,
+  "text_mb": 0.06,
+  "debug_mb": 2.59,
+  "total_mb": 5.06
+ },
+ {
+  "object": "storage/sqlite_shadow.o",
+  "total": 4946208,
+  "text": 50707,
+  "debug": 2782332,
+  "text_mb": 0.05,
+  "debug_mb": 2.78,
+  "total_mb": 4.95
+ },
+ {
+  "object": "api/shared_prefs.o",
+  "total": 4527562,
+  "text": 49521,
+  "debug": 2227728,
+  "text_mb": 0.05,
+  "debug_mb": 2.23,
+  "total_mb": 4.53
+ },
+ {
+  "object": "jni/native_dep.o",
+  "total": 4389712,
+  "text": 20147,
+  "debug": 2505542,
+  "text_mb": 0.02,
+  "debug_mb": 2.51,
+  "total_mb": 4.39
+ },
+ {
+  "object": "apk/apk_parser.o",
+  "total": 4121703,
+  "text": 61415,
+  "debug": 1944826,
+  "text_mb": 0.06,
+  "debug_mb": 1.94,
+  "total_mb": 4.12
+ },
+ {
+  "object": "webview/html_dom.o",
+  "total": 4088979,
+  "text": 52243,
+  "debug": 1993337,
+  "text_mb": 0.05,
+  "debug_mb": 1.99,
+  "total_mb": 4.09
+ },
+ {
+  "object": "fonts/text_shaper.o",
+  "total": 3954763,
+  "text": 55150,
+  "debug": 2016290,
+  "text_mb": 0.06,
+  "debug_mb": 2.02,
+  "total_mb": 3.95
+ },
+ {
+  "object": "runtime/route_law.o",
+  "total": 3880318,
+  "text": 15560,
+  "debug": 2058374,
+  "text_mb": 0.02,
+  "debug_mb": 2.06,
+  "total_mb": 3.88
+ },
+ {
+  "object": "storage/data_root.o",
+  "total": 3846431,
+  "text": 53360,
+  "debug": 1621716,
+  "text_mb": 0.05,
+  "debug_mb": 1.62,
+  "total_mb": 3.85
+ },
+ {
+  "object": "framework/touch_dispatcher.o",
+  "total": 3487004,
+  "text": 27383,
+  "debug": 2154102,
+  "text_mb": 0.03,
+  "debug_mb": 2.15,
+  "total_mb": 3.49
+ },
+ {
+  "object": "storage/file_sandbox.o",
+  "total": 3406717,
+  "text": 47518,
+  "debug": 1557723,
+  "text_mb": 0.05,
+  "debug_mb": 1.56,
+  "total_mb": 3.41
+ },
+ {
+  "object": "framework/pending_intent_shadow.o",
+  "total": 3304445,
+  "text": 38828,
+  "debug": 1709072,
+  "text_mb": 0.04,
+  "debug_mb": 1.71,
+  "total_mb": 3.3
+ },
+ {
+  "object": "renderer/vector_decode.o",
+  "total": 2901517,
+  "text": 48695,
+  "debug": 1376258,
+  "text_mb": 0.05,
+  "debug_mb": 1.38,
+  "total_mb": 2.9
+ },
+ {
+  "object": "diagnostics/trace_overlay.o",
+  "total": 2457049,
+  "text": 27012,
+  "debug": 1298912,
+  "text_mb": 0.03,
+  "debug_mb": 1.3,
+  "total_mb": 2.46
+ },
+ {
+  "object": "api/http_client.o",
+  "total": 2374028,
+  "text": 44349,
+  "debug": 1044903,
+  "text_mb": 0.04,
+  "debug_mb": 1.04,
+  "total_mb": 2.37
+ },
+ {
+  "object": "framework/lifecycle_controller.o",
+  "total": 2348740,
+  "text": 7647,
+  "debug": 1537687,
+  "text_mb": 0.01,
+  "debug_mb": 1.54,
+  "total_mb": 2.35
+ },
+ {
+  "object": "api/application_context.o",
+  "total": 2245828,
+  "text": 21360,
+  "debug": 1202051,
+  "text_mb": 0.02,
+  "debug_mb": 1.2,
+  "total_mb": 2.25
+ },
+ {
+  "object": "gles/pgl_backend.o",
+  "total": 2197998,
+  "text": 215632,
+  "debug": 927000,
+  "text_mb": 0.22,
+  "debug_mb": 0.93,
+  "total_mb": 2.2
+ },
+ {
+  "object": "resources/vector_inflater.o",
+  "total": 2120242,
+  "text": 16436,
+  "debug": 1230218,
+  "text_mb": 0.02,
+  "debug_mb": 1.23,
+  "total_mb": 2.12
+ },
+ {
+  "object": "framework/task_stack_builder_shadow.o",
+  "total": 2082252,
+  "text": 21105,
+  "debug": 1141251,
+  "text_mb": 0.02,
+  "debug_mb": 1.14,
+  "total_mb": 2.08
+ },
+ {
+  "object": "webview/canvas2d.o",
+  "total": 1975529,
+  "text": 20409,
+  "debug": 1147177,
+  "text_mb": 0.02,
+  "debug_mb": 1.15,
+  "total_mb": 1.98
+ },
+ {
+  "object": "resources/s132_svg_reader.o",
+  "total": 1905534,
+  "text": 13514,
+  "debug": 1167969,
+  "text_mb": 0.01,
+  "debug_mb": 1.17,
+  "total_mb": 1.91
+ },
+ {
+  "object": "runtime/execution_engine.o",
+  "total": 1889262,
+  "text": 410648,
+  "debug": 0,
+  "text_mb": 0.41,
+  "debug_mb": 0.0,
+  "total_mb": 1.89
+ },
+ {
+  "object": "gles/gles20_bridge.o",
+  "total": 1837367,
+  "text": 26202,
+  "debug": 951861,
+  "text_mb": 0.03,
+  "debug_mb": 0.95,
+  "total_mb": 1.84
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_ui_graphics.o",
+  "total": 1562120,
+  "text": 478812,
+  "debug": 0,
+  "text_mb": 0.48,
+  "debug_mb": 0.0,
+  "total_mb": 1.56
+ },
+ {
+  "object": "framework/atomic_shadow.o",
+  "total": 1547250,
+  "text": 23312,
+  "debug": 744143,
+  "text_mb": 0.02,
+  "debug_mb": 0.74,
+  "total_mb": 1.55
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_android_core.o",
+  "total": 1545171,
+  "text": 302908,
+  "debug": 0,
+  "text_mb": 0.3,
+  "debug_mb": 0.0,
+  "total_mb": 1.55
+ },
+ {
+  "object": "dex/dalvik_engine_invoke.o",
+  "total": 1495051,
+  "text": 382725,
+  "debug": 0,
+  "text_mb": 0.38,
+  "debug_mb": 0.0,
+  "total_mb": 1.5
+ },
+ {
+  "object": "tests/obj/s225m_wave_law_test.o",
+  "total": 1481545,
+  "text": 3746,
+  "debug": 692793,
+  "text_mb": 0.0,
+  "debug_mb": 0.69,
+  "total_mb": 1.48
+ },
+ {
+  "object": "dex/dalvik_engine_core.o",
+  "total": 1404149,
+  "text": 354969,
+  "debug": 0,
+  "text_mb": 0.35,
+  "debug_mb": 0.0,
+  "total_mb": 1.4
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_io_lang.o",
+  "total": 1371881,
+  "text": 389193,
+  "debug": 0,
+  "text_mb": 0.39,
+  "debug_mb": 0.0,
+  "total_mb": 1.37
+ },
+ {
+  "object": "resources/axml_parser.o",
+  "total": 1292455,
+  "text": 16325,
+  "debug": 613002,
+  "text_mb": 0.02,
+  "debug_mb": 0.61,
+  "total_mb": 1.29
+ },
+ {
+  "object": "runtime/application_runtime.o",
+  "total": 1123679,
+  "text": 106925,
+  "debug": 0,
+  "text_mb": 0.11,
+  "debug_mb": 0.0,
+  "total_mb": 1.12
+ },
+ {
+  "object": "framework/android_shadows.o",
+  "total": 1107459,
+  "text": 337428,
+  "debug": 0,
+  "text_mb": 0.34,
+  "debug_mb": 0.0,
+  "total_mb": 1.11
+ },
+ {
+  "object": "webview/webview_engine.o",
+  "total": 1084790,
+  "text": 277324,
+  "debug": 0,
+  "text_mb": 0.28,
+  "debug_mb": 0.0,
+  "total_mb": 1.08
+ },
+ {
+  "object": "quickjs/quickjs.o",
+  "total": 1076346,
+  "text": 611560,
+  "debug": 0,
+  "text_mb": 0.61,
+  "debug_mb": 0.0,
+  "total_mb": 1.08
+ },
+ {
+  "object": "framework/locks_shadow.o",
+  "total": 1062010,
+  "text": 15781,
+  "debug": 536134,
+  "text_mb": 0.02,
+  "debug_mb": 0.54,
+  "total_mb": 1.06
+ },
+ {
+  "object": "audio/audio_engine.o",
+  "total": 1056293,
+  "text": 11431,
+  "debug": 552303,
+  "text_mb": 0.01,
+  "debug_mb": 0.55,
+  "total_mb": 1.06
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_jdk.o",
+  "total": 1047256,
+  "text": 320911,
+  "debug": 0,
+  "text_mb": 0.32,
+  "debug_mb": 0.0,
+  "total_mb": 1.05
+ },
+ {
+  "object": "framework/gesture_detector_shadow.o",
+  "total": 1026854,
+  "text": 10038,
+  "debug": 529020,
+  "text_mb": 0.01,
+  "debug_mb": 0.53,
+  "total_mb": 1.03
+ },
+ {
+  "object": "framework/state_list.o",
+  "total": 994241,
+  "text": 5013,
+  "debug": 543671,
+  "text_mb": 0.01,
+  "debug_mb": 0.54,
+  "total_mb": 0.99
+ },
+ {
+  "object": "dex/dalvik_interpreter.o",
+  "total": 935017,
+  "text": 267626,
+  "debug": 0,
+  "text_mb": 0.27,
+  "debug_mb": 0.0,
+  "total_mb": 0.94
+ },
+ {
+  "object": "dex/dalvik_opcodes_invoke.o",
+  "total": 922535,
+  "text": 228586,
+  "debug": 0,
+  "text_mb": 0.23,
+  "debug_mb": 0.0,
+  "total_mb": 0.92
+ },
+ {
+  "object": "framework/choreographer_shadow.o",
+  "total": 894213,
+  "text": 10521,
+  "debug": 452919,
+  "text_mb": 0.01,
+  "debug_mb": 0.45,
+  "total_mb": 0.89
+ },
+ {
+  "object": "renderer/gif_decoder.o",
+  "total": 868318,
+  "text": 19029,
+  "debug": 516678,
+  "text_mb": 0.02,
+  "debug_mb": 0.52,
+  "total_mb": 0.87
+ },
+ {
+  "object": "framework/vector_raster.o",
+  "total": 819919,
+  "text": 23353,
+  "debug": 399836,
+  "text_mb": 0.02,
+  "debug_mb": 0.4,
+  "total_mb": 0.82
+ },
+ {
+  "object": "framework/surface_view_shadow.o",
+  "total": 788717,
+  "text": 4057,
+  "debug": 491011,
+  "text_mb": 0.0,
+  "debug_mb": 0.49,
+  "total_mb": 0.79
+ },
+ {
+  "object": "framework/velocity_tracker.o",
+  "total": 774408,
+  "text": 5741,
+  "debug": 422219,
+  "text_mb": 0.01,
+  "debug_mb": 0.42,
+  "total_mb": 0.77
+ },
+ {
+  "object": "resources/font_family.o",
+  "total": 705565,
+  "text": 3321,
+  "debug": 351255,
+  "text_mb": 0.0,
+  "debug_mb": 0.35,
+  "total_mb": 0.71
+ },
+ {
+  "object": "main.o",
+  "total": 690015,
+  "text": 80270,
+  "debug": 0,
+  "text_mb": 0.08,
+  "debug_mb": 0.0,
+  "total_mb": 0.69
+ },
+ {
+  "object": "framework/locale_insets_shadow.o",
+  "total": 664053,
+  "text": 7184,
+  "debug": 292701,
+  "text_mb": 0.01,
+  "debug_mb": 0.29,
+  "total_mb": 0.66
+ },
+ {
+  "object": "framework/matrix_shadow.o",
+  "total": 622261,
+  "text": 14648,
+  "debug": 287498,
+  "text_mb": 0.01,
+  "debug_mb": 0.29,
+  "total_mb": 0.62
+ },
+ {
+  "object": "framework/executor_shadow.o",
+  "total": 614769,
+  "text": 6920,
+  "debug": 330906,
+  "text_mb": 0.01,
+  "debug_mb": 0.33,
+  "total_mb": 0.61
+ },
+ {
+  "object": "framework/animator_shadow.o",
+  "total": 602988,
+  "text": 3595,
+  "debug": 343733,
+  "text_mb": 0.0,
+  "debug_mb": 0.34,
+  "total_mb": 0.6
+ },
+ {
+  "object": "dex/dalvik_engine_tail.o",
+  "total": 548290,
+  "text": 47298,
+  "debug": 0,
+  "text_mb": 0.05,
+  "debug_mb": 0.0,
+  "total_mb": 0.55
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_app_runtime_p4.o",
+  "total": 535804,
+  "text": 115008,
+  "debug": 0,
+  "text_mb": 0.12,
+  "debug_mb": 0.0,
+  "total_mb": 0.54
+ },
+ {
+  "object": "framework/kotlin_shadow.o",
+  "total": 533019,
+  "text": 8516,
+  "debug": 256236,
+  "text_mb": 0.01,
+  "debug_mb": 0.26,
+  "total_mb": 0.53
+ },
+ {
+  "object": "framework/clipboard_shadow.o",
+  "total": 525442,
+  "text": 5332,
+  "debug": 275407,
+  "text_mb": 0.01,
+  "debug_mb": 0.28,
+  "total_mb": 0.53
+ },
+ {
+  "object": "dex/dalvik_opcodes.o",
+  "total": 500326,
+  "text": 123456,
+  "debug": 0,
+  "text_mb": 0.12,
+  "debug_mb": 0.0,
+  "total_mb": 0.5
+ },
+ {
+  "object": "framework/scroller_shadow.o",
+  "total": 497592,
+  "text": 3467,
+  "debug": 288158,
+  "text_mb": 0.0,
+  "debug_mb": 0.29,
+  "total_mb": 0.5
+ },
+ {
+  "object": "resources/res_config.o",
+  "total": 487090,
+  "text": 13329,
+  "debug": 207384,
+  "text_mb": 0.01,
+  "debug_mb": 0.21,
+  "total_mb": 0.49
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_app_runtime_p3.o",
+  "total": 475120,
+  "text": 89948,
+  "debug": 0,
+  "text_mb": 0.09,
+  "debug_mb": 0.0,
+  "total_mb": 0.48
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_app_runtime_p1.o",
+  "total": 471568,
+  "text": 125829,
+  "debug": 0,
+  "text_mb": 0.13,
+  "debug_mb": 0.0,
+  "total_mb": 0.47
+ },
+ {
+  "object": "dex/c7_package_index.o",
+  "total": 467171,
+  "text": 56562,
+  "debug": 0,
+  "text_mb": 0.06,
+  "debug_mb": 0.0,
+  "total_mb": 0.47
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_app_runtime_p2.o",
+  "total": 459809,
+  "text": 106074,
+  "debug": 0,
+  "text_mb": 0.11,
+  "debug_mb": 0.0,
+  "total_mb": 0.46
+ },
+ {
+  "object": "framework/display_shadow.o",
+  "total": 344210,
+  "text": 2213,
+  "debug": 176295,
+  "text_mb": 0.0,
+  "debug_mb": 0.18,
+  "total_mb": 0.34
+ },
+ {
+  "object": "framework/window_insets_shadow.o",
+  "total": 334540,
+  "text": 2423,
+  "debug": 171679,
+  "text_mb": 0.0,
+  "debug_mb": 0.17,
+  "total_mb": 0.33
+ },
+ {
+  "object": "dex/dalvik_bridge.o",
+  "total": 301871,
+  "text": 62676,
+  "debug": 0,
+  "text_mb": 0.06,
+  "debug_mb": 0.0,
+  "total_mb": 0.3
+ },
+ {
+  "object": "dex/dex_interpreter_batch.o",
+  "total": 266604,
+  "text": 39834,
+  "debug": 0,
+  "text_mb": 0.04,
+  "debug_mb": 0.0,
+  "total_mb": 0.27
+ },
+ {
+  "object": "dex/trace_exporter.o",
+  "total": 220158,
+  "text": 33545,
+  "debug": 0,
+  "text_mb": 0.03,
+  "debug_mb": 0.0,
+  "total_mb": 0.22
+ },
+ {
+  "object": "resources/string_pool.o",
+  "total": 189720,
+  "text": 1618,
+  "debug": 110005,
+  "text_mb": 0.0,
+  "debug_mb": 0.11,
+  "total_mb": 0.19
+ },
+ {
+  "object": "jni/ma_native_bridge.o",
+  "total": 186562,
+  "text": 504,
+  "debug": 120690,
+  "text_mb": 0.0,
+  "debug_mb": 0.12,
+  "total_mb": 0.19
+ },
+ {
+  "object": "dex/dex_parser.o",
+  "total": 182069,
+  "text": 55008,
+  "debug": 0,
+  "text_mb": 0.06,
+  "debug_mb": 0.0,
+  "total_mb": 0.18
+ },
+ {
+  "object": "gles/gl_copy_bridge.o",
+  "total": 144759,
+  "text": 1746,
+  "debug": 73331,
+  "text_mb": 0.0,
+  "debug_mb": 0.07,
+  "total_mb": 0.14
+ },
+ {
+  "object": "framework/key_event_shadow.o",
+  "total": 132278,
+  "text": 1567,
+  "debug": 83790,
+  "text_mb": 0.0,
+  "debug_mb": 0.08,
+  "total_mb": 0.13
+ },
+ {
+  "object": "quickjs/libbf.o",
+  "total": 130157,
+  "text": 83190,
+  "debug": 0,
+  "text_mb": 0.08,
+  "debug_mb": 0.0,
+  "total_mb": 0.13
+ },
+ {
+  "object": "dex/class_resolver.o",
+  "total": 101249,
+  "text": 31178,
+  "debug": 0,
+  "text_mb": 0.03,
+  "debug_mb": 0.0,
+  "total_mb": 0.1
+ },
+ {
+  "object": "resources/plurals.o",
+  "total": 100967,
+  "text": 818,
+  "debug": 60238,
+  "text_mb": 0.0,
+  "debug_mb": 0.06,
+  "total_mb": 0.1
+ },
+ {
+  "object": "diagnostics/crash_forensics.o",
+  "total": 91198,
+  "text": 14595,
+  "debug": 41719,
+  "text_mb": 0.01,
+  "debug_mb": 0.04,
+  "total_mb": 0.09
+ },
+ {
+  "object": "jni/pthread_shadow.o",
+  "total": 81061,
+  "text": 63564,
+  "debug": 0,
+  "text_mb": 0.06,
+  "debug_mb": 0.0,
+  "total_mb": 0.08
+ },
+ {
+  "object": "quickjs/libunicode.o",
+  "total": 68510,
+  "text": 52150,
+  "debug": 0,
+  "text_mb": 0.05,
+  "debug_mb": 0.0,
+  "total_mb": 0.07
+ },
+ {
+  "object": "resources/res_id.o",
+  "total": 52413,
+  "text": 1033,
+  "debug": 29083,
+  "text_mb": 0.0,
+  "debug_mb": 0.03,
+  "total_mb": 0.05
+ },
+ {
+  "object": "quickjs/libregexp.o",
+  "total": 38496,
+  "text": 18813,
+  "debug": 0,
+  "text_mb": 0.02,
+  "debug_mb": 0.0,
+  "total_mb": 0.04
+ },
+ {
+  "object": "tests/obj/t9_anim_exec_test.o",
+  "total": 18326,
+  "text": 8,
+  "debug": 8675,
+  "text_mb": 0.0,
+  "debug_mb": 0.01,
+  "total_mb": 0.02
+ },
+ {
+  "object": "jni/bionic_compat.o",
+  "total": 18099,
+  "text": 4132,
+  "debug": 0,
+  "text_mb": 0.0,
+  "debug_mb": 0.0,
+  "total_mb": 0.02
+ },
+ {
+  "object": "quickjs/cutils.o",
+  "total": 8250,
+  "text": 4530,
+  "debug": 0,
+  "text_mb": 0.0,
+  "debug_mb": 0.0,
+  "total_mb": 0.01
+ },
+ {
+  "object": "dex/mutf8.o",
+  "total": 6380,
+  "text": 3174,
+  "debug": 0,
+  "text_mb": 0.0,
+  "debug_mb": 0.0,
+  "total_mb": 0.01
+ },
+ {
+  "object": "dex/dalvik_bridge_domain_app_runtime.o",
+  "total": 3067,
+  "text": 395,
+  "debug": 0,
+  "text_mb": 0.0,
+  "debug_mb": 0.0,
+  "total_mb": 0.0
+ },
+ {
+  "object": "jni/native_thunk.o",
+  "total": 532,
+  "text": 168,
+  "debug": 0,
+  "text_mb": 0.0,
+  "debug_mb": 0.0,
+  "total_mb": 0.0
+ },
+ {
+  "object": "dex/dalvik_value_glue.o",
+  "total": 172,
+  "text": 0,
+  "debug": 0,
+  "text_mb": 0.0,
+  "debug_mb": 0.0,
+  "total_mb": 0.0
+ }
+]
