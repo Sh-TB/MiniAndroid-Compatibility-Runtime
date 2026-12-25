@@ -74,6 +74,30 @@ import uuid
 # test's build invalidate all prior PASS rows — resume regressed to re-runs).
 RUNNER_VERSION = "i790-2.1"
 
+# M61 (#612 section 10) — phase-timing instrumentation: additive
+# measurement of where the runner spends wall time. Changes NO result,
+# path, persistence, or reuse decision (hence no RUNNER_VERSION bump:
+# nothing that feeds a fingerprint is affected).
+TIMINGS = {}
+TIMING_COUNTS = {}
+PHASE_ORDER = ("discovery", "fingerprint_plan", "deps_hashing", "build",
+               "execution", "lifecycle_persistence", "ledger_writes",
+               "log_persistence", "cleanup_disk")
+
+
+def _phase_timed(phase):
+    """Decorator accumulating wall time per phase across the campaign."""
+    def deco(fn):
+        def wrapper(*a, **k):
+            t0 = time.time()
+            try:
+                return fn(*a, **k)
+            finally:
+                TIMINGS[phase] = TIMINGS.get(phase, 0.0) + (time.time() - t0)
+                TIMING_COUNTS[phase] = TIMING_COUNTS.get(phase, 0) + 1
+        return wrapper
+    return deco
+
 SCHEMA_V = 1  # JSONL lifecycle event schema version (field "v")
 
 # Import the sibling disk_budget module (same directory as THIS file, not the
@@ -288,6 +312,7 @@ class Lifecycle:
         self.fh = open(path, "a", buffering=1)
         self.run_id = run_id
 
+    @_phase_timed("lifecycle_persistence")
     def emit(self, event, **fields):
         if event not in self.EVENTS:
             raise ValueError(f"unknown lifecycle event {event!r}")
@@ -366,15 +391,38 @@ def compiler_id():
     return _cached(("compiler",), _f)
 
 
+# M61 (#612 section 10): `make -n -B` is a FULL graph replay (measured
+# 0.105s per test on the 2-vCPU host) and was spawned once per test per
+# fingerprint computation. Within ONE campaign process the plan can only
+# change when the Makefile content changes — env is fixed for the process
+# lifetime — so the hash is memoized on (Makefile CONTENT sha256, builddir,
+# name). An edit mid-campaign changes the sha (miss -> recompute); a killed
+# process starts with an empty cache (nothing durable to go stale).
+_PLAN_CACHE = {}
+
+
+@_phase_timed("fingerprint_plan")
 def make_plan_hash(makedir, builddir, name):
     """sha256 of `make -n -B BUILDDIR=… <builddir>/tests/<name>`: the effective
     compile flags + link libs contract, independent of tree state (-B replays
     the full command graph even when everything is up to date)."""
+    key = None
+    try:
+        with open(os.path.join(makedir, "Makefile"), "rb") as fh:
+            mk_sha = _sha(fh.read())
+        key = (mk_sha, builddir, name)
+    except OSError:
+        pass
+    if key is not None and key in _PLAN_CACHE:
+        return _PLAN_CACHE[key]
     cmd = ["make", "-n", "-B", f"BUILDDIR={builddir}", f"{builddir}/tests/{name}"]
     rc, out, err = _run_quiet(cmd, cwd=makedir, timeout=180)
     if rc != 0:
         return None
-    return _sha(("\n".join(cmd) + "\n--stdout--\n" + out + "--stderr--\n" + err).encode())
+    h = _sha(("\n".join(cmd) + "\n--stdout--\n" + out + "--stderr--\n" + err).encode())
+    if key is not None:
+        _PLAN_CACHE[key] = h
+    return h
 
 
 def parse_make_deps(text):
@@ -392,6 +440,27 @@ def parse_make_deps(text):
     return sorted(deps)
 
 
+# M61 (#612 section 10): per-file content hashes memoized on
+# (path, size, mtime_ns) — the closure lists mostly SHARED core
+# sources/headers that were re-read for every test; a file that changes
+# mid-campaign changes its stat (miss -> rehash). In-memory only.
+_FILE_HASH_CACHE = {}
+
+
+def _sha_file_stat(path):
+    try:
+        st = os.stat(path)
+        key = (path, st.st_size, st.st_mtime_ns)
+    except OSError:
+        return None
+    if key in _FILE_HASH_CACHE:
+        return _FILE_HASH_CACHE[key]
+    h = _sha_file(path)
+    _FILE_HASH_CACHE[key] = h
+    return h
+
+
+@_phase_timed("deps_hashing")
 def deps_digest(makedir, builddir, name, max_deps=256):
     """(test .d content hash, PER-TEST dependency-closure hash); (None, None)
     when the .d has not been produced yet ("if present").
@@ -416,7 +485,7 @@ def deps_digest(makedir, builddir, name, max_deps=256):
     entries = []
     for dep in parse_make_deps(text)[:max_deps]:
         p = dep if os.path.isabs(dep) else os.path.join(makedir, dep)
-        h = _sha_file(p)
+        h = _sha_file_stat(p)
         entries.append(os.path.normpath(p) + ":" + (h if h else "MISSING"))
     entries.sort()
     closure = _sha(("\n".join(entries) + "\n").encode())
@@ -478,6 +547,7 @@ def compute_fingerprint(root, makedir, builddir, name, fixture_rel, run_timeout)
 
 # ─────────────────────────── target discovery ────────────────────────────────
 
+@_phase_timed("discovery")
 def discover_targets(makedir):
     """Parse TEST_CORE/TEST_HOSTILE/TEST_LAW out of the Makefile
     (continuation-aware); never hard-coded."""
@@ -519,6 +589,7 @@ def load_ledger(path):
     return led
 
 
+@_phase_timed("ledger_writes")
 def save_ledger(path, led):
     led["updated"] = now_iso()
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -538,6 +609,7 @@ def save_ledger(path, led):
         pass
 
 
+@_phase_timed("log_persistence")
 def write_durable(path, text):
     """Write + fsync + verify (receipts must survive a crash before any
     cleanup decision is acted on)."""
@@ -709,6 +781,7 @@ def stat_or_none(path):
         return None
 
 
+@_phase_timed("cleanup_disk")
 def safe_cleanup(exe, pre, post, build_t0, lifecycle, name):
     """Delete the test binary ONLY if THIS run demonstrably created it:
     the path must not have existed before this run's build (pre is None), and
@@ -1031,6 +1104,8 @@ def main():
                                 raw_path=build_raw, lifecycle=lifecycle, test=name,
                                 stage="BUILD", heartbeat_interval=a.heartbeat_interval,
                                 progress=progress, console=console)
+            TIMINGS["build"] = TIMINGS.get("build", 0.0) + br["seconds"]
+            TIMING_COUNTS["build"] = TIMING_COUNTS.get("build", 0) + 1
             post = stat_or_none(exe)
             lifecycle.emit("BUILD_DONE", test=name, stage="build",
                            ok=(br["rc"] == 0 and not br["timed_out"]),
@@ -1063,6 +1138,8 @@ def main():
                                 raw_path=run_raw, lifecycle=lifecycle, test=name,
                                 stage="RUN", heartbeat_interval=a.heartbeat_interval,
                                 progress=progress, console=console)
+            TIMINGS["execution"] = TIMINGS.get("execution", 0.0) + rr["seconds"]
+            TIMING_COUNTS["execution"] = TIMING_COUNTS.get("execution", 0) + 1
             if rr["timed_out"]:
                 status = "RUN_TIMEOUT"  # #37
             elif rr["rc"] == 0:
@@ -1129,9 +1206,26 @@ def main():
                       "run_id": run_id, "processed": processed, "reused": reused,
                       "runner_version": RUNNER_VERSION, "builddir": builddir}
     save_ledger(ledger_path, led)
+    # M61 (#612 section 10): the phase-timing breakdown of THIS session
+    # (per-test averages over the phases that ran once per test).
+    breakdown = {k: round(TIMINGS.get(k, 0.0), 3) for k in PHASE_ORDER}
+    counts_n = {k: TIMING_COUNTS.get(k, 0) for k in PHASE_ORDER}
+    try:
+        write_durable(ledger_path + ".timings.json",
+                      json.dumps({"phases": breakdown, "calls": counts_n,
+                                  "run_id": run_id, "processed": processed,
+                                  "reused": reused,
+                                  "runner_version": RUNNER_VERSION},
+                                 indent=1, sort_keys=True))
+    except OSError:
+        pass
     print("── session:", " ".join(results_seen[-12:]) or "(nothing to run)")
     print(f"── counts: {json.dumps(counts, sort_keys=True)} processed={processed} "
           f"reused={reused} min_free {led['peak']['min_free_gb']:.2f}G")
+    print("── phase timings: " + " ".join(
+        f"{k}={breakdown[k]}s" for k in PHASE_ORDER))
+    print("── phase calls:   " + " ".join(
+        f"{k}={counts_n[k]}" for k in PHASE_ORDER))
 
 
 if __name__ == "__main__":
