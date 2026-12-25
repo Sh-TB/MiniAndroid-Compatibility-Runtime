@@ -1,0 +1,12 @@
+mode=static_baseline_rep2 host=5.10.134-013.15.kangaroo.al8.x86_64 nproc=2 date=2026-12-25T17:46:42Z
+test,link_ms,run_ms,rc,output_sha16,binary_bytes
+s239_wave_stack_audit_test,7568,12,0,1364f0bbaa963946,114258464
+t9_list_indexed_add_test,1425,7,0,1e865adce5c9e1a8,112361984
+s878_keyset_dual_store_law_test,7456,7,0,8b0a391871aaecf4,114302416
+m28_array_type_law_test,7641,7,0,367113da0d93cf5b,114459872
+f590_primitive_array_law_test,7634,7,0,ef19757abd986a77,114473832
+mutf8_string_pool_test,2121,6,0,2dadbb5611fa503f,112710120
+s237_append_bounded_law_test,6829,7,0,90d205984be560d7,114215472
+s248_sqlite_cursor_contract_test,5728,7,0,dbf423bbadb3d33a,113160176
+s98_prefs_law_test,1925,9,0,c28d98b2d653d267,112492288
+s652_arrayadapter_addall_store_law_test,7935,9,0,29830749f5392998,114562032
