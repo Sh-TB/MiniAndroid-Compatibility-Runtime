@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "description": [
+    "Machine-readable focused-test selection map for `python3 dev.py test affected` (issue #790, Helper B).",
+    "Contract: a changed translation unit (or a header expanded to its .d reverse-closure) is matched",
+    "against `source_globs`; each matched family contributes its battery tests WITH a per-entry reason",
+    "string. Every test name below was verified to (a) exist as miniandroid/tests/<name>.cpp and (b) be",
+    "a member of the Makefile TEST_CORE/TEST_HOSTILE/TEST_LAW battery lists, and every reason string was",
+    "verified by grepping the test source for the exercised API/store markers. Families with NO",
+    "verifiable anchor test are recorded in `missing_contracts` — names are never invented.",
+    "Loaded/validated by miniandroid/selection.py; enforced by miniandroid/tests/test_selector.py."
+  ],
+  "battery_lists": ["TEST_CORE", "TEST_HOSTILE", "TEST_LAW"],
+  "families": {
+    "jdk_bridge_collections": {
+      "description": "java.util collection/list families served by the JDK bridge domain (ArrayList/List/LinkedList/Vector/Stack/ArrayDeque/Arrays.asList, the indexed-add classifier).",
+      "source_globs": [
+        "src/dex/dalvik_bridge_domain_jdk.cpp",
+        "src/dex/list_indexed_add_law.h"
+      ],
+      "tests": [
+        {
+          "name": "t9_list_indexed_add_test",
+          "reason": "drives the PURE indexed-add classifier + insert math (src/dex/list_indexed_add_law.h, included and served by dalvik_bridge_domain_jdk.cpp) through the dispatch matrix: add(0,String)/add(0,Object)/add(0,null)/add(text)/add(0,42)"
+        },
+        {
+          "name": "s652_arrayadapter_addall_store_law_test",
+          "reason": "S652 one-store/addAll law: addAll(Collection)/addAll(int,Collection) in source order, getCount/getItem/isEmpty, the clear()+addAll() uNote sequence and the 5->1 shrink — the adapter collection store fed by the java.util list family of the jdk bridge"
+        },
+        {
+          "name": "s239_wave_stack_audit_test",
+          "reason": "wave-stack content faces driven through the REAL bridge_to_api dispatch (Fragment.getActivity, ResourceBundle.getBundle, getSupportFragmentManager, SQLiteQueryBuilder.query, SQLiteDatabase.insert/insertOrThrow, Bundle.putBundle/getBundle) — bridge-stack families shared with the jdk domain"
+        }
+      ]
+    },
+    "io_lang_streams_stack": {
+      "description": "Ljava/io/ stream family (DataInputStream, PushbackInputStream, ByteArrayInputStream, SequenceInputStream, EOFException laws) and the Ljava/lang/ stack served by the io_lang bridge domain.",
+      "source_globs": [
+        "src/dex/dalvik_bridge_domain_io_lang.cpp"
+      ],
+      "tests": [
+        {
+          "name": "s239_wave_stack_audit_test",
+          "reason": "bridge wave-stack content faces incl. the ResourceBundle.getBundle arm served by the io_lang domain (verified: Ljava/util/ResourceBundle handled in dalvik_bridge_domain_io_lang.cpp)"
+        },
+        {
+          "name": "mutf8_string_pool_test",
+          "reason": "the ONE shared MUTF-8/ULEB128 string primitive (src/dex/mutf8.{h,cpp}) through the real DexParser string-pool path — the decode layer every io_lang stream/string reader consumes (CESU-8, 0xC0 0x80 NUL, 5-byte ULEB128 rejection)"
+        },
+        {
+          "name": "s237_append_bounded_law_test",
+          "reason": "StringBuilder/StringBuffer.append(CharSequence|char[],int,int) slice law with the OpenJDK deferred StringIndexOutOfBoundsException — the java.lang string-builder family served by the io_lang domain"
+        }
+      ]
+    },
+    "string_format": {
+      "description": "String decode/format laws: MUTF-8 primitive, bounded append, java.text.DecimalFormat.",
+      "source_globs": [
+        "src/dex/mutf8.cpp",
+        "src/dex/mutf8.h"
+      ],
+      "tests": [
+        {
+          "name": "mutf8_string_pool_test",
+          "reason": "MUTF-8/ULEB128/CESU-8 decode + UTF-8 re-emit laws pinned to src/dex/mutf8.{h,cpp} through the real DexParser::parse_data string-pool path (T1-T6 discriminate the pre-fix truncations)"
+        },
+        {
+          "name": "s237_append_bounded_law_test",
+          "reason": "String/StringBuilder bounded-append slice law (W27, F-NEW-639): [start,end) slice, deferred bounds exception, null->\"null\" face"
+        },
+        {
+          "name": "m47_decimalformat_law_test",
+          "reason": "java.text.DecimalFormat <init>/format(D|J)/setter family through the REAL bridge dispatch (rows D1-D8: grouping, HALF_EVEN, maxFrac/minInt zero-pad, OpenJDK defaults)"
+        }
+      ]
+    },
+    "collections_dual_store": {
+      "description": "Collection materialization / dual-store laws (keySet/valueSet both-conventions doctrine, list indexed-add). Semantic family: reached via module groups and .d reverse closure, not a single source glob.",
+      "source_globs": [],
+      "tests": [
+        {
+          "name": "s878_keyset_dual_store_law_test",
+          "reason": "BaseBundle.keySet()/ContentValues.keySet() dual-store materialization law (S27-W5): BOTH the __array__ wrapper shape AND the __al_n__/__al_i<k>__ ArrayList conventions — the dooz Navigator-attach iterator-live_n root"
+        },
+        {
+          "name": "t9_list_indexed_add_test",
+          "reason": "List add(int,E) indexed-add classification + insert-math law (index shift/clamp/order) — the collection mutation family"
+        }
+      ]
+    },
+    "arrays": {
+      "description": "Array identity/element-width laws. Semantic family: reached via module groups and .d reverse closure.",
+      "source_globs": [],
+      "tests": [
+        {
+          "name": "m28_array_type_law_test",
+          "reason": "array-type identity law: [Ljava/util/Set; instanceof rows + Arrays.copyOf same-runtime-class — the dooz ComposerImpl pendingModifications corruption root"
+        },
+        {
+          "name": "f590_primitive_array_law_test",
+          "reason": "primitive-array element-width laws: aput-char/aget-char full 16-bit round-trip, [C snapshot/commit serialization width, aput bounds family"
+        }
+      ]
+    },
+    "storage_sqlite_prefs": {
+      "description": "Storage domain: the REAL sqlite3 DatabaseShadow cursor contract and the SharedPreferences XML persistence layer.",
+      "source_globs": [
+        "src/storage/sqlite_shadow.cpp",
+        "src/storage/sqlite_shadow.h",
+        "src/api/shared_prefs.cpp",
+        "src/api/shared_prefs.h"
+      ],
+      "tests": [
+        {
+          "name": "s248_sqlite_cursor_contract_test",
+          "reason": "AbstractCursor.getColumnIndex law (last-dot qualifier strip, case-insensitive match, -1/IllegalArgumentException) against the REAL DatabaseShadow + in-file sqlite db"
+        },
+        {
+          "name": "s18_sql_shadow_laws_test",
+          "reason": "sqlite shadow contract through real DatabaseShadow dispatch: BLOB INSERT/SELECT survival, CursorFactory accepted-and-ignored, PRAGMA journal_mode=WAL"
+        },
+        {
+          "name": "s98_prefs_law_test",
+          "reason": "SharedPreferences XML persistence round-trips (boolean/int/long/float), custom-file + namespace isolation laws (MG-171..176) against the real api::SharedPreferences layer"
+        }
+      ]
+    },
+    "ui_graphics_bridge": {
+      "description": "ui_graphics bridge domain (the S637/S638 change class): ByteBuffer/InputStream.skip/IME-list families, java.text.DecimalFormat arm, TextWatcher registration. Honest scope: ByteBuffer and InputStream.skip have NO battery anchor — see missing_contracts.",
+      "source_globs": [
+        "src/dex/dalvik_bridge_domain_ui_graphics.cpp",
+        "src/framework/shadow_view_types.h"
+      ],
+      "tests": [
+        {
+          "name": "s239_wave_stack_audit_test",
+          "reason": "bridge wave-stack content faces through the real bridge_to_api dispatch — the shared bridge-stack regression for any domain-file change"
+        },
+        {
+          "name": "s652_arrayadapter_addall_store_law_test",
+          "reason": "the IME/TextWatcher list family anchor: addTextChangedListener/removeTextChangedListener registration, duplicate-registration and dispatch-order rows live in the S652 battery (tests/s652_*.cpp:304-308) — the closest IME-list law in the battery"
+        },
+        {
+          "name": "m47_decimalformat_law_test",
+          "reason": "the Ljava/text/DecimalFormat; arm is IMPLEMENTED in dalvik_bridge_domain_ui_graphics.cpp (M47 AM-06 handler, grep-verified) — a ui_graphics TU change can break the format law"
+        }
+      ]
+    },
+    "dialog_framework_shadows": {
+      "description": "Dialog + framework shadow families (dialog lifecycle listeners, ArrayAdapterShadow/heap one-store adapter law, the shadow registry).",
+      "source_globs": [
+        "src/framework/dialog_shadow.cpp",
+        "src/framework/dialog_shadow.h",
+        "src/framework/shadow_registry.cpp",
+        "src/framework/android_shadows.cpp",
+        "src/framework/android_shadows.h"
+      ],
+      "tests": [
+        {
+          "name": "s250_dialog_lifecycle_contract_test",
+          "reason": "Dialog lifecycle listener law: setOnShow/Dismiss/CancelListener STORED, show()->onShow once, dismiss()->onDismiss once, cancel()->onCancel then onDismiss (AOSP Dialog.java)"
+        },
+        {
+          "name": "s261_array_adapter_store_test",
+          "reason": "S261/#706: ArrayAdapterShadow defers add to the S191 F-NEW-602 heap-domain law (array[i]/__array_length__ backing, mNotifyOnChange, materialize_adapter_rows_for) — the framework adapter one-store contract"
+        }
+      ]
+    }
+  },
+  "module_groups": {
+    "dex": [
+      "jdk_bridge_collections",
+      "io_lang_streams_stack",
+      "string_format",
+      "collections_dual_store",
+      "arrays"
+    ],
+    "storage": [
+      "storage_sqlite_prefs"
+    ]
+  },
+  "module_group_default": "__LAW_TIER__",
+  "missing_contracts": [
+    {
+      "family": "ui_graphics_bridge",
+      "contract": "java.nio.ByteBuffer allocation/wrap/order/direct laws (S108 ROOT-022, Telegram NativeByteBuffer natives, libgdx newDisposableByteBuffer)",
+      "detail": "grep of miniandroid/tests/*.cpp for ByteBuffer matches only a fixture Java source (fixtures/fnew474_probe/MainActivity.java, not executed by the battery); no TEST_CORE/TEST_HOSTILE/TEST_LAW member exercises ByteBuffer. GAP: a ui_graphics ByteBuffer-law change has NO focused anchor — full regression (make test-all) is the only net."
+    },
+    {
+      "family": "ui_graphics_bridge",
+      "contract": "Ljava/io/InputStream; skip(n) law",
+      "detail": "no battery member calls skip; tests/semantic_pass3_bridge_test.cpp exercises InputStream.read/available/close but is a MANUAL DIAGNOSTIC (not in TEST_CORE/TEST_HOSTILE/TEST_LAW, not run by test-all). GAP recorded honestly; do not invent a test name."
+    }
+  ]
+}
