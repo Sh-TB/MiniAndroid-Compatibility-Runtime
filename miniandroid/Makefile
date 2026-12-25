@@ -397,9 +397,10 @@ $(LINK_CONF_STAMP):
 # Wire every command that embeds a config to that config's stamp. Core,
 # main and test objects carry the C++ stamp; the two C shims and quickjs
 # carry the C stamp; the executable carries the link stamp (a LIBS-only
-# change relinks WITHOUT recompiling). Test executables need no wiring:
-# they depend on CORE_OBJECTS, which rebuild under any C++ config change,
-# and their own one-command compile+link reruns then.
+# change relinks WITHOUT recompiling). Test executables ALSO carry the
+# link stamp (audit #26): a LIBS/FONTS_LIBS-only change touches no object,
+# so without it the main executable re-linked but every test binary was
+# silently kept stale (their one-command compile+link never re-ran).
 $(CORE_OBJECTS): $(CXX_CONF_STAMP)
 $(MAIN_OBJECT): $(CXX_CONF_STAMP)
 $(TEST_OBJECT): $(CXX_CONF_STAMP)
@@ -754,10 +755,14 @@ ubsan-e05: $(BUILDDIR)/tests/w22_e05_ubshift_probe $(BUILDDIR)/tests/w22_e05_ubs
 	test $$rc_fixed -eq 0 && test $$rc_old -ne 0
 TEST_TIMEOUT = 300
 
-$(BUILDDIR)/tests/%: $(TESTDIR)/%.cpp $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) | $(VERSION_HEADER)
+# Audit #26: the ordinary test pattern rule carries LINK_CONF_STAMP like
+# the EXECUTABLE (a LIBS/FONTS_LIBS-only change must re-link test binaries
+# too). The recipe names its inputs explicitly (never $^) so the stamp
+# file can never leak into the linker command line.
+$(BUILDDIR)/tests/%: $(TESTDIR)/%.cpp $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP) | $(VERSION_HEADER)
 	@mkdir -p $(BUILDDIR)/tests
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
-		$(filter-out $<,$^) $(LIBS) $(FONTS_LIBS)
+		$(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LIBS) $(FONTS_LIBS)
 
 # Run one battery with per-test timeout + PASS/FAIL lines + exit status.
 # Usage: make run-battery TESTS="a b c"
@@ -991,39 +996,53 @@ DEV_SO_MAIN_OBJS = $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jn
 # -O0 26.6s (RSS 2185MB, cycle <30s). Bridge -O1 is BLOCKED: cc1plus is
 # OOM-killed by the 4GB cgroup (measured). Runtime parity for both profiles is
 # proven per wave-10 acceptance (battery + 3-APK screenshot hashes).
-$(DEV_SO_DIR)/objects/dalvik_interpreter.o: $(SRCDIR)/dex/dalvik_interpreter.cpp
+# Audit #24: the PIC objects compile from $(CXXFLAGS) (filtered -O2), so
+# they carry the C++ config stamp like every production object — a CXX/
+# CXXFLAGS change now invalidates the dev-so PIC set too. Stamps are
+# prerequisites only; the recipes below never put them on a command line
+# and the PIC codegen flags are unchanged.
+$(DEV_SO_DIR)/objects/dalvik_interpreter.o: $(SRCDIR)/dex/dalvik_interpreter.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O1 -g0 -fPIC --param inline-unit-growth=15 --param large-function-growth=120 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
-$(DEV_SO_DIR)/objects/dalvik_bridge.o: $(SRCDIR)/dex/dalvik_bridge.cpp
+$(DEV_SO_DIR)/objects/dalvik_bridge.o: $(SRCDIR)/dex/dalvik_bridge.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O0 -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
-$(DEV_SO_DIR)/objects/dalvik_opcodes.o: $(SRCDIR)/dex/dalvik_opcodes.cpp
+$(DEV_SO_DIR)/objects/dalvik_opcodes.o: $(SRCDIR)/dex/dalvik_opcodes.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O1 -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
-$(DEV_SO_DIR)/objects/%.o: $(SRCDIR)/dex/%.cpp
+$(DEV_SO_DIR)/objects/%.o: $(SRCDIR)/dex/%.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O0 -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 # Shared library: SONAME pinned; $ORIGIN rpath (make-escaped $$ORIGIN).
-$(DEV_SO_LIB): $(DEV_SO_PIC)
+# Audit #25: LINK_CONF_STAMP — the .so link embeds $(LIBS), so a LIBS-only
+# change re-links it WITHOUT recompiling the PIC objects (recipe names its
+# inputs explicitly, so the stamp never reaches the linker line).
+$(DEV_SO_LIB): $(DEV_SO_PIC) $(LINK_CONF_STAMP)
 	@mkdir -p $(DEV_SO_DIR)
 	$(CXX) -shared -o $@ $(DEV_SO_PIC) -Wl,-soname,libminiandroid_dalvik.so -Wl,-rpath,'$$ORIGIN' $(LIBS)
 
 # Test exes: static stable set + dynamic dalvik. The .so is deliberately NOT
 # a prerequisite (no relink per engine edit); staleness handled by dev-so-test.
-$(DEV_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT)
+# Audit #25: LINK_CONF_STAMP wired like the EXECUTABLE; inputs named
+# explicitly (never $^) so the stamp can never leak into the link line.
+$(DEV_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP)
 	@mkdir -p $(DEV_SO_DIR)/tests
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
-		$(filter-out $<,$^) -L$(DEV_SO_DIR) -lminiandroid_dalvik \
+		$(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
+		-L$(DEV_SO_DIR) -lminiandroid_dalvik \
 		-Wl,-rpath,'$$ORIGIN/..' $(LIBS) $(FONTS_LIBS)
 
 # Dev main binary: identical architecture to $(EXECUTABLE).
-$(DEV_SO_DIR)/miniandroid_dev: $(DEV_SO_MAIN_OBJS) $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT)
+# Audit #25: LINK_CONF_STAMP wired; $^ replaced by the explicit input
+# list (same order) so the stamp prerequisite never leaks into the link line.
+$(DEV_SO_DIR)/miniandroid_dev: $(DEV_SO_MAIN_OBJS) $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP)
 	@mkdir -p $(DEV_SO_DIR)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ $^ \
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ \
+		$(DEV_SO_MAIN_OBJS) $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
 		-L$(DEV_SO_DIR) -lminiandroid_dalvik -Wl,-rpath,'$$ORIGIN' $(LIBS) $(FONTS_LIBS)
 
 # W20 FIX (P2, build correctness): the dev-so PIC objects generate .d files
