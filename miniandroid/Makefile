@@ -1151,11 +1151,14 @@ $(SUPPORT_SO_LIB): $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PI
 
 # Test exes: own TU + the shared runtime. $ORIGIN/.. from tests/ resolves
 # the .so next to it. Inputs named explicitly (never $^) so stamps can
-# never leak onto the link line.
+# never leak onto the link line. $(LIBS) $(FONTS_LIBS) stay on the line:
+# a test TU may call a system symbol DIRECTLY (mutf8_string_pool_test ->
+# adler32 in libz) and the linker does not resolve such direct calls from
+# the .so's transitive DT_NEEDED set ("DSO missing from command line").
 $(SUPPORT_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(SUPPORT_SO_LIB) $(LINK_CONF_STAMP)
 	@mkdir -p $(SUPPORT_SO_DIR)/tests
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
-		-L$(SUPPORT_SO_DIR) -lminiandroid_runtime -Wl,-rpath,'$$ORIGIN/..'
+		-L$(SUPPORT_SO_DIR) -lminiandroid_runtime -Wl,-rpath,'$$ORIGIN/..' $(LIBS) $(FONTS_LIBS)
 
 -include $(SUPPORT_SO_PIC:.o=.d)
 -include $(SUPPORT_SO_TEST_EXES:=.d)
