@@ -40,6 +40,34 @@ ifeq ($(FASTPROFILE),1)
 CXXFLAGS := $(subst -g , -g1 ,$(CXXFLAGS))
 endif
 
+# BP-05 (#754 Artifact #30, opt-in ccache layer): documentation + ccache-info
+# target ONLY — no default target, flag, or path below changes unless the
+# operator explicitly sets CXX/CCACHE_* on the make command line.
+# Measured on the build host (clean FULL build, -j2, FASTPROFILE=1):
+#   no-cache clean   347 s
+#   ccache cold      373 s   (+7.5% — cache-write overhead on first fill)
+#   ccache warm       18 s   (FULL rebuild from a warm cache = 19.3x speedup)
+#   re-measurement   345 s / 366 s / 17.9 s (deltas reproduce; cache ~20 MiB)
+# Honest scope: incremental single-TU edits gain NOTHING — the -MMD -MP
+# dependency files already gate them. ccache pays only when WHOLE objects are
+# recompiled with unchanged content: branch switches, clean builds, CI.
+# Opt-in (make exports command-line variables to recipe environments, so
+# ccache sees CCACHE_BASEDIR/CCACHE_NOHASHDIR; BASEDIR makes different
+# worktrees of the same tree share one cache):
+#   make -j2 FASTPROFILE=1 CXX='ccache g++' CCACHE_BASEDIR=$$(pwd) CCACHE_NOHASHDIR=1
+# Cache sizing hint (once per host):  ccache -M 2G
+.PHONY: ccache-info
+ccache-info:
+	@echo 'BP-05 opt-in ccache layer (#754 Artifact #30) — make ccache-info prints this:'
+	@echo '  measured (clean full build, -j2, FASTPROFILE=1):'
+	@echo '    no-cache clean 347s | ccache cold 373s (+7.5%) | ccache warm 18s (19.3x)'
+	@echo '    re-measurement: 345s / 366s / 17.9s; cache ~20MiB'
+	@echo '  honest scope: incremental single-TU edits gain NOTHING (-MMD -MP already'
+	@echo '  gates them); ccache pays only when whole objects recompile unchanged'
+	@echo '  content: branch switches, clean builds, CI.'
+	@echo '  opt-in:  make -j2 FASTPROFILE=1 CXX='\''ccache g++'\'' CCACHE_BASEDIR=$$(pwd) CCACHE_NOHASHDIR=1'
+	@echo '  sizing:  ccache -M 2G   (once per host)'
+	@echo '  pure opt-in: nothing changes for any default target or invocation.'
 
 # W23-P2 negative result (BUG-5, kept as a documented dead end): wave-7
 # inline-budget params were probed at 7-13 % per-TU savings on the heavy
