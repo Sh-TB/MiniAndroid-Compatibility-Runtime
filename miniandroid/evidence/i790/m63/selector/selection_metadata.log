@@ -1,0 +1,13 @@
+[test affected --dry-run] 1 changed path(s):
+    pytool       selection.py
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Notes:
+  - selection.py: selection/driver Python surface — no C++ battery member; rerun `python3 -m unittest tests.test_selector` (from miniandroid/)
+
+Selected tests (0):
+  (none — see the notes above for why)
+
+Would run:   nothing (see notes)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

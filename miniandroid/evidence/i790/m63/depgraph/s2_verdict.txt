@@ -1,0 +1,1 @@
+S2: full-build object compiles=1 (expect 1), t9=BYTE-IDENTICAL (expect BYTE-IDENTICAL)

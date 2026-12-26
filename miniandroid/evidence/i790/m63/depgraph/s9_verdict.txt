@@ -1,0 +1,1 @@
+S9: references to default build/ in fresh-BUILDDIR plan=0 (expect 0)

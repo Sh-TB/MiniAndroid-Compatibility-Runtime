@@ -1,0 +1,1 @@
+S3: total compiles=1 (expect 1), test-TU compiles=1 (expect 1), links=2 (expect 1)
