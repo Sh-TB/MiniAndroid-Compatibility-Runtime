@@ -257,10 +257,15 @@ changed every make plan) — zero stale reuse, zero skipped members.
 
 ## NEXT CODER START HERE
 
-> **[M63 update, 2026-12-26]** PR #791 was MERGED into `i790/main` (tip
-> `2b439b110fd9`, same tree as this branch's head `dc8473c4`) and the M62
-> claims were independently re-verified. This section is superseded by
-> `../m63/M63_VERIFICATION.md` §7 — check out `i790/main`, not this branch.
+> **[M63 update 2026-12-26; reconciled by M64 2026-12-27]** PR #791 was
+> MERGED into `i790/main` (merge tip `2b439b11`, same tree as this branch's
+> head `dc8473c4`) and the M62 claims were independently re-verified. The
+> integration branch has since advanced past that merge tip (M63 evidence
+> commit `f7729276`; at M64 start `i790/main` stood 26 commits ahead of
+> protected `main` `04bc25ea`) — always re-fetch and use the **latest tip**.
+> This section is superseded by `../m63/M63_VERIFICATION.md` §7, the
+> **authoritative current handoff** — check out `i790/main` at its latest
+> tip, never this merged feature branch.
 
 - **Branch / ref to check out**: `m62/build-optimization` (origin, after
   this campaign's push), base `i790/main` @ `4641ebef` (the M61 tip —
