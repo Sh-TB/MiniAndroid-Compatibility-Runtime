@@ -1,0 +1,15 @@
+[test affected --dry-run] 2 changed path(s):
+    test-source  tests/t9_anim_exec_test.cpp
+    test-source  tests/s130_laws_test.cpp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Selected tests (2):
+  s130_laws_test  [FAMILY]
+      reason: changed test source tests/s130_laws_test.cpp — the test itself is selected directly
+  t9_anim_exec_test  [FAMILY]
+      reason: changed test source tests/t9_anim_exec_test.cpp — the test itself is selected directly
+
+Would run:   make DEV=1 build_dev/tests/s130_laws_test -j2  &&  ./build_dev/tests/s130_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_anim_exec_test -j2  &&  ./build_dev/tests/t9_anim_exec_test   (timeout 300s)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

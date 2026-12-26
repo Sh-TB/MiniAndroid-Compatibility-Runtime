@@ -1,0 +1,21 @@
+[test affected --dry-run] 1 changed path(s):
+    src          src/dex/dalvik_bridge_domain_jdk.cpp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Selected tests (3):
+  s239_wave_stack_audit_test  [FAMILY]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': wave-stack content faces driven through the REAL bridge_to_api dispatch (Fragment.getActivity, ResourceBundle.getBundle, getSupportFragmentManager, SQLiteQueryBuilder.query, SQLiteDatabase.insert/insertOrThrow, Bundle.putBundle/getBundle) — bridge-stack families shared with the jdk domain
+  s652_arrayadapter_addall_store_law_test  [FAMILY]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': S652 one-store/addAll law: addAll(Collection)/addAll(int,Collection) in source order, getCount/getItem/isEmpty, the clear()+addAll() uNote sequence and the 5->1 shrink — the adapter collection store fed by the java.util list family of the jdk bridge
+  t9_list_indexed_add_test  [FAMILY]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': drives the PURE indexed-add classifier + insert math (src/dex/list_indexed_add_law.h, included and served by dalvik_bridge_domain_jdk.cpp) through the dispatch matrix: add(0,String)/add(0,Object)/add(0,null)/add(text)/add(0,42)
+
+Objects to compile (DEV=1 → build_dev/):
+  - build_dev/dex/dalvik_bridge_domain_jdk.o
+
+Would build: make DEV=1 build_dev/dex/dalvik_bridge_domain_jdk.o -j2
+Would run:   make DEV=1 build_dev/tests/s239_wave_stack_audit_test -j2  &&  ./build_dev/tests/s239_wave_stack_audit_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s652_arrayadapter_addall_store_law_test -j2  &&  ./build_dev/tests/s652_arrayadapter_addall_store_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_list_indexed_add_test -j2  &&  ./build_dev/tests/t9_list_indexed_add_test   (timeout 300s)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

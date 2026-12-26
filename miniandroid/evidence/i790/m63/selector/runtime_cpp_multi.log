@@ -1,0 +1,359 @@
+[test affected --dry-run] 2 changed path(s):
+    src          src/dex/dalvik_bridge_domain_jdk.cpp
+    src          src/runtime/execution_engine.cpp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Selected tests (114):
+  c9_bitmap_density_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  encoded_value_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  f590_primitive_array_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  f_bg_alarm_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  g10_layout_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  g11_ctor_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  gp583_gles_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  gp583_img004_bounds_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  gp_dex003_fuzz_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  input_pipeline_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  lifecycle_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  linear_layout_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m26_resource_lifecycle_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m27_multidex_ordering_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m28_757_audit_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m28_array_type_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m29_canvas_alpha_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m29_f776_handler_point_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m30_webview_named_access_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m31_style_setproperty_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m32_757_clip_children_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m43_f921_prefix_once_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m46_service_lifecycle_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m47_decimalformat_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m48_proc_table_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m49_geometry_family_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m49_wave3_lifecycle_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  m49_wave4_fragment_pipeline_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  mutf8_string_pool_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  n62_activity_context_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  n63_savedstate_family_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  r25_dispatch_matrix_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  resource_config_selection_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  resource_core_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s106_cia_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s106_gif_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s106_layout_net_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s106_text2_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s17_focus_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_constraint_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_dimension_rounding_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_gravity_direction_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_linear_extras_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_renderer_surface_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_sql_shadow_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_text_layout_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s18_weightsum_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s19_grid_scroll_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s20_report_honesty_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s20_stage_lifecycle_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s20_viewsize_family_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s225m_wave_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s231_view_resource_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s234_w26_engine_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s235_lane_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s236_port_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s237_append_bounded_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s238_achievements_audit_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s239_wave_stack_audit_test  [FALLBACK-LAW]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': wave-stack content faces driven through the REAL bridge_to_api dispatch (Fragment.getActivity, ResourceBundle.getBundle, getSupportFragmentManager, SQLiteQueryBuilder.query, SQLiteDatabase.insert/insertOrThrow, Bundle.putBundle/getBundle) — bridge-stack families shared with the jdk domain
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s240_generic_law_battery_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s241_compare_law_battery_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s243_font_pipeline_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s244_app_font_discovery_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s245_font_final_matrix_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s246_layout_closure_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s247_grid_rtl_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s248_sqlite_cursor_contract_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s249_adapter_position_contract_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s250_dialog_lifecycle_contract_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s251_activity_result_contract_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s252_view_state_flags_contract_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s254_version_identity_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s255_viewgroup_remove_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s25_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s260_oi04_animation_family_contract_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s261_array_adapter_store_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s262_menu_subsystem_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s263_small_api_gaps_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s264_f822_consumer_ink_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s271_rect_intersect_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s27_audit_laws_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s27p0_eventbus_drain_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s289_webview_back_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s35_tracker_report_honesty_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s36_layer_list_decode_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s37_cpufreq_dynamic_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s38_image_pipeline_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s39_activity_title_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s40_toolbar_layout_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s41_options_menu_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s44_styled_span_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s646_boolean_arg_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s647_cpustats_runtime_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s64_method_resolve_fixture_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s652_arrayadapter_addall_store_law_test  [FALLBACK-LAW]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': S652 one-store/addAll law: addAll(Collection)/addAll(int,Collection) in source order, getCount/getItem/isEmpty, the clear()+addAll() uNote sequence and the 5->1 shrink — the adapter collection store fed by the java.util list family of the jdk bridge
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s653_adapter_item_id_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s654_file_touri_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s762_two_writers_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s83_content_parent_child_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s878_keyset_dual_store_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s98_prefs_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s98_scroll_transform_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s98_text_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  s_c10_hardware_pm_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  t280_rectf_choreo_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  t283_tablelayout_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  t9_anim_exec_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  t9_anim_state_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  t9_device_screen_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  t9_list_indexed_add_test  [FALLBACK-LAW]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': drives the PURE indexed-add classifier + insert math (src/dex/list_indexed_add_law.h, included and served by dalvik_bridge_domain_jdk.cpp) through the dispatch matrix: add(0,String)/add(0,Object)/add(0,null)/add(text)/add(0,42)
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  t9_meminfo_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  w23_nano_family_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  w45_findview_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+  w47_webview_hit_stacking_law_test  [FALLBACK-LAW]
+      reason: no dedicated test for translation unit src/runtime/execution_engine.cpp; selected the FULL LAW tier (module 'runtime' has no curated subsystem group — conservative fallback)
+
+Objects to compile (DEV=1 → build_dev/):
+  - build_dev/dex/dalvik_bridge_domain_jdk.o
+  - build_dev/runtime/execution_engine.o
+
+Would build: make DEV=1 build_dev/dex/dalvik_bridge_domain_jdk.o build_dev/runtime/execution_engine.o -j2
+Would run:   make DEV=1 build_dev/tests/c9_bitmap_density_law_test -j2  &&  ./build_dev/tests/c9_bitmap_density_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/encoded_value_law_test -j2  &&  ./build_dev/tests/encoded_value_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/f590_primitive_array_law_test -j2  &&  ./build_dev/tests/f590_primitive_array_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/f_bg_alarm_law_test -j2  &&  ./build_dev/tests/f_bg_alarm_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/g10_layout_law_test -j2  &&  ./build_dev/tests/g10_layout_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/g11_ctor_law_test -j2  &&  ./build_dev/tests/g11_ctor_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/gp583_gles_law_test -j2  &&  ./build_dev/tests/gp583_gles_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/gp583_img004_bounds_law_test -j2  &&  ./build_dev/tests/gp583_img004_bounds_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/gp_dex003_fuzz_law_test -j2  &&  ./build_dev/tests/gp_dex003_fuzz_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/input_pipeline_law_test -j2  &&  ./build_dev/tests/input_pipeline_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/lifecycle_law_test -j2  &&  ./build_dev/tests/lifecycle_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/linear_layout_law_test -j2  &&  ./build_dev/tests/linear_layout_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m26_resource_lifecycle_law_test -j2  &&  ./build_dev/tests/m26_resource_lifecycle_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m27_multidex_ordering_law_test -j2  &&  ./build_dev/tests/m27_multidex_ordering_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m28_757_audit_test -j2  &&  ./build_dev/tests/m28_757_audit_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m28_array_type_law_test -j2  &&  ./build_dev/tests/m28_array_type_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m29_canvas_alpha_law_test -j2  &&  ./build_dev/tests/m29_canvas_alpha_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m29_f776_handler_point_law_test -j2  &&  ./build_dev/tests/m29_f776_handler_point_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m30_webview_named_access_law_test -j2  &&  ./build_dev/tests/m30_webview_named_access_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m31_style_setproperty_law_test -j2  &&  ./build_dev/tests/m31_style_setproperty_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m32_757_clip_children_law_test -j2  &&  ./build_dev/tests/m32_757_clip_children_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m43_f921_prefix_once_law_test -j2  &&  ./build_dev/tests/m43_f921_prefix_once_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m46_service_lifecycle_law_test -j2  &&  ./build_dev/tests/m46_service_lifecycle_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m47_decimalformat_law_test -j2  &&  ./build_dev/tests/m47_decimalformat_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m48_proc_table_law_test -j2  &&  ./build_dev/tests/m48_proc_table_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m49_geometry_family_law_test -j2  &&  ./build_dev/tests/m49_geometry_family_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m49_wave3_lifecycle_law_test -j2  &&  ./build_dev/tests/m49_wave3_lifecycle_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m49_wave4_fragment_pipeline_law_test -j2  &&  ./build_dev/tests/m49_wave4_fragment_pipeline_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/mutf8_string_pool_test -j2  &&  ./build_dev/tests/mutf8_string_pool_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/n62_activity_context_test -j2  &&  ./build_dev/tests/n62_activity_context_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/n63_savedstate_family_test -j2  &&  ./build_dev/tests/n63_savedstate_family_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/r25_dispatch_matrix_test -j2  &&  ./build_dev/tests/r25_dispatch_matrix_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/resource_config_selection_test -j2  &&  ./build_dev/tests/resource_config_selection_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/resource_core_law_test -j2  &&  ./build_dev/tests/resource_core_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s106_cia_law_test -j2  &&  ./build_dev/tests/s106_cia_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s106_gif_law_test -j2  &&  ./build_dev/tests/s106_gif_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s106_layout_net_law_test -j2  &&  ./build_dev/tests/s106_layout_net_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s106_text2_law_test -j2  &&  ./build_dev/tests/s106_text2_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s17_focus_laws_test -j2  &&  ./build_dev/tests/s17_focus_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_constraint_law_test -j2  &&  ./build_dev/tests/s18_constraint_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_dimension_rounding_laws_test -j2  &&  ./build_dev/tests/s18_dimension_rounding_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_gravity_direction_laws_test -j2  &&  ./build_dev/tests/s18_gravity_direction_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_linear_extras_laws_test -j2  &&  ./build_dev/tests/s18_linear_extras_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_renderer_surface_laws_test -j2  &&  ./build_dev/tests/s18_renderer_surface_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_sql_shadow_laws_test -j2  &&  ./build_dev/tests/s18_sql_shadow_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_text_layout_laws_test -j2  &&  ./build_dev/tests/s18_text_layout_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s18_weightsum_laws_test -j2  &&  ./build_dev/tests/s18_weightsum_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s19_grid_scroll_laws_test -j2  &&  ./build_dev/tests/s19_grid_scroll_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s20_report_honesty_law_test -j2  &&  ./build_dev/tests/s20_report_honesty_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s20_stage_lifecycle_law_test -j2  &&  ./build_dev/tests/s20_stage_lifecycle_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s20_viewsize_family_law_test -j2  &&  ./build_dev/tests/s20_viewsize_family_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s225m_wave_law_test -j2  &&  ./build_dev/tests/s225m_wave_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s231_view_resource_law_test -j2  &&  ./build_dev/tests/s231_view_resource_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s234_w26_engine_laws_test -j2  &&  ./build_dev/tests/s234_w26_engine_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s235_lane_laws_test -j2  &&  ./build_dev/tests/s235_lane_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s236_port_laws_test -j2  &&  ./build_dev/tests/s236_port_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s237_append_bounded_law_test -j2  &&  ./build_dev/tests/s237_append_bounded_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s238_achievements_audit_test -j2  &&  ./build_dev/tests/s238_achievements_audit_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s239_wave_stack_audit_test -j2  &&  ./build_dev/tests/s239_wave_stack_audit_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s240_generic_law_battery_test -j2  &&  ./build_dev/tests/s240_generic_law_battery_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s241_compare_law_battery_test -j2  &&  ./build_dev/tests/s241_compare_law_battery_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s243_font_pipeline_law_test -j2  &&  ./build_dev/tests/s243_font_pipeline_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s244_app_font_discovery_law_test -j2  &&  ./build_dev/tests/s244_app_font_discovery_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s245_font_final_matrix_test -j2  &&  ./build_dev/tests/s245_font_final_matrix_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s246_layout_closure_law_test -j2  &&  ./build_dev/tests/s246_layout_closure_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s247_grid_rtl_law_test -j2  &&  ./build_dev/tests/s247_grid_rtl_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s248_sqlite_cursor_contract_test -j2  &&  ./build_dev/tests/s248_sqlite_cursor_contract_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s249_adapter_position_contract_test -j2  &&  ./build_dev/tests/s249_adapter_position_contract_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s250_dialog_lifecycle_contract_test -j2  &&  ./build_dev/tests/s250_dialog_lifecycle_contract_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s251_activity_result_contract_test -j2  &&  ./build_dev/tests/s251_activity_result_contract_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s252_view_state_flags_contract_test -j2  &&  ./build_dev/tests/s252_view_state_flags_contract_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s254_version_identity_law_test -j2  &&  ./build_dev/tests/s254_version_identity_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s255_viewgroup_remove_law_test -j2  &&  ./build_dev/tests/s255_viewgroup_remove_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s25_laws_test -j2  &&  ./build_dev/tests/s25_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s260_oi04_animation_family_contract_test -j2  &&  ./build_dev/tests/s260_oi04_animation_family_contract_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s261_array_adapter_store_test -j2  &&  ./build_dev/tests/s261_array_adapter_store_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s262_menu_subsystem_test -j2  &&  ./build_dev/tests/s262_menu_subsystem_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s263_small_api_gaps_test -j2  &&  ./build_dev/tests/s263_small_api_gaps_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s264_f822_consumer_ink_laws_test -j2  &&  ./build_dev/tests/s264_f822_consumer_ink_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s271_rect_intersect_law_test -j2  &&  ./build_dev/tests/s271_rect_intersect_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s27_audit_laws_test -j2  &&  ./build_dev/tests/s27_audit_laws_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s27p0_eventbus_drain_law_test -j2  &&  ./build_dev/tests/s27p0_eventbus_drain_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s289_webview_back_law_test -j2  &&  ./build_dev/tests/s289_webview_back_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s35_tracker_report_honesty_test -j2  &&  ./build_dev/tests/s35_tracker_report_honesty_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s36_layer_list_decode_test -j2  &&  ./build_dev/tests/s36_layer_list_decode_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s37_cpufreq_dynamic_law_test -j2  &&  ./build_dev/tests/s37_cpufreq_dynamic_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s38_image_pipeline_law_test -j2  &&  ./build_dev/tests/s38_image_pipeline_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s39_activity_title_law_test -j2  &&  ./build_dev/tests/s39_activity_title_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s40_toolbar_layout_law_test -j2  &&  ./build_dev/tests/s40_toolbar_layout_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s41_options_menu_law_test -j2  &&  ./build_dev/tests/s41_options_menu_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s44_styled_span_law_test -j2  &&  ./build_dev/tests/s44_styled_span_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s646_boolean_arg_law_test -j2  &&  ./build_dev/tests/s646_boolean_arg_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s647_cpustats_runtime_law_test -j2  &&  ./build_dev/tests/s647_cpustats_runtime_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s64_method_resolve_fixture_law_test -j2  &&  ./build_dev/tests/s64_method_resolve_fixture_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s652_arrayadapter_addall_store_law_test -j2  &&  ./build_dev/tests/s652_arrayadapter_addall_store_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s653_adapter_item_id_law_test -j2  &&  ./build_dev/tests/s653_adapter_item_id_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s654_file_touri_law_test -j2  &&  ./build_dev/tests/s654_file_touri_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s762_two_writers_law_test -j2  &&  ./build_dev/tests/s762_two_writers_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s83_content_parent_child_law_test -j2  &&  ./build_dev/tests/s83_content_parent_child_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s878_keyset_dual_store_law_test -j2  &&  ./build_dev/tests/s878_keyset_dual_store_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s98_prefs_law_test -j2  &&  ./build_dev/tests/s98_prefs_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s98_scroll_transform_law_test -j2  &&  ./build_dev/tests/s98_scroll_transform_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s98_text_law_test -j2  &&  ./build_dev/tests/s98_text_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s_c10_hardware_pm_law_test -j2  &&  ./build_dev/tests/s_c10_hardware_pm_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t280_rectf_choreo_law_test -j2  &&  ./build_dev/tests/t280_rectf_choreo_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t283_tablelayout_law_test -j2  &&  ./build_dev/tests/t283_tablelayout_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_anim_exec_test -j2  &&  ./build_dev/tests/t9_anim_exec_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_anim_state_test -j2  &&  ./build_dev/tests/t9_anim_state_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_device_screen_test -j2  &&  ./build_dev/tests/t9_device_screen_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_list_indexed_add_test -j2  &&  ./build_dev/tests/t9_list_indexed_add_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_meminfo_law_test -j2  &&  ./build_dev/tests/t9_meminfo_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/w23_nano_family_test -j2  &&  ./build_dev/tests/w23_nano_family_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/w45_findview_law_test -j2  &&  ./build_dev/tests/w45_findview_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/w47_webview_hit_stacking_law_test -j2  &&  ./build_dev/tests/w47_webview_hit_stacking_law_test   (timeout 300s)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

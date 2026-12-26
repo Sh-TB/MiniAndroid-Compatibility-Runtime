@@ -1,0 +1,1 @@
+S1: object compiles=1 (expect 1), test-TU compiles=0 (expect 0)

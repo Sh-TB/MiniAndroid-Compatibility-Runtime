@@ -1,0 +1,18 @@
+[test affected --dry-run] 1 changed path(s):
+    src          src/framework/dialog_shadow.cpp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Selected tests (2):
+  s250_dialog_lifecycle_contract_test  [FAMILY]
+      reason: changed TU src/framework/dialog_shadow.cpp → family 'dialog_framework_shadows': Dialog lifecycle listener law: setOnShow/Dismiss/CancelListener STORED, show()->onShow once, dismiss()->onDismiss once, cancel()->onCancel then onDismiss (AOSP Dialog.java)
+  s261_array_adapter_store_test  [FAMILY]
+      reason: changed TU src/framework/dialog_shadow.cpp → family 'dialog_framework_shadows': S261/#706: ArrayAdapterShadow defers add to the S191 F-NEW-602 heap-domain law (array[i]/__array_length__ backing, mNotifyOnChange, materialize_adapter_rows_for) — the framework adapter one-store contract
+
+Objects to compile (DEV=1 → build_dev/):
+  - build_dev/framework/dialog_shadow.o
+
+Would build: make DEV=1 build_dev/framework/dialog_shadow.o -j2
+Would run:   make DEV=1 build_dev/tests/s250_dialog_lifecycle_contract_test -j2  &&  ./build_dev/tests/s250_dialog_lifecycle_contract_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s261_array_adapter_store_test -j2  &&  ./build_dev/tests/s261_array_adapter_store_test   (timeout 300s)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

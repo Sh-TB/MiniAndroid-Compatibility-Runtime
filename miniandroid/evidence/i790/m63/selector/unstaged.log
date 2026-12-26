@@ -1,0 +1,23 @@
+  changed set gathered from git (/home/z/my-project/miniandroid): 1 path(s)
+    miniandroid/src/dex/mutf8.cpp
+[test affected --dry-run] 1 changed path(s):
+    src          miniandroid/src/dex/mutf8.cpp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Selected tests (3):
+  m47_decimalformat_law_test  [FAMILY]
+      reason: changed TU src/dex/mutf8.cpp → family 'string_format': java.text.DecimalFormat <init>/format(D|J)/setter family through the REAL bridge dispatch (rows D1-D8: grouping, HALF_EVEN, maxFrac/minInt zero-pad, OpenJDK defaults)
+  mutf8_string_pool_test  [FAMILY]
+      reason: changed TU src/dex/mutf8.cpp → family 'string_format': MUTF-8/ULEB128/CESU-8 decode + UTF-8 re-emit laws pinned to src/dex/mutf8.{h,cpp} through the real DexParser::parse_data string-pool path (T1-T6 discriminate the pre-fix truncations)
+  s237_append_bounded_law_test  [FAMILY]
+      reason: changed TU src/dex/mutf8.cpp → family 'string_format': String/StringBuilder bounded-append slice law (W27, F-NEW-639): [start,end) slice, deferred bounds exception, null->"null" face
+
+Objects to compile (DEV=1 → build_dev/):
+  - build_dev/dex/mutf8.o
+
+Would build: make DEV=1 build_dev/dex/mutf8.o -j2
+Would run:   make DEV=1 build_dev/tests/m47_decimalformat_law_test -j2  &&  ./build_dev/tests/m47_decimalformat_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/mutf8_string_pool_test -j2  &&  ./build_dev/tests/mutf8_string_pool_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s237_append_bounded_law_test -j2  &&  ./build_dev/tests/s237_append_bounded_law_test   (timeout 300s)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.
