@@ -6,7 +6,7 @@
 **Verified tree**: `9e615fbe274ae3e3b83bad7f6cd814debcf6341b` — the *identical* tree object of both the PR head `dc8473c4` and the post-merge `i790/main` tip `2b439b110fd9` (checked via the GitHub API), so every verification below applies verbatim to the merged integration branch.
 **Protected refs**: `main` stays `04bc25ea` — untouched by M59–M63.
 
-> **M64 correction record (2026-12-27)** — this document was corrected by the
+> **M64 correction record (commit `483fbd98`, 2026-12-26T16:24:16Z UTC)** — this document was corrected by the
 > M64 evidence-integrity task (ordinary-contributor branch
 > `m64/handoff-integrity`, delivered as a PR against `i790/main`, NOT merged
 > by its author): §7 handoff refreshed (tip `f7729276`, 26/0 — the M63 text
@@ -19,6 +19,17 @@
 > to `i790/main`; per the owner's contributor policy that branch is
 > Main-Coder-only, and that direct publication is recorded as a process
 > violation (history left intact, nothing rewritten).
+>
+> **Date-convention correction (M65 PHASE 0, follow-up commit on `i790/main`)** —
+> the M64 date labels in this document, `../m62/M62_CAMPAIGN.md` and
+> `MANIFEST.md` originally read "2026-12-27": a UTC+8 local-calendar convention
+> (the canonical M64 commit timestamp `2026-12-26T16:24:16Z` UTC equals
+> `2026-12-27T00:24:16+08:00`). They are normalized here to the canonical UTC
+> timestamp. PR #792 was rebase-merged into `i790/main` (integrated copy
+> `fc01b703`; the published branch commit `483fbd98` is untouched — not amended,
+> not rewritten); `MANIFEST.md`'s checksum/size entry for this file is
+> regenerated to match this edit. Evidence timestamps use UTC from here on.
+
 
 ## 1. Phase 1.1 — PR #791 body reconciliation (executed, read-back verified)
 
@@ -88,13 +99,13 @@ Every dry run ends with the standing reminder that focused mode only *supplement
 - Every number above is taken from the raw logs in this directory; nothing was re-measured or invented during the closeout.
 - The M63 session was **interrupted** after Phase 3.1 (2026-12-26 ~05:41): local verification was complete, but the evidence had not been committed and no GitHub record of the verification existed. This closeout (later on 2026-12-26) reconstructs the record from the preserved logs and publishes it. No further M63 phases existed or were executed.
 - **M63 did NOT rerun the complete 122-member regression battery** — the 121/122 figure is M62's campaign run (evidence in `../m62/`); M63 verified dependency-graph, clean-build and selector behavior only.
-- **M64 (2026-12-27) corrections to this document** (ordinary-contributor PR, evidence-only): §7 handoff values refreshed to the freshly verified remote state (`f7729276`, 26/0); S8 reclassified PARTIAL with the link failure stated plainly; S6 relabeled a dry-run planning proof and S3 kept explicit (1 compile + 1 link, not two links); §2 annotated as merge-time state; `MANIFEST.md` regenerated with full 64-hex SHA-256 (the original stored 12-hex abbreviations mislabeled as SHA-256). All raw logs and verdict files are byte-identical to the M63 commit.
+- **M64 (commit `483fbd98`, 2026-12-26T16:24:16Z UTC) corrections to this document** (ordinary-contributor PR, evidence-only): §7 handoff values refreshed to the freshly verified remote state (`f7729276`, 26/0); S8 reclassified PARTIAL with the link failure stated plainly; S6 relabeled a dry-run planning proof and S3 kept explicit (1 compile + 1 link, not two links); §2 annotated as merge-time state; `MANIFEST.md` regenerated with full 64-hex SHA-256 (the original stored 12-hex abbreviations mislabeled as SHA-256). All raw logs and verdict files are byte-identical to the M63 commit.
 - Not verified here (unchanged from M62's own evidence, not re-run): the full 122-member regression battery (M62 ran it: 121 PASS / 1 pre-existing documented flake `m49_wave4_fragment_pipeline_law_test`), the ccache/linker A/B numbers, and the clang 84/101-object portability result. Those remain recorded in `evidence/i790/m62/`.
 - The two probe artifacts (S6/S8) are documented above *because* an incomplete read of the verdict files would have mis-reported them as build defects. The verdict `.txt` files are preserved unmodified; this document supersedes their two anomalous lines with the raw-log analysis.
 
 ## 7. NEXT CODER START HERE (M63 record, corrected by M64 — the authoritative handoff)
 
-> M64 (2026-12-27) corrected this section: the M63 original pointed at the
+> M64 (commit `483fbd98`, 2026-12-26T16:24:16Z UTC) corrected this section: the M63 original pointed at the
 > merge tip `2b439b11` and "25 commits ahead", both stale the moment the M63
 > evidence commit landed. Values below reflect the freshly verified remote
 > state at M64 start. **Always re-fetch and re-verify before starting.**
