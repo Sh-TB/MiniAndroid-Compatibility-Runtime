@@ -257,7 +257,7 @@ changed every make plan) — zero stale reuse, zero skipped members.
 
 ## NEXT CODER START HERE
 
-> **[M63 update 2026-12-26; reconciled by M64 2026-12-27]** PR #791 was
+> **[M63 update 2026-12-26; reconciled by M64 commit `483fbd98` @ 2026-12-26T16:24:16Z UTC]** PR #791 was
 > MERGED into `i790/main` (merge tip `2b439b11`, same tree as this branch's
 > head `dc8473c4`) and the M62 claims were independently re-verified. The
 > integration branch has since advanced past that merge tip (M63 evidence
