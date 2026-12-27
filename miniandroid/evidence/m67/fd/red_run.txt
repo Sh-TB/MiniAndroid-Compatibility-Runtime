@@ -1,0 +1,26 @@
+M67 F-D RED run (pre-fix) — build/tests/m67_canvas_roundrect_overload_law_test
+Tree: m67/fd-roundrect pre-fix canvas_shadow (the integrated-tree handler),
+test + Makefile wiring only. Static lane. Run: 2026-12-27T14:20Z, rc=1.
+
+── M67 F-D: the drawRoundRect overload law (#606)
+  PASS  R1 float form: slots 0–6 (x10 y20 w100 h200 r8 blue) — op x=10.000000 y=20.000000 w=100.000000 h=200.000000 r=8.000000
+  FAIL  R2 RectF form: heap fields (x10 y20 w100 h200 r8) — op x=0.000000 y=8.000000 w=8.000000 h=-8.000000 r=0.000000 — PRE-FIX face: 0,0,0,0 (nothing drawn)
+  FAIL  R3 RectF form: Paint slot 3 (green) — op.color=0xff000000 — PRE-FIX face: 0xff000000 default black
+  FAIL  R4 unresolved RectF: handled noop, no op recorded — handled=1 ops=1
+  FAIL  R5 overload equivalence: byte-identical replay (both paint the same real pixels) — faces differ (painted=1068)
+
+1 passed, 4 failed
+RED rc=1
+
+stderr:
+[F298-SETCOLOR] recv=9001 cls=Landroid/graphics/Paint; color=0xff0000ff caller=
+[F298-SETCOLOR] recv=9002 cls=Landroid/graphics/Paint; color=0xff00ff00 caller=
+[F298-SETCOLOR] recv=9001 cls=Landroid/graphics/Paint; color=0xff0000ff caller=
+[F298-SETCOLOR] recv=9001 cls=Landroid/graphics/Paint; color=0xff0000ff caller=
+
+Interpretation: R2 = the degenerate op from the misread float slots (the
+RectF OBJECT at slot 0 read as 0, rx 8 at slot 4 absent -> 0; l=0,t=8? —
+t read from slot 1 = the rx float 8, r from slot 2 = ry 8, b from slot 3 =
+the Paint OBJECT read as 0). R3 = the Paint read from nonexistent slot 6 ->
+default black. R4 = the pre-fix handler pushes the degenerate op instead of
+the law's warn-noop. R5 = the two overloads render different pixels.
