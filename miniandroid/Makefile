@@ -903,6 +903,7 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	m28_757_audit_test \
 	m29_f776_handler_point_law_test \
 	m29_canvas_alpha_law_test \
+	m67_canvas_roundrect_overload_law_test \
 	w47_webview_hit_stacking_law_test \
 	s289_webview_back_law_test \
 	m30_webview_named_access_law_test \

@@ -2012,16 +2012,39 @@ CallResult CanvasShadow::dispatch(const CallContext& ctx) {
         // read from the rx float slot: every drawRoundRect rendered with
         // the default paint color (black) regardless of the app's Paint —
         // fan-out across every card/rounded-shape UI in the corpus.
+        //
+        // F-D (#606, source-confirmed 2026-12-24): AOSP defines TWO public
+        // overloads — the 7-arg float form above AND drawRoundRect(RectF,
+        // rx, ry, Paint) (4 args, the RectF OBJECT at slot 0, Paint at
+        // slot 3). The handler previously read float slots only, so the
+        // RectF form degenerated to (0,0,0,0) rx=0 paint=0 — nothing
+        // drawn for every rounded-card UI using the RectF form. Same
+        // overload-dispatch law as Path.addRoundRect (line ~1696): >=7
+        // leading non-object args = float form; else read the RectF heap
+        // fields (left/top/right/bottom) through read_rectf_fields.
+        float l, t, r, b;
+        size_t base = 0;                 // rx/ry slot base after the rect args
+        uint32_t paint_id = 0;
+        if (ctx.args.size() >= 7 &&
+            ctx.args[0].kind != CallContext::Arg::Kind::OBJECT) {
+            l = arg_as_float(ctx, 0); t = arg_as_float(ctx, 1);
+            r = arg_as_float(ctx, 2); b = arg_as_float(ctx, 3);
+            base = 4;                    // rx at 4, ry at 5, Paint at 6
+            paint_id = ctx.arg_as_object(6);
+        } else if (read_rectf_fields(heap_, ctx.arg_as_object(0), l, t, r, b)) {
+            base = 1;                    // rx at 1, ry at 2, Paint at 3
+            paint_id = ctx.arg_as_object(3);
+        } else {
+            warn_noop(cls, "drawRoundRect(RectF-unresolved)");
+            return CallResult::handled_void();
+        }
         DrawOp op; op.kind = DrawOp::Kind::DRAW_ROUNDRECT;
-        float l = arg_as_float(ctx, 0), t = arg_as_float(ctx, 1);
-        float r = arg_as_float(ctx, 2), b = arg_as_float(ctx, 3);
-        const float rx = arg_as_float(ctx, 4, 0.f);          // rx (AOSP slot 4)
-        uint32_t paint_id = ctx.arg_as_object(6);  // Paint (AOSP slot 6)
+        const float rx = arg_as_float(ctx, base, 0.f);       // rx (AOSP slot)
         if (mat_.b != 0.f || mat_.c != 0.f) {
             // S68: rotated/skewed rounded rect — bake to a corner-arc polygon
             // (8 segments per corner) through the DRAW_PATH rasterizer.
             PointList c;
-            append_roundrect_contour(c, l, t, r, b, rx, arg_as_float(ctx, 5, rx), true);
+            append_roundrect_contour(c, l, t, r, b, rx, arg_as_float(ctx, base + 1, rx), true);
             for (auto& p : c) { float px, py; mat_.map(p.first, p.second, px, py); p = {px, py}; }
             DrawOp pop; pop.kind = DrawOp::Kind::DRAW_PATH;
             pop.color = paint_color(paint_id);
