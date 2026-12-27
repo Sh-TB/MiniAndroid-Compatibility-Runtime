@@ -1,0 +1,6 @@
+asteroids_revenge 150-frame pump, 3 interleaved runs per exe, 2026-12-27:
+-O2 exe (build_E2 tree, -O2 -g1): 27.06 / 26.05 / 25.97 s -> median 26.05
+-Os exe (build_E tree, -Os -g1):  27.78 / 27.73 / 28.21 s -> median 27.78 (+6.6%)
+rc=1 DEFAULT_BACKGROUND_ONLY both, 164 output files each, Frames Rendered 151;
+output trees are run-nondeterministic (same-binary reruns differ) so byte-gating
+is not possible on this workload; deterministic t9 output was byte-identical.
