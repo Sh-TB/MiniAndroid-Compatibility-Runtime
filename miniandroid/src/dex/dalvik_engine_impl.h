@@ -464,6 +464,10 @@ public:
     // (zero-drift by construction — no run form passes it); opens nothing
     // when the activity declares no menu or fills zero items (AOSP never
     // opens an empty panel). Kill-switch MINIANDROID_F879_CLASSICMENU=0.
+    // S597 (#597, W39-7): fire a Menu callback method (onMenuOpened /
+    // onMenuClosed) on the stored setCallback object — the panel open /
+    // close call sites.
+    void fire_menu_callback(uint32_t menu_oid, const char* method);
     void open_classic_options_menu(int screen_w, int screen_h,
                                    float density);
     // Gesture routing while open: a tap inside a row dispatches its
