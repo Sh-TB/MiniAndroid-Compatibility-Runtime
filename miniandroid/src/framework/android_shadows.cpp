@@ -13,6 +13,7 @@
 #include "../webview/webview_engine.h"
 // ADDITIONAL-AUDIT P1-2: canonical Bitmap pixel store (setImageBitmap law)
 #include "bitmap_shadow.h"
+#include "default_measure_content.h"  // F-NEW-880 (S42): the default-measure CONTENT law
 #include "matrix_shadow.h"  // F-NEW-267: the compose hit-test coordinate laws
 // S133 WEB-001: the S100 NET-001 HTTPS client is the runtime's existing
 // fetch substrate — REUSED for network document loads (no new network code).
@@ -12920,7 +12921,7 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         auto spec_mode = [](int32_t spec) -> int {
             return (spec >> 30) & 0x3;
         };
-        auto default_size = [&](int32_t spec) -> int {
+        auto default_size = [&](int32_t spec, bool width_axis) -> int {
             const int mode = spec_mode(spec);
             // ROOT-064 (AOSP Space law — Space.java getDefaultSize2,
             // "Compare to: View.getDefaultSize"): Space answers AT_MOST
@@ -12934,8 +12935,27 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                 sc == "Landroid/widget/Space;" ||
                 (sc.size() > 7 && sc.compare(sc.size() - 7, 7, "/Space;") == 0);
             if (is_space) return mode == 1 ? spec_size(spec) : 0;
-            if (mode == 1 || mode == 2) return spec_size(spec);  // EXACTLY/AT_MOST
-            return 0;                                            // UNSPECIFIED
+            // ── F-NEW-880 (S42, #599) — the default-measure CONTENT law
+            // (the shadow-layer site, the fifth dispatch site): AT_MOST
+            // answers min(specSize, content) where content = max(text
+            // extent via TextShaper at the node's own text size, direct
+            // children's measured max) + padding. Supersedes the
+            // bound-taking below for AT_MOST — the #599 CPU Stats root:
+            // a wrap_content view measured pre-content answered the full
+            // spec size and the appcompat Toolbar's DEX onMeasure derived
+            // its title spec from the inflated width (the title stayed
+            // 0-wide until the gather). EXACTLY/UNSPECIFIED keep the arms
+            // above/below; ROOT-064 Space keeps its priority.
+            if (mode == 2) {
+                const int content = default_measure_content(
+                    n, width_axis,
+                    [this](uint32_t cid) -> const ViewNode* {
+                        return find_node(cid);
+                    });
+                return std::min(content, spec_size(spec));
+            }
+            if (mode == 1) return spec_size(spec);   // EXACTLY
+            return 0;                                // UNSPECIFIED
         };
         // M35 (#573): the View.measure shadow-arm writer — the instrumented
         // probe missed this site on the first pass (the collapse-frame write
@@ -12949,10 +12969,10 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         }
         ::miniandroid::framework::m35_geo_trace_rect(
             n, "view-measure-arm", 0, 0,
-            default_size(ctx.arg_as_int(0)),
-            default_size(ctx.arg_as_int(1)));
-        n->measured_width = default_size(ctx.arg_as_int(0));
-        n->measured_height = default_size(ctx.arg_as_int(1));
+            default_size(ctx.arg_as_int(0), true),
+            default_size(ctx.arg_as_int(1), false));
+        n->measured_width = default_size(ctx.arg_as_int(0), true);
+        n->measured_height = default_size(ctx.arg_as_int(1), false);
         // CONT-97 T4 diag: View.measure spec answers for the ActionBarLayout.
         static const bool c97_mdiag2 =
             std::getenv("MINIANDROID_C97_LAYOUT_DIAG") != nullptr;

@@ -18,6 +18,7 @@
 #include "shadow_activity.h"
 #include "shadow_view.h"
 #include "shadow_app.h"
+#include "default_measure_content.h"  // F-NEW-880 (S42): the default-measure CONTENT law
 
 namespace miniandroid {
 namespace dalvik {
@@ -14026,6 +14027,31 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                              n->class_desc.compare(
                                  n->class_desc.size() - 7, 7, "/Space;") == 0))
                             return mm == 1 ? spec_size(s) : 0;
+                        // ── F-NEW-880 (S42, #599) — the default-measure
+                        // CONTENT law: AT_MOST answers
+                        // min(specSize, content) where content =
+                        // max(text extent via TextShaper at the node's own
+                        // text size, direct children's measured max) +
+                        // padding. Supersedes the bound-taking arm below for
+                        // AT_MOST (the CPU Stats pre-gather window root:
+                        // the wrap_content nav button Ll/x; answered
+                        // 1080x147 under AT_MOST|1080 while its F-NEW-874
+                        // intrinsic was inert pre-bitmap — the Toolbar's
+                        // DEX onMeasure then derived the title spec
+                        // EXACTLY(<=0) and the title stayed invisible until
+                        // the gather). EXACTLY/UNSPECIFIED keep the arms
+                        // above; F-NEW-874 intrinsic and ROOT-064 keep
+                        // their priority.
+                        if (mm == 2) {
+                            const int content =
+                                framework::default_measure_content(
+                                    n, width_axis,
+                                    [view_shadow](uint32_t cid) ->
+                                    const framework::ViewShadow::ViewNode* {
+                                        return view_shadow->find_node(cid);
+                                    });
+                            return std::min(content, spec_size(s));
+                        }
                         return view_default;
                     };
                     n->dex_measured_w = default_size(args[1].int_val, true);
@@ -14170,18 +14196,44 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                                              0x3FFFFFFF))
                                                       : iv_intr_h;
                                     } else {
+                                    // F-NEW-880 (S42, #599): the CONTENT law
+                                    // — AT_MOST answers
+                                    // min(specSize, content) (text extent /
+                                    // children max + padding); the
+                                    // superseded bound-taking answered the
+                                    // full spec size (the same law as the
+                                    // direct site above).
+                                    auto fnew880_child = [&](
+                                        bool width_axis,
+                                        int32_t spec) -> int32_t {
+                                        const int content =
+                                            framework::default_measure_content(
+                                                cn, width_axis,
+                                                [view_shadow](uint32_t c2) ->
+                                                const framework::ViewShadow::ViewNode* {
+                                                    return view_shadow->find_node(c2);
+                                                });
+                                        return std::min(content,
+                                                        spec & 0x3FFFFFFF);
+                                    };
                                     cn->dex_measured_w =
                                         (is_space && mmw != 1)
                                             ? 0
-                                            : ((mmw == 1 || mmw == 2)
+                                            : (mmw == 1
                                                    ? (cw & 0x3FFFFFFF)
-                                                   : 0);
+                                                   : (mmw == 2
+                                                          ? fnew880_child(
+                                                                true, cw)
+                                                          : 0));
                                     cn->dex_measured_h =
                                         (is_space && mmh != 1)
                                             ? 0
-                                            : ((mmh == 1 || mmh == 2)
+                                            : (mmh == 1
                                                    ? (ch & 0x3FFFFFFF)
-                                                   : 0);
+                                                   : (mmh == 2
+                                                          ? fnew880_child(
+                                                                false, ch)
+                                                          : 0));
                                     }
                                     cn->dex_measure_valid = true;
                                     ::miniandroid::framework::m35_geo_trace(cn, "uig-child-spec");

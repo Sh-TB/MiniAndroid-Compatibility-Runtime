@@ -1,0 +1,40 @@
+== G04/G05 §8/§9: MeasureSpec + LinearLayout weight law ==
+[1] match_parent child in EXACTLY parent → EXACTLY avail
+  PASS: child width = parent EXACTLY 1080
+  PASS: child height = parent EXACTLY 1920
+[2] explicit-size child wins over parent spec
+  PASS: explicit width 400 kept
+  PASS: explicit height 300 kept
+[3] parent padding subtracts from child avail (getChildMeasureSpec law)
+  PASS: width = 1080 − (50+50) padding
+  PASS: height = 1920 − (20+40) padding
+[4] child margins subtract from child avail
+  PASS: match_parent width = 1080 − 60 margins (child spec avail)
+[5] weight 1:1 vertical (0dp+weight) → 540 each of 1920
+  PASS: child A share = 1920/2 = 960
+  PASS: child B share = 1920/2 = 960
+[6] weight 1:2 vertical → 640 / 1280 (sequential law)
+  PASS: child A share = 1920/3 = 640
+  PASS: child B share = 2·1920/3 = 1280
+[7] horizontal weight 1:1 → 540 each of 1080
+  PASS: child A share = 1080/2 = 540
+  PASS: child B share = 1080/2 = 540
+[8] nonzero base + weight: base + share (L1008 measured+share law)
+  PASS: fixed 400 + weight 1 fills 1920 (base kept, share on top)
+[9] overweight children SHRINK (negative remainingExcess law)
+  PASS: child A shrunk 500/2 = 250
+  PASS: child B shrunk 500/2 = 250
+[10] weightSum caps distribution (remainingWeightSum = weightSum)
+  PASS: A = 1920·(1/2) = 960
+  PASS: B = remaining 960·(1/1) = 960
+  PASS: C = 0 (weightSum 2 exhausted by two unit weights)
+[11] margins reduce the distributable excess (mTotalLength law)
+  PASS: 0dp+weight sized 1920 − 120 margins = 1800
+[12] AT_MOST (wrap_content) clamps content to spec
+  PASS: wrap container ≤ parent EXACTLY spec (AT_MOST clamp)
+[13] nested LinearLayout spec propagation
+  PASS: mid EXACTLY 960 from weight
+  PASS: leaf inherits mid's EXACTLY height (spec propagation)
+[14] GONE children excluded from weight distribution
+  PASS: visible child takes the FULL 1920 (GONE skipped, AOSP count law)
+RESULT: 24 checks, 0 failures

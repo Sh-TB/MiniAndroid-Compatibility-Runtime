@@ -876,6 +876,7 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	s36_layer_list_decode_test \
 	s37_cpufreq_dynamic_law_test \
 	s38_image_pipeline_law_test \
+	s42_default_measure_content_law_test \
 	s39_activity_title_law_test \
 	s40_toolbar_layout_law_test \
 	s_c10_hardware_pm_law_test \

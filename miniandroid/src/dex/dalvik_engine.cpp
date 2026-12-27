@@ -48,6 +48,7 @@
 #include "../jni/jni_bridge.h"
 #include "../jni/dlopen_exec.h"  // #371 CLOSEOUT S-2: real native execution layer
 #include "../fonts/text_shaper.h"  // F-NEW-344: getDesiredWidth via the SAME
+#include "../framework/default_measure_content.h"  // F-NEW-880 (S42): the default-measure CONTENT law
                                    // shaper the drawText replay uses — the
                                    // single source of truth (box == pixels).
 #include <nlohmann/json.hpp>  // F-NEW-243: org.json real laws (ordered_json)
@@ -74254,7 +74255,7 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     auto spec_mode = [](int32_t s) -> int32_t {
                         return (int32_t)(((uint32_t)s) >> 30);
                     };
-                    auto default_size = [&](int32_t s) -> int32_t {
+                    auto default_size = [&](int32_t s, bool width_axis) -> int32_t {
                         int32_t mm = spec_mode(s);
                         int32_t view_default =
                             (mm == 1 || mm == 2) ? spec_size(s) : 0;
@@ -74270,10 +74271,34 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                              n->class_desc.compare(
                                  n->class_desc.size() - 7, 7, "/Space;") == 0))
                             return mm == 1 ? spec_size(s) : 0;
+                        // ── F-NEW-880 (S42, #599) — the default-measure
+                        // CONTENT law: AT_MOST answers
+                        // min(specSize, content) where content =
+                        // max(text extent via TextShaper at the node's own
+                        // text size, direct children's measured max) +
+                        // padding. The superseded bound-taking arm answered
+                        // the full specSize (the CPU Stats pre-gather
+                        // window defect: the wrap_content nav button
+                        // answered 1080 under AT_MOST|1080, the Toolbar's
+                        // DEX onMeasure derived the title spec from it, and
+                        // the title stayed 0-wide until the icon gather).
+                        // EXACTLY/UNSPECIFIED keep the arms above; the
+                        // F-NEW-874 intrinsic (ui_graphics copy) and the
+                        // Space law above keep their priority.
+                        if (mm == 2) {
+                            const int content =
+                                framework::default_measure_content(
+                                    n, width_axis,
+                                    [view_shadow](uint32_t cid) ->
+                                    const framework::ViewShadow::ViewNode* {
+                                        return view_shadow->find_node(cid);
+                                    });
+                            return std::min(content, spec_size(s));
+                        }
                         return view_default;
                     };
-                    n->dex_measured_w = default_size(args[1].int_val);
-                    n->dex_measured_h = default_size(args[2].int_val);
+                    n->dex_measured_w = default_size(args[1].int_val, true);
+                    n->dex_measured_h = default_size(args[2].int_val, false);
                     n->dex_measure_valid = true;
                     n->measured_width = n->dex_measured_w;
                     n->measured_height = n->dex_measured_h;
@@ -74360,18 +74385,43 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                          cn->class_desc.compare(
                                              cn->class_desc.size() - 7, 7,
                                              "/Space;") == 0);
+                                    // F-NEW-880 (S42, #599): the CONTENT law
+                                    // — AT_MOST answers
+                                    // min(specSize, content) (text extent /
+                                    // children max + padding); the
+                                    // superseded bound-taking answered the
+                                    // full spec size.
+                                    auto fnew880_child = [&](bool width_axis,
+                                                             int32_t spec)
+                                        -> int32_t {
+                                        const int content =
+                                            framework::default_measure_content(
+                                                cn, width_axis,
+                                                [view_shadow](uint32_t c2) ->
+                                                const framework::ViewShadow::ViewNode* {
+                                                    return view_shadow->find_node(c2);
+                                                });
+                                        return std::min(content,
+                                                        spec & 0x3FFFFFFF);
+                                    };
                                     cn->dex_measured_w =
                                         (is_space && mmw != 1)
                                             ? 0
-                                            : ((mmw == 1 || mmw == 2)
+                                            : (mmw == 1
                                                    ? (cw & 0x3FFFFFFF)
-                                                   : 0);
+                                                   : (mmw == 2
+                                                          ? fnew880_child(
+                                                                true, cw)
+                                                          : 0));
                                     cn->dex_measured_h =
                                         (is_space && mmh != 1)
                                             ? 0
-                                            : ((mmh == 1 || mmh == 2)
+                                            : (mmh == 1
                                                    ? (ch & 0x3FFFFFFF)
-                                                   : 0);
+                                                   : (mmh == 2
+                                                          ? fnew880_child(
+                                                                false, ch)
+                                                          : 0));
                                     cn->dex_measure_valid = true;
                                     cn->measured_width = cn->dex_measured_w;
                                     cn->measured_height = cn->dex_measured_h;

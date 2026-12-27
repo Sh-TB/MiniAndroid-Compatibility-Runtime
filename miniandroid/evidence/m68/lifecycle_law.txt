@@ -1,0 +1,19 @@
+── G07 §10: canonical launch sequence ───────────────────────────
+── G07 §10: finish cascade order ─────────────────────────────────
+── G07 §10: hostile transitions rejected + recorded ─────────────
+── G07 §10: restart law (STOPPED → STARTED) ──────────────────────
+── G07 §8: MessageQueue (when, seq) ordering law ─────────────────
+[QUEUE] Runnable id=101 enqueued (delay=1000ms, ready_at=1000ms virtual, queue_depth=1, source=A)
+[QUEUE] Runnable id=102 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=2, source=B)
+[QUEUE] Runnable id=102 dequeued (ready_at=0ms <= now=100ms virtual, thread=main)
+[QUEUE] Runnable id=101 dequeued (ready_at=1000ms <= now=1000ms virtual, thread=main)
+[QUEUE] Runnable id=201 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=1, source=A)
+[QUEUE] Runnable id=202 enqueued (delay=0ms, ready_at=0ms virtual, queue_depth=2, source=B)
+[QUEUE] Runnable id=203 enqueued (delay=400ms, ready_at=400ms virtual, queue_depth=3, source=C)
+[QUEUE] Runnable id=201 dequeued (ready_at=0ms <= now=400ms virtual, thread=main)
+[QUEUE] Runnable id=202 dequeued (ready_at=0ms <= now=400ms virtual, thread=main)
+[QUEUE] Runnable id=203 dequeued (ready_at=400ms <= now=400ms virtual, thread=main)
+── G09 §6: corpus-derived boot/finish law (FIND-G09-LC-001) ─────
+════════════════════════════════════════════════════
+RESULT: 25 checks, 0 failures
+LIFECYCLE LAW: ALL PASS
