@@ -3937,11 +3937,21 @@ bool DalvikExecutionEngine::execute_sget_object(uint32_t pc, InstructionTrace& t
                 // F-NEW-393 (CONT-86): AOSP ByteOrder law — LITTLE_ENDIAN /
                 // BIG_ENDIAN are non-null singletons (OpenJDK ByteOrder.java);
                 // org.andstatus.game2048's Lb8;.<init> reads both to build
-                // its endian views. Materialize with ordinal 0/1 (cached per
-                // static_key; nativeOrder() answers the LITTLE_ENDIAN one on
-                // this aarch64 device model).
+                // its endian views. Materialize with the OPENJDK ORDINALS
+                // (S638 #637: BIG_ENDIAN declared first → ordinal 0,
+                // LITTLE_ENDIAN → ordinal 1 — the S108 ROOT-022 int table
+                // already spells exactly this mapping). The pre-S638 code
+                // stored the INVERSE (LITTLE→0/BIG→1) while the buffer
+                // laws' __bb_order__ convention is 0 = BIG_ENDIAN (the
+                // OpenJDK default set by allocate/wrap); nothing read the
+                // field before the S638 order-aware get family, so the
+                // inversion was invisible — now corrected so
+                // order(ByteOrder.X) records the value the get* laws
+                // assemble by. nativeOrder() still answers the
+                // LITTLE_ENDIAN singleton on this little-endian device
+                // model (unchanged).
                 const int bo_ord =
-                    field_res.field_name == "LITTLE_ENDIAN" ? 0 : 1;
+                    field_res.field_name == "BIG_ENDIAN" ? 0 : 1;
                 uint32_t bo_id = heap_.allocate("Ljava/nio/ByteOrder;", pc, 0);
                 heap_.set_object_field(bo_id, "ordinal",
                                        DalvikValue::make_int(bo_ord));
