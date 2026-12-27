@@ -256,7 +256,9 @@ int main() {
     //    M1 AT_MOST|1080 → min(intrinsic 10, 1080) = 10 (was: 1080);
     //    M2 EXACTLY|147  → 147 (the spec wins);
     //    M3 height AT_MOST|200 with EXACTLY|147 width → (147, 10);
-    //    M4 a NON-image view under AT_MOST|1080 keeps getDefaultSize 1080.
+    //    M4 a NON-image view under AT_MOST|1080 answers the F-NEW-880 (S42)
+//      content law — min(specSize, content=0) = 0 (the superseded
+//      bound-taking answered 1080).
     {
         // ensure the node carries image state (R4 left res/B3.png bound)
         const flw::ViewShadow::ViewNode* pre =
@@ -297,7 +299,12 @@ int main() {
                "measured " + std::to_string(n ? n->measured_width : -1) + "x" +
                    std::to_string(n ? n->measured_height : -1) +
                    " (EXACTLY|147, min(10, AT_MOST|200))");
-        // M4: a plain non-image view keeps getDefaultSize (specSize)
+        // M4 (F-NEW-880/S42 row update): a plain non-image view with NO
+        // text, children or padding answers the CONTENT law under
+        // AT_MOST — min(specSize, content=0) = 0. The row previously
+        // codified the superseded bound-taking (AT_MOST → specSize 1080)
+        // as the "unchanged law"; F-NEW-880 supersedes it (the #599 CPU
+        // Stats pre-gather root).
         uint32_t plain = heap.allocate("Ll/y;", 0, 0);
         bool okm4 = bridge(engine, "Landroid/view/View;", "measure",
                            {DalvikValue::make_object(plain, "Ll/y;"),
@@ -305,11 +312,15 @@ int main() {
                             DalvikValue::make_int(kAtMost | 1080)},
                            out);
         const flw::ViewShadow::ViewNode* np = vs ? vs->find_node(plain) : nullptr;
-        record("m4_non_image_view_keeps_default",
-               okm4 && np && np->measured_width == 1080,
+        record("m4_non_image_view_content_law",
+               okm4 && np && np->measured_width == 0 &&
+                   np->measured_height == 0,
                "plain Ll/y; measured " +
-                   std::to_string(np ? np->measured_width : -1) +
-                   " (getDefaultSize AT_MOST → specSize, unchanged law)");
+                   std::to_string(np ? np->measured_width : -1) + "x" +
+                   std::to_string(np ? np->measured_height : -1) +
+                   " (F-NEW-880 content law: AT_MOST → min(specSize, "
+                   "content=0); the superseded bound-taking answered "
+                   "1080x1080)");
     }
 
     std::cout << (g_fail == 0 ? "ALL PASS" : "FAILURES") << " (" << g_pass

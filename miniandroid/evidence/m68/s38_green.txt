@@ -1,0 +1,16 @@
+== s38_image_pipeline_law (F-NEW-872 + F-NEW-873, #599) ==
+  PASS  a1_obfuscated_chain_is_image_view — Ll/x; → AppCompatImageButton → ImageButton → ImageView
+  PASS  a2_framework_edge_image_button — framework table edge ImageButton → ImageView
+  PASS  a3_negative_control_layout — Ll/y; → LinearLayout is NOT an image view
+  PASS  a4_self_identity — ImageView IS-A ImageView
+  PASS  r0_fixture_bitmap_stored — bmp obj#7 src=res/B2.png
+  PASS  r1_bitmap_field_routes_real_pipeline — node image_bitmap_object=7 src_drawable_path=res/B2.png
+  PASS  r2_mbitmap_field_routes_real_pipeline — node image_bitmap_object=7
+  PASS  r3_no_probeable_field_stays_blocked — blocked_events 0 → 1 (honest frontier, no fake pass)
+  PASS  r4_replace_law_last_writer_wins — src_drawable_path=res/B3.png
+  PASS  m0_image_state_present_for_measure — image_bitmap_object=12
+  PASS  m1_atmost_caps_at_intrinsic — measured 10x10 (intrinsic 10x10, was 1080x1080 pre-law)
+  PASS  m2_exactly_takes_spec_size — measured 147x147
+  PASS  m3_mixed_specs_per_axis — measured 147x10 (EXACTLY|147, min(10, AT_MOST|200))
+  PASS  m4_non_image_view_content_law — plain Ll/y; measured 0x0 (F-NEW-880 content law: AT_MOST → min(specSize, content=0); the superseded bound-taking answered 1080x1080)
+ALL PASS (14/14)

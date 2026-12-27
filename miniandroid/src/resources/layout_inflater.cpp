@@ -4551,6 +4551,15 @@ std::pair<int, int> LayoutInflater::measure_node_raw(
             // measures them at the available size.
             if (n->aosp_default_measure && content_w == 0 && content_h == 0 &&
                 n->src_drawable_path.empty() && n->image_drawable_path.empty()) {
+                // ── F-NEW-880 (S42, #599) note: the CONTENT law supersedes
+                // the bound-taking at the DEX-measure DEFAULT sites (the
+                // bridge direct/S109 laws + the ViewShadow measure arm —
+                // the five dispatch sites of the law). THIS inflater F8 arm
+                // is deliberately NOT one of them: it serves the window's
+                // XML measure pass for custom views with no onMeasure and
+                // no content model, where AOSP View.getDefaultSize answers
+                // the spec size (the org.billthefarmer.scope evidence) —
+                // the arm stays the AOSP law here.
                 if (sw.mode != M_UNSPEC)
                     content_w = std::max(0, sw.size - hpad);
                 if (sh.mode != M_UNSPEC)

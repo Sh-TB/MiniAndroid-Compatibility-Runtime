@@ -1,0 +1,12 @@
+== s42_default_measure_content_law (F-NEW-880, #599) ==
+  PASS  c0_fixture_text_state — text='CPU 0: 12%' text_size_px=40
+  PASS  c1_text_content_caps_atmost — measured_w 230 == shaped extent 230 (was the 1080 bound pre-law)
+  PASS  c2_text_height_is_block_height — measured_h 48 == block height 48 (was the 1920 bound pre-law)
+  PASS  c3_exactly_takes_spec_size — measured 500x300 (EXACTLY unchanged)
+  PASS  c4_unspecified_suggested_minimum — measured 0x0 (UNSPECIFIED unchanged)
+  PASS  c5_contentless_view_answers_zero — measured 0x0 (the superseded bound-taking answered 1080x1920 — the #599 CPU Stats pre-gather root)
+  PASS  c6_padding_adds_to_content — measured 250x64 == extent 230x48 + padding 20x16
+  PASS  c7_children_measured_max — measured 250x160 == children max 240x150 + padding 10x10
+  PASS  c8_space_law_priority_kept — measured 0x0 (ROOT-064: AT_MOST → 0 even with text — the Space law runs BEFORE the content law)
+  PASS  c9_hint_fallback_content — measured_w 291 == hint extent 291
+ALL PASS (10/10)
