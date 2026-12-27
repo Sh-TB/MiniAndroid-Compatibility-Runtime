@@ -39876,6 +39876,23 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
     park_drain_last_depth_ = (saved_drain_depth < 1) ? 1 : saved_drain_depth;
     bool ran = try_recursive_invoke(rcls, "run", run_args, run_ret, run_res,
                                     "()V");
+    // M70 (#599 P0 observability): preserve the worker body's api rows —
+    // run_res is local and was discarded whole. Bounded so a runaway
+    // polling worker cannot grow the run's memory (the ring cap doctrine).
+    {
+        static constexpr size_t kDrainedApiCap = 20000;
+        for (const auto& t : run_res.api_call_traces) {
+            if (drained_body_api_traces_.size() >= kDrainedApiCap) break;
+            drained_body_api_traces_.push_back(t);
+        }
+        static thread_local uint64_t m70_diag = 0;
+        if (m70_diag++ < 24)
+            std::cerr << "[M70-DRAIN-API] body o" << thread_oid << " ("
+                      << rcls << ") collected "
+                      << run_res.api_call_traces.size()
+                      << " api rows (total " << drained_body_api_traces_.size()
+                      << ")" << std::endl;
+    }
     park_drain_last_depth_ = saved_drain_depth;
     if (ts_shadow) ts_shadow->set_active_drained_thread(saved_active_thread);
     if (park_yield_pending_) {
@@ -45085,6 +45102,20 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             (method.rfind("set", 0) == 0 || method == "addAction" ||
              method == "addPerson" || method == "addExtras" ||
              method == "extend")) {
+            // M70 (#599 G1 store observability — the builder-capture law):
+            // AOSP Notification$Builder stores every set*() payload in its
+            // own fields and build() copies them onto the Notification
+            // (Notification.java: mContentTitle/mContentText/... →
+            // n.contentTitle/n.contentText/...). The old law returned
+            // fluent-this but DISCARDED the payload, so the built
+            // Notification carried nothing but __from_builder__ and every
+            // downstream consumer (the F-NEW-695 notify-store title scan)
+            // saw an empty object. Capture arg[1] under the AOSP-derived
+            // field name; build() copies the captured fields verbatim.
+            if (args.size() >= 2) {
+                heap_.set_object_field(args[0].object_id,
+                                       "n_" + method, args[1]);
+            }
             result = args[0];  // fluent: return THIS (AOSP Builder law)
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -45096,6 +45127,16 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                                                pc_, 0);
             heap_.set_object_field(notif_id, "__from_builder__",
                                    DalvikValue::make_int(1));
+            // M70: copy every captured builder payload onto the built
+            // Notification (the AOSP build() field-copy law).
+            if (const auto* bo = heap_.get(args[0].object_id)) {
+                for (const auto& [bfn, bfv] : bo->fields) {
+                    if (bfn.rfind("n_", 0) == 0 &&
+                        bfv.type != DalvikType::VOID_) {
+                        heap_.set_object_field(notif_id, bfn, bfv);
+                    }
+                }
+            }
             result = DalvikValue::make_object(notif_id,
                                               "Landroid/app/Notification;");
             status = ApiCallTrace::Status::IMPLEMENTED;
@@ -102256,10 +102297,40 @@ measure_cm_done:;
                 notify_store()[f695_pkg][f695_id] = f695_n;
                 std::string f695_title;
                 if (const auto* nobj = heap_.get(f695_n)) {
-                    for (const auto& [fn, fv] : nobj->fields)
-                        if (fv.type == DalvikType::STRING_REF &&
-                            fv.string_val.size() > f695_title.size())
-                            f695_title = fv.string_val;
+                    // M70 (#599 G1 store observability — F-NEW-695b): the
+                    // content title must be observable in the NOTIFY
+                    // receipts. The old scan read only DIRECT STRING_REF
+                    // fields on the Notification object, but the title an
+                    // app sets through NotificationCompat.Builder lands
+                    // as an OBJECT_REF to a heap String (field "value"),
+                    // so the CPU Stats receipts printed an empty title.
+                    // Follow the heap-string convention ("sb_value" /
+                    // "value" / "__string_value__" — the same ladder the
+                    // bridge string laws use) one level deep.
+                    auto f695_text_of =
+                        [&](const DalvikValue& v) -> std::string {
+                        if (v.type == DalvikType::STRING_REF && !v.is_null)
+                            return v.string_val;
+                        if (v.type == DalvikType::OBJECT_REF &&
+                            v.object_id != 0 &&
+                            heap_.has_object(v.object_id)) {
+                            for (const char* f695_sf :
+                                 {"sb_value", "value", "__string_value__"}) {
+                                auto f695_sv = heap_.get_object_field(
+                                    v.object_id, f695_sf);
+                                if (f695_sv.has_value() &&
+                                    f695_sv->type == DalvikType::STRING_REF &&
+                                    !f695_sv->is_null)
+                                    return f695_sv->string_val;
+                            }
+                        }
+                        return {};
+                    };
+                    for (const auto& [fn, fv] : nobj->fields) {
+                        std::string f695_t = f695_text_of(fv);
+                        if (f695_t.size() > f695_title.size())
+                            f695_title = f695_t;
+                    }
                 }
                 if (f695_title.size() > 80) f695_title.resize(80);
                 miniandroid::diagnostics::FileIoTrace::instance().record(

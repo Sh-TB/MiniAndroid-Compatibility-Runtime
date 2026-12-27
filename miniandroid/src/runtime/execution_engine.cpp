@@ -531,6 +531,39 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
         // render downgrades to no capture + explicit failure record.
         if (stage_render_frame(result, config)) {
             stage_capture_output(result, config, /*final_pass=*/true);
+            // M70 (#599 P0 observability): merge the DRAINED-BODY api rows
+            // (worker-thread calls: the GatherThread's notify/cancel/
+            // channel family) into api_calls.json at the final pass. The
+            // first dump (inside stage_execute_application_real_dalvik)
+            // ran BEFORE the interaction stages — every frame-sequence
+            // service delivery was invisible to the ground-truth file
+            // (the 2026-12-25 #599/#776 recorded gap). Read-merge-rewrite:
+            // ONE ground-truth file, no format change, the drained rows
+            // appended with renumbered sequences.
+            if (config.dump_api_trace) {
+                const auto& drained =
+                    dalvik_engine_.drained_body_api_traces();
+                if (!drained.empty()) {
+                    nlohmann::json merged = nlohmann::json::array();
+                    std::ifstream ain(config.output_directory +
+                                      "/api_calls.json");
+                    if (ain) {
+                        try {
+                            ain >> merged;
+                        } catch (...) {
+                            merged = nlohmann::json::array();
+                        }
+                    }
+                    uint64_t base_seq = merged.size();
+                    for (auto t : drained) {
+                        t.sequence = base_seq++;
+                        merged.push_back(t.to_json());
+                    }
+                    std::ofstream aout(config.output_directory +
+                                       "/api_calls.json");
+                    if (aout) aout << merged.dump(1) << std::endl;
+                }
+            }
         } else {
             std::cerr << "[P1-6-RENDER] final render FAILED — screenshot"
                       << " re-capture SKIPPED (stale framebuffer not"
