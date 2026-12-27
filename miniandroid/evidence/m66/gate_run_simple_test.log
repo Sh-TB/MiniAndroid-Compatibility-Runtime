@@ -1,0 +1,19 @@
+=========================================
+MiniAndroid Runtime v0.1 - Unit Tests
+EXP-001: HelloWorld Loader
+=========================================
+
+[TEST] Testing API Stubs...
+  [PASS] Bundle operations
+  [PASS] TextView operations
+  [PASS] Activity operations
+[TEST] Testing Trace Engine...
+  [PASS] Trace Engine operations
+[TEST] Testing Paint & Canvas...
+  [PASS] Paint & Canvas operations
+[TEST] Testing View Hierarchy...
+  [PASS] View hierarchy operations
+
+=========================================
+Test Results: 4 passed, 0 failed
+=========================================

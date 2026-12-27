@@ -1,0 +1,17 @@
+== batch build 08:57:20 tree=986569d5f ==
+BATCH_BUILD: TIMEOUT_OR_FAIL rc=124
+GATE simple_test: PASS rc=0
+GATE s130_laws_test: PASS rc=0
+GATE gp582_engine_probe_test: PASS rc=0
+GATE w15_dalvik_lit_from16_law_test: PASS rc=0
+GATE lifecycle_law_test: PASS rc=0
+GATE input_pipeline_law_test: PASS rc=0
+GATE linear_layout_law_test: PASS rc=0
+GATE t280_rectf_choreo_law_test: PASS rc=0
+GATE s637_ime_byteplane_law_test: NO_BINARY
+GATE s597_menu_subsystem_law_test: NO_BINARY
+GATE s262_menu_subsystem_test: NO_BINARY
+GATE s41_options_menu_law_test: NO_BINARY
+GATE s250_dialog_lifecycle_contract_test: NO_BINARY
+2c465969d67f4d4736d46b1c3e99f5eecad9d208f6ab932b2ae2538b4a10118f  build/miniandroid
+ALL_GATES_DONE 09:37:21

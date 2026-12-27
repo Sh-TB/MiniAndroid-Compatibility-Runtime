@@ -1,0 +1,19 @@
+── S262 options-menu battery (ENG-116) ──
+── S262 (ENG-116) options-menu store battery ──
+  PASS: handles_class claims the menu family
+  PASS: handles_class does NOT claim non-menu classes
+  PASS: menu.add mints a MenuItemImpl object (item 1)
+  PASS: menu.add mints a DISTINCT MenuItemImpl (item 2)
+  PASS: getItemId returns the add-time id
+  PASS: setTitle accepted
+  PASS: the store carries the mutation (same object identity)
+  PASS: add_item (engine entry) mints an item oid
+  PASS: entry_for_item resolves id/title/icon (tap-dispatch source)
+  PASS: menu_for_item routes the tap dispatch to the owning menu
+  PASS: findItem(id) returns the exact item object
+  PASS: size() == 3 after three adds
+  PASS: getItem(2) returns the engine-minted item
+[W39-REMOVE] clear menu=1
+  PASS: clear() accepted
+  PASS: clear() empties the store
+── RESULT: 15 passed, 0 failed ──

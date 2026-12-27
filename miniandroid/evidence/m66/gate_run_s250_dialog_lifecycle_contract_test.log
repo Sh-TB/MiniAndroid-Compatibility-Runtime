@@ -1,0 +1,19 @@
+== s250_dialog_lifecycle_contract ==
+[DIALOG] create() -> dialog obj=1 title=""
+  PASS  ws7_create_yields_dialog — create() → dialog obj#1
+  PASS  ws7_setters_store_listeners — all three setters dispatch
+  PASS  ws7_listener_ids_stored — listener ids kept on DialogWindow (was: discarded)
+[DIALOG-LAYOUT] frame=(80,936 920x48) items=0 title="" msg_lines=1
+[DIALOG] show() obj=1 decor_root=0 items=0
+  PASS  ws7_show_arms_onshow_once — show() armed OnShow
+  PASS  ws7_onshow_exactly_once — drained once, then empty
+[DIALOG] dismiss() obj=1
+  PASS  ws7_dismiss_arms_ondismiss — dismiss() armed OnDismiss
+  PASS  ws7_ondismiss_once — drained once
+[DIALOG] create() -> dialog obj=2 title=""
+[DIALOG] dismiss() obj=2
+  PASS  ws7_cancel_oncancel_then_ondismiss — cancel() → onCancel THEN onDismiss, each once (AOSP two-message law)
+[DIALOG-LAYOUT] frame=(80,936 920x48) items=0 title="" msg_lines=1
+[DIALOG] show() obj=3 decor_root=0 items=0
+  PASS  p10_builder_show_returns_dialog — Builder.show() -> dialog obj#3, showing=true
+== 9 passed / 0 failed ==

@@ -1,0 +1,5 @@
+S597 W39/W40 menu-subsystem law battery
+[W39-REMOVE] removeItem menu=1
+[W39-REMOVE] removeGroup menu=1
+[W39-REMOVE] clear menu=1
+S597 W39/W40 battery: 29 checks, 0 failures
