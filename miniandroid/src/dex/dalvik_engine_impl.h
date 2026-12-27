@@ -2325,6 +2325,25 @@ public:
     // alias identity, run <init>()V once. Declared here because S186i
     // removed the S186h call sites+decl; the W15 re-apply restores both.
     void realinit_fragment_manager_singleton(uint32_t fm_oid);
+    // C10b (M69, #373): is the REAL androidx fragment chain live and
+    // ATTACHED for this receiver? The walk: [activity].mFragments
+    // (FragmentController) -> .mHost (FragmentHostCallback) ->
+    // .mFragmentManager (FragmentManagerImpl) -> .mHost != null (set by
+    // attachController — the context-available listener path that runs
+    // from ComponentActivity.onCreate). TRUE means the S89 F-NEW-188
+    // singleton premise ("the engine constructs FragmentActivity via the
+    // shadow without the HostCallbacks chain") is OBSOLETE for this
+    // receiver and the honest answer is the receiver's OWN DEX chain.
+    // `from_controller` starts the walk at the FragmentController
+    // receiver instead of the FragmentActivity receiver.
+    bool real_fragment_chain_attached(uint32_t recv_oid,
+                                      bool from_controller) const;
+    // C10b (M69, #373): the same walk, returning the REAL FragmentManager
+    // oid (0 when the chain is absent or not attached). The bridge site
+    // (bridge_to_api) cannot execute the DEX body — it answers the real
+    // FM from the chain directly instead of the singleton.
+    uint32_t real_fragment_chain_fm(uint32_t recv_oid,
+                                     bool from_controller) const;
 
     // F-NEW-249 (CONT-6): STABLE CLASS-TOKEN IDENTITY LAW for
     // Object.getClass. ART returns the SAME java.lang.Class instance for a

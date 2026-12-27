@@ -6162,6 +6162,29 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
          method == "getSupportFragmentManager") ||
         (class_name.find("FragmentActivity") != std::string::npos &&
          method == "getSupportFragmentManager")) {
+        // ── C10b (M69, #373): the REAL-CHAIN answer at the bridge ──────
+        // The bridge cannot execute the DEX body; when the receiver's
+        // real androidx fragment chain is live and ATTACHED (see the
+        // invoke-layer twin's law comment — BatteryIndicator 26016
+        // live-proof: attachController wrote mHost on the real FM while
+        // the singleton handed out here carried mHost==null →
+        // enqueueAction ISE "FragmentManager has not been attached to a
+        // host."), answer the REAL FragmentManager from the chain. The
+        // singleton stays ONLY for receivers without the chain (the S89
+        // corpus shape — byte-identical behavior preserved).
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF) {
+            const bool from_controller_b =
+                class_name == "Landroidx/fragment/app/FragmentController;";
+            const uint32_t real_fm_b = real_fragment_chain_fm(
+                args[0].object_id, from_controller_b);
+            if (real_fm_b != 0) {
+                result = DalvikValue::make_object(
+                    real_fm_b, "Landroidx/fragment/app/FragmentManager;");
+                last_invoke_return_ = result;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
         DalvikValue sfm = get_or_create_singleton(
             "Landroidx/fragment/app/FragmentManager;");
         // S186h F-NEW-188c: obfuscated-FM real-init (same law as the

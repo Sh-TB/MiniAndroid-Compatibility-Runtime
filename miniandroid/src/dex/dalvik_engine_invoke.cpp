@@ -1850,6 +1850,31 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     if (method_name == "getSupportFragmentManager" &&
         (declaring_class == "Landroidx/fragment/app/FragmentController;" ||
          declaring_class == "Landroidx/fragment/app/FragmentActivity;")) {
+        // ── C10b (M69, #373): the REAL-CHAIN fall-through ──────────────
+        // The S89-era singleton premise ("the engine constructs
+        // FragmentActivity via the shadow without the HostCallbacks
+        // chain → the DEX body NPEs") is OBSOLETE for any receiver
+        // whose real androidx chain executed and ATTACHED
+        // (FragmentActivity.<init> built mFragments; the
+        // context-available listener fired from ComponentActivity.
+        //onCreate → FragmentController.attachHost →
+        // FragmentManager.attachController wrote mHost — live-proven on
+        // BatteryIndicator 26016: attachController wrote mHost on the
+        // REAL FragmentManagerImpl obj#163 while this intercept handed
+        // the app the F-NEW-188 singleton obj#487 with mHost==null, so
+        // BackStackRecord.commitInternal → enqueueAction threw ISE
+        // "FragmentManager has not been attached to a host."). When the
+        // chain is attached, the honest AOSP answer is the receiver's
+        // OWN DEX body — fall through and let it run. The singleton
+        // answer stays ONLY for receivers without the chain (the S89
+        // corpus shape — byte-identical behavior preserved).
+        const bool from_controller =
+            declaring_class == "Landroidx/fragment/app/FragmentController;";
+        const bool c10b_real_chain =
+            !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            real_fragment_chain_attached(args[0].object_id,
+                                         from_controller);
+        if (!c10b_real_chain) {
         return_val = get_or_create_singleton(
             "Landroidx/fragment/app/FragmentManager;");
         // S186h F-NEW-188c: make the singleton REAL for R8-obfuscated
@@ -1869,6 +1894,18 @@ bool DalvikExecutionEngine::try_recursive_invoke(
         last_invoke_return_ = return_val;
         recursion_depth_--;
         return true;
+        }
+        static thread_local uint64_t c10b_fallthrough_log = 0;
+        if (c10b_fallthrough_log < 8) {
+            ++c10b_fallthrough_log;
+            std::cerr << "[C10B-REALCHAIN] getSupportFragmentManager "
+                         "falling through to the REAL DEX chain (receiver "
+                         "obj#"
+                      << (args.empty() ? 0 : args[0].object_id)
+                      << ", declaring " << declaring_class << ")"
+                      << std::endl;
+        }
+        // fall through: the DEX method lookup below runs the real body.
     }
     // F-C4-615b: forward declaration — the instance-independent real-FM
     // resolver (defined near the S186h realinit below).
@@ -4595,43 +4632,32 @@ bool DalvikExecutionEngine::try_recursive_invoke(
         return false;
     }
 
-    // EXP-058: EmojiInputFilter.<init> loops when correct register sizes
-    // are used — the constructor calls super() which resolves back to
-    // itself via incorrect overload resolution. Short-circuit.
-    if (class_descriptor.find("EmojiInputFilter") != std::string::npos &&
-        method_name == "<init>") {
-        log("⏭️ STUB-ONLY: " + class_descriptor + "." + method_name +
-            " — skipping (constructor loop)");
-        recursion_depth_--;
-        return false;
-    }
-
-    // EXP-058: EmojiTextViewHelper$HelperInternal19.<init> also loops.
-    if (class_descriptor.find("HelperInternal19") != std::string::npos &&
-        method_name == "<init>") {
-        log("⏭️ STUB-ONLY: " + class_descriptor + "." + method_name +
-            " — skipping (constructor loop)");
-        recursion_depth_--;
-        return false;
-    }
-
-    // EXP-058: EmojiTextViewHelper$SkippingHelper19.<init> also loops.
-    if (class_descriptor.find("SkippingHelper19") != std::string::npos &&
-        method_name == "<init>") {
-        log("⏭️ STUB-ONLY: " + class_descriptor + "." + method_name +
-            " — skipping (constructor loop)");
-        recursion_depth_--;
-        return false;
-    }
-
-    // EXP-058: EmojiTextViewHelper$HelperInternal.<init> also loops.
-    if (class_descriptor.find("HelperInternal;") != std::string::npos &&
-        method_name == "<init>") {
-        log("⏭️ STUB-ONLY: " + class_descriptor + "." + method_name +
-            " — skipping (constructor loop)");
-        recursion_depth_--;
-        return false;
-    }
+    // ── C10 (M69, #373) — the four EXP-058 name-based constructor
+    // suppression gates are REMOVED (EmojiInputFilter / HelperInternal19
+    // / SkippingHelper19 / HelperInternal). The gates refused the
+    // constructor dispatch BY CLASS-NAME SUBSTRING before the class
+    // lookup, so every consumer received a zero-filled object:
+    // BatteryIndicator's EmojiTextViewHelper$SkippingHelper19.<init>
+    // (TextView) was stubbed → mHelperDelegate never assigned →
+    // HelperInternal19.setEnabled on a null → the ActionBar family of
+    // NPEs ("ActionBar is null", 2→0 after the fix, WindowDecorActionBar
+    // 0→10, non-white pixels 0→2981, the `CURRENT INFO` title renders —
+    // the #373 2026-12-26 C10 report, reproduced on this tree in M69).
+    //
+    // THE LAW (the repository's own universal rule, documented at the
+    // F-058-R/F-C4-590 removals above): a loop guard may only fire on a
+    // GENUINE CYCLE — the same (class, method) re-entered while an
+    // earlier frame of it is still active. A class-name <init> gate is
+    // not a cycle guard. The "constructor loop" these gates papered
+    // over was the OLD overload-resolution bug, fixed generically since
+    // (F-023 exact-descriptor law, F-056 descriptor-aware cycle keys,
+    // M3-19/F-017 active-cycle receiver-identity keys — a ctor re-entry
+    // on the SAME receiver is legal delegation and is exempt from the
+    // active-cycle stub per the F-023 ctor-chain exemption).
+    // MAX_RECURSION_DEPTH (2048) remains the backstop; the F-C4-543
+    // per-key active-depth map remains the genuine-cycle guard. No
+    // arbitrary class-name constructor suppression remains for these
+    // cases (pinned by c10_constructor_execution_law_test).
 
     // F-058-R (CONT-46): the Preconditions.checkNotNull stub-only gate is
     // REMOVED — again. The EXP-058-era name gate refused DEX dispatch for
@@ -4674,8 +4700,9 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     // pc=5 `context.obtainStyledAttributes on a null` → the ×2
     // AppCompatTextHelper/ActivitySplashBinding splash family. AOSP law:
     // constructors are resolved by (name, proto) and always run.
-    // (Historical gates EmojiInputFilter/HelperInternal19/SkippingHelper19/
-    // HelperInternal above are Telegram-app-specific spellings — kept.)
+    // (The sibling name-gates EmojiInputFilter/HelperInternal19/
+    // SkippingHelper19/HelperInternal were REMOVED by C10/M69 — see the
+    // C10 law block above; same rationale, same universal cycle law.)
     // EXP-058 Generic guard → M3 FIX-M3-009 (§19 ACTIVE-CYCLE LAW).
     //
     // The old guard counted LIFETIME invocations of each (class, method) and

@@ -369,6 +369,57 @@ const std::string& w14_resolve_real_fm_class(
     return g_w14_resolved_real_fm_class_;
 }
 
+// ── C10b (M69, #373): the real androidx fragment chain walk ──────────────
+// See the declaration comment in dalvik_engine_impl.h. The field keys are
+// the S134 qualified keys the DEX iput path writes for DEX-defined
+// (androidx) classes; the bare-name legacy mirror is the fallback (the
+// dual-write law keeps both fed).
+bool DalvikExecutionEngine::real_fragment_chain_attached(
+    uint32_t recv_oid, bool from_controller) const {
+    return real_fragment_chain_fm(recv_oid, from_controller) != 0;
+}
+
+uint32_t DalvikExecutionEngine::real_fragment_chain_fm(
+    uint32_t recv_oid, bool from_controller) const {
+    if (recv_oid == 0 || !heap_.has_object(recv_oid)) return 0;
+    auto obj_field = [&](uint32_t oid,
+                         const char* key) -> uint32_t {
+        auto v = heap_.get_object_field(oid, key);
+        if (v && v->type == DalvikType::OBJECT_REF && v->object_id != 0 &&
+            heap_.has_object(v->object_id))
+            return v->object_id;
+        return 0;
+    };
+    uint32_t host = 0;
+    if (from_controller) {
+        host = obj_field(
+            recv_oid, "Landroidx/fragment/app/FragmentController;->mHost");
+        if (!host)
+            host = obj_field(recv_oid, "mHost");
+        if (!host) return 0;
+    } else {
+        const uint32_t controller = obj_field(
+            recv_oid, "Landroidx/fragment/app/FragmentActivity;->mFragments");
+        const uint32_t controller2 =
+            controller ? controller : obj_field(recv_oid, "mFragments");
+        if (!controller2) return 0;
+        host = obj_field(
+            controller2, "Landroidx/fragment/app/FragmentController;->mHost");
+        if (!host) host = obj_field(controller2, "mHost");
+        if (!host) return 0;
+    }
+    const uint32_t fm = obj_field(
+        host, "Landroidx/fragment/app/FragmentHostCallback;->mFragmentManager");
+    const uint32_t fm2 = fm ? fm : obj_field(host, "mFragmentManager");
+    if (!fm2) return 0;
+    // attachController wrote mHost (the "attached" marker enqueueAction
+    // checks on AOSP).
+    uint32_t fm_host = obj_field(
+        fm2, "Landroidx/fragment/app/FragmentManager;->mHost");
+    if (!fm_host) fm_host = obj_field(fm2, "mHost");
+    return fm_host != 0 ? fm2 : 0;
+}
+
 void DalvikExecutionEngine::realinit_fragment_manager_singleton(uint32_t fm_oid) {
     static std::set<uint32_t>& done = *new std::set<uint32_t>();
     static std::string resolved_real_fm_class_;
