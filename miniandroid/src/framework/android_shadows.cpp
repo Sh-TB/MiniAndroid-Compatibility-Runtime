@@ -14,6 +14,7 @@
 // ADDITIONAL-AUDIT P1-2: canonical Bitmap pixel store (setImageBitmap law)
 #include "bitmap_shadow.h"
 #include "default_measure_content.h"  // F-NEW-880 (S42): the default-measure CONTENT law
+#include "view_ancestry.h"  // F-NEW-880b (M69): framework_is_subclass — the factual AOSP class table for the shadow-layer family gate
 #include "matrix_shadow.h"  // F-NEW-267: the compose hit-test coordinate laws
 // S133 WEB-001: the S100 NET-001 HTTPS client is the runtime's existing
 // fetch substrate — REUSED for network document loads (no new network code).
@@ -12935,27 +12936,54 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
                 sc == "Landroid/widget/Space;" ||
                 (sc.size() > 7 && sc.compare(sc.size() - 7, 7, "/Space;") == 0);
             if (is_space) return mode == 1 ? spec_size(spec) : 0;
-            // ── F-NEW-880 (S42, #599) — the default-measure CONTENT law
-            // (the shadow-layer site, the fifth dispatch site): AT_MOST
-            // answers min(specSize, content) where content = max(text
-            // extent via TextShaper at the node's own text size, direct
-            // children's measured max) + padding. Supersedes the
-            // bound-taking below for AT_MOST — the #599 CPU Stats root:
-            // a wrap_content view measured pre-content answered the full
-            // spec size and the appcompat Toolbar's DEX onMeasure derived
-            // its title spec from the inflated width (the title stayed
-            // 0-wide until the gather). EXACTLY/UNSPECIFIED keep the arms
-            // above/below; ROOT-064 Space keeps its priority.
+            // ── F-NEW-880 (S42, #599; M69 class-specific narrowing) —
+            // the default-measure CONTENT law (the shadow-layer site, the
+            // fifth dispatch site): AT_MOST answers
+            // min(specSize, content) where content = max(text extent via
+            // TextShaper at the node's own text size, the family-correct
+            // children term) + padding, floored at the F-NEW-448 suggested
+            // minimum. The law applies ONLY to the content-measure
+            // families — text carriers, the ImageView/TextView/ProgressBar
+            // chains (this layer classifies through the factual AOSP
+            // framework table — view_ancestry.h, incl. the appcompat
+            // widget edges), and containers with children. A bare
+            // framework View or a custom View WITHOUT an onMeasure
+            // override keeps the AOSP base View.getDefaultSize contract
+            // (AT_MOST/EXACTLY -> specSize) — the M68 universal
+            // application over-generalized and this narrowing restores
+            // it. EXACTLY keeps specSize; UNSPECIFIED answers the
+            // suggested minimum; ROOT-064 Space keeps its priority.
             if (mode == 2) {
-                const int content = default_measure_content(
-                    n, width_axis,
-                    [this](uint32_t cid) -> const ViewNode* {
-                        return find_node(cid);
-                    });
-                return std::min(content, spec_size(spec));
+                const std::string& sc2 = n->class_desc;
+                const bool content_leaf_family =
+                    framework_is_subclass(sc2, "Landroid/widget/ImageView;") ||
+                    framework_is_subclass(sc2, "Landroid/widget/TextView;") ||
+                    framework_is_subclass(sc2,
+                                          "Landroid/widget/ProgressBar;");
+                const bool container_family =
+                    framework_is_subclass(sc2, "Landroid/view/ViewGroup;");
+                if (default_measure_content_applies(
+                        n,
+                        [this](uint32_t cid) -> const ViewNode* {
+                            return find_node(cid);
+                        },
+                        content_leaf_family, container_family)) {
+                    const int content = default_measure_content(
+                        n, width_axis,
+                        [this](uint32_t cid) -> const ViewNode* {
+                            return find_node(cid);
+                        },
+                        framework_is_subclass(
+                            sc2, "Landroid/widget/LinearLayout;"));
+                    return std::min(content, spec_size(spec));
+                }
+                return spec_size(spec);  // AOSP base getDefaultSize
             }
             if (mode == 1) return spec_size(spec);   // EXACTLY
-            return 0;                                // UNSPECIFIED
+            // UNSPECIFIED -> the AOSP suggested minimum (F-NEW-448; the
+            // drawable-background minimum is the documented unmodeled
+            // residual).
+            return width_axis ? n->min_width : n->min_height;
         };
         // M35 (#573): the View.measure shadow-arm writer — the instrumented
         // probe missed this site on the first pass (the collapse-frame write

@@ -299,13 +299,30 @@ int main() {
                "measured " + std::to_string(n ? n->measured_width : -1) + "x" +
                    std::to_string(n ? n->measured_height : -1) +
                    " (EXACTLY|147, min(10, AT_MOST|200))");
-        // M4 (F-NEW-880/S42 row update): a plain non-image view with NO
-        // text, children or padding answers the CONTENT law under
-        // AT_MOST — min(specSize, content=0) = 0. The row previously
-        // codified the superseded bound-taking (AT_MOST → specSize 1080)
-        // as the "unchanged law"; F-NEW-880 supersedes it (the #599 CPU
-        // Stats pre-gather root).
+        // M4 (F-NEW-880/S42 row, M69 semantic note): a NON-image view
+        // of a CONTENT family (Ll/y; → LinearLayout — a container
+        // family) with no children/text answers min(specSize, ~0) = 0
+        // under AT_MOST. The row previously codified the superseded
+        // bound-taking (AT_MOST → specSize 1080) as the "unchanged
+        // law"; F-NEW-880 supersedes it for CONTENT families (the #599
+        // CPU Stats pre-gather root). A bare/custom PLAIN View (base
+        // View.getDefaultSize contract) answers specSize — pinned by
+        // the M69 s42 c5b/c5c rows.
         uint32_t plain = heap.allocate("Ll/y;", 0, 0);
+        // materialize the node BEFORE measure so the ENGINE bridge site
+        // (R-NEW-347) claims the dispatch — its DEX-chain classifier
+        // resolves Ll/y; → LinearLayout → ViewGroup. An unmaterialized
+        // node falls to the SHADOW-layer measure arm, whose framework
+        // table cannot resolve app-class chains (documented M69 residual).
+        {
+            bool okp = bridge(engine, "Landroid/view/View;", "setPadding",
+                              {DalvikValue::make_object(plain, "Ll/y;"),
+                               DalvikValue::make_int(0),
+                               DalvikValue::make_int(0),
+                               DalvikValue::make_int(0),
+                               DalvikValue::make_int(0)}, out);
+            (void)okp;
+        }
         bool okm4 = bridge(engine, "Landroid/view/View;", "measure",
                            {DalvikValue::make_object(plain, "Ll/y;"),
                             DalvikValue::make_int(kAtMost | 1080),
