@@ -1,0 +1,16 @@
+app.varlorg.unote_30.apk: dex=1 no-roundrect
+com.codepath.examples.basicsnakegame_1.apk: dex=1 no-roundrect
+com.farmerbb.notepad_122.apk: dex=2 no-roundrect
+com.forrestguice.suntimeswidget_135.apk: dex=1 no-roundrect
+com.itsfrz.tictactoe_5.apk: dex=1 no-roundrect
+com.willie.mancala_12.apk: dex=1 no-roundrect
+de.georgsieber.ballbreak_10.apk: dex=1 no-roundrect
+eu.veldsoft.tri.peaks_4.apk: dex=1 no-roundrect
+eu.veldsoft.tuty.fruty.slot_5.apk: dex=1 no-roundrect
+io.github.yamin8000.dooz_23.apk: dex=1 no-roundrect
+io.github.yamin8000.dooz_24.apk: dex=1 no-roundrect
+jp.takke.cpustats_26.apk: dex=1 no-roundrect
+jp.takke.cpustats_31.apk: dex=1 no-roundrect
+net.sourceforge.solitaire_cg_4010.apk: dex=1 no-roundrect
+org.anothermonitor_10.apk: dex=1 no-roundrect
+tech.gaskell.diceroller_1.apk: dex=2 no-roundrect

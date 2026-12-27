@@ -1,0 +1,20 @@
+M67 F-D GREEN run (post-fix) — build/tests/m67_canvas_roundrect_overload_law_test
+Tree: m67/fd-roundrect @ 170159a97 content (the fix applied), static lane.
+Run: 2026-12-27T14:29Z, rc=0.
+
+── M67 F-D: the drawRoundRect overload law (#606)
+  PASS  R1 float form: slots 0–6 (x10 y20 w100 h200 r8 blue) — op x=10.000000 y=20.000000 w=100.000000 h=200.000000 r=8.000000
+  PASS  R2 RectF form: heap fields (x10 y20 w100 h200 r8) — op x=10.000000 y=20.000000 w=100.000000 h=200.000000 r=8.000000 — PRE-FIX face: 0,0,0,0 (nothing drawn)
+  PASS  R3 RectF form: Paint slot 3 (green) — op.color=0xff00ff00 — PRE-FIX face: 0xff000000 default black
+  PASS  R4 unresolved RectF: handled noop, no op recorded — handled=1 ops=0
+  PASS  R5 overload equivalence: byte-identical replay (both paint the same real pixels) — 1068 painted pixels agree
+
+5 passed, 0 failed
+GREEN rc=0
+
+stderr (the law's warn-noop visible):
+[F298-SETCOLOR] recv=9001 cls=Landroid/graphics/Paint; color=0xff0000ff caller=
+[F298-SETCOLOR] recv=9002 cls=Landroid/graphics/Paint; color=0xff00ff00 caller=
+UNSUPPORTED_CANVAS_OPERATION class=Landroid/graphics/Canvas; op=drawRoundRect(RectF-unresolved) effect=accepted_not_reproduced
+[F298-SETCOLOR] recv=9001 cls=Landroid/graphics/Paint; color=0xff0000ff caller=
+[F298-SETCOLOR] recv=9001 cls=Landroid/graphics/Paint; color=0xff0000ff caller=
