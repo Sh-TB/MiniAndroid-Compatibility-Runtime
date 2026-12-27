@@ -1,0 +1,28 @@
+{
+ "calls": {
+  "build": 1,
+  "cleanup_disk": 1,
+  "deps_hashing": 122,
+  "discovery": 1,
+  "execution": 1,
+  "fingerprint_plan": 122,
+  "ledger_writes": 2,
+  "lifecycle_persistence": 128,
+  "log_persistence": 1
+ },
+ "phases": {
+  "build": 7.702,
+  "cleanup_disk": 0.013,
+  "deps_hashing": 0.045,
+  "discovery": 0.001,
+  "execution": 0.005,
+  "fingerprint_plan": 9.886,
+  "ledger_writes": 0.012,
+  "lifecycle_persistence": 0.001,
+  "log_persistence": 0.0
+ },
+ "processed": 1,
+ "reused": 121,
+ "run_id": "01054bf48d52",
+ "runner_version": "i790-2.1"
+}

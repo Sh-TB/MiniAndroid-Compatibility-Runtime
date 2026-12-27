@@ -1,0 +1,12 @@
+mode=supportso_arm host=5.10.134-013.15.kangaroo.al8.x86_64 nproc=2 date=2026-12-25T17:50:35Z so_sha16=41bed5388131be52 so_bytes=226035520
+test,link_ms,run_ms,rc,output_sha16,binary_bytes
+s239_wave_stack_audit_test,6641,10,0,1364f0bbaa963946,6201128
+t9_list_indexed_add_test,488,4,0,1e865adce5c9e1a8,172728
+s878_keyset_dual_store_law_test,6797,9,0,8b0a391871aaecf4,6146856
+m28_array_type_law_test,6608,9,0,e8fdf869e9658a5d,6425784
+f590_primitive_array_law_test,6575,8,0,8a86c64154dc16be,6383344
+mutf8_string_pool_test,1404,8,0,2dadbb5611fa503f,705120
+s237_append_bounded_law_test,6371,8,0,90d205984be560d7,6138472
+s248_sqlite_cursor_contract_test,5015,9,0,080bb611a24bdec3,2612112
+s98_prefs_law_test,1022,11,0,c28d98b2d653d267,530936
+s652_arrayadapter_addall_store_law_test,6999,11,0,29830749f5392998,7049128

@@ -1,0 +1,1 @@
+ABI: planned core compiles=93, test-TU compiles=1 (EVERY dependent must recompile — stale offsets impossible)

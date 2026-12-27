@@ -1,0 +1,8 @@
+command: make all
+wall_s: 0.129
+user_s: 0.109
+sys_s: 0.024
+maxrss_kb: 14052
+sampled_tree_peak_rss_kb: 3276
+exit_code: 0
+date_utc: 2026-12-25T21:18:47Z

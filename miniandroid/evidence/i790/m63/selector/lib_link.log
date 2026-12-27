@@ -1,0 +1,13 @@
+[test affected --dry-run] 1 changed path(s):
+    docs         build/.config/link_6c31f370ac3139b3.stamp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Notes:
+  - build/.config/link_6c31f370ac3139b3.stamp: documentation/evidence/non-build path — no tests selected
+
+Selected tests (0):
+  (none — see the notes above for why)
+
+Would run:   nothing (see notes)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

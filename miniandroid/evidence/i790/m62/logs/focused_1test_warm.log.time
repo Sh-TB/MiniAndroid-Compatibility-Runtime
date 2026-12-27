@@ -1,0 +1,8 @@
+command: python3 dev.py test affected tests/mutf8_string_pool_test.cpp
+wall_s: 2.090
+user_s: 1.661
+sys_s: 0.432
+maxrss_kb: 393076
+sampled_tree_peak_rss_kb: 413824
+exit_code: 0
+date_utc: 2026-12-25T22:31:35Z

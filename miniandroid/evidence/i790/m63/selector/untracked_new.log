@@ -1,0 +1,45 @@
+  changed set gathered from git (/home/z/my-project/miniandroid): 1 path(s)
+    miniandroid/src/dex/m63_probe_new_file.cpp
+[test affected --dry-run] 1 changed path(s):
+    src          miniandroid/src/dex/m63_probe_new_file.cpp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Notes:
+  - src/dex/m63_probe_new_file.cpp: not in core_sources.manifest (dormant/experimental source) — no object to rebuild
+  - src/dex/m63_probe_new_file.cpp: not in core_sources.manifest (dormant/experimental source) — no object to rebuild
+
+Selected tests (9):
+  f590_primitive_array_law_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'arrays' (conservative fallback)
+  m28_array_type_law_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'arrays' (conservative fallback)
+  m47_decimalformat_law_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'string_format' (conservative fallback)
+  mutf8_string_pool_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'io_lang_streams_stack' (conservative fallback)
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'string_format' (conservative fallback)
+  s237_append_bounded_law_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'io_lang_streams_stack' (conservative fallback)
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'string_format' (conservative fallback)
+  s239_wave_stack_audit_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'jdk_bridge_collections' (conservative fallback)
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'io_lang_streams_stack' (conservative fallback)
+  s652_arrayadapter_addall_store_law_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'jdk_bridge_collections' (conservative fallback)
+  s878_keyset_dual_store_law_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'collections_dual_store' (conservative fallback)
+  t9_list_indexed_add_test  [FALLBACK-GROUP]
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'jdk_bridge_collections' (conservative fallback)
+      reason: no dedicated test for translation unit src/dex/m63_probe_new_file.cpp; selected the module subsystem group of 'dex' → family 'collections_dual_store' (conservative fallback)
+
+Would run:   make DEV=1 build_dev/tests/f590_primitive_array_law_test -j2  &&  ./build_dev/tests/f590_primitive_array_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m28_array_type_law_test -j2  &&  ./build_dev/tests/m28_array_type_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/m47_decimalformat_law_test -j2  &&  ./build_dev/tests/m47_decimalformat_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/mutf8_string_pool_test -j2  &&  ./build_dev/tests/mutf8_string_pool_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s237_append_bounded_law_test -j2  &&  ./build_dev/tests/s237_append_bounded_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s239_wave_stack_audit_test -j2  &&  ./build_dev/tests/s239_wave_stack_audit_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s652_arrayadapter_addall_store_law_test -j2  &&  ./build_dev/tests/s652_arrayadapter_addall_store_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/s878_keyset_dual_store_law_test -j2  &&  ./build_dev/tests/s878_keyset_dual_store_law_test   (timeout 300s)
+Would run:   make DEV=1 build_dev/tests/t9_list_indexed_add_test -j2  &&  ./build_dev/tests/t9_list_indexed_add_test   (timeout 300s)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

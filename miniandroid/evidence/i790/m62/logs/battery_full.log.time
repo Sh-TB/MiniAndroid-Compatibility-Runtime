@@ -1,0 +1,8 @@
+command: python3 dev.py test regression
+wall_s: 1157.927
+user_s: 1105.126
+sys_s: 53.808
+maxrss_kb: 1295824
+sampled_tree_peak_rss_kb: 1343424
+exit_code: 1
+date_utc: 2026-12-25T22:51:37Z

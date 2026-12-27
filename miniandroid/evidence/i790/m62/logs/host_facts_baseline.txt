@@ -1,0 +1,14 @@
+=== HOST FACTS 2026-12-25T21:10:24Z ===
+cpu model:  Intel(R) Xeon(R) Processor
+cpus: 2 (online 2)
+cgroup cpu.max: n/a
+cgroup memory.max: n/a
+cgroup memory.current: n/a
+swap: 0B
+memtotal: 3.9Gi
+filesystem: c-6b2ed8f4-1463cd94-7f7dd8d1644d-rootfs free=5.4G
+kernel: 5.10.134-013.16.2.kangaroo.al8.x86_64
+g++: g++ (Debian 14.2.0-19) 14.2.0
+gcc: gcc (Debian 14.2.0-19) 14.2.0
+make: GNU Make 4.4.1
+ld: GNU ld (GNU Binutils for Debian) 2.44

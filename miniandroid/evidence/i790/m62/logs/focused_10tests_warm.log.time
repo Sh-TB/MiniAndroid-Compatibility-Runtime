@@ -1,0 +1,8 @@
+command: python3 dev.py test affected tests/s130_laws_test.cpp tests/s239_wave_stack_audit_test.cpp tests/s652_arrayadapter_addall_store_law_test.cpp tests/t9_anim_exec_test.cpp tests/t9_device_screen_test.cpp tests/t9_list_indexed_add_test.cpp tests/s98_prefs_law_test.cpp tests/m28_array_type_law_test.cpp tests/f590_primitive_array_law_test.cpp tests/m47_decimalformat_law_test.cpp
+wall_s: 33.892
+user_s: 29.322
+sys_s: 4.609
+maxrss_kb: 541256
+sampled_tree_peak_rss_kb: 569508
+exit_code: 0
+date_utc: 2026-12-25T22:32:12Z

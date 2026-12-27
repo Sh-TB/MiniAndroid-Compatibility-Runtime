@@ -1,0 +1,2 @@
+S5: planned core compiles=20, planned test-TU compiles=2 (dependents must ALL rebuild)
+dependents from .d files: 20

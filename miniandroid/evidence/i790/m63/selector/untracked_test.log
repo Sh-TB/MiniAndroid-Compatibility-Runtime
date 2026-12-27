@@ -1,0 +1,15 @@
+  changed set gathered from git (/home/z/my-project/miniandroid): 1 path(s)
+    miniandroid/tests/m63_probe_new_test.cpp
+[test affected --dry-run] 1 changed path(s):
+    test-source  miniandroid/tests/m63_probe_new_test.cpp
+
+.d reverse-dependency index: 103 file(s) scanned under ['build']
+
+Notes:
+  - tests/m63_probe_new_test.cpp: test support file (fixture/probe, not a battery member) — no automated mapping; fixture-argument probes run in their dedicated waves
+
+Selected tests (0):
+  (none — see the notes above for why)
+
+Would run:   nothing (see notes)
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (the safe sequential runner, 114 TEST_LAW members) still gates every merge.

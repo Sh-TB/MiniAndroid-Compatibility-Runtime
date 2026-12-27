@@ -88,3 +88,47 @@ row can leave PENDING.
   at content level (TableLayout laws present via F-NEW-228/t283); the
   other coder-record rows keep their PENDING status with the audit
   comments as the current state record.
+
+## 6. Change log (M59–M62, 2026-12-25/26 — the i790 integration line + M62)
+
+This entry closes the KT gap the M62 owner directive recorded (the registry's
+last entry was M58). Everything in this section lives on `i790/main` (M59–M61)
+and `m62/build-optimization` (M62) — NONE of it is on protected `main` yet.
+
+- **M59** (branch `m59-s637-s638` @ `393403d4`, preserved): the S637/S638
+  IME/byte-plane implementation wave + the PARTIAL 118-member battery
+  checkpoint (79 PASS / 2 STALE_ARTIFACT_CANDIDATE / 1 BUILD_INTERRUPTED /
+  36 PENDING — a preserved historical record; NEVER merge or re-count it as
+  the current battery). Resume procedure:
+  `miniandroid/evidence/m59/M59_CHECKPOINT.md` on that branch.
+- **M60** (on `i790/main`, commits `d2483446..97264509`): the opt-in
+  support-so shared-Runtime lane (test exes link ONLY their own TU;
+  5.9x pure-link win, 0.17–7 MB binaries), the real focused selector
+  (`dev.py test affected`: full changed set, .d reverse closure, semantic
+  families, conservative fallback), the safe sequential runner (one test at
+  a time; fingerprints; resume; durable ledger/logs), PATCH-20/BP-05
+  recovery. Static stays the DEFAULT (measured: 3-test warm edit 11.1 s
+  Static vs 51.8 s support-so).
+- **M61** (on `i790/main`, commits `5f25ff48..4641ebef`): anchor
+  output-tracking (11 GCC links per no-op `make all` → 0; no-op 1.081 s →
+  0.103 s), Static test depfile inclusion (the stale-test-binary defect),
+  C depfiles for QuickJS + shims, Make parse-shell consolidation (10→3),
+  source-parity single-pass (215→3 processes), CMake duplicate-object
+  elimination, the 4-TU -g0 contract (exe 112.2→77.9 MB), runner phase
+  instrumentation, and the canonical `dev.py test regression` → sequential
+  runner route. Battery: 121/122 (the known m49_wave4 failure preserved).
+- **M62** (branch `m62/build-optimization`, base `4641ebef`): persistent
+  per-test objects (Runtime edit → 0 unchanged-test-TU recompiles; 3-test
+  cycle 16.3→2.6 s), the full 9-scenario dependency-graph proof matrix +
+  the DalvikExecutionEngine ABI probe, the 14-TU -g0 extension (exe
+  81.7→48.2 MB; battery binaries ~78→~48 MB; 14/14 .text byte-equality),
+  the SPLITDWARF=1 opt-in lane (exe 40.2 MB + 53.2 MB .dwo), four more
+  defect fixes (stamp write race, CMake hard-fails + auto-reconfigure +
+  stale-HEAD, run-apk profile pinning, stale route hints), and the measured
+  toolchain verdicts (linker/ccache/clang/-j3 — see
+  `miniandroid/evidence/i790/m62/`). Battery result and the final clean
+  build are recorded in the same evidence bundle.
+- **Coders resuming work**: `main` @ `04bc25ea` is protected and UNCHANGED
+  by M59–M62. The integration line is `i790/main` @ `4641ebef` (M61).
+  M62 targets it via PR from `m62/build-optimization`. The Main Coder owns
+  integration.
