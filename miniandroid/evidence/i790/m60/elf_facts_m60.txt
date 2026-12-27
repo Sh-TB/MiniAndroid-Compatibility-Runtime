@@ -1,0 +1,51 @@
+== M60 ELF facts (focused trio, support-so lane) ==
+
+--- s239_wave_stack_audit_test ---
+size: 6201128
+ 0x0000000000000001 (NEEDED)             Shared library: [libminiandroid_runtime.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/..]
+
+--- s652_arrayadapter_addall_store_law_test ---
+size: 7049128
+ 0x0000000000000001 (NEEDED)             Shared library: [libminiandroid_runtime.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/..]
+
+--- t9_list_indexed_add_test ---
+size: 172728
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/..]
+
+--- libminiandroid_runtime.so ---
+size: 226035520
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libjpeg.so.62]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libmpg123.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsndfile.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libwebp.so.7]
+ 0x0000000000000001 (NEEDED)             Shared library: [libfreetype.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libharfbuzz.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libfribidi.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpng16.so.16]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000000e (SONAME)             Library soname: [libminiandroid_runtime.so]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+sha16: 41bed5388131be52
+
+== standalone execution proofs ==
+from /tmp, LD_LIBRARY_PATH unset: s239 rc=0 (7 passed / 0 failed) — log: /tmp/m60_standalone_s239.log
+with hostile LD_LIBRARY_PATH=/nonexistent_dir: t9 rc=0 (14/14 PASS)

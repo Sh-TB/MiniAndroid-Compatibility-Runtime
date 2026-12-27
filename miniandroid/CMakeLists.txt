@@ -35,7 +35,14 @@ endif()
 # Compiler flags
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra")
 set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -O0")
-set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O2")
+# PATCH-20 (#754, 2026-12-04): explicit -O2. The old append
+# ("${CMAKE_CXX_FLAGS_RELEASE} -O2") ran on top of CMake's default Release
+# flags ("-O3 -DNDEBUG"), so the effective flags were "-O3 -DNDEBUG -O2";
+# last-flag-wins kept -O2 codegen, but the dead -O3 flips silently to -O3
+# codegen if the line is ever reordered (measured +1.66% object size on
+# android_shadows.cpp). NO NDEBUG: the Makefile path builds with asserts
+# active (W15 parity).
+set(CMAKE_CXX_FLAGS_RELEASE "-O2")
 
 # Find required packages
 find_package(ZLIB REQUIRED)
@@ -187,6 +194,43 @@ set(MINIANDROID_BIG_TUS
 set_source_files_properties(${MINIANDROID_BIG_TUS} PROPERTIES
     COMPILE_OPTIONS "-g0")
 
+# M61 (#612 sec.11/12): the four MEASURED heavy generic-rule TUs join the
+# CONT-37 -g0 contract on the CMake side too (Make/CMake per-TU parity).
+# Their objects carried 20.4/14.4/9.9/9.0 MB of debug sections into every
+# link; .text byte-equality vs the -g builds is proven per TU
+# (evidence/i790/m61). -g0 appends AFTER config flags, overriding any -g.
+set(MINIANDROID_M61_G0_TUS
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/runtime/execution_engine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/runtime/application_runtime.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/webview/webview_engine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
+)
+set_source_files_properties(${MINIANDROID_M61_G0_TUS} PROPERTIES
+    COMPILE_OPTIONS "-g0")
+
+# M62 (#612): the fourteen next-tier heavy TUs (all generic-rule objects
+# measured >5MB on the current tree; .text byte-equality proven per TU —
+# evidence/i790/m62/g0_gate_results.json) join the same -g0 contract.
+# Mirrors the Makefile M62_G0_TUS list (Make/CMake per-TU parity law).
+set(MINIANDROID_M62_G0_TUS
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/layout_inflater.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/diagnostics/trace_engine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/diagnostics/install_inspection.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/canvas_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/resource_parser.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/shadow_registry.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/dlopen_exec.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/resource_runtime.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/apk/manifest_reader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/renderer/software_renderer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/bitmap_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/dialog_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/gl_surface_shadow.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/resources/arsc_parser.cpp
+)
+set_source_files_properties(${MINIANDROID_M62_G0_TUS} PROPERTIES
+    COMPILE_OPTIONS "-g0")
+
 # W15 (#627 C-01): per-TU compile CONTRACT parity with the Makefile.
 # Restored verbatim from wave10/dalvik-accel @ 671d2577 in W21 (the
 # checkpoint-committed main tree had lost this block during the sandbox
@@ -235,25 +279,35 @@ add_executable(miniandroid
     src/main.cpp
 )
 
-target_link_libraries(miniandroid PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native)
+# M61: miniandroid_thunk linked DIRECTLY — OBJECT libraries place their
+# files on the link line of DIRECT consumers only (a PUBLIC link on the
+# OBJECT miniandroid_native does NOT propagate the thunk's objects
+# transitively; measured: the exe link died on `miniandroid_native_thunk`
+# until this became a direct dependency).
+target_link_libraries(miniandroid PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native miniandroid_thunk)
 
 # ISSUE-607 item 8 (W22): ONE generated version/commit header (VERSION + git
 # HEAD) into the binary dir (never the source tree). Mirrors the Makefile's
 # version-header rule so both build systems pin the same identity.
+# M62 (#612 audit #4E): the old `add_custom_command(OUTPUT ...)` only reran
+# when VERSION / the generator script changed mtimes — reusing a CMake binary
+# dir across a commit switch left a STALE git HEAD baked into the header
+# (the Makefile path had the same hazard before M61's .id fast path). The
+# check is now an ALWAYS-RUN custom target: the generator is write-if-changed
+# (it compares against the existing header and returns without touching
+# mtime when the identity is identical), so consumers rebuild ONLY on a real
+# VERSION/HEAD change while the header can never retain an outdated commit.
 set(MINIANDROID_GENERATED_DIR ${CMAKE_BINARY_DIR}/generated)
 set(MINIANDROID_VERSION_HEADER ${MINIANDROID_GENERATED_DIR}/miniandroid_version.h)
-add_custom_command(
-    OUTPUT ${MINIANDROID_VERSION_HEADER}
+add_custom_target(version-header
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MINIANDROID_GENERATED_DIR}
     COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_version_header.py
             --version-file ${CMAKE_CURRENT_SOURCE_DIR}/VERSION
             --out ${MINIANDROID_VERSION_HEADER}
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/VERSION
-            ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_version_header.py
-    COMMENT "Generating authoritative version/commit header (ISSUE-607 item 8)"
+    BYPRODUCTS ${MINIANDROID_VERSION_HEADER}
+    COMMENT "Checking version/commit header (regenerates on VERSION/HEAD change; M62 audit #4E)"
     VERBATIM
 )
-add_custom_target(version-header DEPENDS ${MINIANDROID_VERSION_HEADER})
 target_include_directories(miniandroid PRIVATE ${MINIANDROID_GENERATED_DIR})
 add_dependencies(miniandroid version-header)
 
@@ -302,11 +356,20 @@ add_library(miniandroid_quickjs OBJECT ${MINIANDROID_QUICKJS_SOURCES})
 # (dlopen_exec.cpp.o -> miniandroid_native_thunk), so they must exist for ANY
 # target linking the core archive, not only the miniandroid executable.
 # Shared OBJECT library: compiled once, reused everywhere.
-add_library(miniandroid_native OBJECT
+# M61 (#612 section 5): the thunk assembly moved into its own OBJECT
+# library so the TEST graph can reuse the SAME thunk objects (BUILD_TESTS=ON
+# used to compile native_thunk.S a second time inside
+# miniandroid_test_native). miniandroid_native links it PUBLIC — the
+# production executable receives the IDENTICAL object set as before.
+add_library(miniandroid_thunk OBJECT
     ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/native_thunk.S
+)
+add_library(miniandroid_native OBJECT
     ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/bionic_compat.c
     ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/pthread_shadow.c
 )
+# (the thunk is a direct dependency of every native consumer instead of a
+# PUBLIC link here: OBJECT-library objects do not propagate transitively)
 
 # ============== EXP-002 Executable (Class Resolution) ==============
 add_executable(miniandroid_exp002 EXCLUDE_FROM_ALL
@@ -373,7 +436,7 @@ add_executable(miniandroid_megabatch EXCLUDE_FROM_ALL
     src/exp007_012_megabatch_main.cpp
 )
 
-target_link_libraries(miniandroid_megabatch PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native)
+target_link_libraries(miniandroid_megabatch PRIVATE miniandroid_core miniandroid_quickjs miniandroid_native miniandroid_thunk)
 
 # Install targets
 install(TARGETS miniandroid
@@ -452,18 +515,33 @@ if(BUILD_TESTS)
     # registered while the Makefile advertised the battery — a green ctest hid
     # every unrun test.) A test added to the Makefile therefore appears in
     # CTest automatically; it cannot silently disappear.
-    # OBJECT (not STATIC) so the QuickJS/thunk objects land directly on each
-    # test's link line — a static archive here would be processed BEFORE
-    # miniandroid_core's webview_engine references to the JS_* symbols and the
-    # link would fail with undefined references.
-    add_library(miniandroid_test_native OBJECT
-        ${MINIANDROID_QUICKJS_SOURCES}
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/jni/native_thunk.S
-    )
-    target_link_libraries(miniandroid_test_native PUBLIC miniandroid_core)
+    # M61 (#612 section 5): this target used to be an OBJECT library that
+    # listed ${MINIANDROID_QUICKJS_SOURCES} + native_thunk.S AGAIN — every
+    # BUILD_TESTS=ON tree compiled the five QuickJS C files and the thunk
+    # a SECOND time (the runtime's own miniandroid_quickjs /
+    # miniandroid_native already compile them). It is now an INTERFACE
+    # library carrying the ALREADY-BUILT object libraries to each test:
+    # miniandroid_thunk (thunk.S, once), miniandroid_quickjs (5 C files,
+    # once) and the miniandroid_core archive. The QuickJS/thunk objects
+    # still land DIRECTLY on each test's link line — a static archive here
+    # would be processed BEFORE miniandroid_core's webview_engine
+    # references to the JS_* symbols and the link would fail with
+    # undefined references (that trap is why OBJECT libraries, not one
+    # STATIC archive, remain the carriers). Per-test object set is
+    # identical to the previous graph; each source now compiles ONCE per
+    # configured tree.
+    add_library(miniandroid_test_native INTERFACE)
+    target_link_libraries(miniandroid_test_native INTERFACE miniandroid_core)
 
     file(READ "${CMAKE_CURRENT_SOURCE_DIR}/Makefile" _mkfile)
     string(REGEX REPLACE "\\\\\r?\n" " " _mkfile "${_mkfile}")
+    # M62 (#612 audit #4D): the Makefile is the battery's single source of
+    # truth, but file(READ) is invisible to CMake's dependency scanner — an
+    # already-configured tree silently kept the OLD battery after a Makefile
+    # membership edit. Registering it in CMAKE_CONFIGURE_DEPENDS makes the
+    # next build re-configure automatically.
+    set_property(DIRECTORY APPEND PROPERTY
+        CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Makefile")
 
     set(_battery_tests "")
     foreach(_grp TEST_CORE TEST_HOSTILE TEST_LAW)
@@ -479,10 +557,27 @@ if(BUILD_TESTS)
                 endif()
             endforeach()
         else()
-            message(WARNING "ISSUE-607 parity: ${_grp} not found in Makefile")
+            # M62 (#612 audit #4D): a missing group used to be a WARNING and
+            # the tree configured with a silently SMALLER CTest battery — a
+            # false-green path for battery maintenance. Hard-fail instead.
+            message(FATAL_ERROR
+                "ISSUE-607 parity: TEST group ${_grp} not found in Makefile — "
+                "refusing to configure a silently smaller CTest battery")
         endif()
     endforeach()
+    # M62 (#612 audit #4D): duplicates used to be silently deduplicated —
+    # a test listed in two groups is a Makefile classification error and
+    # must fail configuration, not silently shrink the battery.
+    list(LENGTH _battery_tests _battery_len_raw)
     list(REMOVE_DUPLICATES _battery_tests)
+    list(LENGTH _battery_tests _battery_len_dedup)
+    if(NOT _battery_len_raw EQUAL _battery_len_dedup)
+        message(FATAL_ERROR
+            "ISSUE-607 parity: duplicate battery test names across "
+            "TEST_CORE/TEST_HOSTILE/TEST_LAW (raw ${_battery_len_raw} != "
+            "deduplicated ${_battery_len_dedup}) — fix the Makefile "
+            "classification; refusing to silently shrink the battery")
+    endif()
 
     set(_battery_missing "")
     set(_battery_targets "")
@@ -492,7 +587,12 @@ if(BUILD_TESTS)
             continue()
         endif()
         add_executable(${_t} tests/${_t}.cpp)
-        target_link_libraries(${_t} PRIVATE miniandroid_test_native)
+        # M61: the QuickJS/thunk OBJECT libraries are linked DIRECTLY by
+        # each test (OBJECT-library objects reach DIRECT consumers only —
+        # through an INTERFACE carrier they silently vanish from the link
+        # line and the link dies on JS_*/miniandroid_native_thunk). The
+        # core ARCHIVE still arrives transitively via test_native.
+        target_link_libraries(${_t} PRIVATE miniandroid_test_native miniandroid_quickjs miniandroid_thunk)
         if(_t STREQUAL "s225m_wave_law_test")
             # Makefile: this test also links pthread_shadow.o so its POSIX
             # error-semantics laws run against the shadow registry.
@@ -514,7 +614,13 @@ if(BUILD_TESTS)
         list(APPEND _battery_targets ${_t})
     endforeach()
     if(_battery_missing)
-        message(WARNING "ISSUE-607 parity: battery entries with no tests/<name>.cpp: ${_battery_missing}")
+        # M62 (#612 audit #4D): a battery entry without a tests/<name>.cpp
+        # used to be a WARNING + silent skip — the CTest battery silently
+        # shrank. Hard-fail instead: membership parity is a hard contract.
+        message(FATAL_ERROR
+            "ISSUE-607 parity: battery entries with no tests/<name>.cpp: "
+            "${_battery_missing} — refusing to configure a silently smaller "
+            "CTest battery")
     endif()
     list(LENGTH _battery_tests _battery_n)
     message(STATUS "ISSUE-607 parity: registered ${_battery_n} battery tests with CTest (source of truth: Makefile TEST_CORE/TEST_HOSTILE/TEST_LAW)")

@@ -1,0 +1,205 @@
+[test affected --link-mode support-so] 1 changed path(s):
+    src          src/dex/dalvik_bridge_domain_jdk.cpp
+
+.d reverse-dependency index: 198 file(s) scanned under ['build', 'build_dev']
+
+Selected tests (3):
+  s239_wave_stack_audit_test  [FAMILY]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': wave-stack content faces driven through the REAL bridge_to_api dispatch (Fragment.getActivity, ResourceBundle.getBundle, getSupportFragmentManager, SQLiteQueryBuilder.query, SQLiteDatabase.insert/insertOrThrow, Bundle.putBundle/getBundle) — bridge-stack families shared with the jdk domain
+  s652_arrayadapter_addall_store_law_test  [FAMILY]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': S652 one-store/addAll law: addAll(Collection)/addAll(int,Collection) in source order, getCount/getItem/isEmpty, the clear()+addAll() uNote sequence and the 5->1 shrink — the adapter collection store fed by the java.util list family of the jdk bridge
+  t9_list_indexed_add_test  [FAMILY]
+      reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': drives the PURE indexed-add classifier + insert math (src/dex/list_indexed_add_law.h, included and served by dalvik_bridge_domain_jdk.cpp) through the dispatch matrix: add(0,String)/add(0,Object)/add(0,null)/add(text)/add(0,42)
+
+Runtime TUs in the selection (recompiled as PIC objects inside the shared library ONLY when changed — production profile, never DEV=1):
+  - src/dex/dalvik_bridge_domain_jdk.cpp
+
+Reminder: focused mode SUPPLEMENTS the full regression — `python3 dev.py test regression` (make test-all -j1, 114 TEST_LAW members) still gates every merge.
+
+NOTE: support-so lane — each test binary links ONLY its own TU against the shared Runtime; a fresh worktree pays the one-time PIC library build (measured ~19 min cold on the 2-vCPU host) before the first focused run.
+[affected/support-so] phase 1/2: shared test-support Runtime (make support-so — production profile, NEVER DEV=1)
+$ make --no-print-directory version-header support-so -j2   (timeout 2400s)
+  | make: Nothing to be done for 'support-so'.
+  shared runtime rc=0  0.11s
+  shared runtime: REUSED (up to date) — build_support_so/libminiandroid_runtime.so sha16=41bed5388131be52
+
+[affected/support-so] test s239_wave_stack_audit_test
+    reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': wave-stack content faces driven through the REAL bridge_to_api dispatch (Fragment.getActivity, ResourceBundle.getBundle, getSupportFragmentManager, SQLiteQueryBuilder.query, SQLiteDatabase.insert/insertOrThrow, Bundle.putBundle/getBundle) — bridge-stack families shared with the jdk domain
+$ make --no-print-directory SUPPORT_SO_TESTS=s239_wave_stack_audit_test support-so-build-tests -j2
+  | make: Nothing to be done for 'support-so-build-tests'.
+  link rc=0  0.06s (own TU + -lminiandroid_runtime)
+$ ./build_support_so/tests/s239_wave_stack_audit_test   (timeout 300s)
+  | == s239_wave_stack_audit ==
+  | [S186I-STUB] Landroidx/fragment/app/Fragment;.getActivity argc=1 caller=<unknown>.<unknown>
+  | [LANE-B-OOB] method_resolve dex_index=0 >= dex_count=0 caller=<unknown>.<unknown>
+  |   PASS  u1_f642_fragment_get_activity_honest_null — handled_null without a recorded host (the arm answers, never crashes)
+  | [S186I-STUB] Ljava/util/ResourceBundle;.getBundle argc=1 caller=<unknown>.<unknown>
+  | [F-NEW-645] getBundle base="messages" lang="" MISS (no entry messages.properties in ) → MissingResourceException (AOSP contract)
+  | [SYNTH-EXC] F-NEW-645 (deferred): Ljava/util/MissingResourceException; (Can't find bundle for base name messages) method=<unknown>.<unknown> pc=0 → uncaught (deferred frame unwind + propagate)
+  |   PASS  u2_f645_resource_bundle_get_bundle — dispatched (APK-present -> object; no-APK -> honest null; the arm answers, never the stub tail)
+  | [F-NEW-188c] no obfuscated FM signature found (canonical androidx layout) — real-init skipped
+  |   PASS  u3_f629_support_fragment_manager — manager obj#11 (the S196 identity-first law)
+  | [EXP088-B-DISPATCH] ActivityShadow.dispatch: method=openOrCreateDatabase class=Landroid/app/Activity;
+  | [F-C4-588] DENIED absolute db name "/tmp/s239_test.db" (outside the Android app namespace)
+  | [AUDIT-C7] sandbox-escape standalone db DENIED: "/tmp/s239_test.db" -> :memory:
+  | [F944-COLLATION] UNICODE/PHONEBOOK/LOCALIZED registered (Android collations law)
+  | [SQLITE-SHADOW] standalone-open db oid=13 path=:memory:
+  |   PASS  u5_f658_sqlite_insert_rowid — db obj#13 rowId=1 (the real-sqlite INSERT contract)
+  |   PASS  u6_f658_insert_or_throw — rowId=2 (the variant arm, ids advance)
+  | [SQLITE-QB] query sql="SELECT * FROM puzzles WHERE stars = 5" caller=<unknown>.<unknown> pc=1
+  | [SQLITE-SHADOW] rawQuery rows=2 cols=2 sql="SELECT * FROM puzzles WHERE stars = 5"
+  |   PASS  u4_fsqlqb_build_and_query — cursor obj#16 (setTables+appendWhere compiled into the query — S233)
+  |   PASS  u7_bundle_getbundle_roundtrip — the SAME inner bundle obj#18 (identity round-trip)
+  | == 7 passed / 0 failed ==
+  run rc=0  0.01s
+
+[affected/support-so] test s652_arrayadapter_addall_store_law_test
+    reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': S652 one-store/addAll law: addAll(Collection)/addAll(int,Collection) in source order, getCount/getItem/isEmpty, the clear()+addAll() uNote sequence and the 5->1 shrink — the adapter collection store fed by the java.util list family of the jdk bridge
+$ make --no-print-directory SUPPORT_SO_TESTS=s652_arrayadapter_addall_store_law_test support-so-build-tests -j2
+  | make: Nothing to be done for 'support-so-build-tests'.
+  link rc=0  0.06s (own TU + -lminiandroid_runtime)
+$ ./build_support_so/tests/s652_arrayadapter_addall_store_law_test   (timeout 300s)
+  | ── S652 ArrayAdapter addAll/one-store law battery ──
+  | ── shadow defers every content face (ONE store) ──
+  | ── addAll(Collection) appends in source order ──
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o2 at=0 added=3 size=3 notify=1 rows=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o9 at=3 added=0 size=3 notify=1 rows=0
+  | ── addAll(int, Collection) splices at the index ──
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o2 at=0 added=3 size=3 notify=1 rows=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o7 at=0 added=2 size=5 notify=1 rows=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o10 at=5 added=1 size=6 notify=1 rows=0
+  | ── uNote sequence: clear() then addAll(list) ──
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o2 at=0 added=2 size=2 notify=1 rows=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o6 at=0 added=5 size=5 notify=1 rows=0
+  | ── adapter shrink detaches stale rows ──
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getViewTypeCount dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getCount dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getItemViewType dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getView dex_report=NULL
+  | [TRY-ENTRY] Lc/q;.toString dex_report=NULL
+  | [S191-ARRAYADAPTER] getView pos=0 row=o10 text=""
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getItemViewType dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getView dex_report=NULL
+  | [TRY-ENTRY] Lc/q;.toString dex_report=NULL
+  | [S191-ARRAYADAPTER] getView pos=1 row=o11 text=""
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getItemViewType dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getView dex_report=NULL
+  | [TRY-ENTRY] Lc/q;.toString dex_report=NULL
+  | [S191-ARRAYADAPTER] getView pos=2 row=o12 text=""
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getItemViewType dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getView dex_report=NULL
+  | [TRY-ENTRY] Lc/q;.toString dex_report=NULL
+  | [S191-ARRAYADAPTER] getView pos=3 row=o13 text=""
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getItemViewType dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getView dex_report=NULL
+  | [TRY-ENTRY] Lc/q;.toString dex_report=NULL
+  | [S191-ARRAYADAPTER] getView pos=4 row=o14 text=""
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=0 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o3 at=0 added=5 size=5 notify=1 rows=5
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getViewTypeCount dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getCount dex_report=NULL
+  | [TRY-ENTRY] Landroid/widget/ArrayAdapter;.getItemViewType dex_report=NULL
+  | [S191-ARRAYADAPTER] getView pos=0 row=o15 text=""
+  | [S191-ARRAYADAPTER] getView pos=1 row=o16 text=""
+  | [S191-ARRAYADAPTER] getView pos=2 row=o17 text=""
+  | [S191-ARRAYADAPTER] getView pos=3 row=o18 text=""
+  | [S191-ARRAYADAPTER] getView pos=4 row=o19 text=""
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=5 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=5 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ARRAYADAPTER] getView pos=0 row=o22 text=""
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=1 rows=1 [S231-RECYCLE] types=1 reused_total=6 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o20 at=0 added=1 size=1 notify=1 rows=1
+  | [S191-ARRAYADAPTER] getView pos=0 row=o23 text=""
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=1 rows=1 [S231-RECYCLE] types=1 reused_total=7 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=7 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=7 inflated_total=5 violations=0
+  | ── TextWatcher registration: AOSP ArrayList semantics ──
+  | [S652-TEXTWATCHER] addTextChangedListener view=o2 watcher=o3 Lc/w1; count=1
+  | [S652-TEXTWATCHER] addTextChangedListener view=o2 watcher=o4 Lc/w2; count=2
+  | [S652-TEXTWATCHER] addTextChangedListener view=o2 watcher=o3 Lc/w1; count=3
+  | [S652-TEXTWATCHER] removeTextChangedListener view=o2 watcher=o3 Lc/w1; count=2
+  | [S652-TEXTWATCHER] removeTextChangedListener view=o2 watcher=o3 Lc/w1; count=1
+  | [S652-TEXTWATCHER] removeTextChangedListener view=o2 watcher=o3 Lc/w1; count=1
+  | ── view-tree matrix: 5→1→0→5, repeats, replace, notify ──
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=0 inflated_total=0 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=0 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o3 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=5 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=5 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=1 rows=1 [S231-RECYCLE] types=1 reused_total=6 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o20 at=0 added=1 size=1 notify=1 rows=1
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=1 rows=1 [S231-RECYCLE] types=1 reused_total=7 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=7 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=7 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=7 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=12 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o24 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=17 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=17 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=2 rows=2 [S231-RECYCLE] types=1 reused_total=19 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o40 at=0 added=2 size=2 notify=1 rows=2
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=2 rows=2 [S231-RECYCLE] types=1 reused_total=21 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=21 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=26 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o47 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=31 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=31 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=2 rows=2 [S231-RECYCLE] types=1 reused_total=33 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o63 at=0 added=2 size=2 notify=1 rows=2
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=2 rows=2 [S231-RECYCLE] types=1 reused_total=35 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=35 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=40 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o70 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=45 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=45 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=2 rows=2 [S231-RECYCLE] types=1 reused_total=47 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o86 at=0 added=2 size=2 notify=1 rows=2
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=2 rows=2 [S231-RECYCLE] types=1 reused_total=49 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=49 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=54 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o93 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=59 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=59 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=64 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o109 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=69 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=69 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=74 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o125 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=79 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=84 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=89 inflated_total=5 violations=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=0 rows=0 [S231-RECYCLE] types=1 reused_total=89 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] clear ad=o1 size=0 rows=0
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=94 inflated_total=5 violations=0
+  | [S191-ARRAYADAPTER] addAll ad=o1 src=o151 at=0 added=5 size=5 notify=1 rows=5
+  | [S191-ADAPTER] rematerialize lv=o2 adapter=o1 (Landroid/widget/ArrayAdapter;) count=5 rows=5 [S231-RECYCLE] types=1 reused_total=99 inflated_total=5 violations=0
+  | ── RESULT: 65 checks, 0 failed ──
+  run rc=0  0.01s
+
+[affected/support-so] test t9_list_indexed_add_test
+    reason: changed TU src/dex/dalvik_bridge_domain_jdk.cpp → family 'jdk_bridge_collections': drives the PURE indexed-add classifier + insert math (src/dex/list_indexed_add_law.h, included and served by dalvik_bridge_domain_jdk.cpp) through the dispatch matrix: add(0,String)/add(0,Object)/add(0,null)/add(text)/add(0,42)
+$ make --no-print-directory SUPPORT_SO_TESTS=t9_list_indexed_add_test support-so-build-tests -j2
+  | make: Nothing to be done for 'support-so-build-tests'.
+  link rc=0  0.06s (own TU + -lminiandroid_runtime)
+$ ./build_support_so/tests/t9_list_indexed_add_test   (timeout 300s)
+  | t9_list_indexed_add_test: 14/14 PASS
+  run rc=0  0.00s
+
+FOCUSED SUMMARY (affected/support-so): 3/3 passed  [link-mode=support-so, shared-lib sha16=41bed5388131be52]
+Reminder: focused mode SUPPLEMENTS the full regression — run `python3 dev.py test regression` (make test-all -j1) before merge.

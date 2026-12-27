@@ -1,0 +1,9 @@
+config,invocation,makefile_edit,wall_s,user_s,sys_s,make_rc,exe_bytes,exe_size_delta_pct,min_memavailable_kb,n_compile_cmds,notes
+A2,make -j2 all,none (stock df033603),406.683,584.800,21.763,0,48206488,0,1290296,101,BASELINE production -O2 -g + all per-TU contracts; exe 48.2MB reproduces M62's documented value exactly
+A1_INVALID,make -j2 CXXFLAGS=... BUILDDIR=build_A,none (stock df033603),409.184,592.826,17.265,0,81706192,+69.3,1290296,101,INVALID as baseline: command-line CXXFLAGS silently nullified the 14-TU M62 -g0 contract (F-65-1); exe 81.7MB = pre-M62-P0D profile; kept as the defect's reproduction record
+B,make -j2 all,line5 -O2 -> -Os,312.080,446.876,18.669,0,32729744,-32.1,1343404,101,matrix B: -Os only; gates CORE 4/4 + LAW 4/4 PASS; runtime cost measured separately (+6.6% median on 150-frame asteroids pump)
+C,make -j2 all,line5 + -ffunction-sections -Wl,--gc-sections,401.373,577.445,21.748,0,48131472,-0.2,1306348,101,matrix C: section-GC at -O2; no meaningful build or size effect (-rdynamic dispatch runtime keeps everything reachable)
+D,make -j2 all,line5 -Os + -ffunction-sections -Wl,--gc-sections,313.881,450.146,18.435,0,32676760,-32.2,1397732,101,matrix D: -Os + section-GC; no synergy over B (D-B delta = +1.8s = noise)
+E2,make -j2 FASTPROFILE=1 all,none (stock),392.722,565.952,20.339,0,21616616,-55.2,,101,existing opt-in global -g1 at df033603: only -3.4% build time now (was -18% pre-M62-g0-expansion: the heavy debug generation is already -g0'd); exe 21.6MB
+E,make -j2 FASTPROFILE=1 all,line5 -O2 -> -Os,305.687,436.322,18.125,0,15251912,-68.4,,101,stacked opt-in -Os + -g1: best clean-build time (-24.9% vs A2); .text identical to B by the -g1 debug-only law
+J3,make -j3 all,none (stock),433.147,623.446,21.850,0,48206488,0,,101,NEGATIVE: -j3 no longer OOM-kills (M62 -g0 expansion relieved memory pressure) but is 6.5% SLOWER than -j2 on the 2-vCPU quota (oversubscription context-switch cost); exe byte-count identical to A2

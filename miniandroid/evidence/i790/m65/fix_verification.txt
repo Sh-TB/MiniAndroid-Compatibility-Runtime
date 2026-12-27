@@ -1,0 +1,9 @@
+fix isolation tests — F-65-1 (run on FIXED Makefile, 2026-12-27T06:09:13Z; all plans forced with -B so a warm build dir cannot mask commands)
+T1 BUILDDIR=build_X only -> -g0 present: 1 (pre-fix: 1 — BUILDDIR was never the killer)
+T2 CXXFLAGS cmdline only -> -g0 present: 1 (pre-fix: 0 — THE DEFECT)
+T3 control default -> -g0 present: 1
+T4 OPTSIZE=1 -> -Os on apk_parser: 1 | keeps -g0 on manifest_reader: 1
+T5 default -> no -Os anywhere: 0
+T6 both overrides -> -g0: 1
+T7 full default plan (make -n -B) all 102 compile/link commands byte-identical to df033603 stock: cmp plan_full_orig.txt plan_full_fixed.txt -> identical
+T2-prefix (STOCK df033603 Makefile, CXXFLAGS cmdline, -B plan): -g0 present = 0  <- THE DEFECT REPRODUCED ON STOCK

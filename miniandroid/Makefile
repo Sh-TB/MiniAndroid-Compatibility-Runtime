@@ -40,6 +40,67 @@ ifeq ($(FASTPROFILE),1)
 CXXFLAGS := $(subst -g , -g1 ,$(CXXFLAGS))
 endif
 
+# M65 (#612) OPTSIZE (opt-in): `make OPTSIZE=1` compiles with -Os instead of
+# -O2. Measured on the build host (2026-12-27, clean `make -j2 all`,
+# evidence/i790/m65/): build 406.7s -> 312.1s (-23.3%); production exe
+# 48.2MB -> 32.7MB (-32.1%). HONEST COST: codegen changes (NOT
+# byte-identical to -O2), and the runtime is measurably slower on an
+# interpreter/render workload (asteroids 150-frame pump, 3 interleaved runs
+# each: median 26.05s -> 27.78s, +6.6%). Gates at adoption: CORE battery
+# 4/4 + LAW spots 4/4 PASS on the -Os tree; deterministic t9 output
+# byte-identical between -O2 and -Os builds. NOT the default: the
+# production profile keeps -O2 (runtime execution is the product).
+# Combine with FASTPROFILE=1 (-g1) for the measured stacked profile:
+# 305.7s (-24.9%) / 15.3MB exe.
+OPTSIZE ?= 0
+ifeq ($(OPTSIZE),1)
+CXXFLAGS := $(subst -O2 ,-Os ,$(CXXFLAGS))
+endif
+
+# M62 EXPERIMENTAL OPT-IN (#612 sec.4C): `make SPLITDWARF=1` compiles the
+# same -O2 code with -gsplit-dwarf — debug sections move into .dwo files
+# BESIDE the objects instead of embedding in every linked binary. A/B
+# measurements in evidence/i790/m62/logs/splitdwarf_*. The per-TU -g0
+# targets append -g0 AFTER this (last flag wins — those TUs emit no debug
+# at all, unchanged). NOT the default: the default profile keeps full
+# embedded debug; this is the measured candidate for battery-disk
+# reduction (122 binaries each embedding the core debug closure today).
+ifeq ($(SPLITDWARF),1)
+# -gsplit-dwarf is a MODE, not a level: without -g it produces NO debug
+# info at all (measured: empty .dwo files, zero .debug sections — the
+# first attempt replaced -g instead of extending it). Keep the -g and ADD
+# the mode.
+CXXFLAGS := $(subst -g ,-g -gsplit-dwarf ,$(CXXFLAGS))
+endif
+
+# BP-05 (#754 Artifact #30, opt-in ccache layer): documentation + ccache-info
+# target ONLY — no default target, flag, or path below changes unless the
+# operator explicitly sets CXX/CCACHE_* on the make command line.
+# Measured on the build host (clean FULL build, -j2, FASTPROFILE=1):
+#   no-cache clean   347 s
+#   ccache cold      373 s   (+7.5% — cache-write overhead on first fill)
+#   ccache warm       18 s   (FULL rebuild from a warm cache = 19.3x speedup)
+#   re-measurement   345 s / 366 s / 17.9 s (deltas reproduce; cache ~20 MiB)
+# Honest scope: incremental single-TU edits gain NOTHING — the -MMD -MP
+# dependency files already gate them. ccache pays only when WHOLE objects are
+# recompiled with unchanged content: branch switches, clean builds, CI.
+# Opt-in (make exports command-line variables to recipe environments, so
+# ccache sees CCACHE_BASEDIR/CCACHE_NOHASHDIR; BASEDIR makes different
+# worktrees of the same tree share one cache):
+#   make -j2 FASTPROFILE=1 CXX='ccache g++' CCACHE_BASEDIR=$$(pwd) CCACHE_NOHASHDIR=1
+# Cache sizing hint (once per host):  ccache -M 2G
+.PHONY: ccache-info
+ccache-info:
+	@echo 'BP-05 opt-in ccache layer (#754 Artifact #30) — make ccache-info prints this:'
+	@echo '  measured (clean full build, -j2, FASTPROFILE=1):'
+	@echo '    no-cache clean 347s | ccache cold 373s (+7.5%) | ccache warm 18s (19.3x)'
+	@echo '    re-measurement: 345s / 366s / 17.9s; cache ~20MiB'
+	@echo '  honest scope: incremental single-TU edits gain NOTHING (-MMD -MP already'
+	@echo '  gates them); ccache pays only when whole objects recompile unchanged'
+	@echo '  content: branch switches, clean builds, CI.'
+	@echo '  opt-in:  make -j2 FASTPROFILE=1 CXX='\''ccache g++'\'' CCACHE_BASEDIR=$$(pwd) CCACHE_NOHASHDIR=1'
+	@echo '  sizing:  ccache -M 2G   (once per host)'
+	@echo '  pure opt-in: nothing changes for any default target or invocation.'
 
 # W23-P2 negative result (BUG-5, kept as a documented dead end): wave-7
 # inline-budget params were probed at 7-13 % per-TU savings on the heavy
@@ -73,8 +134,18 @@ LIBS = -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsnd
 # W15 (#627 D-04/H-02): std::filesystem lives in libstdc++fs on GCC < 9
 # (Debian 10 / g++-8). Version-conditional — newest libstdc++ may not
 # ship the archive, so never add it unconditionally.
-GCC_MAJOR := $(shell $(CXX) -dumpversion 2>/dev/null | cut -d. -f1)
-ifeq ($(shell test "$(GCC_MAJOR)" -lt 9 && echo yes),yes)
+# M61 (#612 section 7): ONE shell expansion fetches BOTH compiler
+# identities (was: g++ started twice — the GCC_MAJOR -dumpversion query
+# here plus the CXX_VERSION -dumpfullversion query further down — and a
+# `test` shell for the <9 comparison). GCC_MAJOR is now Make-string
+# derived from the full version: `$(word 1,$(subst ., ,14.2.0))` = 14;
+# the filter-based comparison keeps the exact old semantics (empty/
+# unparseable version -> no -lstdc++fs, exactly like the failed `test`).
+TOOLCHAIN_VERSIONS := $(shell _v1=$$($(CXX) -dumpfullversion 2>/dev/null || $(CXX) -dumpversion 2>/dev/null); _v2=$$(gcc -dumpfullversion 2>/dev/null || gcc -dumpversion 2>/dev/null); printf '%s %s' "$$_v1" "$$_v2")
+CXX_VERSION := $(word 1,$(TOOLCHAIN_VERSIONS))
+CC_VERSION := $(word 2,$(TOOLCHAIN_VERSIONS))
+GCC_MAJOR := $(word 1,$(subst ., ,$(CXX_VERSION)))
+ifneq ($(filter 1 2 3 4 5 6 7 8,$(GCC_MAJOR)),)
 LIBS += -lstdc++fs
 endif
 ifeq ($(MINIANDROID_HAVE_WEBP),1)
@@ -174,7 +245,13 @@ $(DALVIK_SPLIT_STAMP):
 QUICKJS_DIR = third_party/quickjs
 QUICKJS_SOURCES = $(QUICKJS_DIR)/quickjs.c $(QUICKJS_DIR)/libregexp.c $(QUICKJS_DIR)/libunicode.c $(QUICKJS_DIR)/cutils.c $(QUICKJS_DIR)/libbf.c
 QUICKJS_OBJECTS = $(patsubst $(QUICKJS_DIR)/%.c,$(BUILDDIR)/quickjs/%.o,$(QUICKJS_SOURCES))
-QUICKJS_CFLAGS = -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -I$(QUICKJS_DIR)
+# M61 (#612 section 4.1): -MMD -MP emits per-object C depfiles so a
+# QuickJS header-only change rebuilds exactly its genuine consumers
+# (previously the QJS stamp tracked compiler+flags but NOT header
+# contents — a quickjs.h edit left the five objects stale). The flag
+# is part of QUICKJS_CFLAGS, hence part of the QJS config hash: the
+# objects rebuild once per tree under the new stamp, then track.
+QUICKJS_CFLAGS = -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -I$(QUICKJS_DIR)
 
 CORE_OBJECTS = $(patsubst $(SRCDIR)/%.cpp,$(BUILDDIR)/%.o,$(CORE_SOURCES))
 
@@ -333,45 +410,74 @@ JSON_INCLUDE = -I$(JSON_DIR)/include
 # Per-rule literal suffixes (CONT-37 -g0, WAVE-7 params, tier -O1) are
 # frozen contracts layered on the variable config; they cannot change
 # through variables, so the base-config fingerprint covers them.
-CXX_VERSION := $(shell $(CXX) -dumpfullversion 2>/dev/null || $(CXX) -dumpversion 2>/dev/null)
-CC_VERSION := $(shell gcc -dumpfullversion 2>/dev/null || gcc -dumpversion 2>/dev/null)
-CXX_CONF_HASH := $(shell printf '%s' "cxx=$(CXX)|v=$(CXX_VERSION)|flags=$(CXXFLAGS)|inc=$(INCLUDES)|$(JSON_INCLUDE)" | sha256sum | cut -c1-16)
-CC_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC" | sha256sum | cut -c1-16)
-QJS_CONF_HASH := $(shell printf '%s' "cc=gcc|v=$(CC_VERSION)|flags=$(QUICKJS_CFLAGS)" | sha256sum | cut -c1-16)
-LINK_CONF_HASH := $(shell printf '%s' "ld=$(CXX)|v=$(CXX_VERSION)|$(CXXFLAGS)|-rdynamic|libs=$(LIBS) $(FONTS_LIBS)" | sha256sum | cut -c1-16)
+# M61 (#612 section 7): the FIVE configuration hashes in ONE shell
+# expansion (was: five separate printf|sha256sum|cut pipelines = 15 process
+# launches per Make process, on every invocation including no-ops). The
+# hash INPUT BYTES are identical to the previous separate pipelines — the
+# inner arguments are double-quoted exactly as before, so the escaped
+# quotes in QUICKJS_CFLAGS collapse the same way — and the C++, C, QuickJS,
+# link and anchor identities remain SEPARATE hashes (stamp filenames are
+# byte-identical on this tree; verified no object rebuilds from this
+# change). Version identities come from the single TOOLCHAIN_VERSIONS
+# expansion near the top of the file.
+CONF_HASHES := $(shell _h() { printf '%s' "$$1" | sha256sum | cut -c1-16; }; printf '%s %s %s %s %s' \
+	"$$(_h "cxx=$(CXX)|v=$(CXX_VERSION)|flags=$(CXXFLAGS)|inc=$(INCLUDES)|$(JSON_INCLUDE)")" \
+	"$$(_h "cc=gcc|v=$(CC_VERSION)|flags=-O2 -fPIC -MMD -MP")" \
+	"$$(_h "cc=gcc|v=$(CC_VERSION)|flags=$(QUICKJS_CFLAGS)")" \
+	"$$(_h "ld=$(CXX)|v=$(CXX_VERSION)|$(CXXFLAGS)|-rdynamic|libs=$(LIBS) $(FONTS_LIBS)")" \
+	"$$(_h "cc=gcc|v=$(CC_VERSION)|flags=-shared -fPIC -O2")")
+CXX_CONF_HASH := $(word 1,$(CONF_HASHES))
+CC_CONF_HASH := $(word 2,$(CONF_HASHES))
+QJS_CONF_HASH := $(word 3,$(CONF_HASHES))
+LINK_CONF_HASH := $(word 4,$(CONF_HASHES))
+# M61 (#612 section 2): the anchor toolchain identity - gcc version + the
+# fixed anchor flags - is part of the anchor outputs' validity contract,
+# exactly like the C/C++/QuickJS/link stamps above.
+ANCHOR_CONF_HASH := $(word 5,$(CONF_HASHES))
 CONF_DIR = $(BUILDDIR)/.config
 CXX_CONF_STAMP = $(CONF_DIR)/cxx_$(CXX_CONF_HASH).stamp
 CC_CONF_STAMP = $(CONF_DIR)/c_$(CC_CONF_HASH).stamp
 QJS_CONF_STAMP = $(CONF_DIR)/qjs_$(QJS_CONF_HASH).stamp
 LINK_CONF_STAMP = $(CONF_DIR)/link_$(LINK_CONF_HASH).stamp
+ANCHOR_CC_STAMP = $(CONF_DIR)/anchor_$(ANCHOR_CONF_HASH).stamp
 
 $(CXX_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/cxx_*.stamp
-	@printf 'cxx=%s\nversion=%s\nflags=%s\nincludes=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(INCLUDES)' '$(JSON_INCLUDE)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'cxx=%s\nversion=%s\nflags=%s\nincludes=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(INCLUDES)' '$(JSON_INCLUDE)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 $(CC_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/c_*.stamp
-	@printf 'cc=gcc\nversion=%s\nflags=-O2 -fPIC\n' '$(CC_VERSION)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'cc=gcc\nversion=%s\nflags=-O2 -fPIC\n' '$(CC_VERSION)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 $(QJS_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/qjs_*.stamp
-	@printf 'cc=gcc\nversion=%s\nflags=%s\n' '$(CC_VERSION)' '$(QUICKJS_CFLAGS)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'cc=gcc\nversion=%s\nflags=%s\n' '$(CC_VERSION)' '$(QUICKJS_CFLAGS)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 $(LINK_CONF_STAMP):
 	@mkdir -p $(CONF_DIR)
 	@rm -f $(CONF_DIR)/link_*.stamp
-	@printf 'ld=%s\nversion=%s\nflags=%s\nlibs=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(LIBS)' '$(FONTS_LIBS)' > $@.tmp
-	@mv $@.tmp $@
+	@printf 'ld=%s\nversion=%s\nflags=%s\nlibs=%s %s\n' '$(CXX)' '$(CXX_VERSION)' '$(CXXFLAGS)' '$(LIBS)' '$(FONTS_LIBS)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
+# M61: the anchor stamp writes through a UNIQUE tmp name - parallel
+# `make -j` may create several config stamps at once and a fixed `$@.tmp`
+# is a write race between them. M62 closed the latent race this comment
+# recorded: ALL config stamps now write through $@.tmp.$$PPID.
+$(ANCHOR_CC_STAMP):
+	@mkdir -p $(CONF_DIR)
+	@rm -f $(CONF_DIR)/anchor_*.stamp
+	@printf 'cc=gcc\nversion=%s\nflags=-shared -fPIC -O2\n' '$(CC_VERSION)' > $@.tmp.$$PPID
+	@mv $@.tmp.$$PPID $@
 
 # Wire every command that embeds a config to that config's stamp. Core,
 # main and test objects carry the C++ stamp; the two C shims and quickjs
 # carry the C stamp; the executable carries the link stamp (a LIBS-only
-# change relinks WITHOUT recompiling). Test executables need no wiring:
-# they depend on CORE_OBJECTS, which rebuild under any C++ config change,
-# and their own one-command compile+link reruns then.
+# change relinks WITHOUT recompiling). Test executables ALSO carry the
+# link stamp (audit #26): a LIBS/FONTS_LIBS-only change touches no object,
+# so without it the main executable re-linked but every test binary was
+# silently kept stale (their one-command compile+link never re-ran).
 $(CORE_OBJECTS): $(CXX_CONF_STAMP)
 $(MAIN_OBJECT): $(CXX_CONF_STAMP)
 $(TEST_OBJECT): $(CXX_CONF_STAMP)
@@ -390,17 +496,96 @@ $(EXECUTABLE): $(LINK_CONF_STAMP)
 # every libGDX-family APK dies with "dlopen failed: ... invalid ELF
 # header" (the host libm.so is a GNU ld script, not an ELF). `all` builds
 # them so the anchor set can never go stale/missing again.
-.PHONY: all clean test test-core test-hostile test-law test-all run-battery battery-seq check-source-parity run help version megabatch run-megabatch anchors laws130
+# M61 (#612 section 2 - anchor output-aware dependency tracking): `anchors`
+# used to be PHONY with no file prerequisites, so ALL ELEVEN GCC
+# shared-library links ran on EVERY `make all`, including a no-change
+# build. Each anchor is now a FILE target produced by its own rule: it
+# relinks only when (a) its own C sources, (b) the generator script, or
+# (c) the anchor toolchain stamp (compiler identity + effective flags)
+# change. A warm no-op `make all` runs ZERO anchor GCC commands. Missing
+# individual outputs and interrupted partial sets regenerate per-file.
+#
+# Output location: $(BUILDDIR)/anchor_libs - the loader's OWN resolution
+# (native_dep.cpp anchor_dir(): $MINIANDROID_ANCHOR_DIR, else
+# <binary_dir>/anchor_libs, i.e. anchors live BESIDE the runtime binary).
+# The old script hardcoded build/anchor_libs for every profile, so a DEV=1
+# build overwrote the production anchor set while the DEV binary itself
+# looked in build_dev/anchor_libs (which nothing ever populated).
+# Production output is byte-identical to before (build/anchor_libs); DEV
+# trees are now self-contained and can never clobber production anchors.
+.PHONY: all clean test test-core test-hostile test-law test-all run-battery battery-seq check-source-parity run help version megabatch run-megabatch anchors anchor-facts laws130
 
 # Explicit default goal: rule order must not silently demote `all`.
 .DEFAULT_GOAL := all
 
 ANCHOR_LIBS = $(BUILDDIR)/anchor_libs
+ANCHOR_DIR = $(BUILDDIR)/anchor_libs
+ANCHOR_SCRIPT = ../scripts/cont83_build_anchors.sh
+ANCHOR_LOG_SRC = ../scripts/cont83_log_shim.c
+ANCHOR_EMPTY_SRC = ../scripts/cont83_anchor_empty.c
+ANCHOR_LIBC_SRCS = src/jni/bionic_compat.c src/jni/pthread_shadow.c
+ANCHOR_SLES_SRC = ../scripts/cont83_sles_anchor.c
+ANCHOR_JNIG_SRC = ../scripts/cont83_jnig_anchor.c
+ANCHOR_EGL_SRC = ../scripts/cont83_egl_anchor.c
+ANCHOR_GLESV2_SRC = ../scripts/cont83_glesv2_anchor.c
+ANCHOR_ANDROID_SRC = ../scripts/cont83_android_anchor.c
+# The Make-side manifest of every generated anchor (F-NEW-387 contract):
+# `make anchors` fails if any output is missing, so a partial/interrupted
+# set is always detected and regenerated.
+ANCHOR_OUTPUTS = $(addprefix $(ANCHOR_DIR)/,liblog.so libm.so libdl.so \
+		libstdc++.so libc.so libOpenSLES.so libjnigraphics.so libEGL.so \
+		libGLESv2.so libandroid.so libz.so)
 
-anchors:
-	@bash ../scripts/cont83_build_anchors.sh
+anchors: $(ANCHOR_OUTPUTS)
+
+# Evidence walk (explicit): the old script printed soname+sha16 for all
+# outputs on EVERY build; the per-anchor rules now assert their own SONAME
+# on rebuild, so the full listing is an opt-in evidence target.
+anchor-facts:
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --print-facts
 
 all: $(EXECUTABLE) anchors
+
+# Per-anchor file rules. Prerequisites: the anchor's own C sources, the
+# generator script (a script change invalidates every output it can
+# build), and the anchor toolchain stamp. The script builds EXACTLY the
+# named output (--only) through its own mktemp workspace, so parallel
+# `make -j` anchor recipes never share temp files.
+$(ANCHOR_DIR)/liblog.so: $(ANCHOR_LOG_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only liblog.so
+$(ANCHOR_DIR)/libm.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libm.so
+$(ANCHOR_DIR)/libdl.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libdl.so
+$(ANCHOR_DIR)/libstdc++.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libstdc++.so
+# libc.so carries the copied bionic C shims - a change to either shim
+# invalidates exactly this output.
+$(ANCHOR_DIR)/libc.so: $(ANCHOR_LIBC_SRCS) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libc.so
+$(ANCHOR_DIR)/libOpenSLES.so: $(ANCHOR_SLES_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libOpenSLES.so
+$(ANCHOR_DIR)/libjnigraphics.so: $(ANCHOR_JNIG_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libjnigraphics.so
+$(ANCHOR_DIR)/libEGL.so: $(ANCHOR_EGL_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libEGL.so
+$(ANCHOR_DIR)/libGLESv2.so: $(ANCHOR_GLESV2_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libGLESv2.so
+$(ANCHOR_DIR)/libandroid.so: $(ANCHOR_ANDROID_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libandroid.so
+$(ANCHOR_DIR)/libz.so: $(ANCHOR_EMPTY_SRC) $(ANCHOR_SCRIPT) $(ANCHOR_CC_STAMP)
+	@mkdir -p $(ANCHOR_DIR)
+	@bash $(ANCHOR_SCRIPT) --out $(ANCHOR_DIR) --only libz.so
 
 $(EXECUTABLE): $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jni/pthread_shadow.o
 	@mkdir -p $(BUILDDIR)
@@ -411,18 +596,44 @@ $(THUNK_OBJECT): $(SRCDIR)/jni/native_thunk.S
 	@mkdir -p $(dir $@)
 	gcc -c -o $@ $<
 
+# M65 F-65-1 (#612): per-TU debug contracts must survive a command-line
+# CXXFLAGS override. GNU make gives command-line variables precedence over
+# ALL makefile assignments - INCLUDING target-specific `CXXFLAGS +=` appends -
+# so the previous `$(eval $(BUILDDIR)/$(tu).o: CXXFLAGS += -g0)` binding was
+# silently NULLIFIED by any `make CXXFLAGS=...` invocation (measured: a
+# command-line CXXFLAGS identical to the production string still dropped
+# -g0 from all 14 M62_G0_TUs - objects grew, the exe grew 48.2MB -> 81.7MB,
+# and the config-stamp fingerprint could not see it: the stamp hashes the
+# global $(CXXFLAGS), which was byte-identical). The fix moves the per-TU
+# -g0 into the RECIPE of the generic pattern rule, expanded at recipe time
+# from the pattern stem $* - immune to command-line CXXFLAGS/BUILDDIR and
+# binding-independent. Same last-flag-wins contract as the older literal
+# per-TU rules below (which were always immune).
+M62_G0_STEMS = $(strip $(M62_G0_TUS))
+
 $(BUILDDIR)/%.o: $(SRCDIR)/%.cpp
 	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+	$(CXX) $(CXXFLAGS) $(if $(filter $*,$(M62_G0_STEMS)),-g0 )$(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 # ISSUE-607 item 8 (W22): generate the authoritative version/commit header
 # before compiling anything that consumes it. Forced (FORCE prerequisite) so a
 # moved HEAD regenerates it; the script rewrites only on change (incremental).
+# M61 (#612 section 9): the forced check keeps its exact contract but the
+# common nothing-changed path is now ONE shell test (git rev-parse + two
+# sha256sum + cat, ~8ms) against the .id record of the last generation;
+# the Python generator (measured 0.030s per invocation: interpreter
+# startup + git + write-if-changed) runs only when the VERSION content,
+# the git HEAD, the generator script, or the header itself actually
+# changed. The .id line records "<version> <head> <script_sha16>
+# <header_sha16>" — a hand-edited header fails the sha comparison and is
+# regenerated (the old write-if-changed self-healing, preserved); a HEAD
+# change always re-runs the generator, so a stale commit identity can
+# never ship.
 .PHONY: version-header
 version-header: $(VERSION_HEADER)
 $(VERSION_HEADER): $(VERSION_FILE) scripts/generate_version_header.py FORCE
 	@mkdir -p $(GENERATED_DIR)
-	@python3 scripts/generate_version_header.py --version-file $(VERSION_FILE) --out $(VERSION_HEADER)
+	@_id="$$(cat $(VERSION_FILE) 2>/dev/null) $$(git rev-parse HEAD 2>/dev/null || echo unknown) $$(sha256sum scripts/generate_version_header.py 2>/dev/null | cut -c1-16) $$(sha256sum $@ 2>/dev/null | cut -c1-16)"; 	if [ -f "$@.id" ] && [ "$$(cat $@.id)" = "$$_id" ]; then exit 0; fi; 	python3 scripts/generate_version_header.py --version-file $(VERSION_FILE) --out $@ && 	printf '%s\n' "$$_id" > "$@.id"
 FORCE:
 $(MAIN_OBJECT): $(VERSION_HEADER)
 
@@ -467,9 +678,47 @@ $(BUILDDIR)/framework/android_shadows.o: $(SRCDIR)/framework/android_shadows.cpp
 	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 
+# M61 (#612 sec.11/12): the four MEASURED heavy generic-rule TUs join the
+# CONT-37 -g0 contract (same optimization level, debug sections dropped for
+# THESE TUs only; .text byte-equality proven per TU — see
+# evidence/i790/m61). Their objects carried 20.4/14.4/9.9/9.0 MB of debug
+# sections (99:1..139:1 debug:text) into every static link — the
+# production executable was 112.2 MB of which 98.5 MB was debug info.
+$(BUILDDIR)/runtime/execution_engine.o: $(SRCDIR)/runtime/execution_engine.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+$(BUILDDIR)/runtime/application_runtime.o: $(SRCDIR)/runtime/application_runtime.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+$(BUILDDIR)/webview/webview_engine.o: $(SRCDIR)/webview/webview_engine.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+
+# M62 (#612 sec.4): the FOURTEEN next-tier heavy generic-rule TUs join the
+# same -g0 contract. Re-profiled on the current tree: every generic-rule
+# object >5MB (the M61 audit list — layout_inflater, trace_engine,
+# install_inspection, canvas_shadow, resource_parser, shadow_registry,
+# dlopen_exec, resource_runtime — plus the next measured tier
+# manifest_reader, software_renderer, bitmap_shadow, dialog_shadow,
+# gl_surface_shadow, arsc_parser). Same gate as M61 Phase D: per-TU
+# .text/.rodata/.data/.eh_frame BYTE-EQUALITY proven for all fourteen
+# (evidence/i790/m62/g0_gate_results.json — identical code sections =
+# identical codegen); -O2 unchanged, debug sections dropped for THESE TUs
+# only. Delivered via target-specific CXXFLAGS (the -g0 stays a frozen
+# literal contract OUTSIDE the config-stamp system, exactly like M61's
+# per-rule suffixes; the generic rule/recipe is unchanged). The two test
+# TUs >5MB (s652/s239 objects) are deliberately NOT touched: a test
+# object's debug lands in exactly ONE binary (its own), not in every
+# battery member — the battery-wide lever is the core closure, and test
+# debuggability stays intact.
+M62_G0_TUS = resources/layout_inflater diagnostics/trace_engine 	diagnostics/install_inspection framework/canvas_shadow 	resources/resource_parser framework/shadow_registry 	jni/dlopen_exec resources/resource_runtime 	apk/manifest_reader renderer/software_renderer 	framework/bitmap_shadow framework/dialog_shadow 	framework/gl_surface_shadow resources/arsc_parser
+# M65 F-65-1: the per-TU -g0 contract now rides the generic pattern rule's
+# recipe (see above) - the old $(eval) target-specific append was silently
+# dropped whenever CXXFLAGS came from the make command line.
+
 $(BUILDDIR)/jni/bionic_compat.o: $(SRCDIR)/jni/bionic_compat.c
 	@mkdir -p $(dir $@)
-	gcc -O2 -fPIC -c -o $@ $<
+	gcc -O2 -fPIC -MMD -MP -c -o $@ $<
 
 # S188-W8 F-NEW-585: bionic pthread-attr shadow family — the exe exports
 # the attr-family symbols (-rdynamic) so bionic-compiled libraries
@@ -477,7 +726,7 @@ $(BUILDDIR)/jni/bionic_compat.o: $(SRCDIR)/jni/bionic_compat.c
 # corruption; hot-path lock/unlock pass straight through (RTLD_NEXT).
 $(BUILDDIR)/jni/pthread_shadow.o: $(SRCDIR)/jni/pthread_shadow.c
 	@mkdir -p $(dir $@)
-	gcc -O2 -fPIC -c -o $@ $<
+	gcc -O2 -fPIC -MMD -MP -c -o $@ $<
 
 $(BUILDDIR)/quickjs/%.o: $(QUICKJS_DIR)/%.c
 	@mkdir -p $(dir $@)
@@ -485,7 +734,7 @@ $(BUILDDIR)/quickjs/%.o: $(QUICKJS_DIR)/%.c
 
 $(BUILDDIR)/main.o: $(MAIN_SOURCE)
 	@mkdir -p $(BUILDDIR)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+	$(CXX) $(CXXFLAGS) -g0 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 # Tests
 # ===== ISSUE-612 WAVE-2: independent module build targets (Phase 3) =====
@@ -668,15 +917,51 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	m49_wave3_lifecycle_law_test 	m49_wave4_fragment_pipeline_law_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
+# M62 (#612/#790, P0): PERSISTENT PER-TEST OBJECTS. The old one-step rule
+# (further below) passed tests/%.cpp directly to the final link command, so
+# ANY Runtime object change that staled a test executable also RECOMPILED
+# its unchanged test translation unit (across a 122-member battery this
+# multiplied real compile work after every Runtime edit; before/after
+# measurements in evidence/i790/m62). The TU now compiles ONCE into
+# $(BUILDDIR)/tests/obj/<name>.o with its own .d (from -MMD -MP in
+# CXXFLAGS) and the C++ config stamp; the executable links from that object
+# plus the exact existing Runtime/QuickJS/thunk closure and the link stamp.
+#   test source edit          -> 1 test-object compile + 1 link (that test)
+#   test-private header edit  -> 1 test-object compile + 1 link (that test)
+#   Runtime object edit       -> affected binaries RELINK, 0 test-TU compiles
+#   flags change (CXX stamp)  -> test objects recompile (compile config)
+#   LIBS change (link stamp)  -> relink only, 0 recompiles
+# The test object stays FIRST on the link line, matching the old rule's
+# object order ($< was the test TU). CMake needs no change: its per-target
+# compilation already isolates test TUs. (Defined HERE - before the first
+# consumer rule - because GNU Make expands prerequisites at parse time.)
+TEST_OBJECT_DIR = $(BUILDDIR)/tests/obj
+$(TEST_OBJECT_DIR)/%.o: $(TESTDIR)/%.cpp $(CXX_CONF_STAMP) | $(VERSION_HEADER)
+	@mkdir -p $(TEST_OBJECT_DIR)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+# GNU Make classifies pattern-built files that appear only as prerequisites
+# of other pattern rules as INTERMEDIATE and DELETES them after the link —
+# exactly what would defeat the persistent-object contract (observed in
+# `make -n`: the link is followed by `rm build/tests/obj/<name>.o`; a
+# PATTERN .SECONDARY did NOT suppress it on GNU Make 4.4.1, the EXPLICIT
+# enumeration does — verified both ways in the M62 evidence). Enumerated
+# over every tests/*.cpp so ad-hoc non-battery tests keep their objects
+# too. Unlike .PRECIOUS, .SECONDARY does NOT weaken .DELETE_ON_ERROR (a
+# failed compile still removes the partial object).
+.SECONDARY: $(patsubst $(TESTDIR)/%.cpp,$(TEST_OBJECT_DIR)/%.o,$(wildcard $(TESTDIR)/*.cpp))
+
 # S225-M wave law test links pthread_shadow.o (the interposition object the
 # real binary links) so the POSIX-error-semantics laws (findings 6+7) run
 # against the SHADOW registry, not raw glibc.
-$(BUILDDIR)/tests/s225m_wave_law_test: $(TESTDIR)/s225m_wave_law_test.cpp \
+# M62: uses the persistent test object like every other battery member
+# (only the LINK closure differs: + pthread_shadow.o, + LINK_CONF_STAMP).
+$(BUILDDIR)/tests/s225m_wave_law_test: $(TEST_OBJECT_DIR)/s225m_wave_law_test.o \
 		$(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
-		$(BUILDDIR)/jni/pthread_shadow.o
+		$(BUILDDIR)/jni/pthread_shadow.o $(LINK_CONF_STAMP)
 	@mkdir -p $(BUILDDIR)/tests
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
-		$(filter-out $<,$^) $(LIBS) $(FONTS_LIBS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $(TEST_OBJECT_DIR)/s225m_wave_law_test.o \
+		$(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
+		$(BUILDDIR)/jni/pthread_shadow.o $(LIBS) $(FONTS_LIBS)
 
 # AUD-47 (#627 E-05) standalone shift-law probes — deliberately NOT battery
 # members (TEST_* groups untouched, the battery stays 49). The fixed-form
@@ -726,10 +1011,18 @@ ubsan-e05: $(BUILDDIR)/tests/w22_e05_ubshift_probe $(BUILDDIR)/tests/w22_e05_ubs
 	test $$rc_fixed -eq 0 && test $$rc_old -ne 0
 TEST_TIMEOUT = 300
 
-$(BUILDDIR)/tests/%: $(TESTDIR)/%.cpp $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) | $(VERSION_HEADER)
+# Audit #26: the ordinary test link carries LINK_CONF_STAMP like the
+# EXECUTABLE (a LIBS/FONTS_LIBS-only change must re-link test binaries
+# too). The recipe names its inputs explicitly (never $^) so the stamp
+# file can never leak into the linker command line.
+# M62 (P0): the executable now links the PERSISTENT TEST OBJECT, not the
+# test source — a Runtime-object change relinks affected binaries with
+# ZERO test-TU recompiles; a test-source/private-header change compiles
+# exactly that test object and relinks exactly that test.
+$(BUILDDIR)/tests/%: $(TEST_OBJECT_DIR)/%.o $(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP)
 	@mkdir -p $(BUILDDIR)/tests
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
-		$(filter-out $<,$^) $(LIBS) $(FONTS_LIBS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $(TEST_OBJECT_DIR)/$*.o \
+		$(CORE_OBJECTS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LIBS) $(FONTS_LIBS)
 
 # Run one battery with per-test timeout + PASS/FAIL lines + exit status.
 # Usage: make run-battery TESTS="a b c"
@@ -812,8 +1105,15 @@ DORMANT_SOURCES += src/dex/dalvik_engine.cpp
 else
 DORMANT_SOURCES += $(addprefix src/,$(DALVIK_SPLIT_PARTS))
 endif
+# M61 (#612 section 8): the old loop ran TWO `echo | tr | grep` pipelines
+# per source file (~300+ external process launches per invocation on the
+# 106-file tree). Membership is now ONE in-process `case` word-match per
+# file against the space-padded lists — zero external processes in the
+# loop, identical decisions and diagnostic lines (verified byte-identical
+# output on this tree: 92 manifest entries + 7 dormant rows + PARITY-OK).
 check-source-parity:
 	@status=0; \
+	core=" $(CORE_SOURCES) "; dormant=" $(DORMANT_SOURCES) "; \
 	for f in $(CORE_SOURCES); do \
 		[ -f "$$f" ] || { echo "[PARITY-FAIL] manifest entry missing: $$f"; status=1; }; \
 	done; \
@@ -821,8 +1121,8 @@ check-source-parity:
 		case "$$f" in \
 			src/main.cpp|src/exp007_012_megabatch_main.cpp|src/exp*) continue;; \
 		esac; \
-		if echo "$(CORE_SOURCES)" | tr ' ' '\n' | grep -qx "$$f"; then continue; fi; \
-		if echo "$(DORMANT_SOURCES)" | tr ' ' '\n' | grep -qx "$$f"; then echo "[PARITY-DORMANT] $$f (documented dormant — not linked)"; continue; fi; \
+		case "$$core" in *" $$f "*) continue;; esac; \
+		case "$$dormant" in *" $$f "*) echo "[PARITY-DORMANT] $$f (documented dormant — not linked)"; continue;; esac; \
 		echo "[PARITY-FAIL] unclassified source (not in manifest, not exp-main, not dormant): $$f"; status=1; \
 	done; \
 	if [ $$status -eq 0 ]; then echo "[PARITY-OK] $(words $(CORE_SOURCES)) core sources manifest-parity"; fi; \
@@ -924,6 +1224,29 @@ $(MEGABATCH_OBJECT): | $(JSON_DIR)/include/nlohmann/json.hpp
 -include $(MAIN_OBJECT:.o=.d)
 -include $(TEST_OBJECT:.o=.d)
 -include $(MEGABATCH_OBJECT:.o=.d)
+# M61 (#612 section 4): the QuickJS C objects and the two bionic C shims
+# now emit depfiles (-MMD -MP above); include them so a header-only change
+# in third_party/quickjs/*.h or the shims' own headers rebuilds exactly the
+# objects whose .d lists that header. The native thunk (native_thunk.S) has
+# ZERO #include directives (verified) — a depfile for it would always be
+# empty, so it keeps its source-only prerequisite.
+-include $(QUICKJS_OBJECTS:.o=.d)
+-include $(BUILDDIR)/jni/bionic_compat.d
+-include $(BUILDDIR)/jni/pthread_shadow.d
+# M61 (#612 section 3) + M62: the ordinary Static battery test depfiles.
+# M61 proved the original defect (the test .d files were never included —
+# a test-private header edit left a silently stale binary) and wired the
+# include; M62 moved the .d with the persistent test objects (see the
+# M62 block above TEST_BATTERY). -include tolerates depfiles that do not
+# exist yet (the first build has no .d; the .cpp prerequisite covers that
+# build), and a test-private header still invalidates ONLY the tests whose
+# own .d lists it — never the whole battery.
+# M62 (P0): the test depfiles moved with the persistent test objects —
+# they are emitted at $(BUILDDIR)/tests/obj/<name>.d beside each object
+# (the old one-step rule emitted $(BUILDDIR)/tests/<name>.d beside the
+# binary). Same M61 semantics: a header listed only by a test TU's .d
+# invalidates exactly that test object — never the whole battery.
+-include $(addprefix $(TEST_OBJECT_DIR)/,$(TEST_BATTERY:=.d))
 
 # GOLDEN-03 §12: reusable resource trace facility (resource -> chain -> value)
 resource_trace:
@@ -963,39 +1286,53 @@ DEV_SO_MAIN_OBJS = $(MAIN_OBJECT) $(BUILDDIR)/jni/bionic_compat.o $(BUILDDIR)/jn
 # -O0 26.6s (RSS 2185MB, cycle <30s). Bridge -O1 is BLOCKED: cc1plus is
 # OOM-killed by the 4GB cgroup (measured). Runtime parity for both profiles is
 # proven per wave-10 acceptance (battery + 3-APK screenshot hashes).
-$(DEV_SO_DIR)/objects/dalvik_interpreter.o: $(SRCDIR)/dex/dalvik_interpreter.cpp
+# Audit #24: the PIC objects compile from $(CXXFLAGS) (filtered -O2), so
+# they carry the C++ config stamp like every production object — a CXX/
+# CXXFLAGS change now invalidates the dev-so PIC set too. Stamps are
+# prerequisites only; the recipes below never put them on a command line
+# and the PIC codegen flags are unchanged.
+$(DEV_SO_DIR)/objects/dalvik_interpreter.o: $(SRCDIR)/dex/dalvik_interpreter.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O1 -g0 -fPIC --param inline-unit-growth=15 --param large-function-growth=120 $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
-$(DEV_SO_DIR)/objects/dalvik_bridge.o: $(SRCDIR)/dex/dalvik_bridge.cpp
+$(DEV_SO_DIR)/objects/dalvik_bridge.o: $(SRCDIR)/dex/dalvik_bridge.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O0 -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
-$(DEV_SO_DIR)/objects/dalvik_opcodes.o: $(SRCDIR)/dex/dalvik_opcodes.cpp
+$(DEV_SO_DIR)/objects/dalvik_opcodes.o: $(SRCDIR)/dex/dalvik_opcodes.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O1 -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
-$(DEV_SO_DIR)/objects/%.o: $(SRCDIR)/dex/%.cpp
+$(DEV_SO_DIR)/objects/%.o: $(SRCDIR)/dex/%.cpp $(CXX_CONF_STAMP)
 	@mkdir -p $(dir $@)
 	$(CXX) $(filter-out -O2,$(CXXFLAGS)) -O0 -g0 -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 # Shared library: SONAME pinned; $ORIGIN rpath (make-escaped $$ORIGIN).
-$(DEV_SO_LIB): $(DEV_SO_PIC)
+# Audit #25: LINK_CONF_STAMP — the .so link embeds $(LIBS), so a LIBS-only
+# change re-links it WITHOUT recompiling the PIC objects (recipe names its
+# inputs explicitly, so the stamp never reaches the linker line).
+$(DEV_SO_LIB): $(DEV_SO_PIC) $(LINK_CONF_STAMP)
 	@mkdir -p $(DEV_SO_DIR)
 	$(CXX) -shared -o $@ $(DEV_SO_PIC) -Wl,-soname,libminiandroid_dalvik.so -Wl,-rpath,'$$ORIGIN' $(LIBS)
 
 # Test exes: static stable set + dynamic dalvik. The .so is deliberately NOT
 # a prerequisite (no relink per engine edit); staleness handled by dev-so-test.
-$(DEV_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT)
+# Audit #25: LINK_CONF_STAMP wired like the EXECUTABLE; inputs named
+# explicitly (never $^) so the stamp can never leak into the link line.
+$(DEV_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP)
 	@mkdir -p $(DEV_SO_DIR)/tests
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
-		$(filter-out $<,$^) -L$(DEV_SO_DIR) -lminiandroid_dalvik \
+		$(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
+		-L$(DEV_SO_DIR) -lminiandroid_dalvik \
 		-Wl,-rpath,'$$ORIGIN/..' $(LIBS) $(FONTS_LIBS)
 
 # Dev main binary: identical architecture to $(EXECUTABLE).
-$(DEV_SO_DIR)/miniandroid_dev: $(DEV_SO_MAIN_OBJS) $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT)
+# Audit #25: LINK_CONF_STAMP wired; $^ replaced by the explicit input
+# list (same order) so the stamp prerequisite never leaks into the link line.
+$(DEV_SO_DIR)/miniandroid_dev: $(DEV_SO_MAIN_OBJS) $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) $(LINK_CONF_STAMP)
 	@mkdir -p $(DEV_SO_DIR)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ $^ \
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -rdynamic -o $@ \
+		$(DEV_SO_MAIN_OBJS) $(DEV_SO_STABLE_OBJS) $(QUICKJS_OBJECTS) $(THUNK_OBJECT) \
 		-L$(DEV_SO_DIR) -lminiandroid_dalvik -Wl,-rpath,'$$ORIGIN' $(LIBS) $(FONTS_LIBS)
 
 # W20 FIX (P2, build correctness): the dev-so PIC objects generate .d files
@@ -1057,3 +1394,103 @@ gate:
 
 cycle: build_dev_so/libminiandroid_dalvik.so
 	$(MAKE) -j1 dev-so-test
+
+# ============================================================================
+# I790 P0-C (#790/#612) — SHARED TEST-SUPPORT RUNTIME (opt-in, additive).
+# One PIC shared library containing the ENTIRE test-link closure (stable
+# core + split Dalvik + QuickJS + native thunk); each test executable then
+# links ONLY its own TU against -lminiandroid_runtime. Motivation: the
+# ordinary rule statically links ~92 core objects + QuickJS + thunk into
+# EVERY test executable (~112-114 MB each; measured warm-cache 2.2-13.8s
+# per link, and 3.5+ min per member under the M59 battery's real
+# page-cache/memory pressure — see run/i790/ evidence, #790). The STATIC
+# path above is UNCHANGED: it stays the default and the full-regression
+# gate; this lane is the focused-loop candidate. Rollback:
+# make support-so-clean (removes build_support_so/ entirely; nothing else
+# references it).
+# ============================================================================
+SUPPORT_SO_DIR = build_support_so
+SUPPORT_SO_PIC = $(patsubst $(SRCDIR)/%.cpp,$(SUPPORT_SO_DIR)/objects/%.o,$(CORE_SOURCES))
+SUPPORT_SO_QJS_PIC = $(patsubst $(QUICKJS_DIR)/%.c,$(SUPPORT_SO_DIR)/objects/quickjs/%.o,$(QUICKJS_SOURCES))
+SUPPORT_SO_THUNK_PIC = $(SUPPORT_SO_DIR)/objects/jni/native_thunk.o
+SUPPORT_SO_LIB = $(SUPPORT_SO_DIR)/libminiandroid_runtime.so
+SUPPORT_SO_TEST_EXES = $(addprefix $(SUPPORT_SO_DIR)/tests/,$(SUPPORT_SO_TESTS))
+
+# PIC objects mirror the production per-TU contracts (same CXXFLAGS,
+# INCLUDES, JSON_INCLUDE — only -fPIC added), so codegen is the production
+# codegen modulo PIC addressing. Config stamps are prerequisites (never on
+# the command line): a compiler/flag change recompiles the PIC tree too.
+$(SUPPORT_SO_PIC): $(SUPPORT_SO_DIR)/objects/%.o: $(SRCDIR)/%.cpp $(CXX_CONF_STAMP)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -fPIC $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+
+$(SUPPORT_SO_QJS_PIC): $(SUPPORT_SO_DIR)/objects/quickjs/%.o: $(QUICKJS_DIR)/%.c $(QJS_CONF_STAMP)
+	@mkdir -p $(dir $@)
+	gcc $(QUICKJS_CFLAGS) -fPIC -I$(QUICKJS_DIR) -c -o $@ $<
+
+$(SUPPORT_SO_THUNK_PIC): $(SRCDIR)/jni/native_thunk.S
+	@mkdir -p $(dir $@)
+	gcc -fPIC -c -o $@ $<
+
+# The .so carries the system libs as DT_NEEDED so a test executable needs
+# NOTHING but its own TU + this library at link time.
+# M61+M62: the heavy TUs (M61: execution_engine/application_runtime/
+# webview_engine; M62: the fourteen next-tier objects) mirror their
+# production -g0 contract in the PIC lane (the lane's law: same per-TU
+# contracts as production, only -fPIC added) — the shared .so carried the
+# same debug mass. M62 unifies M61's three EXPLICIT rules into the same
+# target-specific-CXXFLAGS mechanism used for the fourteen: ONE rule (the
+# static pattern rule above) builds every PIC object, eliminating M61's
+# 'overriding recipe' warnings. Command equivalence: the old explicit
+# rules appended '-g0' before '-fPIC'; the unified form appends it after
+# CXXFLAGS — independent flags, byte-identical object (verified
+# sha256-equal on rebuild; evidence/i790/m62/logs/pic_g0_unify_*).
+PIC_G0_TUS = runtime/execution_engine runtime/application_runtime \
+	webview/webview_engine
+$(foreach tu,$(PIC_G0_TUS) $(M62_G0_TUS),$(eval $(SUPPORT_SO_DIR)/objects/$(tu).o: CXXFLAGS += -g0))
+
+$(SUPPORT_SO_LIB): $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PIC) $(LINK_CONF_STAMP)
+	@mkdir -p $(SUPPORT_SO_DIR)
+	$(CXX) -shared -o $@ $(SUPPORT_SO_PIC) $(SUPPORT_SO_QJS_PIC) $(SUPPORT_SO_THUNK_PIC) \
+		-Wl,-soname,libminiandroid_runtime.so -Wl,-rpath,'$$ORIGIN' $(LIBS) $(FONTS_LIBS)
+
+# Test exes: own TU + the shared runtime. $ORIGIN/.. from tests/ resolves
+# the .so next to it. Inputs named explicitly (never $^) so stamps can
+# never leak onto the link line. $(LIBS) $(FONTS_LIBS) stay on the line:
+# a test TU may call a system symbol DIRECTLY (mutf8_string_pool_test ->
+# adler32 in libz) and the linker does not resolve such direct calls from
+# the .so's transitive DT_NEEDED set ("DSO missing from command line").
+$(SUPPORT_SO_DIR)/tests/%: $(TESTDIR)/%.cpp $(SUPPORT_SO_LIB) $(LINK_CONF_STAMP)
+	@mkdir -p $(SUPPORT_SO_DIR)/tests
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -o $@ $< \
+		-L$(SUPPORT_SO_DIR) -lminiandroid_runtime -Wl,-rpath,'$$ORIGIN/..' $(LIBS) $(FONTS_LIBS)
+
+-include $(SUPPORT_SO_PIC:.o=.d)
+-include $(SUPPORT_SO_QJS_PIC:.o=.d)
+-include $(SUPPORT_SO_TEST_EXES:=.d)
+
+.PHONY: support-so support-so-test support-so-build-tests support-so-clean
+support-so: $(SUPPORT_SO_LIB)
+support-so-test: $(SUPPORT_SO_LIB) $(SUPPORT_SO_TEST_EXES)
+	@set -e; failed=0; total=0; \
+	for t in $(SUPPORT_SO_TESTS); do \
+		exe="$(SUPPORT_SO_DIR)/tests/$$t"; total=$$((total+1)); \
+		if MINIANDROID_VERSION_HEADER="$(BUILDDIR)/generated/miniandroid_version.h" \
+			LD_LIBRARY_PATH=$(SUPPORT_SO_DIR) timeout $(TEST_TIMEOUT) ./"$$exe" \
+			> "$(SUPPORT_SO_DIR)/tests/$$t.log" 2>&1; then \
+			echo "[PASS] $$t"; \
+		else \
+			rc=$$?; echo "[FAIL] $$t (rc=$$rc)"; failed=$$((failed+1)); \
+		fi; \
+	done; \
+	echo "SUPPORT-SO SUMMARY: total=$$total passed=$$((total-failed)) failed=$$failed"; \
+	test $$failed -eq 0
+# I790 M60 (#790): BUILD-ONLY companion for the focused driver. Builds the
+# shared Runtime + ONLY the test executables named in SUPPORT_SO_TESTS --
+# no batch execution, no per-test logs (dev.py --link-mode support-so runs
+# each test individually with live output). The test list comes from the
+# REAL focused-selector result (dev.py test affected), never a hard-coded
+# list here. With an empty list this degenerates to `support-so` itself.
+support-so-build-tests: $(SUPPORT_SO_LIB) $(SUPPORT_SO_TEST_EXES)
+support-so-clean:
+	rm -rf $(SUPPORT_SO_DIR)
