@@ -86,6 +86,31 @@ framework_direct_superclass() {
         // image hierarchy
         {"Landroid/widget/ImageView;", "Landroid/view/View;"},
         {"Landroid/widget/ImageButton;", "Landroid/widget/ImageView;"},
+        // ── F-NEW-880b (M69, S42 #599): the appcompat widget edges of the
+        // content-measure families. The engine's content tables
+        // (dalvik_engine.cpp kContentMeasureClasses) already classify
+        // these as content families; the shadow-layer default-measure
+        // gate (android_shadows.cpp, F-NEW-880) consults THIS table, so
+        // without these edges a shadow-arm measure of an appcompat
+        // widget (or any class chain routed through one) fell to the
+        // base View.getDefaultSize arm and answered the full spec size
+        // at AT_MOST — AOSP runs the family's own content-based
+        // onMeasure (AppCompatImageView -> ImageView.onMeasure).
+        // Factual androidx ancestry (appcompat/widgets).
+        {"Landroidx/appcompat/widget/AppCompatTextView;",
+         "Landroid/widget/TextView;"},
+        {"Landroidx/appcompat/widget/AppCompatEditText;",
+         "Landroid/widget/EditText;"},
+        {"Landroidx/appcompat/widget/AppCompatButton;",
+         "Landroid/widget/Button;"},
+        {"Landroidx/appcompat/widget/AppCompatCheckBox;",
+         "Landroid/widget/CheckBox;"},
+        {"Landroidx/appcompat/widget/AppCompatRadioButton;",
+         "Landroid/widget/RadioButton;"},
+        {"Landroidx/appcompat/widget/AppCompatImageView;",
+         "Landroid/widget/ImageView;"},
+        {"Landroidx/appcompat/widget/AppCompatImageButton;",
+         "Landroid/widget/ImageButton;"},
         // ── CONT-99 T3 (F-NEW-414): android.graphics.drawable family —
         // the ancestry table had ZERO drawable entries, so every
         // is_subclass_of/instanceof on a Drawable type answered FALSE

@@ -14027,31 +14027,64 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                              n->class_desc.compare(
                                  n->class_desc.size() - 7, 7, "/Space;") == 0))
                             return mm == 1 ? spec_size(s) : 0;
-                        // ── F-NEW-880 (S42, #599) — the default-measure
-                        // CONTENT law: AT_MOST answers
-                        // min(specSize, content) where content =
-                        // max(text extent via TextShaper at the node's own
-                        // text size, direct children's measured max) +
-                        // padding. Supersedes the bound-taking arm below for
-                        // AT_MOST (the CPU Stats pre-gather window root:
-                        // the wrap_content nav button Ll/x; answered
-                        // 1080x147 under AT_MOST|1080 while its F-NEW-874
-                        // intrinsic was inert pre-bitmap — the Toolbar's
-                        // DEX onMeasure then derived the title spec
-                        // EXACTLY(<=0) and the title stayed invisible until
-                        // the gather). EXACTLY/UNSPECIFIED keep the arms
-                        // above; F-NEW-874 intrinsic and ROOT-064 keep
-                        // their priority.
+                        // ── F-NEW-880 (S42, #599; M69 class-specific
+                        // narrowing) — the default-measure CONTENT law:
+                        // AT_MOST answers min(specSize, content) where
+                        // content = max(text extent via TextShaper at the
+                        // node's own text size, the family-correct children
+                        // term) + padding, floored at the F-NEW-448
+                        // suggested minimum. The law applies ONLY to the
+                        // content-measure families (text carriers, the
+                        // ImageView/TextView/ProgressBar chains, containers
+                        // with children) — AOSP measures those with their
+                        // own content-based onMeasure. A bare framework
+                        // View, a SurfaceView, or a custom View WITHOUT an
+                        // onMeasure override keeps the AOSP base
+                        // View.getDefaultSize contract (AT_MOST/EXACTLY ->
+                        // specSize) — the M68 universal application
+                        // over-generalized and this narrowing restores it.
+                        // The CPU Stats pre-gather root keeps its fix: the
+                        // nav button Ll/x; is an ImageView-family node
+                        // (chain -> AppCompatImageButton -> ImageView), and
+                        // AOSP ImageView.onMeasure answers content
+                        // (resolveAdjustedSize), so the family gate holds
+                        // the small pre-bitmap answer and the Toolbar's
+                        // DEX onMeasure derives a real title spec from it.
                         if (mm == 2) {
-                            const int content =
-                                framework::default_measure_content(
-                                    n, width_axis,
+                            const bool content_leaf_family =
+                                is_image_view_class(n->class_desc) ||
+                                is_text_view_class(n->class_desc) ||
+                                is_subclass_of(n->class_desc,
+                                               "Landroid/widget/ProgressBar;");
+                            const bool container_family =
+                                is_view_group_class(n->class_desc);
+                            if (framework::default_measure_content_applies(
+                                    n,
                                     [view_shadow](uint32_t cid) ->
                                     const framework::ViewShadow::ViewNode* {
                                         return view_shadow->find_node(cid);
-                                    });
-                            return std::min(content, spec_size(s));
+                                    },
+                                    content_leaf_family, container_family)) {
+                                const int content =
+                                    framework::default_measure_content(
+                                        n, width_axis,
+                                        [view_shadow](uint32_t cid) ->
+                                        const framework::ViewShadow::ViewNode* {
+                                            return view_shadow->find_node(cid);
+                                        },
+                                        is_subclass_of(
+                                            n->class_desc,
+                                            "Landroid/widget/LinearLayout;"));
+                                return std::min(content, spec_size(s));
+                            }
+                            return spec_size(s);
                         }
+                        // UNSPECIFIED -> the AOSP suggested minimum
+                        // (getDefaultSize's size param = max(mMinWidth,
+                        // background minimum); the background minimum is
+                        // the documented unmodeled residual — F-NEW-448).
+                        if (mm == 0)
+                            return width_axis ? n->min_width : n->min_height;
                         return view_default;
                     };
                     n->dex_measured_w = default_size(args[1].int_val, true);
@@ -14098,8 +14131,13 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                             for (uint32_t child : pn->children) {
                                 auto* cn = view_shadow->find_node(child);
                                 if (!cn) continue;
-                                if (cn->visibility == 4 || cn->visibility == 8)
-                                    continue;
+                                // AOSP ViewGroup.measureChildren skips only
+                                // GONE (8); INVISIBLE (4) children are
+                                // measured and occupy layout space (M69
+                                // F-NEW-880b: the old `4 || 8` skip starved
+                                // INVISIBLE children of their measured
+                                // geometry — an AOSP divergence).
+                                if (cn->visibility == 8) continue;
                                 // ── F-NEW-328 (CONT-56): the LP-SOURCE law
                                 // (same as the S109-VG site): the child's
                                 // LayoutParams is the spec source. The
@@ -14196,13 +14234,38 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                                              0x3FFFFFFF))
                                                       : iv_intr_h;
                                     } else {
-                                    // F-NEW-880 (S42, #599): the CONTENT law
-                                    // — AT_MOST answers
-                                    // min(specSize, content) (text extent /
-                                    // children max + padding); the
-                                    // superseded bound-taking answered the
-                                    // full spec size (the same law as the
-                                    // direct site above).
+                                    // F-NEW-880 (S42, #599; M69
+                                    // class-specific narrowing): the CONTENT
+                                    // law — AT_MOST answers
+                                    // min(specSize, content) — applies ONLY
+                                    // to the content-measure families (text
+                                    // carriers, ImageView/TextView/
+                                    // ProgressBar chains, containers with
+                                    // children). A contentless plain View
+                                    // child keeps the AOSP base
+                                    // View.getDefaultSize contract
+                                    // (AT_MOST -> specSize).
+                                    const bool content_leaf_family_c =
+                                        is_image_view_class(cn->class_desc) ||
+                                        is_text_view_class(cn->class_desc) ||
+                                        is_subclass_of(
+                                            cn->class_desc,
+                                            "Landroid/widget/ProgressBar;");
+                                    const bool container_family_c =
+                                        is_view_group_class(cn->class_desc);
+                                    const bool content_applies_c =
+                                        framework::
+                                            default_measure_content_applies(
+                                                cn,
+                                                [view_shadow](
+                                                    uint32_t c2) ->
+                                                const framework::ViewShadow::
+                                                    ViewNode* {
+                                                    return view_shadow
+                                                        ->find_node(c2);
+                                                },
+                                                content_leaf_family_c,
+                                                container_family_c);
                                     auto fnew880_child = [&](
                                         bool width_axis,
                                         int32_t spec) -> int32_t {
@@ -14212,28 +14275,44 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                                                 [view_shadow](uint32_t c2) ->
                                                 const framework::ViewShadow::ViewNode* {
                                                     return view_shadow->find_node(c2);
-                                                });
+                                                },
+                                                is_subclass_of(
+                                                    cn->class_desc,
+                                                    "Landroid/widget/LinearLayout;"));
                                         return std::min(content,
                                                         spec & 0x3FFFFFFF);
                                     };
+                                    // Non-content children keep the base
+                                    // View.getDefaultSize arm inline below:
+                                    // AT_MOST/EXACTLY -> specSize;
+                                    // UNSPECIFIED -> the F-NEW-448
+                                    // suggested minimum.
                                     cn->dex_measured_w =
                                         (is_space && mmw != 1)
                                             ? 0
                                             : (mmw == 1
                                                    ? (cw & 0x3FFFFFFF)
                                                    : (mmw == 2
-                                                          ? fnew880_child(
-                                                                true, cw)
-                                                          : 0));
+                                                          ? (content_applies_c
+                                                                 ? fnew880_child(
+                                                                       true,
+                                                                       cw)
+                                                                 : (cw &
+                                                                    0x3FFFFFFF))
+                                                          : cn->min_width));
                                     cn->dex_measured_h =
                                         (is_space && mmh != 1)
                                             ? 0
                                             : (mmh == 1
                                                    ? (ch & 0x3FFFFFFF)
                                                    : (mmh == 2
-                                                          ? fnew880_child(
-                                                                false, ch)
-                                                          : 0));
+                                                          ? (content_applies_c
+                                                                 ? fnew880_child(
+                                                                       false,
+                                                                       ch)
+                                                                 : (ch &
+                                                                    0x3FFFFFFF))
+                                                          : cn->min_height));
                                     }
                                     cn->dex_measure_valid = true;
                                     ::miniandroid::framework::m35_geo_trace(cn, "uig-child-spec");
