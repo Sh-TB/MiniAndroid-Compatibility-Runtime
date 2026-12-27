@@ -4077,6 +4077,20 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             (method.rfind("set", 0) == 0 || method == "addAction" ||
              method == "addPerson" || method == "addExtras" ||
              method == "extend")) {
+            // M70 (#599 G1 store observability — the builder-capture law):
+            // AOSP Notification$Builder stores every set*() payload in its
+            // own fields and build() copies them onto the Notification
+            // (Notification.java: mContentTitle/mContentText/... →
+            // n.contentTitle/n.contentText/...). The old law returned
+            // fluent-this but DISCARDED the payload, so the built
+            // Notification carried nothing but __from_builder__ and every
+            // downstream consumer (the F-NEW-695 notify-store title scan)
+            // saw an empty object. Capture arg[1] under the AOSP-derived
+            // field name; build() copies the captured fields verbatim.
+            if (args.size() >= 2) {
+                heap_.set_object_field(args[0].object_id,
+                                       "n_" + method, args[1]);
+            }
             result = args[0];  // fluent: return THIS (AOSP Builder law)
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -4088,6 +4102,16 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                                pc_, 0);
             heap_.set_object_field(notif_id, "__from_builder__",
                                    DalvikValue::make_int(1));
+            // M70: copy every captured builder payload onto the built
+            // Notification (the AOSP build() field-copy law).
+            if (const auto* bo = heap_.get(args[0].object_id)) {
+                for (const auto& [bfn, bfv] : bo->fields) {
+                    if (bfn.rfind("n_", 0) == 0 &&
+                        bfv.type != DalvikType::VOID_) {
+                        heap_.set_object_field(notif_id, bfn, bfv);
+                    }
+                }
+            }
             result = DalvikValue::make_object(notif_id,
                                               "Landroid/app/Notification;");
             status = ApiCallTrace::Status::IMPLEMENTED;

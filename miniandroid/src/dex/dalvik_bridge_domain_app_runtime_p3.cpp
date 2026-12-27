@@ -3408,10 +3408,57 @@ bool DalvikExecutionEngine::bridge_app_runtime_p3(DalvikBridgeFrame& fr) {
                 notify_store()[f695_pkg][f695_id] = f695_n;
                 std::string f695_title;
                 if (const auto* nobj = heap_.get(f695_n)) {
-                    for (const auto& [fn, fv] : nobj->fields)
-                        if (fv.type == DalvikType::STRING_REF &&
-                            fv.string_val.size() > f695_title.size())
-                            f695_title = fv.string_val;
+                    // M70 diagnostic (env-gated, bounded): the actual
+                    // field shape of the Notification object at notify
+                    // time — drives the title-extraction law.
+                    static thread_local const bool f695_dump =
+                        std::getenv("MINIANDROID_NOTIFY_DUMP") != nullptr;
+                    if (f695_dump) {
+                        static thread_local int f695_dn = 0;
+                        if (f695_dn++ < 6) {
+                            std::cerr << "[NOTIFY-DUMP] notification o"
+                                      << f695_n << " fields="
+                                      << nobj->fields.size() << ":";
+                            for (const auto& [fn, fv] : nobj->fields)
+                                std::cerr << " " << fn << ":t"
+                                          << (int)fv.type;
+                            std::cerr << std::endl;
+                        }
+                    }
+                    // M70 (#599 G1 store observability — F-NEW-695b): the
+                    // content title must be observable in the NOTIFY
+                    // receipts. The old scan read only DIRECT STRING_REF
+                    // fields on the Notification object, but the title an
+                    // app sets through NotificationCompat.Builder lands
+                    // as an OBJECT_REF to a heap String (field "value"),
+                    // so the CPU Stats receipts printed an empty title.
+                    // Follow the heap-string convention ("sb_value" /
+                    // "value" / "__string_value__" — the same ladder the
+                    // bridge string laws use) one level deep.
+                    auto f695_text_of =
+                        [&](const DalvikValue& v) -> std::string {
+                        if (v.type == DalvikType::STRING_REF && !v.is_null)
+                            return v.string_val;
+                        if (v.type == DalvikType::OBJECT_REF &&
+                            v.object_id != 0 &&
+                            heap_.has_object(v.object_id)) {
+                            for (const char* f695_sf :
+                                 {"sb_value", "value", "__string_value__"}) {
+                                auto f695_sv = heap_.get_object_field(
+                                    v.object_id, f695_sf);
+                                if (f695_sv.has_value() &&
+                                    f695_sv->type == DalvikType::STRING_REF &&
+                                    !f695_sv->is_null)
+                                    return f695_sv->string_val;
+                            }
+                        }
+                        return {};
+                    };
+                    for (const auto& [fn, fv] : nobj->fields) {
+                        std::string f695_t = f695_text_of(fv);
+                        if (f695_t.size() > f695_title.size())
+                            f695_title = f695_t;
+                    }
                 }
                 if (f695_title.size() > 80) f695_title.resize(80);
                 miniandroid::diagnostics::FileIoTrace::instance().record(

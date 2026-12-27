@@ -995,6 +995,19 @@ public:
     // engine's final status mapping — a run with in-flight uncaught app
     // exceptions must never report plain SUCCESS).
     size_t uncaught_in_flight_count() const { return uncaught_in_flight_count_; }
+    // M70 (#599 P0 observability): api rows from DRAINED WORKER BODIES.
+    // run_thread_start_body used to invoke each body with a LOCAL
+    // DalvikExecutionResult, so every api_call_traces row the worker's
+    // code pushed (the GatherThread's NotificationManager.notify /
+    // createNotificationChannel / cancel on #599's G1 surface) was
+    // discarded with the local object — api_calls.json read "notify was
+    // never called" for a service that posted 16 notifications. The
+    // bodies' rows are collected here (bounded) and merged into
+    // api_calls.json at the final capture pass.
+    const std::vector<ApiCallTrace>& drained_body_api_traces() const {
+        return drained_body_api_traces_;
+    }
+    std::vector<ApiCallTrace> drained_body_api_traces_;  // bounded: kDrainedApiCap
     const std::vector<std::string>& uncaught_in_flight_log() const { return uncaught_in_flight_log_; }
     // F-NEW-200 STUBBED-VOCABULARY LAW: unbounded per-status API census.
     // The api_call_traces ring is capacity-capped by design (S43 memory

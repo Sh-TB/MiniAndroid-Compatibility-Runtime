@@ -7124,6 +7124,26 @@ void DalvikExecutionEngine::run_thread_start_body(uint32_t thread_oid,
     }
     bool ran = try_recursive_invoke(rcls, "run", run_args, run_ret, run_res,
                                     "()V");
+    // M70 (#599 P0 observability): preserve the worker body's api rows —
+    // run_res is local and was discarded whole, so every api_call_traces
+    // row the worker's code pushed (the GatherThread's notify/cancel/
+    // channel family on #599's G1 surface) never reached api_calls.json.
+    // Bounded so a runaway polling worker cannot grow the run's memory
+    // (the ring cap doctrine).
+    {
+        static constexpr size_t kDrainedApiCap = 20000;
+        for (const auto& t : run_res.api_call_traces) {
+            if (drained_body_api_traces_.size() >= kDrainedApiCap) break;
+            drained_body_api_traces_.push_back(t);
+        }
+        static thread_local uint64_t m70_diag = 0;
+        if (m70_diag++ < 24)
+            std::cerr << "[M70-DRAIN-API] body o" << thread_oid << " ("
+                      << rcls << ") collected "
+                      << run_res.api_call_traces.size()
+                      << " api rows (total " << drained_body_api_traces_.size()
+                      << ")" << std::endl;
+    }
     // F-NEW-921: the override is one-shot — clear it unconditionally so a
     // frame that never matched the key cannot pick up a stale entry.
     f921_resume_entry_pc_ = 0;
