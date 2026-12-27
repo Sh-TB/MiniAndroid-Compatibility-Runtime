@@ -12106,6 +12106,16 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     if (method_name == "getSupportFragmentManager" &&
         (declaring_class == "Landroidx/fragment/app/FragmentController;" ||
          declaring_class == "Landroidx/fragment/app/FragmentActivity;")) {
+        // C10b (M69, #373): the REAL-CHAIN fall-through (source-mirror
+        // sync of the live dalvik_engine_invoke.cpp site — the law
+        // comment lives there). Monolith is source-mirror only (#770).
+        const bool from_controller_m =
+            declaring_class == "Landroidx/fragment/app/FragmentController;";
+        const bool c10b_real_chain_m =
+            !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            real_fragment_chain_attached(args[0].object_id,
+                                         from_controller_m);
+        if (!c10b_real_chain_m) {
         return_val = get_or_create_singleton(
             "Landroidx/fragment/app/FragmentManager;");
         // S186h F-NEW-188c: make the singleton REAL for R8-obfuscated
@@ -12125,6 +12135,8 @@ bool DalvikExecutionEngine::try_recursive_invoke(
         last_invoke_return_ = return_val;
         recursion_depth_--;
         return true;
+        }
+        // fall through: the DEX method lookup below runs the real body.
     }
     // F-C4-615b: forward declaration — the instance-independent real-FM
     // resolver (defined near the S186h realinit below).
@@ -46825,6 +46837,22 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
          method == "getSupportFragmentManager") ||
         (class_name.find("FragmentActivity") != std::string::npos &&
          method == "getSupportFragmentManager")) {
+        // C10b (M69, #373): the REAL-CHAIN answer (source-mirror sync of
+        // the live dalvik_bridge_domain_jdk.cpp site — the law comment
+        // lives there). Monolith is source-mirror only (#770).
+        if (!args.empty() && args[0].type == DalvikType::OBJECT_REF) {
+            const bool from_controller_bm =
+                class_name == "Landroidx/fragment/app/FragmentController;";
+            const uint32_t real_fm_bm = real_fragment_chain_fm(
+                args[0].object_id, from_controller_bm);
+            if (real_fm_bm != 0) {
+                result = DalvikValue::make_object(
+                    real_fm_bm, "Landroidx/fragment/app/FragmentManager;");
+                last_invoke_return_ = result;
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
         DalvikValue sfm = get_or_create_singleton(
             "Landroidx/fragment/app/FragmentManager;");
         // S186h F-NEW-188c: obfuscated-FM real-init (same law as the
