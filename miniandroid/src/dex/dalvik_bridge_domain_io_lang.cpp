@@ -144,6 +144,74 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
                       << "." << method << std::endl;
     }
     // ══════════════════════════════════════════════════════════════════════
+    // ── S637 (#637, F-SKIP-STREAM): InputStream.skip(long) — the bridge ──
+    // ── path arm (the canonical invoke-layer law lives in the K-34 block──
+    // ── of dalvik_engine_invoke.cpp; this arm serves dispatches that    ──
+    // ── reach bridge_to_api directly — the battery rig + any bridge     ──
+    // ── routed skip). Law: skip min(n, remaining) forward on the        ──
+    // ── resolved asset stream, answer the WIDE count (the (J)J          ──
+    // ── descriptor — a non-wide return is zeroed by move-result-wide);  ──
+    // ── negative n → IllegalArgumentException (libcore); unregistered   ──
+    // ── stream → honest 0.                                               ──
+    // ══════════════════════════════════════════════════════════════════════
+    if (method == "skip" && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF &&
+        class_name.find("InputStream") != std::string::npos) {
+        int64_t skip_n = 0;
+        bool skip_have_n = false;
+        for (size_t s637_i = 1; s637_i < args.size(); ++s637_i) {
+            if (args[s637_i].type == DalvikType::INT64) {
+                skip_n = args[s637_i].long_val; skip_have_n = true; break;
+            }
+            if (args[s637_i].type == DalvikType::INT32) {
+                skip_n = args[s637_i].int_val; skip_have_n = true; break;
+            }
+        }
+        if (!skip_have_n) {
+            result = DalvikValue::make_long(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (skip_n < 0) {
+            throw_deferred("Ljava/lang/IllegalArgumentException;",
+                           "negative skip length: " +
+                               std::to_string(skip_n),
+                           "S637-SKIP-NEG-BRIDGE");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        std::string s637_path;
+        size_t* s637_pos = nullptr;
+        resolve_asset_stream(args[0].object_id, s637_path, s637_pos);
+        if (s637_path.empty() || s637_pos == nullptr) {
+            result = DalvikValue::make_long(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        const std::string& s637_content = cached_asset_bytes(s637_path);
+        size_t s637_p = *s637_pos;
+        if (s637_p == static_cast<size_t>(-1) ||
+            s637_p >= s637_content.size()) {
+            result = DalvikValue::make_long(0);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        size_t s637_rem = s637_content.size() - s637_p;
+        size_t s637_done =
+            std::min(static_cast<size_t>(skip_n), s637_rem);
+        *s637_pos = s637_p + s637_done;
+        result = DalvikValue::make_long(static_cast<int64_t>(s637_done));
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        static thread_local uint64_t s637_skip_n = 0;
+        if (s637_skip_n++ < 16) {
+            std::cerr << "[S637-SKIP-BRIDGE] asset=" << s637_path
+                      << " skip(" << skip_n << ") → " << s637_done
+                      << " pos " << s637_p << "→" << (s637_p + s637_done)
+                      << std::endl;
+        }
+        return true;
+    }
+    // ══════════════════════════════════════════════════════════════════════
     // ── F-M39-902 (M39 follow-up): DataInputStream + PushbackInputStream ──
     // ══════════════════════════════════════════════════════════════════════
     // The F-C4-669 (W19) DataInputStream family lived ONLY in the dormant

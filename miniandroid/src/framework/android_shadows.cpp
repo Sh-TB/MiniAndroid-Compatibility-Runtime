@@ -13339,6 +13339,23 @@ CallResult ViewShadow::dispatch(const CallContext& ctx) {
         n->long_click_listener_class.clear();
         return CallResult::handled_void();
     }
+    // S597 (#597, W38-B): Activity.registerForContextMenu(View) — AOSP
+    // stores the view in the activity's context-menu registry; the
+    // long-press machinery fires onCreateContextMenu for it (no
+    // OnLongClickListener required). Stored as a per-node flag (the
+    // hit-walk + dispatch_long_click both read it).
+    if (m == "registerForContextMenu") {
+        auto* n = get_or_create_node(
+            ctx.args.empty() ? 0 : ctx.arg_as_object(0, 0),
+            ctx.class_name);
+        if (n != nullptr) {
+            n->context_menu_registered = true;
+            std::cerr << "[W38-CONTEXTMENU] registerForContextMenu view="
+                      << (ctx.args.empty() ? 0 : ctx.arg_as_object(0, 0))
+                      << " caller=" << ctx.receiver_class << std::endl;
+        }
+        return CallResult::handled_void();
+    }
     if (m == "setOnTouchListener") {
         auto* n = get_or_create_node(ctx.receiver_id, ctx.receiver_class.empty() ? ctx.class_name : ctx.receiver_class);
         uint32_t listener_id = ctx.arg_as_object(0, 0);

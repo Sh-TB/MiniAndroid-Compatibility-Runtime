@@ -2645,14 +2645,106 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     // Real Android semantics: read() → next byte 0..255, -1 at EOF;
     // read(byte[] b, int off, int len) → count filled, -1 at EOF;
     // available() → bytes remaining; close() → later reads see EOF.
+    // S637 (#637, F-SKIP-STREAM): skip(long n) — libcore InputStream
+    // semantics: skip forward min(n, remaining) bytes and answer the
+    // count actually skipped (a SHORT skip is legal; 0 at EOF); negative
+    // n → IllegalArgumentException (libcore's "negative skip length").
+    // THE emoji2 sfnt-walk idiom (Simple Keyboard b4/g;.m/.u: open the
+    // NotoColorEmojiCompat.ttf asset, skip to the meta-table offset
+    // 10,375,636) — the prior fall-through answered the stub 0 and the
+    // walk re-read the sfnt header at the wrong offsets forever.
     if (declaring_class.find("InputStream") != std::string::npos &&
         (method_name == "read" || method_name == "available" ||
-         method_name == "close")) {
+         method_name == "close" || method_name == "skip")) {
         if (!args.empty() && args[0].type == DalvikType::OBJECT_REF) {
             uint32_t is_id = args[0].object_id;
             std::string asset_path;
             size_t* pos_ptr = nullptr;
             resolve_asset_stream(is_id, asset_path, pos_ptr);
+            // S637 F-SKIP-STREAM: skip needs NO registered stream for the
+            // negative-n IllegalArgumentException contract — libcore
+            // checks the argument before touching the stream.
+            if (method_name == "skip") {
+                int64_t skip_n = 0;
+                bool skip_have_n = false;
+                for (size_t si = 1; si < args.size(); ++si) {
+                    if (args[si].type == DalvikType::INT64) {
+                        skip_n = args[si].long_val; skip_have_n = true; break;
+                    }
+                    if (args[si].type == DalvikType::INT32) {
+                        skip_n = args[si].int_val; skip_have_n = true; break;
+                    }
+                }
+                if (!skip_have_n) {
+                    // S637 diag: the long arg never materialized — print the
+                    // arg shape so the glue convention is visible.
+                    static thread_local uint64_t s637_sk0_n = 0;
+                    if (s637_sk0_n++ < 8) {
+                        std::cerr << "[S637-SKIP-NOARG] argc="
+                                  << args.size();
+                        for (size_t di = 0; di < args.size() && di < 4; ++di)
+                            std::cerr << " a" << di << ":t"
+                                      << static_cast<int>(args[di].type);
+                        std::cerr << " caller=" << current_class_ << "."
+                                  << current_method_ << std::endl;
+                    }
+                    return_val = DalvikValue::make_long(0);
+                    recursion_depth_--;
+                    return true;
+                }
+                if (skip_n < 0) {
+                    throw_deferred(
+                        "Ljava/lang/IllegalArgumentException;",
+                        "negative skip length: " +
+                            std::to_string(skip_n),
+                        "S637-SKIP-NEG");
+                    recursion_depth_--;
+                    return true;
+                }
+                if (asset_path.empty() || pos_ptr == nullptr) {
+                    // unregistered stream: the count is min(n, 0) — nothing
+                    // provable to skip; honest 0 (never an exception).
+                    static thread_local uint64_t s637_skn_n = 0;
+                    if (s637_skn_n++ < 8) {
+                        std::cerr << "[S637-SKIP-UNREG] n=" << skip_n
+                                  << " recv=" << is_id << " cls="
+                                  << (args.empty()
+                                          ? std::string("<none>")
+                                          : std::string(args[0].class_desc))
+                                  << " caller=" << current_class_ << "."
+                                  << current_method_ << std::endl;
+                    }
+                    return_val = DalvikValue::make_long(0);
+                    recursion_depth_--;
+                    return true;
+                }
+                const std::string& content = cached_asset_bytes(asset_path);
+                size_t p = *pos_ptr;
+                if (p == static_cast<size_t>(-1) || p >= content.size()) {
+                    return_val = DalvikValue::make_long(0);
+                    recursion_depth_--;
+                    return true;
+                }
+                size_t remaining = content.size() - p;
+                size_t skipped = std::min(static_cast<size_t>(skip_n), remaining);
+                *pos_ptr = p + skipped;
+                // F-SKIP-STREAM: the method descriptor is (J)J — the
+                // return MUST be wide (INT64); MOVE_RESULT_WIDE zeroes
+                // every non-wide return (the measured "Skip didn't move
+                // at least 1 byte forward" IOException was exactly this
+                // INT32→0 truncation, live twice).
+                return_val = DalvikValue::make_long(
+                    static_cast<int64_t>(skipped));
+                static thread_local uint64_t s637_skip_n = 0;
+                if (s637_skip_n++ < 16) {
+                    std::cerr << "[S637-SKIP] asset=" << asset_path
+                              << " skip(" << skip_n << ") → " << skipped
+                              << " pos " << p << "→" << (p + skipped)
+                              << std::endl;
+                }
+                recursion_depth_--;
+                return true;
+            }
             if (method_name == "close") {
                 if (pos_ptr != nullptr) *pos_ptr = static_cast<size_t>(-1);
                 return_val = DalvikValue::make_void();
@@ -6727,6 +6819,9 @@ bool DalvikExecutionEngine::try_recursive_invoke(
     // the FM register carried a stale heap oid and the real androidx
     // findFragmentById body NPE'd on its uninitialized store).
     const dex::MethodInfo* best_arity_match = nullptr;
+    // F-NEW-604a (#441): set when the F-023 exact-descriptor fast path
+    // elected a candidate — that election outranks every arity heuristic.
+    bool f604a_exact_proto = false;
     // F-C4-610 (W13): the <init> receiver-arity candidate pointer.
     const dex::MethodInfo* ctor_recv_match_610 = nullptr;
     // ── F-C4-613 (W14): the UNIFIED <init> ARITY CLASSIFIER ────
@@ -6827,6 +6922,15 @@ bool DalvikExecutionEngine::try_recursive_invoke(
             method.descriptor == method_descriptor &&
             !method.bytecode.empty()) {
             best_match = method_ptr;
+            // F-NEW-604a (#441, Mindustry W7): the exact-proto election is
+            // FINAL — the S186h arity override below must NEVER clobber it
+            // (the measured root: arc Mat.mul — the F-023 election picked
+            // mul(Larc/math/Mat;)Larc/math/Mat; but the S186h block
+            // recomputed supplied_params from the ARITY candidate's own
+            // static flag and overrode with the private static twin
+            // mul([F,[F)V, whose body ran under the instance call and
+            // aget'd the Mat receiver as float[] → AIOOBE).
+            f604a_exact_proto = true;
             break;
         }
         // EXP-080: D8 renames lambda methods during compilation.
@@ -7250,7 +7354,15 @@ bool DalvikExecutionEngine::try_recursive_invoke(
         static thread_local const bool s186h_on =
             !(s186h_env != nullptr && s186h_env[0] == '0' &&
               s186h_env[1] == '\0');
-        if (s186h_on && best_arity_match && method_name != "<init>") {
+        // F-NEW-604a (#441): an F-023 exact-proto election is FINAL —
+        // the arity heuristic only arbitrates among DESCRIPTOR-LESS
+        // dispatches (the invoke-kind that carries no proto). The
+        // per-candidate static-flag convention inside this block
+        // contradicts the call site's opcode when the arity candidate is
+        // a static twin of the instance overload — the clobber ran the
+        // twin's body under the instance call (arc Mat.mul AIOOBE).
+        if (s186h_on && best_arity_match && method_name != "<init>" &&
+            !f604a_exact_proto) {
             // The supplied-arity uses the SELECTED candidate's own static
             // flag — the same per-candidate convention the tracker used
             // inside the loop (is_static_method is loop-scoped there).
@@ -11934,6 +12046,55 @@ bool DalvikExecutionEngine::dispatch_long_click(uint32_t view_object_id,
         return false;
     }
     if (node->long_click_listener_id == 0) {
+        // S597 (#597, W38-B): no OnLongClickListener BUT the view is
+        // REGISTERED FOR A CONTEXT MENU → AOSP View.performLongClick →
+        // showContextMenu → Activity.dispatchContextMenu: mint the
+        // ContextMenu (MenuBuilder face), dispatch the ACTIVITY's real
+        // onCreateContextMenu(menu, v, menuInfo) DEX, and CONSUME the
+        // gesture (mHasPerformedLongPress — the UP click is suppressed).
+        if (node->context_menu_registered) {
+            auto* act637 = shadow_registry_->find_as<
+                framework::ActivityShadow>();
+            if (act637 != nullptr) {
+                const std::string act_cls637 =
+                    act637->current_activity_class();
+                if (!act_cls637.empty()) {
+                    uint32_t menu637 = heap_.allocate(
+                        "Landroidx/appcompat/view/menu/MenuBuilder;", 0,
+                        0);
+                    std::vector<DalvikValue> cargs;
+                    cargs.push_back(DalvikValue::make_object(
+                        act637->current_activity_id(), act_cls637));
+                    cargs.push_back(DalvikValue::make_object(
+                        menu637,
+                        "Landroidx/appcompat/view/menu/"
+                        "MenuBuilder;"));
+                    cargs.push_back(DalvikValue::make_object(
+                        view_object_id, node->class_desc));
+                    cargs.push_back(DalvikValue::make_null());  // menuInfo
+                    DalvikValue cret;
+                    DalvikExecutionResult cres;
+                    const bool fired637 = try_recursive_invoke(
+                        act_cls637, "onCreateContextMenu", cargs, cret,
+                        cres);
+                    auto* ms637 = shadow_registry_->find_as<
+                        framework::MenuShadow>();
+                    const int n_items637 =
+                        (ms637 && ms637->items_for(menu637))
+                            ? (int)ms637->items_for(menu637)->size()
+                            : 0;
+                    std::cerr
+                        << "[W38-CONTEXTMENU] view=" << view_object_id
+                        << " (" << node->class_desc
+                        << ") registered → onCreateContextMenu "
+                           "dex_fired="
+                        << (fired637 ? 1 : 0) << " items=" << n_items637
+                        << std::endl;
+                    listener_consumed = true;  // UP suppressed (AOSP)
+                    return true;
+                }
+            }
+        }
         // AOSP: no OnLongClickListener → performLongClick() returns false
         // → the long press is not consumed → UP falls through to performClick.
         std::cerr << "[G02-LONGCLICK] view_id=" << view_object_id
@@ -13402,11 +13563,46 @@ void DalvikExecutionEngine::toggle_overflow_panel(uint32_t menu_oid) {
               << " plate=(" << plate_x << "," << plate_y << " " << plate_w
               << "x" << plate_h << ") rows=" << rows.size()
               << " row_h=" << row_h << std::endl;
+    // S597 (#597, W39-7): the panel-open call site fires the stored
+    // callback's real DEX onMenuOpened(cb, menu) — AOSP MenuBuilder
+    // dispatchCallback (the options-panel open, the context-panel open,
+    // the classic MENU key — every panel build funnels through HERE).
+    fire_menu_callback(menu_oid, "onMenuOpened");
+}
+
+// S597 (#597, W39-7): fire a Menu callback method on the stored
+// setCallback object (MenuBuilder.mCallback law). No-op without a
+// stored callback.
+void DalvikExecutionEngine::fire_menu_callback(uint32_t menu_oid,
+                                               const char* method) {
+    if (shadow_registry_ == nullptr) return;
+    auto* ms = shadow_registry_->find_as<framework::MenuShadow>();
+    if (ms == nullptr) return;
+    const uint32_t cb = ms->menu_callback(menu_oid);
+    if (cb == 0 || !heap_.has_object(cb)) return;
+    std::string cb_cls = heap_.get(cb)->class_descriptor;
+    if (cb_cls.empty()) cb_cls = "Landroid/view/MenuBuilder$Callback;";
+    std::vector<DalvikValue> args;
+    args.push_back(DalvikValue::make_object(cb, cb_cls));
+    args.push_back(DalvikValue::make_object(
+        menu_oid, "Landroidx/appcompat/view/menu/MenuBuilder;"));
+    DalvikValue ret;
+    DalvikExecutionResult res;
+    const bool fired = try_recursive_invoke(cb_cls, method, args, ret, res);
+    std::cerr << "[W39-CALLBACK] " << method << " menu=o" << menu_oid
+              << " cb=o" << cb << " dex_fired=" << (fired ? 1 : 0)
+              << std::endl;
 }
 
 void DalvikExecutionEngine::close_overflow_panel() {
-    if (overflow_panel_.open)
+    if (overflow_panel_.open) {
         std::cerr << "[ENG-116-877b] overflow panel CLOSED" << std::endl;
+        // S597 (#597, W39-7): the close call site (row-tap dispatch,
+        // outside-tap dismiss, invalidate, activity switch) fires the
+        // stored callback's real DEX onMenuClosed(cb, menu).
+        if (overflow_anchor_.menu_oid != 0)
+            fire_menu_callback(overflow_anchor_.menu_oid, "onMenuClosed");
+    }
     overflow_panel_.open = false;
     overflow_panel_.rows.clear();
 }

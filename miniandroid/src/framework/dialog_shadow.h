@@ -76,6 +76,16 @@ struct DialogWindow {
     bool ever_shown = false;
     bool dismissed = false;
 
+    // S638 (#637, F-DIALOG-OUTSIDE-TAP): AOSP Dialog cancelable state.
+    // Dialog.setCancelable(boolean) / setCanceledOnTouchOutside(boolean)
+    // — AOSP defaults: cancelable = true, canceledOnTouchOutside = true
+    // (Dialog.java: mCancelable = true; setCanceledOnTouchOutside(true)
+    // is called by the PhoneWindow when cancelable). A tap OUTSIDE the
+    // showing window's frame (FLAG_WATCH_OUTSIDE_TOUCH + the Dialog
+    // input event law) cancels the dialog when both flags hold.
+    bool cancelable = true;
+    bool cancel_on_touch_outside = true;
+
     // Synthesized DecorView content root (ViewShadow node id). Created by
     // build_decor_tree() on first show().
     uint32_t decor_root_id = 0;
@@ -197,6 +207,16 @@ public:
     // the activity tree as before).
     uint32_t decor_root_at(int x, int y);
 
+    // S638 (#637, F-DIALOG-OUTSIDE-TAP): the AOSP outside-touch cancel
+    // law. A tap landing OUTSIDE every showing dialog's frame is
+    // delivered to the topmost showing window as ACTION_OUTSIDE; when
+    // that window is cancelable AND canceledOnTouchOutside, the Dialog
+    // cancels itself (cancel(): OnCancel then OnDismiss; the window stops
+    // showing). The gesture is CONSUMED by the dismissal — AOSP does not
+    // forward the outside touch to the underlying activity. Returns true
+    // when a dismissal happened (caller consumes the gesture).
+    bool route_outside_tap(int x, int y);
+
     // CAMPAIGN 013 B1: paint every showing dialog window onto the current
     // frame: dim overlay + window frame + REAL recorded content
     // (title/message/items/buttons). Called by ExecutionEngine after the
@@ -274,6 +294,7 @@ public:
     struct MenuEntry {
         uint32_t item_oid = 0;   // the MenuItemImpl object
         int32_t item_id = 0;     // android:id from the menu XML / add()
+        int32_t group_id = 0;    // S597 W39-4: add()'s groupId (removeGroup law)
         std::string title;       // resolved string
         int32_t icon_res = 0;    // android:icon resid (0 = none)
         bool enabled = true;
@@ -295,10 +316,24 @@ public:
     // mint + register one item; returns the MenuItemImpl object id.
     // F-NEW-877a: the action-census fields ride along (defaults = the
     // pre-877a behavior for every existing caller).
+    // S597 W39-4: group_id rides along (removeGroup's key, default 0 =
+    // the pre-W39-4 behavior for every existing caller).
     uint32_t add_item(uint32_t menu_oid, int32_t item_id,
                       const std::string& title, int32_t icon_res,
                       int32_t show_as_action = 0,
-                      int32_t order_in_category = 0);
+                      int32_t order_in_category = 0,
+                      int32_t group_id = 0);
+    // S597 (#597, W39-4): the AOSP removal family — removeItem drops
+    // exactly the id, removeGroup exactly the group, clear everything.
+    // Answers the count removed (diagnostic).
+    int remove_items(uint32_t menu_oid, int32_t item_id,
+                     int32_t group_id, bool clear_all);
+    // S597 (#597, W39-6): the header-state accessor (battery + renderer).
+    bool get_header(uint32_t menu_oid, std::string* title,
+                    int32_t* icon_resid, uint32_t* view_id) const;
+    // S597 (#597, W39-7): the stored setCallback object (0 = none) — the
+    // panel open/close call sites fire onMenuOpened/onMenuClosed on it.
+    uint32_t menu_callback(uint32_t menu_oid) const;
     // resolve an item oid → its entry (nullptr when unknown)
     const MenuEntry* entry_for_item(uint32_t item_oid) const;
     // the menu a tap dispatch belongs to (0 when unknown)
@@ -311,7 +346,20 @@ public:
     bool set_item_show_as_action(uint32_t item_oid, int32_t flags);
 
 private:
-    std::map<uint32_t, std::vector<MenuEntry>> menus_;
+    // S597 W39-4/W39-6: the per-menu record — the pack (single source of
+    // truth: size/findItem/getItem/the panel driver all read it) + the
+    // AOSP MenuBuilder header state + the setCallback callback.
+    struct MenuRecord {
+        std::vector<MenuEntry> entries;
+        // S597 W39-6: setHeaderTitle/Icon/View store; clearHeader nulls.
+        std::string header_title;
+        int32_t header_title_resid = 0;
+        int32_t header_icon_resid = 0;
+        uint32_t header_view_id = 0;
+        // S597 W39-7: Menu.setCallback — onMenuOpened/onMenuClosed fire on it.
+        uint32_t callback_id = 0;
+    };
+    std::map<uint32_t, MenuRecord> menus_;
     std::map<uint32_t, uint32_t> item_owner_;   // item oid → menu oid
 };
 

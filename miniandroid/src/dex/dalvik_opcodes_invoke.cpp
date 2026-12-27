@@ -6012,6 +6012,9 @@ bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
     // F-NEW-639 (S235-1): the AOSP TELEPHONY_SERVICE spelling ("phone") —
     // getSystemService(TelephonyManager.class) resolves through it.
     {"Landroid/telephony/TelephonyManager;", "phone"},
+    // S637 (#637, F-SVC-USER): UserManager class-view row (the "user"
+    // name row below carries the full law note).
+    {"Landroid/os/UserManager;", "user"},
 };
             const char* cn = kv_table_find(t_svc_cls339,
                     sizeof(t_svc_cls339) / sizeof(t_svc_cls339[0]),
@@ -6045,6 +6048,10 @@ bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
     {"input", "Landroid/hardware/input/InputManager;"},
     // R-NEW-540 (CONT-36): jobscheduler (see the class-table note above).
     {"jobscheduler", "Landroid/app/JobScheduler;"},
+    // S637 (#637, F-SVC-USER): AOSP Context.USER_SERVICE = "user" →
+    // UserManager (never-null manager per the F-C4-542 family; the null
+    // answer Kotlin-cast-NPE'd Simple-keyboard's App.onCreate).
+    {"user", "Landroid/os/UserManager;"},
 };
         const char* sv = kv_table_find(t_svc_map339,
                 sizeof(t_svc_map339) / sizeof(t_svc_map339[0]),
