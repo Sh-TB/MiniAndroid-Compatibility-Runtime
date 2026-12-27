@@ -1,0 +1,11 @@
+== batch build 08:34:18 ==
+BATCH_BUILD: FAIL rc=124
+GATE simple_test: PASS rc=0
+GATE s130_laws_test: PASS rc=0
+GATE gp582_engine_probe_test: PASS rc=0
+GATE w15_dalvik_lit_from16_law_test: PASS rc=0
+GATE lifecycle_law_test: NO_BINARY
+GATE input_pipeline_law_test: NO_BINARY
+GATE linear_layout_law_test: NO_BINARY
+GATE t280_rectf_choreo_law_test: PASS rc=0
+ALL_GATES_DONE 08:54:19

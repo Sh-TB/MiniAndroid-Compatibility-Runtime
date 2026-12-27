@@ -1,0 +1,54 @@
+== s41_options_menu_law (F-NEW-877/878, #599) ==
+  PASS  s1_add_item_carries_census — showAsAction=1 order=55 visible=true
+  PASS  s2_setvisible_lands — setVisible(false) stored (pre-law: accepted-and-dropped)
+  PASS  s3_setshowasaction_lands — setShowAsAction(2) stored
+  PASS  s4_menu_add_captures_order — add(0, 7, 9, "Row") → order_in_category == 9
+[ENG-116-877a] census items=5 action=1 overflow=3 hidden=1
+[ENG-116-877a] overflow affordance cell 126px at x=954
+[ENG-116-877a] action-bar seats materialized=1 affordance=1 overflow_census=3 on toolbar=o14
+  PASS  a1_census_one_action_plus_affordance — seats=1 affordance=1 tree_children=0 (pre-law: 5 square tree cells)
+  PASS  a2_action_seat_geometry — 126x147 at x=828 (48dp @ 2.625, right-aligned), item + title carried
+  PASS  a3_affordance_seat — kebab at x=954..1080 (the bar's right edge), tinted
+[ENG-116-877a] affordance seat tap (1017,73) — toggling the overflow panel
+[TRY-ENTRY] Ljp/takke/cpustats/PreviewActivity;.onPrepareOptionsMenu dex_report=NULL
+[ENG-116-877b] onPrepareOptionsMenu menu=o8 dispatched=0
+[TEXTSHAPER] READY primary=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bold=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf fallback=/usr/share/fonts/truetype/freefont/FreeSerif.ttf emoji=/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf(strike=109) monospace=runtime/data/fonts/DroidSansMono.ttf cjk=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+FONT_RESOLUTION source=SYSTEM bold=0 (app did not request an app face)
+[ENG-116-877b] overflow panel OPEN menu=o8 plate=(680,158 400x420) rows=3 row_h=126
+  PASS  a4_seat_structure_and_routing — seats adjacent 828..954..1080 (kebab rightmost); the affordance tap consumed by the overlay gate + the panel OPENED
+[ENG-116-877b] overflow panel CLOSED
+[ENG-116-877a] census items=3 action=2 overflow=1 hidden=0
+[ENG-116-877a] overflow affordance cell 126px at x=174
+[ENG-116-877a] action-bar seats materialized=1 affordance=1 overflow_census=2 on toolbar=o12
+  PASS  a5_ifroom_overflow_when_no_room — seats=1 (AOSP ifRoom: no room → the overflow census)
+[ENG-116-877a] census items=1 action=0 overflow=0 hidden=1
+[ENG-116-877a] action-bar seats materialized=0 affordance=0 overflow_census=0 on toolbar=o10
+  PASS  a6_hidden_item_no_seat — seats=0 (a hidden item never materializes)
+[TRY-ENTRY] Ljp/takke/cpustats/PreviewActivity;.onPrepareOptionsMenu dex_report=NULL
+[ENG-116-877b] onPrepareOptionsMenu menu=o8 dispatched=0
+[ENG-116-877b] overflow panel OPEN menu=o8 plate=(680,158 400x420) rows=3 row_h=126
+  PASS  p1_panel_open_census_geometry — rows=3 plate=(680,158 400x420)
+[ENG-116-877b] panel row tap item=o12 title="About"
+[TRY-ENTRY] Ljp/takke/cpustats/PreviewActivity;.onOptionsItemSelected dex_report=NULL
+[ENG-116] onOptionsItemSelected item=o12 id=2131230724 title="About" dispatched=0
+[ENG-116-877b] overflow panel CLOSED
+  PASS  p2_row_tap_dispatches_and_closes — consumed + dismissed (the panel routes to dispatch_options_menu_item)
+[TRY-ENTRY] Ljp/takke/cpustats/PreviewActivity;.onPrepareOptionsMenu dex_report=NULL
+[ENG-116-877b] onPrepareOptionsMenu menu=o8 dispatched=0
+[ENG-116-877b] overflow panel OPEN menu=o8 plate=(680,158 400x420) rows=3 row_h=126
+[ENG-116-877b] outside tap (100,1000) — panel dismissed
+[ENG-116-877b] overflow panel CLOSED
+  PASS  p3_outside_tap_dismisses — outside-touch law: dismissed + consumed
+[TRY-ENTRY] Ljp/takke/cpustats/PreviewActivity;.onPrepareOptionsMenu dex_report=NULL
+[ENG-116-877b] onPrepareOptionsMenu menu=o8 dispatched=0
+[ENG-116-877b] overflow panel OPEN menu=o8 plate=(680,158 400x420) rows=3 row_h=126
+[ENG-116-877b] overflow panel CLOSED
+  PASS  p4_toggle_closes_open_panel — the affordance toggles
+[ENG-116-877a] census items=1 action=1 overflow=0 hidden=0
+[ENG-116-877a] action-bar seats materialized=1 affordance=0 overflow_census=0 on toolbar=o10
+[TRY-ENTRY] Ljp/takke/cpustats/PreviewActivity;.onPrepareOptionsMenu dex_report=NULL
+[ENG-116-877b] onPrepareOptionsMenu menu=o7 dispatched=0
+  PASS  p5_empty_census_never_opens — all-action menu → no panel (AOSP never opens empty)
+  PASS  c1_clipped_draw_bounds — ink [61,119] inside clip [60,120)
+  PASS  c2_legacy_draw_unclipped — ink [12,382] spans past the box (API unchanged)
+== 17 passed, 0 failed ==

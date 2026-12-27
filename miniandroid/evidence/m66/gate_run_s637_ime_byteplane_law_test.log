@@ -1,0 +1,24 @@
+S637/S638 law battery (IME picker + flatbuffer byte plane)
+[F713P-GSS] receiver=Lcom/t/TActivity; argc=2 arg1_type=5 arg1_desc= arg1_str=user caller=<unknown>.<unknown>
+[R339-SVC] getSystemService("user") → Landroid/os/UserManager; (shadow layer, caller=<unknown>.<unknown>)
+[S637-IME] getEnabledInputMethodList() → empty non-null List (no enabled IME on the virtual device) caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.allocate argc=1 caller=<unknown>.<unknown>
+[C86-BB] method=allocate argc=1 a0:t1=8 caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.hasArray argc=1 caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.array argc=1 caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.allocateDirect argc=1 caller=<unknown>.<unknown>
+[C86-BB] method=allocateDirect argc=1 a0:t1=16 caller=<unknown>.<unknown>
+[F-NEW-582] allocateDirect(16) → obj#3 real-mem @0x563b1437a3b0
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.hasArray argc=1 caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.array argc=1 caller=<unknown>.<unknown>
+[SYNTH-EXC] S637-BB-ARRAY (deferred): Ljava/lang/UnsupportedOperationException; (array() on a buffer with no accessible backing array) method=<unknown>.<unknown> pc=0 → uncaught (deferred frame unwind + propagate)
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.wrap argc=1 caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.order argc=2 caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.getInt argc=2 caller=<unknown>.<unknown>
+[C86-BRIDGE] Ljava/nio/ByteBuffer;.getShort argc=2 caller=<unknown>.<unknown>
+[DIALOG-LAYOUT] frame=(80,936 920x48) items=0 title="" msg_lines=1
+[DIALOG-LAYOUT] frame=(80,936 920x48) items=0 title="" msg_lines=1
+[DIALOG-LAYOUT] frame=(80,936 920x48) items=0 title="" msg_lines=1
+[S638-OUTSIDE-TAP] tap (540,1500) outside dialog frame (80,936 920x48) → cancel() + dismiss (obj=0)
+[DIALOG-LAYOUT] frame=(80,936 920x48) items=0 title="" msg_lines=1
+S637/S638 battery: 56 checks, 0 failures

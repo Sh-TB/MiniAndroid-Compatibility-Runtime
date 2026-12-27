@@ -1,0 +1,548 @@
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_engine_core.o src/dex/dalvik_engine_core.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_engine_invoke.o src/dex/dalvik_engine_invoke.cpp
+src/dex/dalvik_engine_core.cpp:342:28: warning: trigraph ??> ignored, use -trigraphs to enable [-Wtrigraphs]
+  342 |         default: return "<???>";
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_engine_core.cpp:136:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_engine_invoke.cpp:138:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_engine_invoke.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::try_recursive_invoke(std::string, const std::string&, const std::vector<miniandroid::dalvik::DalvikValue>&, miniandroid::dalvik::DalvikValue&, miniandroid::dalvik::DalvikExecutionResult&, const std::string&)’:
+src/dex/dalvik_engine_invoke.cpp:3589:46: warning: unused variable ‘spec’ [-Wunused-variable]
+ 3589 |                                         char spec = format_str[i];
+      |                                              ^~~~
+src/dex/dalvik_engine_invoke.cpp:4402:71: warning: suggest parentheses around ‘&&’ within ‘||’ [-Wparentheses]
+ 4402 |             (class_descriptor.find("PhoneView$") != std::string::npos &&
+      |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+ 4403 |              class_descriptor.find("LoginActivity") != std::string::npos || class_descriptor.find("BaseFragment") != std::string::npos);
+      |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_engine_core.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::execute_method_internal(const std::string&, const std::string&, const std::string&, const std::vector<short unsigned int>&, uint32_t, uint32_t, uint32_t, const std::vector<miniandroid::dalvik::DalvikValue>&, miniandroid::dalvik::DalvikExecutionResult&, uint16_t, const uint8_t*, size_t)’:
+src/dex/dalvik_engine_core.cpp:5025:51: warning: comparison of integer expressions of different signedness: ‘uint32_t’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+ 5025 |             if (band_min >= 0 && recursion_depth_ >= band_min &&
+      |                                  ~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+src/dex/dalvik_engine_core.cpp:5026:34: warning: comparison of integer expressions of different signedness: ‘uint32_t’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+ 5026 |                 recursion_depth_ <= band_max &&
+      |                 ~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+src/dex/dalvik_engine_core.cpp:6438:46: warning: suggest parentheses around ‘&&’ within ‘||’ [-Wparentheses]
+ 6438 |     if (diag_env("MINIANDROID_EXP058_TRACE") && current_method_.find("addFragmentToStack") != std::string::npos ||
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_engine_invoke.cpp:7425:14: warning: unused variable ‘saved_halted_on_return’ [-Wunused-variable]
+ 7425 |         bool saved_halted_on_return = halted_on_return_;
+      |              ^~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_engine_invoke.cpp:7426:14: warning: unused variable ‘saved_halted’ [-Wunused-variable]
+ 7426 |         bool saved_halted = halted_;
+      |              ^~~~~~~~~~~~
+src/dex/dalvik_engine_invoke.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::dispatch_view_attached()’:
+src/dex/dalvik_engine_invoke.cpp:12150:16: warning: unused variable ‘diag_logged’ [-Wunused-variable]
+12150 |     static int diag_logged = 0;
+      |                ^~~~~~~~~~~
+src/dex/dalvik_engine_invoke.cpp: At global scope:
+src/dex/dalvik_engine_invoke.cpp:87:6: warning: ‘bool {anonymous}::str_char_at_unit(const std::string&, int32_t, int32_t&)’ defined but not used [-Wunused-function]
+   87 | bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
+      |      ^~~~~~~~~~~~~~~~
+src/dex/dalvik_engine_invoke.cpp:70:9: warning: ‘int32_t {anonymous}::str_utf16_unit_count(const std::string&)’ defined but not used [-Wunused-function]
+   70 | int32_t str_utf16_unit_count(const std::string& s) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_engine_core.cpp: At global scope:
+src/dex/dalvik_engine_core.cpp:85:6: warning: ‘bool {anonymous}::str_char_at_unit(const std::string&, int32_t, int32_t&)’ defined but not used [-Wunused-function]
+   85 | bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
+      |      ^~~~~~~~~~~~~~~~
+src/dex/dalvik_engine_core.cpp:68:9: warning: ‘int32_t {anonymous}::str_utf16_unit_count(const std::string&)’ defined but not used [-Wunused-function]
+   68 | int32_t str_utf16_unit_count(const std::string& s) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include --param inline-unit-growth=15 --param large-function-growth=120 -c -o build/dex/dalvik_interpreter.o src/dex/dalvik_interpreter.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_opcodes.o src/dex/dalvik_opcodes.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_interpreter.cpp:139:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_interpreter.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::fetch_decode_execute(miniandroid::dalvik::DalvikExecutionResult&)’:
+src/dex/dalvik_interpreter.cpp:1071:22: warning: variable ‘f264_delivered_pending’ set but not used [-Wunused-but-set-variable]
+ 1071 |                 bool f264_delivered_pending = true;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_interpreter.cpp:3978:30: warning: unused variable ‘magic’ [-Wunused-variable]
+ 3978 |                     uint16_t magic = bytecode_[payload_pc];
+      |                              ^~~~~
+src/dex/dalvik_interpreter.cpp:4340:30: warning: variable ‘matched_try_idx’ set but not used [-Wunused-but-set-variable]
+ 4340 |                     uint16_t matched_try_idx = 0xFFFF;
+      |                              ^~~~~~~~~~~~~~~
+src/dex/dalvik_interpreter.cpp:841:18: warning: unused variable ‘f107_d0’ [-Wunused-variable]
+  841 |         uint32_t f107_d0 = recursion_depth_;
+      |                  ^~~~~~~
+src/dex/dalvik_interpreter.cpp:5011:13: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 5011 |             }
+      |             ^
+src/dex/dalvik_interpreter.cpp:5020:13: note: here
+ 5020 |             case Opcode::MOVE_16: {
+      |             ^~~~
+src/dex/dalvik_interpreter.cpp: At global scope:
+src/dex/dalvik_interpreter.cpp:88:6: warning: ‘bool {anonymous}::str_char_at_unit(const std::string&, int32_t, int32_t&)’ defined but not used [-Wunused-function]
+   88 | bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
+      |      ^~~~~~~~~~~~~~~~
+src/dex/dalvik_interpreter.cpp:71:9: warning: ‘int32_t {anonymous}::str_utf16_unit_count(const std::string&)’ defined but not used [-Wunused-function]
+   71 | int32_t str_utf16_unit_count(const std::string& s) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_opcodes.cpp:134:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_opcodes.cpp: At global scope:
+src/dex/dalvik_opcodes.cpp:83:6: warning: ‘bool {anonymous}::str_char_at_unit(const std::string&, int32_t, int32_t&)’ defined but not used [-Wunused-function]
+   83 | bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
+      |      ^~~~~~~~~~~~~~~~
+src/dex/dalvik_opcodes.cpp:66:9: warning: ‘int32_t {anonymous}::str_utf16_unit_count(const std::string&)’ defined but not used [-Wunused-function]
+   66 | int32_t str_utf16_unit_count(const std::string& s) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_opcodes_invoke.o src/dex/dalvik_opcodes_invoke.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge.o src/dex/dalvik_bridge.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_opcodes_invoke.cpp:137:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_opcodes_invoke.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::execute_invoke_direct(uint32_t, miniandroid::dalvik::InstructionTrace&, miniandroid::dalvik::DalvikExecutionResult&)’:
+src/dex/dalvik_opcodes_invoke.cpp:1403:23: warning: unused variable ‘obj’ [-Wunused-variable]
+ 1403 |             if (auto* obj = heap_.get(args[0].object_id)) {
+      |                       ^~~
+src/dex/dalvik_opcodes_invoke.cpp:1426:19: warning: unused variable ‘obj’ [-Wunused-variable]
+ 1426 |         if (auto* obj = heap_.get(args[0].object_id)) {
+      |                   ^~~
+src/dex/dalvik_opcodes_invoke.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::execute_invoke_interface(uint32_t, miniandroid::dalvik::InstructionTrace&, miniandroid::dalvik::DalvikExecutionResult&)’:
+src/dex/dalvik_opcodes_invoke.cpp:3304:22: warning: variable ‘cls_found’ set but not used [-Wunused-but-set-variable]
+ 3304 |                 bool cls_found = false;
+      |                      ^~~~~~~~~
+src/dex/dalvik_opcodes_invoke.cpp: At global scope:
+src/dex/dalvik_opcodes_invoke.cpp:7695:6: warning: ‘void miniandroid::dalvik::{anonymous}::c9_fill_display_metrics(miniandroid::dalvik::DalvikHeap&, uint32_t)’ defined but not used [-Wunused-function]
+ 7695 | void c9_fill_display_metrics(DalvikHeap& heap,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_opcodes_invoke.cpp:7648:6: warning: ‘bool miniandroid::dalvik::{anonymous}::c9_png_encode_rgba(int, int, const std::vector<unsigned char>&, std::vector<unsigned char>*)’ defined but not used [-Wunused-function]
+ 7648 | bool c9_png_encode_rgba(int w, int h,
+      |      ^~~~~~~~~~~~~~~~~~
+src/dex/dalvik_opcodes_invoke.cpp:7562:20: warning: ‘std::string miniandroid::dalvik::host_path_for_virtual_volume(const std::string&)’ defined but not used [-Wunused-function]
+ 7562 | static std::string host_path_for_virtual_volume(const std::string& p) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_opcodes_invoke.cpp:86:6: warning: ‘bool {anonymous}::str_char_at_unit(const std::string&, int32_t, int32_t&)’ defined but not used [-Wunused-function]
+   86 | bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
+      |      ^~~~~~~~~~~~~~~~
+src/dex/dalvik_opcodes_invoke.cpp:69:9: warning: ‘int32_t {anonymous}::str_utf16_unit_count(const std::string&)’ defined but not used [-Wunused-function]
+   69 | int32_t str_utf16_unit_count(const std::string& s) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_to_api(const std::string&, const std::string&, const std::vector<miniandroid::dalvik::DalvikValue>&, miniandroid::dalvik::DalvikValue&, miniandroid::dalvik::ApiCallTrace::Status&, uint32_t)’:
+src/dex/dalvik_bridge.cpp:1576:22: warning: variable ‘mv’ set but not used [-Wunused-but-set-variable]
+ 1576 |                 long mv = 0;
+      |                      ^~
+src/dex/dalvik_bridge.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_arm_49937(const std::string&, const std::string&, const std::vector<miniandroid::dalvik::DalvikValue>&, miniandroid::dalvik::DalvikValue&, miniandroid::dalvik::ApiCallTrace::Status&, uint32_t, const std::vector<miniandroid::dalvik::DalvikValue>&)’:
+src/dex/dalvik_bridge.cpp:1725:65: warning: unused parameter ‘class_name’ [-Wunused-parameter]
+ 1725 | bool DalvikExecutionEngine::bridge_arm_49937(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                              ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+src/dex/dalvik_bridge.cpp:1725:96: warning: unused parameter ‘method’ [-Wunused-parameter]
+ 1725 | bool DalvikExecutionEngine::bridge_arm_49937(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge.cpp:1725:136: warning: unused parameter ‘args_raw’ [-Wunused-parameter]
+ 1725 | bool DalvikExecutionEngine::bridge_arm_49937(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+src/dex/dalvik_bridge.cpp:1725:206: warning: unused parameter ‘method_idx_hint’ [-Wunused-parameter]
+ 1725 | bool DalvikExecutionEngine::bridge_arm_49937(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                                                                                                                     ~~~~~~~~~^~~~~~~~~~~~~~~
+src/dex/dalvik_bridge.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_arm_49792(const std::string&, const std::string&, const std::vector<miniandroid::dalvik::DalvikValue>&, miniandroid::dalvik::DalvikValue&, miniandroid::dalvik::ApiCallTrace::Status&, uint32_t, const std::vector<miniandroid::dalvik::DalvikValue>&)’:
+src/dex/dalvik_bridge.cpp:1854:65: warning: unused parameter ‘class_name’ [-Wunused-parameter]
+ 1854 | bool DalvikExecutionEngine::bridge_arm_49792(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                              ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+src/dex/dalvik_bridge.cpp:1854:96: warning: unused parameter ‘method’ [-Wunused-parameter]
+ 1854 | bool DalvikExecutionEngine::bridge_arm_49792(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge.cpp:1854:136: warning: unused parameter ‘args_raw’ [-Wunused-parameter]
+ 1854 | bool DalvikExecutionEngine::bridge_arm_49792(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+src/dex/dalvik_bridge.cpp:1854:206: warning: unused parameter ‘method_idx_hint’ [-Wunused-parameter]
+ 1854 | bool DalvikExecutionEngine::bridge_arm_49792(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                                                                                                                     ~~~~~~~~~^~~~~~~~~~~~~~~
+src/dex/dalvik_bridge.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_arm_46205(const std::string&, const std::string&, const std::vector<miniandroid::dalvik::DalvikValue>&, miniandroid::dalvik::DalvikValue&, miniandroid::dalvik::ApiCallTrace::Status&, uint32_t, const std::vector<miniandroid::dalvik::DalvikValue>&)’:
+src/dex/dalvik_bridge.cpp:1976:65: warning: unused parameter ‘class_name’ [-Wunused-parameter]
+ 1976 | bool DalvikExecutionEngine::bridge_arm_46205(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                              ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+src/dex/dalvik_bridge.cpp:1976:96: warning: unused parameter ‘method’ [-Wunused-parameter]
+ 1976 | bool DalvikExecutionEngine::bridge_arm_46205(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge.cpp:1976:136: warning: unused parameter ‘args_raw’ [-Wunused-parameter]
+ 1976 | bool DalvikExecutionEngine::bridge_arm_46205(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+src/dex/dalvik_bridge.cpp:1976:206: warning: unused parameter ‘method_idx_hint’ [-Wunused-parameter]
+ 1976 | bool DalvikExecutionEngine::bridge_arm_46205(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                                                                                                                     ~~~~~~~~~^~~~~~~~~~~~~~~
+src/dex/dalvik_bridge.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_arm_5892(const std::string&, const std::string&, const std::vector<miniandroid::dalvik::DalvikValue>&, miniandroid::dalvik::DalvikValue&, miniandroid::dalvik::ApiCallTrace::Status&, uint32_t, const std::vector<miniandroid::dalvik::DalvikValue>&)’:
+src/dex/dalvik_bridge.cpp:2146:64: warning: unused parameter ‘class_name’ [-Wunused-parameter]
+ 2146 | bool DalvikExecutionEngine::bridge_arm_5892(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+src/dex/dalvik_bridge.cpp:2146:135: warning: unused parameter ‘args_raw’ [-Wunused-parameter]
+ 2146 | bool DalvikExecutionEngine::bridge_arm_5892(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+src/dex/dalvik_bridge.cpp:2146:205: warning: unused parameter ‘method_idx_hint’ [-Wunused-parameter]
+ 2146 | bool DalvikExecutionEngine::bridge_arm_5892(const std::string& class_name, const std::string& method, const std::vector<DalvikValue>& args_raw, DalvikValue& result, ApiCallTrace::Status& status, uint32_t method_idx_hint, const std::vector<DalvikValue>& args) {
+      |                                                                                                                                                                                                    ~~~~~~~~~^~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_jdk.o src/dex/dalvik_bridge_domain_jdk.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_android_core.o src/dex/dalvik_bridge_domain_android_core.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_jdk.cpp:12:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_jdk.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_jdk(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_jdk.cpp:9061:14: warning: variable ‘string_array_of’ set but not used [-Wunused-but-set-variable]
+ 9061 |         auto string_array_of = [&](const DalvikValue& v) -> std::vector<std::string> {
+      |              ^~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_jdk.cpp: In instantiation of ‘miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_jdk(miniandroid::dalvik::DalvikBridgeFrame&)::<lambda(auto:6&&, const miniandroid::dalvik::DalvikValue&, int)> [with auto:6 = miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_jdk(miniandroid::dalvik::DalvikBridgeFrame&)::<lambda(auto:6&&, const miniandroid::dalvik::DalvikValue&, int)>&; std::string = std::__cxx11::basic_string<char>]’:
+src/dex/dalvik_bridge_domain_jdk.cpp:8310:39:   required from here
+ 8310 |                     tuj_out += tuj_str(tuj_str, *el, 0);
+      |                                ~~~~~~~^~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_jdk.cpp:8259:35: warning: unused parameter ‘tuj_self’ [-Wunused-parameter]
+ 8259 |         auto tuj_str = [&](auto&& tuj_self, const DalvikValue& a,
+      |                            ~~~~~~~^~~~~~~~
+src/dex/dalvik_bridge_domain_android_core.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_android_core(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_android_core.cpp:3665:34: warning: unused variable ‘post_status’ [-Wunused-variable]
+ 3665 |             ApiCallTrace::Status post_status = ApiCallTrace::Status::STUBBED;
+      |                                  ^~~~~~~~~~~
+src/dex/dalvik_bridge_domain_android_core.cpp:3656:30: warning: unused variable ‘di_status’ [-Wunused-variable]
+ 3656 |         ApiCallTrace::Status di_status = ApiCallTrace::Status::STUBBED;
+      |                              ^~~~~~~~~
+src/dex/dalvik_bridge_domain_android_core.cpp:8925:24: warning: unused variable ‘is_text_view’ [-Wunused-variable]
+ 8925 |             const bool is_text_view =
+      |                        ^~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_android_core.cpp:140:37: warning: unused variable ‘args_raw’ [-Wunused-variable]
+  140 |     const std::vector<DalvikValue>& args_raw = fr.args_raw;
+      |                                     ^~~~~~~~
+src/dex/dalvik_bridge_domain_android_core.cpp:144:14: warning: unused variable ‘method_idx_hint’ [-Wunused-variable]
+  144 |     uint32_t method_idx_hint = fr.method_idx_hint;
+      |              ^~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_ui_graphics.o src/dex/dalvik_bridge_domain_ui_graphics.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_app_runtime.o src/dex/dalvik_bridge_domain_app_runtime.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_ui_graphics.cpp:12:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp: In lambda function:
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:3482:30: warning: unused variable ‘par’ [-Wunused-variable]
+ 3482 |                     uint32_t par = 0;
+      |                              ^~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_ui_graphics(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:4928:14: warning: unused variable ‘is_long_family’ [-Wunused-variable]
+ 4928 |         bool is_long_family = class_name == "Landroid/util/SparseLongArray;";
+      |              ^~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:7537:49: warning: missing initializer for member ‘miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_ui_graphics(miniandroid::dalvik::DalvikBridgeFrame&)::C7Match::pkg’ [-Wmissing-field-initializers]
+ 7537 |                             c7_matches.push_back(
+      |                             ~~~~~~~~~~~~~~~~~~~~^
+ 7538 |                                 {a.cls, a.exported, a.launch_mode});
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:7550:49: warning: missing initializer for member ‘miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_ui_graphics(miniandroid::dalvik::DalvikBridgeFrame&)::C7Match::pkg’ [-Wmissing-field-initializers]
+ 7550 |                             c7_matches.push_back({s.cls, s.exported, 0});
+      |                             ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:7561:49: warning: missing initializer for member ‘miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_ui_graphics(miniandroid::dalvik::DalvikBridgeFrame&)::C7Match::pkg’ [-Wmissing-field-initializers]
+ 7561 |                             c7_matches.push_back({r.cls, r.exported, 0});
+      |                             ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp: In lambda function:
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:9361:27: warning: unused variable ‘msPerDay’ [-Wunused-variable]
+ 9361 |             const int64_t msPerDay = 86400000LL;
+      |                           ^~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_ui_graphics(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:12373:40: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<unsigned char>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+12373 |                                 f570_i < f570_sst->elem_kinds.size()
+      |                                 ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:12383:44: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<std::__cxx11::basic_string<char> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+12383 |                                     f570_i < f570_sst->elem_strings.size()
+      |                                     ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:12390:44: warning: comparison of integer expressions of different signedness: ‘int32_t’ {aka ‘int’} and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+12390 |                                     f570_i < f570_sst->elem_ints.size()
+      |                                     ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_ui_graphics.cpp:29:37: warning: unused variable ‘args_raw’ [-Wunused-variable]
+   29 |     const std::vector<DalvikValue>& args_raw = fr.args_raw;
+      |                                     ^~~~~~~~
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_app_runtime.cpp:24:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_app_runtime_p1.o src/dex/dalvik_bridge_domain_app_runtime_p1.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_app_runtime_p2.o src/dex/dalvik_bridge_domain_app_runtime_p2.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_app_runtime_p1.cpp:25:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p1.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_app_runtime_p1(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_app_runtime_p1.cpp:41:37: warning: unused variable ‘args_raw’ [-Wunused-variable]
+   41 |     const std::vector<DalvikValue>& args_raw = fr.args_raw;
+      |                                     ^~~~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p1.cpp:45:14: warning: unused variable ‘method_idx_hint’ [-Wunused-variable]
+   45 |     uint32_t method_idx_hint = fr.method_idx_hint;
+      |              ^~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_app_runtime_p3.o src/dex/dalvik_bridge_domain_app_runtime_p3.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_app_runtime_p2.cpp:25:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p2.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_app_runtime_p2(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_app_runtime_p2.cpp:414:38: warning: unused variable ‘cb_status’ [-Wunused-variable]
+  414 |                 ApiCallTrace::Status cb_status = ApiCallTrace::Status::STUBBED;
+      |                                      ^~~~~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p2.cpp:41:37: warning: unused variable ‘args_raw’ [-Wunused-variable]
+   41 |     const std::vector<DalvikValue>& args_raw = fr.args_raw;
+      |                                     ^~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_app_runtime_p4.o src/dex/dalvik_bridge_domain_app_runtime_p4.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_app_runtime_p3.cpp:25:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p3.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_app_runtime_p3(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_app_runtime_p3.cpp:41:37: warning: unused variable ‘args_raw’ [-Wunused-variable]
+   41 |     const std::vector<DalvikValue>& args_raw = fr.args_raw;
+      |                                     ^~~~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p3.cpp:45:14: warning: unused variable ‘method_idx_hint’ [-Wunused-variable]
+   45 |     uint32_t method_idx_hint = fr.method_idx_hint;
+      |              ^~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_bridge_domain_io_lang.o src/dex/dalvik_bridge_domain_io_lang.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_app_runtime_p4.cpp:25:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p4.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_app_runtime_p4(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_app_runtime_p4.cpp:41:37: warning: unused variable ‘args_raw’ [-Wunused-variable]
+   41 |     const std::vector<DalvikValue>& args_raw = fr.args_raw;
+      |                                     ^~~~~~~~
+src/dex/dalvik_bridge_domain_app_runtime_p4.cpp:45:14: warning: unused variable ‘method_idx_hint’ [-Wunused-variable]
+   45 |     uint32_t method_idx_hint = fr.method_idx_hint;
+      |              ^~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/dex/dalvik_engine_tail.o src/dex/dalvik_engine_tail.cpp
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_bridge_domain_io_lang.cpp:12:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_bridge_domain_io_lang.cpp: In member function ‘bool miniandroid::dalvik::DalvikExecutionEngine::bridge_domain_io_lang(miniandroid::dalvik::DalvikBridgeFrame&)’:
+src/dex/dalvik_bridge_domain_io_lang.cpp:2110:18: warning: variable ‘hit’ set but not used [-Wunused-but-set-variable]
+ 2110 |             bool hit = false;
+      |                  ^~~
+src/dex/dalvik_bridge_domain_io_lang.cpp:4357:22: warning: unused variable ‘stream_id’ [-Wunused-variable]
+ 4357 |             uint32_t stream_id = args[0].object_id;
+      |                      ^~~~~~~~~
+src/dex/dalvik_bridge_domain_io_lang.cpp:9106:18: warning: variable ‘host_native_attempted’ set but not used [-Wunused-but-set-variable]
+ 9106 |             bool host_native_attempted = false;
+      |                  ^~~~~~~~~~~~~~~~~~~~~
+src/dex/dalvik_bridge_domain_io_lang.cpp: In lambda function:
+src/dex/dalvik_bridge_domain_io_lang.cpp:12027:37: warning: unused parameter ‘pid’ [-Wunused-parameter]
+12027 |             auto p815_row = [&](int pid, unsigned long long vsize_b,
+      |                                 ~~~~^~~
+In file included from src/dex/../resources/resource_runtime.h:19,
+                 from src/dex/dalvik_engine_tail.cpp:137:
+src/dex/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/dex/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/dex/dalvik_engine_tail.cpp: At global scope:
+src/dex/dalvik_engine_tail.cpp:173:13: warning: ‘bool diag_env(const char*)’ defined but not used [-Wunused-function]
+  173 | static bool diag_env(const char* name) {
+      |             ^~~~~~~~
+src/dex/dalvik_engine_tail.cpp:86:6: warning: ‘bool {anonymous}::str_char_at_unit(const std::string&, int32_t, int32_t&)’ defined but not used [-Wunused-function]
+   86 | bool str_char_at_unit(const std::string& s, int32_t idx, int32_t& out) {
+      |      ^~~~~~~~~~~~~~~~
+src/dex/dalvik_engine_tail.cpp:69:9: warning: ‘int32_t {anonymous}::str_utf16_unit_count(const std::string&)’ defined but not used [-Wunused-function]
+   69 | int32_t str_utf16_unit_count(const std::string& s) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/runtime/application_runtime.o src/runtime/application_runtime.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/framework/shadow_registry.o src/framework/shadow_registry.cpp
+In file included from src/runtime/application_runtime.cpp:17:
+src/jni/telegram_sqlite_jni.h:5:67: warning: "/*" within comment [-Wcomment]
+    5 |  * Telegram ships its own thin SQLite wrapper (org/telegram/SQLite/*) with
+In file included from src/runtime/application_runtime.cpp:39:
+src/runtime/object_model.h: In constructor ‘miniandroid::runtime::RuntimeObject::RuntimeObject(uint32_t, const std::string&, const std::string&, uint32_t, uint64_t)’:
+src/runtime/object_model.h:317:14: warning: ‘miniandroid::runtime::RuntimeObject::creation_sequence_’ will be initialized after [-Wreorder]
+  317 |     uint64_t creation_sequence_;
+      |              ^~~~~~~~~~~~~~~~~~
+src/runtime/object_model.h:314:20: warning:   ‘miniandroid::runtime::ObjectLifetime miniandroid::runtime::RuntimeObject::lifetime_’ [-Wreorder]
+  314 |     ObjectLifetime lifetime_;
+      |                    ^~~~~~~~~
+src/runtime/object_model.h:291:5: warning:   when initialized here [-Wreorder]
+  291 |     RuntimeObject(uint32_t id, const std::string& cls, const std::string& desc,
+      |     ^~~~~~~~~~~~~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/framework/dialog_shadow.o src/framework/dialog_shadow.cpp
+In file included from src/framework/../resources/resource_runtime.h:19,
+                 from src/framework/dialog_shadow.cpp:8:
+src/framework/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/framework/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/framework/dialog_shadow.cpp: In member function ‘void miniandroid::framework::DialogShadow::layout_decor_nodes(miniandroid::framework::DialogWindow&)’:
+src/framework/dialog_shadow.cpp:227:15: warning: unused variable ‘r’ [-Wunused-variable]
+  227 |     const int r = l + win.frame_w, b = t + win.frame_h;
+      |               ^
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/main.o src/main.cpp
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/runtime/execution_engine.o src/runtime/execution_engine.cpp
+In file included from src/main.cpp:106:
+src/jni/telegram_sqlite_jni.h:5:67: warning: "/*" within comment [-Wcomment]
+    5 |  * Telegram ships its own thin SQLite wrapper (org/telegram/SQLite/*) with
+In file included from src/runtime/../resources/resource_runtime.h:19,
+                 from src/runtime/execution_engine.cpp:33:
+src/runtime/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/runtime/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_initialize_runtime(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:834:65: warning: unused parameter ‘result’ [-Wunused-parameter]
+  834 | bool ExecutionEngine::stage_initialize_runtime(ExecutionResult& result, const ExecutionConfig& config) {
+      |                                                ~~~~~~~~~~~~~~~~~^~~~~~
+src/runtime/execution_engine.cpp: In function ‘bool miniandroid::runtime::{anonymous}::f053_draw_shape_background(const miniandroid::framework::ViewShadow::ViewNode&, miniandroid::renderer::FrameBuffer&, int, int, int, int, int, int, int, int)’:
+src/runtime/execution_engine.cpp:3882:19: warning: unused variable ‘right’ [-Wunused-variable]
+ 3882 |         const int right = left + (int)w - 1, bottom = top + (int)h - 1;
+      |                   ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘int miniandroid::runtime::ExecutionEngine::pump_compose_frames(int)’:
+src/runtime/execution_engine.cpp:10250:9: warning: unused variable ‘clock_advances_’ [-Wunused-variable]
+10250 |     int clock_advances_ = 0;  // F-115b: virtual-clock advance budget
+      |         ^~~~~~~~~~~~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_long_press(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:11811:10: warning: unused variable ‘saved’ [-Wunused-variable]
+11811 |     bool saved = save_frame(frames_dir + "/frame_001.png", &png_sha);
+      |          ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘nlohmann::json_abi_v3_11_3::json miniandroid::runtime::ExecutionEngine::consume_pending_intent()’:
+src/runtime/execution_engine.cpp:12105:27: warning: unused variable ‘c7_heap’ [-Wunused-variable]
+12105 |                     auto& c7_heap = dalvik_engine_.get_heap_public();
+      |                           ^~~~~~~
+src/runtime/execution_engine.cpp: In lambda function:
+src/runtime/execution_engine.cpp:12170:31: warning: unused variable ‘c7_heap’ [-Wunused-variable]
+12170 |                         auto& c7_heap = dalvik_engine_.get_heap_public();
+      |                               ^~~~~~~
+src/runtime/execution_engine.cpp: In member function ‘nlohmann::json_abi_v3_11_3::json miniandroid::runtime::ExecutionEngine::consume_finish_cascade()’:
+src/runtime/execution_engine.cpp:12712:27: warning: unused variable ‘heap3’ [-Wunused-variable]
+12712 |                     auto& heap3 = dalvik_engine_.get_heap_public();
+      |                           ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_tap(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:13234:14: warning: unused variable ‘saved’ [-Wunused-variable]
+13234 |         bool saved = save_frame(frames_dir + "/" + name, &png_sha);
+      |              ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘std::shared_ptr<miniandroid::api::View> miniandroid::runtime::ExecutionEngine::create_view_from_layout(const miniandroid::dex::DexReport&)’:
+src/runtime/execution_engine.cpp:13432:52: warning: suggest parentheses around ‘&&’ within ‘||’ [-Wparentheses]
+13432 |             str.length() > 5 && str.length() < 100 &&
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+13433 |             std::all_of(str.begin(), str.end(), [](char c) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+13434 |                 return std::isalnum(c) || std::isspace(c);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+13435 |             })) {
+      |             ~~                                      
+src/runtime/execution_engine.cpp: In member function ‘std::shared_ptr<miniandroid::api::View> miniandroid::runtime::ExecutionEngine::create_view_from_dalvik_result(const miniandroid::dalvik::DalvikExecutionResult&, const miniandroid::dex::DexReport&)’:
+src/runtime/execution_engine.cpp:13453:27: warning: unused parameter ‘dex_report’ [-Wunused-parameter]
+13453 |     const dex::DexReport& dex_report
+      |     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_render_frame_impl(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:7283:73: warning: ‘ch’ may be used uninitialized [-Wmaybe-uninitialized]
+ 7283 |                                               << " -> " << cw << "x" << ch
+      |                                                                         ^~
+src/runtime/execution_engine.cpp:7258:41: note: ‘ch’ was declared here
+ 7258 |                                 int cw, ch;
+      |                                         ^~
+gcc -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -Ithird_party/quickjs -Ithird_party/quickjs -c -o build/quickjs/quickjs.o third_party/quickjs/quickjs.c
+gcc -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -Ithird_party/quickjs -Ithird_party/quickjs -c -o build/quickjs/quickjs.o third_party/quickjs/quickjs.c
+gcc -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -Ithird_party/quickjs -Ithird_party/quickjs -c -o build/quickjs/libregexp.o third_party/quickjs/libregexp.c
+gcc -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -Ithird_party/quickjs -Ithird_party/quickjs -c -o build/quickjs/libunicode.o third_party/quickjs/libunicode.c
+gcc -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -Ithird_party/quickjs -Ithird_party/quickjs -c -o build/quickjs/cutils.o third_party/quickjs/cutils.c
+gcc -O2 -std=gnu11 -D_GNU_SOURCE -DCONFIG_VERSION=\"2024-01-13\" -DCONFIG_BIGNUM -w -MMD -MP -Ithird_party/quickjs -Ithird_party/quickjs -c -o build/quickjs/libbf.o third_party/quickjs/libbf.c
+gcc -O2 -fPIC -MMD -MP -c -o build/jni/bionic_compat.o src/jni/bionic_compat.c
+gcc -O2 -fPIC -MMD -MP -c -o build/jni/pthread_shadow.o src/jni/pthread_shadow.c
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -rdynamic -o build/miniandroid build/apk/apk_parser.o build/apk/manifest_reader.o build/dex/dex_parser.o build/dex/mutf8.o build/dex/class_resolver.o build/dex/dex_interpreter_batch.o build/dex/dalvik_engine_core.o build/dex/dalvik_engine_invoke.o build/dex/dalvik_interpreter.o build/dex/dalvik_opcodes.o build/dex/dalvik_opcodes_invoke.o build/dex/dalvik_bridge.o build/dex/dalvik_bridge_domain_jdk.o build/dex/dalvik_bridge_domain_android_core.o build/dex/dalvik_bridge_domain_ui_graphics.o build/dex/dalvik_bridge_domain_app_runtime.o build/dex/dalvik_bridge_domain_app_runtime_p1.o build/dex/dalvik_bridge_domain_app_runtime_p2.o build/dex/dalvik_bridge_domain_app_runtime_p3.o build/dex/dalvik_bridge_domain_app_runtime_p4.o build/dex/dalvik_bridge_domain_io_lang.o build/dex/dalvik_engine_tail.o build/dex/c7_package_index.o build/dex/trace_exporter.o build/runtime/execution_engine.o build/runtime/application_runtime.o build/runtime/route_law.o build/diagnostics/trace_engine.o build/diagnostics/crash_forensics.o build/diagnostics/trace_overlay.o build/diagnostics/install_inspection.o build/resources/res_id.o build/resources/res_config.o build/resources/resource_parser.o build/resources/string_pool.o build/resources/arsc_parser.o build/resources/axml_parser.o build/resources/layout_inflater.o build/resources/vector_inflater.o build/resources/s132_svg_reader.o build/resources/resource_runtime.o build/resources/font_family.o build/resources/plurals.o build/renderer/software_renderer.o build/renderer/vector_decode.o build/renderer/gif_decoder.o build/gles/pgl_backend.o build/gles/gles20_bridge.o build/gles/gl_copy_bridge.o build/fonts/text_shaper.o build/framework/vector_raster.o build/framework/executor_shadow.o build/framework/kotlin_shadow.o build/framework/matrix_shadow.o build/framework/locale_insets_shadow.o build/framework/window_insets_shadow.o build/framework/display_shadow.o build/framework/gl_surface_shadow.o build/framework/surface_view_shadow.o build/framework/android_shadows.o build/framework/shadow_registry.o build/framework/choreographer_shadow.o build/framework/dialog_shadow.o build/framework/clipboard_shadow.o build/framework/canvas_shadow.o build/framework/bitmap_shadow.o build/framework/velocity_tracker.o build/framework/scroller_shadow.o build/framework/gesture_detector_shadow.o build/framework/key_event_shadow.o build/framework/touch_dispatcher.o build/framework/state_list.o build/framework/lifecycle_controller.o build/framework/locks_shadow.o build/framework/atomic_shadow.o build/framework/pending_intent_shadow.o build/framework/task_stack_builder_shadow.o build/framework/animator_shadow.o build/audio/audio_engine.o build/api/application_context.o build/api/shared_prefs.o build/api/http_client.o build/webview/webview_engine.o build/webview/html_dom.o build/webview/canvas2d.o build/storage/data_root.o build/storage/file_sandbox.o build/storage/sqlite_shadow.o build/jni/dlopen_exec.o build/jni/native_dep.o build/jni/ma_native_bridge.o build/dex/dalvik_value_glue.o build/quickjs/quickjs.o build/quickjs/libregexp.o build/quickjs/libunicode.o build/quickjs/cutils.o build/quickjs/libbf.o build/jni/native_thunk.o build/main.o build/jni/bionic_compat.o build/jni/pthread_shadow.o -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsndfile   -lwebp -lwebpdemux -lfreetype -lharfbuzz -lfribidi -lpng
+build/runtime/execution_engine.o: file not recognized: file format not recognized
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:592: build/miniandroid] Error 1
+
+real	0m48.108s
+user	0m20.025s
+sys	0m0.667s
+BUILD_RC=2
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -g0 -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -c -o build/runtime/execution_engine.o src/runtime/execution_engine.cpp
+In file included from src/runtime/../resources/resource_runtime.h:19,
+                 from src/runtime/execution_engine.cpp:33:
+src/runtime/../resources/theme_engine.h: In member function ‘void miniandroid::resources::Theme::apply_style(const miniandroid::resources::ArscRouter&, const miniandroid::resources::ResTableConfig&, uint32_t, bool)’:
+src/runtime/../resources/theme_engine.h:114:66: warning: unused parameter ‘device’ [-Wunused-parameter]
+  114 |     void apply_style(const ArscRouter& rt, const ResTableConfig& device,
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_initialize_runtime(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:834:65: warning: unused parameter ‘result’ [-Wunused-parameter]
+  834 | bool ExecutionEngine::stage_initialize_runtime(ExecutionResult& result, const ExecutionConfig& config) {
+      |                                                ~~~~~~~~~~~~~~~~~^~~~~~
+src/runtime/execution_engine.cpp: In function ‘bool miniandroid::runtime::{anonymous}::f053_draw_shape_background(const miniandroid::framework::ViewShadow::ViewNode&, miniandroid::renderer::FrameBuffer&, int, int, int, int, int, int, int, int)’:
+src/runtime/execution_engine.cpp:3882:19: warning: unused variable ‘right’ [-Wunused-variable]
+ 3882 |         const int right = left + (int)w - 1, bottom = top + (int)h - 1;
+      |                   ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘int miniandroid::runtime::ExecutionEngine::pump_compose_frames(int)’:
+src/runtime/execution_engine.cpp:10250:9: warning: unused variable ‘clock_advances_’ [-Wunused-variable]
+10250 |     int clock_advances_ = 0;  // F-115b: virtual-clock advance budget
+      |         ^~~~~~~~~~~~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_long_press(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:11811:10: warning: unused variable ‘saved’ [-Wunused-variable]
+11811 |     bool saved = save_frame(frames_dir + "/frame_001.png", &png_sha);
+      |          ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘nlohmann::json_abi_v3_11_3::json miniandroid::runtime::ExecutionEngine::consume_pending_intent()’:
+src/runtime/execution_engine.cpp:12105:27: warning: unused variable ‘c7_heap’ [-Wunused-variable]
+12105 |                     auto& c7_heap = dalvik_engine_.get_heap_public();
+      |                           ^~~~~~~
+src/runtime/execution_engine.cpp: In lambda function:
+src/runtime/execution_engine.cpp:12170:31: warning: unused variable ‘c7_heap’ [-Wunused-variable]
+12170 |                         auto& c7_heap = dalvik_engine_.get_heap_public();
+      |                               ^~~~~~~
+src/runtime/execution_engine.cpp: In member function ‘nlohmann::json_abi_v3_11_3::json miniandroid::runtime::ExecutionEngine::consume_finish_cascade()’:
+src/runtime/execution_engine.cpp:12712:27: warning: unused variable ‘heap3’ [-Wunused-variable]
+12712 |                     auto& heap3 = dalvik_engine_.get_heap_public();
+      |                           ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_tap(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:13234:14: warning: unused variable ‘saved’ [-Wunused-variable]
+13234 |         bool saved = save_frame(frames_dir + "/" + name, &png_sha);
+      |              ^~~~~
+src/runtime/execution_engine.cpp: In member function ‘std::shared_ptr<miniandroid::api::View> miniandroid::runtime::ExecutionEngine::create_view_from_layout(const miniandroid::dex::DexReport&)’:
+src/runtime/execution_engine.cpp:13432:52: warning: suggest parentheses around ‘&&’ within ‘||’ [-Wparentheses]
+13432 |             str.length() > 5 && str.length() < 100 &&
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+13433 |             std::all_of(str.begin(), str.end(), [](char c) {
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+13434 |                 return std::isalnum(c) || std::isspace(c);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+13435 |             })) {
+      |             ~~                                      
+src/runtime/execution_engine.cpp: In member function ‘std::shared_ptr<miniandroid::api::View> miniandroid::runtime::ExecutionEngine::create_view_from_dalvik_result(const miniandroid::dalvik::DalvikExecutionResult&, const miniandroid::dex::DexReport&)’:
+src/runtime/execution_engine.cpp:13453:27: warning: unused parameter ‘dex_report’ [-Wunused-parameter]
+13453 |     const dex::DexReport& dex_report
+      |     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+src/runtime/execution_engine.cpp: In member function ‘bool miniandroid::runtime::ExecutionEngine::stage_render_frame_impl(miniandroid::runtime::ExecutionResult&, const miniandroid::runtime::ExecutionConfig&)’:
+src/runtime/execution_engine.cpp:7283:73: warning: ‘ch’ may be used uninitialized [-Wmaybe-uninitialized]
+ 7283 |                                               << " -> " << cw << "x" << ch
+      |                                                                         ^~
+src/runtime/execution_engine.cpp:7258:41: note: ‘ch’ was declared here
+ 7258 |                                 int cw, ch;
+      |                                         ^~
+g++ -std=c++17 -Wall -Wextra -g -O2 -MMD -MP -DMINIANDROID_HAVE_WEBP -Isrc -Isrc/webview -Isrc/apk -Isrc/dex -Isrc/runtime -Isrc/api -Isrc/graphics -Isrc/diagnostics -Isrc/resources -Isrc/renderer -Isrc/framework -Isrc/storage -Isrc/fonts -Isrc/gles -Isrc/jni -Isrc/audio -Ithird_party/portablegl -I/usr/include/freetype2 -Ithird_party/nlohmann_json/include -Ibuild/generated -Ithird_party/nlohmann_json/include -rdynamic -o build/miniandroid build/apk/apk_parser.o build/apk/manifest_reader.o build/dex/dex_parser.o build/dex/mutf8.o build/dex/class_resolver.o build/dex/dex_interpreter_batch.o build/dex/dalvik_engine_core.o build/dex/dalvik_engine_invoke.o build/dex/dalvik_interpreter.o build/dex/dalvik_opcodes.o build/dex/dalvik_opcodes_invoke.o build/dex/dalvik_bridge.o build/dex/dalvik_bridge_domain_jdk.o build/dex/dalvik_bridge_domain_android_core.o build/dex/dalvik_bridge_domain_ui_graphics.o build/dex/dalvik_bridge_domain_app_runtime.o build/dex/dalvik_bridge_domain_app_runtime_p1.o build/dex/dalvik_bridge_domain_app_runtime_p2.o build/dex/dalvik_bridge_domain_app_runtime_p3.o build/dex/dalvik_bridge_domain_app_runtime_p4.o build/dex/dalvik_bridge_domain_io_lang.o build/dex/dalvik_engine_tail.o build/dex/c7_package_index.o build/dex/trace_exporter.o build/runtime/execution_engine.o build/runtime/application_runtime.o build/runtime/route_law.o build/diagnostics/trace_engine.o build/diagnostics/crash_forensics.o build/diagnostics/trace_overlay.o build/diagnostics/install_inspection.o build/resources/res_id.o build/resources/res_config.o build/resources/resource_parser.o build/resources/string_pool.o build/resources/arsc_parser.o build/resources/axml_parser.o build/resources/layout_inflater.o build/resources/vector_inflater.o build/resources/s132_svg_reader.o build/resources/resource_runtime.o build/resources/font_family.o build/resources/plurals.o build/renderer/software_renderer.o build/renderer/vector_decode.o build/renderer/gif_decoder.o build/gles/pgl_backend.o build/gles/gles20_bridge.o build/gles/gl_copy_bridge.o build/fonts/text_shaper.o build/framework/vector_raster.o build/framework/executor_shadow.o build/framework/kotlin_shadow.o build/framework/matrix_shadow.o build/framework/locale_insets_shadow.o build/framework/window_insets_shadow.o build/framework/display_shadow.o build/framework/gl_surface_shadow.o build/framework/surface_view_shadow.o build/framework/android_shadows.o build/framework/shadow_registry.o build/framework/choreographer_shadow.o build/framework/dialog_shadow.o build/framework/clipboard_shadow.o build/framework/canvas_shadow.o build/framework/bitmap_shadow.o build/framework/velocity_tracker.o build/framework/scroller_shadow.o build/framework/gesture_detector_shadow.o build/framework/key_event_shadow.o build/framework/touch_dispatcher.o build/framework/state_list.o build/framework/lifecycle_controller.o build/framework/locks_shadow.o build/framework/atomic_shadow.o build/framework/pending_intent_shadow.o build/framework/task_stack_builder_shadow.o build/framework/animator_shadow.o build/audio/audio_engine.o build/api/application_context.o build/api/shared_prefs.o build/api/http_client.o build/webview/webview_engine.o build/webview/html_dom.o build/webview/canvas2d.o build/storage/data_root.o build/storage/file_sandbox.o build/storage/sqlite_shadow.o build/jni/dlopen_exec.o build/jni/native_dep.o build/jni/ma_native_bridge.o build/dex/dalvik_value_glue.o build/quickjs/quickjs.o build/quickjs/libregexp.o build/quickjs/libunicode.o build/quickjs/cutils.o build/quickjs/libbf.o build/jni/native_thunk.o build/main.o build/jni/bionic_compat.o build/jni/pthread_shadow.o -lz -ljpeg -lstdc++ -lm -lpthread -lsqlite3 -lssl -lcrypto -lmpg123 -lsndfile   -lwebp -lwebpdemux -lfreetype -lharfbuzz -lfribidi -lpng
+Build complete: build/miniandroid
+
+real	5m37.567s
+user	0m29.678s
+sys	0m1.709s
+BUILD_RC=0

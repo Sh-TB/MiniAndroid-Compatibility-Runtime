@@ -1,0 +1,8 @@
+== batch build 09:40:28 tree=a68079f6d ==
+BATCH_BUILD: rc=0
+GATE s637_ime_byteplane_law_test: PASS rc=0
+GATE s597_menu_subsystem_law_test: PASS rc=0
+GATE s262_menu_subsystem_test: PASS rc=0
+GATE s41_options_menu_law_test: PASS rc=0
+GATE s250_dialog_lifecycle_contract_test: PASS rc=0
+ALL_M59_GATES_DONE 10:07:02

@@ -1,0 +1,27 @@
+── T280 foundational law battery (KA-KYK-028/029/030) ──
+── KA-KYK-028 Choreographer.getFrameTime unit law ──
+[CHOREO] postFrameCallback cb=4242 class=Ltest/FakeCallback; delay=0ms ready_at=1000000000ns pending=1
+  PASS: postFrameCallback handled
+[CHOREO] doFrame tick t=1016666667ns fired=1 still_pending=0
+  PASS: first doFrame carries 1e9 ns + one 60 Hz quantum (1016666667 ns)
+  PASS: getFrameTimeNanos() == doFrame timestamp (ns)
+  PASS: getFrameTime() == doFrame timestamp / 1_000_000 (ms)
+  PASS: the ms getter is NOT the raw ns value (the 028 defect)
+[CHOREO] postFrameCallback cb=4242 class=Ltest/FakeCallback; delay=0ms ready_at=1016666667ns pending=1
+  PASS: second postFrameCallback handled
+[CHOREO] doFrame tick t=1033333334ns fired=1 still_pending=0
+  PASS: second frame strictly monotonic (+16666667 ns @ 60 Hz)
+  PASS: getFrameTime() tracks the second frame's ms (floor(1033333334/1e6))
+── KA-KYK-029 RectF FLOAT bridge law ──
+  PASS: RectF.width() returns a FLOAT-tagged value
+  PASS: RectF.width() == right - left == 9.25 (fractional kept)
+  PASS: RectF.height() == bottom - top == 6.25
+  PASS: Rect.width() stays INT and == 9
+── KA-KYK-030 Rect/RectF isEmpty OR law ──
+  PASS: RectF zero-width (l==r, t<b) isEmpty == true
+  PASS: RectF zero-height (t==b, l<r) isEmpty == true
+  PASS: RectF negative-width (l>r) isEmpty == true
+  PASS: RectF normal (0,0,10,10) isEmpty == false
+  PASS: Rect zero-width (l==r) isEmpty == true
+  PASS: Rect normal isEmpty == false
+── RESULT: 18 passed, 0 failed ──

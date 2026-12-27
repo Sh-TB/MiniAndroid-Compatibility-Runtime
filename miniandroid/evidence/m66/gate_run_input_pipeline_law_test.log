@@ -1,0 +1,51 @@
+── G06 §4: tap law (DOWN → press → UP → queued PerformClick) ──
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+[QUEUE] Runnable id=4026531842 enqueued (delay=0ms, ready_at=50ms virtual, queue_depth=1, source=framework:PerformClick)
+[QUEUE] Runnable id=4026531843 enqueued (delay=64ms, ready_at=114ms virtual, queue_depth=2, source=framework:UnsetPressedState)
+[QUEUE] Runnable id=4026531842 dequeued (ready_at=50ms <= now=50ms virtual, thread=main)
+[QUEUE] Runnable id=4026531843 dequeued (ready_at=114ms <= now=114ms virtual, thread=main)
+── G06 §4: disabled law ──────────────────────────────────────────
+── G06 §4: long-press law (consumed ⇒ UP click suppressed) ──────
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 dequeued (ready_at=500ms <= now=500ms virtual, thread=main)
+[QUEUE] Runnable id=4026531843 enqueued (delay=64ms, ready_at=594ms virtual, queue_depth=1, source=framework:UnsetPressedState)
+[QUEUE] Runnable id=4026531843 dequeued (ready_at=594ms <= now=594ms virtual, thread=main)
+── G06 §4: long-press NOT consumed ⇒ UP performs click ─────────
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 dequeued (ready_at=500ms <= now=500ms virtual, thread=main)
+[QUEUE] Runnable id=4026531842 enqueued (delay=0ms, ready_at=530ms virtual, queue_depth=1, source=framework:PerformClick)
+[QUEUE] Runnable id=4026531843 enqueued (delay=64ms, ready_at=594ms virtual, queue_depth=2, source=framework:UnsetPressedState)
+[QUEUE] Runnable id=4026531842 dequeued (ready_at=530ms <= now=594ms virtual, thread=main)
+[QUEUE] Runnable id=4026531843 dequeued (ready_at=594ms <= now=594ms virtual, thread=main)
+── G06 §4: CANCEL law ────────────────────────────────────────────
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+── G06 §4: MOVE-outside law ──────────────────────────────────────
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+── G06 §4: target law (deepest touchable, visibility gating) ────
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+── G06 §5: focus law (focusable-in-touch-mode) ───────────────────
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+[QUEUE] Runnable id=4026531843 enqueued (delay=64ms, ready_at=114ms virtual, queue_depth=1, source=framework:UnsetPressedState)
+[QUEUE] Runnable id=4026531843 dequeued (ready_at=114ms <= now=114ms virtual, thread=main)
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=614ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+[QUEUE] Runnable id=4026531842 enqueued (delay=0ms, ready_at=164ms virtual, queue_depth=1, source=framework:PerformClick)
+[QUEUE] Runnable id=4026531843 enqueued (delay=64ms, ready_at=228ms virtual, queue_depth=2, source=framework:UnsetPressedState)
+[QUEUE] Runnable id=4026531842 dequeued (ready_at=164ms <= now=228ms virtual, thread=main)
+[QUEUE] Runnable id=4026531843 dequeued (ready_at=228ms <= now=228ms virtual, thread=main)
+── G06 §5: state-list pick law (StateListDrawable) ───────────────
+── G06 §4: hostile input (stray UP, repeated DOWN, no target) ───
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+[QUEUE] Runnable id=4026531841 enqueued (delay=500ms, ready_at=500ms virtual, queue_depth=1, source=framework:CheckForLongPress)
+[QUEUE] Runnable id=4026531841 removed (was at depth=0)
+════════════════════════════════════════════════════
+RESULT: 45 checks, 0 failures
+INPUT PIPELINE LAW: ALL PASS

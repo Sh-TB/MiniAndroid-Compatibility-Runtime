@@ -1,0 +1,31 @@
+== w15_dalvik_lit_from16_law_test — #627 E-01/E-02 ==
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+[MEM] method_exit: LW15Test;.lit8_div_int32min_by_minus1_is_int32min insns=3 RSS=9.64844 MB
+  PASS  lit8_div_int32min_by_minus1_is_int32min — expected -2147483648, got -2147483648
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  lit16_rem_int32min_by_minus1_is_zero — expected 0, got 0
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  lit16_add_int32max_plus1_wraps_to_min — expected -2147483648, got -2147483648
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  lit8_mul_2_to_the_31_wraps_to_min — expected -2147483648, got -2147483648
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+[MEM] method_exit: LW15Test;.const_high16_8000_is_0x80000000 insns=2 RSS=9.64844 MB
+  PASS  const_high16_8000_is_0x80000000 — expected -2147483648, got -2147483648
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  const_high16_abcd_is_0xabcd0000 — expected -1412628480, got -1412628480
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  const_high16_7fff_is_0x7fff0000 — expected 2147418112, got 2147418112
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  const_high16_0000_is_0x00000000 — expected 0, got 0
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  const_high16_0001_is_0x00010000 — expected 65536, got 65536
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  const_high16_8001_is_0x80010000 — expected -2147418112, got -2147418112
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  const_high16_ffff_is_0xffff0000 — expected -65536, got -65536
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+[W15-M16S] src=301 val_type=1 int_val=777 dest=0 rf_size=302
+  PASS  move_from16_reads_param_v301 — expected 777, got 777
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+  PASS  move_wide_from16_reads_param_v300 — expected 1234, got 1234
+  summary: 13 passed, 0 failed
