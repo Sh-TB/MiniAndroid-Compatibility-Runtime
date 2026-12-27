@@ -40,6 +40,23 @@ ifeq ($(FASTPROFILE),1)
 CXXFLAGS := $(subst -g , -g1 ,$(CXXFLAGS))
 endif
 
+# M65 (#612) OPTSIZE (opt-in): `make OPTSIZE=1` compiles with -Os instead of
+# -O2. Measured on the build host (2026-12-27, clean `make -j2 all`,
+# evidence/i790/m65/): build 406.7s -> 312.1s (-23.3%); production exe
+# 48.2MB -> 32.7MB (-32.1%). HONEST COST: codegen changes (NOT
+# byte-identical to -O2), and the runtime is measurably slower on an
+# interpreter/render workload (asteroids 150-frame pump, 3 interleaved runs
+# each: median 26.05s -> 27.78s, +6.6%). Gates at adoption: CORE battery
+# 4/4 + LAW spots 4/4 PASS on the -Os tree; deterministic t9 output
+# byte-identical between -O2 and -Os builds. NOT the default: the
+# production profile keeps -O2 (runtime execution is the product).
+# Combine with FASTPROFILE=1 (-g1) for the measured stacked profile:
+# 305.7s (-24.9%) / 15.3MB exe.
+OPTSIZE ?= 0
+ifeq ($(OPTSIZE),1)
+CXXFLAGS := $(subst -O2 ,-Os ,$(CXXFLAGS))
+endif
+
 # M62 EXPERIMENTAL OPT-IN (#612 sec.4C): `make SPLITDWARF=1` compiles the
 # same -O2 code with -gsplit-dwarf — debug sections move into .dwo files
 # BESIDE the objects instead of embedding in every linked binary. A/B
@@ -579,9 +596,24 @@ $(THUNK_OBJECT): $(SRCDIR)/jni/native_thunk.S
 	@mkdir -p $(dir $@)
 	gcc -c -o $@ $<
 
+# M65 F-65-1 (#612): per-TU debug contracts must survive a command-line
+# CXXFLAGS override. GNU make gives command-line variables precedence over
+# ALL makefile assignments - INCLUDING target-specific `CXXFLAGS +=` appends -
+# so the previous `$(eval $(BUILDDIR)/$(tu).o: CXXFLAGS += -g0)` binding was
+# silently NULLIFIED by any `make CXXFLAGS=...` invocation (measured: a
+# command-line CXXFLAGS identical to the production string still dropped
+# -g0 from all 14 M62_G0_TUs - objects grew, the exe grew 48.2MB -> 81.7MB,
+# and the config-stamp fingerprint could not see it: the stamp hashes the
+# global $(CXXFLAGS), which was byte-identical). The fix moves the per-TU
+# -g0 into the RECIPE of the generic pattern rule, expanded at recipe time
+# from the pattern stem $* - immune to command-line CXXFLAGS/BUILDDIR and
+# binding-independent. Same last-flag-wins contract as the older literal
+# per-TU rules below (which were always immune).
+M62_G0_STEMS = $(strip $(M62_G0_TUS))
+
 $(BUILDDIR)/%.o: $(SRCDIR)/%.cpp
 	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
+	$(CXX) $(CXXFLAGS) $(if $(filter $*,$(M62_G0_STEMS)),-g0 )$(INCLUDES) $(JSON_INCLUDE) -c -o $@ $<
 
 # ISSUE-607 item 8 (W22): generate the authoritative version/commit header
 # before compiling anything that consumes it. Forced (FORCE prerequisite) so a
@@ -680,7 +712,9 @@ $(BUILDDIR)/webview/webview_engine.o: $(SRCDIR)/webview/webview_engine.cpp
 # battery member — the battery-wide lever is the core closure, and test
 # debuggability stays intact.
 M62_G0_TUS = resources/layout_inflater diagnostics/trace_engine 	diagnostics/install_inspection framework/canvas_shadow 	resources/resource_parser framework/shadow_registry 	jni/dlopen_exec resources/resource_runtime 	apk/manifest_reader renderer/software_renderer 	framework/bitmap_shadow framework/dialog_shadow 	framework/gl_surface_shadow resources/arsc_parser
-$(foreach tu,$(M62_G0_TUS),$(eval $(BUILDDIR)/$(tu).o: CXXFLAGS += -g0))
+# M65 F-65-1: the per-TU -g0 contract now rides the generic pattern rule's
+# recipe (see above) - the old $(eval) target-specific append was silently
+# dropped whenever CXXFLAGS came from the make command line.
 
 $(BUILDDIR)/jni/bionic_compat.o: $(SRCDIR)/jni/bionic_compat.c
 	@mkdir -p $(dir $@)
