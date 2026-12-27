@@ -1,0 +1,9 @@
+== c10_constructor_execution_law (C10, #373) ==
+  PASS  r1_emoji_input_filter_ctor_executes — field mInitMark 1 == ctor mark 1 (status=0)
+  PASS  r2_helper_internal19_ctor_executes — field mInitMark 2 == ctor mark 2 (status=0)
+  PASS  r3_skipping_helper19_ctor_executes — field mInitMark 3 == ctor mark 3 (status=0)
+  PASS  r4_helper_internal_ctor_executes — field mInitMark 4 == ctor mark 4 (status=0)
+  PASS  r5_repeated_ctor_ten_receivers_all_initialized — 10/10 receivers carry the ctor mark
+  PASS  r6_ctor_delegation_runs — delegating ctor mark 4 + super-ctor mark 632 (555 + the chained int 77) both landed (status=0)
+  PASS  r7_bounded_recursion_completes — 32-level countdown completed, mCount=33 (status=0)
+ALL PASS (7/7)

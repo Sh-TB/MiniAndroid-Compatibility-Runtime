@@ -1,0 +1,27 @@
+== s42_default_measure_content_law (F-NEW-880, #599; M69 class-specific semantics) ==
+  PASS  c0_fixture_text_state — text='CPU 0: 12%' text_size_px=40
+  PASS  c1_text_content_caps_atmost — measured_w 230 == shaped extent 230
+  PASS  c2_text_height_is_block_height — measured_h 48 == block height 48
+  PASS  c3_exactly_takes_spec_size — measured 500x300
+  PASS  c4_unspecified_suggested_minimum — measured 0x0 (min_width/min_height both 0)
+  PASS  c5a_empty_linear_layout_answers_zero — measured 0x0 (container family, content=0)
+  PASS  c5b_bare_framework_view_base_contract — measured 1080x1920 (AOSP getDefaultSize: AT_MOST → specSize)
+  PASS  c5c_custom_view_keeps_base_contract — AT_MOST(0x0)==720x480 EXACTLY==300x200 UNSPECIFIED==0x0 (values captured per-pass)
+  PASS  c5d_unspecified_answers_suggested_minimum — measured 42x24 (min 42x24)
+  PASS  c5e_imageview_no_drawable_content_family — no-drawable AT_MOST→64x0, min_width 64 → 64
+  PASS  c6_padding_adds_to_content — measured 250x64 == extent + padding 20x16
+  PASS  c7_framelayout_children_max — measured 250x160 == children max 240x150 + padding 10x10
+  PASS  c7b_vertical_linearlayout_sums_height — measured 250x240 == max 240 + padding 10 wide, SUM 80+150 + 10 high
+  PASS  c7c_horizontal_linearlayout_sums_width — measured 430x160 == SUM 240+180 + 10 wide, max 150 + 10 high
+  PASS  c7d_gone_excluded_invisible_included — measured 250x90 == INVISIBLE child 250x90 (GONE 300x70 excluded)
+  PASS  c8_space_law_priority_kept — measured 0x0 (ROOT-064: AT_MOST → 0 even with text)
+  PASS  c9_hint_fallback_content — measured_w 291 == hint extent 291
+  PASS  c10_imageview_with_drawable_keeps_fnew874 — bitmap routed=yes AT_MOST→10x10 EXACTLY→10 UNSPECIFIED→10 (intrinsic 10x10)
+  PASS  c11_dex_onmeasure_precedence — measured 500x300 (the DEX onMeasure's 500x300 answer kept under AT_MOST|1080 — the default law did not override)
+  PASS  c12_suggested_min_floor_in_content — measured 96x48 (content 24+padding < min 96/48 → the floor wins)
+  PASS  c13_s109_real_child_measurement — parent 600x400; wrap(text) 230x48==230x48; match 600x400; fixed 123x45; gone 0x0
+  PASS  s1_shadow_bare_view_base_contract — measured 1080x1920 (shadow arm: AT_MOST → specSize)
+  PASS  s2_shadow_text_carrier_content_law — measured 230x48 == shaped extent (shadow arm)
+  PASS  s3_shadow_appcompat_image_family — measured 0x0 (content family via the table edge: no drawable → 0)
+  PASS  s4_shadow_unspecified_suggested_minimum — measured 77x55 (min 77x55)
+ALL PASS (25/25)
