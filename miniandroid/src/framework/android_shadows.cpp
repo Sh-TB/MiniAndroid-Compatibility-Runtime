@@ -4395,6 +4395,15 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
             int32_t alen = 0;
             if (heap_->get_object_array_length(parent_id, alen) && alen >= 0)
                 return CallResult::handled_bool(pos < alen);
+            // ── F-NEW-537p (#619): the S24 slot-store bound. A W4-copy
+            // list carries ONLY __al_n__ + __al_i<k>__ (no mirror, no
+            // shadow entries) — without this layer hasNext answers false
+            // for a non-empty list and the forward walk drops its data.
+            int32_t aln537p = 0;
+            if (heap_->get_object_int_field(parent_id, "__al_n__",
+                                            aln537p) &&
+                aln537p >= 0)
+                return CallResult::handled_bool(pos < aln537p);
         }
         if (state->is_view) {
             return CallResult::handled_bool(pos <
@@ -4488,6 +4497,55 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 return CallResult::handled_null();
             }
             return CallResult::handled_null();
+        }
+        // ── F-NEW-537p (#619): the S24 SLOT-STORE serve layer ─────────────
+        // A list materialized by the W4 copy-ctor keeps its elements ONLY
+        // in the S24 slot store (__al_n__ + __al_i<k>__ heap fields — the
+        // store the S24 add/remove/clear/get/size/iterator laws own); it
+        // carries NO F-036 array mirror and NO CollectionShadow entries.
+        // The pre-law cascade (shadow → array mirror) served null for
+        // such lists. The slot layer is the S24-authoritative read: it
+        // fires ONLY when the shadow state is empty, so every list the
+        // old cascade served correctly is untouched.
+        {
+            int32_t aln537p = -1;
+            if (state->elements.empty() && heap_ &&
+                heap_->get_object_int_field(parent_id, "__al_n__",
+                                            aln537p) &&
+                aln537p > pos && pos >= 0) {
+                CallContext::Arg slot537p{};
+                if (heap_->get_value_field(
+                        parent_id,
+                        "__al_i" + std::to_string(pos) + "__", slot537p)) {
+                    if (is_box)
+                        heap_->set_object_int_field(obj_id,
+                                                    "__iterator_pos__",
+                                                    pos + 1);
+                    else
+                        state->iterator_position = pos + 1;
+                    static thread_local uint64_t n537p = 0;
+                    if (n537p++ < 16)
+                        std::cerr << "[F537p-SLOT] next parent=" << parent_id
+                                  << " pos=" << pos << " al_n=" << aln537p
+                                  << std::endl;
+                    if (slot537p.kind == CallContext::Arg::Kind::STRING)
+                        return CallResult::handled_string(
+                            slot537p.string_val);
+                    if (slot537p.kind == CallContext::Arg::Kind::INT)
+                        return CallResult::handled_int(slot537p.int_val);
+                    if (slot537p.kind == CallContext::Arg::Kind::OBJECT &&
+                        slot537p.object_id != 0) {
+                        std::string cls537p;
+                        if (heap_->get_object_class(slot537p.object_id,
+                                                    cls537p))
+                            return CallResult::handled_object(
+                                slot537p.object_id, cls537p);
+                        return CallResult::handled_object(
+                            slot537p.object_id, "Ljava/lang/Object;");
+                    }
+                    return CallResult::handled_null();
+                }
+            }
         }
         // F-NEW-237 array-backed parent fallback (see hasNext): serve the
         // element from the parent's array[i] store when the shadow state
@@ -4705,6 +4763,55 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
         // shadow channel — the guarded call pattern (hasPrevious first)
         // never reaches it, same honesty law as next() out-of-range.
         if (pos <= 0) return CallResult::handled_null();
+        // ── F-NEW-537p (#619): the S24 SLOT-STORE serve layer (previous
+        // direction) — the same law as next(): a W4-copy list carries
+        // ONLY __al_n__ + __al_i<k>__. Root evidence (TicTacToe #619):
+        // the SpecialEffectsController's running-operations list
+        // (al_n=1, arr_len=-1, shadow_n=0) served null from previous()
+        // and updateOperationOrdering (LU1/i;.b pc=106 iget) died on the
+        // null Operation mid-fragment-transaction.
+        {
+            int32_t aln537p = -1;
+            const int32_t idx537p = pos - 1;
+            if (state->elements.empty() && heap_ &&
+                heap_->get_object_int_field(parent_id, "__al_n__",
+                                            aln537p) &&
+                aln537p > idx537p && idx537p >= 0) {
+                CallContext::Arg slot537p{};
+                if (heap_->get_value_field(
+                        parent_id,
+                        "__al_i" + std::to_string(idx537p) + "__",
+                        slot537p)) {
+                    if (is_box)
+                        heap_->set_object_int_field(obj_id,
+                                                    "__iterator_pos__",
+                                                    idx537p);
+                    else
+                        state->iterator_position = idx537p;
+                    static thread_local uint64_t p537p = 0;
+                    if (p537p++ < 16)
+                        std::cerr << "[F537p-SLOT] previous parent="
+                                  << parent_id << " idx=" << idx537p
+                                  << " al_n=" << aln537p << std::endl;
+                    if (slot537p.kind == CallContext::Arg::Kind::STRING)
+                        return CallResult::handled_string(
+                            slot537p.string_val);
+                    if (slot537p.kind == CallContext::Arg::Kind::INT)
+                        return CallResult::handled_int(slot537p.int_val);
+                    if (slot537p.kind == CallContext::Arg::Kind::OBJECT &&
+                        slot537p.object_id != 0) {
+                        std::string cls537p;
+                        if (heap_->get_object_class(slot537p.object_id,
+                                                    cls537p))
+                            return CallResult::handled_object(
+                                slot537p.object_id, cls537p);
+                        return CallResult::handled_object(
+                            slot537p.object_id, "Ljava/lang/Object;");
+                    }
+                    return CallResult::handled_null();
+                }
+            }
+        }
         // LAW-B (CONT-18): lastReturned tracking — previous() serves
         // element[pos-1] on every successful path below.
         if (is_box)
