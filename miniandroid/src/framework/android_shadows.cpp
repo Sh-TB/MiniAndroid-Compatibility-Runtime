@@ -9162,6 +9162,9 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                 // preserved for untyped slots).
                 int32_t slot_type = 0;
                 bool slot_present = false;
+                // F-NEW-900 (#599): the def-style stage's ORIGINAL bag
+                // reference id (getResourceId's raw word).
+                uint32_t f900_ref = 0;
                 if (attr_id != 0) {
                     // (1) XML AttributeSet value — AOSP precedence FIRST.
                     if (xml_recs) {
@@ -9223,7 +9226,7 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                         auto v = rt.resolve_def_style_attr_value(
                             apk_path_, (uint32_t)attr_id,
                             f327_def_style_attr, f327_def_style_res,
-                            f327_xml_style);
+                            f327_xml_style, &f900_ref);
                         if (v) {
                             // F-NEW-450 (CONT-107): AOSP TypedArray law — the
                             // slot holds the RAW TypedValue; the dimension
@@ -9290,6 +9293,15 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                     slot_type);
                 heap_->set_object_int_field(
                     ta_id, "array[" + std::to_string(i) + "]", decoded);
+                // F-NEW-900 (#599): the RAW-REFERENCE slot — the style
+                // bag's original reference id, the word getResourceId
+                // answers (AOSP TYPE_REFERENCE data word). Written only
+                // when the def-style stage saw a real reference.
+                if (f900_ref != 0) {
+                    heap_->set_object_int_field(
+                        ta_id, "array_ref[" + std::to_string(i) + "]",
+                        (int32_t)f900_ref);
+                }
             }
             std::cerr << "[F-NEW-175] obtainStyledAttributes attrs=" << n
                       << (styleable_id != 0 ? " theme-backed"

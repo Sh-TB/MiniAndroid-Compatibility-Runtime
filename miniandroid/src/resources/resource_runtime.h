@@ -346,7 +346,14 @@ public:
     std::optional<ResValue> resolve_def_style_attr_value(
         const std::string& apk_path, uint32_t attr_id,
         int32_t def_style_attr, int32_t def_style_res,
-        int32_t xml_style_resid = 0);
+        int32_t xml_style_resid = 0,
+        // F-NEW-900 (#599): out-param — the style bag's ORIGINAL reference
+        // id (pre-deref). TypedArray.getResourceId answers that raw word
+        // (AOSP: the data word of a TYPE_REFERENCE slot IS the resource
+        // id), never the dereferenced terminal value (a FILE entry's
+        // terminal is a STRING whose data word is a string-pool index —
+        // the cpustats ConfigActivity layout-#691 garbage).
+        uint32_t* f900_raw_ref = nullptr);
     // S124 THEME-BASE: the AOSP-law Theme object for the launch theme
     // (activity > application), built ONCE per APK with Theme::apply_style
     // overlay semantics (AssetManager2.cpp Theme::ApplyStyle law). The

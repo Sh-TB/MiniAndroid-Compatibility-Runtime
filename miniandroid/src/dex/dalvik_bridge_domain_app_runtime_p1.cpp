@@ -1600,6 +1600,9 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
             // produce time (0 = unknown/absent — legacy producers keep their
             // exact old semantics at the reader).
             int32_t slot_type = 0;
+            // F-NEW-900 (#599): the def-style stage's ORIGINAL bag
+            // reference id (getResourceId's raw word).
+            uint32_t f900_ref = 0;
             if (attr_id != 0) {
                 // ── F-NEW-327 (CONT-55): the AOSP AttributeResolution
                 // order for the AttributeSet-bearing overloads — XML(1) →
@@ -1628,7 +1631,7 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
                     if (auto v = rt175.resolve_def_style_attr_value(
                             apk_path_, (uint32_t)attr_id,
                             f327_def_style_attr, f327_def_style_res,
-                            f327_xml_style)) {
+                            f327_xml_style, &f900_ref)) {
                         // F-NEW-450 (CONT-107): AOSP TypedArray law — the
                         // slot holds the RAW TypedValue; the dimension
                         // READERS convert (complexToDimensionPixelSize at
@@ -1659,6 +1662,13 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
                         ta_id, "array_present[" + std::to_string(i) + "]",
                         DalvikValue::make_int(1));
                 }
+            }
+            // F-NEW-900 (#599): the RAW-REFERENCE slot (the def-style
+            // bag's original reference id — getResourceId's word).
+            if (f900_ref != 0) {
+                heap_.set_object_field(
+                    ta_id, "array_ref[" + std::to_string(i) + "]",
+                    DalvikValue::make_int((int32_t)f900_ref));
             }
             // F-NEW-450: type written UNCONDITIONALLY per slot (F-NEW-197
             // recycled-singleton staleness law — same reasoning as

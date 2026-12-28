@@ -13378,10 +13378,26 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         if (method == "getResourceId" && args.size() >= 2 &&
             args[1].type == DalvikType::INT32) {
             int32_t f175_idx = args[1].int_val;
-            int32_t f175_val = args.size() >= 3 && args[2].type == DalvikType::INT32
-                                   ? args[2].int_val
-                                   : 0;
-            if (auto vf = heap_.get_object_field(
+            // F-NEW-900 (#599): the RAW-REFERENCE slot wins — AOSP
+            // getResourceId answers the TYPE_REFERENCE data word (the
+            // reference id), never the dereferenced terminal (a FILE
+            // entry's terminal is a STRING — its data word is a
+            // string-pool index, the cpustats layout-#691 garbage).
+            bool f900_have_ref = false;
+            int32_t f900_ref_val = 0;
+            if (auto rf = heap_.get_object_field(
+                    args[0].object_id,
+                    "array_ref[" + std::to_string(f175_idx) + "]");
+                rf && rf->type == DalvikType::INT32 && rf->int_val != 0) {
+                f900_have_ref = true;
+                f900_ref_val = rf->int_val;
+            }
+            // F-NEW-899: same int-lane defValue law as the f93 reader.
+            int32_t f175_val =
+                args.size() >= 3 ? dalvik_int_value(args[2]) : 0;
+            if (f900_have_ref) {
+                f175_val = f900_ref_val;
+            } else if (auto vf = heap_.get_object_field(
                     args[0].object_id,
                     "array[" + std::to_string(f175_idx) + "]");
                 vf && vf->type == DalvikType::INT32 && vf->int_val != 0) {
@@ -13591,8 +13607,10 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
             if (args.size() >= 3) {
                 if (args[2].type == DalvikType::FLOAT32)
                     fn_def = args[2].float_val;
-                else if (args[2].type == DalvikType::INT32)
-                    fn_def = static_cast<float>(args[2].int_val);
+                else
+                    // F-NEW-899: the int lane (INT32/BOOLEAN/BYTE/SHORT/
+                    // CHAR, INT64 truncated) — same defValue law as f93.
+                    fn_def = static_cast<float>(dalvik_int_value(args[2]));
             }
             status = ApiCallTrace::Status::IMPLEMENTED;
             auto fn_vf = heap_.get_object_field(
@@ -13673,16 +13691,29 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
              method == "getDimensionPixelOffset" || method == "getLayoutDimension") &&
             args.size() >= 2 && args[1].type == DalvikType::INT32) {
             int32_t f93_idx = args[1].int_val;
-            int32_t f93_val = args.size() >= 3 && args[2].type == DalvikType::INT32
-                                  ? args[2].int_val
-                                  : 0;   // AOSP defValue when unset
+            // F-NEW-899 (#599): the defValue INT-LANE law — a DEX boolean
+            // literal marshals as BOOLEAN (tag 9), not INT32 (tag 1); the
+            // old INT32-only gate collapsed every boolean default to 0 →
+            // Preference.isVisible/enabled/selectable answered false for
+            // absent attrs → empty preference lists (the ConfigActivity
+            // empty-body frontier). dalvik_int_value reads the int lane
+            // for the whole int family (AOSP TypedArray.getBoolean contract).
+            int32_t f93_val =
+                args.size() >= 3 ? dalvik_int_value(args[2]) : 0;
             // F-NEW-327 read probe (bounded, env-gated): which TypedArray
             // slot the dimension readers consume and whether the producer
             // marked it present — the mMaxWidth decode surface.
             static thread_local const bool f327_read =
                 std::getenv("MINIANDROID_F327_READ") != nullptr;
+            // m72 diag: budget env-configurable (the 40-row cap exhausted
+            // before the Preference-family obtains in long journeys).
             static thread_local uint64_t f327_read_n = 0;
-            if (f327_read && f327_read_n < 40) {
+            static thread_local const uint64_t f327_read_budget = [] {
+                const char* b = std::getenv("MINIANDROID_F327_READ_BUDGET");
+                return (b != nullptr) ? (uint64_t)strtoull(b, nullptr, 10)
+                                      : 40ULL;
+            }();
+            if (f327_read && f327_read_n < f327_read_budget) {
                 ++f327_read_n;
                 auto pf0 = heap_.get_object_field(
                     args[0].object_id,
