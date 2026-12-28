@@ -73719,10 +73719,12 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         if (method == "getResourceId" && args.size() >= 2 &&
             args[1].type == DalvikType::INT32) {
             int32_t f175_idx = args[1].int_val;
-            int32_t f175_val = args.size() >= 3 && args[2].type == DalvikType::INT32
-                                   ? args[2].int_val
-                                   : 0;
-            if (auto vf = heap_.get_object_field(
+            // F-NEW-899: same int-lane defValue law as the f93 reader.
+            int32_t f175_val =
+                args.size() >= 3 ? dalvik_int_value(args[2]) : 0;
+            if (f900_have_ref) {
+                f175_val = f900_ref_val;
+            } else if (auto vf = heap_.get_object_field(
                     args[0].object_id,
                     "array[" + std::to_string(f175_idx) + "]");
                 vf && vf->type == DalvikType::INT32 && vf->int_val != 0) {
@@ -73932,8 +73934,10 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             if (args.size() >= 3) {
                 if (args[2].type == DalvikType::FLOAT32)
                     fn_def = args[2].float_val;
-                else if (args[2].type == DalvikType::INT32)
-                    fn_def = static_cast<float>(args[2].int_val);
+                else
+                    // F-NEW-899: the int lane (INT32/BOOLEAN/BYTE/SHORT/
+                    // CHAR, INT64 truncated) — same defValue law as f93.
+                    fn_def = static_cast<float>(dalvik_int_value(args[2]));
             }
             status = ApiCallTrace::Status::IMPLEMENTED;
             auto fn_vf = heap_.get_object_field(
@@ -74014,9 +74018,15 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
              method == "getDimensionPixelOffset" || method == "getLayoutDimension") &&
             args.size() >= 2 && args[1].type == DalvikType::INT32) {
             int32_t f93_idx = args[1].int_val;
-            int32_t f93_val = args.size() >= 3 && args[2].type == DalvikType::INT32
-                                  ? args[2].int_val
-                                  : 0;   // AOSP defValue when unset
+            // F-NEW-899 (#599): the defValue INT-LANE law — a DEX boolean
+            // literal marshals as BOOLEAN (tag 9), not INT32 (tag 1); the
+            // old INT32-only gate collapsed every boolean default to 0 →
+            // Preference.isVisible/enabled/selectable answered false for
+            // absent attrs → empty preference lists (the ConfigActivity
+            // empty-body frontier). dalvik_int_value reads the int lane
+            // for the whole int family (AOSP TypedArray.getBoolean contract).
+            int32_t f93_val =
+                args.size() >= 3 ? dalvik_int_value(args[2]) : 0;
             // F-NEW-327 read probe (bounded, env-gated): which TypedArray
             // slot the dimension readers consume and whether the producer
             // marked it present — the mMaxWidth decode surface.
@@ -78678,6 +78688,9 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             // produce time (0 = unknown/absent — legacy producers keep their
             // exact old semantics at the reader).
             int32_t slot_type = 0;
+            // F-NEW-900 (#599): the def-style stage's ORIGINAL bag
+            // reference id (getResourceId's raw word).
+            uint32_t f900_ref = 0;
             if (attr_id != 0) {
                 // ── F-NEW-327 (CONT-55): the AOSP AttributeResolution
                 // order for the AttributeSet-bearing overloads — XML(1) →
@@ -78706,7 +78719,7 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     if (auto v = rt175.resolve_def_style_attr_value(
                             apk_path_, (uint32_t)attr_id,
                             f327_def_style_attr, f327_def_style_res,
-                            f327_xml_style)) {
+                            f327_xml_style, &f900_ref)) {
                         // F-NEW-450 (CONT-107): AOSP TypedArray law — the
                         // slot holds the RAW TypedValue; the dimension
                         // READERS convert (complexToDimensionPixelSize at
@@ -78737,6 +78750,13 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                         ta_id, "array_present[" + std::to_string(i) + "]",
                         DalvikValue::make_int(1));
                 }
+            }
+            // F-NEW-900 (#599): the RAW-REFERENCE slot (the def-style
+            // bag's original reference id — getResourceId's word).
+            if (f900_ref != 0) {
+                heap_.set_object_field(
+                    ta_id, "array_ref[" + std::to_string(i) + "]",
+                    DalvikValue::make_int((int32_t)f900_ref));
             }
             // F-NEW-450: type written UNCONDITIONALLY per slot (F-NEW-197
             // recycled-singleton staleness law — same reasoning as

@@ -565,7 +565,7 @@ std::optional<ResValue> ResourceRuntime::resolve_theme_attr_value(
 std::optional<ResValue> ResourceRuntime::resolve_def_style_attr_value(
         const std::string& apk_path, uint32_t attr_id,
         int32_t def_style_attr, int32_t def_style_res,
-        int32_t xml_style_resid) {
+        int32_t xml_style_resid, uint32_t* f900_raw_ref) {
     if (!ensure_loaded(apk_path)) return std::nullopt;
     static const bool f327_diag =
         std::getenv("MINIANDROID_F327_DIAG") != nullptr;
@@ -598,6 +598,14 @@ std::optional<ResValue> ResourceRuntime::resolve_def_style_attr_value(
                            const char* stage) -> std::optional<ResValue> {
         if (style_resid == 0) return std::nullopt;
         auto bv = arsc_.bag_value(style_resid, attr_id, dev);
+        // F-NEW-900: capture the bag's ORIGINAL reference (pre-deref) —
+        // the raw resource id getResourceId must answer.
+        if (f900_raw_ref != nullptr &&
+            (bv->type == DataType::REFERENCE ||
+             bv->type == DataType::DYNAMIC_REFERENCE) &&
+            bv->data != 0) {
+            *f900_raw_ref = bv->data;
+        }
         if (!bv) {
             if (f327_diag)
                 std::cerr << "[F-NEW-327] " << stage << " style=0x"
