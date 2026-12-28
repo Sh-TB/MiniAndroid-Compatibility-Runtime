@@ -73908,6 +73908,106 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             result = DalvikValue::make_bool(true);
             return true;
         }
+        if ((method == "getFloat" || method == "getDimension") &&
+            args.size() >= 2 && args[1].type == DalvikType::INT32) {
+            // ── F-NEW-537n (#619): TypedArray.getFloat/getDimension — the
+            // float reader family ────────────────────────────────────────
+            // AOSP TypedArray.java (API 35): getFloat(index, defValue)
+            // answers Float.intBitsToFloat(data) for TYPE_FLOAT,
+            // (float)data for the INT family and complexToDimension for
+            // TYPE_DIMENSION; the absent/unresolved slot answers
+            // defValue. Evidence (TicTacToe #619): the androidx
+            // VectorDrawable parser reads every vector float
+            // (viewportWidth/Height first) through
+            // TypedArray.getFloat(R.styleable.VectorDrawable_*) — the
+            // reader family had NO getFloat arm, the call fell through
+            // unresolved, and the parser threw "null<VectorGraphic> tag
+            // requires viewportWidth > 0" during HomeFragment's layout
+            // inflation, unwinding to the app boundary (the
+            // DEFAULT_BACKGROUND_ONLY face). The F-NEW-454c deref law
+            // applies: a pointer slot (REFERENCE/ATTRIBUTE) resolves to
+            // the terminal typed value BEFORE the float conversion.
+            int32_t fn_idx = args[1].int_val;
+            float fn_def = 0.0f;
+            if (args.size() >= 3) {
+                if (args[2].type == DalvikType::FLOAT32)
+                    fn_def = args[2].float_val;
+                else if (args[2].type == DalvikType::INT32)
+                    fn_def = static_cast<float>(args[2].int_val);
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            auto fn_vf = heap_.get_object_field(
+                args[0].object_id, "array[" + std::to_string(fn_idx) + "]");
+            auto fn_pf = heap_.get_object_field(
+                args[0].object_id,
+                "array_present[" + std::to_string(fn_idx) + "]");
+            const bool fn_present =
+                fn_pf && fn_pf->type == DalvikType::INT32 && fn_pf->int_val != 0;
+            if (!fn_present || !fn_vf || fn_vf->type != DalvikType::INT32) {
+                // AOSP: TYPE_NULL/absent slot -> defValue.
+                result = DalvikValue::make_float(fn_def);
+                return true;
+            }
+            int32_t fn_raw = fn_vf->int_val;
+            int32_t fn_type = 0;
+            if (auto tf = heap_.get_object_field(
+                    args[0].object_id,
+                    "array_type[" + std::to_string(fn_idx) + "]");
+                tf && tf->type == DalvikType::INT32)
+                fn_type = tf->int_val;
+            {
+                auto& rt537 = resources::ResourceRuntime::instance();
+                uint32_t hops537 = 0;
+                while (hops537++ < 8 &&
+                       (fn_type == (int32_t)resources::DataType::ATTRIBUTE ||
+                        fn_type == (int32_t)resources::DataType::REFERENCE ||
+                        fn_type ==
+                            (int32_t)resources::DataType::DYNAMIC_REFERENCE)) {
+                    if (fn_type == (int32_t)resources::DataType::ATTRIBUTE) {
+                        auto tv = rt537.resolve_theme_attr_typed(
+                            apk_path_, (uint32_t)fn_raw);
+                        if (!tv) break;
+                        fn_raw = tv->data;
+                        fn_type = (int32_t)tv->type;
+                    } else {
+                        auto router537 = rt537.arsc_router();
+                        const resources::ArscParser* tbl =
+                            router537.for_id((uint32_t)fn_raw);
+                        if (!tbl) break;
+                        auto rr537 = tbl->resolve((uint32_t)fn_raw);
+                        if (!rr537) break;
+                        const resources::ArscEntry* ee = rr537->best();
+                        if (!ee || ee->is_complex) break;
+                        fn_raw = ee->value.data;
+                        fn_type = (int32_t)ee->value.type;
+                    }
+                }
+            }
+            float fn_out = fn_def;
+            if (fn_type == (int32_t)resources::DataType::FLOAT) {
+                float fbits537;
+                std::memcpy(&fbits537, &fn_raw, sizeof(fbits537));
+                fn_out = fbits537;
+            } else if (fn_type == (int32_t)resources::DataType::DIMENSION) {
+                fn_out = (method == "getDimension")
+                             ? resources::complex_to_dimension_px(
+                                   (uint32_t)fn_raw,
+                                   resources::DensityContext{})
+                             : resources::complex_to_float((uint32_t)fn_raw);
+            } else if (fn_type == (int32_t)resources::DataType::FRACTION) {
+                fn_out = resources::complex_to_float((uint32_t)fn_raw);
+            } else {
+                fn_out = static_cast<float>(fn_raw);
+            }
+            static thread_local uint64_t fn537_n = 0;
+            if (fn537_n++ < 16)
+                std::cerr << "[F537n-FLOAT] TypedArray." << method << "["
+                          << fn_idx << "] type=0x" << std::hex << fn_type
+                          << " raw=0x" << fn_raw << std::dec << " -> "
+                          << fn_out << std::endl;
+            result = DalvikValue::make_float(fn_out);
+            return true;
+        }
         if ((method == "getBoolean" || method == "getInt" ||
              method == "getInteger" || method == "getColor" ||
              method == "getDimensionPixelSize" ||
