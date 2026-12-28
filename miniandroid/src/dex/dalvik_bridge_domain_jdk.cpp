@@ -876,11 +876,23 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                         w4_sz = static_cast<size_t>(w4_len);
                     if (w4_sz == 0) {
                         for (int32_t i = 0; i < 256; ++i) {
-                            if (!heap_.get_object_field(
-                                     s27_src,
-                                     "array[" + std::to_string(i) + "]")
-                                     .has_value())
-                                break;
+                            auto w4_pv = heap_.get_object_field(
+                                s27_src,
+                                "array[" + std::to_string(i) + "]");
+                            // F-NEW-537k (the S27-P0 law, verbatim — the
+                            // same read rule the sibling W5 probe above
+                            // already applies): a NULL mirror slot is an
+                            // ERASED element (the F-NEW-876b mirror-tail
+                            // law nulls the stale tail on shrink). Reading
+                            // it as live resurrects erased elements as
+                            // phantom list members — the TicTacToe
+                            // pendingOperations face: forceCompleteAll-
+                            // Operations' toMutableList() copy materialized
+                            // the cleared mirror's NULL tail as a null
+                            // Operation and cancelled it (LU1/i;.e pc=231
+                            // f141 NPE). Treat null exactly like an absent
+                            // slot: end of the live mirror.
+                            if (!w4_pv.has_value() || w4_pv->is_null) break;
                             w4_sz = static_cast<size_t>(i) + 1;
                         }
                     }
@@ -916,7 +928,20 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                 auto mv = heap_.get_object_field(
                                     s27_src,
                                     "array[" + std::to_string(i) + "]");
-                                if (!mv.has_value())
+                                // F-NEW-537k: the mirror read answers the
+                                // SAME end-of-live-elements law as the W5
+                                // else-read (F-NEW-876b): absent slot,
+                                // NULL_REF, or an explicit null object ref
+                                // (object_id 0) all end the walk — never
+                                // "the list continues". A list that
+                                // LEGITIMATELY holds null elements carries
+                                // them in the shadow store (kind 1, id 0 →
+                                // make_null preserved above), not in a
+                                // length-less legacy mirror.
+                                if (!mv.has_value() || mv->is_null ||
+                                    mv->type == DalvikType::NULL_REF ||
+                                    (mv->type == DalvikType::OBJECT_REF &&
+                                     mv->object_id == 0))
                                     break;
                                 v4 = *mv;
                             }
