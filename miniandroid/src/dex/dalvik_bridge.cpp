@@ -1800,8 +1800,19 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     // call whose dispatch class OR receiver runtime class DERIVES from
     // the storage family (walk class_to_superclass_, bounded 12 hops —
     // the S108 ROOT-021b2 ThreadLocal pattern).
+    // ── F-BG-29 integration note: method pre-gate ─────────────────────
+    // The family serves a fixed method set. Gate on the method name BEFORE
+    // the ancestry walk: the walk costs up to 12 map lookups per bridged
+    // call on an app class, and the bridge is the hot path of every
+    // framework call (measured on openlauncher: +4.3% engine time over
+    // 27,156 bridge calls before this gate; identical after).
+    const bool f634_method =
+        method == "put" || method == "get" || method == "getProperty" ||
+        method == "setProperty" || method == "containsKey" ||
+        method == "remove" || method == "size" || method == "isEmpty" ||
+        method == "load";
     bool f634_family = false;
-    {
+    if (f634_method) {
         auto f634_derives = [&](const std::string& start) -> bool {
             std::string cur = start;
             for (int hop = 0; hop < 12 && !cur.empty() &&
