@@ -4159,12 +4159,31 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
     // ────────────────────────────────────────────────────────────────────
     if (class_name == "Ljava/util/regex/Pattern;" && method == "compile" &&
         !args.empty()) {
-        // static: args[0] = regex string
+        // static: args[0] = regex string, args[1] = flags (Pattern.compile
+        // (String,int) — OpenJDK's two-arg overload).
         std::string rx = args[0].type == DalvikType::STRING_REF
                              ? std::string(args[0].string_val)
                              : std::string();
         uint32_t pid = heap_.allocate("Ljava/util/regex/Pattern;", pc_, 0);
         heap_.set_object_field(pid, "regex", DalvikValue::make_string(rx, 0));
+        // ── F-BG-23-REGEX-FLAGS-1 (ANDROID-RUNTIME-06) ──────────────────
+        // The flags argument was DROPPED: Pattern.compile(String,int) hit
+        // the same arm as the one-arg overload and the flags were never
+        // recorded, so Matcher ran case-SENSITIVE std::regex for a
+        // CASE_INSENSITIVE pattern. Live kill (Better Alarm 3.15.04, the
+        // F-BG-22 SET_ALARM workflow): logback's static
+        // FILE_SIZE_PATTERN = Pattern.compile("([0-9]+)\s*(|kb|mb|gb)",
+        // CASE_INSENSITIVE) then rejected the app's own "800KB" setting →
+        // FileSize.valueOf threw IllegalArgumentException → the Koin
+        // logger module failed to instantiate → getLogger() threw
+        // InstanceCreationException → HandleSetAlarm.createNewAlarmFromIntent
+        // aborted before AlarmManager.set*. Pattern flags are stored so
+        // matcher() can carry them onto the Matcher (OpenJDK Matcher keeps
+        // the parent Pattern's flags).
+        int32_t pflags = 0;
+        if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+            pflags = args[1].int_val;
+        heap_.set_object_field(pid, "flags", DalvikValue::make_int(pflags));
         result = DalvikValue::make_object(pid, "Ljava/util/regex/Pattern;");
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
@@ -4250,6 +4269,16 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         }
         uint32_t mid = heap_.allocate("Ljava/util/regex/Matcher;", pc_, 0);
         heap_.set_object_field(mid, "regex", DalvikValue::make_string(rx, 0));
+        // F-BG-23-REGEX-FLAGS-1: OpenJDK Matcher inherits the parent
+        // Pattern's flags — copy them so find()/matches() build the same
+        // engine semantics the pattern was compiled with.
+        {
+            int32_t mflags = 0;
+            auto pf = heap_.get_object_field(args[0].object_id, "flags");
+            if (pf.has_value() && pf->type == DalvikType::INT32)
+                mflags = pf->int_val;
+            heap_.set_object_field(mid, "flags", DalvikValue::make_int(mflags));
+        }
         heap_.set_object_field(mid, "input",
                                DalvikValue::make_string(matcher_input, 0));
         heap_.set_object_field(mid, "search_pos", DalvikValue::make_int(0));
@@ -4308,6 +4337,8 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         get_str("regex", rx);
         get_str("input", input);
         int32_t search_pos = 0, append_pos = 0, m_start = -1, m_end = -1;
+        int32_t mflags = 0;  // F-BG-23-REGEX-FLAGS-1: parent Pattern flags
+        get_int("flags", mflags);
         get_int("search_pos", search_pos);
         get_int("append_pos", append_pos);
         get_int("match_start", m_start);
@@ -4436,7 +4467,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 if (method == "find") {
                     if (!rx.empty() && search_pos <= static_cast<int32_t>(input.size())) {
                         std::string tail = input.substr(search_pos);
-                        std::regex re(rx, std::regex::ECMAScript);
+                        // F-BG-23-REGEX-FLAGS-1: Pattern.CASE_INSENSITIVE
+                        // (0x02) → std::regex::icase. Other flags keep the
+                        // pre-law semantics (ECMAScript default).
+                        std::regex re(rx, std::regex::ECMAScript |
+                                              ((mflags & 0x02)
+                                                   ? std::regex::icase
+                                                   : std::regex::ECMAScript));
                         std::smatch m2;
                         matched = std::regex_search(tail, m2, re);
                         if (matched) {
@@ -4471,7 +4508,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                     }
                 } else {
                     if (!rx.empty()) {
-                        std::regex re(rx, std::regex::ECMAScript);
+                        // F-BG-23-REGEX-FLAGS-1: Pattern.CASE_INSENSITIVE
+                        // (0x02) → std::regex::icase. Other flags keep the
+                        // pre-law semantics (ECMAScript default).
+                        std::regex re(rx, std::regex::ECMAScript |
+                                              ((mflags & 0x02)
+                                                   ? std::regex::icase
+                                                   : std::regex::ECMAScript));
                         std::smatch m2;
                         matched = std::regex_match(input, m2, re);
                         if (matched) {
