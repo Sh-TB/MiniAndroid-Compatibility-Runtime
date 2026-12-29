@@ -609,6 +609,20 @@ public:
     int64_t w23_wall_now_ms() const {
         return w23_wall_provider_ ? w23_wall_provider_() : 0;
     }
+    // F-BG-47-WALLCLOCK-ONE-AUTHORITY-1: the ONE wall-clock reading for
+    // every JVM face that shows a date/time. With a provider installed it
+    // is the provider; without one (unit harnesses, bare engines) it is
+    // the same anchored expression System.currentTimeMillis() answers —
+    // never 0, so Calendar/Date/java.time can never disagree with
+    // System.currentTimeMillis() in any configuration (the s236 r11
+    // Instant.now() > 0 contract row caught the 0 case).
+    int64_t w23_wall_now_or_anchor() const {
+        return w23_wall_provider_ ? w23_wall_provider_()
+                                  : kW23WallAnchorMs +
+                                        (int64_t)((det_insn_clock_ *
+                                                   (uint64_t)kW23NsPerTick) /
+                                                  1000000ULL);
+    }
 
     /**
      * Execute APK through real DEX bytecode interpretation

@@ -9779,7 +9779,7 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         // clock (1.6e12, 2020-09-13) → delay ≈ 6.3 years > kAlarmHorizonMs
         // → delay clamped to 0 → due_virtual = 0 → the alarm fired at
         // virtual t=0 instead of at its deadline.
-        auto now_ms = [this]() -> int64_t { return w23_wall_now_ms(); };
+        auto now_ms = [this]() -> int64_t { return w23_wall_now_or_anchor(); };
         auto millis_of = [&](uint32_t oid) -> int64_t {
             auto mf = heap_.get_object_field(oid, "__cal_millis__");
             if (mf.has_value() && mf->type == DalvikType::INT64)

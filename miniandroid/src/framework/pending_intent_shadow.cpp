@@ -261,13 +261,6 @@ size_t PendingIntentShadow::cancel_alarms_for(uint32_t pi_oid) {
     return n;
 }
 
-int64_t PendingIntentShadow::next_alarm_ms() const {
-    int64_t next = INT64_MAX;
-    for (const auto& a : alarms_)
-        if (a.due_virtual_ms < next) next = a.due_virtual_ms;
-    return next;
-}
-
 size_t PendingIntentShadow::pop_due_alarms(int64_t now_ms,
                                            std::vector<FiredAlarm>* out) {
     if (out == nullptr) return 0;
@@ -288,8 +281,7 @@ size_t PendingIntentShadow::pop_due_alarms(int64_t now_ms,
         }
         if (pick < 0) break;
         Alarm a = alarms_[pick];
-        out->push_back({a.pi_oid, a.kind, a.request_code, a.intent_oid,
-                        a.due_virtual_ms, a.interval_ms > 0});
+        out->push_back({a.pi_oid, a.kind, a.request_code, a.intent_oid});
         ++fired;
         if (a.interval_ms > 0) {
             // Repeating: self-advance past now (missed ticks coalesce into

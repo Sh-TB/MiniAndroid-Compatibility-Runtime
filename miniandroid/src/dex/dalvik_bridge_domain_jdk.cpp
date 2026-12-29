@@ -2040,7 +2040,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             // clock as System.currentTimeMillis (see the Calendar law in
             // dalvik_bridge_domain_ui_graphics.cpp for the measured alarm
             // consequence of the two clocks disagreeing).
-            auto now_ms = w23_wall_now_ms();
+            auto now_ms = w23_wall_now_or_anchor();
             uint32_t oid = heap_.allocate("Ljava/time/Instant;", pc_,
                 call_stack_.empty() ? 0 : call_stack_.top().frame_id);
             heap_.set_object_field(oid, "__epoch_milli__",
@@ -2135,7 +2135,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                       // System.currentTimeMillis law (EXP-043); the host
                       // clock leak is closed by F-BG-47-WALLCLOCK-ONE-
                       // AUTHORITY-1.
-                auto ms = w23_wall_now_ms();
+                auto ms = w23_wall_now_or_anchor();
                 int64_t tod_ms = ((ms % 86400000LL) + 86400000LL) % 86400000LL;
                 nano_of_day = tod_ms * 1000000LL;
             }

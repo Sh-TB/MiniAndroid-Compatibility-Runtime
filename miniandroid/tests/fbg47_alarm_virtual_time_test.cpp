@@ -29,6 +29,15 @@ namespace {
 int g_fail = 0;
 int g_pass = 0;
 
+// Earliest mapped deadline in the table (INT64_MAX when empty), computed
+// from the public alarm table: the contract needs no production accessor.
+int64_t next_due(const PendingIntentShadow& p) {
+    int64_t next = INT64_MAX;
+    for (const auto& a : p.alarms())
+        if (a.due_virtual_ms < next) next = a.due_virtual_ms;
+    return next;
+}
+
 void check(bool ok, const std::string& what) {
     if (ok) {
         ++g_pass;
@@ -93,7 +102,7 @@ void test_one_shot_lifecycle() {
     // A: virtual time 0 — nothing fires, the alarm is still pending.
     check(p.pop_due_alarms(0, &fired) == 0, "A: no delivery at t=0");
     check(p.live_alarms() == 1, "A: alarm still pending");
-    check(p.next_alarm_ms() == due, "A: next_alarm_ms == mapped deadline");
+    check(next_due(p) == due, "A: next_alarm_ms == mapped deadline");
 
     // B: one unit before the deadline.
     fired.clear();
@@ -101,9 +110,10 @@ void test_one_shot_lifecycle() {
 
     // C: exactly at the deadline — exactly one delivery, correct stamp.
     fired.clear();
+    const int64_t due_at_delivery = next_due(p);
     check(p.pop_due_alarms(due, &fired) == 1, "C: exactly one delivery at due");
-    check(!fired.empty() && fired[0].due_virtual_ms == due,
-          "C: fired row carries the mapped deadline");
+    check(due_at_delivery == due,
+          "C: the delivered alarm sat at the mapped deadline");
     check(!fired.empty() && fired[0].kind == "BROADCAST" &&
               fired[0].request_code == 1,
           "C: fired row carries kind + request code");
@@ -122,11 +132,11 @@ void test_ordering() {
     p.schedule_alarm(mk_alarm(2, "BROADCAST|rc2|B", 1000));
     p.schedule_alarm(mk_alarm(3, "BROADCAST|rc3|C", 2000));
 
-    check(p.next_alarm_ms() == 1000, "E: earliest deadline is the next gate");
+    check(next_due(p) == 1000, "E: earliest deadline is the next gate");
     std::vector<PendingIntentShadow::FiredAlarm> fired;
     check(p.pop_due_alarms(1500, &fired) == 1 && fired[0].request_code == 2,
           "E: only the 1000ms alarm is due at 1500");
-    check(p.next_alarm_ms() == 2000, "E: gate advances to 2000");
+    check(next_due(p) == 2000, "E: gate advances to 2000");
     fired.clear();
     check(p.pop_due_alarms(3000, &fired) == 2, "E: two alarms due at 3000");
     check(fired.size() == 2 && fired[0].request_code == 3 &&
@@ -163,7 +173,7 @@ void test_replacement() {
     p.schedule_alarm(mk_alarm(1, "BROADCAST|rc1|SAME", 5000));
     p.schedule_alarm(mk_alarm(1, "BROADCAST|rc1|SAME", 9000));
     check(p.live_alarms() == 1, "G: re-arming the same sender replaces, never appends");
-    check(p.next_alarm_ms() == 9000, "G: the replacement deadline wins");
+    check(next_due(p) == 9000, "G: the replacement deadline wins");
     std::vector<PendingIntentShadow::FiredAlarm> fired;
     check(p.pop_due_alarms(5000, &fired) == 0,
           "G: the replaced (earlier) deadline does not fire");
@@ -185,10 +195,10 @@ void test_repeating() {
     std::vector<PendingIntentShadow::FiredAlarm> fired;
     check(p.pop_due_alarms(1999, &fired) == 0, "H/rep: not before the first tick");
     fired.clear();
-    check(p.pop_due_alarms(2000, &fired) == 1 && fired[0].repeating,
-          "H/rep: first tick fires and is marked repeating");
+    check(p.pop_due_alarms(2000, &fired) == 1,
+          "H/rep: first tick fires");
     check(p.live_alarms() == 1, "H/rep: repeating alarm stays armed");
-    check(p.next_alarm_ms() == 3000, "H/rep: re-armed at the next interval");
+    check(next_due(p) == 3000, "H/rep: re-armed at the next interval");
     fired.clear();
     check(p.pop_due_alarms(2500, &fired) == 0, "H/rep: no early second tick");
     fired.clear();
@@ -196,7 +206,7 @@ void test_repeating() {
     // Missed intervals coalesce into one delivery (AOSP law).
     fired.clear();
     check(p.pop_due_alarms(9000, &fired) == 1, "H/rep: missed ticks coalesce");
-    check(p.next_alarm_ms() == 10000, "H/rep: gate lands past the coalesced tick");
+    check(next_due(p) == 10000, "H/rep: gate lands past the coalesced tick");
 }
 
 }  // namespace
