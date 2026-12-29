@@ -3092,6 +3092,12 @@ public:
     struct ServiceInstance {
         uint32_t oid = 0;
         std::string cls;
+        // ── F-BG-07 (ANDROID-RUNTIME-06): the OWNING package of this
+        // service (a foreign store component's package, else the running
+        // package). Every lifecycle callback runs inside a
+        // Storage::ContextPackageScope for it, so two services never share
+        // files/shared_prefs/databases state (AOSP per-LoadedApk Context).
+        std::string package;
         bool created = false;
         bool destroyed = false;
         bool started = false;   // startService path active (AOSP started service)
@@ -3137,6 +3143,17 @@ public:
         std::map<uint32_t, ConnBinding> conn_bindings;
     };
     std::map<std::string, ServiceInstance> live_services_;
+
+    // ── F-BG-07 (ANDROID-RUNTIME-06): invoke a Service lifecycle callback
+    // inside the service's OWN storage context (its ServiceInstance.package
+    // — the running package for own services, the store package for
+    // foreign ones). The scope restores the running package's anchor on
+    // return; the running bind (and its fresh-device semantics) is never
+    // touched.
+    bool invoke_service_method(const ServiceInstance& svc,
+                               const std::string& method,
+                               std::vector<DalvikValue> args,
+                               DalvikValue& ret);
     // CODER7 WAVE-2: the bring-down path law (AOSP ActiveServices
     // bringDownServiceLocked). stopService/stopSelf must deliver
     // onUnbind(bindingIntent) BEFORE onDestroy when live bindings exist —

@@ -1173,6 +1173,15 @@ fbg2241-test: $(FBG2241_TEST_EXECUTABLE)
 
 .PHONY: fbg2241-test
 
+# ===== F-BG-06/07 (ANDROID-RUNTIME-06): per-component storage context =====
+# Storage::ContextPackageScope (RAII, non-wiping) + invoke_service_method.
+FBG0607_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg0607_context_isolation_test
+
+fbg0607-test: $(FBG0607_TEST_EXECUTABLE)
+	./$(FBG0607_TEST_EXECUTABLE)
+
+.PHONY: fbg0607-test
+
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and
 # the runtime references the S-2 native thunk — the EXECUTABLE rule (line

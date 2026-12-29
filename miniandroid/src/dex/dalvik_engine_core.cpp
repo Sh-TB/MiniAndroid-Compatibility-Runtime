@@ -8805,6 +8805,17 @@ bool DalvikExecutionEngine::invoke_lifecycle_method(
     return try_recursive_invoke(cls, method, full, ret, tmp, "");
 }
 
+bool DalvikExecutionEngine::invoke_service_method(
+    const ServiceInstance& svc, const std::string& method,
+    std::vector<DalvikValue> args, DalvikValue& ret) {
+    // F-BG-07 (ANDROID-RUNTIME-06): AOSP hands a Service the Context of
+    // its own LoadedApk — the component's package data dirs. The anchor
+    // switches for this callback only and is restored on exit.
+    Storage::ContextPackageScope fbg07_scope(svc.package);
+    return invoke_lifecycle_method(svc.oid, svc.cls, method, std::move(args),
+                                   ret);
+}
+
 // ── F-M40-908 (M40): AOSP FragmentStateManager.attach() host injection ──
 // ART order: mFragment.mHost = host; THEN mFragment.performAttach() →
 // onAttach(host.getContext()). The drain previously called onAttach with
@@ -9823,14 +9834,12 @@ void DalvikExecutionEngine::dispatch_memory_and_config_signals(
                 DalvikValue tint =
                     DalvikValue::make_object(root_oid,
                                              "Landroid/content/Intent;");
-                if (invoke_lifecycle_method(tsvc.oid, tsvc.cls,
-                                            "onTaskRemoved", {tint}, tret))
+                if (invoke_service_method(tsvc, "onTaskRemoved", {tint}, tret))
                     tr_done++;
             }
             if (c7_svc_timeout) {
                 DalvikValue tret;
-                if (invoke_lifecycle_method(
-                        tsvc.oid, tsvc.cls, "onTimeout",
+                if (invoke_service_method(tsvc, "onTimeout",
                         {DalvikValue::make_int(tsvc.last_start_id)}, tret))
                     to_done++;
             }
