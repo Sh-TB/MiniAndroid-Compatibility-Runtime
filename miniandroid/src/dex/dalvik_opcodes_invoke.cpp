@@ -849,6 +849,54 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
             }
         }
         bridge_to_api(api_class, method_name_from_dex, args, return_val, api_status, method_idx); last_invoke_return_ = return_val;
+        // ── F-BG-41-FRAMEWORK-ANCESTOR-DISPATCH-1 (ANDROID-RUNTIME-06) ──
+        // The instance-dispatch twin of F-NEW-326 (see the invoke-static
+        // arm below): ART method resolution walks the FULL superclass chain
+        // including past the DEX boundary into the framework (JLS 8.4.8 /
+        // JVMS 5.4.3.3). An app subclass that INHERITS a framework method
+        // (logback's RollingCalendar extends GregorianCalendar calling
+        // get(int)/roll(int,boolean)/getTime()) reaches the bridge with the
+        // app class as the dispatch key; no domain law matches that name,
+        // so every inherited call answered the typed default (get() → 0,
+        // getTime() → null → NPE in TimeBasedRollingPolicy). Law: when (a)
+        // the dispatch class IS a DEX class and (b) the first dispatch ended
+        // STUBBED (the side-effect-free typed-default tail), walk the
+        // superclass chain past the DEX boundary (nearest framework ancestor
+        // first, bounded 16 hops) and accept the first IMPLEMENTED framework
+        // law. Otherwise the original STUBBED answer stands — byte-identical
+        // to the pre-law behavior. The carrier's form re-dispatched
+        // unconditionally at the bridge entry (no STUBBED gate, so
+        // app-class-keyed laws were bypassed); it is reconciled onto the
+        // existing F-NEW-326 architecture here.
+        if (api_status == ApiCallTrace::Status::STUBBED &&
+            class_info_index_.find(api_class) != class_info_index_.end()) {
+            std::string fbg41_walk = api_class;
+            for (int hop = 0; hop < 16; ++hop) {
+                auto sup_it = class_to_superclass_.find(fbg41_walk);
+                if (sup_it == class_to_superclass_.end()) break;
+                std::string sup = sup_it->second;
+                if (sup.empty() || sup == "Ljava/lang/Object;") break;
+                fbg41_walk = sup;
+                if (class_info_index_.find(sup) != class_info_index_.end())
+                    continue;
+                ApiCallTrace::Status fbg41_st = ApiCallTrace::Status::STUBBED;
+                DalvikValue fbg41_rv = DalvikValue::make_void();
+                bridge_to_api(sup, method_name_from_dex, args, fbg41_rv,
+                              fbg41_st, method_idx);
+                if (fbg41_st == ApiCallTrace::Status::IMPLEMENTED) {
+                    static thread_local uint64_t fbg41_n = 0;
+                    if (fbg41_n++ < 40)
+                        std::cerr << "[F-BG-41] instance re-dispatch "
+                                  << api_class << "." << method_name_from_dex
+                                  << " as " << sup << " (framework boundary)"
+                                  << std::endl;
+                    return_val = fbg41_rv;
+                    last_invoke_return_ = fbg41_rv;
+                    api_status = fbg41_st;
+                    break;
+                }
+            }
+        }
         // ── F-NEW-271 LAW DIAG (collection add/remove channel, env-gated
         // MINIANDROID_F271_COLL_TRACE, bounded, read-only). The F271-WRITE
         // face (dooz Lnb0.p pc=1553 storing STRING_REF "" into Lnb0.j:Lqb0)
@@ -3471,6 +3519,32 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
             api_cls = args[0].class_desc;
         }
         bridge_to_api(api_cls, method_name, args, return_val, status, method_idx); last_invoke_return_ = return_val;
+        // ── F-BG-41-FRAMEWORK-ANCESTOR-DISPATCH-1 (invoke-interface arm;
+        // same law and gate as the invoke-virtual arm above and the
+        // F-NEW-326 invoke-static arm below).
+        if (status == ApiCallTrace::Status::STUBBED &&
+            class_info_index_.find(api_cls) != class_info_index_.end()) {
+            std::string fbg41_walk = api_cls;
+            for (int hop = 0; hop < 16; ++hop) {
+                auto sup_it = class_to_superclass_.find(fbg41_walk);
+                if (sup_it == class_to_superclass_.end()) break;
+                std::string sup = sup_it->second;
+                if (sup.empty() || sup == "Ljava/lang/Object;") break;
+                fbg41_walk = sup;
+                if (class_info_index_.find(sup) != class_info_index_.end())
+                    continue;
+                ApiCallTrace::Status fbg41_st = ApiCallTrace::Status::STUBBED;
+                DalvikValue fbg41_rv = DalvikValue::make_void();
+                bridge_to_api(sup, method_name, args, fbg41_rv, fbg41_st,
+                              method_idx);
+                if (fbg41_st == ApiCallTrace::Status::IMPLEMENTED) {
+                    return_val = fbg41_rv;
+                    last_invoke_return_ = fbg41_rv;
+                    status = fbg41_st;
+                    break;
+                }
+            }
+        }
     }
 
     ApiCallTrace api_trace;
