@@ -11,6 +11,7 @@
 // ────────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+#include "../framework/shadow_app.h"  // F-BG-29: CollectionShadow element store
 
 
 #include "../framework/heap_adapter.h"
@@ -1699,6 +1700,441 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
           method == "queryLocalInterface" || method == "asInterface"))
           std::cerr << "[F696-ROUTE] bridge_to_api class=" << class_name
                     << " method=" << method << std::endl; }
+    // ══ F-C4-634 PORT (ANDROID-RUNTIME-06, F-BG-29 dependency) ═════════
+    // The Properties/Hashtable/Provider STORAGE FAMILY below is copied
+    // VERBATIM from the dormant dalvik_engine.cpp monolith mirror. The
+    // #612 wave-4 split left it behind: no live TU writes the "prop:<k>"
+    // store (grep on bd6452ed), so java.util.Properties had NO law on
+    // the live path — setProperty/getProperty answered the typed default
+    // and every Properties view was null. The carrier's F-BG-29 view law
+    // reads this store. Placed BEFORE the domain chain because no domain
+    // TU claims the family (verified: no Ljava/util/Properties; arm).
+    // ═══════════════════════════════════════════════════════════════════
+    // ── F-C4-634 (W18, Coder-4): the Properties/Hashtable/Provider
+    // STORAGE FAMILY. Root: org/conscrypt/OpenSSLProvider;.put was the
+    // #2 live generic-stub row of the whole census (1,364 silent calls:
+    // TSK 350, NC 445, CB 569) — Conscrypt's <clinit> registers its
+    // algorithm table via inherited Provider.put("Cipher.AES", ...)
+    // (Provider extends Properties extends Hashtable — OpenJDK), every
+    // put fell to the typed-default tail, and the java.security provider
+    // table stayed EMPTY while the app believed registration succeeded.
+    // The F-NEW-326 framework-boundary walk reaches this law from any
+    // Provider subclass (OpenSSLProvider/Provider/Properties/Hashtable
+    // keys all accepted). Storage: the SAME per-object "prop:<key>"
+    // heap-field convention the F-C4-620 load/setProperty laws use —
+    // one store, every reader agrees. OpenJDK contracts: put returns
+    // the PREVIOUS value (null on first); getProperty(key) → value or
+    // null; getProperty(key, def) → def on miss; containsKey/get →
+    // stored-or-null; remove → previous-or-null; size/isEmpty → table
+    // truth; keys/elements/propertyNames → materialized enumeration
+    // vectors (bounded 4,096 — the honesty bound).
+    // ── F-C4-634b (W18, Coder-4): RECEIVER-ANCESTRY GATE. The #1 stub
+    // row stays because OpenSSLProvider.put arrives by invoke-VIRTUAL
+    // with the APP class as the dispatch key — the F-NEW-326 boundary
+    // walk lives in the static path only. ART virtual dispatch resolves
+    // on the receiver's runtime class; the law therefore ALSO claims a
+    // call whose dispatch class OR receiver runtime class DERIVES from
+    // the storage family (walk class_to_superclass_, bounded 12 hops —
+    // the S108 ROOT-021b2 ThreadLocal pattern).
+    bool f634_family = false;
+    {
+        auto f634_derives = [&](const std::string& start) -> bool {
+            std::string cur = start;
+            for (int hop = 0; hop < 12 && !cur.empty() &&
+                                cur != "Ljava/lang/Object;"; ++hop) {
+                if (cur == "Ljava/util/Properties;" ||
+                    cur == "Ljava/util/Hashtable;" ||
+                    cur == "Ljava/util/Dictionary;" ||
+                    cur == "Ljava/security/Provider;")
+                    return true;
+                auto it = class_to_superclass_.find(cur);
+                if (it == class_to_superclass_.end()) return false;
+                cur = it->second;
+            }
+            return false;
+        };
+        f634_family = class_name == "Ljava/util/Properties;" ||
+                      class_name == "Ljava/util/Hashtable;" ||
+                      class_name == "Ljava/util/Dictionary;" ||
+                      class_name == "Ljava/security/Provider;" ||
+                      f634_derives(class_name);
+        if (!f634_family && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
+            const auto* f634_ro = heap_.get(args[0].object_id);
+            if (f634_ro && !f634_ro->class_descriptor.empty())
+                f634_family = f634_derives(f634_ro->class_descriptor);
+        }
+    }
+    if (f634_family && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF) {
+        const uint32_t props_oid = args[0].object_id;
+        // ── F-C4-634 (W18): the storage-family faces ──────────────────
+        auto f634_key_of = [&](size_t ai) -> std::string {
+            // Key materialization: STRING_REF direct, heap String via
+            // __string_value__ (the const-string bridge convention).
+            if (ai >= args.size()) return {};
+            const auto& a = args[ai];
+            if (a.type == DalvikType::STRING_REF) return a.string_val;
+            if (a.type == DalvikType::OBJECT_REF && a.object_id != 0 &&
+                heap_.has_object(a.object_id)) {
+                auto sv = heap_.get_object_field(a.object_id,
+                                                 "__string_value__");
+                if (sv.has_value() &&
+                    sv->type == DalvikType::STRING_REF)
+                    return sv->string_val;
+            }
+            return {};
+        };
+        auto f634_count = [&]() -> size_t {
+            size_t n = 0;
+            const auto* po = heap_.get(props_oid);
+            if (po)
+                for (const auto& kv : po->fields)
+                    if (kv.first.rfind("prop:", 0) == 0) ++n;
+            return n;
+        };
+        if (method == "put" && args.size() >= 3) {
+            const std::string f634_k = f634_key_of(1);
+            if (!f634_k.empty()) {
+                const std::string f634_field = "prop:" + f634_k;
+                std::optional<DalvikValue> f634_prev;
+                if (heap_.has_object(props_oid))
+                    f634_prev = heap_.get_object_field(props_oid,
+                                                       f634_field);
+                // Value: STRING_REF stays a string; OBJECT_REF passes
+                // through; INT32/LONG become strings (Properties is a
+                // String→String table; Provider.put registers class
+                // NAMES — string values are the observable contract).
+                DalvikValue f634_val;
+                if (args[2].type == DalvikType::STRING_REF) {
+                    f634_val = args[2];
+                } else if (args[2].type == DalvikType::OBJECT_REF) {
+                    // heap String object → its content (Provider.put is
+                    // String,String in every Conscrypt call site).
+                    std::string f634_vs = [&]() {
+                        if (args[2].object_id != 0 &&
+                            heap_.has_object(args[2].object_id)) {
+                            auto sv = heap_.get_object_field(
+                                args[2].object_id, "__string_value__");
+                            if (sv.has_value() &&
+                                sv->type == DalvikType::STRING_REF)
+                                return std::string(sv->string_val);
+                        }
+                        return std::string();
+                    }();
+                    if (!f634_vs.empty())
+                        f634_val = DalvikValue::make_string(f634_vs, 0);
+                    else
+                        f634_val = args[2];
+                } else if (args[2].type == DalvikType::INT32) {
+                    f634_val = DalvikValue::make_string(
+                        std::to_string(args[2].int_val), 0);
+                } else if (args[2].type == DalvikType::INT64) {
+                    f634_val = DalvikValue::make_string(
+                        std::to_string(args[2].long_val), 0);
+                } else {
+                    f634_val = DalvikValue::make_null();
+                }
+                heap_.set_object_field(props_oid, f634_field, f634_val);
+                result = (f634_prev.has_value() &&
+                          f634_prev->type == DalvikType::STRING_REF)
+                             ? *f634_prev
+                             : DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+        if ((method == "getProperty" || method == "get" ||
+             method == "containsKey" || method == "remove") &&
+            args.size() >= 2) {
+            const std::string f634_k = f634_key_of(1);
+            if (!f634_k.empty()) {
+                const std::string f634_field = "prop:" + f634_k;
+                std::optional<DalvikValue> f634_v;
+                if (heap_.has_object(props_oid))
+                    f634_v = heap_.get_object_field(props_oid,
+                                                    f634_field);
+                const bool f634_hit =
+                    f634_v.has_value() &&
+                    (f634_v->type == DalvikType::STRING_REF ||
+                     f634_v->type == DalvikType::OBJECT_REF);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                if (method == "containsKey") {
+                    result = DalvikValue::make_bool(f634_hit);
+                } else if (method == "getProperty" &&
+                           args.size() >= 3 && !f634_hit) {
+                    result = args[2];  // getProperty(key, def)
+                } else if (f634_hit) {
+                    result = *f634_v;
+                } else {
+                    result = DalvikValue::make_null();
+                }
+                if (method == "remove" && f634_hit &&
+                    heap_.has_object(props_oid)) {
+                    // No field-erase API: the null marker IS the removal
+                    // (the hit test above requires STRING_REF/OBJECT_REF,
+                    // so a NULL_REF field reads as absent everywhere).
+                    heap_.set_object_field(props_oid, f634_field,
+                                           DalvikValue::make_null());
+                }
+                return true;
+            }
+        }
+        if (method == "size" || method == "isEmpty") {
+            const size_t f634_n = f634_count();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = method == "size"
+                         ? DalvikValue::make_int(
+                               static_cast<int32_t>(f634_n))
+                         : DalvikValue::make_bool(f634_n == 0);
+            return true;
+        }
+        if (method == "load" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF) {
+            auto st = open_assets_.find(args[1].object_id);
+            if (st != open_assets_.end()) {
+                const std::string& bytes =
+                    cached_asset_bytes(st->second.first);
+                // Logical lines (continuations joined), then split k/v.
+                size_t loaded = 0;
+                std::vector<std::string> logical;
+                {
+                    std::string cur;
+                    bool cont = false;
+                    for (size_t i = 0; i < bytes.size(); ++i) {
+                        char ch = bytes[i];
+                        if (ch == '\r') continue;
+                        if (ch == '\n') {
+                            if (cont) { cont = false; continue; }
+                            logical.push_back(cur); cur.clear(); continue;
+                        }
+                        if (ch == '\\' && i + 1 < bytes.size() &&
+                            (bytes[i + 1] == '\n' || bytes[i + 1] == '\r')) {
+                            cont = true; ++i; continue;
+                        }
+                        cur.push_back(ch);
+                    }
+                    if (!cur.empty() || cont) logical.push_back(cur);
+                }
+                for (const std::string& line_raw : logical) {
+                    // Skip comments / blanks.
+                    if (line_raw.empty()) continue;
+                    if (line_raw[0] == '#' || line_raw[0] == '!') continue;
+                    // Find the separator: '=', ':' or whitespace, outside
+                    // of escapes (key part may escape a separator char).
+                    size_t sep = std::string::npos;
+                    for (size_t i = 0; i < line_raw.size(); ++i) {
+                        char c = line_raw[i];
+                        if (c == '\\' && i + 1 < line_raw.size()) { ++i; continue; }
+                        if (c == '=' || c == ':') { sep = i; break; }
+                        if (c == ' ' || c == '\t') {
+                            // Whitespace separator: first ws run ends the
+                            // key; value starts at the first non-ws after.
+                            size_t j = i;
+                            while (j < line_raw.size() &&
+                                   (line_raw[j] == ' ' || line_raw[j] == '\t'))
+                                ++j;
+                            sep = i;
+                            // '=' / ':' directly after ws still belongs to
+                            // the separator run.
+                            if (j < line_raw.size() &&
+                                (line_raw[j] == '=' || line_raw[j] == ':'))
+                                ++j;
+                            std::string key = line_raw.substr(0, sep);
+                            std::string val = j < line_raw.size()
+                                ? line_raw.substr(j) : std::string();
+                            heap_.set_object_field(
+                                props_oid, "prop:" + key,
+                                DalvikValue::make_string(val, 0));
+                            ++loaded;
+                            sep = std::string::npos;  // handled
+                            break;
+                        }
+                    }
+                    if (sep != std::string::npos) {
+                        // '=' or ':' separator found first.
+                        std::string key = line_raw.substr(0, sep);
+                        std::string val = sep + 1 < line_raw.size()
+                            ? line_raw.substr(sep + 1) : std::string();
+                        // OpenJDK load0: whitespace between key and
+                        // separator, and leading whitespace of the value,
+                        // are skipped ("key = value" → "value").
+                        size_t vs = 0;
+                        while (vs < val.size() &&
+                               (val[vs] == ' ' || val[vs] == '\t')) ++vs;
+                        val = val.substr(vs);
+                        heap_.set_object_field(
+                            props_oid, "prop:" + key,
+                            DalvikValue::make_string(val, 0));
+                        ++loaded;
+                    }
+                }
+                static thread_local uint64_t f620_n = 0;
+                if (f620_n < 12) {
+                    ++f620_n;
+                    std::cerr << "[F-C4-620] Properties.load <- \""
+                              << st->second.first << "\" entries=" << loaded
+                              << " obj=" << props_oid << std::endl;
+                }
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_void();
+                return true;
+            }
+            // No registered backing for the stream: not_handled keeps the
+            // miss honest (the stream family owns its own diagnostics).
+            return false;
+        }
+        if (method == "getProperty" && args.size() >= 2) {
+            // Raw string arg extraction — dalvik_value_to_string DECORATES
+            // (quotes / obj#N), which would corrupt the lookup key. Both
+            // the direct STRING_REF and the materialized heap-string form
+            // (__string_value__ field — the const-string bridge convention)
+            // are read here.
+            auto raw_string_arg = [&](const DalvikValue& v,
+                                      std::string& out) {
+                if (v.type == DalvikType::STRING_REF) { out = v.string_val; return true; }
+                if (v.type == DalvikType::OBJECT_REF && v.object_id != 0 &&
+                    heap_.has_object(v.object_id)) {
+                    auto sv = heap_.get_object_field(v.object_id,
+                                                     "__string_value__");
+                    if (sv.has_value() && sv->type == DalvikType::STRING_REF) {
+                        out = sv->string_val; return true;
+                    }
+                }
+                return false;
+            };
+            std::string key;
+            if (!raw_string_arg(args[1], key)) return false;  // not a string — not ours
+            auto f = heap_.has_object(props_oid)
+                         ? heap_.get_object_field(props_oid, "prop:" + key)
+                         : std::nullopt;
+            if (f.has_value() && f->type == DalvikType::STRING_REF) {
+                result = *f;
+            } else if (args.size() >= 3) {
+                // getProperty(key, def): the caller's default verbatim on
+                // a miss (same string identity is legal — OpenJDK returns
+                // the passed default object).
+                result = args[2];
+            } else {
+                result = DalvikValue::make_null();
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setProperty" && args.size() >= 3) {
+            auto raw_string_arg2 = [&](const DalvikValue& v,
+                                       std::string& out) {
+                if (v.type == DalvikType::STRING_REF) { out = v.string_val; return true; }
+                if (v.type == DalvikType::OBJECT_REF && v.object_id != 0 &&
+                    heap_.has_object(v.object_id)) {
+                    auto sv = heap_.get_object_field(v.object_id,
+                                                     "__string_value__");
+                    if (sv.has_value() && sv->type == DalvikType::STRING_REF) {
+                        out = sv->string_val; return true;
+                    }
+                }
+                return false;
+            };
+            std::string key, val;
+            if (!raw_string_arg2(args[1], key) ||
+                !raw_string_arg2(args[2], val))
+                return false;
+            // Returns the PREVIOUS value (null on first set — OpenJDK).
+            std::optional<DalvikValue> prev;
+            if (heap_.has_object(props_oid))
+                prev = heap_.get_object_field(props_oid, "prop:" + key);
+            heap_.set_object_field(props_oid, "prop:" + key,
+                                   DalvikValue::make_string(val, 0));
+            result = (prev.has_value() && prev->type == DalvikType::STRING_REF)
+                         ? *prev : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ── F-BG-29-PROPS-VIEW-BRIDGE-1 (ANDROID-RUNTIME-06) ───────────────
+    // The storage-family Map views (stringPropertyNames/entrySet/keySet).
+    // Live kill (com.better.alarm 3.15.04, F-BG-22 SET_ALARM workflow, re-
+    // measured on bd6452ed + F-BG-22/23): logback-android
+    // LoggerContext.putProperties iterates properties.stringPropertyNames()
+    // → the typed default NULL → NullPointerException "Attempt to invoke
+    // interface method 'Ljava/util/Set;.iterator' on a null object
+    // reference" → StaticLoggerBinder.init unwound → the Koin logger module
+    // failed → HandleSetAlarm aborted before AlarmManager.set*.
+    // Law (OpenJDK Properties/Hashtable): the three view methods return a
+    // NON-NULL Set — empty when the table has no string keys. Keys come
+    // from the F-C4-634 "prop:<k>" store (plus any plain string-valued
+    // field), entries are AbstractMap$SimpleImmutableEntry. The view rides
+    // the CollectionShadow element store so the existing Set iterator laws
+    // serve hasNext/next. (Carrier commit 11; its ENTER probe is dropped.)
+    if ((method == "stringPropertyNames" || method == "entrySet" ||
+         method == "keySet") &&
+        !args_raw.empty() && args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0) {
+        const uint32_t fbg29_oid = args_raw[0].object_id;
+        const auto* fbg29_obj = heap_.get(fbg29_oid);
+        const std::string fbg29_desc =
+            fbg29_obj ? fbg29_obj->class_descriptor : std::string();
+        if (fbg29_desc == "Ljava/util/Properties;" ||
+            fbg29_desc == "Ljava/util/Hashtable;" ||
+            fbg29_desc == "Ljava/security/Provider;" ||
+            class_name == "Ljava/util/Properties;" ||
+            class_name == "Ljava/util/Hashtable;") {
+            std::vector<std::pair<std::string, DalvikValue>> fbg29_rows;
+            if (fbg29_obj) {
+                for (const auto& kv : fbg29_obj->fields) {
+                    const std::string& fn = kv.first;
+                    if (fn.rfind("__", 0) == 0) continue;
+                    if (fn.rfind("array[", 0) == 0) continue;
+                    if (kv.second.type != DalvikType::STRING_REF &&
+                        kv.second.type != DalvikType::OBJECT_REF)
+                        continue;
+                    const std::string key = fn.rfind("prop:", 0) == 0
+                                                ? fn.substr(5) : fn;
+                    fbg29_rows.emplace_back(key, kv.second);
+                }
+            }
+            std::sort(fbg29_rows.begin(), fbg29_rows.end(),
+                      [](auto& a, auto& b) { return a.first < b.first; });
+            const bool fbg29_want_entries = method == "entrySet";
+            uint32_t fbg29_set = heap_.allocate("Ljava/util/HashSet;", pc_, 0);
+            auto* fbg29_csh = shadow_registry_
+                                  ? shadow_registry_->find_as<
+                                        framework::CollectionShadow>()
+                                  : nullptr;
+            auto* fbg29_cs =
+                fbg29_csh ? fbg29_csh->get_or_create(fbg29_set,
+                                                     /*is_map=*/false)
+                          : nullptr;
+            for (const auto& row : fbg29_rows) {
+                if (!fbg29_want_entries) {
+                    if (fbg29_cs) {
+                        fbg29_cs->elements.push_back(0);
+                        fbg29_cs->elem_kinds.push_back(2);
+                        fbg29_cs->elem_strings.push_back(row.first);
+                        fbg29_cs->elem_ints.push_back(0);
+                    }
+                    continue;
+                }
+                uint32_t eid = heap_.allocate(
+                    "Ljava/util/AbstractMap$SimpleImmutableEntry;", pc_, 0);
+                heap_.set_object_field(eid, "key",
+                                       DalvikValue::make_string(row.first, 0));
+                heap_.set_object_field(eid, "value", row.second);
+                if (fbg29_cs) {
+                    fbg29_cs->elements.push_back(eid);
+                    fbg29_cs->elem_kinds.push_back(1);
+                    fbg29_cs->elem_strings.emplace_back();
+                    fbg29_cs->elem_ints.push_back(0);
+                }
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_object(fbg29_set, "Ljava/util/Set;");
+            return true;
+        }
+    }
+
     DalvikBridgeFrame fr{class_name, method, args_raw, args,
                              result, status, method_idx_hint};
     { static thread_local uint64_t rp = 0;
