@@ -1395,6 +1395,19 @@ public:
         // legitimate loops (e.g. Theme.getColor iterating color tables) while
         // still catching true infinite loops.
         uint32_t loop_visit_threshold = 50000;
+        // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ────────────────
+        // The CALLER-SPECIFIED launch Intent (AOSP `am start -a -n --ei`).
+        // Empty ⇒ the launcher dispatch (manifest activity + ACTION_MAIN),
+        // byte-identical to the pre-law behavior. Non-empty ⇒ the named
+        // component is the entry point and its getIntent() carries this
+        // action/categories/typed extras.
+        std::string launch_action;
+        std::string launch_component;   // dotted fqcn
+        std::string launch_package;     // ComponentName package half
+        std::vector<std::string> launch_categories;
+        // Typed extras as "<t>:<key>=<value>", t ∈ {i,l,s,z}
+        // (int / long / string / bool). Parsed once at launch wiring.
+        std::vector<std::string> launch_extras;
     };
 
     // EXP-039: Public access to config for ApplicationRuntime

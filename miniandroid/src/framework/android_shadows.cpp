@@ -7848,6 +7848,18 @@ CallResult IntentShadow::dispatch(const CallContext& ctx) {
         if (it != pi->extras_string.end()) return CallResult::handled_string(it->second);
         return CallResult::handled_null();
     }
+    // ── F-BG-22 follow-up (ANDROID-RUNTIME-06): Intent.hasExtra(String) ──
+    // AOSP Intent.hasExtra: true iff an extra of that name was put. The
+    // method had no arm, so the typed default answered false for EVERY
+    // name — Better Alarm's HandleSetAlarm.onCreate (pc=38) branches on
+    // hasExtra(EXTRA_SKIP_UI) and took the wrong arm (measured on
+    // bd6452ed + the F-BG-22 launch Intent).
+    if (m == "hasExtra") {
+        std::string k = ctx.arg_as_string(0);
+        return CallResult::handled_bool(pi->extras_string.count(k) > 0 ||
+                                        pi->extras_int.count(k) > 0 ||
+                                        pi->extras_bool.count(k) > 0);
+    }
     if (m == "getIntExtra") {
         std::string k = ctx.arg_as_string(0);
         int32_t def = ctx.arg_as_int(1, 0);
@@ -8606,6 +8618,57 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                     if (auto pi = ish->get_or_create_intent(intent_id)) {
                         if (pi->action.empty()) {
                             pi->action = "android.intent.action.MAIN";
+                        }
+                        // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ──
+                        // The caller-specified launch Intent (am start -a
+                        // ACTION -n COMP --ei ...). Applied ONCE, on the
+                        // synthetic launch intent only: AOSP hands the
+                        // caller's Intent to the component and the app owns
+                        // mIntent from then on (a later setIntent() must
+                        // win, and a spec re-apply would clobber it).
+                        // An empty spec leaves the ACTION_MAIN law above
+                        // byte-identical — the launcher corpus path.
+                        if (take_launch_spec_apply()) {
+                            const auto& spec = launch_spec_;
+                            if (!spec.action.empty())
+                                pi->action = spec.action;
+                            if (!spec.component_class.empty())
+                                pi->component_class = spec.component_class;
+                            if (!spec.component_package.empty())
+                                pi->component_package =
+                                    spec.component_package;
+                            for (const auto& c : spec.categories) {
+                                bool have = false;
+                                for (const auto& e : pi->categories)
+                                    if (e == c) { have = true; break; }
+                                if (!have) pi->categories.push_back(c);
+                            }
+                            for (const auto& [k, v] : spec.extras_int)
+                                pi->extras_int[k] = v;
+                            // Reconciled on main's extras model: the
+                            // runtime stores extras at int32 width
+                            // (putExtra(String,long) → extras_int cast,
+                            // getLongExtra widens back — see the F-723
+                            // law note below); the carrier's base kept a
+                            // separate extras_long map that main lacks.
+                            for (const auto& [k, v] : spec.extras_long)
+                                pi->extras_int[k] = static_cast<int32_t>(v);
+                            for (const auto& [k, v] : spec.extras_string)
+                                pi->extras_string[k] = v;
+                            for (const auto& [k, v] : spec.extras_bool)
+                                pi->extras_bool[k] = v;
+                            std::cerr
+                                << "[F-BG-22] launch Intent applied: action="
+                                << pi->action << " component="
+                                << (pi->component_class.empty()
+                                        ? "<none>"
+                                        : pi->component_class)
+                                << " extras i=" << spec.extras_int.size()
+                                << " l=" << spec.extras_long.size()
+                                << " s=" << spec.extras_string.size()
+                                << " z=" << spec.extras_bool.size()
+                                << " cats=" << spec.categories.size()
+                                << std::endl;
                         }
                     }
                 }

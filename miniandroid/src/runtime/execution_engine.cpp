@@ -2453,14 +2453,86 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
         dalvik_engine_.config_.max_instructions = config.max_instructions;
         dalvik_engine_.config_.trace_cap = config.trace_cap;                    // F-107b2
         dalvik_engine_.config_.api_call_trace_cap = config.api_call_trace_cap;  // F-107b2
+        // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ────────────────
+        // Component-name normalization + resolution gate. AOSP
+        // ComponentName.unflattenFromString / `am start -n pkg/.Cls`
+        // expands a leading '.' against the manifest package, and a
+        // component that is NOT in the APK fails the launch (the shell
+        // prints "Error: Activity class ... does not exist") instead of
+        // silently running something else. Without this gate the engine's
+        // "manifest class not found → scan fallback" would launch an
+        // unrelated class and the run would look like a success.
+        std::string fbg22_component = config.launch_component;
+        if (!fbg22_component.empty()) {
+            std::string fbg22_comp = fbg22_component;
+            if (fbg22_comp[0] == '.') {
+                if (result.apk_info.package_name.empty()) {
+                    std::cerr << "[F-BG-22] ERROR: relative component '"
+                              << fbg22_comp << "' with no manifest package"
+                              << std::endl;
+                    result.status = ExecutionStatus::FAILURE;
+                    result.status_message =
+                        "F-BG-22: relative component with no manifest package";
+                    return false;
+                }
+                fbg22_comp = result.apk_info.package_name + fbg22_comp;
+            } else if (fbg22_comp.find('/') != std::string::npos) {
+                // "pkg/cls" (am start -n form) → dotted class
+                const auto slash = fbg22_comp.find('/');
+                std::string pkg = fbg22_comp.substr(0, slash);
+                std::string cls = fbg22_comp.substr(slash + 1);
+                if (!cls.empty() && cls[0] == '.') cls = pkg + cls;
+                else if (cls.find('.') == std::string::npos) cls = pkg + "." + cls;
+                fbg22_comp = cls;
+            }
+            // Existence is validated by the ENGINE after the multi-DEX
+            // class merge (dex_report here is DEX 0 only — a classes2.dex
+            // component would be falsely rejected).
+            fbg22_component = fbg22_comp;
+            std::cerr << "[F-BG-22] component resolved: " << fbg22_comp
+                      << std::endl;
+        }
+        // Propagate the caller-specified launch Intent and let it select
+        // the ENTRY COMPONENT (AOSP `am start -n`). Empty component ⇒ the
+        // manifest launcher activity, exactly as before.
+        dalvik_engine_.config_.launch_action = config.launch_action;
+        dalvik_engine_.config_.launch_component = fbg22_component;
+        dalvik_engine_.config_.launch_package = config.launch_package;
+        dalvik_engine_.config_.launch_categories = config.launch_categories;
+        dalvik_engine_.config_.launch_extras = config.launch_extras;
+        const std::string launch_activity =
+            fbg22_component.empty()
+                ? result.apk_info.main_activity_full
+                : fbg22_component;
+        if (!fbg22_component.empty()) {
+            std::cerr << "[F-BG-22] entry component override: "
+                      << fbg22_component << " (manifest launcher was "
+                      << (result.apk_info.main_activity_full.empty()
+                              ? "<none>"
+                              : result.apk_info.main_activity_full)
+                      << ")" << std::endl;
+        }
         auto dalvik_result = dalvik_engine_.execute_apk_with_activity(
             result.apk_info.apk_path,
             result.dex_report,
-            result.apk_info.main_activity_full,  // EXP-086 P1: pass manifest-provided activity class
+            launch_activity,  // EXP-086 P1 + F-BG-22: manifest or caller component
             config.verbose_logging
         );
         // S20: stash the DEX run's own APK identity for the repro table.
         dalvik_result_apk_sha256_ = dalvik_result.apk_sha256;
+        // ── F-BG-22-LAUNCH-INTENT-1: the launch refused to run ──────────
+        // The engine validates the caller component AFTER the multi-DEX
+        // merge; a missing component is a LAUNCH FAILURE (AOSP: "Activity
+        // class ... does not exist"), never a silent run of something else.
+        if (!fbg22_component.empty() &&
+            dalvik_result.final_status ==
+                dalvik::DalvikExecutionResult::FinalStatus::HALTED_MISSING_METHOD &&
+            dalvik_result.halt_reason.rfind("F-BG-22: component not found", 0) == 0) {
+            std::cerr << "[F-BG-22] " << dalvik_result.halt_reason << std::endl;
+            result.status = ExecutionStatus::FAILURE;
+            result.status_message = dalvik_result.halt_reason;
+            return false;
+        }
 
         // ────────────────────────────────────────────────────────────
         // S135 §16: MISSING-API / stub frontier — every MISSING/ERROR api
@@ -2637,9 +2709,19 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             // heap id); register the class on the shadow so the lifecycle
             // dispatcher and the Intent pipeline (G08) share one identity.
             std::string act_class;
+            // F-BG-22-LAUNCH-INTENT-1 reconciliation: with a caller-
+            // specified entry component the engine ran THAT class, not the
+            // manifest launcher. Binding the shadow to the launcher name
+            // gave the HandleSetAlarm object an AlarmsListActivity identity
+            // — its finish() then "resumed" a list activity that never
+            // existed, on the wrong instance (measured: AlarmsListActivity
+            // .getUiStore NPE, Lazy field never initialized).
+            const std::string fbg22_entry = !fbg22_component.empty()
+                                                ? fbg22_component
+                                                : result.apk_info.main_activity_full;
             if (as && as->current_activity_class().empty() &&
-                !result.apk_info.main_activity_full.empty()) {
-                std::string desc = "L" + result.apk_info.main_activity_full + ";";
+                !fbg22_entry.empty()) {
+                std::string desc = "L" + fbg22_entry + ";";
                 for (auto& c : desc)
                     if (c == '.') c = '/';
                 as->set_current_activity(as->current_activity_id(), desc);

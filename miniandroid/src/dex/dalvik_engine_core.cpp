@@ -2957,6 +2957,114 @@ DalvikExecutionResult DalvikExecutionEngine::execute_apk_with_activity(
                       << "component dispatch" << std::endl;
     }
 
+    // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06): existence gate ────
+    // AOSP PackageManager.resolveActivity on an EXPLICIT component fails
+    // when the class is not installed ("Activity class ... does not
+    // exist"). The check runs HERE, after inject_secondary_dex_classes(),
+    // so a classes2.dex component is not falsely rejected. Without it the
+    // manifest-class-miss fallback below would scan for ANY activity and
+    // launch an unrelated class — a green run for a nonexistent target.
+    if (!config_.launch_component.empty()) {
+        // DEX type descriptors are SLASH-separated: a dotted component
+        // name ("com.x.C") maps to "Lcom/x/C;". Comparing the dotted form
+        // against the class table never matches.
+        std::string fbg22_slash = config_.launch_component;
+        for (auto& ch : fbg22_slash) if (ch == '.') ch = '/';
+        const std::string fbg22_desc = "L" + fbg22_slash + ";";
+        bool fbg22_found = is_dex_defined_class(fbg22_desc) ||
+                           is_dex_defined_class(config_.launch_component);
+        if (!fbg22_found) {
+            // Diagnostics: the two authoritative tables' sizes, so a
+            // format mismatch is visible instead of a silent refusal.
+            // (The carrier's app-specific class-name probe loop is not
+            // carried: investigation scaffolding, F-BG-22 cycle.)
+            std::cerr << "[F-BG-22] probe: report_classes="
+                      << dex_report_->classes.size()
+                      << " class_index=" << class_info_index_.size() << "\n";
+        }
+        if (!fbg22_found) {
+            std::cerr << "[F-BG-22] ERROR: component '"
+                      << config_.launch_component << "' (" << fbg22_desc
+                      << ") not defined in the merged DEX class table — "
+                         "launch refused" << std::endl;
+            DalvikExecutionResult fbg22_refused;
+            fbg22_refused.apk_name = apk_path;
+            fbg22_refused.final_status =
+                DalvikExecutionResult::FinalStatus::HALTED_MISSING_METHOD;
+            fbg22_refused.halt_reason =
+                "F-BG-22: component not found: " + config_.launch_component;
+            return fbg22_refused;
+        }
+    }
+
+    // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ────────────────────
+    // Wire the caller-specified launch Intent into the ActivityShadow
+    // BEFORE any component code runs: AOSP hands the caller's Intent to
+    // ActivityThread.performLaunchActivity, and the component's very first
+    // getIntent() must already carry it. Empty config ⇒ nothing is set and
+    // the launcher path is byte-identical.
+    if (!config_.launch_action.empty() || !config_.launch_component.empty() ||
+        !config_.launch_categories.empty() || !config_.launch_extras.empty()) {
+        if (shadow_registry_ != nullptr) {
+            if (auto* fbg22_as =
+                    shadow_registry_->find_as<framework::ActivityShadow>()) {
+                framework::ActivityShadow::LaunchSpec fbg22_spec;
+                fbg22_spec.action = config_.launch_action;
+                fbg22_spec.component_class = config_.launch_component;
+                fbg22_spec.component_package = config_.launch_package;
+                fbg22_spec.categories = config_.launch_categories;
+                int fbg22_bad = 0;
+                for (const auto& spec : config_.launch_extras) {
+                    // "<t>:<key>=<value>" — t ∈ {i,l,s,z}
+                    if (spec.size() < 4 || spec[1] != ':') { ++fbg22_bad; continue; }
+                    const char tag = spec[0];
+                    const std::string rest = spec.substr(2);
+                    const auto eq = rest.find('=');
+                    if (eq == std::string::npos || eq == 0) { ++fbg22_bad; continue; }
+                    const std::string key = rest.substr(0, eq);
+                    const std::string val = rest.substr(eq + 1);
+                    switch (tag) {
+                        case 'i':
+                            try { fbg22_spec.extras_int[key] =
+                                      static_cast<int32_t>(std::stol(val)); }
+                            catch (...) { ++fbg22_bad; }
+                            break;
+                        case 'l':
+                            try { fbg22_spec.extras_long[key] =
+                                      static_cast<int64_t>(std::stoll(val)); }
+                            catch (...) { ++fbg22_bad; }
+                            break;
+                        case 's':
+                            fbg22_spec.extras_string[key] = val;
+                            break;
+                        case 'z':
+                            fbg22_spec.extras_bool[key] =
+                                (val == "1" || val == "true");
+                            break;
+                        default:
+                            ++fbg22_bad;
+                            break;
+                    }
+                }
+                fbg22_as->set_launch_spec(std::move(fbg22_spec));
+                std::cerr << "[F-BG-22] launch spec armed: action="
+                          << (config_.launch_action.empty()
+                                  ? "<none>" : config_.launch_action)
+                          << " component="
+                          << (config_.launch_component.empty()
+                                  ? "<launcher>" : config_.launch_component)
+                          << " categories=" << config_.launch_categories.size()
+                          << " extras=" << config_.launch_extras.size();
+                if (fbg22_bad > 0)
+                    std::cerr << " REJECTED_MALFORMED=" << fbg22_bad;
+                std::cerr << std::endl;
+            }
+        } else {
+            std::cerr << "[F-BG-22] launch spec NOT armed (no shadow registry)"
+                      << std::endl;
+        }
+    }
+
     DalvikExecutionResult result;
     result.apk_name = apk_path.substr(apk_path.find_last_of("/\\") + 1);
     result.timestamp = get_timestamp();
