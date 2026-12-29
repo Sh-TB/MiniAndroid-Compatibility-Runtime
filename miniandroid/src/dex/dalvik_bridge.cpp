@@ -223,6 +223,70 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     BridgeCensusGuard c97_census_guard;
     if (bridge_census().on) c97_census_guard.begin(class_name, method);
 
+    // ── F-BG-31-ENUM-CTOR-ORDINAL-1 (ANDROID-RUNTIME-06) ───────────────
+    // java.lang.Enum.<init>(String name, int ordinal) had NO law, so every
+    // app-declared enum constant kept NO "ordinal"/"enum_name" fields. The
+    // Enum.ordinal() law (android_core) answers only from those fields, so
+    // ordinal() fell to the typed default 0 for EVERY constant, and every
+    // D8 switch-on-enum (sget $SwitchMap[..]; aget) read the same slot.
+    // Live kill (com.better.alarm 3.15.04): logback TokenStream.tokenize
+    // threw ScanException "Unexpected end of pattern string" because the
+    // TokenStream$1.$SwitchMap writes all landed on map[0].
+    // Law (OpenJDK Enum): the ctor stores the name and the ordinal on the
+    // constant; ordinal() then answers the declaration order.
+    if (class_name == "Ljava/lang/Enum;" && method == "<init>" &&
+        args_raw.size() >= 3 && args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0) {
+        if (args_raw[1].type == DalvikType::STRING_REF)
+            heap_.set_object_field(args_raw[0].object_id, "enum_name", args_raw[1]);
+        if (args_raw[2].type == DalvikType::INT32)
+            heap_.set_object_field(args_raw[0].object_id, "ordinal", args_raw[2]);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+
+    // ── F-BG-34-CHAR-IDENT-1 (ANDROID-RUNTIME-06) ──────────────────────
+    // Character.isJavaIdentifierStart/isJavaIdentifierPart had NO law (only
+    // isDigit / isLetterOrDigit exist), so the typed default answered FALSE
+    // for every character. logback's TokenStream.handleKeywordState
+    // classifies each char with Character.isJavaIdentifierPart — with false
+    // for every char, "%thread" never accumulates a keyword and the loop
+    // ends in a non-LITERAL state → ScanException → no DateTokenConverter
+    // → the Koin logger module dies before AlarmManager.set*.
+    // Law (java.lang.Character): ASCII identifiers are [A-Za-z_$] for the
+    // start and [A-Za-z0-9_$] for the part, plus the identifier-ignorable
+    // controls; non-ASCII BMP is treated as an identifier character (no
+    // Unicode tables here — documented approximation, exact for the ASCII
+    // patterns in use). The CHAR-typed argument is accepted too (a law
+    // gated on INT32 alone is invisible to char call sites).
+    if (class_name == "Ljava/lang/Character;" &&
+        (method == "isJavaIdentifierStart" ||
+         method == "isJavaIdentifierPart") &&
+        args_raw.size() >= 1 &&
+        (args_raw[0].type == DalvikType::INT32 ||
+         args_raw[0].type == DalvikType::CHAR)) {
+        const int32_t fbg34_c = args_raw[0].int_val;
+        const bool fbg34_alpha =
+            (fbg34_c >= 'a' && fbg34_c <= 'z') ||
+            (fbg34_c >= 'A' && fbg34_c <= 'Z');
+        const bool fbg34_digit = fbg34_c >= '0' && fbg34_c <= '9';
+        const bool fbg34_special = fbg34_c == '_' || fbg34_c == '$';
+        const bool fbg34_ignorable =
+            (fbg34_c >= 0 && fbg34_c <= 8) ||
+            (fbg34_c >= 0x0E && fbg34_c <= 0x1B) ||
+            (fbg34_c >= 0x7F && fbg34_c <= 0x9F);
+        bool fbg34_ok;
+        if (method == "isJavaIdentifierStart")
+            fbg34_ok = fbg34_alpha || fbg34_special || fbg34_c > 0x7F;
+        else
+            fbg34_ok = fbg34_alpha || fbg34_digit || fbg34_special ||
+                       fbg34_ignorable || fbg34_c > 0x7F;
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_bool(fbg34_ok);
+        return true;
+    }
+
     // ── S25-W1a (PH1, flip DataBinding chain): the bind-time content-parent
     // law. AOSP ordering: AppCompatDelegateImpl.setContentView →
     // ensureSubDecor() inflates the sub-decor (incl. the ContentFrameLayout
