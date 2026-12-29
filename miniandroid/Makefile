@@ -1162,6 +1162,17 @@ fbg48-test: $(FBG48_TEST_EXECUTABLE)
 
 .PHONY: fbg48-test
 
+# ===== F-BG-22..41 (ANDROID-RUNTIME-06): bridge-law battery =====
+# One row group per ADOPTED law of the recovered F_BG_22_41 series
+# (F-BG-22 launch Intent, F-BG-23 regex flags, ...). Reuses the
+# generic $(BUILDDIR)/tests/% component-test rule (line 724).
+FBG2241_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg2241_bridge_laws_test
+
+fbg2241-test: $(FBG2241_TEST_EXECUTABLE)
+	./$(FBG2241_TEST_EXECUTABLE)
+
+.PHONY: fbg2241-test
+
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and
 # the runtime references the S-2 native thunk — the EXECUTABLE rule (line
