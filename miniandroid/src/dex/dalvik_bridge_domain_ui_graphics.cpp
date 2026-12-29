@@ -9837,13 +9837,30 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
         if (class_name == "Ljava/util/Date;" && method == "<init>" &&
             !args.empty()) {
-            // receiver args[0]; optional (long millis) in args[1]
-            uint32_t did = heap_.allocate("Ljava/util/Date;", 0, 0);
+            // ── F-BG-39-DATE-CTOR-RECEIVER-1 (ANDROID-RUNTIME-06) ──────
+            // This arm used to allocate a FRESH Date and return it as the
+            // result, so the app's `new-instance` receiver never received
+            // __cal_millis__ and every later read saw an empty Date. Live
+            // kill (com.better.alarm 3.15.04): RollingCalendar.collision does
+            // new Date(ms) -> SimpleDateFormat.format(date); the format law
+            // reads __cal_millis__ from the ARGUMENT, found nothing, returned
+            // the typed default null, and String.equals on that null threw
+            // NPE at isCollisionFree -> TimeBasedFileNamingAndTriggeringPolicy
+            // Base.start -> no AlarmManager.set*.
+            // Dalvik law: a constructor initializes args[0] and answers void
+            // (JVMS 2.9 / Dalvik invoke-direct <init>); it never returns an
+            // object. Same convention the Calendar arm below already uses.
+            uint32_t did =
+                (args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0)
+                    ? args[0].object_id
+                    : heap_.allocate("Ljava/util/Date;", 0, 0);
             int64_t ms = now_ms();
             if (args.size() > 1 && args[1].type == DalvikType::INT64)
                 ms = args[1].long_val;
             heap_.set_object_field(did, "__cal_millis__",
                                    DalvikValue::make_long(ms));
+            // <init> is void; hand the receiver back as the value so any
+            // engine path that reads the ctor result still sees the object.
             result = DalvikValue::make_object(did, "Ljava/util/Date;");
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -9852,6 +9869,13 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
             args[0].object_id != 0) {
             uint32_t rid = args[0].object_id;
+
+            // ── F-BG-40-DATE-GETTIME-1 (ANDROID-RUNTIME-06) ────────────
+            // OpenJDK: java.util.Date.getTime() -> long millis; only
+            // java.util.Calendar.getTime() -> Date. The shared arm below
+            // answered a Date for BOTH, so a Date.getTime() consumer got an
+            // object where it needed a long.
+            const bool fbg40_is_date = class_name == "Ljava/util/Date;";
             // ISSUE-609 F-CAL-CTOR: Calendar/GregorianCalendar <init> —
             // OpenJDK law: a freshly constructed Calendar reflects NOW in
             // the host zone (same state getInstance() produces). Blockinger
@@ -9879,7 +9903,9 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 method == "after" || method == "before" ||
                 method == "toString") {
                 int64_t ms = millis_of(rid);
-                if (method == "getTime") {
+                if (method == "getTime" && fbg40_is_date) {
+                    result = DalvikValue::make_long(ms);
+                } else if (method == "getTime") {
                     uint32_t did = heap_.allocate("Ljava/util/Date;", 0, 0);
                     heap_.set_object_field(did, "__cal_millis__",
                                            DalvikValue::make_long(ms));
