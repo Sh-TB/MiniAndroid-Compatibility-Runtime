@@ -4933,6 +4933,17 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                           << " caller=" << ctx.caller << std::endl;
             }
             std::string key = map_key_value_law(ctx, 0, heap_);
+
+            // F-BG-38: remember the original boxed key so entrySet() can hand
+            // back a real Character/Integer instead of the normalized string.
+            if (ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
+                ctx.args[0].object_id != 0 && heap_ != nullptr) {
+                std::string kcls;
+                if (heap_->get_object_class(ctx.args[0].object_id, kcls)) {
+                    state->map_key_oids[key] = ctx.args[0].object_id;
+                    state->map_key_classes[key] = kcls;
+                }
+            }
             // F-089 diagnostics (bounded): Map.put visibility for the
             // navigation registration chain (dooz "composable" frontier).
             {
@@ -5162,6 +5173,20 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 } else if (!k.empty()) {
                     k_payload = k;
                     k_is_str = true;
+                }
+                // F-BG-38: if this key came from a boxed object, hand the
+                // ENTRY the real box (class + value), not the normalized
+                // "int:<v>" string — the consumer casts to Character/Integer.
+                if (k_oid == 0 && k_is_str) {
+                    auto oid_it = src->map_key_oids.find(k);
+                    if (oid_it != src->map_key_oids.end() && oid_it->second != 0) {
+                        k_oid = oid_it->second;
+                        auto cls_it = src->map_key_classes.find(k);
+                        k_payload = (cls_it != src->map_key_classes.end())
+                                        ? cls_it->second
+                                        : std::string("Ljava/lang/Object;");
+                        k_is_str = false;
+                    }
                 }
                 uint32_t e_id = heap_->allocate("Ljava/util/Map$Entry;");
                 heap_->set_object_ref_field(e_id, "__entry_key__", k_oid,
