@@ -5270,6 +5270,71 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
+    // ── F-BG-27-CHM-ENTRYSET-1 (ANDROID-RUNTIME-06) ────────────────────
+    // ConcurrentHashMap.entrySet() had NO law: the CHM family served
+    // keySet() (F-NEW-806) only, so entrySet() fell to the typed default
+    // NULL and the caller's for-each died at its first Set.iterator().
+    // Live kill: logback LoggerContext.putProperties pc=4 iterates the
+    // property map's entrySet() — the map is a ConcurrentHashMap
+    // ([F527-HMAP] …ConcurrentHashMap.put … caller=LoggerContext.<init>),
+    // so this is the frame behind the AndroidContextUtil.setupProperties
+    // NPE that aborts HandleSetAlarm before AlarmManager.set*.
+    // Law (OpenJDK ConcurrentHashMap.entrySet): a non-null Set of Map.Entry;
+    // entries iterate as AbstractMap$SimpleImmutableEntry (key/value heap
+    // fields, answered by the live F-C4-576 family). The view carries the
+    // engine array contract (__array_length__ + array[N]) so the generic
+    // array-iterator law drives it.
+    if (class_name.find("ConcurrentHashMap") != std::string::npos &&
+        method == "entrySet") {
+        uint32_t fbg27_map = (!args.empty() &&
+                              args[0].type == DalvikType::OBJECT_REF)
+                                 ? args[0].object_id : 0;
+        std::vector<std::pair<std::string, DalvikValue>> fbg27_entries;
+        auto* fbg27_obj = fbg27_map ? heap_.get(fbg27_map) : nullptr;
+        if (fbg27_obj) {
+            for (auto& kv : fbg27_obj->fields) {
+                const std::string& fn = kv.first;
+                if (fn.rfind("__", 0) == 0) continue;
+                if (fn.rfind("array[", 0) == 0) continue;
+                if (kv.second.type == DalvikType::UNINITIALIZED) continue;
+                fbg27_entries.push_back({fn, kv.second});
+            }
+        }
+        std::sort(fbg27_entries.begin(), fbg27_entries.end(),
+                  [](auto& a, auto& b) { return a.first < b.first; });
+        uint32_t fbg27_view = heap_.allocate(
+            "Ljava/util/concurrent/ConcurrentHashMap$EntrySetView;", pc_, 0);
+        heap_.set_object_field(fbg27_view, "__array_length__",
+                               DalvikValue::make_int(
+                                   (int32_t)fbg27_entries.size()));
+        heap_.set_object_field(fbg27_view, "__iterator_pos__",
+                               DalvikValue::make_int(0));
+        for (size_t i = 0; i < fbg27_entries.size(); ++i) {
+            uint32_t eid = heap_.allocate(
+                "Ljava/util/AbstractMap$SimpleImmutableEntry;", pc_, 0);
+            heap_.set_object_field(
+                eid, "key", DalvikValue::make_string(fbg27_entries[i].first, 1));
+            heap_.set_object_field(eid, "value", fbg27_entries[i].second);
+            heap_.set_object_field(
+                fbg27_view, "array[" + std::to_string(i) + "]",
+                DalvikValue::make_object(
+                    eid, "Ljava/util/AbstractMap$SimpleImmutableEntry;"));
+        }
+        {
+            static thread_local uint64_t fbg27_n = 0;
+            if (fbg27_n < 40) { ++fbg27_n;
+                std::cerr << "[F-BG-27] CHM.entrySet map=o" << fbg27_map
+                          << " view=o" << fbg27_view
+                          << " n=" << fbg27_entries.size()
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc_ << std::endl; }
+        }
+        result = DalvikValue::make_object(
+            fbg27_view,
+            "Ljava/util/concurrent/ConcurrentHashMap$EntrySetView;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
     // ── F-NEW-809 (2026-12-04): static ConcurrentHashMap.newKeySet() —
     // AOSP mints a standalone set-backed view. The 807/808 bypasses only
     // ROUTED the call into the bridge; nothing ANSWERED it (the 806 gate

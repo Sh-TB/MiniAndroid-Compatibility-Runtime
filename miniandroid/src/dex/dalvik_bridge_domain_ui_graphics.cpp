@@ -12950,7 +12950,14 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
          class_name.find("ArrayList") != std::string::npos ||
          class_name.find("List;") != std::string::npos ||
          class_name.find("Iterator;") != std::string::npos ||
-         class_name.find("Iterable;") != std::string::npos) &&
+         class_name.find("Iterable;") != std::string::npos ||
+         // F-BG-27 (ANDROID-RUNTIME-06): array-backed Set/Collection views
+         // (ConcurrentHashMap entrySet()/keySet() products) declare the
+         // INTERFACE at the call site, so the Set/Collection names must
+         // reach the same law. The __array_length__ receiver gate below
+         // keeps the scope tight. (Ported from the dormant mirror.)
+         class_name.find("Set;") != std::string::npos ||
+         class_name.find("Collection;") != std::string::npos) &&
         method != "<init>" &&
         // F-036 scope law: the engine-side iterator answers ONLY when the
         // receiver object actually carries the heap-fields backing store
