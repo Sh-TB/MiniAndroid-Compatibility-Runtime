@@ -179,6 +179,11 @@ public:
         std::string kind;
         int32_t request_code = 0;
         uint32_t intent_oid = 0;
+        // F-BG-47 dependency closure (ANDROID-RUNTIME-06): the delivered
+        // deadline and the repeating flag, so the temporal contract is
+        // observable at the delivery site (tests/fbg47_alarm_virtual_time_test.cpp).
+        int64_t due_virtual_ms = 0;
+        bool repeating = false;
     };
     using ClockFn = std::function<int64_t()>;
     void set_clock_providers(ClockFn wall, ClockFn elapsed, ClockFn virt) {
@@ -212,10 +217,26 @@ public:
     size_t pop_due_alarms(int64_t now_ms, std::vector<FiredAlarm>* out);
     const std::vector<Alarm>& alarms() const { return alarms_; }
     size_t live_alarms() const { return alarms_.size(); }
+    // F-BG-47 dependency closure (ANDROID-RUNTIME-06): the earliest mapped
+    // virtual deadline (INT64_MAX when the table is empty) — the value the
+    // drain uses as the alarm clock gate.
+    int64_t next_alarm_ms() const;
     /// The frozen intent of a live record (0 when unknown) — the delivery
     /// law dispatches through the intent, never through the heap id.
     uint32_t live_intent_oid(uint32_t pi_oid) const;
     /// The AlarmManager.set* dispatch law (called from dispatch()).
+    // F-BG-47-ALARM-MAP-1 (ANDROID-RUNTIME-06): the ONE trigger→virtual
+    // mapping law, exposed as a pure function so the temporal contract is
+    // testable with a controlled wall clock (tests/fbg47_alarm_virtual_time_test.cpp)
+    // instead of being trapped inside the dispatch arm.
+    // delay = trigger - primary, reconciled against the secondary clock
+    // family when the primary reading would put the trigger outside
+    // [now, now + horizon]; a trigger already past on both clocks answers 0
+    // (fire at the next gate). The caller adds virtual_now.
+    static int64_t alarm_delay_ms(int64_t trigger_ms, int64_t primary_now_ms,
+                                  int64_t secondary_now_ms);
+    static constexpr int64_t kAlarmHorizonMs = 1000LL * 60 * 60 * 24 * 100;  // 100d
+
     CallResult schedule_alarm_from_ctx(const CallContext& ctx);
 
 private:

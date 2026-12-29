@@ -9767,11 +9767,19 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
     // ────────────────────────────────────────────────────────────────────
     if (class_name == "Ljava/util/Calendar;" || class_name == "Ljava/util/GregorianCalendar;" ||
         class_name == "Ljava/util/Date;") {
-        auto now_ms = []() -> int64_t {
-            return std::chrono::duration_cast<std::chrono::milliseconds>(
-                       std::chrono::system_clock::now().time_since_epoch())
-                .count();
-        };
+        // ── F-BG-47-WALLCLOCK-ONE-AUTHORITY-1 (ANDROID-RUNTIME-06) ────
+        // One wall clock for the whole JVM surface. System.currentTimeMillis()
+        // already answers the DETERMINISTIC anchored clock
+        // (kW23WallAnchorMs + det_insn_clock_×400ns, EXP-043/W23-1), but
+        // Calendar/Date/java.time still read the HOST system_clock — a
+        // remaining host-clock leak of exactly the family W23-1 removed.
+        // Measured consequence (com.better.alarm): the app built its alarm
+        // Calendar from the host clock (2026-12-25T08:35Z → trigger
+        // 1798242300000) while AlarmManager compared against the anchored
+        // clock (1.6e12, 2020-09-13) → delay ≈ 6.3 years > kAlarmHorizonMs
+        // → delay clamped to 0 → due_virtual = 0 → the alarm fired at
+        // virtual t=0 instead of at its deadline.
+        auto now_ms = [this]() -> int64_t { return w23_wall_now_ms(); };
         auto millis_of = [&](uint32_t oid) -> int64_t {
             auto mf = heap_.get_object_field(oid, "__cal_millis__");
             if (mf.has_value() && mf->type == DalvikType::INT64)

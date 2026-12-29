@@ -2036,8 +2036,11 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // builds (negative input = DateTimeException, OpenJDK contract).
     if (class_name == "Ljava/time/Instant;") {
         if (method == "now") {
-            auto now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::system_clock::now().time_since_epoch()).count();
+            // F-BG-47-WALLCLOCK-ONE-AUTHORITY-1: same deterministic wall
+            // clock as System.currentTimeMillis (see the Calendar law in
+            // dalvik_bridge_domain_ui_graphics.cpp for the measured alarm
+            // consequence of the two clocks disagreeing).
+            auto now_ms = w23_wall_now_ms();
             uint32_t oid = heap_.allocate("Ljava/time/Instant;", pc_,
                 call_stack_.empty() ? 0 : call_stack_.top().frame_id);
             heap_.set_object_field(oid, "__epoch_milli__",
@@ -2129,10 +2132,10 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 }
                 nano_of_day = nod;
             } else {  // now() — same wall-clock source as the
-                      // System.currentTimeMillis law (EXP-043).
-                auto now = std::chrono::system_clock::now();
-                auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                    now.time_since_epoch()).count();
+                      // System.currentTimeMillis law (EXP-043); the host
+                      // clock leak is closed by F-BG-47-WALLCLOCK-ONE-
+                      // AUTHORITY-1.
+                auto ms = w23_wall_now_ms();
                 int64_t tod_ms = ((ms % 86400000LL) + 86400000LL) % 86400000LL;
                 nano_of_day = tod_ms * 1000000LL;
             }

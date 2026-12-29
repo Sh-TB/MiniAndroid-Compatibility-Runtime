@@ -20,6 +20,7 @@
 #include "../diagnostics/file_io_trace.h"
 #include "../diagnostics/resource_trace.h"  // S16 §4.4   // IAPK: file-IO provenance (F-NEW-234 wave)
 #include "../diagnostics/execution_failure_trace.h"  // S17 source-level diagnostics
+#include "../diagnostics/crash_entry_class.h"  // F-BG-48: propagation vs app-boundary escape
 #include "../diagnostics/execution_lifecycle.h"  // S20 §2.1/§2.3: 18-stage lifecycle + failure frontier
 #include <cstdlib>                           // CODER7 WAVE-5: MINIANDROID_PKG_STORE
 #include "../storage/data_root.h"           // F-NEW-234: per-package context law
@@ -2531,8 +2532,17 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
         // M3 FINDING-016: record the in-flight uncaught exceptions into the
         // TraceEngine NOW (before stage_generate_reports writes crash.log —
         // the final status mapping runs too late for report inclusion).
+        // F-BG-48-CRASHLOG-CLASSIFICATION-1: the ring holds BOTH normal
+        // mid-stack propagation steps ([EXC-UNWIND]) and true app-boundary
+        // escapes ([EXC-UNCAUGHT-TOP]). Labelling every entry
+        // "EXC-UNCAUGHT-TOP" invented uncaught failures out of ordinary
+        // Dalvik unwinding (Kotlin's FlowKt__ReduceKt.first catches its own
+        // AbortFlowException after 8 propagation steps). Classify by the
+        // entry's own marker; the ART honesty metric
+        // (uncaught_in_flight_count_) already counts only boundary escapes.
         for (const auto& entry : dalvik_engine_.uncaught_in_flight_log()) {
-            trace_engine_.record_error("EXC-UNCAUGHT-TOP", entry);
+            trace_engine_.record_error(
+                    diagnostics::classify_uncaught_log_entry(entry), entry);
         }
 
         // EXP-086 Phase 7 (B4 FIX): Drain the Handler/Looper queue after
@@ -11302,6 +11312,21 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
                 now866 = hs->virtual_now_ms();
             }
             resumed_bodies += resumed_here;
+            // F-BG-47-DRAIN-PROBE: env-gated, bounded — records the
+            // per-round resume/clock state so the alarm-gate starvation is
+            // measured, not guessed.
+            static const bool fbg47_probe = ::getenv("MINIANDROID_FBG47_DRAIN") != nullptr;
+            static int fbg47_n = 0;
+            if (fbg47_probe && fbg47_n < 24) {
+                ++fbg47_n;
+                std::cerr << "[FBG47-RESUME] round=" << rounds
+                          << " resumed=" << resumed_here
+                          << " vnow=" << hs->virtual_now_ms()
+                          << " next_ready=" << hs->next_ready_ms()
+                          << " earliest_wake=" << (ts ? ts->earliest_yielded_wake_ms() : INT64_MAX)
+                          << " parked=" << (ts && ts->has_yielded_bodies() ? "yes" : "no")
+                          << std::endl;
+            }
         }
 
         if (n > 0 || resumed_here > 0 || launches > 0) {
@@ -11318,6 +11343,17 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
             int64_t wake = (ts && ts->has_yielded_bodies())
                                ? ts->earliest_yielded_wake_ms()
                                : INT64_MAX;
+            // ── F-BG-47-PARK-POLL-SKIP (ANDROID-RUNTIME-06) ────────────
+            // A body parked at exactly now+1 is a 1ms POLL spin, not a
+            // deadline: the async-appender take() law re-parks it every
+            // millisecond. Treating that as the next gate made the drain
+            // creep 1ms per round and burn the 512-round storm budget long
+            // before a real deadline could come due — measured on
+            // com.better.alarm: 8 resumes/round, virtual_now=512ms after
+            // 512 rounds while the armed alarm waited at due_virtual=19995,
+            // so [ALARM-FIRE] never ran. A 1ms park is a yield; the real
+            // gate is the next Handler deadline or the next alarm.
+            if (wake <= now + 1) wake = INT64_MAX;
             int64_t gate = (next < wake) ? next : wake;
             if (gate > deadline_ms) break;  // nothing fires inside the window
             if (gate > now) {

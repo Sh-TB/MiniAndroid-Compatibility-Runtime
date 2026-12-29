@@ -207,6 +207,29 @@ std::string PendingIntentShadow::identity_for(uint32_t pi_oid) const {
     return id;
 }
 
+// F-BG-47-ALARM-MAP-1 (ANDROID-RUNTIME-06): wall-clock trigger → virtual
+// delay. Measured need (com.better.alarm): the app built its alarm Calendar
+// from the HOST clock while AlarmManager compared against the anchored
+// deterministic clock, so the raw difference (~6.3 years) exceeded the
+// horizon and the alarm collapsed to delay=0 — due_virtual=0, i.e. an
+// immediate fire. The clocks now agree (F-BG-47-WALLCLOCK-ONE-AUTHORITY-1);
+// this function keeps the reconciliation law for apps that mix
+// java.lang.System and android.os.SystemClock, and makes the contract
+// directly testable.
+int64_t PendingIntentShadow::alarm_delay_ms(int64_t trigger_ms,
+                                           int64_t primary_now_ms,
+                                           int64_t secondary_now_ms) {
+    int64_t delay = trigger_ms - primary_now_ms;
+    if (delay < 0 || delay > kAlarmHorizonMs) {
+        // Clock-authority reconciliation: accept the interpretation that
+        // puts the trigger in the future; a past-due trigger on BOTH clocks
+        // fires at the next gate.
+        const int64_t alt = trigger_ms - secondary_now_ms;
+        delay = (alt >= 0 && alt <= kAlarmHorizonMs) ? alt : 0;
+    }
+    return delay;
+}
+
 void PendingIntentShadow::schedule_alarm(Alarm a) {
     if (a.identity.empty()) a.identity = identity_for(a.pi_oid);
     for (auto it = alarms_.begin(); it != alarms_.end();) {
@@ -238,6 +261,13 @@ size_t PendingIntentShadow::cancel_alarms_for(uint32_t pi_oid) {
     return n;
 }
 
+int64_t PendingIntentShadow::next_alarm_ms() const {
+    int64_t next = INT64_MAX;
+    for (const auto& a : alarms_)
+        if (a.due_virtual_ms < next) next = a.due_virtual_ms;
+    return next;
+}
+
 size_t PendingIntentShadow::pop_due_alarms(int64_t now_ms,
                                            std::vector<FiredAlarm>* out) {
     if (out == nullptr) return 0;
@@ -258,7 +288,8 @@ size_t PendingIntentShadow::pop_due_alarms(int64_t now_ms,
         }
         if (pick < 0) break;
         Alarm a = alarms_[pick];
-        out->push_back({a.pi_oid, a.kind, a.request_code, a.intent_oid});
+        out->push_back({a.pi_oid, a.kind, a.request_code, a.intent_oid,
+                        a.due_virtual_ms, a.interval_ms > 0});
         ++fired;
         if (a.interval_ms > 0) {
             // Repeating: self-advance past now (missed ticks coalesce into
@@ -316,16 +347,17 @@ CallResult PendingIntentShadow::schedule_alarm_from_ctx(const CallContext& ctx) 
                   << "documented boundary)" << std::endl;
         return CallResult::handled_void();
     }
-    static const int64_t kAlarmHorizonMs =
-        1000LL * 60 * 60 * 24 * 100;  // 100 days
+    // F-BG-47-ALARM-MAP-1: the horizon now lives on the class
+    //     (PendingIntentShadow::kAlarmHorizonMs) so the law is testable.
     // Trigger-clock law: ELAPSED_REALTIME(+WAKEUP) = type 0/1 (elapsed
     // since boot); RTC(+WAKEUP) = type 2/3 (wall clock). Both map onto the
     // ONE deterministic virtual timeline.
     const bool elapsed_family = (type == 0 || type == 1);
-    const int64_t clock_now = elapsed_family ? elapsed_now_ms_()
-                                             : wall_now_ms_();
-    int64_t delay = trigger - clock_now;
-    if (delay < 0 || delay > kAlarmHorizonMs) delay = 0;
+    const int64_t wall_now = wall_now_ms_();
+    const int64_t elapsed_now = elapsed_now_ms_();
+    const int64_t primary = elapsed_family ? elapsed_now : wall_now;
+    const int64_t secondary = elapsed_family ? wall_now : elapsed_now;
+    const int64_t delay = alarm_delay_ms(trigger, primary, secondary);
     Alarm a;
     a.pi_oid = pi_oid;
     a.kind = r->kind;

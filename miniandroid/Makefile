@@ -1136,6 +1136,32 @@ check-source-parity:
 test: $(TEST_EXECUTABLE)
 	./$(TEST_EXECUTABLE)
 
+# ===== F-BG-47 (ANDROID-RUNTIME-06): AlarmManager temporal contract =====
+# Deterministic, no sleeps, no host clock: the mapping law + the alarm
+# table (A/B/C/D lifecycle, E ordering, F cancel, G replace, H edges).
+# Reuses the generic $(BUILDDIR)/tests/% component-test rule (line 724).
+FBG47_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg47_alarm_virtual_time_test
+
+fbg47-test: $(FBG47_TEST_EXECUTABLE)
+	./$(FBG47_TEST_EXECUTABLE)
+
+.PHONY: fbg47-test
+
+# ===== F-BG-48 (ANDROID-RUNTIME-06): crash.log entry classification =====
+# Pure header law: propagation step vs app-boundary escape.
+FBG48_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg48_crash_entry_class_test
+
+# Pure header law: no runtime objects needed (explicit rule wins over the
+# generic component-test rule at line 724).
+$(FBG48_TEST_EXECUTABLE): $(TESTDIR)/fbg48_crash_entry_class_test.cpp $(SRCDIR)/diagnostics/crash_entry_class.h
+	@mkdir -p $(BUILDDIR)/tests
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $@ $(TESTDIR)/fbg48_crash_entry_class_test.cpp
+
+fbg48-test: $(FBG48_TEST_EXECUTABLE)
+	./$(FBG48_TEST_EXECUTABLE)
+
+.PHONY: fbg48-test
+
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and
 # the runtime references the S-2 native thunk — the EXECUTABLE rule (line
