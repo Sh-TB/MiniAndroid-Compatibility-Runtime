@@ -1182,6 +1182,14 @@ fbg0607-test: $(FBG0607_TEST_EXECUTABLE)
 
 .PHONY: fbg0607-test
 
+# ===== issue #807: lost-law port battery (mirror-only arms restored) =====
+MIRROR_PORT_TEST_EXECUTABLE = $(BUILDDIR)/tests/mirror_port_laws_test
+
+mirror-port-test: $(MIRROR_PORT_TEST_EXECUTABLE)
+	./$(MIRROR_PORT_TEST_EXECUTABLE)
+
+.PHONY: mirror-port-test
+
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and
 # the runtime references the S-2 native thunk — the EXECUTABLE rule (line

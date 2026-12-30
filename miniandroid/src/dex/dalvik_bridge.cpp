@@ -2210,6 +2210,396 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         }
     }
 
+    // ══ MIRROR-PORT batch 1 (issue #807) ═════════════════════════════════
+    // The arms below existed ONLY in the dormant dalvik_engine.cpp mirror
+    // (#612 wave-4 split; DALVIK_SPLIT=0 is KNOWN-BROKEN), so on main they
+    // answered typed defaults again: F-C4-652 DataOutputStream primitive
+    // writes, F-C4-639 android.os.Trace markers, F-C4-643 honest-close,
+    // F-C4-625b MediaStore.getContentUri, F-C4-637 List.equals, F-C4-636
+    // Set.addAll. Copied verbatim from the mirror; placement unchanged
+    // (bridge entry, before the domain chain).
+    // ═════════════════════════════════════════════════════════════════════
+    // ── F-C4-652 (W18): DataOutputStream primitive-write family ────────
+    // OpenJDK DataOutputStream: writeInt/writeShort/writeLong/writeByte/
+    // writeBoolean/writeChar write BIG-ENDIAN to the underlying stream;
+    // flush propagates. The receiver's "out" field resolves the sink
+    // (baos_buffers_); a receiver with no sink keeps the byte count in
+    // "__dos_bytes__". Live: writeInt 6 (3 apps), writeShort 2 (TSK).
+    if (class_name == "Ljava/io/DataOutputStream;") {
+        if ((method == "writeInt" || method == "writeShort" ||
+             method == "writeLong" || method == "writeByte" ||
+             method == "writeBoolean" || method == "writeChar" ||
+             method == "writeDouble" || method == "writeFloat" ||
+             method == "writeUTF") &&
+            !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const uint32_t f652_recv = args[0].object_id;
+            uint32_t f652_sink = f652_recv;
+            if (auto ov = heap_.get_object_field(f652_recv, "out");
+                ov.has_value() && ov->type == DalvikType::OBJECT_REF &&
+                ov->object_id != 0) {
+                f652_sink = ov->object_id;
+            }
+            int64_t f652_v = 0;
+            if (args.size() >= 2) {
+                if (args[1].type == DalvikType::INT64)
+                    f652_v = args[1].long_val;
+                else if (args[1].type == DalvikType::INT32)
+                    f652_v = args[1].int_val;
+            }
+            int f652_nbytes = 4;
+            if (method == "writeInt") f652_nbytes = 4;
+            else if (method == "writeShort" || method == "writeChar")
+                f652_nbytes = 2;
+            else if (method == "writeLong" || method == "writeDouble")
+                f652_nbytes = 8;
+            else f652_nbytes = 1;
+            uint8_t f652_be[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+            for (int b = 0; b < f652_nbytes && b < 8; ++b)
+                f652_be[b] = static_cast<uint8_t>(
+                    (f652_v >> (8 * (f652_nbytes - 1 - b))) & 0xFF);
+            std::string& f652_buf = baos_buffers_[f652_sink];
+            f652_buf.append(reinterpret_cast<const char*>(f652_be),
+                            static_cast<size_t>(f652_nbytes));
+            if (heap_.has_object(f652_recv)) {
+                int64_t f652_cnt = 0;
+                if (auto cv = heap_.get_object_field(
+                        f652_recv, "__dos_bytes__");
+                    cv.has_value() && cv->type == DalvikType::INT64)
+                    f652_cnt = cv->long_val;
+                f652_cnt += f652_nbytes;
+                heap_.set_object_field(
+                    f652_recv, "__dos_bytes__",
+                    DalvikValue::make_long(f652_cnt));
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "flush" && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF) {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+    }
+    // ── F-C4-639 (W18): android.os.Trace systrace law ───────────────────
+    // AOSP Trace.java: beginSection/endSection/beginAsyncSection/
+    // endAsyncSection/traceCounter/setCounter are systrace markers —
+    // LEGAL no-ops on a device with tracing disabled; isEnabled() then
+    // answers false. Live: 58 rows across all 4 apps.
+    if (class_name == "Landroid/os/Trace;" &&
+        (method == "beginSection" || method == "endSection" ||
+         method == "beginAsyncSection" || method == "endAsyncSection" ||
+         method == "traceCounter" || method == "setCounter")) {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+    // ── F-C4-643 (W18): honest-close law (FileChannel/AssetFileDescriptor)
+    // AOSP Closeable contract: close() on an already-closed or never-
+    // opened channel is an idempotent no-op success. Live: FileChannel.
+    // close 63 (all apps), AFD.close 2.
+    if ((method == "close" || method == "closeQuietly") &&
+        (class_name == "Ljava/nio/channels/FileChannel;" ||
+         class_name == "Landroid/content/res/AssetFileDescriptor;" ||
+         class_name == "Landroid/os/ParcelFileDescriptor;" ||
+         class_name == "Ljava/nio/channels/SeekableByteChannel;")) {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+    // F-C4-625b (W17, Coder-4 — reconstructed from the W16 issue #564
+    // spec): MediaStore.getXxxContentUri static family. AOSP
+    // MediaStore.Files.getContentUri(volumeName[, id]) →
+    // Uri.parse("content://media/<volume>/<table>"); the 2-arg form
+    // appends "/{id}". Static call shape: args[0] IS the volume name
+    // (the Uri.fromFile precedent). ROOT: NC's WorkManager
+    // scheduleContentObserverJob second wall
+    // ("getContentUri(...) must not be null" NPE).
+    // ────────────────────────────────────────────────────────────────────
+    if (method == "getContentUri" && !args.empty() &&
+        (class_name.rfind("Landroid/provider/MediaStore$", 0) == 0 ||
+         class_name == "Landroid/provider/MediaStore;") &&
+        args[0].type == DalvikType::STRING_REF) {
+        static const std::map<std::string, std::string> f625b_tables = {
+            {"Landroid/provider/MediaStore$Files;", "file"},
+            {"Landroid/provider/MediaStore$Images$Media;", "images/media"},
+            {"Landroid/provider/MediaStore$Video$Media;", "video/media"},
+            {"Landroid/provider/MediaStore$Audio$Media;", "audio/media"},
+            {"Landroid/provider/MediaStore$Audio$Albums;", "audio/albums"},
+            {"Landroid/provider/MediaStore$Audio$Artists;", "audio/artists"},
+            {"Landroid/provider/MediaStore$Audio$Playlists;",
+             "audio/playlists"},
+            {"Landroid/provider/MediaStore$Audio$Genres;", "audio/genres"},
+        };
+        auto tit = f625b_tables.find(class_name);
+        if (tit != f625b_tables.end()) {
+            std::string raw = "content://media/" + args[0].string_val +
+                              "/" + tit->second;
+            if (args.size() >= 2 && args[1].type == DalvikType::INT64)
+                raw += "/" + std::to_string(args[1].long_val);
+            else if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                raw += "/" + std::to_string(args[1].int_val);
+            uint32_t uri_id = heap_.allocate("Landroid/net/Uri;", pc_, 0);
+            heap_.set_object_field(uri_id, "uri_raw",
+                                   DalvikValue::make_string(raw, 0));
+            heap_.set_object_field(uri_id, "scheme",
+                                   DalvikValue::make_string("content", 0));
+            {
+                static thread_local uint64_t f625b_diag = 0;
+                if (f625b_diag < 8) {
+                    ++f625b_diag;
+                    std::cerr << "[F-C4-625b] getContentUri(\""
+                              << args[0].string_val << "\") -> " << raw
+                              << " caller=" << current_class_ << "."
+                              << current_method_ << std::endl;
+                }
+            }
+            result = DalvikValue::make_object(uri_id, "Landroid/net/Uri;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ── F-C4-637 (W18): List family equals law (element-wise) ───────────
+    // OpenJDK AbstractList.equals: same size AND element-by-element
+    // equality. Element equality is kind-aware: string slots compare by
+    // CONTENT, int slots by VALUE, object slots by identity (with a
+    // boxed-value fallback — two Integer boxes of 5 are equal per
+    // Integer.equals). Live: ArrayList.equals 24 (CB).
+    if (method == "equals" && args.size() >= 2 &&
+        args[0].type == DalvikType::OBJECT_REF &&
+        args[1].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 && args[1].object_id != 0 &&
+        (class_name == "Ljava/util/ArrayList;" ||
+         class_name == "Ljava/util/List;" ||
+         class_name == "Ljava/util/AbstractList;" ||
+         class_name == "Ljava/util/LinkedList;" ||
+         class_name == "Ljava/util/Collections$UnmodifiableList;") &&
+        shadow_registry_ != nullptr) {
+        auto* f637_csh =
+            shadow_registry_->find_as<framework::CollectionShadow>();
+        auto* f637_a = f637_csh ? f637_csh->get_or_create(
+                                      args[0].object_id, false) : nullptr;
+        auto* f637_b = f637_csh ? f637_csh->get_or_create(
+                                      args[1].object_id, false) : nullptr;
+        if (f637_a && f637_b && !f637_a->is_map && !f637_b->is_map) {
+            bool f637_eq =
+                f637_a->elements.size() == f637_b->elements.size();
+            if (f637_eq) {
+                for (size_t i = 0; i < f637_a->elements.size(); ++i) {
+                    const uint8_t ka =
+                        i < f637_a->elem_kinds.size()
+                            ? f637_a->elem_kinds[i] : uint8_t{1};
+                    const uint8_t kb =
+                        i < f637_b->elem_kinds.size()
+                            ? f637_b->elem_kinds[i] : uint8_t{1};
+                    if (ka != kb) { f637_eq = false; break; }
+                    if (ka == 2) {
+                        if ((i < f637_a->elem_strings.size()
+                                 ? f637_a->elem_strings[i]
+                                 : std::string()) !=
+                            (i < f637_b->elem_strings.size()
+                                 ? f637_b->elem_strings[i]
+                                 : std::string())) {
+                            f637_eq = false; break;
+                        }
+                    } else if (ka == 3) {
+                        if ((i < f637_a->elem_ints.size()
+                                 ? f637_a->elem_ints[i] : 0) !=
+                            (i < f637_b->elem_ints.size()
+                                 ? f637_b->elem_ints[i] : 0)) {
+                            f637_eq = false; break;
+                        }
+                    } else {
+                        const uint32_t oa = f637_a->elements[i];
+                        const uint32_t ob = f637_b->elements[i];
+                        if (oa != ob) {
+                            auto f637_val = [&](uint32_t oid,
+                                                bool& ok) -> int32_t {
+                                ok = false;
+                                if (oid == 0 || !heap_.has_object(oid))
+                                    return 0;
+                                auto v = heap_.get_object_field(oid,
+                                                                "value");
+                                if (v.has_value() &&
+                                    v->type == DalvikType::INT32) {
+                                    ok = true;
+                                    return v->int_val;
+                                }
+                                return 0;
+                            };
+                            bool oka = false, okb = false;
+                            const int32_t va = f637_val(oa, oka);
+                            const int32_t vb = f637_val(ob, okb);
+                            if (!(oka && okb && va == vb)) {
+                                f637_eq = false; break;
+                            }
+                        }
+                    }
+                }
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_bool(f637_eq);
+            return true;
+        }
+    }
+    // ── F-C4-636 (W18): Set-family addAll law (receiver-dispatch) ──────
+    // OpenJDK Set.addAll(c): each of c's elements is added if ABSENT
+    // (dedup — the Set contract), returns true if the set changed. The
+    // F-264/F-NEW-259b append law serves the ArrayList/LinkedList family
+    // only; interface-typed dispatch (Ljava/util/Set;/Collection;) and
+    // LinkedHashSet/HashSet receivers fell to the typed-default tail —
+    // TB alone burned 102+90+89 = 281 silent rows. Source read order
+    // (mirroring the F-264 cascade): (1) shadow CollectionState,
+    // (2) heap array[i] fields.
+    if (method == "addAll" && args.size() >= 2 &&
+        args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 && args[1].type == DalvikType::OBJECT_REF &&
+        args[1].object_id != 0) {
+        const uint32_t f636_recv = args[0].object_id;
+        const uint32_t f636_src = args[1].object_id;
+        const auto* f636_ro = heap_.get(f636_recv);
+        const std::string f636_rcls = f636_ro
+            ? f636_ro->class_descriptor
+            : std::string(args[0].class_desc);
+        auto f636_set_family = [&](const std::string& c) -> bool {
+            return c == "Ljava/util/HashSet;" ||
+                   c == "Ljava/util/LinkedHashSet;" ||
+                   c == "Ljava/util/TreeSet;" ||
+                   c == "Ljava/util/AbstractSet;" ||
+                   c == "Ljava/util/Collections$UnmodifiableSet;" ||
+                   c == "Ljava/util/Collections$SetFromMap;" ||
+                   c == "Ljava/util/EnumSet;";
+        };
+        bool f636_is_set = false;
+        if (f636_set_family(class_name) || class_name == "Ljava/util/Set;" ||
+            class_name == "Ljava/util/Collection;") {
+            f636_is_set = f636_set_family(f636_rcls) || f636_rcls.empty();
+        }
+        if (f636_is_set && shadow_registry_ != nullptr) {
+            auto* f636_csh =
+                shadow_registry_->find_as<framework::CollectionShadow>();
+            auto* f636_dst =
+                f636_csh ? f636_csh->get_or_create(f636_recv,
+                                                   /*is_map=*/false)
+                         : nullptr;
+            auto* f636_sst =
+                f636_csh ? f636_csh->get_or_create(f636_src,
+                                                   /*is_map=*/false)
+                         : nullptr;
+            bool f636_changed = false;
+            if (f636_dst && !f636_dst->is_map) {
+                // (kind,value) membership predicate — the Set dedup law.
+                auto f636_has = [&](uint8_t k, int32_t iv,
+                                    const std::string& sv) -> bool {
+                    for (size_t i = 0; i < f636_dst->elements.size(); ++i) {
+                        const uint8_t dk =
+                            i < f636_dst->elem_kinds.size()
+                                ? f636_dst->elem_kinds[i]
+                                : uint8_t{0};
+                        if (dk != k) continue;
+                        if (k == 2) {
+                            if (i < f636_dst->elem_strings.size() &&
+                                f636_dst->elem_strings[i] == sv)
+                                return true;
+                        } else if (k == 3) {
+                            if (i < f636_dst->elem_ints.size() &&
+                                f636_dst->elem_ints[i] == iv)
+                                return true;
+                        }
+                    }
+                    return false;
+                };
+                // Source read (1): shadow CollectionState.
+                if (f636_sst && !f636_sst->elements.empty()) {
+                    const size_t f636_sn = f636_sst->elements.size();
+                    for (size_t i = 0; i < f636_sn; ++i) {
+                        const uint8_t k =
+                            i < f636_sst->elem_kinds.size()
+                                ? f636_sst->elem_kinds[i]
+                                : uint8_t{1};
+                        const int32_t iv =
+                            i < f636_sst->elem_ints.size()
+                                ? f636_sst->elem_ints[i]
+                                : 0;
+                        const std::string sv =
+                            i < f636_sst->elem_strings.size()
+                                ? f636_sst->elem_strings[i]
+                                : std::string();
+                        if (f636_has(k, iv, sv)) continue;
+                        f636_dst->elements.push_back(
+                            f636_sst->elements[i]);
+                        f636_dst->elem_kinds.push_back(k);
+                        f636_dst->elem_strings.push_back(sv);
+                        f636_dst->elem_ints.push_back(iv);
+                        f636_changed = true;
+                    }
+                } else {
+                    // Source read (2): heap array[i] fields.
+                    const auto* f636_so = heap_.get(f636_src);
+                    if (f636_so) {
+                        int32_t f636_n = -1;
+                        if (auto lf = heap_.get_object_field(
+                                f636_src, "__array_length__");
+                            lf && lf->type == DalvikType::INT32)
+                            f636_n = lf->int_val;
+                        if (f636_n < 0) {
+                            int32_t cnt = 0;
+                            for (const auto& kv : f636_so->fields)
+                                if (kv.first.rfind("array[", 0) == 0)
+                                    ++cnt;
+                            f636_n = cnt;
+                        }
+                        for (int32_t i = 0; i < f636_n && i < 4096; ++i) {
+                            auto ev = heap_.get_object_field(
+                                f636_src,
+                                "array[" + std::to_string(i) + "]");
+                            if (!ev.has_value()) continue;
+                            uint32_t eid = 0;
+                            uint8_t k = 1;
+                            int32_t iv = 0;
+                            std::string sv;
+                            if (ev->type == DalvikType::OBJECT_REF) {
+                                eid = ev->object_id;
+                                if (eid != 0 && heap_.has_object(eid)) {
+                                    auto s2 = heap_.get_object_field(
+                                        eid, "__string_value__");
+                                    if (s2.has_value() &&
+                                        s2->type ==
+                                            DalvikType::STRING_REF) {
+                                        k = 2;
+                                        sv = s2->string_val;
+                                    }
+                                }
+                            } else if (ev->type == DalvikType::INT32) {
+                                k = 3;
+                                iv = ev->int_val;
+                            } else if (ev->type == DalvikType::STRING_REF) {
+                                k = 2;
+                                sv = ev->string_val;
+                            }
+                            if (f636_has(k, iv, sv)) continue;
+                            f636_dst->elements.push_back(eid);
+                            f636_dst->elem_kinds.push_back(k);
+                            f636_dst->elem_strings.push_back(sv);
+                            f636_dst->elem_ints.push_back(iv);
+                            f636_changed = true;
+                        }
+                    }
+                }
+                // Mirror the logical size for heap-side readers.
+                heap_.set_object_field(
+                    f636_recv, "__array_length__",
+                    DalvikValue::make_int(static_cast<int32_t>(
+                        f636_dst->elements.size())));
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_bool(f636_changed);
+                return true;
+            }
+        }
+    }
+
     DalvikBridgeFrame fr{class_name, method, args_raw, args,
                              result, status, method_idx_hint};
     { static thread_local uint64_t rp = 0;
