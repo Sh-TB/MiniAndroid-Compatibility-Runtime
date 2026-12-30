@@ -11359,6 +11359,7 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
     int launches = 0;
     int rounds = 0;
     int no_progress = 0;
+    bool fbg_fr_done = false;  // F-BG-DRAIN-FINAL-RESCAN: one rescan per drain
     while (rounds < 512) {
         // G07/G08 boundary: activity transitions requested by drained
         // callbacks apply at THIS boundary (the 497 loop law).
@@ -11437,6 +11438,21 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
             // gate is the next Handler deadline or the next alarm.
             if (wake <= now + 1) wake = INT64_MAX;
             int64_t gate = (next < wake) ? next : wake;
+            // ── F-BG-DRAIN-FINAL-RESCAN (ANDROID-RUNTIME-06) ───────────
+            // Parked worker bodies get ONE rescan when nothing else is
+            // due inside the window. F-BG-47-PARK-POLL-SKIP (above)
+            // retired the 1ms re-scan that used to let a worker pick up
+            // work dispatched after it parked; without a rescan that work
+            // waited forever (measured on com.better.alarm: the datastore
+            // collector woken after the store write never re-ran, so
+            // AlarmsScheduler.replaceAlarm never saw the new alarm). The
+            // rescan is bounded: once per drain, no clock advance.
+            if (gate > deadline_ms && ts && ts->has_yielded_bodies() &&
+                !fbg_fr_done) {
+                fbg_fr_done = true;
+                ts->wake_all_yielded(now);
+                continue;
+            }
             if (gate > deadline_ms) break;  // nothing fires inside the window
             if (gate > now) {
                 hs->advance_virtual(gate - now);

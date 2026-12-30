@@ -4689,6 +4689,24 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             uint64_t park_work = drain_park_queues_bounded("park");
             if (enclosing_drain_depth >= 1)
                 park_drain_last_depth_ = enclosing_drain_depth;
+            // F-BG-UNPARK: a permit granted while this worker was running
+            // makes its next park return immediately (AOSP LockSupport).
+            if (park_drain_last_depth_ >= 1 && shadow_registry_) {
+                auto* fbgu_ps =
+                    shadow_registry_->find_as<framework::ThreadShadow>();
+                const uint32_t fbgu_self =
+                    fbgu_ps ? fbgu_ps->active_drained_thread_raw() : 0;
+                if (fbgu_self && fbgu_ps->take_park_permit(fbgu_self)) {
+                    static thread_local uint64_t fbgu_pl = 0;
+                    if (fbgu_pl++ < 12)
+                        std::cerr << "[F-BG-UNPARK] park o" << fbgu_self
+                                  << " returned immediately (permit)"
+                                  << std::endl;
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_void();
+                    return true;
+                }
+            }
             if (park_drain_last_depth_ >= 1 && park_work == 0) {
                 park_yield_pending_ = true;
                 // AOSP LockSupport.park law: the thread stays suspended
@@ -4725,8 +4743,34 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             return true;
         }
         if (method == "unpark" || method == "unparkInternal") {
-            // Serialized engine: there is no suspended host thread to unpark;
-            // the park side observes completion through the drain instead.
+            // ── F-BG-UNPARK (ANDROID-RUNTIME-06, issue #806 follow-up) ──
+            // AOSP LockSupport.unpark(thread) wakes a parked thread (or
+            // grants a permit). The arm was a no-op, so a task dispatched
+            // to a PARKED worker never ran: kotlinx CoroutineScheduler
+            // signalWork → unpark(worker). Measured on com.better.alarm:
+            // the datastore collector woken after the store write never
+            // re-ran, so AlarmsScheduler.replaceAlarm saw no new alarm.
+            if (args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF &&
+                args[1].object_id != 0 && shadow_registry_) {
+                auto* fbgu_ts =
+                    shadow_registry_->find_as<framework::ThreadShadow>();
+                auto* fbgu_hs =
+                    shadow_registry_->find_as<framework::HandlerShadow>();
+                if (fbgu_ts) {
+                    const int64_t fbgu_now =
+                        fbgu_hs ? fbgu_hs->virtual_now_ms() : 0;
+                    const bool fbgu_woke =
+                        fbgu_ts->wake_yielded(args[1].object_id, fbgu_now);
+                    static thread_local uint64_t fbgu_log = 0;
+                    if (fbgu_log++ < 12)
+                        std::cerr << "[F-BG-UNPARK] unpark o"
+                                  << args[1].object_id << " parked_woke="
+                                  << (fbgu_woke ? 1 : 0) << " permit_granted="
+                                  << (fbgu_woke ? 0 : 1) << " caller="
+                                  << current_class_ << "." << current_method_
+                                  << std::endl;
+                }
+            }
             status = ApiCallTrace::Status::IMPLEMENTED;
             result = DalvikValue::make_void();
             return true;

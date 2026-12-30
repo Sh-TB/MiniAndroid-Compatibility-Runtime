@@ -7470,6 +7470,19 @@ uint64_t DalvikExecutionEngine::drain_park_queues_bounded(const char* reason) {
                 did_work = true;
                 run_thread_start_body(t_oid, r_oid);
             }
+            // 4) F-BG-UNPARK: parked bodies woken by LockSupport.unpark
+            //    resume at this boundary (a worker unparked while the main
+            //    thread sits in a blocking join must run NOW, not at the
+            //    post-body drain). Only explicitly woken bodies — timed
+            //    wakes keep their post-body schedule.
+            int fbgu_resumed = 0;
+            while (ts && fbgu_resumed < 4 &&
+                   ts->take_woken_yielded(t_oid, r_oid)) {
+                ++fbgu_resumed;
+                ++work_units;
+                did_work = true;
+                run_thread_start_body(t_oid, r_oid);
+            }
         }
         if (!did_work) break;
     }

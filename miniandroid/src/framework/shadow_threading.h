@@ -17,6 +17,7 @@
 #include <functional>
 #include <iostream>
 #include <cstdlib>
+#include <algorithm>
 #include <map>
 #include <set>
 #include <memory>
@@ -235,6 +236,51 @@ public:
     void clear_thread_yielded(uint32_t thread_oid) {
         yielded_threads_.erase(thread_oid);
     }
+    // ── F-BG-UNPARK (ANDROID-RUNTIME-06, issue #806 follow-up) ───────────
+    // AOSP LockSupport.unpark(thread): wakes the thread if it is parked,
+    // else grants a one-shot permit its next park consumes (park returns
+    // immediately). Serialized counterpart: a parked body's wake moves to
+    // NOW and it is queued for the NEXT drain boundary (in-body park
+    // drains and the post-body drain both resume it — no clock advance,
+    // so the F-BG-47 alarm gate is untouched; F-BG-47-PARK-POLL-SKIP had
+    // retired the old 1ms worker re-scan, which left a task dispatched to
+    // a parked worker waiting forever: kotlinx CoroutineScheduler
+    // signalWork → LockSupport.unpark). A thread that is not parked
+    // receives a permit.
+    bool wake_yielded(uint32_t thread_oid, int64_t now_ms) {
+        auto it = yielded_threads_.find(thread_oid);
+        if (it == yielded_threads_.end()) {
+            if (thread_oid) park_permits_.insert(thread_oid);
+            return false;
+        }
+        if (it->second.second > now_ms) it->second.second = now_ms;
+        if (std::find(woken_threads_.begin(), woken_threads_.end(),
+                      thread_oid) == woken_threads_.end())
+            woken_threads_.push_back(thread_oid);
+        return true;
+    }
+    // Pops one body woken by unpark (in-body park drains only resume
+    // these; ordinary timed wakes stay with the post-body drain).
+    bool take_woken_yielded(uint32_t& thread_oid, uint32_t& target_oid) {
+        while (!woken_threads_.empty()) {
+            const uint32_t oid = woken_threads_.front();
+            woken_threads_.erase(woken_threads_.begin());
+            auto it = yielded_threads_.find(oid);
+            if (it == yielded_threads_.end()) continue;  // resumed already
+            thread_oid = oid;
+            target_oid = it->second.first;
+            yielded_threads_.erase(it);
+            return true;
+        }
+        return false;
+    }
+    // One-shot unpark permit: true when a permit existed (and consumes it).
+    bool take_park_permit(uint32_t thread_oid) {
+        auto it = park_permits_.find(thread_oid);
+        if (it == park_permits_.end()) return false;
+        park_permits_.erase(it);
+        return true;
+    }
     // ── [S193-C8] F-C8-185: per-thread OBSERVABLE tables + lifecycle ───
     // AOSP/OpenJDK law: setName stores the name; getName answers it;
     // setPriority/getPriority keep the 1..10 priority; isAlive answers
@@ -337,6 +383,15 @@ public:
     // GatherThread parked at wake=5000 — the sampler was the ONLY pending
     // work and nothing ever resumed it).
     bool has_yielded_bodies() const { return !yielded_threads_.empty(); }
+    // F-BG-DRAIN-FINAL-RESCAN: make EVERY parked body due at now (the
+    // post-body drain resumes each once when nothing else is due — the
+    // counterpart of AOSP's "a task dispatched to a parked worker runs
+    // when the worker is unparked", which the serialized engine cannot
+    // observe from the scheduler's own queue).
+    void wake_all_yielded(int64_t now_ms) {
+        for (auto& kv : yielded_threads_)
+            if (kv.second.second > now_ms) kv.second.second = now_ms;
+    }
     // earliest_yielded_wake_ms(): the earliest parked wake (INT64_MAX when
     // none) — the next scheduler gate is min(Handler-queue head,
     // earliest parked wake); both channels advance the ONE virtual clock.
@@ -398,6 +453,8 @@ private:
     std::map<uint32_t, uint32_t> runnables_;              // thread → target
     std::vector<std::pair<uint32_t, uint32_t>> pending_starts_;
     std::map<uint32_t, std::pair<uint32_t, int64_t>> yielded_threads_;
+    std::set<uint32_t> park_permits_;        // F-BG-UNPARK: unparked while not parked
+    std::vector<uint32_t> woken_threads_;     // F-BG-UNPARK: parked bodies woken by unpark
     // F-NEW-868: sticky loop-shape classification per thread body
     // (true = sleep-first, false = work-first; absent = unclassified).
     std::map<uint32_t, bool> thread_loop_shape_;
