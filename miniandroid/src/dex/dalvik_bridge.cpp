@@ -2693,6 +2693,61 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
             return true;
         }
     }
+    // ── F-TAIL-BOX-CTOR: boxed-number constructors store `value` ────────
+    // OpenJDK: new Integer(x) / new Long(x) / new Boolean(x) / new
+    // Character(c) / new Short / new Byte / new Float / new Double store
+    // the argument (the deprecated String ctors parse it). The runtime's
+    // boxing law (X.valueOf) stores the `value` field and the unboxing law
+    // (intValue/longValue/…) reads it — but the CONSTRUCTOR form had no
+    // arm, so a new-instance box kept no `value` and every unbox answered
+    // the typed default 0/false (dooz: Integer.<init> 2 + intValue 2 rows).
+    if (method == "<init>" && args_raw.size() >= 2 &&
+        args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0) {
+        DalvikValue tail_bv;
+        tail_bv.type = DalvikType::UNINITIALIZED;
+        auto tail_parse_int = [](const std::string& s, int base) -> int64_t {
+            try { return static_cast<int64_t>(std::stoll(s, nullptr, base)); }
+            catch (...) { return 0; }
+        };
+        if (class_name == "Ljava/lang/Integer;" || class_name == "Ljava/lang/Short;" ||
+            class_name == "Ljava/lang/Byte;") {
+            if (args_raw[1].type == DalvikType::INT32) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::STRING_REF)
+                tail_bv = DalvikValue::make_int(static_cast<int32_t>(tail_parse_int(args_raw[1].string_val, 10)));
+        } else if (class_name == "Ljava/lang/Long;") {
+            if (args_raw[1].type == DalvikType::INT64) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::INT32) tail_bv = DalvikValue::make_long(args_raw[1].int_val);
+            else if (args_raw[1].type == DalvikType::STRING_REF)
+                tail_bv = DalvikValue::make_long(tail_parse_int(args_raw[1].string_val, 10));
+        } else if (class_name == "Ljava/lang/Boolean;") {
+            if (args_raw[1].type == DalvikType::BOOLEAN) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::INT32)  // DEX booleans are int-typed
+                tail_bv = DalvikValue::make_bool(args_raw[1].int_val != 0);
+            else if (args_raw[1].type == DalvikType::STRING_REF)
+                tail_bv = DalvikValue::make_bool(
+                    args_raw[1].string_val != nullptr &&
+                    std::string(args_raw[1].string_val) == "true");
+        } else if (class_name == "Ljava/lang/Character;") {
+            if (args_raw[1].type == DalvikType::CHAR || args_raw[1].type == DalvikType::INT32) {
+                tail_bv = args_raw[1];
+                tail_bv.type = DalvikType::CHAR;  // charValue reads int_val
+            }
+        } else if (class_name == "Ljava/lang/Float;") {
+            if (args_raw[1].type == DalvikType::FLOAT32) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::FLOAT64) tail_bv = DalvikValue::make_float(static_cast<float>(args_raw[1].double_val));
+        } else if (class_name == "Ljava/lang/Double;") {
+            if (args_raw[1].type == DalvikType::FLOAT64) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::FLOAT32) tail_bv = DalvikValue::make_double(args_raw[1].float_val);
+        }
+        if (tail_bv.type != DalvikType::UNINITIALIZED &&
+            heap_.has_object(args_raw[0].object_id)) {
+            heap_.set_object_field(args_raw[0].object_id, "value", tail_bv);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+    }
 
     DalvikBridgeFrame fr{class_name, method, args_raw, args,
                              result, status, method_idx_hint};

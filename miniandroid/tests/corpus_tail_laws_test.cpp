@@ -164,6 +164,33 @@ static void run_trace(DalvikExecutionEngine& e) {
     record("t.1 Trace.isEnabled() is IMPLEMENTED and false", st == IMPL && out.type == DalvikType::BOOLEAN && !out.bool_val);
 }
 
+// ── F-TAIL-BOX-CTOR ────────────────────────────────────────────────────
+static void run_box_ctor(DalvikExecutionEngine& e) {
+    std::cout << "-- F-TAIL-BOX-CTOR boxed-number constructors --\n";
+    auto& heap = e.get_heap_public();
+    auto box = [&](const char* cls, DalvikValue arg, const char* unbox) {
+        const uint32_t id = heap.allocate(cls, 0, 0);  // new-instance, no fields
+        DalvikValue out;
+        const auto st = bridge(e, cls, "<init>", {obj(id, cls), arg}, out);
+        DalvikValue uv;
+        const auto su = bridge(e, cls, unbox, {obj(id, cls)}, uv);
+        return std::make_tuple(st == IMPL, su == IMPL, uv);
+    };
+    { auto [c, u, v] = box("Ljava/lang/Integer;", DalvikValue::make_int(4242), "intValue");
+      record("b.1 new Integer(4242).intValue() is 4242", c && u && v.type == DalvikType::INT32 && v.int_val == 4242); }
+    { auto [c, u, v] = box("Ljava/lang/Long;", DalvikValue::make_long(5000000000LL), "longValue");
+      record("b.2 new Long(5e9).longValue() is 5000000000", c && u && v.type == DalvikType::INT64 && v.long_val == 5000000000LL); }
+    { auto [c, u, v] = box("Ljava/lang/Boolean;", DalvikValue::make_int(1), "booleanValue");
+      record("b.3 new Boolean(int 1).booleanValue() is true (DEX int-typed boolean)", c && u && v.type == DalvikType::BOOLEAN && v.bool_val,
+             "ctor=" + std::to_string(c) + " unbox=" + std::to_string(u) + " vtype=" + std::to_string((int)v.type)); }
+    { auto [c, u, v] = box("Ljava/lang/Character;", DalvikValue::make_int('Z'), "charValue");
+      record("b.4 new Character('Z').charValue() is 'Z'", c && u && v.type == DalvikType::CHAR && v.int_val == 'Z'); }
+    { auto [c, u, v] = box("Ljava/lang/Double;", DalvikValue::make_double(2.5), "doubleValue");
+      record("b.5 new Double(2.5).doubleValue() is 2.5", c && u && v.type == DalvikType::FLOAT64 && v.double_val == 2.5); }
+    { auto [c, u, v] = box("Ljava/lang/Integer;", DalvikValue::make_string("77", 0), "intValue");
+      record("b.6 new Integer(\"77\") parses the string (deprecated ctor)", c && u && v.type == DalvikType::INT32 && v.int_val == 77); }
+}
+
 int main(int argc, char** argv) {
     (void)argc; (void)argv;
     std::cout << "== corpus_tail_laws — tail-laws batch 2 (#808) ==\n";
@@ -176,6 +203,7 @@ int main(int argc, char** argv) {
     engine.set_shadow_registry(&registry);
     run_file_equals(engine);
     run_config_copy(engine);
+    run_box_ctor(engine);
     run_singleton_equals(engine, registry);
     run_trace(engine);
     std::cout << "corpus_tail_laws: " << g_pass << " passed, " << g_fail << " failed\n";
