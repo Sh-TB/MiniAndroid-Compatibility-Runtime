@@ -2296,6 +2296,15 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
         result = DalvikValue::make_void();
         return true;
     }
+    // TAIL-2 (#808 rows 11–13): Trace.isEnabled() is part of the same
+    // systrace contract — false while tracing is disabled (fossifynotes 3,
+    // kiss 3, stopwatchmuellerma 3 rows answered the typed default with
+    // status STUBBED; the value was right, the census was not).
+    if (class_name == "Landroid/os/Trace;" && method == "isEnabled") {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_bool(false);
+        return true;
+    }
     // ── F-C4-643 (W18): honest-close law (FileChannel/AssetFileDescriptor)
     // AOSP Closeable contract: close() on an already-closed or never-
     // opened channel is an idempotent no-op success. Live: FileChannel.
@@ -2375,6 +2384,12 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
          class_name == "Ljava/util/List;" ||
          class_name == "Ljava/util/AbstractList;" ||
          class_name == "Ljava/util/LinkedList;" ||
+         // TAIL-2 (#808 row 9): Collections.singletonList(e) hands out a
+         // Collections$SingletonList receiver (CollectionShadow singletonList
+         // arm stores the element in `elements`, same shape as ArrayList);
+         // the interface-keyed call site names the concrete class, which
+         // was not in the gate → typed-default false (dooz).
+         class_name == "Ljava/util/Collections$SingletonList;" ||
          class_name == "Ljava/util/Collections$UnmodifiableList;") &&
         shadow_registry_ != nullptr) {
         auto* f637_csh =
@@ -2597,6 +2612,85 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                 result = DalvikValue::make_bool(f636_changed);
                 return true;
             }
+        }
+    }
+
+    // ═════════════════════════════════════════════════════════════════════
+    // TAIL-LAWS batch 2 (corpus register #808: rows 9, 11, 12, 13). Rows
+    // measured STUBBED on the 16-APK corpus whose typed default is a WRONG
+    // value (not a harmless void). Pinned by tests/corpus_tail_laws_test.
+    // ═════════════════════════════════════════════════════════════════════
+    // ── F-TAIL-FILE-EQ: java.io.File.equals(Object) / hashCode() ────────
+    // OpenJDK / Android UnixFileSystem law: two File objects are equal iff
+    // their path strings are equal (case-sensitive); equals(null) and a
+    // non-File argument answer false; hashCode() is the path's Java string
+    // hash. Live: markor File.equals 8 rows answered the typed default
+    // false ("never equal" — the folder-history dedup always re-adds).
+    // The path is the object's "path" field (R347-FILE-CTOR / R-NEW-346
+    // law), with the longest string field as the R-NEW-346 fallback.
+    if (class_name == "Ljava/io/File;" &&
+        (method == "equals" || method == "hashCode") && !args_raw.empty() &&
+        args_raw[0].type == DalvikType::OBJECT_REF) {
+        auto tail_file_path = [&](uint32_t oid) -> std::string {
+            if (oid == 0 || !heap_.has_object(oid)) return std::string();
+            if (auto pv = heap_.get_object_field(oid, "path");
+                pv.has_value() && pv->type == DalvikType::STRING_REF)
+                return pv->string_val;
+            std::string best;
+            for (const auto& [tail_fn, tail_fv] : heap_.all_objects().at(oid).fields)
+                if (tail_fv.type == DalvikType::STRING_REF &&
+                    tail_fv.string_val.size() > best.size())
+                    best = tail_fv.string_val;
+            return best;
+        };
+        const uint32_t tail_self = args_raw[0].object_id;
+        if (method == "hashCode") {
+            int32_t tail_h = 0;
+            for (unsigned char tail_ch : tail_file_path(tail_self))
+                tail_h = 31 * tail_h + static_cast<int32_t>(tail_ch);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_int(tail_h);
+            return true;
+        }
+        bool tail_eq = false;
+        if (args_raw.size() >= 2 &&
+            args_raw[1].type == DalvikType::OBJECT_REF &&
+            args_raw[1].object_id != 0 && tail_self != 0 &&
+            heap_.has_object(tail_self) &&
+            heap_.has_object(args_raw[1].object_id) &&
+            heap_.all_objects().at(args_raw[1].object_id).class_descriptor ==
+                "Ljava/io/File;")
+            tail_eq = tail_file_path(tail_self) ==
+                      tail_file_path(args_raw[1].object_id);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_bool(tail_eq);
+        return true;
+    }
+    // ── F-TAIL-CONFIG-COPY: Configuration.<init>(Configuration) ─────────
+    // AOSP Configuration(Configuration o) is a field-by-field copy — the
+    // `new Configuration(res.getConfiguration())` snapshot idiom. The
+    // typed-default ctor left the snapshot at the new-instance defaults,
+    // so snapshot.equals(live) and later field reads diverged from the
+    // source (fossifynotes 6, kiss 6, markor 7 rows). The no-arg ctor is
+    // NOT served here: the S222 new-instance law already seeds its fields.
+    if (class_name == "Landroid/content/res/Configuration;" &&
+        method == "<init>" && args_raw.size() >= 2 &&
+        args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[1].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0 && args_raw[1].object_id != 0 &&
+        args_raw[0].object_id != args_raw[1].object_id &&
+        heap_.has_object(args_raw[0].object_id) &&
+        heap_.has_object(args_raw[1].object_id)) {
+        int tail_n = 0;
+        for (const auto& [tail_fn, tail_fv] :
+             heap_.all_objects().at(args_raw[1].object_id).fields) {
+            heap_.set_object_field(args_raw[0].object_id, tail_fn, tail_fv);
+            ++tail_n;
+        }
+        if (tail_n > 0) {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
         }
     }
 

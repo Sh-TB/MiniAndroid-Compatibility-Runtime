@@ -919,7 +919,9 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	m47_decimalformat_law_test \
 	m48_proc_table_law_test \
 	m49_geometry_family_law_test \
-	m49_wave3_lifecycle_law_test 	m49_wave4_fragment_pipeline_law_test
+	m49_wave3_lifecycle_law_test 	m49_wave4_fragment_pipeline_law_test \
+	fbg2241_bridge_laws_test fbg0607_context_isolation_test \
+	mirror_port_laws_test bg_followup_laws_test corpus_tail_laws_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
 # M62 (#612/#790, P0): PERSISTENT PER-TEST OBJECTS. The old one-step rule
@@ -1197,6 +1199,15 @@ bg-followup-test: $(BG_FOLLOWUP_TEST_EXECUTABLE)
 	./$(BG_FOLLOWUP_TEST_EXECUTABLE)
 
 .PHONY: bg-followup-test
+
+# ===== corpus tail laws batch 2 (#808): File.equals / SingletonList.equals
+#       / Trace.isEnabled / Configuration copy ctor =====
+CORPUS_TAIL_TEST_EXECUTABLE = $(BUILDDIR)/tests/corpus_tail_laws_test
+
+corpus-tail-test: $(CORPUS_TAIL_TEST_EXECUTABLE)
+	./$(CORPUS_TAIL_TEST_EXECUTABLE)
+
+.PHONY: corpus-tail-test
 
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and
