@@ -1190,6 +1190,14 @@ mirror-port-test: $(MIRROR_PORT_TEST_EXECUTABLE)
 
 .PHONY: mirror-port-test
 
+# ===== SET_ALARM follow-up laws: stream chain / Calendar.set / unpark =====
+BG_FOLLOWUP_TEST_EXECUTABLE = $(BUILDDIR)/tests/bg_followup_laws_test
+
+bg-followup-test: $(BG_FOLLOWUP_TEST_EXECUTABLE)
+	./$(BG_FOLLOWUP_TEST_EXECUTABLE)
+
+.PHONY: bg-followup-test
+
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and
 # the runtime references the S-2 native thunk — the EXECUTABLE rule (line
