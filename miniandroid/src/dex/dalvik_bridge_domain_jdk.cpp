@@ -8529,12 +8529,19 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             }
         }
     }
+    // F-BG-STREAM-CHAIN: the buffered/filter/printer OUTPUT wrappers join
+    // the write family — their `out` link (set by the io-domain ctor law)
+    // is resolved to the host writer by the wrapper-hop walk below.
     if ((class_name == "Ljava/io/FileOutputStream;" ||
          class_name == "Ljava/io/FileWriter;" ||
          class_name == "Ljava/io/OutputStream;" ||
          class_name == "Ljava/io/OutputStreamWriter;" ||
          class_name == "Ljava/io/BufferedWriter;" ||
-         class_name == "Ljava/io/PrintWriter;") &&
+         class_name == "Ljava/io/PrintWriter;" ||
+         class_name == "Ljava/io/BufferedOutputStream;" ||
+         class_name == "Ljava/io/FilterOutputStream;" ||
+         class_name == "Ljava/io/DataOutputStream;" ||
+         class_name == "Ljava/io/PrintStream;") &&
         (method == "write" || method == "append" || method == "flush" ||
          method == "close" || method == "println" || method == "print")) {
         uint32_t wid = (!args.empty() && args[0].type == DalvikType::OBJECT_REF)

@@ -4338,10 +4338,32 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
     // byte-array forms); flush/close answer void. The jdk-law TU-local
     // owner map is unreachable from here — the heap stamp IS the channel.
     // ────────────────────────────────────────────────────────────────────────
+    // ── F-BG-STREAM-CHAIN (ANDROID-RUNTIME-06, com.better.alarm SET_ALARM
+    // workflow): the java.io WRAPPER CONTRACT. AOSP FilterOutputStream
+    // (BufferedOutputStream/DataOutputStream/PrintStream), Writer
+    // (OutputStreamWriter/BufferedWriter) and FilterInputStream store the
+    // wrapped stream in `out` / `in` at construction — that field IS the
+    // chain the jdk write/read arms hop to reach the host file. The
+    // framework ctors are bridged, and the arms below answered void
+    // WITHOUT storing the link, so a write through any wrapper reached no
+    // sink (measured: androidx DataStore's BufferedOutputStream.write/
+    // flush/close STUBBED → the alarm store file was never written → no
+    // AlarmManager.set*). Law: the ctor stores the wrapped stream.
+    const bool fbg_sc_is_output_wrapper =
+        class_name == "Ljava/io/BufferedOutputStream;" ||
+        class_name == "Ljava/io/FilterOutputStream;" ||
+        class_name == "Ljava/io/DataOutputStream;" ||
+        class_name == "Ljava/io/PrintStream;";
+    const bool fbg_sc_is_input_wrapper =
+        class_name == "Ljava/io/BufferedInputStream;" ||
+        class_name == "Ljava/io/FilterInputStream;" ||
+        class_name == "Ljava/io/DataInputStream;" ||
+        class_name == "Ljava/io/InputStreamReader;";
     if (class_name == "Ljava/io/OutputStreamWriter;" ||
         class_name == "Ljava/io/BufferedWriter;" ||
         class_name == "Ljava/io/Writer;" ||
-        class_name == "Ljava/io/OutputStream;") {
+        class_name == "Ljava/io/OutputStream;" ||
+        fbg_sc_is_output_wrapper || fbg_sc_is_input_wrapper) {
         static thread_local uint64_t f752_io_probe = 0;
         if (f752_io_probe++ < 30)
             std::cerr << "[F-NEW-752C-IO] " << class_name << "." << method
@@ -4364,6 +4386,11 @@ bool DalvikExecutionEngine::bridge_domain_io_lang(
             if (f752_up.has_value() && f752_up->type == DalvikType::INT32)
                 heap_.set_object_field(args[0].object_id, "__pb_owner__",
                                        *f752_up);
+            // F-BG-STREAM-CHAIN: store the wrapped stream (AOSP FilterOutputStream.out /
+            // FilterInputStream.in / Writer.out).
+            heap_.set_object_field(args[0].object_id,
+                                   fbg_sc_is_input_wrapper ? "in" : "out",
+                                   args[1]);
             result = DalvikValue::make_void();
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
