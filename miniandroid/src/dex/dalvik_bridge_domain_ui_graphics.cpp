@@ -9954,6 +9954,130 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
             }
+            // ── F-BG-CALC-SET (ANDROID-RUNTIME-06): Calendar.set/add/roll ──
+            // OpenJDK java.util.Calendar: set(field, value) changes ONE
+            // field (a later field read or getTime recomputes the time),
+            // set(year, month, dayOfMonth, hourOfDay[, minute[, second]])
+            // sets several at once, add(field, amount) moves the field and
+            // lets LARGER fields change (25h wraps the day), roll(field,
+            // amount) moves the field WITHOUT changing larger fields. The
+            // arm served get/getTime/setTime only, so every set/add/roll
+            // answered the typed default (measured on com.better.alarm:
+            // AlarmsScheduler's Calendar.set ×8 STUBBED — the trigger time
+            // never left "now"). The calendar model is the millis value
+            // (__cal_millis__, host-zone broken down by field_get).
+            const bool fbgcs_set = method == "set" && args.size() >= 3 &&
+                                   args[1].type == DalvikType::INT32;
+            const bool fbgcs_add =
+                (method == "add" || method == "roll") && args.size() >= 3 &&
+                args[1].type == DalvikType::INT32;
+            if ((fbgcs_set || fbgcs_add) && class_name != "Ljava/util/Date;") {
+                const int64_t ms0 = millis_of(rid);
+                const int32_t sub_ms = (int32_t)(ms0 % 1000);
+                time_t secs0 = (time_t)(ms0 / 1000);
+                struct tm lt {};
+                localtime_r(&secs0, &lt);
+                auto put_field = [&](int32_t field, int32_t value) {
+                    switch (field) {
+                        case 1: lt.tm_year = value - 1900; break;         // YEAR
+                        case 2: lt.tm_mon = value; break;                 // MONTH (0-based)
+                        case 5: lt.tm_mday = value; break;                // DAY_OF_MONTH
+                        case 9: lt.tm_hour = (lt.tm_hour % 12) + (value ? 12 : 0); break;  // AM_PM
+                        case 10: lt.tm_hour = (lt.tm_hour / 12) * 12 + value; break;      // HOUR
+                        case 11: lt.tm_hour = value; break;               // HOUR_OF_DAY
+                        case 12: lt.tm_min = value; break;                // MINUTE
+                        case 13: lt.tm_sec = value; break;                // SECOND
+                        default: break;                                   // others: no millis change
+                    }
+                };
+                auto range_of = [&](int32_t field, int32_t& lo, int32_t& hi) {
+                    switch (field) {
+                        case 2: lo = 0; hi = 11; break;                   // MONTH
+                        case 5: lo = 1; hi = 31; break;                   // DAY_OF_MONTH (approx)
+                        case 10: lo = 0; hi = 11; break;                  // HOUR
+                        case 11: lo = 0; hi = 23; break;                  // HOUR_OF_DAY
+                        case 12: lo = 0; hi = 59; break;                  // MINUTE
+                        case 13: lo = 0; hi = 59; break;                  // SECOND
+                        default: lo = 0; hi = 0; break;
+                    }
+                };
+                if (fbgcs_set) {
+                    if (args.size() >= 7 && args[6].type == DalvikType::INT32 &&
+                        args[2].type == DalvikType::INT32) {
+                        // set(year, month, dayOfMonth, hourOfDay, minute, second)
+                        put_field(1, args[1].int_val); put_field(2, args[2].int_val);
+                        put_field(5, args[3].int_val); put_field(11, args[4].int_val);
+                        put_field(12, args[5].int_val); put_field(13, args[6].int_val);
+                    } else if (args.size() >= 6 && args[5].type == DalvikType::INT32 &&
+                               args[2].type == DalvikType::INT32) {
+                        // set(year, month, dayOfMonth, hourOfDay, minute)
+                        put_field(1, args[1].int_val); put_field(2, args[2].int_val);
+                        put_field(5, args[3].int_val); put_field(11, args[4].int_val);
+                        put_field(12, args[5].int_val);
+                    } else {
+                        // set(field, value)
+                        const int32_t field = args[1].int_val;
+                        const int32_t value = args[2].int_val;
+                        if (field == 14) {  // MILLISECOND
+                            heap_.set_object_field(rid, "__cal_millis__",
+                                DalvikValue::make_long((ms0 / 1000) * 1000 + value));
+                            status = ApiCallTrace::Status::IMPLEMENTED;
+                            result = DalvikValue::make_void();
+                            return true;
+                        }
+                        put_field(field, value);
+                    }
+                } else {
+                    const int32_t field = args[1].int_val;
+                    int32_t amount = 0;
+                    if (args[2].type == DalvikType::INT32) amount = args[2].int_val;
+                    else if (args[2].type == DalvikType::BOOLEAN) amount = args[2].bool_val ? 1 : 0;
+                    const bool is_roll = method == "roll";
+                    const struct tm before = lt;
+                    int32_t lo = 0, hi = 0;
+                    range_of(field, lo, hi);
+                    if (is_roll && hi > lo) {
+                        int32_t cur = 0;
+                        switch (field) {
+                            case 2: cur = lt.tm_mon; break;
+                            case 5: cur = lt.tm_mday; break;
+                            case 10: cur = lt.tm_hour % 12; break;
+                            case 11: cur = lt.tm_hour; break;
+                            case 12: cur = lt.tm_min; break;
+                            case 13: cur = lt.tm_sec; break;
+                            default: break;
+                        }
+                        const int32_t span = hi - lo + 1;
+                        int32_t nv = (cur - lo + amount) % span;
+                        if (nv < 0) nv += span;
+                        put_field(field, lo + nv);
+                    } else {
+                        int32_t cur = 0;
+                        switch (field) {
+                            case 1: cur = lt.tm_year + 1900; break;
+                            case 2: cur = lt.tm_mon; break;
+                            case 5: cur = lt.tm_mday; break;
+                            case 6: cur = lt.tm_yday + 1; break;
+                            case 10: cur = lt.tm_hour % 12; break;
+                            case 11: cur = lt.tm_hour; break;
+                            case 12: cur = lt.tm_min; break;
+                            case 13: cur = lt.tm_sec; break;
+                            default: break;
+                        }
+                        if (field == 6) put_field(5, lt.tm_mday + amount);
+                        else put_field(field, cur + amount);
+                    }
+                    (void)before;
+                }
+                time_t t1 = mktime(&lt);
+                if (t1 != (time_t)-1) {
+                    heap_.set_object_field(rid, "__cal_millis__",
+                        DalvikValue::make_long((int64_t)t1 * 1000 + sub_ms));
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
         }
     }
     // ── ISSUE-609 F-SDF-1: java.text.SimpleDateFormat (OpenJDK law) ──────
