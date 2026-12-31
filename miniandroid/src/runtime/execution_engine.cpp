@@ -20,6 +20,7 @@
 #include "../diagnostics/file_io_trace.h"
 #include "../diagnostics/resource_trace.h"  // S16 §4.4   // IAPK: file-IO provenance (F-NEW-234 wave)
 #include "../diagnostics/execution_failure_trace.h"  // S17 source-level diagnostics
+#include "../diagnostics/crash_entry_class.h"  // F-BG-48: propagation vs app-boundary escape
 #include "../diagnostics/execution_lifecycle.h"  // S20 §2.1/§2.3: 18-stage lifecycle + failure frontier
 #include <cstdlib>                           // CODER7 WAVE-5: MINIANDROID_PKG_STORE
 #include "../storage/data_root.h"           // F-NEW-234: per-package context law
@@ -2452,14 +2453,86 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
         dalvik_engine_.config_.max_instructions = config.max_instructions;
         dalvik_engine_.config_.trace_cap = config.trace_cap;                    // F-107b2
         dalvik_engine_.config_.api_call_trace_cap = config.api_call_trace_cap;  // F-107b2
+        // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ────────────────
+        // Component-name normalization + resolution gate. AOSP
+        // ComponentName.unflattenFromString / `am start -n pkg/.Cls`
+        // expands a leading '.' against the manifest package, and a
+        // component that is NOT in the APK fails the launch (the shell
+        // prints "Error: Activity class ... does not exist") instead of
+        // silently running something else. Without this gate the engine's
+        // "manifest class not found → scan fallback" would launch an
+        // unrelated class and the run would look like a success.
+        std::string fbg22_component = config.launch_component;
+        if (!fbg22_component.empty()) {
+            std::string fbg22_comp = fbg22_component;
+            if (fbg22_comp[0] == '.') {
+                if (result.apk_info.package_name.empty()) {
+                    std::cerr << "[F-BG-22] ERROR: relative component '"
+                              << fbg22_comp << "' with no manifest package"
+                              << std::endl;
+                    result.status = ExecutionStatus::FAILURE;
+                    result.status_message =
+                        "F-BG-22: relative component with no manifest package";
+                    return false;
+                }
+                fbg22_comp = result.apk_info.package_name + fbg22_comp;
+            } else if (fbg22_comp.find('/') != std::string::npos) {
+                // "pkg/cls" (am start -n form) → dotted class
+                const auto slash = fbg22_comp.find('/');
+                std::string pkg = fbg22_comp.substr(0, slash);
+                std::string cls = fbg22_comp.substr(slash + 1);
+                if (!cls.empty() && cls[0] == '.') cls = pkg + cls;
+                else if (cls.find('.') == std::string::npos) cls = pkg + "." + cls;
+                fbg22_comp = cls;
+            }
+            // Existence is validated by the ENGINE after the multi-DEX
+            // class merge (dex_report here is DEX 0 only — a classes2.dex
+            // component would be falsely rejected).
+            fbg22_component = fbg22_comp;
+            std::cerr << "[F-BG-22] component resolved: " << fbg22_comp
+                      << std::endl;
+        }
+        // Propagate the caller-specified launch Intent and let it select
+        // the ENTRY COMPONENT (AOSP `am start -n`). Empty component ⇒ the
+        // manifest launcher activity, exactly as before.
+        dalvik_engine_.config_.launch_action = config.launch_action;
+        dalvik_engine_.config_.launch_component = fbg22_component;
+        dalvik_engine_.config_.launch_package = config.launch_package;
+        dalvik_engine_.config_.launch_categories = config.launch_categories;
+        dalvik_engine_.config_.launch_extras = config.launch_extras;
+        const std::string launch_activity =
+            fbg22_component.empty()
+                ? result.apk_info.main_activity_full
+                : fbg22_component;
+        if (!fbg22_component.empty()) {
+            std::cerr << "[F-BG-22] entry component override: "
+                      << fbg22_component << " (manifest launcher was "
+                      << (result.apk_info.main_activity_full.empty()
+                              ? "<none>"
+                              : result.apk_info.main_activity_full)
+                      << ")" << std::endl;
+        }
         auto dalvik_result = dalvik_engine_.execute_apk_with_activity(
             result.apk_info.apk_path,
             result.dex_report,
-            result.apk_info.main_activity_full,  // EXP-086 P1: pass manifest-provided activity class
+            launch_activity,  // EXP-086 P1 + F-BG-22: manifest or caller component
             config.verbose_logging
         );
         // S20: stash the DEX run's own APK identity for the repro table.
         dalvik_result_apk_sha256_ = dalvik_result.apk_sha256;
+        // ── F-BG-22-LAUNCH-INTENT-1: the launch refused to run ──────────
+        // The engine validates the caller component AFTER the multi-DEX
+        // merge; a missing component is a LAUNCH FAILURE (AOSP: "Activity
+        // class ... does not exist"), never a silent run of something else.
+        if (!fbg22_component.empty() &&
+            dalvik_result.final_status ==
+                dalvik::DalvikExecutionResult::FinalStatus::HALTED_MISSING_METHOD &&
+            dalvik_result.halt_reason.rfind("F-BG-22: component not found", 0) == 0) {
+            std::cerr << "[F-BG-22] " << dalvik_result.halt_reason << std::endl;
+            result.status = ExecutionStatus::FAILURE;
+            result.status_message = dalvik_result.halt_reason;
+            return false;
+        }
 
         // ────────────────────────────────────────────────────────────
         // S135 §16: MISSING-API / stub frontier — every MISSING/ERROR api
@@ -2531,8 +2604,17 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
         // M3 FINDING-016: record the in-flight uncaught exceptions into the
         // TraceEngine NOW (before stage_generate_reports writes crash.log —
         // the final status mapping runs too late for report inclusion).
+        // F-BG-48-CRASHLOG-CLASSIFICATION-1: the ring holds BOTH normal
+        // mid-stack propagation steps ([EXC-UNWIND]) and true app-boundary
+        // escapes ([EXC-UNCAUGHT-TOP]). Labelling every entry
+        // "EXC-UNCAUGHT-TOP" invented uncaught failures out of ordinary
+        // Dalvik unwinding (Kotlin's FlowKt__ReduceKt.first catches its own
+        // AbortFlowException after 8 propagation steps). Classify by the
+        // entry's own marker; the ART honesty metric
+        // (uncaught_in_flight_count_) already counts only boundary escapes.
         for (const auto& entry : dalvik_engine_.uncaught_in_flight_log()) {
-            trace_engine_.record_error("EXC-UNCAUGHT-TOP", entry);
+            trace_engine_.record_error(
+                    diagnostics::classify_uncaught_log_entry(entry), entry);
         }
 
         // EXP-086 Phase 7 (B4 FIX): Drain the Handler/Looper queue after
@@ -2627,9 +2709,19 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             // heap id); register the class on the shadow so the lifecycle
             // dispatcher and the Intent pipeline (G08) share one identity.
             std::string act_class;
+            // F-BG-22-LAUNCH-INTENT-1 reconciliation: with a caller-
+            // specified entry component the engine ran THAT class, not the
+            // manifest launcher. Binding the shadow to the launcher name
+            // gave the HandleSetAlarm object an AlarmsListActivity identity
+            // — its finish() then "resumed" a list activity that never
+            // existed, on the wrong instance (measured: AlarmsListActivity
+            // .getUiStore NPE, Lazy field never initialized).
+            const std::string fbg22_entry = !fbg22_component.empty()
+                                                ? fbg22_component
+                                                : result.apk_info.main_activity_full;
             if (as && as->current_activity_class().empty() &&
-                !result.apk_info.main_activity_full.empty()) {
-                std::string desc = "L" + result.apk_info.main_activity_full + ";";
+                !fbg22_entry.empty()) {
+                std::string desc = "L" + fbg22_entry + ";";
                 for (auto& c : desc)
                     if (c == '.') c = '/';
                 as->set_current_activity(as->current_activity_id(), desc);
@@ -11267,6 +11359,7 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
     int launches = 0;
     int rounds = 0;
     int no_progress = 0;
+    bool fbg_fr_done = false;  // F-BG-DRAIN-FINAL-RESCAN: one rescan per drain
     while (rounds < 512) {
         // G07/G08 boundary: activity transitions requested by drained
         // callbacks apply at THIS boundary (the 497 loop law).
@@ -11302,6 +11395,21 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
                 now866 = hs->virtual_now_ms();
             }
             resumed_bodies += resumed_here;
+            // F-BG-47-DRAIN-PROBE: env-gated, bounded — records the
+            // per-round resume/clock state so the alarm-gate starvation is
+            // measured, not guessed.
+            static const bool fbg47_probe = ::getenv("MINIANDROID_FBG47_DRAIN") != nullptr;
+            static int fbg47_n = 0;
+            if (fbg47_probe && fbg47_n < 24) {
+                ++fbg47_n;
+                std::cerr << "[FBG47-RESUME] round=" << rounds
+                          << " resumed=" << resumed_here
+                          << " vnow=" << hs->virtual_now_ms()
+                          << " next_ready=" << hs->next_ready_ms()
+                          << " earliest_wake=" << (ts ? ts->earliest_yielded_wake_ms() : INT64_MAX)
+                          << " parked=" << (ts && ts->has_yielded_bodies() ? "yes" : "no")
+                          << std::endl;
+            }
         }
 
         if (n > 0 || resumed_here > 0 || launches > 0) {
@@ -11318,7 +11426,33 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
             int64_t wake = (ts && ts->has_yielded_bodies())
                                ? ts->earliest_yielded_wake_ms()
                                : INT64_MAX;
+            // ── F-BG-47-PARK-POLL-SKIP (ANDROID-RUNTIME-06) ────────────
+            // A body parked at exactly now+1 is a 1ms POLL spin, not a
+            // deadline: the async-appender take() law re-parks it every
+            // millisecond. Treating that as the next gate made the drain
+            // creep 1ms per round and burn the 512-round storm budget long
+            // before a real deadline could come due — measured on
+            // com.better.alarm: 8 resumes/round, virtual_now=512ms after
+            // 512 rounds while the armed alarm waited at due_virtual=19995,
+            // so [ALARM-FIRE] never ran. A 1ms park is a yield; the real
+            // gate is the next Handler deadline or the next alarm.
+            if (wake <= now + 1) wake = INT64_MAX;
             int64_t gate = (next < wake) ? next : wake;
+            // ── F-BG-DRAIN-FINAL-RESCAN (ANDROID-RUNTIME-06) ───────────
+            // Parked worker bodies get ONE rescan when nothing else is
+            // due inside the window. F-BG-47-PARK-POLL-SKIP (above)
+            // retired the 1ms re-scan that used to let a worker pick up
+            // work dispatched after it parked; without a rescan that work
+            // waited forever (measured on com.better.alarm: the datastore
+            // collector woken after the store write never re-ran, so
+            // AlarmsScheduler.replaceAlarm never saw the new alarm). The
+            // rescan is bounded: once per drain, no clock advance.
+            if (gate > deadline_ms && ts && ts->has_yielded_bodies() &&
+                !fbg_fr_done) {
+                fbg_fr_done = true;
+                ts->wake_all_yielded(now);
+                continue;
+            }
             if (gate > deadline_ms) break;  // nothing fires inside the window
             if (gate > now) {
                 hs->advance_virtual(gate - now);

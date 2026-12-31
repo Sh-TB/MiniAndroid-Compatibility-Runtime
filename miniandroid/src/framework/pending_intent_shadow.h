@@ -216,6 +216,18 @@ public:
     /// law dispatches through the intent, never through the heap id.
     uint32_t live_intent_oid(uint32_t pi_oid) const;
     /// The AlarmManager.set* dispatch law (called from dispatch()).
+    // F-BG-47-ALARM-MAP-1 (ANDROID-RUNTIME-06): the ONE trigger→virtual
+    // mapping law, exposed as a pure function so the temporal contract is
+    // testable with a controlled wall clock (tests/fbg47_alarm_virtual_time_test.cpp)
+    // instead of being trapped inside the dispatch arm.
+    // delay = trigger - primary, reconciled against the secondary clock
+    // family when the primary reading would put the trigger outside
+    // [now, now + horizon]; a trigger already past on both clocks answers 0
+    // (fire at the next gate). The caller adds virtual_now.
+    static int64_t alarm_delay_ms(int64_t trigger_ms, int64_t primary_now_ms,
+                                  int64_t secondary_now_ms);
+    static constexpr int64_t kAlarmHorizonMs = 1000LL * 60 * 60 * 24 * 100;  // 100d
+
     CallResult schedule_alarm_from_ctx(const CallContext& ctx);
 
 private:

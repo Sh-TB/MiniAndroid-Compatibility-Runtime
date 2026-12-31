@@ -531,6 +531,40 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             args[0].type == DalvikType::OBJECT_REF &&
             args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
             const uint32_t s24_obj = args[0].object_id;
+            // ── F-SUBLIST-VIEW-GUARD (#599 comment 8232476165): a subList
+            // view box is classed Ljava/util/ArrayList; and carries the view
+            // marker (__sublist_parent__ / __sublist_off__ / __sublist_to__).
+            // Its OWN store is empty by design — every element face must
+            // resolve against the parent window (the CollectionShadow
+            // SubList redirect), never against the box. Pre-fix this block
+            // answered size()==0 / get() out of bounds / clear() no-op from
+            // the empty box whenever the call reached the bridge (the
+            // interface-keyed call sites the registry does not claim).
+            // OpenJDK AbstractList.subList: a backed view — reads and
+            // structural writes through the view act on the parent window.
+            if (s24_list_family && shadow_registry_) {
+                auto sl_marker = heap_.get_object_field(s24_obj,
+                                                        "__sublist_parent__");
+                const bool sl_is_view =
+                    sl_marker.has_value() &&
+                    (sl_marker->type == DalvikType::INT32 ||
+                     sl_marker->type == DalvikType::INT64) &&
+                    sl_marker->int_val != 0;
+                // The marker test AND subList() itself (a window law the
+                // shadow owns) delegate; an ordinary list's cursor faces
+                // keep the S24 slot-cursor law unchanged.
+                if (sl_is_view || method == "subList") {
+                    DalvikValue sl_res;
+                    ApiCallTrace::Status sl_st = ApiCallTrace::Status::STUBBED;
+                    if (try_shadow_dispatch(class_name, method, args, sl_res,
+                                            sl_st) &&
+                        sl_st == ApiCallTrace::Status::IMPLEMENTED) {
+                        result = sl_res;
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                }
+            }
             // ── S27-W5 (the dual-store completion): ONE element, BOTH
             // conventions. The CollectionShadow store (the ui_graphics
             // mutation arms — shadow add()/F721 addAll) and the S24-W2
@@ -2047,8 +2081,11 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // builds (negative input = DateTimeException, OpenJDK contract).
     if (class_name == "Ljava/time/Instant;") {
         if (method == "now") {
-            auto now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::system_clock::now().time_since_epoch()).count();
+            // F-BG-47-WALLCLOCK-ONE-AUTHORITY-1: same deterministic wall
+            // clock as System.currentTimeMillis (see the Calendar law in
+            // dalvik_bridge_domain_ui_graphics.cpp for the measured alarm
+            // consequence of the two clocks disagreeing).
+            auto now_ms = w23_wall_now_or_anchor();
             uint32_t oid = heap_.allocate("Ljava/time/Instant;", pc_,
                 call_stack_.empty() ? 0 : call_stack_.top().frame_id);
             heap_.set_object_field(oid, "__epoch_milli__",
@@ -2140,10 +2177,10 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 }
                 nano_of_day = nod;
             } else {  // now() — same wall-clock source as the
-                      // System.currentTimeMillis law (EXP-043).
-                auto now = std::chrono::system_clock::now();
-                auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                    now.time_since_epoch()).count();
+                      // System.currentTimeMillis law (EXP-043); the host
+                      // clock leak is closed by F-BG-47-WALLCLOCK-ONE-
+                      // AUTHORITY-1.
+                auto ms = w23_wall_now_or_anchor();
                 int64_t tod_ms = ((ms % 86400000LL) + 86400000LL) % 86400000LL;
                 nano_of_day = tod_ms * 1000000LL;
             }
@@ -4697,6 +4734,24 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             uint64_t park_work = drain_park_queues_bounded("park");
             if (enclosing_drain_depth >= 1)
                 park_drain_last_depth_ = enclosing_drain_depth;
+            // F-BG-UNPARK: a permit granted while this worker was running
+            // makes its next park return immediately (AOSP LockSupport).
+            if (park_drain_last_depth_ >= 1 && shadow_registry_) {
+                auto* fbgu_ps =
+                    shadow_registry_->find_as<framework::ThreadShadow>();
+                const uint32_t fbgu_self =
+                    fbgu_ps ? fbgu_ps->active_drained_thread_raw() : 0;
+                if (fbgu_self && fbgu_ps->take_park_permit(fbgu_self)) {
+                    static thread_local uint64_t fbgu_pl = 0;
+                    if (fbgu_pl++ < 12)
+                        std::cerr << "[F-BG-UNPARK] park o" << fbgu_self
+                                  << " returned immediately (permit)"
+                                  << std::endl;
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_void();
+                    return true;
+                }
+            }
             if (park_drain_last_depth_ >= 1 && park_work == 0) {
                 park_yield_pending_ = true;
                 // AOSP LockSupport.park law: the thread stays suspended
@@ -4733,8 +4788,34 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             return true;
         }
         if (method == "unpark" || method == "unparkInternal") {
-            // Serialized engine: there is no suspended host thread to unpark;
-            // the park side observes completion through the drain instead.
+            // ── F-BG-UNPARK (ANDROID-RUNTIME-06, issue #806 follow-up) ──
+            // AOSP LockSupport.unpark(thread) wakes a parked thread (or
+            // grants a permit). The arm was a no-op, so a task dispatched
+            // to a PARKED worker never ran: kotlinx CoroutineScheduler
+            // signalWork → unpark(worker). Measured on com.better.alarm:
+            // the datastore collector woken after the store write never
+            // re-ran, so AlarmsScheduler.replaceAlarm saw no new alarm.
+            if (args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF &&
+                args[1].object_id != 0 && shadow_registry_) {
+                auto* fbgu_ts =
+                    shadow_registry_->find_as<framework::ThreadShadow>();
+                auto* fbgu_hs =
+                    shadow_registry_->find_as<framework::HandlerShadow>();
+                if (fbgu_ts) {
+                    const int64_t fbgu_now =
+                        fbgu_hs ? fbgu_hs->virtual_now_ms() : 0;
+                    const bool fbgu_woke =
+                        fbgu_ts->wake_yielded(args[1].object_id, fbgu_now);
+                    static thread_local uint64_t fbgu_log = 0;
+                    if (fbgu_log++ < 12)
+                        std::cerr << "[F-BG-UNPARK] unpark o"
+                                  << args[1].object_id << " parked_woke="
+                                  << (fbgu_woke ? 1 : 0) << " permit_granted="
+                                  << (fbgu_woke ? 0 : 1) << " caller="
+                                  << current_class_ << "." << current_method_
+                                  << std::endl;
+                }
+            }
             status = ApiCallTrace::Status::IMPLEMENTED;
             result = DalvikValue::make_void();
             return true;
@@ -5275,6 +5356,71 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
         result = DalvikValue::make_object(
             f806_view,
             "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // ── F-BG-27-CHM-ENTRYSET-1 (ANDROID-RUNTIME-06) ────────────────────
+    // ConcurrentHashMap.entrySet() had NO law: the CHM family served
+    // keySet() (F-NEW-806) only, so entrySet() fell to the typed default
+    // NULL and the caller's for-each died at its first Set.iterator().
+    // Live kill: logback LoggerContext.putProperties pc=4 iterates the
+    // property map's entrySet() — the map is a ConcurrentHashMap
+    // ([F527-HMAP] …ConcurrentHashMap.put … caller=LoggerContext.<init>),
+    // so this is the frame behind the AndroidContextUtil.setupProperties
+    // NPE that aborts HandleSetAlarm before AlarmManager.set*.
+    // Law (OpenJDK ConcurrentHashMap.entrySet): a non-null Set of Map.Entry;
+    // entries iterate as AbstractMap$SimpleImmutableEntry (key/value heap
+    // fields, answered by the live F-C4-576 family). The view carries the
+    // engine array contract (__array_length__ + array[N]) so the generic
+    // array-iterator law drives it.
+    if (class_name.find("ConcurrentHashMap") != std::string::npos &&
+        method == "entrySet") {
+        uint32_t fbg27_map = (!args.empty() &&
+                              args[0].type == DalvikType::OBJECT_REF)
+                                 ? args[0].object_id : 0;
+        std::vector<std::pair<std::string, DalvikValue>> fbg27_entries;
+        auto* fbg27_obj = fbg27_map ? heap_.get(fbg27_map) : nullptr;
+        if (fbg27_obj) {
+            for (auto& kv : fbg27_obj->fields) {
+                const std::string& fn = kv.first;
+                if (fn.rfind("__", 0) == 0) continue;
+                if (fn.rfind("array[", 0) == 0) continue;
+                if (kv.second.type == DalvikType::UNINITIALIZED) continue;
+                fbg27_entries.push_back({fn, kv.second});
+            }
+        }
+        std::sort(fbg27_entries.begin(), fbg27_entries.end(),
+                  [](auto& a, auto& b) { return a.first < b.first; });
+        uint32_t fbg27_view = heap_.allocate(
+            "Ljava/util/concurrent/ConcurrentHashMap$EntrySetView;", pc_, 0);
+        heap_.set_object_field(fbg27_view, "__array_length__",
+                               DalvikValue::make_int(
+                                   (int32_t)fbg27_entries.size()));
+        heap_.set_object_field(fbg27_view, "__iterator_pos__",
+                               DalvikValue::make_int(0));
+        for (size_t i = 0; i < fbg27_entries.size(); ++i) {
+            uint32_t eid = heap_.allocate(
+                "Ljava/util/AbstractMap$SimpleImmutableEntry;", pc_, 0);
+            heap_.set_object_field(
+                eid, "key", DalvikValue::make_string(fbg27_entries[i].first, 1));
+            heap_.set_object_field(eid, "value", fbg27_entries[i].second);
+            heap_.set_object_field(
+                fbg27_view, "array[" + std::to_string(i) + "]",
+                DalvikValue::make_object(
+                    eid, "Ljava/util/AbstractMap$SimpleImmutableEntry;"));
+        }
+        {
+            static thread_local uint64_t fbg27_n = 0;
+            if (fbg27_n < 40) { ++fbg27_n;
+                std::cerr << "[F-BG-27] CHM.entrySet map=o" << fbg27_map
+                          << " view=o" << fbg27_view
+                          << " n=" << fbg27_entries.size()
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc_ << std::endl; }
+        }
+        result = DalvikValue::make_object(
+            fbg27_view,
+            "Ljava/util/concurrent/ConcurrentHashMap$EntrySetView;");
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
@@ -8472,12 +8618,19 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             }
         }
     }
+    // F-BG-STREAM-CHAIN: the buffered/filter/printer OUTPUT wrappers join
+    // the write family — their `out` link (set by the io-domain ctor law)
+    // is resolved to the host writer by the wrapper-hop walk below.
     if ((class_name == "Ljava/io/FileOutputStream;" ||
          class_name == "Ljava/io/FileWriter;" ||
          class_name == "Ljava/io/OutputStream;" ||
          class_name == "Ljava/io/OutputStreamWriter;" ||
          class_name == "Ljava/io/BufferedWriter;" ||
-         class_name == "Ljava/io/PrintWriter;") &&
+         class_name == "Ljava/io/PrintWriter;" ||
+         class_name == "Ljava/io/BufferedOutputStream;" ||
+         class_name == "Ljava/io/FilterOutputStream;" ||
+         class_name == "Ljava/io/DataOutputStream;" ||
+         class_name == "Ljava/io/PrintStream;") &&
         (method == "write" || method == "append" || method == "flush" ||
          method == "close" || method == "println" || method == "print")) {
         uint32_t wid = (!args.empty() && args[0].type == DalvikType::OBJECT_REF)

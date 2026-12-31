@@ -2163,6 +2163,46 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
     // List operations
     if (m == "add") {
         // add(item) or add(index, item)
+        // ── F-SUBLIST-VIEW-GUARD (#599): a view box's add() is BACKED — the
+        // element is inserted into the PARENT at the window offset and the
+        // view's end moves with it (OpenJDK SubList.add). Before this guard
+        // the generic arm appended to the view's own (empty) state and the
+        // parent never grew.
+        int32_t vg_p = 0, vg_off = 0, vg_to = -1;
+        if (heap_ && obj_id != 0 &&
+            heap_->get_object_int_field(obj_id, "__sublist_parent__", vg_p) &&
+            vg_p != 0 &&
+            heap_->get_object_int_field(obj_id, "__sublist_off__", vg_off)) {
+            auto* vg_ps = get_or_create(static_cast<uint32_t>(vg_p));
+            if (vg_ps && !vg_ps->is_map) {
+                if (!heap_->get_object_int_field(obj_id, "__sublist_to__", vg_to) || vg_to < 0)
+                    vg_to = static_cast<int32_t>(vg_ps->elements.size());
+                int32_t vg_at = vg_to - vg_off;
+                if (ctx.args.size() >= 2) {
+                    vg_at = ctx.arg_as_int(0, -1);
+                    if (vg_at < 0 || vg_at > vg_to - vg_off)
+                        return CallResult::handled_exception(
+                            "Ljava/lang/IndexOutOfBoundsException;",
+                            "Index: " + std::to_string(vg_at) + ", Size: " +
+                                std::to_string(vg_to - vg_off));
+                }
+                const int32_t vg_ai = vg_off + vg_at;
+                uint32_t vg_item = ctx.arg_as_object(ctx.args.size() >= 2 ? 1 : 0, 0);
+                uint8_t vg_kind = 2;
+                int32_t vg_ival = 0;
+                std::string vg_sval;
+                lawb_classify_arg(ctx.args[ctx.args.size() >= 2 ? 1 : 0], vg_item, vg_kind, vg_ival, vg_sval);
+                auto vg_ins = [&](auto& vec, auto val) {
+                    vec.insert(vec.begin() + std::min<int32_t>(vg_ai, static_cast<int32_t>(vec.size())), val);
+                };
+                vg_ins(vg_ps->elements, vg_item);
+                vg_ins(vg_ps->elem_kinds, vg_kind);
+                vg_ins(vg_ps->elem_strings, vg_sval);
+                vg_ins(vg_ps->elem_ints, vg_ival);
+                heap_->set_object_int_field(obj_id, "__sublist_to__", vg_to + 1);
+                return CallResult::handled_bool(true);
+            }
+        }
         auto* state = get_or_create(obj_id);
         if (ctx.args.size() >= 2) {
             // add(index, item)
@@ -2477,9 +2517,16 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 n = f948_alen;
             }
         }
-        // OpenJDK AbstractList.subList bounds law: outOfRange(from, to, size)
-        // throws IndexOutOfBoundsException (from < 0, to > size, from > to).
-        if (from < 0 || to > n || from > to)
+        // OpenJDK AbstractList.subList bounds law: from > to throws
+        // IllegalArgumentException ("fromIndex(x) > toIndex(y)"); any other
+        // out-of-range pair throws IndexOutOfBoundsException (OpenJDK 21
+        // oracle: tests/fixtures/sublist/SubListOracle.java).
+        if (from > to)
+            return CallResult::handled_exception(
+                "Ljava/lang/IllegalArgumentException;",
+                "fromIndex(" + std::to_string(from) + ") > toIndex(" +
+                    std::to_string(to) + ")");
+        if (from < 0 || to > n)
             return CallResult::handled_exception(
                 "Ljava/lang/IndexOutOfBoundsException;",
                 "subList(" + std::to_string(from) + ", " +
@@ -2619,7 +2666,20 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                     return CallResult::handled_exception(
                         "Ljava/lang/IndexOutOfBoundsException;",
                         "subList.remove(" + std::to_string(ri) + ")");
-                return lawa_remove_index(*ps, ai);
+                // F-SUBLIST-VIEW-GUARD (#599): a removal through the view
+                // shrinks the view as well as the parent (OpenJDK SubList).
+                CallResult vg_rr = lawa_remove_index(*ps, ai);
+                heap_->set_object_int_field(obj_id, "__sublist_to__", sto - 1);
+                return vg_rr;
+            }
+            // ── F-SUBLIST-VIEW-GUARD (#599): clear() through a view removes
+            // exactly the window from the parent and empties the view
+            // (OpenJDK SubList.removeRange).
+            if (m == "clear") {
+                for (int32_t ck = 0; ck < sto - slo; ++ck)
+                    lawa_remove_index(*ps, slo);
+                heap_->set_object_int_field(obj_id, "__sublist_to__", slo);
+                return CallResult::handled_void();
             }
             // Unknown face on a view box: decline loudly — the registry
             // falls through instead of corrupting the parent store.
@@ -4933,6 +4993,17 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                           << " caller=" << ctx.caller << std::endl;
             }
             std::string key = map_key_value_law(ctx, 0, heap_);
+
+            // F-BG-38: remember the original boxed key so entrySet() can hand
+            // back a real Character/Integer instead of the normalized string.
+            if (ctx.args[0].kind == CallContext::Arg::Kind::OBJECT &&
+                ctx.args[0].object_id != 0 && heap_ != nullptr) {
+                std::string kcls;
+                if (heap_->get_object_class(ctx.args[0].object_id, kcls)) {
+                    state->map_key_oids[key] = ctx.args[0].object_id;
+                    state->map_key_classes[key] = kcls;
+                }
+            }
             // F-089 diagnostics (bounded): Map.put visibility for the
             // navigation registration chain (dooz "composable" frontier).
             {
@@ -5162,6 +5233,20 @@ CallResult CollectionShadow::dispatch(const CallContext& ctx) {
                 } else if (!k.empty()) {
                     k_payload = k;
                     k_is_str = true;
+                }
+                // F-BG-38: if this key came from a boxed object, hand the
+                // ENTRY the real box (class + value), not the normalized
+                // "int:<v>" string — the consumer casts to Character/Integer.
+                if (k_oid == 0 && k_is_str) {
+                    auto oid_it = src->map_key_oids.find(k);
+                    if (oid_it != src->map_key_oids.end() && oid_it->second != 0) {
+                        k_oid = oid_it->second;
+                        auto cls_it = src->map_key_classes.find(k);
+                        k_payload = (cls_it != src->map_key_classes.end())
+                                        ? cls_it->second
+                                        : std::string("Ljava/lang/Object;");
+                        k_is_str = false;
+                    }
                 }
                 uint32_t e_id = heap_->allocate("Ljava/util/Map$Entry;");
                 heap_->set_object_ref_field(e_id, "__entry_key__", k_oid,
@@ -7759,7 +7844,22 @@ CallResult IntentShadow::dispatch(const CallContext& ctx) {
             if (val.kind == CallContext::Arg::Kind::STRING) {
                 pi->extras_string[k] = val.string_val;
             } else if (val.kind == CallContext::Arg::Kind::INT) {
-                pi->extras_int[k] = val.int_val;
+                // ── F-BG-18-PUTBOOL-1 (ANDROID-RUNTIME-06): AOSP stores an
+                // extra by the INVOKED overload — putExtra(String, boolean)
+                // stores a Boolean, putExtra(String, int) an Integer. The
+                // engine's #705 BOOLEAN-ARG law remaps a Dalvik Z register to
+                // Kind::INT (both payloads), so the value kind alone cannot
+                // tell the overloads apart: before this law putExtra(k, true)
+                // landed in the int table and getBooleanExtra(k) answered the
+                // default (false) — the reported defect. The call-site
+                // prototype (DEX method reference) decides when present; an
+                // INT value with no prototype keeps the int table.
+                const bool fbg18_z_proto =
+                    ctx.descriptor.rfind("(Ljava/lang/String;Z)", 0) == 0;
+                if (fbg18_z_proto)
+                    pi->extras_bool[k] = (val.int_val != 0 || val.bool_val);
+                else
+                    pi->extras_int[k] = val.int_val;
             } else if (val.kind == CallContext::Arg::Kind::BOOL) {
                 pi->extras_bool[k] = val.bool_val;
             } else if (val.kind == CallContext::Arg::Kind::LONG) {
@@ -7847,6 +7947,28 @@ CallResult IntentShadow::dispatch(const CallContext& ctx) {
         auto it = pi->extras_string.find(k);
         if (it != pi->extras_string.end()) return CallResult::handled_string(it->second);
         return CallResult::handled_null();
+    }
+    // ── F-BG-22 follow-up (ANDROID-RUNTIME-06): Intent.hasExtra(String) ──
+    // AOSP Intent.hasExtra: true iff an extra of that name was put. The
+    // method had no arm, so the typed default answered false for EVERY
+    // name — Better Alarm's HandleSetAlarm.onCreate (pc=38) branches on
+    // hasExtra(EXTRA_SKIP_UI) and took the wrong arm (measured on
+    // bd6452ed + the F-BG-22 launch Intent).
+    if (m == "hasExtra") {
+        std::string k = ctx.arg_as_string(0);
+        return CallResult::handled_bool(pi->extras_string.count(k) > 0 ||
+                                        pi->extras_int.count(k) > 0 ||
+                                        pi->extras_bool.count(k) > 0);
+    }
+    // ── F-BG-18 follow-up (ANDROID-RUNTIME-06): Intent.removeExtra(String) ─
+    // AOSP: removes the extra of that name from every typed table and is a
+    // no-op for an absent name; answers the Intent itself.
+    if (m == "removeExtra") {
+        std::string k = ctx.arg_as_string(0);
+        pi->extras_string.erase(k);
+        pi->extras_int.erase(k);
+        pi->extras_bool.erase(k);
+        return CallResult::handled_object(ctx.receiver_id, "Landroid/content/Intent;");
     }
     if (m == "getIntExtra") {
         std::string k = ctx.arg_as_string(0);
@@ -8606,6 +8728,57 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                     if (auto pi = ish->get_or_create_intent(intent_id)) {
                         if (pi->action.empty()) {
                             pi->action = "android.intent.action.MAIN";
+                        }
+                        // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ──
+                        // The caller-specified launch Intent (am start -a
+                        // ACTION -n COMP --ei ...). Applied ONCE, on the
+                        // synthetic launch intent only: AOSP hands the
+                        // caller's Intent to the component and the app owns
+                        // mIntent from then on (a later setIntent() must
+                        // win, and a spec re-apply would clobber it).
+                        // An empty spec leaves the ACTION_MAIN law above
+                        // byte-identical — the launcher corpus path.
+                        if (take_launch_spec_apply()) {
+                            const auto& spec = launch_spec_;
+                            if (!spec.action.empty())
+                                pi->action = spec.action;
+                            if (!spec.component_class.empty())
+                                pi->component_class = spec.component_class;
+                            if (!spec.component_package.empty())
+                                pi->component_package =
+                                    spec.component_package;
+                            for (const auto& c : spec.categories) {
+                                bool have = false;
+                                for (const auto& e : pi->categories)
+                                    if (e == c) { have = true; break; }
+                                if (!have) pi->categories.push_back(c);
+                            }
+                            for (const auto& [k, v] : spec.extras_int)
+                                pi->extras_int[k] = v;
+                            // Reconciled on main's extras model: the
+                            // runtime stores extras at int32 width
+                            // (putExtra(String,long) → extras_int cast,
+                            // getLongExtra widens back — see the F-723
+                            // law note below); the carrier's base kept a
+                            // separate extras_long map that main lacks.
+                            for (const auto& [k, v] : spec.extras_long)
+                                pi->extras_int[k] = static_cast<int32_t>(v);
+                            for (const auto& [k, v] : spec.extras_string)
+                                pi->extras_string[k] = v;
+                            for (const auto& [k, v] : spec.extras_bool)
+                                pi->extras_bool[k] = v;
+                            std::cerr
+                                << "[F-BG-22] launch Intent applied: action="
+                                << pi->action << " component="
+                                << (pi->component_class.empty()
+                                        ? "<none>"
+                                        : pi->component_class)
+                                << " extras i=" << spec.extras_int.size()
+                                << " l=" << spec.extras_long.size()
+                                << " s=" << spec.extras_string.size()
+                                << " z=" << spec.extras_bool.size()
+                                << " cats=" << spec.categories.size()
+                                << std::endl;
                         }
                     }
                 }

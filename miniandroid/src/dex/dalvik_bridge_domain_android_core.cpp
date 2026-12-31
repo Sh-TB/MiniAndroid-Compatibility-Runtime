@@ -11,6 +11,7 @@
 #include "dex/dalvik_bridge_frame.h"
 #include "../resources/res_id.h"  // S16 #767 (IWYU): DensityContext + complex-dimension laws
 #include "../framework/styled_spans.h"  // F-NEW-887 (S44): the shared span law
+#include "../storage/data_root.h"  // F-BG-06: per-component storage context
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
 #include "shadow_threading.h"
@@ -46,12 +47,12 @@ void DalvikExecutionEngine::c7_run_bind(ServiceInstance& svc,
             : DalvikValue::make_null();
     if (svc.do_rebind) {
         DalvikValue rb_ignore;
-        invoke_lifecycle_method(svc.oid, svc.cls, "onRebind", {iarg},
+        invoke_service_method(svc, "onRebind", {iarg},
                                 rb_ignore);
         svc.do_rebind = false;
     } else {
         DalvikValue binder;
-        bool has_bind = invoke_lifecycle_method(svc.oid, svc.cls, "onBind",
+        bool has_bind = invoke_service_method(svc, "onBind",
                                                 {iarg}, binder);
         if (has_bind && binder.type == DalvikType::OBJECT_REF &&
             binder.object_id != 0) {
@@ -1182,8 +1183,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                                   "Landroid/content/Intent;")
                             : DalvikValue::make_null();
                     DalvikValue c7_ub;
-                    bool c7_has_unbind = invoke_lifecycle_method(
-                        svc.oid, svc.cls, "onUnbind", {c7_bint}, c7_ub);
+                    bool c7_has_unbind = invoke_service_method(svc, "onUnbind", {c7_bint}, c7_ub);
                     bool c7_unbind_true =
                         c7_has_unbind && dalvik_bool_value(c7_ub);
                     if (c7_unbind_true) {
@@ -1194,7 +1194,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                             current_class_ + "." + current_method_);
                     } else if (!svc.started) {
                         DalvikValue ignore;
-                        invoke_lifecycle_method(svc.oid, svc.cls, "onDestroy",
+                        invoke_service_method(svc, "onDestroy",
                                                 {}, ignore);
                         svc.destroyed = true;
                         miniandroid::diagnostics::FileIoTrace::instance().record(
@@ -1440,6 +1440,11 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         };
         if (svc.oid == 0) {
             svc.cls = target_desc;
+            // ── F-BG-07: the service's owning package (store package for a
+            // foreign component, else the running package) — its callbacks
+            // run inside that storage context.
+            svc.package = foreign_owner_package(target_desc);
+            if (svc.package.empty()) svc.package = package_name_;
             svc.oid = heap_.allocate(target_desc, pc_, 0);
             // ── F-C4-541 (4APP4 W2, Coder-4): SERVICE newInstance() LAW ──
             // AOSP ActiveServices/LoadedApk: a manifest service is
@@ -1466,7 +1471,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 std::getenv("MINIANDROID_SVC_INIT_LAW")[0] != '0';
             if (svc_init_law_on) {
                 DalvikValue ctor_ret;
-                invoke_lifecycle_method(svc.oid, svc.cls, "<init>", {},
+                invoke_service_method(svc, "<init>", {},
                                         ctor_ret);
                 miniandroid::diagnostics::FileIoTrace::instance().record(
                     "SVC-INIT", svc.cls, true,
@@ -1549,7 +1554,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 return true;
             }
             if (!svc.created) {
-                invoke_lifecycle_method(svc.oid, svc.cls, "onCreate", {}, ignore);
+                invoke_service_method(svc, "onCreate", {}, ignore);
                 svc.created = true;
             }
             // F-W3-SVCTIMING: run the BIND inline (the binder is captured
@@ -1585,7 +1590,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         if (method == "startForegroundService")
             svc.fgs_needs_foreground = true;
         if (!svc.created) {
-            invoke_lifecycle_method(svc.oid, svc.cls, "onCreate", {}, ignore);
+            invoke_service_method(svc, "onCreate", {}, ignore);
             svc.created = true;
             miniandroid::diagnostics::FileIoTrace::instance().record(
                 "SVC-START", svc.cls, true, "onCreate delivered",
@@ -1607,7 +1612,7 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
             }
         }
         DalvikValue osc_ret;
-        invoke_lifecycle_method(svc.oid, svc.cls, "onStartCommand",
+        invoke_service_method(svc, "onStartCommand",
                                 {intent_arg,
                                  DalvikValue::make_int(0),
                                  DalvikValue::make_int(svc.last_start_id)},
@@ -3205,6 +3210,12 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                     DalvikValue c7_xign;
                     DalvikExecutionResult c7_xctor;
                     std::vector<DalvikValue> c7_xctor_args{c7_xrobj};
+                    // ── F-BG-06 (ANDROID-RUNTIME-06): cross-package
+                    // receiver STORAGE CONTEXT. AOSP runs the foreign
+                    // component inside ITS LoadedApk: getContext().
+                    // getFilesDir()/getSharedPreferences()/openOrCreateDatabase
+                    // resolve to the receiver's package, never the sender's.
+                    Storage::ContextPackageScope fbg06_scope(c7_xr.pkg);
                     try_recursive_invoke(desc, "<init>", c7_xctor_args,
                                          c7_xign, c7_xctor, "");
                     DalvikExecutionResult c7_xtmp;
@@ -4159,12 +4170,31 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
     // ────────────────────────────────────────────────────────────────────
     if (class_name == "Ljava/util/regex/Pattern;" && method == "compile" &&
         !args.empty()) {
-        // static: args[0] = regex string
+        // static: args[0] = regex string, args[1] = flags (Pattern.compile
+        // (String,int) — OpenJDK's two-arg overload).
         std::string rx = args[0].type == DalvikType::STRING_REF
                              ? std::string(args[0].string_val)
                              : std::string();
         uint32_t pid = heap_.allocate("Ljava/util/regex/Pattern;", pc_, 0);
         heap_.set_object_field(pid, "regex", DalvikValue::make_string(rx, 0));
+        // ── F-BG-23-REGEX-FLAGS-1 (ANDROID-RUNTIME-06) ──────────────────
+        // The flags argument was DROPPED: Pattern.compile(String,int) hit
+        // the same arm as the one-arg overload and the flags were never
+        // recorded, so Matcher ran case-SENSITIVE std::regex for a
+        // CASE_INSENSITIVE pattern. Live kill (Better Alarm 3.15.04, the
+        // F-BG-22 SET_ALARM workflow): logback's static
+        // FILE_SIZE_PATTERN = Pattern.compile("([0-9]+)\s*(|kb|mb|gb)",
+        // CASE_INSENSITIVE) then rejected the app's own "800KB" setting →
+        // FileSize.valueOf threw IllegalArgumentException → the Koin
+        // logger module failed to instantiate → getLogger() threw
+        // InstanceCreationException → HandleSetAlarm.createNewAlarmFromIntent
+        // aborted before AlarmManager.set*. Pattern flags are stored so
+        // matcher() can carry them onto the Matcher (OpenJDK Matcher keeps
+        // the parent Pattern's flags).
+        int32_t pflags = 0;
+        if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+            pflags = args[1].int_val;
+        heap_.set_object_field(pid, "flags", DalvikValue::make_int(pflags));
         result = DalvikValue::make_object(pid, "Ljava/util/regex/Pattern;");
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
@@ -4250,6 +4280,16 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         }
         uint32_t mid = heap_.allocate("Ljava/util/regex/Matcher;", pc_, 0);
         heap_.set_object_field(mid, "regex", DalvikValue::make_string(rx, 0));
+        // F-BG-23-REGEX-FLAGS-1: OpenJDK Matcher inherits the parent
+        // Pattern's flags — copy them so find()/matches() build the same
+        // engine semantics the pattern was compiled with.
+        {
+            int32_t mflags = 0;
+            auto pf = heap_.get_object_field(args[0].object_id, "flags");
+            if (pf.has_value() && pf->type == DalvikType::INT32)
+                mflags = pf->int_val;
+            heap_.set_object_field(mid, "flags", DalvikValue::make_int(mflags));
+        }
         heap_.set_object_field(mid, "input",
                                DalvikValue::make_string(matcher_input, 0));
         heap_.set_object_field(mid, "search_pos", DalvikValue::make_int(0));
@@ -4308,6 +4348,8 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
         get_str("regex", rx);
         get_str("input", input);
         int32_t search_pos = 0, append_pos = 0, m_start = -1, m_end = -1;
+        int32_t mflags = 0;  // F-BG-23-REGEX-FLAGS-1: parent Pattern flags
+        get_int("flags", mflags);
         get_int("search_pos", search_pos);
         get_int("append_pos", append_pos);
         get_int("match_start", m_start);
@@ -4436,7 +4478,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                 if (method == "find") {
                     if (!rx.empty() && search_pos <= static_cast<int32_t>(input.size())) {
                         std::string tail = input.substr(search_pos);
-                        std::regex re(rx, std::regex::ECMAScript);
+                        // F-BG-23-REGEX-FLAGS-1: Pattern.CASE_INSENSITIVE
+                        // (0x02) → std::regex::icase. Other flags keep the
+                        // pre-law semantics (ECMAScript default).
+                        std::regex re(rx, std::regex::ECMAScript |
+                                              ((mflags & 0x02)
+                                                   ? std::regex::icase
+                                                   : std::regex::ECMAScript));
                         std::smatch m2;
                         matched = std::regex_search(tail, m2, re);
                         if (matched) {
@@ -4471,7 +4519,13 @@ bool DalvikExecutionEngine::bridge_domain_android_core(
                     }
                 } else {
                     if (!rx.empty()) {
-                        std::regex re(rx, std::regex::ECMAScript);
+                        // F-BG-23-REGEX-FLAGS-1: Pattern.CASE_INSENSITIVE
+                        // (0x02) → std::regex::icase. Other flags keep the
+                        // pre-law semantics (ECMAScript default).
+                        std::regex re(rx, std::regex::ECMAScript |
+                                              ((mflags & 0x02)
+                                                   ? std::regex::icase
+                                                   : std::regex::ECMAScript));
                         std::smatch m2;
                         matched = std::regex_match(input, m2, re);
                         if (matched) {

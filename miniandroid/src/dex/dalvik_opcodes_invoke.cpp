@@ -188,6 +188,10 @@ static bool diag_env(const char* name) {
 #include "dex/dalvik_engine_internal.h"
 #include "../resources/res_config.h"  // S16 #767 (IWYU): direct narrow resource include
 namespace miniandroid {
+// F-BG-18 (ANDROID-RUNTIME-06): the prototype of the invoke currently being
+// dispatched (set by the invoke opcode, read by build_ctx in try_shadow_dispatch).
+static thread_local std::string tl_invoke_proto_35c;
+
 namespace dalvik {
 bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace& trace,
                                                   DalvikExecutionResult& result) {
@@ -849,6 +853,54 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
             }
         }
         bridge_to_api(api_class, method_name_from_dex, args, return_val, api_status, method_idx); last_invoke_return_ = return_val;
+        // ── F-BG-41-FRAMEWORK-ANCESTOR-DISPATCH-1 (ANDROID-RUNTIME-06) ──
+        // The instance-dispatch twin of F-NEW-326 (see the invoke-static
+        // arm below): ART method resolution walks the FULL superclass chain
+        // including past the DEX boundary into the framework (JLS 8.4.8 /
+        // JVMS 5.4.3.3). An app subclass that INHERITS a framework method
+        // (logback's RollingCalendar extends GregorianCalendar calling
+        // get(int)/roll(int,boolean)/getTime()) reaches the bridge with the
+        // app class as the dispatch key; no domain law matches that name,
+        // so every inherited call answered the typed default (get() → 0,
+        // getTime() → null → NPE in TimeBasedRollingPolicy). Law: when (a)
+        // the dispatch class IS a DEX class and (b) the first dispatch ended
+        // STUBBED (the side-effect-free typed-default tail), walk the
+        // superclass chain past the DEX boundary (nearest framework ancestor
+        // first, bounded 16 hops) and accept the first IMPLEMENTED framework
+        // law. Otherwise the original STUBBED answer stands — byte-identical
+        // to the pre-law behavior. The carrier's form re-dispatched
+        // unconditionally at the bridge entry (no STUBBED gate, so
+        // app-class-keyed laws were bypassed); it is reconciled onto the
+        // existing F-NEW-326 architecture here.
+        if (api_status == ApiCallTrace::Status::STUBBED &&
+            class_info_index_.find(api_class) != class_info_index_.end()) {
+            std::string fbg41_walk = api_class;
+            for (int hop = 0; hop < 16; ++hop) {
+                auto sup_it = class_to_superclass_.find(fbg41_walk);
+                if (sup_it == class_to_superclass_.end()) break;
+                std::string sup = sup_it->second;
+                if (sup.empty() || sup == "Ljava/lang/Object;") break;
+                fbg41_walk = sup;
+                if (class_info_index_.find(sup) != class_info_index_.end())
+                    continue;
+                ApiCallTrace::Status fbg41_st = ApiCallTrace::Status::STUBBED;
+                DalvikValue fbg41_rv = DalvikValue::make_void();
+                bridge_to_api(sup, method_name_from_dex, args, fbg41_rv,
+                              fbg41_st, method_idx);
+                if (fbg41_st == ApiCallTrace::Status::IMPLEMENTED) {
+                    static thread_local uint64_t fbg41_n = 0;
+                    if (fbg41_n++ < 40)
+                        std::cerr << "[F-BG-41] instance re-dispatch "
+                                  << api_class << "." << method_name_from_dex
+                                  << " as " << sup << " (framework boundary)"
+                                  << std::endl;
+                    return_val = fbg41_rv;
+                    last_invoke_return_ = fbg41_rv;
+                    api_status = fbg41_st;
+                    break;
+                }
+            }
+        }
         // ── F-NEW-271 LAW DIAG (collection add/remove channel, env-gated
         // MINIANDROID_F271_COLL_TRACE, bounded, read-only). The F271-WRITE
         // face (dooz Lnb0.p pc=1553 storing STRING_REF "" into Lnb0.j:Lqb0)
@@ -914,6 +966,7 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
     api_trace.api_class = runtime_type;  // Use runtime type for accuracy
     api_trace.method = method_name_from_dex;
     api_trace.descriptor = invoke_descriptor_35c;   // CALL-004
+    tl_invoke_proto_35c = invoke_descriptor_35c;  // F-BG-18: prototype for the shadow layer
     api_trace.arguments = arg_names;
     api_trace.return_value = return_val.to_string();
     api_trace.status = api_status;
@@ -3471,6 +3524,32 @@ bool DalvikExecutionEngine::execute_invoke_interface(uint32_t pc, InstructionTra
             api_cls = args[0].class_desc;
         }
         bridge_to_api(api_cls, method_name, args, return_val, status, method_idx); last_invoke_return_ = return_val;
+        // ── F-BG-41-FRAMEWORK-ANCESTOR-DISPATCH-1 (invoke-interface arm;
+        // same law and gate as the invoke-virtual arm above and the
+        // F-NEW-326 invoke-static arm below).
+        if (status == ApiCallTrace::Status::STUBBED &&
+            class_info_index_.find(api_cls) != class_info_index_.end()) {
+            std::string fbg41_walk = api_cls;
+            for (int hop = 0; hop < 16; ++hop) {
+                auto sup_it = class_to_superclass_.find(fbg41_walk);
+                if (sup_it == class_to_superclass_.end()) break;
+                std::string sup = sup_it->second;
+                if (sup.empty() || sup == "Ljava/lang/Object;") break;
+                fbg41_walk = sup;
+                if (class_info_index_.find(sup) != class_info_index_.end())
+                    continue;
+                ApiCallTrace::Status fbg41_st = ApiCallTrace::Status::STUBBED;
+                DalvikValue fbg41_rv = DalvikValue::make_void();
+                bridge_to_api(sup, method_name, args, fbg41_rv, fbg41_st,
+                              method_idx);
+                if (fbg41_st == ApiCallTrace::Status::IMPLEMENTED) {
+                    return_val = fbg41_rv;
+                    last_invoke_return_ = fbg41_rv;
+                    status = fbg41_st;
+                    break;
+                }
+            }
+        }
     }
 
     ApiCallTrace api_trace;
@@ -5747,6 +5826,7 @@ DalvikValue call_result_to_dalvik(const framework::CallResult& r) {
 // register's creation-site class declaration with the heap record there.
 // ────────────────────────────────────────────────────────────────────────
 
+
 bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
                                                 const std::string& method,
                                                 const std::vector<DalvikValue>& args,
@@ -6108,6 +6188,13 @@ bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
                      std::to_string(pc_);
         ctx.class_name = chosen_class;
         ctx.method = method;
+        // ── F-BG-18 (ANDROID-RUNTIME-06, #775 comment 8232908270): carry the
+        // call-site PROTOTYPE to the shadow layer. The #705 BOOLEAN-ARG law
+        // remaps a Dalvik Z to Kind::INT (both payloads), so a shadow cannot
+        // tell putExtra(String, boolean) from putExtra(String, int) by the
+        // value alone; AOSP stores by the invoked overload. The DEX method
+        // reference is the authority (R8 keeps prototypes).
+        ctx.descriptor = tl_invoke_proto_35c;
         // EXP-071 Phase 8: For INSTANCE methods, args[0] is `this` (the receiver)
         // and the remaining args are the parameters. We shift them so that
         // ctx.args[0] is the first PARAMETER (not `this`), and set
@@ -7392,6 +7479,19 @@ uint64_t DalvikExecutionEngine::drain_park_queues_bounded(const char* reason) {
             int started = 0;
             while (started < 4 && ts->consume_pending_start(t_oid, r_oid)) {
                 ++started;
+                ++work_units;
+                did_work = true;
+                run_thread_start_body(t_oid, r_oid);
+            }
+            // 4) F-BG-UNPARK: parked bodies woken by LockSupport.unpark
+            //    resume at this boundary (a worker unparked while the main
+            //    thread sits in a blocking join must run NOW, not at the
+            //    post-body drain). Only explicitly woken bodies — timed
+            //    wakes keep their post-body schedule.
+            int fbgu_resumed = 0;
+            while (ts && fbgu_resumed < 4 &&
+                   ts->take_woken_yielded(t_oid, r_oid)) {
+                ++fbgu_resumed;
                 ++work_units;
                 did_work = true;
                 run_thread_start_body(t_oid, r_oid);
