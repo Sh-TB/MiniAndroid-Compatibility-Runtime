@@ -9293,15 +9293,14 @@ CallResult ActivityShadow::dispatch(const CallContext& ctx) {
                     slot_type);
                 heap_->set_object_int_field(
                     ta_id, "array[" + std::to_string(i) + "]", decoded);
-                // F-NEW-900 (#599): the RAW-REFERENCE slot — the style
-                // bag's original reference id, the word getResourceId
-                // answers (AOSP TYPE_REFERENCE data word). Written only
-                // when the def-style stage saw a real reference.
-                if (f900_ref != 0) {
-                    heap_->set_object_int_field(
-                        ta_id, "array_ref[" + std::to_string(i) + "]",
-                        (int32_t)f900_ref);
-                }
+                // F-NEW-901 (#599): UNCONDITIONAL write (0 = no fresh
+                // reference this produce) — the F-NEW-197 recycled-
+                // singleton staleness law for the F-NEW-900 lane (the
+                // cpustats Preference-layout stale-ref chain; see the p1
+                // producer's F-NEW-901 note for the full evidence).
+                heap_->set_object_int_field(
+                    ta_id, "array_ref[" + std::to_string(i) + "]",
+                    (int32_t)f900_ref);
             }
             std::cerr << "[F-NEW-175] obtainStyledAttributes attrs=" << n
                       << (styleable_id != 0 ? " theme-backed"

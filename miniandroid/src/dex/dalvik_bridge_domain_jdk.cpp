@@ -1233,8 +1233,10 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                 "[S27-W5-COPY-FALLTHROUGH] recv=o%u "
                                 "src=o%u(%s) — source is NOT model-backed "
                                 "(shadow/mirror empty too); the receiver "
-                                "stays EMPTY\n",
-                                s24_obj, args[1].object_id, src_cls.c_str());
+                                "stays EMPTY caller=%s.%s\n",
+                                s24_obj, args[1].object_id, src_cls.c_str(),
+                                current_class_.c_str(),
+                                current_method_.c_str());
                 }
                 // source not a model-backed list → fall through
             }
@@ -1408,6 +1410,23 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             }
             if (s24_list_family && method == "add") {
                 const int32_t n = s24_count();
+                // ── M73 INSTRUMENT FIX (the S27-W5 receipt law): the
+                // [S27-W5-LIST-ADD] receipt has been printing from the
+                // remove(Object) not-found tail since M42 — it labeled a
+                // no-op remove scan "n=0->1" and real add() calls printed
+                // NOTHING. The receipt belongs HERE, in the real add arm
+                // (both forms), naming the caller so the next empty-list
+                // frontier is one-run root-catchable.
+                {
+                    static thread_local uint64_t s27w5_add_n = 0;
+                    if (s27w5_add_n < 40)
+                        fprintf(stderr,
+                                "[S27-W5-LIST-ADD] recv=o%u n=%d->%d "
+                                "caller=%s.%s\n",
+                                s24_obj, n, n + 1, current_class_.c_str(),
+                                current_method_.c_str());
+                    ++s27w5_add_n;
+                }
                 // F-NEW-815 (S12 recovery): the indexed-add form is decided
                 // by the pure classifier (list_indexed_add_law.h) — the old
                 // gate required OBJECT_REF for the item and REJECTED
@@ -1599,18 +1618,10 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 }
                 result = DalvikValue::make_int(0);
                 status = ApiCallTrace::Status::IMPLEMENTED;
-                // ── S27-W5 instrument: who fills which list (the pz tap
-                // path minted the placeTilesRandom source list EMPTY —
-                // live_n=0 at iterator-mint; this receipt names every add
-                // receiver so the unmodeled fill path is one-run visible).
-                {
-                    static thread_local uint64_t s27w5_add_n = 0;
-                    if (s27w5_add_n < 40)
-                        fprintf(stderr,
-                                "[S27-W5-LIST-ADD] recv=o%u n=%d->%d\n",
-                                s24_obj, n, n + 1);
-                    ++s27w5_add_n;
-                }
+                // (M73: the S27-W5-LIST-ADD receipt that used to live here
+                // was MISPLACED — this is the remove(Object) not-found tail;
+                // a no-op remove printed "n=0->1" as if an add had landed.
+                // The receipt now lives in the real add arm above.)
                 return true;
             }
             if (s24_list_family && method == "iterator") {
