@@ -133,6 +133,39 @@ void set_context_package(const std::string& package) {
 
 const std::string& context_package() { return g_context_package; }
 
+// ── F-BG-06/07 (ANDROID-RUNTIME-06): per-component storage context ─────
+namespace {
+// Bind the package anchor WITHOUT the fresh-device wipe; create the
+// package's directory family if missing (AOSP creates files/cache/
+// shared_prefs/databases at first Context use). Empty or traversal
+// package → the legacy flat root (the caller never passes one).
+void bind_context_package_scoped(const std::string& package) {
+    g_context_package = package;
+    if (package.empty() || package.find("..") != std::string::npos) {
+        miniandroid::storage::DatabaseShadow::set_databases_dir(g_app_data_root);
+        return;
+    }
+    fs::path base = fs::path(g_app_data_root) / "data" / "data" / package;
+    std::error_code ec;
+    for (const char* sub : {"files", "cache", "shared_prefs", "databases",
+                            "code_cache", "no_backup"})
+        fs::create_directories(base / sub, ec);
+    miniandroid::storage::DatabaseShadow::set_databases_dir(
+        (base / "databases").string());
+}
+}  // namespace
+
+ContextPackageScope::ContextPackageScope(const std::string& package)
+    : previous_(g_context_package) {
+    active_ = !package.empty() && package.find("..") == std::string::npos &&
+              package != previous_;
+    if (active_) bind_context_package_scoped(package);
+}
+
+ContextPackageScope::~ContextPackageScope() {
+    if (active_) bind_context_package_scoped(previous_);
+}
+
 void set_fresh_data_per_run(bool fresh) { g_fresh_data_per_run = fresh; }
 
 bool fresh_data_per_run() { return g_fresh_data_per_run; }

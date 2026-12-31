@@ -279,6 +279,22 @@ public:
         // usages store String values (e.g., shortname → country name).
         // Without this, HashMap.get returns null for string values.
         std::map<std::string, std::string> map_string_entries;  // key → string value
+        // ── F-BG-38-BOXED-KEY-FIDELITY-1 (ANDROID-RUNTIME-06) ──────────
+        // map_key_value_law NORMALIZES boxed keys to "int:<v>" so that
+        // Map.get(new Character('d')) hits Map.put(Character.valueOf('d'))
+        // (value equality, OpenJDK law). That normalization also erased the
+        // KEY'S CLASS, so entrySet() materialized __entry_key__ as a STRING
+        // and Map$Entry.getKey() answered a String where the app expects the
+        // box: logback RollingCalendar.computePeriodicityType does
+        // getKey() → check-cast Character → charValue() → datePattern.indexOf.
+        // With a String key charValue() fell to the typed default 0,
+        // indexOf(0) never matched, and the loop returned
+        // PeriodicityType.ERRONEOUS → "Unknown periodicity type." → the
+        // logger module died before AlarmManager.set*. Keep the identity
+        // beside the normalized string so the ENTRY can still hand back the
+        // real box while equality keeps working on the string form.
+        std::map<std::string, uint32_t> map_key_oids;      // key → box object_id
+        std::map<std::string, std::string> map_key_classes; // key → box class
         size_t iterator_position = 0;
         bool is_map = false;
         // ── F-064 (R-NEW-288): typed elements for keySet()/values()/

@@ -11,6 +11,7 @@
 // ────────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
+#include "../framework/shadow_app.h"  // F-BG-29: CollectionShadow element store
 
 
 #include "../framework/heap_adapter.h"
@@ -221,6 +222,70 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
     }
     BridgeCensusGuard c97_census_guard;
     if (bridge_census().on) c97_census_guard.begin(class_name, method);
+
+    // ── F-BG-31-ENUM-CTOR-ORDINAL-1 (ANDROID-RUNTIME-06) ───────────────
+    // java.lang.Enum.<init>(String name, int ordinal) had NO law, so every
+    // app-declared enum constant kept NO "ordinal"/"enum_name" fields. The
+    // Enum.ordinal() law (android_core) answers only from those fields, so
+    // ordinal() fell to the typed default 0 for EVERY constant, and every
+    // D8 switch-on-enum (sget $SwitchMap[..]; aget) read the same slot.
+    // Live kill (com.better.alarm 3.15.04): logback TokenStream.tokenize
+    // threw ScanException "Unexpected end of pattern string" because the
+    // TokenStream$1.$SwitchMap writes all landed on map[0].
+    // Law (OpenJDK Enum): the ctor stores the name and the ordinal on the
+    // constant; ordinal() then answers the declaration order.
+    if (class_name == "Ljava/lang/Enum;" && method == "<init>" &&
+        args_raw.size() >= 3 && args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0) {
+        if (args_raw[1].type == DalvikType::STRING_REF)
+            heap_.set_object_field(args_raw[0].object_id, "enum_name", args_raw[1]);
+        if (args_raw[2].type == DalvikType::INT32)
+            heap_.set_object_field(args_raw[0].object_id, "ordinal", args_raw[2]);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+
+    // ── F-BG-34-CHAR-IDENT-1 (ANDROID-RUNTIME-06) ──────────────────────
+    // Character.isJavaIdentifierStart/isJavaIdentifierPart had NO law (only
+    // isDigit / isLetterOrDigit exist), so the typed default answered FALSE
+    // for every character. logback's TokenStream.handleKeywordState
+    // classifies each char with Character.isJavaIdentifierPart — with false
+    // for every char, "%thread" never accumulates a keyword and the loop
+    // ends in a non-LITERAL state → ScanException → no DateTokenConverter
+    // → the Koin logger module dies before AlarmManager.set*.
+    // Law (java.lang.Character): ASCII identifiers are [A-Za-z_$] for the
+    // start and [A-Za-z0-9_$] for the part, plus the identifier-ignorable
+    // controls; non-ASCII BMP is treated as an identifier character (no
+    // Unicode tables here — documented approximation, exact for the ASCII
+    // patterns in use). The CHAR-typed argument is accepted too (a law
+    // gated on INT32 alone is invisible to char call sites).
+    if (class_name == "Ljava/lang/Character;" &&
+        (method == "isJavaIdentifierStart" ||
+         method == "isJavaIdentifierPart") &&
+        args_raw.size() >= 1 &&
+        (args_raw[0].type == DalvikType::INT32 ||
+         args_raw[0].type == DalvikType::CHAR)) {
+        const int32_t fbg34_c = args_raw[0].int_val;
+        const bool fbg34_alpha =
+            (fbg34_c >= 'a' && fbg34_c <= 'z') ||
+            (fbg34_c >= 'A' && fbg34_c <= 'Z');
+        const bool fbg34_digit = fbg34_c >= '0' && fbg34_c <= '9';
+        const bool fbg34_special = fbg34_c == '_' || fbg34_c == '$';
+        const bool fbg34_ignorable =
+            (fbg34_c >= 0 && fbg34_c <= 8) ||
+            (fbg34_c >= 0x0E && fbg34_c <= 0x1B) ||
+            (fbg34_c >= 0x7F && fbg34_c <= 0x9F);
+        bool fbg34_ok;
+        if (method == "isJavaIdentifierStart")
+            fbg34_ok = fbg34_alpha || fbg34_special || fbg34_c > 0x7F;
+        else
+            fbg34_ok = fbg34_alpha || fbg34_digit || fbg34_special ||
+                       fbg34_ignorable || fbg34_c > 0x7F;
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_bool(fbg34_ok);
+        return true;
+    }
 
     // ── S25-W1a (PH1, flip DataBinding chain): the bind-time content-parent
     // law. AOSP ordering: AppCompatDelegateImpl.setContentView →
@@ -1699,6 +1764,991 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
           method == "queryLocalInterface" || method == "asInterface"))
           std::cerr << "[F696-ROUTE] bridge_to_api class=" << class_name
                     << " method=" << method << std::endl; }
+    // ══ F-C4-634 PORT (ANDROID-RUNTIME-06, F-BG-29 dependency) ═════════
+    // The Properties/Hashtable/Provider STORAGE FAMILY below is copied
+    // VERBATIM from the dormant dalvik_engine.cpp monolith mirror. The
+    // #612 wave-4 split left it behind: no live TU writes the "prop:<k>"
+    // store (grep on bd6452ed), so java.util.Properties had NO law on
+    // the live path — setProperty/getProperty answered the typed default
+    // and every Properties view was null. The carrier's F-BG-29 view law
+    // reads this store. Placed BEFORE the domain chain because no domain
+    // TU claims the family (verified: no Ljava/util/Properties; arm).
+    // ═══════════════════════════════════════════════════════════════════
+    // ── F-C4-634 (W18, Coder-4): the Properties/Hashtable/Provider
+    // STORAGE FAMILY. Root: org/conscrypt/OpenSSLProvider;.put was the
+    // #2 live generic-stub row of the whole census (1,364 silent calls:
+    // TSK 350, NC 445, CB 569) — Conscrypt's <clinit> registers its
+    // algorithm table via inherited Provider.put("Cipher.AES", ...)
+    // (Provider extends Properties extends Hashtable — OpenJDK), every
+    // put fell to the typed-default tail, and the java.security provider
+    // table stayed EMPTY while the app believed registration succeeded.
+    // The F-NEW-326 framework-boundary walk reaches this law from any
+    // Provider subclass (OpenSSLProvider/Provider/Properties/Hashtable
+    // keys all accepted). Storage: the SAME per-object "prop:<key>"
+    // heap-field convention the F-C4-620 load/setProperty laws use —
+    // one store, every reader agrees. OpenJDK contracts: put returns
+    // the PREVIOUS value (null on first); getProperty(key) → value or
+    // null; getProperty(key, def) → def on miss; containsKey/get →
+    // stored-or-null; remove → previous-or-null; size/isEmpty → table
+    // truth; keys/elements/propertyNames → materialized enumeration
+    // vectors (bounded 4,096 — the honesty bound).
+    // ── F-C4-634b (W18, Coder-4): RECEIVER-ANCESTRY GATE. The #1 stub
+    // row stays because OpenSSLProvider.put arrives by invoke-VIRTUAL
+    // with the APP class as the dispatch key — the F-NEW-326 boundary
+    // walk lives in the static path only. ART virtual dispatch resolves
+    // on the receiver's runtime class; the law therefore ALSO claims a
+    // call whose dispatch class OR receiver runtime class DERIVES from
+    // the storage family (walk class_to_superclass_, bounded 12 hops —
+    // the S108 ROOT-021b2 ThreadLocal pattern).
+    // ── F-BG-29 integration note: method pre-gate ─────────────────────
+    // The family serves a fixed method set. Gate on the method name BEFORE
+    // the ancestry walk: the walk costs up to 12 map lookups per bridged
+    // call on an app class, and the bridge is the hot path of every
+    // framework call (measured on openlauncher: +4.3% engine time over
+    // 27,156 bridge calls before this gate; identical after).
+    const bool f634_method =
+        method == "put" || method == "get" || method == "getProperty" ||
+        method == "setProperty" || method == "containsKey" ||
+        method == "remove" || method == "size" || method == "isEmpty" ||
+        method == "load";
+    bool f634_family = false;
+    if (f634_method) {
+        auto f634_derives = [&](const std::string& start) -> bool {
+            std::string cur = start;
+            for (int hop = 0; hop < 12 && !cur.empty() &&
+                                cur != "Ljava/lang/Object;"; ++hop) {
+                if (cur == "Ljava/util/Properties;" ||
+                    cur == "Ljava/util/Hashtable;" ||
+                    cur == "Ljava/util/Dictionary;" ||
+                    cur == "Ljava/security/Provider;")
+                    return true;
+                auto it = class_to_superclass_.find(cur);
+                if (it == class_to_superclass_.end()) return false;
+                cur = it->second;
+            }
+            return false;
+        };
+        f634_family = class_name == "Ljava/util/Properties;" ||
+                      class_name == "Ljava/util/Hashtable;" ||
+                      class_name == "Ljava/util/Dictionary;" ||
+                      class_name == "Ljava/security/Provider;" ||
+                      f634_derives(class_name);
+        if (!f634_family && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
+            const auto* f634_ro = heap_.get(args[0].object_id);
+            if (f634_ro && !f634_ro->class_descriptor.empty())
+                f634_family = f634_derives(f634_ro->class_descriptor);
+        }
+    }
+    if (f634_family && !args.empty() &&
+        args[0].type == DalvikType::OBJECT_REF) {
+        const uint32_t props_oid = args[0].object_id;
+        // ── F-C4-634 (W18): the storage-family faces ──────────────────
+        auto f634_key_of = [&](size_t ai) -> std::string {
+            // Key materialization: STRING_REF direct, heap String via
+            // __string_value__ (the const-string bridge convention).
+            if (ai >= args.size()) return {};
+            const auto& a = args[ai];
+            if (a.type == DalvikType::STRING_REF) return a.string_val;
+            if (a.type == DalvikType::OBJECT_REF && a.object_id != 0 &&
+                heap_.has_object(a.object_id)) {
+                auto sv = heap_.get_object_field(a.object_id,
+                                                 "__string_value__");
+                if (sv.has_value() &&
+                    sv->type == DalvikType::STRING_REF)
+                    return sv->string_val;
+            }
+            return {};
+        };
+        auto f634_count = [&]() -> size_t {
+            size_t n = 0;
+            const auto* po = heap_.get(props_oid);
+            if (po)
+                for (const auto& kv : po->fields)
+                    if (kv.first.rfind("prop:", 0) == 0) ++n;
+            return n;
+        };
+        if (method == "put" && args.size() >= 3) {
+            const std::string f634_k = f634_key_of(1);
+            if (!f634_k.empty()) {
+                const std::string f634_field = "prop:" + f634_k;
+                std::optional<DalvikValue> f634_prev;
+                if (heap_.has_object(props_oid))
+                    f634_prev = heap_.get_object_field(props_oid,
+                                                       f634_field);
+                // Value: STRING_REF stays a string; OBJECT_REF passes
+                // through; INT32/LONG become strings (Properties is a
+                // String→String table; Provider.put registers class
+                // NAMES — string values are the observable contract).
+                DalvikValue f634_val;
+                if (args[2].type == DalvikType::STRING_REF) {
+                    f634_val = args[2];
+                } else if (args[2].type == DalvikType::OBJECT_REF) {
+                    // heap String object → its content (Provider.put is
+                    // String,String in every Conscrypt call site).
+                    std::string f634_vs = [&]() {
+                        if (args[2].object_id != 0 &&
+                            heap_.has_object(args[2].object_id)) {
+                            auto sv = heap_.get_object_field(
+                                args[2].object_id, "__string_value__");
+                            if (sv.has_value() &&
+                                sv->type == DalvikType::STRING_REF)
+                                return std::string(sv->string_val);
+                        }
+                        return std::string();
+                    }();
+                    if (!f634_vs.empty())
+                        f634_val = DalvikValue::make_string(f634_vs, 0);
+                    else
+                        f634_val = args[2];
+                } else if (args[2].type == DalvikType::INT32) {
+                    f634_val = DalvikValue::make_string(
+                        std::to_string(args[2].int_val), 0);
+                } else if (args[2].type == DalvikType::INT64) {
+                    f634_val = DalvikValue::make_string(
+                        std::to_string(args[2].long_val), 0);
+                } else {
+                    f634_val = DalvikValue::make_null();
+                }
+                heap_.set_object_field(props_oid, f634_field, f634_val);
+                result = (f634_prev.has_value() &&
+                          f634_prev->type == DalvikType::STRING_REF)
+                             ? *f634_prev
+                             : DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+        if ((method == "getProperty" || method == "get" ||
+             method == "containsKey" || method == "remove") &&
+            args.size() >= 2) {
+            const std::string f634_k = f634_key_of(1);
+            if (!f634_k.empty()) {
+                const std::string f634_field = "prop:" + f634_k;
+                std::optional<DalvikValue> f634_v;
+                if (heap_.has_object(props_oid))
+                    f634_v = heap_.get_object_field(props_oid,
+                                                    f634_field);
+                const bool f634_hit =
+                    f634_v.has_value() &&
+                    (f634_v->type == DalvikType::STRING_REF ||
+                     f634_v->type == DalvikType::OBJECT_REF);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                if (method == "containsKey") {
+                    result = DalvikValue::make_bool(f634_hit);
+                } else if (method == "getProperty" &&
+                           args.size() >= 3 && !f634_hit) {
+                    result = args[2];  // getProperty(key, def)
+                } else if (f634_hit) {
+                    result = *f634_v;
+                } else {
+                    result = DalvikValue::make_null();
+                }
+                if (method == "remove" && f634_hit &&
+                    heap_.has_object(props_oid)) {
+                    // No field-erase API: the null marker IS the removal
+                    // (the hit test above requires STRING_REF/OBJECT_REF,
+                    // so a NULL_REF field reads as absent everywhere).
+                    heap_.set_object_field(props_oid, f634_field,
+                                           DalvikValue::make_null());
+                }
+                return true;
+            }
+        }
+        if (method == "size" || method == "isEmpty") {
+            const size_t f634_n = f634_count();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = method == "size"
+                         ? DalvikValue::make_int(
+                               static_cast<int32_t>(f634_n))
+                         : DalvikValue::make_bool(f634_n == 0);
+            return true;
+        }
+        if (method == "load" && args.size() >= 2 &&
+            args[1].type == DalvikType::OBJECT_REF) {
+            auto st = open_assets_.find(args[1].object_id);
+            if (st != open_assets_.end()) {
+                const std::string& bytes =
+                    cached_asset_bytes(st->second.first);
+                // Logical lines (continuations joined), then split k/v.
+                size_t loaded = 0;
+                std::vector<std::string> logical;
+                {
+                    std::string cur;
+                    bool cont = false;
+                    for (size_t i = 0; i < bytes.size(); ++i) {
+                        char ch = bytes[i];
+                        if (ch == '\r') continue;
+                        if (ch == '\n') {
+                            if (cont) { cont = false; continue; }
+                            logical.push_back(cur); cur.clear(); continue;
+                        }
+                        if (ch == '\\' && i + 1 < bytes.size() &&
+                            (bytes[i + 1] == '\n' || bytes[i + 1] == '\r')) {
+                            cont = true; ++i; continue;
+                        }
+                        cur.push_back(ch);
+                    }
+                    if (!cur.empty() || cont) logical.push_back(cur);
+                }
+                for (const std::string& line_raw : logical) {
+                    // Skip comments / blanks.
+                    if (line_raw.empty()) continue;
+                    if (line_raw[0] == '#' || line_raw[0] == '!') continue;
+                    // Find the separator: '=', ':' or whitespace, outside
+                    // of escapes (key part may escape a separator char).
+                    size_t sep = std::string::npos;
+                    for (size_t i = 0; i < line_raw.size(); ++i) {
+                        char c = line_raw[i];
+                        if (c == '\\' && i + 1 < line_raw.size()) { ++i; continue; }
+                        if (c == '=' || c == ':') { sep = i; break; }
+                        if (c == ' ' || c == '\t') {
+                            // Whitespace separator: first ws run ends the
+                            // key; value starts at the first non-ws after.
+                            size_t j = i;
+                            while (j < line_raw.size() &&
+                                   (line_raw[j] == ' ' || line_raw[j] == '\t'))
+                                ++j;
+                            sep = i;
+                            // '=' / ':' directly after ws still belongs to
+                            // the separator run.
+                            if (j < line_raw.size() &&
+                                (line_raw[j] == '=' || line_raw[j] == ':'))
+                                ++j;
+                            std::string key = line_raw.substr(0, sep);
+                            std::string val = j < line_raw.size()
+                                ? line_raw.substr(j) : std::string();
+                            heap_.set_object_field(
+                                props_oid, "prop:" + key,
+                                DalvikValue::make_string(val, 0));
+                            ++loaded;
+                            sep = std::string::npos;  // handled
+                            break;
+                        }
+                    }
+                    if (sep != std::string::npos) {
+                        // '=' or ':' separator found first.
+                        std::string key = line_raw.substr(0, sep);
+                        std::string val = sep + 1 < line_raw.size()
+                            ? line_raw.substr(sep + 1) : std::string();
+                        // OpenJDK load0: whitespace between key and
+                        // separator, and leading whitespace of the value,
+                        // are skipped ("key = value" → "value").
+                        size_t vs = 0;
+                        while (vs < val.size() &&
+                               (val[vs] == ' ' || val[vs] == '\t')) ++vs;
+                        val = val.substr(vs);
+                        heap_.set_object_field(
+                            props_oid, "prop:" + key,
+                            DalvikValue::make_string(val, 0));
+                        ++loaded;
+                    }
+                }
+                static thread_local uint64_t f620_n = 0;
+                if (f620_n < 12) {
+                    ++f620_n;
+                    std::cerr << "[F-C4-620] Properties.load <- \""
+                              << st->second.first << "\" entries=" << loaded
+                              << " obj=" << props_oid << std::endl;
+                }
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_void();
+                return true;
+            }
+            // No registered backing for the stream: not_handled keeps the
+            // miss honest (the stream family owns its own diagnostics).
+            return false;
+        }
+        if (method == "getProperty" && args.size() >= 2) {
+            // Raw string arg extraction — dalvik_value_to_string DECORATES
+            // (quotes / obj#N), which would corrupt the lookup key. Both
+            // the direct STRING_REF and the materialized heap-string form
+            // (__string_value__ field — the const-string bridge convention)
+            // are read here.
+            auto raw_string_arg = [&](const DalvikValue& v,
+                                      std::string& out) {
+                if (v.type == DalvikType::STRING_REF) { out = v.string_val; return true; }
+                if (v.type == DalvikType::OBJECT_REF && v.object_id != 0 &&
+                    heap_.has_object(v.object_id)) {
+                    auto sv = heap_.get_object_field(v.object_id,
+                                                     "__string_value__");
+                    if (sv.has_value() && sv->type == DalvikType::STRING_REF) {
+                        out = sv->string_val; return true;
+                    }
+                }
+                return false;
+            };
+            std::string key;
+            if (!raw_string_arg(args[1], key)) return false;  // not a string — not ours
+            auto f = heap_.has_object(props_oid)
+                         ? heap_.get_object_field(props_oid, "prop:" + key)
+                         : std::nullopt;
+            if (f.has_value() && f->type == DalvikType::STRING_REF) {
+                result = *f;
+            } else if (args.size() >= 3) {
+                // getProperty(key, def): the caller's default verbatim on
+                // a miss (same string identity is legal — OpenJDK returns
+                // the passed default object).
+                result = args[2];
+            } else {
+                result = DalvikValue::make_null();
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (method == "setProperty" && args.size() >= 3) {
+            auto raw_string_arg2 = [&](const DalvikValue& v,
+                                       std::string& out) {
+                if (v.type == DalvikType::STRING_REF) { out = v.string_val; return true; }
+                if (v.type == DalvikType::OBJECT_REF && v.object_id != 0 &&
+                    heap_.has_object(v.object_id)) {
+                    auto sv = heap_.get_object_field(v.object_id,
+                                                     "__string_value__");
+                    if (sv.has_value() && sv->type == DalvikType::STRING_REF) {
+                        out = sv->string_val; return true;
+                    }
+                }
+                return false;
+            };
+            std::string key, val;
+            if (!raw_string_arg2(args[1], key) ||
+                !raw_string_arg2(args[2], val))
+                return false;
+            // Returns the PREVIOUS value (null on first set — OpenJDK).
+            std::optional<DalvikValue> prev;
+            if (heap_.has_object(props_oid))
+                prev = heap_.get_object_field(props_oid, "prop:" + key);
+            heap_.set_object_field(props_oid, "prop:" + key,
+                                   DalvikValue::make_string(val, 0));
+            result = (prev.has_value() && prev->type == DalvikType::STRING_REF)
+                         ? *prev : DalvikValue::make_null();
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+
+    // ── F-BG-29-PROPS-VIEW-BRIDGE-1 (ANDROID-RUNTIME-06) ───────────────
+    // The storage-family Map views (stringPropertyNames/entrySet/keySet).
+    // Live kill (com.better.alarm 3.15.04, F-BG-22 SET_ALARM workflow, re-
+    // measured on bd6452ed + F-BG-22/23): logback-android
+    // LoggerContext.putProperties iterates properties.stringPropertyNames()
+    // → the typed default NULL → NullPointerException "Attempt to invoke
+    // interface method 'Ljava/util/Set;.iterator' on a null object
+    // reference" → StaticLoggerBinder.init unwound → the Koin logger module
+    // failed → HandleSetAlarm aborted before AlarmManager.set*.
+    // Law (OpenJDK Properties/Hashtable): the three view methods return a
+    // NON-NULL Set — empty when the table has no string keys. Keys come
+    // from the F-C4-634 "prop:<k>" store (plus any plain string-valued
+    // field), entries are AbstractMap$SimpleImmutableEntry. The view rides
+    // the CollectionShadow element store so the existing Set iterator laws
+    // serve hasNext/next. (Carrier commit 11; its ENTER probe is dropped.)
+    if ((method == "stringPropertyNames" || method == "entrySet" ||
+         method == "keySet") &&
+        !args_raw.empty() && args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0) {
+        const uint32_t fbg29_oid = args_raw[0].object_id;
+        const auto* fbg29_obj = heap_.get(fbg29_oid);
+        const std::string fbg29_desc =
+            fbg29_obj ? fbg29_obj->class_descriptor : std::string();
+        if (fbg29_desc == "Ljava/util/Properties;" ||
+            fbg29_desc == "Ljava/util/Hashtable;" ||
+            fbg29_desc == "Ljava/security/Provider;" ||
+            class_name == "Ljava/util/Properties;" ||
+            class_name == "Ljava/util/Hashtable;") {
+            std::vector<std::pair<std::string, DalvikValue>> fbg29_rows;
+            if (fbg29_obj) {
+                for (const auto& kv : fbg29_obj->fields) {
+                    const std::string& fn = kv.first;
+                    if (fn.rfind("__", 0) == 0) continue;
+                    if (fn.rfind("array[", 0) == 0) continue;
+                    if (kv.second.type != DalvikType::STRING_REF &&
+                        kv.second.type != DalvikType::OBJECT_REF)
+                        continue;
+                    const std::string key = fn.rfind("prop:", 0) == 0
+                                                ? fn.substr(5) : fn;
+                    fbg29_rows.emplace_back(key, kv.second);
+                }
+            }
+            std::sort(fbg29_rows.begin(), fbg29_rows.end(),
+                      [](auto& a, auto& b) { return a.first < b.first; });
+            const bool fbg29_want_entries = method == "entrySet";
+            uint32_t fbg29_set = heap_.allocate("Ljava/util/HashSet;", pc_, 0);
+            auto* fbg29_csh = shadow_registry_
+                                  ? shadow_registry_->find_as<
+                                        framework::CollectionShadow>()
+                                  : nullptr;
+            auto* fbg29_cs =
+                fbg29_csh ? fbg29_csh->get_or_create(fbg29_set,
+                                                     /*is_map=*/false)
+                          : nullptr;
+            for (const auto& row : fbg29_rows) {
+                if (!fbg29_want_entries) {
+                    if (fbg29_cs) {
+                        fbg29_cs->elements.push_back(0);
+                        fbg29_cs->elem_kinds.push_back(2);
+                        fbg29_cs->elem_strings.push_back(row.first);
+                        fbg29_cs->elem_ints.push_back(0);
+                    }
+                    continue;
+                }
+                uint32_t eid = heap_.allocate(
+                    "Ljava/util/AbstractMap$SimpleImmutableEntry;", pc_, 0);
+                heap_.set_object_field(eid, "key",
+                                       DalvikValue::make_string(row.first, 0));
+                heap_.set_object_field(eid, "value", row.second);
+                if (fbg29_cs) {
+                    fbg29_cs->elements.push_back(eid);
+                    fbg29_cs->elem_kinds.push_back(1);
+                    fbg29_cs->elem_strings.emplace_back();
+                    fbg29_cs->elem_ints.push_back(0);
+                }
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_object(fbg29_set, "Ljava/util/Set;");
+            return true;
+        }
+    }
+
+    // ══ MIRROR-PORT batch 1 (issue #807) ═════════════════════════════════
+    // The arms below existed ONLY in the dormant dalvik_engine.cpp mirror
+    // (#612 wave-4 split; DALVIK_SPLIT=0 is KNOWN-BROKEN), so on main they
+    // answered typed defaults again: F-C4-652 DataOutputStream primitive
+    // writes, F-C4-639 android.os.Trace markers, F-C4-643 honest-close,
+    // F-C4-625b MediaStore.getContentUri, F-C4-637 List.equals, F-C4-636
+    // Set.addAll. Copied verbatim from the mirror; placement unchanged
+    // (bridge entry, before the domain chain).
+    // ═════════════════════════════════════════════════════════════════════
+    // ── F-C4-652 (W18): DataOutputStream primitive-write family ────────
+    // OpenJDK DataOutputStream: writeInt/writeShort/writeLong/writeByte/
+    // writeBoolean/writeChar write BIG-ENDIAN to the underlying stream;
+    // flush propagates. The receiver's "out" field resolves the sink
+    // (baos_buffers_); a receiver with no sink keeps the byte count in
+    // "__dos_bytes__". Live: writeInt 6 (3 apps), writeShort 2 (TSK).
+    if (class_name == "Ljava/io/DataOutputStream;") {
+        if ((method == "writeInt" || method == "writeShort" ||
+             method == "writeLong" || method == "writeByte" ||
+             method == "writeBoolean" || method == "writeChar" ||
+             method == "writeDouble" || method == "writeFloat" ||
+             method == "writeUTF") &&
+            !args.empty() && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const uint32_t f652_recv = args[0].object_id;
+            uint32_t f652_sink = f652_recv;
+            if (auto ov = heap_.get_object_field(f652_recv, "out");
+                ov.has_value() && ov->type == DalvikType::OBJECT_REF &&
+                ov->object_id != 0) {
+                f652_sink = ov->object_id;
+            }
+            int64_t f652_v = 0;
+            if (args.size() >= 2) {
+                if (args[1].type == DalvikType::INT64)
+                    f652_v = args[1].long_val;
+                else if (args[1].type == DalvikType::INT32)
+                    f652_v = args[1].int_val;
+            }
+            int f652_nbytes = 4;
+            if (method == "writeInt") f652_nbytes = 4;
+            else if (method == "writeShort" || method == "writeChar")
+                f652_nbytes = 2;
+            else if (method == "writeLong" || method == "writeDouble")
+                f652_nbytes = 8;
+            else f652_nbytes = 1;
+            uint8_t f652_be[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+            for (int b = 0; b < f652_nbytes && b < 8; ++b)
+                f652_be[b] = static_cast<uint8_t>(
+                    (f652_v >> (8 * (f652_nbytes - 1 - b))) & 0xFF);
+            std::string& f652_buf = baos_buffers_[f652_sink];
+            f652_buf.append(reinterpret_cast<const char*>(f652_be),
+                            static_cast<size_t>(f652_nbytes));
+            if (heap_.has_object(f652_recv)) {
+                int64_t f652_cnt = 0;
+                if (auto cv = heap_.get_object_field(
+                        f652_recv, "__dos_bytes__");
+                    cv.has_value() && cv->type == DalvikType::INT64)
+                    f652_cnt = cv->long_val;
+                f652_cnt += f652_nbytes;
+                heap_.set_object_field(
+                    f652_recv, "__dos_bytes__",
+                    DalvikValue::make_long(f652_cnt));
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+        if (method == "flush" && !args.empty() &&
+            args[0].type == DalvikType::OBJECT_REF) {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+    }
+    // ── F-C4-639 (W18): android.os.Trace systrace law ───────────────────
+    // AOSP Trace.java: beginSection/endSection/beginAsyncSection/
+    // endAsyncSection/traceCounter/setCounter are systrace markers —
+    // LEGAL no-ops on a device with tracing disabled; isEnabled() then
+    // answers false. Live: 58 rows across all 4 apps.
+    if (class_name == "Landroid/os/Trace;" &&
+        (method == "beginSection" || method == "endSection" ||
+         method == "beginAsyncSection" || method == "endAsyncSection" ||
+         method == "traceCounter" || method == "setCounter")) {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+    // TAIL-2 (#808 rows 11–13): Trace.isEnabled() is part of the same
+    // systrace contract — false while tracing is disabled (fossifynotes 3,
+    // kiss 3, stopwatchmuellerma 3 rows answered the typed default with
+    // status STUBBED; the value was right, the census was not).
+    if (class_name == "Landroid/os/Trace;" && method == "isEnabled") {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_bool(false);
+        return true;
+    }
+    // ── F-C4-643 (W18): honest-close law (FileChannel/AssetFileDescriptor)
+    // AOSP Closeable contract: close() on an already-closed or never-
+    // opened channel is an idempotent no-op success. Live: FileChannel.
+    // close 63 (all apps), AFD.close 2.
+    if ((method == "close" || method == "closeQuietly") &&
+        (class_name == "Ljava/nio/channels/FileChannel;" ||
+         class_name == "Landroid/content/res/AssetFileDescriptor;" ||
+         class_name == "Landroid/os/ParcelFileDescriptor;" ||
+         class_name == "Ljava/nio/channels/SeekableByteChannel;")) {
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_void();
+        return true;
+    }
+    // F-C4-625b (W17, Coder-4 — reconstructed from the W16 issue #564
+    // spec): MediaStore.getXxxContentUri static family. AOSP
+    // MediaStore.Files.getContentUri(volumeName[, id]) →
+    // Uri.parse("content://media/<volume>/<table>"); the 2-arg form
+    // appends "/{id}". Static call shape: args[0] IS the volume name
+    // (the Uri.fromFile precedent). ROOT: NC's WorkManager
+    // scheduleContentObserverJob second wall
+    // ("getContentUri(...) must not be null" NPE).
+    // ────────────────────────────────────────────────────────────────────
+    if (method == "getContentUri" && !args.empty() &&
+        (class_name.rfind("Landroid/provider/MediaStore$", 0) == 0 ||
+         class_name == "Landroid/provider/MediaStore;") &&
+        args[0].type == DalvikType::STRING_REF) {
+        static const std::map<std::string, std::string> f625b_tables = {
+            {"Landroid/provider/MediaStore$Files;", "file"},
+            {"Landroid/provider/MediaStore$Images$Media;", "images/media"},
+            {"Landroid/provider/MediaStore$Video$Media;", "video/media"},
+            {"Landroid/provider/MediaStore$Audio$Media;", "audio/media"},
+            {"Landroid/provider/MediaStore$Audio$Albums;", "audio/albums"},
+            {"Landroid/provider/MediaStore$Audio$Artists;", "audio/artists"},
+            {"Landroid/provider/MediaStore$Audio$Playlists;",
+             "audio/playlists"},
+            {"Landroid/provider/MediaStore$Audio$Genres;", "audio/genres"},
+        };
+        auto tit = f625b_tables.find(class_name);
+        if (tit != f625b_tables.end()) {
+            std::string raw = "content://media/" + args[0].string_val +
+                              "/" + tit->second;
+            if (args.size() >= 2 && args[1].type == DalvikType::INT64)
+                raw += "/" + std::to_string(args[1].long_val);
+            else if (args.size() >= 2 && args[1].type == DalvikType::INT32)
+                raw += "/" + std::to_string(args[1].int_val);
+            uint32_t uri_id = heap_.allocate("Landroid/net/Uri;", pc_, 0);
+            heap_.set_object_field(uri_id, "uri_raw",
+                                   DalvikValue::make_string(raw, 0));
+            heap_.set_object_field(uri_id, "scheme",
+                                   DalvikValue::make_string("content", 0));
+            {
+                static thread_local uint64_t f625b_diag = 0;
+                if (f625b_diag < 8) {
+                    ++f625b_diag;
+                    std::cerr << "[F-C4-625b] getContentUri(\""
+                              << args[0].string_val << "\") -> " << raw
+                              << " caller=" << current_class_ << "."
+                              << current_method_ << std::endl;
+                }
+            }
+            result = DalvikValue::make_object(uri_id, "Landroid/net/Uri;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+    }
+    // ── F-C4-637 (W18): List family equals law (element-wise) ───────────
+    // OpenJDK AbstractList.equals: same size AND element-by-element
+    // equality. Element equality is kind-aware: string slots compare by
+    // CONTENT, int slots by VALUE, object slots by identity (with a
+    // boxed-value fallback — two Integer boxes of 5 are equal per
+    // Integer.equals). Live: ArrayList.equals 24 (CB).
+    if (method == "equals" && args.size() >= 2 &&
+        args[0].type == DalvikType::OBJECT_REF &&
+        args[1].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 && args[1].object_id != 0 &&
+        (class_name == "Ljava/util/ArrayList;" ||
+         class_name == "Ljava/util/List;" ||
+         class_name == "Ljava/util/AbstractList;" ||
+         class_name == "Ljava/util/LinkedList;" ||
+         // TAIL-2 (#808 row 9): Collections.singletonList(e) hands out a
+         // Collections$SingletonList receiver (CollectionShadow singletonList
+         // arm stores the element in `elements`, same shape as ArrayList);
+         // the interface-keyed call site names the concrete class, which
+         // was not in the gate → typed-default false (dooz).
+         class_name == "Ljava/util/Collections$SingletonList;" ||
+         class_name == "Ljava/util/Collections$UnmodifiableList;") &&
+        shadow_registry_ != nullptr) {
+        auto* f637_csh =
+            shadow_registry_->find_as<framework::CollectionShadow>();
+        auto* f637_a = f637_csh ? f637_csh->get_or_create(
+                                      args[0].object_id, false) : nullptr;
+        auto* f637_b = f637_csh ? f637_csh->get_or_create(
+                                      args[1].object_id, false) : nullptr;
+        if (f637_a && f637_b && !f637_a->is_map && !f637_b->is_map) {
+            bool f637_eq =
+                f637_a->elements.size() == f637_b->elements.size();
+            if (f637_eq) {
+                for (size_t i = 0; i < f637_a->elements.size(); ++i) {
+                    const uint8_t ka =
+                        i < f637_a->elem_kinds.size()
+                            ? f637_a->elem_kinds[i] : uint8_t{1};
+                    const uint8_t kb =
+                        i < f637_b->elem_kinds.size()
+                            ? f637_b->elem_kinds[i] : uint8_t{1};
+                    if (ka != kb) { f637_eq = false; break; }
+                    if (ka == 2) {
+                        if ((i < f637_a->elem_strings.size()
+                                 ? f637_a->elem_strings[i]
+                                 : std::string()) !=
+                            (i < f637_b->elem_strings.size()
+                                 ? f637_b->elem_strings[i]
+                                 : std::string())) {
+                            f637_eq = false; break;
+                        }
+                    } else if (ka == 3) {
+                        if ((i < f637_a->elem_ints.size()
+                                 ? f637_a->elem_ints[i] : 0) !=
+                            (i < f637_b->elem_ints.size()
+                                 ? f637_b->elem_ints[i] : 0)) {
+                            f637_eq = false; break;
+                        }
+                    } else {
+                        const uint32_t oa = f637_a->elements[i];
+                        const uint32_t ob = f637_b->elements[i];
+                        if (oa != ob) {
+                            auto f637_val = [&](uint32_t oid,
+                                                bool& ok) -> int32_t {
+                                ok = false;
+                                if (oid == 0 || !heap_.has_object(oid))
+                                    return 0;
+                                auto v = heap_.get_object_field(oid,
+                                                                "value");
+                                if (v.has_value() &&
+                                    v->type == DalvikType::INT32) {
+                                    ok = true;
+                                    return v->int_val;
+                                }
+                                return 0;
+                            };
+                            bool oka = false, okb = false;
+                            const int32_t va = f637_val(oa, oka);
+                            const int32_t vb = f637_val(ob, okb);
+                            if (!(oka && okb && va == vb)) {
+                                f637_eq = false; break;
+                            }
+                        }
+                    }
+                }
+            }
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_bool(f637_eq);
+            return true;
+        }
+    }
+    // ── F-C4-636 (W18): Set-family addAll law (receiver-dispatch) ──────
+    // OpenJDK Set.addAll(c): each of c's elements is added if ABSENT
+    // (dedup — the Set contract), returns true if the set changed. The
+    // F-264/F-NEW-259b append law serves the ArrayList/LinkedList family
+    // only; interface-typed dispatch (Ljava/util/Set;/Collection;) and
+    // LinkedHashSet/HashSet receivers fell to the typed-default tail —
+    // TB alone burned 102+90+89 = 281 silent rows. Source read order
+    // (mirroring the F-264 cascade): (1) shadow CollectionState,
+    // (2) heap array[i] fields.
+    if (method == "addAll" && args.size() >= 2 &&
+        args[0].type == DalvikType::OBJECT_REF &&
+        args[0].object_id != 0 && args[1].type == DalvikType::OBJECT_REF &&
+        args[1].object_id != 0) {
+        const uint32_t f636_recv = args[0].object_id;
+        const uint32_t f636_src = args[1].object_id;
+        const auto* f636_ro = heap_.get(f636_recv);
+        const std::string f636_rcls = f636_ro
+            ? f636_ro->class_descriptor
+            : std::string(args[0].class_desc);
+        auto f636_set_family = [&](const std::string& c) -> bool {
+            return c == "Ljava/util/HashSet;" ||
+                   c == "Ljava/util/LinkedHashSet;" ||
+                   c == "Ljava/util/TreeSet;" ||
+                   c == "Ljava/util/AbstractSet;" ||
+                   c == "Ljava/util/Collections$UnmodifiableSet;" ||
+                   c == "Ljava/util/Collections$SetFromMap;" ||
+                   c == "Ljava/util/EnumSet;";
+        };
+        bool f636_is_set = false;
+        if (f636_set_family(class_name) || class_name == "Ljava/util/Set;" ||
+            class_name == "Ljava/util/Collection;") {
+            f636_is_set = f636_set_family(f636_rcls) || f636_rcls.empty();
+        }
+        if (f636_is_set && shadow_registry_ != nullptr) {
+            auto* f636_csh =
+                shadow_registry_->find_as<framework::CollectionShadow>();
+            auto* f636_dst =
+                f636_csh ? f636_csh->get_or_create(f636_recv,
+                                                   /*is_map=*/false)
+                         : nullptr;
+            auto* f636_sst =
+                f636_csh ? f636_csh->get_or_create(f636_src,
+                                                   /*is_map=*/false)
+                         : nullptr;
+            bool f636_changed = false;
+            if (f636_dst && !f636_dst->is_map) {
+                // (kind,value) membership predicate — the Set dedup law.
+                auto f636_has = [&](uint8_t k, int32_t iv,
+                                    const std::string& sv) -> bool {
+                    for (size_t i = 0; i < f636_dst->elements.size(); ++i) {
+                        const uint8_t dk =
+                            i < f636_dst->elem_kinds.size()
+                                ? f636_dst->elem_kinds[i]
+                                : uint8_t{0};
+                        if (dk != k) continue;
+                        if (k == 2) {
+                            if (i < f636_dst->elem_strings.size() &&
+                                f636_dst->elem_strings[i] == sv)
+                                return true;
+                        } else if (k == 3) {
+                            if (i < f636_dst->elem_ints.size() &&
+                                f636_dst->elem_ints[i] == iv)
+                                return true;
+                        }
+                    }
+                    return false;
+                };
+                // Source read (1): shadow CollectionState.
+                if (f636_sst && !f636_sst->elements.empty()) {
+                    const size_t f636_sn = f636_sst->elements.size();
+                    for (size_t i = 0; i < f636_sn; ++i) {
+                        const uint8_t k =
+                            i < f636_sst->elem_kinds.size()
+                                ? f636_sst->elem_kinds[i]
+                                : uint8_t{1};
+                        const int32_t iv =
+                            i < f636_sst->elem_ints.size()
+                                ? f636_sst->elem_ints[i]
+                                : 0;
+                        const std::string sv =
+                            i < f636_sst->elem_strings.size()
+                                ? f636_sst->elem_strings[i]
+                                : std::string();
+                        if (f636_has(k, iv, sv)) continue;
+                        f636_dst->elements.push_back(
+                            f636_sst->elements[i]);
+                        f636_dst->elem_kinds.push_back(k);
+                        f636_dst->elem_strings.push_back(sv);
+                        f636_dst->elem_ints.push_back(iv);
+                        f636_changed = true;
+                    }
+                } else {
+                    // Source read (2): heap array[i] fields.
+                    const auto* f636_so = heap_.get(f636_src);
+                    if (f636_so) {
+                        int32_t f636_n = -1;
+                        if (auto lf = heap_.get_object_field(
+                                f636_src, "__array_length__");
+                            lf && lf->type == DalvikType::INT32)
+                            f636_n = lf->int_val;
+                        if (f636_n < 0) {
+                            int32_t cnt = 0;
+                            for (const auto& kv : f636_so->fields)
+                                if (kv.first.rfind("array[", 0) == 0)
+                                    ++cnt;
+                            f636_n = cnt;
+                        }
+                        for (int32_t i = 0; i < f636_n && i < 4096; ++i) {
+                            auto ev = heap_.get_object_field(
+                                f636_src,
+                                "array[" + std::to_string(i) + "]");
+                            if (!ev.has_value()) continue;
+                            uint32_t eid = 0;
+                            uint8_t k = 1;
+                            int32_t iv = 0;
+                            std::string sv;
+                            if (ev->type == DalvikType::OBJECT_REF) {
+                                eid = ev->object_id;
+                                if (eid != 0 && heap_.has_object(eid)) {
+                                    auto s2 = heap_.get_object_field(
+                                        eid, "__string_value__");
+                                    if (s2.has_value() &&
+                                        s2->type ==
+                                            DalvikType::STRING_REF) {
+                                        k = 2;
+                                        sv = s2->string_val;
+                                    }
+                                }
+                            } else if (ev->type == DalvikType::INT32) {
+                                k = 3;
+                                iv = ev->int_val;
+                            } else if (ev->type == DalvikType::STRING_REF) {
+                                k = 2;
+                                sv = ev->string_val;
+                            }
+                            if (f636_has(k, iv, sv)) continue;
+                            f636_dst->elements.push_back(eid);
+                            f636_dst->elem_kinds.push_back(k);
+                            f636_dst->elem_strings.push_back(sv);
+                            f636_dst->elem_ints.push_back(iv);
+                            f636_changed = true;
+                        }
+                    }
+                }
+                // Mirror the logical size for heap-side readers.
+                heap_.set_object_field(
+                    f636_recv, "__array_length__",
+                    DalvikValue::make_int(static_cast<int32_t>(
+                        f636_dst->elements.size())));
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                result = DalvikValue::make_bool(f636_changed);
+                return true;
+            }
+        }
+    }
+
+    // ═════════════════════════════════════════════════════════════════════
+    // TAIL-LAWS batch 2 (corpus register #808: rows 9, 11, 12, 13). Rows
+    // measured STUBBED on the 16-APK corpus whose typed default is a WRONG
+    // value (not a harmless void). Pinned by tests/corpus_tail_laws_test.
+    // ═════════════════════════════════════════════════════════════════════
+    // ── F-TAIL-FILE-EQ: java.io.File.equals(Object) / hashCode() ────────
+    // OpenJDK / Android UnixFileSystem law: two File objects are equal iff
+    // their path strings are equal (case-sensitive); equals(null) and a
+    // non-File argument answer false; hashCode() is the path's Java string
+    // hash. Live: markor File.equals 8 rows answered the typed default
+    // false ("never equal" — the folder-history dedup always re-adds).
+    // The path is the object's "path" field (R347-FILE-CTOR / R-NEW-346
+    // law), with the longest string field as the R-NEW-346 fallback.
+    if (class_name == "Ljava/io/File;" &&
+        (method == "equals" || method == "hashCode") && !args_raw.empty() &&
+        args_raw[0].type == DalvikType::OBJECT_REF) {
+        auto tail_file_path = [&](uint32_t oid) -> std::string {
+            if (oid == 0 || !heap_.has_object(oid)) return std::string();
+            if (auto pv = heap_.get_object_field(oid, "path");
+                pv.has_value() && pv->type == DalvikType::STRING_REF)
+                return pv->string_val;
+            std::string best;
+            for (const auto& [tail_fn, tail_fv] : heap_.all_objects().at(oid).fields)
+                if (tail_fv.type == DalvikType::STRING_REF &&
+                    tail_fv.string_val.size() > best.size())
+                    best = tail_fv.string_val;
+            return best;
+        };
+        const uint32_t tail_self = args_raw[0].object_id;
+        if (method == "hashCode") {
+            int32_t tail_h = 0;
+            for (unsigned char tail_ch : tail_file_path(tail_self))
+                tail_h = 31 * tail_h + static_cast<int32_t>(tail_ch);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_int(tail_h);
+            return true;
+        }
+        bool tail_eq = false;
+        if (args_raw.size() >= 2 &&
+            args_raw[1].type == DalvikType::OBJECT_REF &&
+            args_raw[1].object_id != 0 && tail_self != 0 &&
+            heap_.has_object(tail_self) &&
+            heap_.has_object(args_raw[1].object_id) &&
+            heap_.all_objects().at(args_raw[1].object_id).class_descriptor ==
+                "Ljava/io/File;")
+            tail_eq = tail_file_path(tail_self) ==
+                      tail_file_path(args_raw[1].object_id);
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        result = DalvikValue::make_bool(tail_eq);
+        return true;
+    }
+    // ── F-TAIL-CONFIG-COPY: Configuration.<init>(Configuration) ─────────
+    // AOSP Configuration(Configuration o) is a field-by-field copy — the
+    // `new Configuration(res.getConfiguration())` snapshot idiom. The
+    // typed-default ctor left the snapshot at the new-instance defaults,
+    // so snapshot.equals(live) and later field reads diverged from the
+    // source (fossifynotes 6, kiss 6, markor 7 rows). The no-arg ctor is
+    // NOT served here: the S222 new-instance law already seeds its fields.
+    if (class_name == "Landroid/content/res/Configuration;" &&
+        method == "<init>" && args_raw.size() >= 2 &&
+        args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[1].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0 && args_raw[1].object_id != 0 &&
+        args_raw[0].object_id != args_raw[1].object_id &&
+        heap_.has_object(args_raw[0].object_id) &&
+        heap_.has_object(args_raw[1].object_id)) {
+        int tail_n = 0;
+        for (const auto& [tail_fn, tail_fv] :
+             heap_.all_objects().at(args_raw[1].object_id).fields) {
+            heap_.set_object_field(args_raw[0].object_id, tail_fn, tail_fv);
+            ++tail_n;
+        }
+        if (tail_n > 0) {
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+    }
+    // ── F-TAIL-BOX-CTOR: boxed-number constructors store `value` ────────
+    // OpenJDK: new Integer(x) / new Long(x) / new Boolean(x) / new
+    // Character(c) / new Short / new Byte / new Float / new Double store
+    // the argument (the deprecated String ctors parse it). The runtime's
+    // boxing law (X.valueOf) stores the `value` field and the unboxing law
+    // (intValue/longValue/…) reads it — but the CONSTRUCTOR form had no
+    // arm, so a new-instance box kept no `value` and every unbox answered
+    // the typed default 0/false (dooz: Integer.<init> 2 + intValue 2 rows).
+    if (method == "<init>" && args_raw.size() >= 2 &&
+        args_raw[0].type == DalvikType::OBJECT_REF &&
+        args_raw[0].object_id != 0) {
+        DalvikValue tail_bv;
+        tail_bv.type = DalvikType::UNINITIALIZED;
+        auto tail_parse_int = [](const std::string& s, int base) -> int64_t {
+            try { return static_cast<int64_t>(std::stoll(s, nullptr, base)); }
+            catch (...) { return 0; }
+        };
+        if (class_name == "Ljava/lang/Integer;" || class_name == "Ljava/lang/Short;" ||
+            class_name == "Ljava/lang/Byte;") {
+            if (args_raw[1].type == DalvikType::INT32) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::STRING_REF)
+                tail_bv = DalvikValue::make_int(static_cast<int32_t>(tail_parse_int(args_raw[1].string_val, 10)));
+        } else if (class_name == "Ljava/lang/Long;") {
+            if (args_raw[1].type == DalvikType::INT64) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::INT32) tail_bv = DalvikValue::make_long(args_raw[1].int_val);
+            else if (args_raw[1].type == DalvikType::STRING_REF)
+                tail_bv = DalvikValue::make_long(tail_parse_int(args_raw[1].string_val, 10));
+        } else if (class_name == "Ljava/lang/Boolean;") {
+            if (args_raw[1].type == DalvikType::BOOLEAN) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::INT32)  // DEX booleans are int-typed
+                tail_bv = DalvikValue::make_bool(args_raw[1].int_val != 0);
+            else if (args_raw[1].type == DalvikType::STRING_REF)
+                tail_bv = DalvikValue::make_bool(
+                    args_raw[1].string_val != nullptr &&
+                    std::string(args_raw[1].string_val) == "true");
+        } else if (class_name == "Ljava/lang/Character;") {
+            if (args_raw[1].type == DalvikType::CHAR || args_raw[1].type == DalvikType::INT32) {
+                tail_bv = args_raw[1];
+                tail_bv.type = DalvikType::CHAR;  // charValue reads int_val
+            }
+        } else if (class_name == "Ljava/lang/Float;") {
+            if (args_raw[1].type == DalvikType::FLOAT32) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::FLOAT64) tail_bv = DalvikValue::make_float(static_cast<float>(args_raw[1].double_val));
+        } else if (class_name == "Ljava/lang/Double;") {
+            if (args_raw[1].type == DalvikType::FLOAT64) tail_bv = args_raw[1];
+            else if (args_raw[1].type == DalvikType::FLOAT32) tail_bv = DalvikValue::make_double(args_raw[1].float_val);
+        }
+        if (tail_bv.type != DalvikType::UNINITIALIZED &&
+            heap_.has_object(args_raw[0].object_id)) {
+            heap_.set_object_field(args_raw[0].object_id, "value", tail_bv);
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            result = DalvikValue::make_void();
+            return true;
+        }
+    }
+
     DalvikBridgeFrame fr{class_name, method, args_raw, args,
                              result, status, method_idx_hint};
     { static thread_local uint64_t rp = 0;

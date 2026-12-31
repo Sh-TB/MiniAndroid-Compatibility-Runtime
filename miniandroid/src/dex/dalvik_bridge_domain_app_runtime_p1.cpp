@@ -1663,13 +1663,23 @@ bool DalvikExecutionEngine::bridge_app_runtime_p1(DalvikBridgeFrame& fr) {
                         DalvikValue::make_int(1));
                 }
             }
-            // F-NEW-900 (#599): the RAW-REFERENCE slot (the def-style
-            // bag's original reference id — getResourceId's word).
-            if (f900_ref != 0) {
-                heap_.set_object_field(
-                    ta_id, "array_ref[" + std::to_string(i) + "]",
-                    DalvikValue::make_int((int32_t)f900_ref));
-            }
+            // F-NEW-901 (#599): the RAW-REFERENCE slot is written
+            // UNCONDITIONALLY (0 = no fresh bag reference this produce) —
+            // the F-NEW-197 recycled-singleton staleness law for the
+            // F-NEW-900 lane. Evidence: every obtainStyledAttributes
+            // producer shares ONE recycled TypedArray singleton (all
+            // CS-PRODUCER rows: ta=o398); the Toolbar producer wrote
+            // array_ref[i]=0x7f0f00fb (subtitleTextStyle ref), the
+            // Preference producer (dSA=0, no fresh ref) left it stale,
+            // and getResourceId served the TextAppearance STYLE id as the
+            // Preference layout id → inflate(style-id) → null → the
+            // getBackground NPE at LV/v;.b pc=54 → toolbar-only settings.
+            // Same rule array_present (S99) / array_type (F-NEW-450)
+            // already follow; the reader's (int_val != 0) gate is
+            // unchanged.
+            heap_.set_object_field(
+                ta_id, "array_ref[" + std::to_string(i) + "]",
+                DalvikValue::make_int((int32_t)f900_ref));
             // F-NEW-450: type written UNCONDITIONALLY per slot (F-NEW-197
             // recycled-singleton staleness law — same reasoning as
             // array_present).

@@ -85,7 +85,7 @@ public:
         return {"<init>", "setAction", "getAction", "setClass",
                 "setClassName", "setComponent", "getComponent",
                 "putExtra", "getStringExtra", "getIntExtra",
-                "getBooleanExtra", "setFlags", "addFlags",
+                "getBooleanExtra", "hasExtra", "setFlags", "addFlags",
                 "getFlags", "setPackage", "setType", "setData",
                 "setDataAndType", "getType", "getDataString",
                 "filterEquals", "fillIn", "normalizeMimeType",
@@ -569,6 +569,46 @@ public:
     void set_launch_intent_id(uint32_t id) { launch_intent_id_ = id; }
     uint32_t launch_intent_id() const { return launch_intent_id_; }
 
+    // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ────────────────────
+    // The CALLER-SPECIFIED launch Intent. AOSP `am start -a ACTION -n
+    // pkg/.Comp --ei k v` builds an Intent in the shell and
+    // ActivityThread.handleLaunchActivity hands THAT intent to the
+    // component; the component's onCreate reads getIntent().getAction()/
+    // getIntExtra(...). Before this law the launcher activity's getIntent()
+    // could only ever answer the synthetic ACTION_MAIN intent, so a
+    // component whose entry contract is an ACTION (Better Alarm's
+    // HandleSetAlarm / SET_ALARM) could not be exercised at all.
+    // Empty spec = the pre-existing launcher dispatch, byte-identical.
+    struct LaunchSpec {
+        std::string action;
+        std::string component_class;    // dotted fqcn
+        std::string component_package;  // setPackage/ComponentName package half
+        std::vector<std::string> categories;
+        std::map<std::string, std::string> extras_string;
+        std::map<std::string, int64_t> extras_long;
+        std::map<std::string, int32_t> extras_int;
+        std::map<std::string, bool> extras_bool;
+        bool active() const {
+            return !action.empty() || !component_class.empty() ||
+                   !categories.empty() || !extras_int.empty() ||
+                   !extras_long.empty() || !extras_string.empty() ||
+                   !extras_bool.empty();
+        }
+    };
+    void set_launch_spec(LaunchSpec spec) {
+        launch_spec_ = std::move(spec);
+        launch_spec_applied_ = false;
+    }
+    const LaunchSpec& launch_spec() const { return launch_spec_; }
+    // One-shot: the spec is applied to the synthetic launch Intent exactly
+    // once, so a later getIntent() cannot re-apply it over app mutations
+    // (AOSP: the app owns mIntent after launch — setIntent() must win).
+    bool take_launch_spec_apply() {
+        if (!launch_spec_.active() || launch_spec_applied_) return false;
+        launch_spec_applied_ = true;
+        return true;
+    }
+
     // G07: Activity.finish() law (Activity.java finish → ActivityThread.
     // handleDestroyActivity): finish() does NOT destroy synchronously — it
     // REQUESTS destruction; the runtime performs the PAUSED → STOPPED →
@@ -770,6 +810,9 @@ private:
     int result_code_ = 0;
     uint32_t result_data_intent_id_ = 0;
     uint32_t launch_intent_id_ = 0;
+    // F-BG-22-LAUNCH-INTENT-1: caller-specified launch Intent spec.
+    LaunchSpec launch_spec_;
+    bool launch_spec_applied_ = false;
     // EXP-087 Phase 3 (B2 FIX): APK path for layout_cache.json lookup
     std::string apk_path_;
     // UNIFIED_007: JSON stats from last real inflation

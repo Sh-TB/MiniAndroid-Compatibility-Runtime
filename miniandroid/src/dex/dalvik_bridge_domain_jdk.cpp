@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include <openssl/evp.h>  // F-S297D MessageDigest: real digests via the already-linked -lcrypto
 #include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 #include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
@@ -531,6 +532,40 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             args[0].type == DalvikType::OBJECT_REF &&
             args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
             const uint32_t s24_obj = args[0].object_id;
+            // ── F-SUBLIST-VIEW-GUARD (#599 comment 8232476165): a subList
+            // view box is classed Ljava/util/ArrayList; and carries the view
+            // marker (__sublist_parent__ / __sublist_off__ / __sublist_to__).
+            // Its OWN store is empty by design — every element face must
+            // resolve against the parent window (the CollectionShadow
+            // SubList redirect), never against the box. Pre-fix this block
+            // answered size()==0 / get() out of bounds / clear() no-op from
+            // the empty box whenever the call reached the bridge (the
+            // interface-keyed call sites the registry does not claim).
+            // OpenJDK AbstractList.subList: a backed view — reads and
+            // structural writes through the view act on the parent window.
+            if (s24_list_family && shadow_registry_) {
+                auto sl_marker = heap_.get_object_field(s24_obj,
+                                                        "__sublist_parent__");
+                const bool sl_is_view =
+                    sl_marker.has_value() &&
+                    (sl_marker->type == DalvikType::INT32 ||
+                     sl_marker->type == DalvikType::INT64) &&
+                    sl_marker->int_val != 0;
+                // The marker test AND subList() itself (a window law the
+                // shadow owns) delegate; an ordinary list's cursor faces
+                // keep the S24 slot-cursor law unchanged.
+                if (sl_is_view || method == "subList") {
+                    DalvikValue sl_res;
+                    ApiCallTrace::Status sl_st = ApiCallTrace::Status::STUBBED;
+                    if (try_shadow_dispatch(class_name, method, args, sl_res,
+                                            sl_st) &&
+                        sl_st == ApiCallTrace::Status::IMPLEMENTED) {
+                        result = sl_res;
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                }
+            }
             // ── S27-W5 (the dual-store completion): ONE element, BOTH
             // conventions. The CollectionShadow store (the ui_graphics
             // mutation arms — shadow add()/F721 addAll) and the S24-W2
@@ -1233,8 +1268,10 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                 "[S27-W5-COPY-FALLTHROUGH] recv=o%u "
                                 "src=o%u(%s) — source is NOT model-backed "
                                 "(shadow/mirror empty too); the receiver "
-                                "stays EMPTY\n",
-                                s24_obj, args[1].object_id, src_cls.c_str());
+                                "stays EMPTY caller=%s.%s\n",
+                                s24_obj, args[1].object_id, src_cls.c_str(),
+                                current_class_.c_str(),
+                                current_method_.c_str());
                 }
                 // source not a model-backed list → fall through
             }
@@ -1408,6 +1445,23 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             }
             if (s24_list_family && method == "add") {
                 const int32_t n = s24_count();
+                // ── M73 INSTRUMENT FIX (the S27-W5 receipt law): the
+                // [S27-W5-LIST-ADD] receipt has been printing from the
+                // remove(Object) not-found tail since M42 — it labeled a
+                // no-op remove scan "n=0->1" and real add() calls printed
+                // NOTHING. The receipt belongs HERE, in the real add arm
+                // (both forms), naming the caller so the next empty-list
+                // frontier is one-run root-catchable.
+                {
+                    static thread_local uint64_t s27w5_add_n = 0;
+                    if (s27w5_add_n < 40)
+                        fprintf(stderr,
+                                "[S27-W5-LIST-ADD] recv=o%u n=%d->%d "
+                                "caller=%s.%s\n",
+                                s24_obj, n, n + 1, current_class_.c_str(),
+                                current_method_.c_str());
+                    ++s27w5_add_n;
+                }
                 // F-NEW-815 (S12 recovery): the indexed-add form is decided
                 // by the pure classifier (list_indexed_add_law.h) — the old
                 // gate required OBJECT_REF for the item and REJECTED
@@ -1599,18 +1653,10 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 }
                 result = DalvikValue::make_int(0);
                 status = ApiCallTrace::Status::IMPLEMENTED;
-                // ── S27-W5 instrument: who fills which list (the pz tap
-                // path minted the placeTilesRandom source list EMPTY —
-                // live_n=0 at iterator-mint; this receipt names every add
-                // receiver so the unmodeled fill path is one-run visible).
-                {
-                    static thread_local uint64_t s27w5_add_n = 0;
-                    if (s27w5_add_n < 40)
-                        fprintf(stderr,
-                                "[S27-W5-LIST-ADD] recv=o%u n=%d->%d\n",
-                                s24_obj, n, n + 1);
-                    ++s27w5_add_n;
-                }
+                // (M73: the S27-W5-LIST-ADD receipt that used to live here
+                // was MISPLACED — this is the remove(Object) not-found tail;
+                // a no-op remove printed "n=0->1" as if an add had landed.
+                // The receipt now lives in the real add arm above.)
                 return true;
             }
             if (s24_list_family && method == "iterator") {
@@ -2034,10 +2080,169 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // LocalTime shadow: wall-clock source = the System.currentTimeMillis
     // law (EXP-043); toEpochMilli reads the stored field; ofEpochMilli
     // builds (negative input = DateTimeException, OpenJDK contract).
+    // ── F-S297D (#762 comment 8252360292, recovered from the candidate's
+    // published specification — the local s297/opera-gflags branch was
+    // never deliverable to GitHub, 403 push; see the integration ledger):
+    // java.security.MessageDigest. The class had NO implementation (grep
+    // 0 hits on main), getInstance() answered the typed-default null, and
+    // the first caller NPE'd (Opera Mini: Lzw8;.<init> → the Lof7;.zza
+    // pc=6 NPE — one of the 5 uncaught exceptions that trigger the ART
+    // process-death law before any traversal). libcore/OpenJDK contract:
+    //   getInstance(String) never returns null; throws
+    //   NoSuchAlgorithmException for unknown algorithms
+    //   update(byte[]) / update(byte[],int,int) / update(int) — appends to
+    //   the running digest
+    //   digest() — finalizes AND RESETS the engine, returns a real [B
+    //   reset(), getAlgorithm() — as specified
+    // Digests are GENUINE (SHA-256/SHA-1/MD5 via OpenSSL EVP; the binary
+    // already links -lcrypto for the TLS lane) — no placeholder bytes.
+    if (class_name == "Ljava/security/MessageDigest;") {
+        static std::unordered_map<uint32_t, std::vector<uint8_t>>
+            s297_bufs;   // per-receiver running input (cleared at digest/reset)
+        if (method == "getInstance" && args.size() >= 2 &&
+            args[1].type == DalvikType::STRING_REF) {
+            const std::string alg = args[1].string_val;
+            const bool known = alg == "SHA-256" || alg == "SHA-1" ||
+                               alg == "MD5" || alg == "SHA-512" ||
+                               alg == "SHA256" || alg == "SHA1";
+            if (!known) {
+                throw_deferred(
+                    "Ljava/security/NoSuchAlgorithmException;",
+                    alg, "s297-md-getInstance");
+                result = DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            uint32_t oid = heap_.allocate(
+                "Ljava/security/MessageDigest;", pc_,
+                call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+            std::string canon = alg == "SHA256" ? "SHA-256"
+                              : alg == "SHA1" ? "SHA-1" : alg;
+            heap_.set_object_field(oid, "__md_alg__",
+                                   DalvikValue::make_string(canon, 0));
+            s297_bufs[oid].clear();
+            static thread_local uint64_t s297_n = 0;
+            if (s297_n++ < 8)
+                std::cerr << "[F-S297D] MessageDigest.getInstance(\"" << alg
+                          << "\") -> o" << oid << " (never null, libcore law)"
+                          << std::endl;
+            result = DalvikValue::make_object(
+                oid, "Ljava/security/MessageDigest;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (args.size() >= 1 && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const uint32_t md = args[0].object_id;
+            auto algf = heap_.get_object_field(md, "__md_alg__");
+            std::string alg = algf && algf->type == DalvikType::STRING_REF
+                                  ? algf->string_val : "SHA-256";
+            if (method == "update") {
+                auto& buf = s297_bufs[md];
+                if (args.size() >= 2 &&
+                    args[1].type == DalvikType::OBJECT_REF &&
+                    args[1].object_id != 0) {
+                    int32_t off = 0, len = -1;
+                    if (args.size() >= 4 && args[2].type == DalvikType::INT32)
+                        off = args[2].int_val;
+                    if (args.size() >= 4 && args[3].type == DalvikType::INT32)
+                        len = args[3].int_val;
+                    auto lf = heap_.get_object_field(args[1].object_id,
+                                                     "__array_length__");
+                    int32_t alen = lf && lf->type == DalvikType::INT32
+                                       ? lf->int_val : 0;
+                    if (len < 0) len = alen - off;
+                    if (off < 0 || len < 0 || off + len > alen) {
+                        throw_deferred(
+                            "Ljava/lang/ArrayIndexOutOfBoundsException;",
+                            "update: off=" + std::to_string(off) +
+                                " len=" + std::to_string(len) +
+                                " arr=" + std::to_string(alen),
+                            "s297-md-update-oob");
+                    } else {
+                        for (int32_t i = 0; i < len; ++i) {
+                            auto ev = heap_.get_object_field(
+                                args[1].object_id,
+                                "array[" + std::to_string(off + i) + "]");
+                            buf.push_back(
+                                ev && ev->type == DalvikType::INT32
+                                    ? (uint8_t)ev->int_val : (uint8_t)0);
+                        }
+                    }
+                } else if (args.size() >= 2 &&
+                           args[1].type == DalvikType::INT32) {
+                    buf.push_back((uint8_t)args[1].int_val);
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "digest") {
+                auto& buf = s297_bufs[md];
+                // digest(byte[] input) — the one-shot overload
+                if (args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF &&
+                    args[1].object_id != 0) {
+                    buf.clear();
+                    auto lf = heap_.get_object_field(args[1].object_id,
+                                                     "__array_length__");
+                    int32_t alen = lf && lf->type == DalvikType::INT32
+                                       ? lf->int_val : 0;
+                    for (int32_t i = 0; i < alen; ++i) {
+                        auto ev = heap_.get_object_field(
+                            args[1].object_id,
+                            "array[" + std::to_string(i) + "]");
+                        buf.push_back(ev && ev->type == DalvikType::INT32
+                                          ? (uint8_t)ev->int_val : (uint8_t)0);
+                    }
+                }
+                const EVP_MD* evp = alg == "SHA-1" ? EVP_sha1()
+                                : alg == "MD5" ? EVP_md5()
+                                : alg == "SHA-512" ? EVP_sha512()
+                                                   : EVP_sha256();
+                unsigned char dg[EVP_MAX_MD_SIZE];
+                unsigned int dl = 0;
+                bool ok = EVP_Digest(buf.data(), buf.size(), dg, &dl, evp,
+                                     nullptr) == 1;
+                buf.clear();   // digest() RESETS the engine (libcore law)
+                if (!ok) {
+                    throw_deferred(
+                        "Ljava/security/NoSuchAlgorithmException;",
+                        alg, "s297-md-digest");
+                    result = DalvikValue::make_null();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                uint32_t out = heap_.allocate("[B", pc_, 0);
+                heap_.set_object_field(out, "__array_length__",
+                                       DalvikValue::make_int((int32_t)dl));
+                for (unsigned int i = 0; i < dl; ++i)
+                    heap_.set_object_field(
+                        out, "array[" + std::to_string(i) + "]",
+                        DalvikValue::make_int((int32_t)(int8_t)dg[i]));
+                result = DalvikValue::make_object(out, "[B");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "reset") {
+                s297_bufs[md].clear();
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getAlgorithm") {
+                result = DalvikValue::make_string(alg, 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+    }
     if (class_name == "Ljava/time/Instant;") {
         if (method == "now") {
-            auto now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::system_clock::now().time_since_epoch()).count();
+            // F-BG-47-WALLCLOCK-ONE-AUTHORITY-1: same deterministic wall
+            // clock as System.currentTimeMillis (see the Calendar law in
+            // dalvik_bridge_domain_ui_graphics.cpp for the measured alarm
+            // consequence of the two clocks disagreeing).
+            auto now_ms = w23_wall_now_or_anchor();
             uint32_t oid = heap_.allocate("Ljava/time/Instant;", pc_,
                 call_stack_.empty() ? 0 : call_stack_.top().frame_id);
             heap_.set_object_field(oid, "__epoch_milli__",
@@ -2129,10 +2334,10 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 }
                 nano_of_day = nod;
             } else {  // now() — same wall-clock source as the
-                      // System.currentTimeMillis law (EXP-043).
-                auto now = std::chrono::system_clock::now();
-                auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                    now.time_since_epoch()).count();
+                      // System.currentTimeMillis law (EXP-043); the host
+                      // clock leak is closed by F-BG-47-WALLCLOCK-ONE-
+                      // AUTHORITY-1.
+                auto ms = w23_wall_now_or_anchor();
                 int64_t tod_ms = ((ms % 86400000LL) + 86400000LL) % 86400000LL;
                 nano_of_day = tod_ms * 1000000LL;
             }
@@ -4686,6 +4891,24 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             uint64_t park_work = drain_park_queues_bounded("park");
             if (enclosing_drain_depth >= 1)
                 park_drain_last_depth_ = enclosing_drain_depth;
+            // F-BG-UNPARK: a permit granted while this worker was running
+            // makes its next park return immediately (AOSP LockSupport).
+            if (park_drain_last_depth_ >= 1 && shadow_registry_) {
+                auto* fbgu_ps =
+                    shadow_registry_->find_as<framework::ThreadShadow>();
+                const uint32_t fbgu_self =
+                    fbgu_ps ? fbgu_ps->active_drained_thread_raw() : 0;
+                if (fbgu_self && fbgu_ps->take_park_permit(fbgu_self)) {
+                    static thread_local uint64_t fbgu_pl = 0;
+                    if (fbgu_pl++ < 12)
+                        std::cerr << "[F-BG-UNPARK] park o" << fbgu_self
+                                  << " returned immediately (permit)"
+                                  << std::endl;
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    result = DalvikValue::make_void();
+                    return true;
+                }
+            }
             if (park_drain_last_depth_ >= 1 && park_work == 0) {
                 park_yield_pending_ = true;
                 // AOSP LockSupport.park law: the thread stays suspended
@@ -4722,8 +4945,34 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             return true;
         }
         if (method == "unpark" || method == "unparkInternal") {
-            // Serialized engine: there is no suspended host thread to unpark;
-            // the park side observes completion through the drain instead.
+            // ── F-BG-UNPARK (ANDROID-RUNTIME-06, issue #806 follow-up) ──
+            // AOSP LockSupport.unpark(thread) wakes a parked thread (or
+            // grants a permit). The arm was a no-op, so a task dispatched
+            // to a PARKED worker never ran: kotlinx CoroutineScheduler
+            // signalWork → unpark(worker). Measured on com.better.alarm:
+            // the datastore collector woken after the store write never
+            // re-ran, so AlarmsScheduler.replaceAlarm saw no new alarm.
+            if (args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF &&
+                args[1].object_id != 0 && shadow_registry_) {
+                auto* fbgu_ts =
+                    shadow_registry_->find_as<framework::ThreadShadow>();
+                auto* fbgu_hs =
+                    shadow_registry_->find_as<framework::HandlerShadow>();
+                if (fbgu_ts) {
+                    const int64_t fbgu_now =
+                        fbgu_hs ? fbgu_hs->virtual_now_ms() : 0;
+                    const bool fbgu_woke =
+                        fbgu_ts->wake_yielded(args[1].object_id, fbgu_now);
+                    static thread_local uint64_t fbgu_log = 0;
+                    if (fbgu_log++ < 12)
+                        std::cerr << "[F-BG-UNPARK] unpark o"
+                                  << args[1].object_id << " parked_woke="
+                                  << (fbgu_woke ? 1 : 0) << " permit_granted="
+                                  << (fbgu_woke ? 0 : 1) << " caller="
+                                  << current_class_ << "." << current_method_
+                                  << std::endl;
+                }
+            }
             status = ApiCallTrace::Status::IMPLEMENTED;
             result = DalvikValue::make_void();
             return true;
@@ -5264,6 +5513,71 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
         result = DalvikValue::make_object(
             f806_view,
             "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;");
+        status = ApiCallTrace::Status::IMPLEMENTED;
+        return true;
+    }
+    // ── F-BG-27-CHM-ENTRYSET-1 (ANDROID-RUNTIME-06) ────────────────────
+    // ConcurrentHashMap.entrySet() had NO law: the CHM family served
+    // keySet() (F-NEW-806) only, so entrySet() fell to the typed default
+    // NULL and the caller's for-each died at its first Set.iterator().
+    // Live kill: logback LoggerContext.putProperties pc=4 iterates the
+    // property map's entrySet() — the map is a ConcurrentHashMap
+    // ([F527-HMAP] …ConcurrentHashMap.put … caller=LoggerContext.<init>),
+    // so this is the frame behind the AndroidContextUtil.setupProperties
+    // NPE that aborts HandleSetAlarm before AlarmManager.set*.
+    // Law (OpenJDK ConcurrentHashMap.entrySet): a non-null Set of Map.Entry;
+    // entries iterate as AbstractMap$SimpleImmutableEntry (key/value heap
+    // fields, answered by the live F-C4-576 family). The view carries the
+    // engine array contract (__array_length__ + array[N]) so the generic
+    // array-iterator law drives it.
+    if (class_name.find("ConcurrentHashMap") != std::string::npos &&
+        method == "entrySet") {
+        uint32_t fbg27_map = (!args.empty() &&
+                              args[0].type == DalvikType::OBJECT_REF)
+                                 ? args[0].object_id : 0;
+        std::vector<std::pair<std::string, DalvikValue>> fbg27_entries;
+        auto* fbg27_obj = fbg27_map ? heap_.get(fbg27_map) : nullptr;
+        if (fbg27_obj) {
+            for (auto& kv : fbg27_obj->fields) {
+                const std::string& fn = kv.first;
+                if (fn.rfind("__", 0) == 0) continue;
+                if (fn.rfind("array[", 0) == 0) continue;
+                if (kv.second.type == DalvikType::UNINITIALIZED) continue;
+                fbg27_entries.push_back({fn, kv.second});
+            }
+        }
+        std::sort(fbg27_entries.begin(), fbg27_entries.end(),
+                  [](auto& a, auto& b) { return a.first < b.first; });
+        uint32_t fbg27_view = heap_.allocate(
+            "Ljava/util/concurrent/ConcurrentHashMap$EntrySetView;", pc_, 0);
+        heap_.set_object_field(fbg27_view, "__array_length__",
+                               DalvikValue::make_int(
+                                   (int32_t)fbg27_entries.size()));
+        heap_.set_object_field(fbg27_view, "__iterator_pos__",
+                               DalvikValue::make_int(0));
+        for (size_t i = 0; i < fbg27_entries.size(); ++i) {
+            uint32_t eid = heap_.allocate(
+                "Ljava/util/AbstractMap$SimpleImmutableEntry;", pc_, 0);
+            heap_.set_object_field(
+                eid, "key", DalvikValue::make_string(fbg27_entries[i].first, 1));
+            heap_.set_object_field(eid, "value", fbg27_entries[i].second);
+            heap_.set_object_field(
+                fbg27_view, "array[" + std::to_string(i) + "]",
+                DalvikValue::make_object(
+                    eid, "Ljava/util/AbstractMap$SimpleImmutableEntry;"));
+        }
+        {
+            static thread_local uint64_t fbg27_n = 0;
+            if (fbg27_n < 40) { ++fbg27_n;
+                std::cerr << "[F-BG-27] CHM.entrySet map=o" << fbg27_map
+                          << " view=o" << fbg27_view
+                          << " n=" << fbg27_entries.size()
+                          << " caller=" << current_class_ << "."
+                          << current_method_ << " pc=" << pc_ << std::endl; }
+        }
+        result = DalvikValue::make_object(
+            fbg27_view,
+            "Ljava/util/concurrent/ConcurrentHashMap$EntrySetView;");
         status = ApiCallTrace::Status::IMPLEMENTED;
         return true;
     }
@@ -8461,12 +8775,19 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             }
         }
     }
+    // F-BG-STREAM-CHAIN: the buffered/filter/printer OUTPUT wrappers join
+    // the write family — their `out` link (set by the io-domain ctor law)
+    // is resolved to the host writer by the wrapper-hop walk below.
     if ((class_name == "Ljava/io/FileOutputStream;" ||
          class_name == "Ljava/io/FileWriter;" ||
          class_name == "Ljava/io/OutputStream;" ||
          class_name == "Ljava/io/OutputStreamWriter;" ||
          class_name == "Ljava/io/BufferedWriter;" ||
-         class_name == "Ljava/io/PrintWriter;") &&
+         class_name == "Ljava/io/PrintWriter;" ||
+         class_name == "Ljava/io/BufferedOutputStream;" ||
+         class_name == "Ljava/io/FilterOutputStream;" ||
+         class_name == "Ljava/io/DataOutputStream;" ||
+         class_name == "Ljava/io/PrintStream;") &&
         (method == "write" || method == "append" || method == "flush" ||
          method == "close" || method == "println" || method == "print")) {
         uint32_t wid = (!args.empty() && args[0].type == DalvikType::OBJECT_REF)

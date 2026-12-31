@@ -4285,6 +4285,30 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
                 std::string exc_class = exc.class_desc.empty()
                                       ? "<unknown>" : exc.class_desc;
 
+                // ── F-BG-48-ABORT-PROBE (ANDROID-RUNTIME-06) ─────────────
+                // Env-gated, bounded (8 throw sites x 16 frames). Kotlin
+                // Flow early termination (AbortFlowException) is NORMAL
+                // internal control flow: the operator that raised it owns
+                // the catch. The unwind log alone cannot show whether that
+                // operator's frame was on the stack, so record the exact
+                // stack at each throw of this exception class.
+                static thread_local const bool fbg48_abort =
+                    diag_env("MINIANDROID_FBG48_ABORT");
+                static thread_local int fbg48_abort_prints = 0;
+                if (fbg48_abort && fbg48_abort_prints < 8 &&
+                    exc_class.find("AbortFlowException") != std::string::npos) {
+                    ++fbg48_abort_prints;
+                    std::cerr << "[FBG48-ABORT] throw#" << fbg48_abort_prints
+                              << " at " << current_class_ << "." << current_method_
+                              << " pc=" << pc_ << " depth=" << call_stack_.depth()
+                              << std::endl;
+                    const auto f48 = call_stack_.snapshot_top_first();
+                    for (size_t fi = 0; fi < f48.size() && fi < 16; ++fi)
+                        std::cerr << "[FBG48-ABORT]   f[" << fi << "] "
+                                  << f48[fi].first << "." << f48[fi].second
+                                  << std::endl;
+                }
+
                 // CONT-75 (F-NEW-277 lever): env-gated athrow provenance —
                 // where does dooz's R8-merged CancellationException (La;)
                 // come from, and which frame throws it?
@@ -6592,7 +6616,27 @@ bool DalvikExecutionEngine::fetch_decode_execute(DalvikExecutionResult& result) 
 bool DalvikExecutionEngine::find_catch_handler_for_pc(
         uint32_t pc, uint32_t& handler_addr, bool& is_catch_all,
         std::string& catch_type, const std::string& exc_desc) {
-    if (current_tries_size_ == 0 || current_tries_data_ == nullptr) return false;
+    // ── F-BG-48-CATCH-PROBE (ANDROID-RUNTIME-06) ─────────────────────────
+    // Env-gated, bounded (60 lines): every handler search performed while an
+    // AbortFlowException is in flight. Answers the one question the unwind
+    // log cannot: did the frame DECLARE a covering handler and did the
+    // subtype match reject it?
+    static thread_local const bool fbg48_catch =
+        diag_env("MINIANDROID_FBG48_CATCH");
+    static thread_local int fbg48_catch_n = 0;
+    const bool fbg48_trace_this =
+        fbg48_catch && fbg48_catch_n < 60 &&
+        exc_desc.find("AbortFlowException") != std::string::npos;
+    if (fbg48_trace_this) {
+        ++fbg48_catch_n;
+        std::cerr << "[FBG48-CATCH] " << current_class_ << "."
+                  << current_method_ << " pc=0x" << std::hex << pc << std::dec
+                  << " tries=" << current_tries_size_;
+    }
+    if (current_tries_size_ == 0 || current_tries_data_ == nullptr) {
+        if (fbg48_trace_this) std::cerr << " -> NO-TRY-TABLE (unwind)" << std::endl;
+        return false;
+    }
 
     for (uint16_t i = 0; i < current_tries_size_; i++) {
         size_t off = i * 8;
@@ -6662,6 +6706,9 @@ bool DalvikExecutionEngine::find_catch_handler_for_pc(
         // non-matching typed list does NOT fall through to other tries.
         return false;
     }
+    if (fbg48_trace_this)
+        std::cerr << " -> NO-MATCH among declared handlers (unwind)"
+                  << std::endl;
     return false;
 }
 

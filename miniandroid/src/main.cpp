@@ -1321,6 +1321,37 @@ int main(int argc, char* argv[]) {
             config.screen_height = std::stoi(argv[++i]);
         } else if (arg == "--text" && i + 1 < argc) {
             config.simulated_text = argv[++i];
+        } else if (arg == "--action" && i + 1 < argc) {
+            // F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06): the launch
+            // Intent ACTION (AOSP `am start -a`). With no --component the
+            // manifest launcher activity is still the entry point, but its
+            // getIntent() carries this action instead of ACTION_MAIN.
+            config.launch_action = argv[++i];
+            std::cout << "[*] LAUNCH-ACTION: " << config.launch_action << "\n";
+        } else if (arg == "--component" && i + 1 < argc) {
+            // AOSP `am start -n <component>`: the named class is the ENTRY
+            // point (dotted fqcn; a leading '.' is resolved against the
+            // manifest package at launch time).
+            config.launch_component = argv[++i];
+            std::cout << "[*] LAUNCH-COMPONENT: " << config.launch_component
+                      << "\n";
+        } else if (arg == "--launch-package" && i + 1 < argc) {
+            config.launch_package = argv[++i];
+            std::cout << "[*] LAUNCH-PACKAGE: " << config.launch_package << "\n";
+        } else if (arg == "--category" && i + 1 < argc) {
+            config.launch_categories.push_back(argv[++i]);
+            std::cout << "[*] LAUNCH-CATEGORY: " << config.launch_categories.back()
+                      << "\n";
+        } else if (arg == "--extra" && i + 1 < argc) {
+            // Typed extra, AOSP `am start --ei/--el/--es/--ez`:
+            //   --extra i:<key>=<int> | l:<key>=<long> | s:<key>=<text>
+            //                         | z:<key>=<0|1|true|false>
+            // Malformed specs are rejected loudly at launch wiring (the
+            // engine counts and reports REJECTED_MALFORMED) — never
+            // silently dropped.
+            config.launch_extras.push_back(argv[++i]);
+            std::cout << "[*] LAUNCH-EXTRA: " << config.launch_extras.back()
+                      << "\n";
         } else if (arg == "--click-test") {
             // UNIFIED_011.2 CLICK-TEST: probe every clickable view, verify
             // touch → callback → state change → second frame (§10).

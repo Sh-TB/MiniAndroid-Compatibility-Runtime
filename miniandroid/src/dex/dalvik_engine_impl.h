@@ -609,6 +609,20 @@ public:
     int64_t w23_wall_now_ms() const {
         return w23_wall_provider_ ? w23_wall_provider_() : 0;
     }
+    // F-BG-47-WALLCLOCK-ONE-AUTHORITY-1: the ONE wall-clock reading for
+    // every JVM face that shows a date/time. With a provider installed it
+    // is the provider; without one (unit harnesses, bare engines) it is
+    // the same anchored expression System.currentTimeMillis() answers —
+    // never 0, so Calendar/Date/java.time can never disagree with
+    // System.currentTimeMillis() in any configuration (the s236 r11
+    // Instant.now() > 0 contract row caught the 0 case).
+    int64_t w23_wall_now_or_anchor() const {
+        return w23_wall_provider_ ? w23_wall_provider_()
+                                  : kW23WallAnchorMs +
+                                        (int64_t)((det_insn_clock_ *
+                                                   (uint64_t)kW23NsPerTick) /
+                                                  1000000ULL);
+    }
 
     /**
      * Execute APK through real DEX bytecode interpretation
@@ -1381,6 +1395,19 @@ public:
         // legitimate loops (e.g. Theme.getColor iterating color tables) while
         // still catching true infinite loops.
         uint32_t loop_visit_threshold = 50000;
+        // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ────────────────
+        // The CALLER-SPECIFIED launch Intent (AOSP `am start -a -n --ei`).
+        // Empty ⇒ the launcher dispatch (manifest activity + ACTION_MAIN),
+        // byte-identical to the pre-law behavior. Non-empty ⇒ the named
+        // component is the entry point and its getIntent() carries this
+        // action/categories/typed extras.
+        std::string launch_action;
+        std::string launch_component;   // dotted fqcn
+        std::string launch_package;     // ComponentName package half
+        std::vector<std::string> launch_categories;
+        // Typed extras as "<t>:<key>=<value>", t ∈ {i,l,s,z}
+        // (int / long / string / bool). Parsed once at launch wiring.
+        std::vector<std::string> launch_extras;
     };
 
     // EXP-039: Public access to config for ApplicationRuntime
@@ -3065,6 +3092,12 @@ public:
     struct ServiceInstance {
         uint32_t oid = 0;
         std::string cls;
+        // ── F-BG-07 (ANDROID-RUNTIME-06): the OWNING package of this
+        // service (a foreign store component's package, else the running
+        // package). Every lifecycle callback runs inside a
+        // Storage::ContextPackageScope for it, so two services never share
+        // files/shared_prefs/databases state (AOSP per-LoadedApk Context).
+        std::string package;
         bool created = false;
         bool destroyed = false;
         bool started = false;   // startService path active (AOSP started service)
@@ -3110,6 +3143,17 @@ public:
         std::map<uint32_t, ConnBinding> conn_bindings;
     };
     std::map<std::string, ServiceInstance> live_services_;
+
+    // ── F-BG-07 (ANDROID-RUNTIME-06): invoke a Service lifecycle callback
+    // inside the service's OWN storage context (its ServiceInstance.package
+    // — the running package for own services, the store package for
+    // foreign ones). The scope restores the running package's anchor on
+    // return; the running bind (and its fresh-device semantics) is never
+    // touched.
+    bool invoke_service_method(const ServiceInstance& svc,
+                               const std::string& method,
+                               std::vector<DalvikValue> args,
+                               DalvikValue& ret);
     // CODER7 WAVE-2: the bring-down path law (AOSP ActiveServices
     // bringDownServiceLocked). stopService/stopSelf must deliver
     // onUnbind(bindingIntent) BEFORE onDestroy when live bindings exist —

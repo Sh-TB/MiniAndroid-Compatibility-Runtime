@@ -66915,7 +66915,19 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     uint32_t obj_id = heap_.allocate(
                         "Lorg/xmlpull/v1/XmlPullParser;", pc_, frame_id);
                     xml_parsers_[obj_id] = XmlPullState{};
-                    xml_parsers_[obj_id].content = "<x/>";
+                    // F-BG-670 (#600 comment 8257272240, recovered verbatim from the
+                    // candidate's specification — the local patch artifact was
+                    // not published; see the integration ledger): a leak-shape
+                    // resid (e.g. a raw COLOR word 0xffdddddd read as an id)
+                    // serves a placeholder XML document. <x/> was a tag NO
+                    // androidx inflater accepts — ColorStateListInflaterCompat
+                    // turned the internal fallback into an app-visible
+                    // XmlPullParserException ("invalid color state list tag
+                    // x"). On device the same call throws
+                    // Resources$NotFoundException, which AppCompatResources
+                    // catches silently. <selector/> is a VALID empty colour
+                    // state list — the honest placeholder shape.
+                    xml_parsers_[obj_id].content = "<selector/>";
                     xml_parsers_[obj_id].event = 0;
                     std::cerr << "[F596-P1] 371-GETXML leak-shape resid=0x"
                               << std::hex << resid << std::dec
@@ -78751,13 +78763,23 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                         DalvikValue::make_int(1));
                 }
             }
-            // F-NEW-900 (#599): the RAW-REFERENCE slot (the def-style
-            // bag's original reference id — getResourceId's word).
-            if (f900_ref != 0) {
-                heap_.set_object_field(
-                    ta_id, "array_ref[" + std::to_string(i) + "]",
-                    DalvikValue::make_int((int32_t)f900_ref));
-            }
+            // F-NEW-901 (#599): the RAW-REFERENCE slot is written
+            // UNCONDITIONALLY (0 = no fresh bag reference this produce) —
+            // the F-NEW-197 recycled-singleton staleness law for the
+            // F-NEW-900 lane. Evidence: every obtainStyledAttributes
+            // producer shares ONE recycled TypedArray singleton (all
+            // CS-PRODUCER rows: ta=o398); the Toolbar producer wrote
+            // array_ref[i]=0x7f0f00fb (subtitleTextStyle ref), the
+            // Preference producer (dSA=0, no fresh ref) left it stale,
+            // and getResourceId served the TextAppearance STYLE id as the
+            // Preference layout id → inflate(style-id) → null → the
+            // getBackground NPE at LV/v;.b pc=54 → toolbar-only settings.
+            // Same rule array_present (S99) / array_type (F-NEW-450)
+            // already follow; the reader's (int_val != 0) gate is
+            // unchanged.
+            heap_.set_object_field(
+                ta_id, "array_ref[" + std::to_string(i) + "]",
+                DalvikValue::make_int((int32_t)f900_ref));
             // F-NEW-450: type written UNCONDITIONALLY per slot (F-NEW-197
             // recycled-singleton staleness law — same reasoning as
             // array_present).

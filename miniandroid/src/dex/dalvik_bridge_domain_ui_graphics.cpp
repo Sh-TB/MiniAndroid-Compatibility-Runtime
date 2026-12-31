@@ -5919,7 +5919,19 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                     uint32_t obj_id = heap_.allocate(
                         "Lorg/xmlpull/v1/XmlPullParser;", pc_, frame_id);
                     xml_parsers_[obj_id] = XmlPullState{};
-                    xml_parsers_[obj_id].content = "<x/>";
+                    // F-BG-670 (#600 comment 8257272240, recovered verbatim from the
+                    // candidate's specification — the local patch artifact was
+                    // not published; see the integration ledger): a leak-shape
+                    // resid (e.g. a raw COLOR word 0xffdddddd read as an id)
+                    // serves a placeholder XML document. <x/> was a tag NO
+                    // androidx inflater accepts — ColorStateListInflaterCompat
+                    // turned the internal fallback into an app-visible
+                    // XmlPullParserException ("invalid color state list tag
+                    // x"). On device the same call throws
+                    // Resources$NotFoundException, which AppCompatResources
+                    // catches silently. <selector/> is a VALID empty colour
+                    // state list — the honest placeholder shape.
+                    xml_parsers_[obj_id].content = "<selector/>";
                     xml_parsers_[obj_id].event = 0;
                     std::cerr << "[F596-P1] 371-GETXML leak-shape resid=0x"
                               << std::hex << resid << std::dec
@@ -9767,11 +9779,19 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
     // ────────────────────────────────────────────────────────────────────
     if (class_name == "Ljava/util/Calendar;" || class_name == "Ljava/util/GregorianCalendar;" ||
         class_name == "Ljava/util/Date;") {
-        auto now_ms = []() -> int64_t {
-            return std::chrono::duration_cast<std::chrono::milliseconds>(
-                       std::chrono::system_clock::now().time_since_epoch())
-                .count();
-        };
+        // ── F-BG-47-WALLCLOCK-ONE-AUTHORITY-1 (ANDROID-RUNTIME-06) ────
+        // One wall clock for the whole JVM surface. System.currentTimeMillis()
+        // already answers the DETERMINISTIC anchored clock
+        // (kW23WallAnchorMs + det_insn_clock_×400ns, EXP-043/W23-1), but
+        // Calendar/Date/java.time still read the HOST system_clock — a
+        // remaining host-clock leak of exactly the family W23-1 removed.
+        // Measured consequence (com.better.alarm): the app built its alarm
+        // Calendar from the host clock (2026-12-25T08:35Z → trigger
+        // 1798242300000) while AlarmManager compared against the anchored
+        // clock (1.6e12, 2020-09-13) → delay ≈ 6.3 years > kAlarmHorizonMs
+        // → delay clamped to 0 → due_virtual = 0 → the alarm fired at
+        // virtual t=0 instead of at its deadline.
+        auto now_ms = [this]() -> int64_t { return w23_wall_now_or_anchor(); };
         auto millis_of = [&](uint32_t oid) -> int64_t {
             auto mf = heap_.get_object_field(oid, "__cal_millis__");
             if (mf.has_value() && mf->type == DalvikType::INT64)
@@ -9829,13 +9849,30 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         }
         if (class_name == "Ljava/util/Date;" && method == "<init>" &&
             !args.empty()) {
-            // receiver args[0]; optional (long millis) in args[1]
-            uint32_t did = heap_.allocate("Ljava/util/Date;", 0, 0);
+            // ── F-BG-39-DATE-CTOR-RECEIVER-1 (ANDROID-RUNTIME-06) ──────
+            // This arm used to allocate a FRESH Date and return it as the
+            // result, so the app's `new-instance` receiver never received
+            // __cal_millis__ and every later read saw an empty Date. Live
+            // kill (com.better.alarm 3.15.04): RollingCalendar.collision does
+            // new Date(ms) -> SimpleDateFormat.format(date); the format law
+            // reads __cal_millis__ from the ARGUMENT, found nothing, returned
+            // the typed default null, and String.equals on that null threw
+            // NPE at isCollisionFree -> TimeBasedFileNamingAndTriggeringPolicy
+            // Base.start -> no AlarmManager.set*.
+            // Dalvik law: a constructor initializes args[0] and answers void
+            // (JVMS 2.9 / Dalvik invoke-direct <init>); it never returns an
+            // object. Same convention the Calendar arm below already uses.
+            uint32_t did =
+                (args[0].type == DalvikType::OBJECT_REF && args[0].object_id != 0)
+                    ? args[0].object_id
+                    : heap_.allocate("Ljava/util/Date;", 0, 0);
             int64_t ms = now_ms();
             if (args.size() > 1 && args[1].type == DalvikType::INT64)
                 ms = args[1].long_val;
             heap_.set_object_field(did, "__cal_millis__",
                                    DalvikValue::make_long(ms));
+            // <init> is void; hand the receiver back as the value so any
+            // engine path that reads the ctor result still sees the object.
             result = DalvikValue::make_object(did, "Ljava/util/Date;");
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
@@ -9844,6 +9881,13 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
         if (!args.empty() && args[0].type == DalvikType::OBJECT_REF &&
             args[0].object_id != 0) {
             uint32_t rid = args[0].object_id;
+
+            // ── F-BG-40-DATE-GETTIME-1 (ANDROID-RUNTIME-06) ────────────
+            // OpenJDK: java.util.Date.getTime() -> long millis; only
+            // java.util.Calendar.getTime() -> Date. The shared arm below
+            // answered a Date for BOTH, so a Date.getTime() consumer got an
+            // object where it needed a long.
+            const bool fbg40_is_date = class_name == "Ljava/util/Date;";
             // ISSUE-609 F-CAL-CTOR: Calendar/GregorianCalendar <init> —
             // OpenJDK law: a freshly constructed Calendar reflects NOW in
             // the host zone (same state getInstance() produces). Blockinger
@@ -9871,7 +9915,9 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 method == "after" || method == "before" ||
                 method == "toString") {
                 int64_t ms = millis_of(rid);
-                if (method == "getTime") {
+                if (method == "getTime" && fbg40_is_date) {
+                    result = DalvikValue::make_long(ms);
+                } else if (method == "getTime") {
                     uint32_t did = heap_.allocate("Ljava/util/Date;", 0, 0);
                     heap_.set_object_field(did, "__cal_millis__",
                                            DalvikValue::make_long(ms));
@@ -9916,6 +9962,130 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
                 }
                 heap_.set_object_field(rid, "__cal_millis__",
                                        DalvikValue::make_long(ms));
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            // ── F-BG-CALC-SET (ANDROID-RUNTIME-06): Calendar.set/add/roll ──
+            // OpenJDK java.util.Calendar: set(field, value) changes ONE
+            // field (a later field read or getTime recomputes the time),
+            // set(year, month, dayOfMonth, hourOfDay[, minute[, second]])
+            // sets several at once, add(field, amount) moves the field and
+            // lets LARGER fields change (25h wraps the day), roll(field,
+            // amount) moves the field WITHOUT changing larger fields. The
+            // arm served get/getTime/setTime only, so every set/add/roll
+            // answered the typed default (measured on com.better.alarm:
+            // AlarmsScheduler's Calendar.set ×8 STUBBED — the trigger time
+            // never left "now"). The calendar model is the millis value
+            // (__cal_millis__, host-zone broken down by field_get).
+            const bool fbgcs_set = method == "set" && args.size() >= 3 &&
+                                   args[1].type == DalvikType::INT32;
+            const bool fbgcs_add =
+                (method == "add" || method == "roll") && args.size() >= 3 &&
+                args[1].type == DalvikType::INT32;
+            if ((fbgcs_set || fbgcs_add) && class_name != "Ljava/util/Date;") {
+                const int64_t ms0 = millis_of(rid);
+                const int32_t sub_ms = (int32_t)(ms0 % 1000);
+                time_t secs0 = (time_t)(ms0 / 1000);
+                struct tm lt {};
+                localtime_r(&secs0, &lt);
+                auto put_field = [&](int32_t field, int32_t value) {
+                    switch (field) {
+                        case 1: lt.tm_year = value - 1900; break;         // YEAR
+                        case 2: lt.tm_mon = value; break;                 // MONTH (0-based)
+                        case 5: lt.tm_mday = value; break;                // DAY_OF_MONTH
+                        case 9: lt.tm_hour = (lt.tm_hour % 12) + (value ? 12 : 0); break;  // AM_PM
+                        case 10: lt.tm_hour = (lt.tm_hour / 12) * 12 + value; break;      // HOUR
+                        case 11: lt.tm_hour = value; break;               // HOUR_OF_DAY
+                        case 12: lt.tm_min = value; break;                // MINUTE
+                        case 13: lt.tm_sec = value; break;                // SECOND
+                        default: break;                                   // others: no millis change
+                    }
+                };
+                auto range_of = [&](int32_t field, int32_t& lo, int32_t& hi) {
+                    switch (field) {
+                        case 2: lo = 0; hi = 11; break;                   // MONTH
+                        case 5: lo = 1; hi = 31; break;                   // DAY_OF_MONTH (approx)
+                        case 10: lo = 0; hi = 11; break;                  // HOUR
+                        case 11: lo = 0; hi = 23; break;                  // HOUR_OF_DAY
+                        case 12: lo = 0; hi = 59; break;                  // MINUTE
+                        case 13: lo = 0; hi = 59; break;                  // SECOND
+                        default: lo = 0; hi = 0; break;
+                    }
+                };
+                if (fbgcs_set) {
+                    if (args.size() >= 7 && args[6].type == DalvikType::INT32 &&
+                        args[2].type == DalvikType::INT32) {
+                        // set(year, month, dayOfMonth, hourOfDay, minute, second)
+                        put_field(1, args[1].int_val); put_field(2, args[2].int_val);
+                        put_field(5, args[3].int_val); put_field(11, args[4].int_val);
+                        put_field(12, args[5].int_val); put_field(13, args[6].int_val);
+                    } else if (args.size() >= 6 && args[5].type == DalvikType::INT32 &&
+                               args[2].type == DalvikType::INT32) {
+                        // set(year, month, dayOfMonth, hourOfDay, minute)
+                        put_field(1, args[1].int_val); put_field(2, args[2].int_val);
+                        put_field(5, args[3].int_val); put_field(11, args[4].int_val);
+                        put_field(12, args[5].int_val);
+                    } else {
+                        // set(field, value)
+                        const int32_t field = args[1].int_val;
+                        const int32_t value = args[2].int_val;
+                        if (field == 14) {  // MILLISECOND
+                            heap_.set_object_field(rid, "__cal_millis__",
+                                DalvikValue::make_long((ms0 / 1000) * 1000 + value));
+                            status = ApiCallTrace::Status::IMPLEMENTED;
+                            result = DalvikValue::make_void();
+                            return true;
+                        }
+                        put_field(field, value);
+                    }
+                } else {
+                    const int32_t field = args[1].int_val;
+                    int32_t amount = 0;
+                    if (args[2].type == DalvikType::INT32) amount = args[2].int_val;
+                    else if (args[2].type == DalvikType::BOOLEAN) amount = args[2].bool_val ? 1 : 0;
+                    const bool is_roll = method == "roll";
+                    const struct tm before = lt;
+                    int32_t lo = 0, hi = 0;
+                    range_of(field, lo, hi);
+                    if (is_roll && hi > lo) {
+                        int32_t cur = 0;
+                        switch (field) {
+                            case 2: cur = lt.tm_mon; break;
+                            case 5: cur = lt.tm_mday; break;
+                            case 10: cur = lt.tm_hour % 12; break;
+                            case 11: cur = lt.tm_hour; break;
+                            case 12: cur = lt.tm_min; break;
+                            case 13: cur = lt.tm_sec; break;
+                            default: break;
+                        }
+                        const int32_t span = hi - lo + 1;
+                        int32_t nv = (cur - lo + amount) % span;
+                        if (nv < 0) nv += span;
+                        put_field(field, lo + nv);
+                    } else {
+                        int32_t cur = 0;
+                        switch (field) {
+                            case 1: cur = lt.tm_year + 1900; break;
+                            case 2: cur = lt.tm_mon; break;
+                            case 5: cur = lt.tm_mday; break;
+                            case 6: cur = lt.tm_yday + 1; break;
+                            case 10: cur = lt.tm_hour % 12; break;
+                            case 11: cur = lt.tm_hour; break;
+                            case 12: cur = lt.tm_min; break;
+                            case 13: cur = lt.tm_sec; break;
+                            default: break;
+                        }
+                        if (field == 6) put_field(5, lt.tm_mday + amount);
+                        else put_field(field, cur + amount);
+                    }
+                    (void)before;
+                }
+                time_t t1 = mktime(&lt);
+                if (t1 != (time_t)-1) {
+                    heap_.set_object_field(rid, "__cal_millis__",
+                        DalvikValue::make_long((int64_t)t1 * 1000 + sub_ms));
+                }
                 result = DalvikValue::make_void();
                 status = ApiCallTrace::Status::IMPLEMENTED;
                 return true;
@@ -12942,7 +13112,14 @@ bool DalvikExecutionEngine::bridge_domain_ui_graphics(
          class_name.find("ArrayList") != std::string::npos ||
          class_name.find("List;") != std::string::npos ||
          class_name.find("Iterator;") != std::string::npos ||
-         class_name.find("Iterable;") != std::string::npos) &&
+         class_name.find("Iterable;") != std::string::npos ||
+         // F-BG-27 (ANDROID-RUNTIME-06): array-backed Set/Collection views
+         // (ConcurrentHashMap entrySet()/keySet() products) declare the
+         // INTERFACE at the call site, so the Set/Collection names must
+         // reach the same law. The __array_length__ receiver gate below
+         // keeps the scope tight. (Ported from the dormant mirror.)
+         class_name.find("Set;") != std::string::npos ||
+         class_name.find("Collection;") != std::string::npos) &&
         method != "<init>" &&
         // F-036 scope law: the engine-side iterator answers ONLY when the
         // receiver object actually carries the heap-fields backing store

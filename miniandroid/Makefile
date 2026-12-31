@@ -919,7 +919,10 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	m47_decimalformat_law_test \
 	m48_proc_table_law_test \
 	m49_geometry_family_law_test \
-	m49_wave3_lifecycle_law_test 	m49_wave4_fragment_pipeline_law_test
+	m49_wave3_lifecycle_law_test 	m49_wave4_fragment_pipeline_law_test \
+	fbg2241_bridge_laws_test fbg0607_context_isolation_test \
+	mirror_port_laws_test bg_followup_laws_test corpus_tail_laws_test \
+	sublist_view_law_test intent_extras_law_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
 # M62 (#612/#790, P0): PERSISTENT PER-TEST OBJECTS. The old one-step rule
@@ -1135,6 +1138,89 @@ check-source-parity:
 
 test: $(TEST_EXECUTABLE)
 	./$(TEST_EXECUTABLE)
+
+# ===== F-BG-47 (ANDROID-RUNTIME-06): AlarmManager temporal contract =====
+# Deterministic, no sleeps, no host clock: the mapping law + the alarm
+# table (A/B/C/D lifecycle, E ordering, F cancel, G replace, H edges).
+# Reuses the generic $(BUILDDIR)/tests/% component-test rule (line 724).
+FBG47_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg47_alarm_virtual_time_test
+
+fbg47-test: $(FBG47_TEST_EXECUTABLE)
+	./$(FBG47_TEST_EXECUTABLE)
+
+.PHONY: fbg47-test
+
+# ===== F-BG-48 (ANDROID-RUNTIME-06): crash.log entry classification =====
+# Pure header law: propagation step vs app-boundary escape.
+FBG48_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg48_crash_entry_class_test
+
+# Pure header law: no runtime objects needed (explicit rule wins over the
+# generic component-test rule at line 724).
+$(FBG48_TEST_EXECUTABLE): $(TESTDIR)/fbg48_crash_entry_class_test.cpp $(SRCDIR)/diagnostics/crash_entry_class.h
+	@mkdir -p $(BUILDDIR)/tests
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $@ $(TESTDIR)/fbg48_crash_entry_class_test.cpp
+
+fbg48-test: $(FBG48_TEST_EXECUTABLE)
+	./$(FBG48_TEST_EXECUTABLE)
+
+.PHONY: fbg48-test
+
+# ===== F-BG-22..41 (ANDROID-RUNTIME-06): bridge-law battery =====
+# One row group per ADOPTED law of the recovered F_BG_22_41 series
+# (F-BG-22 launch Intent, F-BG-23 regex flags, ...). Reuses the
+# generic $(BUILDDIR)/tests/% component-test rule (line 724).
+FBG2241_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg2241_bridge_laws_test
+
+fbg2241-test: $(FBG2241_TEST_EXECUTABLE)
+	./$(FBG2241_TEST_EXECUTABLE)
+
+.PHONY: fbg2241-test
+
+# ===== F-BG-06/07 (ANDROID-RUNTIME-06): per-component storage context =====
+# Storage::ContextPackageScope (RAII, non-wiping) + invoke_service_method.
+FBG0607_TEST_EXECUTABLE = $(BUILDDIR)/tests/fbg0607_context_isolation_test
+
+fbg0607-test: $(FBG0607_TEST_EXECUTABLE)
+	./$(FBG0607_TEST_EXECUTABLE)
+
+.PHONY: fbg0607-test
+
+# ===== issue #807: lost-law port battery (mirror-only arms restored) =====
+MIRROR_PORT_TEST_EXECUTABLE = $(BUILDDIR)/tests/mirror_port_laws_test
+
+mirror-port-test: $(MIRROR_PORT_TEST_EXECUTABLE)
+	./$(MIRROR_PORT_TEST_EXECUTABLE)
+
+.PHONY: mirror-port-test
+
+# ===== SET_ALARM follow-up laws: stream chain / Calendar.set / unpark =====
+BG_FOLLOWUP_TEST_EXECUTABLE = $(BUILDDIR)/tests/bg_followup_laws_test
+
+bg-followup-test: $(BG_FOLLOWUP_TEST_EXECUTABLE)
+	./$(BG_FOLLOWUP_TEST_EXECUTABLE)
+
+.PHONY: bg-followup-test
+
+# ===== corpus tail laws batch 2 (#808): File.equals / SingletonList.equals
+#       / Trace.isEnabled / Configuration copy ctor =====
+CORPUS_TAIL_TEST_EXECUTABLE = $(BUILDDIR)/tests/corpus_tail_laws_test
+
+corpus-tail-test: $(CORPUS_TAIL_TEST_EXECUTABLE)
+	./$(CORPUS_TAIL_TEST_EXECUTABLE)
+
+.PHONY: corpus-tail-test
+
+# ===== #599 subList backed views + F-BG-18 typed Intent extras =====
+SUBLIST_VIEW_TEST_EXECUTABLE = $(BUILDDIR)/tests/sublist_view_law_test
+INTENT_EXTRAS_TEST_EXECUTABLE = $(BUILDDIR)/tests/intent_extras_law_test
+
+sublist-view-test: $(SUBLIST_VIEW_TEST_EXECUTABLE)
+	./$(SUBLIST_VIEW_TEST_EXECUTABLE)
+
+intent-extras-test: $(INTENT_EXTRAS_TEST_EXECUTABLE)
+	./$(INTENT_EXTRAS_TEST_EXECUTABLE)
+
+.PHONY: sublist-view-test intent-extras-test
 
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and

@@ -99,6 +99,15 @@ struct ExecutionConfig {
     // listener, re-render, and record which clicks change pixels (L9→L12:
     // touch accepted → callback executed → state changed → second frame).
     bool click_test = false;
+    // ── F-BG-22-LAUNCH-INTENT-1 (ANDROID-RUNTIME-06) ────────────────────
+    // Caller-specified launch Intent. Empty ⇒ launcher dispatch
+    // (manifest activity, ACTION_MAIN) — unchanged.
+    std::string launch_action;
+    std::string launch_component;    // dotted fqcn
+    std::string launch_package;
+    std::vector<std::string> launch_categories;
+    std::vector<std::string> launch_extras;  // "<t>:<key>=<value>", t∈{i,l,s,z}
+
     // S60 (R-NEW-380): wall-clock soft budget for the DEX dispatch (seconds;
     // 0 = disabled). Graceful stop identical to the instruction budget —
     // the end-of-run evidence pipeline (screenshot/trace/report) still runs.

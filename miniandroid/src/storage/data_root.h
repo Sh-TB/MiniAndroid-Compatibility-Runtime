@@ -85,6 +85,28 @@ bool fresh_data_per_run();
 /// The bound running package ("" = none bound → legacy flat resolution).
 const std::string& context_package();
 
+/// ── F-BG-06/07 (ANDROID-RUNTIME-06): per-component storage context ─────
+/// AOSP binds every Context to its OWN package (LoadedApk): a Service or
+/// a cross-package BroadcastReceiver sees ITS package's data directories,
+/// never the caller's. The runtime binds ONE running package per run
+/// (set_context_package — the fresh-device law applies to that bind
+/// only). A ContextPackageScope switches the anchor for the duration of a
+/// component callback WITHOUT the fresh-device wipe (it creates the
+/// package's directory family if missing) and restores the previous
+/// anchor on scope exit (RAII). An empty or traversal package, or the
+/// already-bound package, leaves the anchor untouched.
+class ContextPackageScope {
+public:
+    explicit ContextPackageScope(const std::string& package);
+    ~ContextPackageScope();
+    ContextPackageScope(const ContextPackageScope&) = delete;
+    ContextPackageScope& operator=(const ContextPackageScope&) = delete;
+
+private:
+    std::string previous_;
+    bool active_ = false;
+};
+
 /// The running package's private data dir:
 ///   <root>/data/data/<pkg>   (package bound)
 ///   <root>                   (no package — legacy flat behavior)
