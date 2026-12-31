@@ -921,7 +921,8 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	m49_geometry_family_law_test \
 	m49_wave3_lifecycle_law_test 	m49_wave4_fragment_pipeline_law_test \
 	fbg2241_bridge_laws_test fbg0607_context_isolation_test \
-	mirror_port_laws_test bg_followup_laws_test corpus_tail_laws_test
+	mirror_port_laws_test bg_followup_laws_test corpus_tail_laws_test \
+	sublist_view_law_test intent_extras_law_test
 TEST_BATTERY = $(TEST_CORE) $(TEST_HOSTILE) $(TEST_LAW)
 
 # M62 (#612/#790, P0): PERSISTENT PER-TEST OBJECTS. The old one-step rule
@@ -1208,6 +1209,18 @@ corpus-tail-test: $(CORPUS_TAIL_TEST_EXECUTABLE)
 	./$(CORPUS_TAIL_TEST_EXECUTABLE)
 
 .PHONY: corpus-tail-test
+
+# ===== #599 subList backed views + F-BG-18 typed Intent extras =====
+SUBLIST_VIEW_TEST_EXECUTABLE = $(BUILDDIR)/tests/sublist_view_law_test
+INTENT_EXTRAS_TEST_EXECUTABLE = $(BUILDDIR)/tests/intent_extras_law_test
+
+sublist-view-test: $(SUBLIST_VIEW_TEST_EXECUTABLE)
+	./$(SUBLIST_VIEW_TEST_EXECUTABLE)
+
+intent-extras-test: $(INTENT_EXTRAS_TEST_EXECUTABLE)
+	./$(INTENT_EXTRAS_TEST_EXECUTABLE)
+
+.PHONY: sublist-view-test intent-extras-test
 
 # S202 repair — the registered BROKEN-LINK defect: the test link used
 # CORE_OBJECTS alone while webview_engine.o references the QuickJS API and

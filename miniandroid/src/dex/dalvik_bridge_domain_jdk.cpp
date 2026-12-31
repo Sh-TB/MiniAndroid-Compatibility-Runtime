@@ -531,6 +531,40 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
             args[0].type == DalvikType::OBJECT_REF &&
             args[0].object_id != 0 && heap_.has_object(args[0].object_id)) {
             const uint32_t s24_obj = args[0].object_id;
+            // ── F-SUBLIST-VIEW-GUARD (#599 comment 8232476165): a subList
+            // view box is classed Ljava/util/ArrayList; and carries the view
+            // marker (__sublist_parent__ / __sublist_off__ / __sublist_to__).
+            // Its OWN store is empty by design — every element face must
+            // resolve against the parent window (the CollectionShadow
+            // SubList redirect), never against the box. Pre-fix this block
+            // answered size()==0 / get() out of bounds / clear() no-op from
+            // the empty box whenever the call reached the bridge (the
+            // interface-keyed call sites the registry does not claim).
+            // OpenJDK AbstractList.subList: a backed view — reads and
+            // structural writes through the view act on the parent window.
+            if (s24_list_family && shadow_registry_) {
+                auto sl_marker = heap_.get_object_field(s24_obj,
+                                                        "__sublist_parent__");
+                const bool sl_is_view =
+                    sl_marker.has_value() &&
+                    (sl_marker->type == DalvikType::INT32 ||
+                     sl_marker->type == DalvikType::INT64) &&
+                    sl_marker->int_val != 0;
+                // The marker test AND subList() itself (a window law the
+                // shadow owns) delegate; an ordinary list's cursor faces
+                // keep the S24 slot-cursor law unchanged.
+                if (sl_is_view || method == "subList") {
+                    DalvikValue sl_res;
+                    ApiCallTrace::Status sl_st = ApiCallTrace::Status::STUBBED;
+                    if (try_shadow_dispatch(class_name, method, args, sl_res,
+                                            sl_st) &&
+                        sl_st == ApiCallTrace::Status::IMPLEMENTED) {
+                        result = sl_res;
+                        status = ApiCallTrace::Status::IMPLEMENTED;
+                        return true;
+                    }
+                }
+            }
             // ── S27-W5 (the dual-store completion): ONE element, BOTH
             // conventions. The CollectionShadow store (the ui_graphics
             // mutation arms — shadow add()/F721 addAll) and the S24-W2

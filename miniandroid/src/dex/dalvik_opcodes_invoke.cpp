@@ -188,6 +188,10 @@ static bool diag_env(const char* name) {
 #include "dex/dalvik_engine_internal.h"
 #include "../resources/res_config.h"  // S16 #767 (IWYU): direct narrow resource include
 namespace miniandroid {
+// F-BG-18 (ANDROID-RUNTIME-06): the prototype of the invoke currently being
+// dispatched (set by the invoke opcode, read by build_ctx in try_shadow_dispatch).
+static thread_local std::string tl_invoke_proto_35c;
+
 namespace dalvik {
 bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace& trace,
                                                   DalvikExecutionResult& result) {
@@ -962,6 +966,7 @@ bool DalvikExecutionEngine::execute_invoke_virtual(uint32_t pc, InstructionTrace
     api_trace.api_class = runtime_type;  // Use runtime type for accuracy
     api_trace.method = method_name_from_dex;
     api_trace.descriptor = invoke_descriptor_35c;   // CALL-004
+    tl_invoke_proto_35c = invoke_descriptor_35c;  // F-BG-18: prototype for the shadow layer
     api_trace.arguments = arg_names;
     api_trace.return_value = return_val.to_string();
     api_trace.status = api_status;
@@ -5821,6 +5826,7 @@ DalvikValue call_result_to_dalvik(const framework::CallResult& r) {
 // register's creation-site class declaration with the heap record there.
 // ────────────────────────────────────────────────────────────────────────
 
+
 bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
                                                 const std::string& method,
                                                 const std::vector<DalvikValue>& args,
@@ -6182,6 +6188,13 @@ bool DalvikExecutionEngine::try_shadow_dispatch(const std::string& class_name,
                      std::to_string(pc_);
         ctx.class_name = chosen_class;
         ctx.method = method;
+        // ── F-BG-18 (ANDROID-RUNTIME-06, #775 comment 8232908270): carry the
+        // call-site PROTOTYPE to the shadow layer. The #705 BOOLEAN-ARG law
+        // remaps a Dalvik Z to Kind::INT (both payloads), so a shadow cannot
+        // tell putExtra(String, boolean) from putExtra(String, int) by the
+        // value alone; AOSP stores by the invoked overload. The DEX method
+        // reference is the authority (R8 keeps prototypes).
+        ctx.descriptor = tl_invoke_proto_35c;
         // EXP-071 Phase 8: For INSTANCE methods, args[0] is `this` (the receiver)
         // and the remaining args are the parameters. We shift them so that
         // ctx.args[0] is the first PARAMETER (not `this`), and set
