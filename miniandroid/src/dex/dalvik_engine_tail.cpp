@@ -714,14 +714,35 @@ void DalvikExecutionEngine::install_alarm_clock_law() {
     auto* hs = shadow_registry_->find_as<framework::HandlerShadow>();
     if (pis == nullptr || hs == nullptr) return;
     if (pis->has_now_providers()) return;  // one wiring, one authority
-    // One clock, one authority: wall = the device clock (boot base +
-    // virtual — the System.currentTimeMillis law), elapsed/virtual = the
-    // deterministic Looper time.
+    // One clock, one authority: wall = the ANCHORED REAL clock
+    // (F-BG-47b, the M74 regression fix): kW23WallAnchorMs + real ms
+    // since first install — monotonic, REAL rate. The pre-fix provider
+    // answered the device clock (boot base + Looper virtual time), whose
+    // rate is per-message, not per-millisecond: anothermon's CPU% math
+    // divides by Date/Calendar deltas between /proc samples, the virtual
+    // deltas were ~0, CPU% saturated, and the graph's red area filled the
+    // whole panel (anchor face 4b07e628 -> 85e21dc4; the loading dialog
+    // also vanished). AOSP law: wall APIs advance with real time; the
+    // deterministic anchor base preserves cross-run reproducibility, and
+    // better.alarm's two-clock fix (F-BG-47) holds — Calendar/Date/
+    // Instant and the AlarmManager RTC comparison read THIS provider.
+    // elapsed/virtual keep the deterministic Looper time (scheduling).
+    static const auto w47b_t0 = std::chrono::steady_clock::now();
     pis->set_clock_providers(
-        [hs]() { return hs->device_now_ms(); },
+        []() {
+            return kW23WallAnchorMs +
+                   std::chrono::duration_cast<std::chrono::milliseconds>(
+                       std::chrono::steady_clock::now() - w47b_t0)
+                       .count();
+        },
         [hs]() { return hs->virtual_now_ms(); },
         [hs]() { return hs->virtual_now_ms(); });
-    w23_wall_provider_ = [hs]() { return hs->device_now_ms(); };
+    w23_wall_provider_ = []() {
+        return kW23WallAnchorMs +
+               std::chrono::duration_cast<std::chrono::milliseconds>(
+                   std::chrono::steady_clock::now() - w47b_t0)
+                   .count();
+    };
     // F-BG-14: platform-owned alarm table. Identity comes from the Intent
     // record (filterEquals fields), and every mutation flushes the registry
     // so a SIGKILL cannot lose the alarms.
