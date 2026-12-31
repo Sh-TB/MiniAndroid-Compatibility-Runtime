@@ -4525,6 +4525,26 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             // byte-identically (zero drift by construction
                             // for every app that never calls setClipChildren).
                             int clip777_l = INT_MIN, clip777_t = 0, clip777_r = 0, clip777_b = 0;
+                            // F-NEW-961 (#599, M75): the parent-origin
+                            // carrier. A DEX-written frame (View.layout /
+                            // setFrame from real bytecode — the
+                            // dex_layout_frame provenance flag) stores
+                            // PARENT-LOCAL coordinates verbatim (AOSP
+                            // View.java setFrame sets mLeft..mBottom relative
+                            // to the PARENT). The renderer's measured path
+                            // used to read measured_left/top as if absolute,
+                            // so every DEX-laid-out child of a non-origin
+                            // parent painted at (0,0)-stacked coordinates
+                            // (CPU Stats settings: all eight preference rows
+                            // drew their titles at (0,0), S81-TEXT-measured
+                            // 2027-01-01). par_l/par_t carry the PUSHING
+                            // parent's computed absolute draw origin at push
+                            // time; the visit rebases DEX frames by it.
+                            // Native-pass frames (dex_layout_frame == false,
+                            // coordinates already absolute from the F-148 /
+                            // U007 walk) are untouched — zero drift by
+                            // construction for every native-layout anchor.
+                            int par_l = 0, par_t = 0;
                         };
                         std::vector<RenderTask> queue;
                         std::set<uint32_t> visited;
@@ -4969,9 +4989,22 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 // translation/scroll deltas (applied ONCE —
                                 // the measured push passes PURE layout
                                 // geometry and carries deltas in off_*).
-                                left = node->measured_left + task.off_tx
+                                // F-NEW-961 (#599, M75): a DEX-written frame
+                                // is PARENT-LOCAL (AOSP View.layout law, the
+                                // dex_layout_frame provenance) — rebase it by
+                                // the pushing parent's computed absolute
+                                // origin carried in par_l/par_t. A native-pass
+                                // frame is already absolute and is read
+                                // verbatim (zero drift for native layouts).
+                                int f961_ml = node->measured_left;
+                                int f961_mt = node->measured_top;
+                                if (node->dex_layout_frame && task.depth > 0) {
+                                    f961_ml += task.par_l;
+                                    f961_mt += task.par_t;
+                                }
+                                left = f961_ml + task.off_tx
                                      - task.off_sx;
-                                top = node->measured_top + task.off_ty
+                                top = f961_mt + task.off_ty
                                     - task.off_sy;
                                 w = node->measured_width;
                                 h = node->measured_height;
@@ -4983,6 +5016,35 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                 top = task.top;
                                 w = task.width;
                                 h = task.height;
+                            }
+                            // F961 diagnostics (env-gated, M75 #599)
+                            {
+                                static const bool f961_diag =
+                                    std::getenv("MINIANDROID_F961_DIAG") != nullptr;
+                                if (f961_diag &&
+                                    (!node->text.empty() ||
+                                     node->class_desc.find("RecyclerView") !=
+                                         std::string::npos ||
+                                     node->class_desc.find("LinearLayout") !=
+                                         std::string::npos)) {
+                                    std::cerr << "[F961-DIAG] id=" << task.view_id
+                                              << " " << node->class_desc
+                                              << " laid_out=" << node->laid_out
+                                              << " dex_frame="
+                                              << (int)node->dex_layout_frame
+                                              << " measured=(" << node->measured_left
+                                              << "," << node->measured_top << " "
+                                              << node->measured_width << "x"
+                                              << node->measured_height
+                                              << ") task=(" << task.left << ","
+                                              << task.top << ") par=(" << task.par_l
+                                              << "," << task.par_t << ") off=(tx"
+                                              << task.off_tx << ",ty" << task.off_ty
+                                              << ",sx" << task.off_sx << ",sy"
+                                              << task.off_sy << ") -> ("
+                                              << left << "," << top << ")"
+                                              << std::endl;
+                                }
                             }
                             // Own translation applies AFTER layout bounds
                             // (AOSP View.java mTransformationInfo).
@@ -7212,9 +7274,30 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                     // width (logged BEFORE construction).
                                     ::miniandroid::framework::m35_geo_trace(
                                         cn, "push-measured");
+                                    // F-NEW-961 (#599, M75): the pushed
+                                    // rect is the child's ABSOLUTE fallback —
+                                    // a DEX frame is parent-local, so the
+                                    // pushing parent's computed origin is
+                                    // added HERE (a not-yet-laid-out child
+                                    // takes the heuristic visit path and
+                                    // consumes task.left; the laid-out child
+                                    // re-reads its own fresh measured frame
+                                    // and never touches this field).
+                                    const int f961_ct_l =
+                                        cn->laid_out
+                                            ? (cn->dex_layout_frame
+                                                   ? left + cn->measured_left
+                                                   : cn->measured_left)
+                                            : left + cn->measured_left;
+                                    const int f961_ct_t =
+                                        cn->laid_out
+                                            ? (cn->dex_layout_frame
+                                                   ? top + cn->measured_top
+                                                   : cn->measured_top)
+                                            : top + cn->measured_top;
                                     RenderTask ct{cid,
-                                                       cn->measured_left,
-                                                       cn->measured_top,
+                                                       f961_ct_l,
+                                                       f961_ct_t,
                                                        cn->measured_width, cn->measured_height,
                                                        task.depth + 1,
                                                        task.off_tx + (int)std::lround(node->translation_x),
@@ -7228,7 +7311,16 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                        // inherits verbatim (the chain
                                                        // step below may tighten it).
                                                        task.clip777_l, task.clip777_t,
-                                                       task.clip777_r, task.clip777_b};
+                                                       task.clip777_r, task.clip777_b,
+                                                       // F-NEW-961 (#599, M75): the
+                                                       // pushing parent's computed
+                                                       // absolute draw origin (this
+                                                       // node's own left/top AFTER
+                                                       // its measured+delta+
+                                                       // translation computation)
+                                                       // — the rebase source for
+                                                       // DEX-framed children.
+                                                       left, top};
                                     // S130 (R-NEW-436): a scrolling node IS a
                                     // (nearer) scrolling ancestor — its own
                                     // visible rect replaces the inherited
@@ -7492,7 +7584,20 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                            // F-NEW-777 (#757, M32):
                                                            // chain window inherits.
                                                            task.clip777_l, task.clip777_t,
-                                                           task.clip777_r, task.clip777_b};
+                                                           task.clip777_r, task.clip777_b,
+                                                           // F-NEW-961 (#599, M75):
+                                                           // this path bakes the
+                                                           // child's ABSOLUTE rect
+                                                           // into cx/cy, but a child
+                                                           // that is itself laid_out
+                                                           // with a DEX frame takes
+                                                           // the measured visit path
+                                                           // (task.left ignored) —
+                                                           // carry the pushing
+                                                           // parent's origin so the
+                                                           // rebase stays correct
+                                                           // across mixed trees.
+                                                           left, top};
                                         child_tasks.push_back(ct_task);
                                     }
                                     row_x = cx + b.cw + b.n->lp_margin_right;
@@ -7550,7 +7655,20 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                                                            // F-NEW-777 (#757, M32):
                                                            // chain window inherits.
                                                            task.clip777_l, task.clip777_t,
-                                                           task.clip777_r, task.clip777_b};
+                                                           task.clip777_r, task.clip777_b,
+                                                           // F-NEW-961 (#599, M75):
+                                                           // this path bakes the
+                                                           // child's ABSOLUTE rect
+                                                           // into cx/cy, but a child
+                                                           // that is itself laid_out
+                                                           // with a DEX frame takes
+                                                           // the measured visit path
+                                                           // (task.left ignored) —
+                                                           // carry the pushing
+                                                           // parent's origin so the
+                                                           // rebase stays correct
+                                                           // across mixed trees.
+                                                           left, top};
                                         child_tasks.push_back(ct_task);
                                     }
                                 }
