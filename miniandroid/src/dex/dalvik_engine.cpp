@@ -66915,7 +66915,19 @@ bool DalvikExecutionEngine::bridge_to_api(const std::string& class_name,
                     uint32_t obj_id = heap_.allocate(
                         "Lorg/xmlpull/v1/XmlPullParser;", pc_, frame_id);
                     xml_parsers_[obj_id] = XmlPullState{};
-                    xml_parsers_[obj_id].content = "<x/>";
+                    // F-BG-670 (#600 comment 8257272240, recovered verbatim from the
+                    // candidate's specification — the local patch artifact was
+                    // not published; see the integration ledger): a leak-shape
+                    // resid (e.g. a raw COLOR word 0xffdddddd read as an id)
+                    // serves a placeholder XML document. <x/> was a tag NO
+                    // androidx inflater accepts — ColorStateListInflaterCompat
+                    // turned the internal fallback into an app-visible
+                    // XmlPullParserException ("invalid color state list tag
+                    // x"). On device the same call throws
+                    // Resources$NotFoundException, which AppCompatResources
+                    // catches silently. <selector/> is a VALID empty colour
+                    // state list — the honest placeholder shape.
+                    xml_parsers_[obj_id].content = "<selector/>";
                     xml_parsers_[obj_id].event = 0;
                     std::cerr << "[F596-P1] 371-GETXML leak-shape resid=0x"
                               << std::hex << resid << std::dec
