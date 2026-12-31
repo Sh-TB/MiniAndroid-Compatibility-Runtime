@@ -9,6 +9,7 @@
 // in the legacy coordinator.
 // ────────────────────────────────────────────────────────────
 #include "dex/dalvik_bridge_frame.h"
+#include <openssl/evp.h>  // F-S297D MessageDigest: real digests via the already-linked -lcrypto
 #include "../resources/resource_runtime.h"  // S16 #767 (IWYU): direct narrow resource include
 #include "../framework/shadow_registry.h"  // S13 split: bridge dispatch/lookup API
 #include "dex/list_indexed_add_law.h"  // F-NEW-815: indexed-add classifier
@@ -2079,6 +2080,162 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     // LocalTime shadow: wall-clock source = the System.currentTimeMillis
     // law (EXP-043); toEpochMilli reads the stored field; ofEpochMilli
     // builds (negative input = DateTimeException, OpenJDK contract).
+    // ── F-S297D (#762 comment 8252360292, recovered from the candidate's
+    // published specification — the local s297/opera-gflags branch was
+    // never deliverable to GitHub, 403 push; see the integration ledger):
+    // java.security.MessageDigest. The class had NO implementation (grep
+    // 0 hits on main), getInstance() answered the typed-default null, and
+    // the first caller NPE'd (Opera Mini: Lzw8;.<init> → the Lof7;.zza
+    // pc=6 NPE — one of the 5 uncaught exceptions that trigger the ART
+    // process-death law before any traversal). libcore/OpenJDK contract:
+    //   getInstance(String) never returns null; throws
+    //   NoSuchAlgorithmException for unknown algorithms
+    //   update(byte[]) / update(byte[],int,int) / update(int) — appends to
+    //   the running digest
+    //   digest() — finalizes AND RESETS the engine, returns a real [B
+    //   reset(), getAlgorithm() — as specified
+    // Digests are GENUINE (SHA-256/SHA-1/MD5 via OpenSSL EVP; the binary
+    // already links -lcrypto for the TLS lane) — no placeholder bytes.
+    if (class_name == "Ljava/security/MessageDigest;") {
+        static std::unordered_map<uint32_t, std::vector<uint8_t>>
+            s297_bufs;   // per-receiver running input (cleared at digest/reset)
+        if (method == "getInstance" && args.size() >= 2 &&
+            args[1].type == DalvikType::STRING_REF) {
+            const std::string alg = args[1].string_val;
+            const bool known = alg == "SHA-256" || alg == "SHA-1" ||
+                               alg == "MD5" || alg == "SHA-512" ||
+                               alg == "SHA256" || alg == "SHA1";
+            if (!known) {
+                throw_deferred(
+                    "Ljava/security/NoSuchAlgorithmException;",
+                    alg, "s297-md-getInstance");
+                result = DalvikValue::make_null();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            uint32_t oid = heap_.allocate(
+                "Ljava/security/MessageDigest;", pc_,
+                call_stack_.empty() ? 0 : call_stack_.top().frame_id);
+            std::string canon = alg == "SHA256" ? "SHA-256"
+                              : alg == "SHA1" ? "SHA-1" : alg;
+            heap_.set_object_field(oid, "__md_alg__",
+                                   DalvikValue::make_string(canon, 0));
+            s297_bufs[oid].clear();
+            static thread_local uint64_t s297_n = 0;
+            if (s297_n++ < 8)
+                std::cerr << "[F-S297D] MessageDigest.getInstance(\"" << alg
+                          << "\") -> o" << oid << " (never null, libcore law)"
+                          << std::endl;
+            result = DalvikValue::make_object(
+                oid, "Ljava/security/MessageDigest;");
+            status = ApiCallTrace::Status::IMPLEMENTED;
+            return true;
+        }
+        if (args.size() >= 1 && args[0].type == DalvikType::OBJECT_REF &&
+            args[0].object_id != 0) {
+            const uint32_t md = args[0].object_id;
+            auto algf = heap_.get_object_field(md, "__md_alg__");
+            std::string alg = algf && algf->type == DalvikType::STRING_REF
+                                  ? algf->string_val : "SHA-256";
+            if (method == "update") {
+                auto& buf = s297_bufs[md];
+                if (args.size() >= 2 &&
+                    args[1].type == DalvikType::OBJECT_REF &&
+                    args[1].object_id != 0) {
+                    int32_t off = 0, len = -1;
+                    if (args.size() >= 4 && args[2].type == DalvikType::INT32)
+                        off = args[2].int_val;
+                    if (args.size() >= 4 && args[3].type == DalvikType::INT32)
+                        len = args[3].int_val;
+                    auto lf = heap_.get_object_field(args[1].object_id,
+                                                     "__array_length__");
+                    int32_t alen = lf && lf->type == DalvikType::INT32
+                                       ? lf->int_val : 0;
+                    if (len < 0) len = alen - off;
+                    if (off < 0 || len < 0 || off + len > alen) {
+                        throw_deferred(
+                            "Ljava/lang/ArrayIndexOutOfBoundsException;",
+                            "update: off=" + std::to_string(off) +
+                                " len=" + std::to_string(len) +
+                                " arr=" + std::to_string(alen),
+                            "s297-md-update-oob");
+                    } else {
+                        for (int32_t i = 0; i < len; ++i) {
+                            auto ev = heap_.get_object_field(
+                                args[1].object_id,
+                                "array[" + std::to_string(off + i) + "]");
+                            buf.push_back(
+                                ev && ev->type == DalvikType::INT32
+                                    ? (uint8_t)ev->int_val : (uint8_t)0);
+                        }
+                    }
+                } else if (args.size() >= 2 &&
+                           args[1].type == DalvikType::INT32) {
+                    buf.push_back((uint8_t)args[1].int_val);
+                }
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "digest") {
+                auto& buf = s297_bufs[md];
+                // digest(byte[] input) — the one-shot overload
+                if (args.size() >= 2 && args[1].type == DalvikType::OBJECT_REF &&
+                    args[1].object_id != 0) {
+                    buf.clear();
+                    auto lf = heap_.get_object_field(args[1].object_id,
+                                                     "__array_length__");
+                    int32_t alen = lf && lf->type == DalvikType::INT32
+                                       ? lf->int_val : 0;
+                    for (int32_t i = 0; i < alen; ++i) {
+                        auto ev = heap_.get_object_field(
+                            args[1].object_id,
+                            "array[" + std::to_string(i) + "]");
+                        buf.push_back(ev && ev->type == DalvikType::INT32
+                                          ? (uint8_t)ev->int_val : (uint8_t)0);
+                    }
+                }
+                const EVP_MD* evp = alg == "SHA-1" ? EVP_sha1()
+                                : alg == "MD5" ? EVP_md5()
+                                : alg == "SHA-512" ? EVP_sha512()
+                                                   : EVP_sha256();
+                unsigned char dg[EVP_MAX_MD_SIZE];
+                unsigned int dl = 0;
+                bool ok = EVP_Digest(buf.data(), buf.size(), dg, &dl, evp,
+                                     nullptr) == 1;
+                buf.clear();   // digest() RESETS the engine (libcore law)
+                if (!ok) {
+                    throw_deferred(
+                        "Ljava/security/NoSuchAlgorithmException;",
+                        alg, "s297-md-digest");
+                    result = DalvikValue::make_null();
+                    status = ApiCallTrace::Status::IMPLEMENTED;
+                    return true;
+                }
+                uint32_t out = heap_.allocate("[B", pc_, 0);
+                heap_.set_object_field(out, "__array_length__",
+                                       DalvikValue::make_int((int32_t)dl));
+                for (unsigned int i = 0; i < dl; ++i)
+                    heap_.set_object_field(
+                        out, "array[" + std::to_string(i) + "]",
+                        DalvikValue::make_int((int32_t)(int8_t)dg[i]));
+                result = DalvikValue::make_object(out, "[B");
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "reset") {
+                s297_bufs[md].clear();
+                result = DalvikValue::make_void();
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+            if (method == "getAlgorithm") {
+                result = DalvikValue::make_string(alg, 0);
+                status = ApiCallTrace::Status::IMPLEMENTED;
+                return true;
+            }
+        }
+    }
     if (class_name == "Ljava/time/Instant;") {
         if (method == "now") {
             // F-BG-47-WALLCLOCK-ONE-AUTHORITY-1: same deterministic wall
