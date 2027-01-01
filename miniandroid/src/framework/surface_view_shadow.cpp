@@ -115,6 +115,22 @@ CallResult SurfaceViewShadow::dispatch(const CallContext& ctx) {
         return CallResult::not_handled();
     }
 
+    // ── Surface token methods (F-M76-901) ────────────────────────────────
+    // AOSP contract: a Surface obtained from a SurfaceHolder of an attached
+    // SurfaceView is valid once the surface exists. The runtime only mints
+    // these tokens from getHolder().getSurface() on attached views, so the
+    // honest answer for a live token is true. Before this law the call was
+    // unhandled and defaulted to false, which deadlocked every classic
+    // game-loop SurfaceView app (Frozen Bubble GameThread.surfaceOK ->
+    // holder.getSurface().isValid() -> false -> sleep forever, zero app
+    // draw ops — M76 APP-01 first divergence vs the API8 reference).
+    if (cls.find("view/Surface;") != std::string::npos) {
+        if (m == "isValid") {
+            return CallResult::handled_bool(true);
+        }
+        return CallResult::not_handled();
+    }
+
     return CallResult::not_handled();
 }
 

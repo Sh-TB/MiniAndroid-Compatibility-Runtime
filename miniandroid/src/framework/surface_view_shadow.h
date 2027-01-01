@@ -35,7 +35,8 @@ public:
 
     bool handles_class(const std::string& cls) const override {
         return cls.find("view/SurfaceView;") != std::string::npos ||
-               cls.find("view/SurfaceHolder") != std::string::npos;
+               cls.find("view/SurfaceHolder") != std::string::npos ||
+               cls.find("view/Surface;") != std::string::npos;  // F-M76-901
     }
 
     void init(HeapAllocator* heap) override { heap_ = heap; }
