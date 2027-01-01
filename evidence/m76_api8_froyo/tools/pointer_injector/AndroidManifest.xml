@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.miniandroid.injector">
+    <uses-sdk android:minSdkVersion="3" android:targetSdkVersion="4"/>
+    <application android:label="PointerInjector"/>
+    <instrumentation android:name=".PointerInjector"
+        android:targetPackage="com.miniandroid.injector"
+        android:label="PointerInjector"/>
+</manifest>

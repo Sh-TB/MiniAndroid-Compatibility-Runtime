@@ -1,0 +1,2042 @@
+[*] FRAME-SEQUENCE enabled (12 frames @ +300ms virtual each, saved to <output>/frames/)
+[*] MAX-SECONDS enabled (30 s wall-clock soft budget)
+[*] TAP gesture 1 queued at (210,300) — frames + touch trace saved to <output>/frames/
+[*] BOOT-TRACE enabled (S135 runtime event backbone)
+[*] Running APK: /home/z/my-project/scripts/m76_dl/org.jfedor.frozenbubble_11.apk
+[*] Output directory: /tmp/m76_mini/out_fb2
+[ROUTE] NO_PROFILE for stem=org — generate with tools/s188_route_classifier.py (S188 §4); runtime proceeds route-blind, which is NOT a pass.
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[DATA-ROOT] app data root = /tmp/m76_mini/fb2
+[DEVICE-CLOCK] boot_base=0ms (device=/tmp/m76_mini/fb2)
+[TRACE] 1 RUN_START state=apk=/home/z/my-project/scripts/m76_dl/org.jfedor.frozenbubble_11.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=12.6211
+[EXP062-SV] parse_static_values for Lorg/jfedor/frozenbubble/R$drawable; offset=0xeaa6 static_fields=45 with_defaults=0
+[EXP062-SV-DONE] Lorg/jfedor/frozenbubble/R$drawable; with_defaults=45/45
+[EXP062-SV] parse_static_values for Lorg/jfedor/frozenbubble/R$id; offset=0xeb88 static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lorg/jfedor/frozenbubble/R$id; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lorg/jfedor/frozenbubble/R$layout; offset=0xeb8e static_fields=1 with_defaults=0
+[EXP062-SV-DONE] Lorg/jfedor/frozenbubble/R$layout; with_defaults=1/1
+[EXP062-SV] parse_static_values for Lorg/jfedor/frozenbubble/R$raw; offset=0xeb94 static_fields=9 with_defaults=0
+[EXP062-SV-DONE] Lorg/jfedor/frozenbubble/R$raw; with_defaults=9/9
+[EXP062-SV] parse_static_values for Lorg/jfedor/frozenbubble/R$string; offset=0xebc2 static_fields=16 with_defaults=0
+[EXP062-SV-DONE] Lorg/jfedor/frozenbubble/R$string; with_defaults=16/16
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=2
+[BOOT-RSS] stage=parse_dex rss_mb=13.1328
+[U007-RES] ResourceRuntime loaded: /home/z/my-project/scripts/m76_dl/org.jfedor.frozenbubble_11.apk named_ids=72 types=5
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=5
+[BOOT-RSS] stage=initialize_runtime rss_mb=15.1719
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=5
+[BOOT-RSS] stage=load_classes rss_mb=15.1719
+[TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
+[DATA-ROOT] fresh-data-per-run: reset org.jfedor.frozenbubble (removed 0 entries)
+[DATA-ROOT] fresh-data-per-run: reset org.jfedor.frozenbubble (removed 0 entries)
+[DATA-ROOT] context package = org.jfedor.frozenbubble (data dir /tmp/m76_mini/fb2/data/data/org.jfedor.frozenbubble)
+[S123-ACTION-REG] activities=1 action_targets=2
+FONT_SOURCE apk=/home/z/my-project/scripts/m76_dl/org.jfedor.frozenbubble_11.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 73 entries (23 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 1 DEX files for 'org.jfedor.frozenbubble.FrozenBubble'
+[ARSC-VALUES] apk=/home/z/my-project/scripts/m76_dl/org.jfedor.frozenbubble_11.apk strings=16 colors=0 dimens=0 bools=0 integers=0 raw=9 (ARSC-authoritative resource values)
+[A7] application label resolved through ARSC: "Frozen Bubble" (resid @0x7f050000)
+[A7b] icon @0x7f020000 -> res/drawable/app_frozen_bubble.png (25586 bytes) DECODED 128x128 rgba rgba_bytes=65536 fnv1a=0x5178d4082128c6da
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=62)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE-AUTO] /tmp/m76_mini/fb2/data/app ok=1 install store absent — nothing to auto-index
+[C7-W8] install-store auto-index root=/tmp/m76_mini/fb2 packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] org.jfedor.frozenbubble ok=1 components: a=1 s=0 r=0 p=0
+[ALARM-MANAGER] clock providers installed (wall, elapsed, virtual) — alarms deliver on the virtual timeline
+[R341-APP] default Application bound: obj#14
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/FrozenBubble;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.<init> dex_report=YES
+[REC-MISS] Landroid/app/Activity;.<init> caller=Lorg/jfedor/frozenbubble/FrozenBubble;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=<init> class=Landroid/app/Activity;
+[MEM] method_exit: Lorg/jfedor/frozenbubble/FrozenBubble;.<init> insns=6 RSS=33.2617 MB
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/FrozenBubble;.attachBaseContext dex_report=YES
+[F875-TITLE] activity Lorg/jfedor/frozenbubble/FrozenBubble; obj#15 title="Frozen Bubble" (ActivityInfo.loadLabel law)
+[U0113-ACTIVITY] activity heap object #15 (Lorg/jfedor/frozenbubble/FrozenBubble;) recorded for handler dispatch
+[C94-SINGLETON] LAUNCH-STORE key='Lorg/jfedor/frozenbubble/FrozenBubble;' id=15
+[TRY-ENTRY] Landroid/app/Activity;.onCreate dex_report=YES
+[REC-MISS] Landroid/app/Activity;.onCreate caller=Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate
+[F-NEW-471-RES-GAP] super-call Landroid/app/Activity;.onCreate method_id=1 has no declaration in class_data or any app-parsed superclass (reference-only method_ids slot) — framework-boundary shadow dispatch (ART-equivalent) caller=Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=onCreate class=Landroid/app/Activity;
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/FrozenBubble;.requestWindowFeature dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Lorg/jfedor/frozenbubble/FrozenBubble; as Landroid/app/Activity; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S186I-STUB] Landroid/content/Context;.requestWindowFeature argc=2 caller=Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/app/Activity; as Landroid/content/ContextWrapper; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S186I-STUB] Landroid/content/Context;.requestWindowFeature argc=2 caller=Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Landroid/content/ContextWrapper; as Landroid/content/Context; for .requestWindowFeature
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S186I-STUB] Landroid/content/Context;.requestWindowFeature argc=2 caller=Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=requestWindowFeature class=Landroid/app/Activity;
+[S186I-STUB] Landroid/content/Context;.requestWindowFeature argc=2 caller=Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/FrozenBubble;.getIntent dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getIntent class=Landroid/app/Activity;
+[EXP057-INTENT] getIntent → intent_id=16 (synthetic)
+[C013-HIER] getIntent dispatched via superclass chain: Lorg/jfedor/frozenbubble/FrozenBubble; -> Landroid/app/Activity; (declared=Lorg/jfedor/frozenbubble/FrozenBubble; receiver=Lorg/jfedor/frozenbubble/FrozenBubble;)
+[TRY-ENTRY] Landroid/content/Intent;.getExtras dex_report=YES
+[REC-MISS] Landroid/content/Intent;.getExtras caller=Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/FrozenBubble;.setContentView dex_report=YES
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=setContentView class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=setContentView class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2130903040
+[U007-INFLATE] setContentView(layoutResId=0x7f030000)
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/GameView;.<init> dex_report=YES
+[TRY-ENTRY] Landroid/view/SurfaceView;.<init> dex_report=YES
+[REC-MISS] Landroid/view/SurfaceView;.<init> caller=Lorg/jfedor/frozenbubble/GameView;.<init>
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/GameView;.getHolder dex_report=YES
+[C013-HIER] getHolder dispatched via superclass chain: Lorg/jfedor/frozenbubble/GameView; -> Landroid/view/SurfaceView; (declared=Lorg/jfedor/frozenbubble/GameView; receiver=Lorg/jfedor/frozenbubble/GameView;)
+[TRY-ENTRY] Landroid/view/SurfaceHolder;.addCallback dex_report=YES
+[REC-MISS] Landroid/view/SurfaceHolder;.addCallback caller=Lorg/jfedor/frozenbubble/GameView;.<init>
+[EXP062-INIT] Lorg/jfedor/frozenbubble/GameView$GameThread; static_fields=11 with_defaults=11
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/GameView$GameThread;.<init> dex_report=YES
+[TRY-ENTRY] Ljava/lang/Thread;.<init> dex_report=YES
+[REC-MISS] Ljava/lang/Thread;.<init> caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/GameView;.access$000 dex_report=YES
+[MEM] method_exit: Lorg/jfedor/frozenbubble/GameView;.access$000 insns=2 RSS=33.2617 MB
+[TRY-ENTRY] Lorg/jfedor/frozenbubble/FrozenBubble;.getResources dex_report=YES
+[TRY-ENTRY] Landroid/app/Activity;.getResources dex_report=YES
+[REC-MISS] Landroid/app/Activity;.getResources caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[TRY-ENTRY] Landroid/content/ContextWrapper;.getResources dex_report=YES
+[REC-MISS] Landroid/content/ContextWrapper;.getResources caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[TRY-ENTRY] Landroid/content/Context;.getResources dex_report=YES
+[REC-MISS] Landroid/content/Context;.getResources caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[TRY-ENTRY] Landroid/content/Context;.getResources dex_report=YES
+[REC-MISS] Landroid/content/Context;.getResources caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getResources class=Landroid/app/Activity;
+[REC-MISS] Landroid/graphics/BitmapFactory$Options;.<init> caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[S186I-STUB] Landroid/graphics/BitmapFactory$Options;.<init> argc=1 caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/graphics/BitmapFactory$Options;.getClass caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Ljava/lang/Object;.getClass caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Ljava/lang/Class;.getField caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[R500-REFLECT] Class(Landroid/graphics/BitmapFactory$Options;).getField("inScaled") declared=Landroid/graphics/BitmapFactory$Options; type=Z instance -> Field obj#25
+[SGET] class=Lorg/jfedor/frozenbubble/GameView$GameThread; method=<init> pc=149 field=Ljava/lang/Boolean;.FALSE obj_id=26
+[REC-MISS] Ljava/lang/reflect/Field;.set caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:ab5890213245c3fc:res/drawable/background.jpg:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/background.jpg -> Bitmap obj=27 (640x480 src=640x480 sample=1 density=160->160 mime=image/jpeg)
+[W15-C16] dest=3 lit=8 rf_size=33
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:1beb91cb88776d76:res/drawable/bubble_1.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_1.gif -> Bitmap obj=29 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:a3ca5c9a96de8aa3:res/drawable/bubble_2.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_2.gif -> Bitmap obj=30 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:b1bdde3c4d73964c:res/drawable/bubble_3.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_3.gif -> Bitmap obj=31 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:86709f2bdbc6dc46:res/drawable/bubble_4.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_4.gif -> Bitmap obj=32 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:bb2e9bd85436e0c0:res/drawable/bubble_5.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_5.gif -> Bitmap obj=33 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:cbaacedaf47e00e3:res/drawable/bubble_6.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_6.gif -> Bitmap obj=34 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:3b5d0e31ed61b3b3:res/drawable/bubble_7.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_7.gif -> Bitmap obj=35 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:48a3575841f21a71:res/drawable/bubble_8.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_8.gif -> Bitmap obj=36 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[W15-C16] dest=3 lit=8 rf_size=33
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:3498953ae07a4d1a:res/drawable/bubble_colourblind_1.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_1.gif -> Bitmap obj=38 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:9acb128ab2d8c9bf:res/drawable/bubble_colourblind_2.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_2.gif -> Bitmap obj=39 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:1fb93c9dad572c32:res/drawable/bubble_colourblind_3.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_3.gif -> Bitmap obj=40 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:f939fe3a9a3ee267:res/drawable/bubble_colourblind_4.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_4.gif -> Bitmap obj=41 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:7d5c312f92fef3fa:res/drawable/bubble_colourblind_5.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_5.gif -> Bitmap obj=42 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:558545a5e40018e0:res/drawable/bubble_colourblind_6.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_6.gif -> Bitmap obj=43 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:65834965997f58ba:res/drawable/bubble_colourblind_7.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_7.gif -> Bitmap obj=44 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:c3ec2facd7252200:res/drawable/bubble_colourblind_8.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_colourblind_8.gif -> Bitmap obj=45 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[W15-C16] dest=3 lit=8 rf_size=33
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:6c968cb6e12162be:res/drawable/frozen_1.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_1.gif -> Bitmap obj=47 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:311e756105bb0e13:res/drawable/frozen_2.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_2.gif -> Bitmap obj=48 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:9481323451b1eb45:res/drawable/frozen_3.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_3.gif -> Bitmap obj=49 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:0fb0f43806bf41cf:res/drawable/frozen_4.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_4.gif -> Bitmap obj=50 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:fb8e0318a80f2c64:res/drawable/frozen_5.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_5.gif -> Bitmap obj=51 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:094d610a891cf417:res/drawable/frozen_6.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_6.gif -> Bitmap obj=52 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:095ff96885dc3871:res/drawable/frozen_7.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_7.gif -> Bitmap obj=53 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:21500a1d75ffc433:res/drawable/frozen_8.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/frozen_8.gif -> Bitmap obj=54 (34x42 src=34x42 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:134332e247db71c1:res/drawable/fixed_1.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/fixed_1.gif -> Bitmap obj=56 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:05d26539236add51:res/drawable/fixed_2.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/fixed_2.gif -> Bitmap obj=57 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:d6ae837d8b1a0d6a:res/drawable/fixed_3.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/fixed_3.gif -> Bitmap obj=58 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:5a8bc273d05d74b3:res/drawable/fixed_4.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/fixed_4.gif -> Bitmap obj=59 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:e739a92983eb1a49:res/drawable/fixed_5.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/fixed_5.gif -> Bitmap obj=60 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:b4796352cb435e1d:res/drawable/fixed_6.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/fixed_6.gif -> Bitmap obj=61 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:6c3287e5c3420982:res/drawable/bubble_blink.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_blink.gif -> Bitmap obj=62 (32x32 src=32x32 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:b9d93904b3c196cc:res/drawable/win_panel.jpg:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/win_panel.jpg -> Bitmap obj=63 (337x116 src=337x116 sample=1 density=160->160 mime=image/jpeg)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:84c5a2df8a4749f7:res/drawable/lose_panel.jpg:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/lose_panel.jpg -> Bitmap obj=64 (337x116 src=337x116 sample=1 density=160->160 mime=image/jpeg)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:0774000f7a1eba8b:res/drawable/hurry.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/hurry.gif -> Bitmap obj=65 (240x90 src=240x90 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:14a4ccf1a5e964f9:res/drawable/penguins.jpg:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/penguins.jpg -> Bitmap obj=66 (228x225 src=228x225 sample=1 density=160->160 mime=image/jpeg)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:39d3e1dba205df0d:res/drawable/compressor.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/compressor.gif -> Bitmap obj=67 (321x51 src=321x51 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:2c619b1c8f8b225c:res/drawable/compressor_body.png:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/compressor_body.png -> Bitmap obj=68 (13x29 src=13x29 sample=1 density=160->160 mime=image/png)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:6dbe7ba4dce4b19b:res/drawable/life.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/life.gif -> Bitmap obj=69 (35x35 src=35x35 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Landroid/graphics/BitmapFactory;.decodeResource caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[BITMAP-FACTORY] C9-23 identity c9:c00bcc60bce64503:res/drawable/bubble_font.gif:d0->0:s1:c3
+[BITMAP-FACTORY] decoded res/drawable/bubble_font.gif -> Bitmap obj=70 (812x22 src=812x22 sample=1 density=160->160 mime=image/gif)
+[REC-MISS] Ljava/util/Vector;.<init> caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-C16] dest=3 lit=8 rf_size=33
+[W15-C16] dest=21 lit=0 rf_size=33
+[W15-M16S] src=21 val_type=1 int_val=0 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[S27-W5-DUAL-SYNC] recv=o71 materialized 1 elements (F-036 mirror) into the S24 slot store
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-M16S] src=21 val_type=1 int_val=1 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-M16S] src=21 val_type=1 int_val=2 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-M16S] src=21 val_type=1 int_val=3 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-M16S] src=21 val_type=1 int_val=4 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-M16S] src=21 val_type=1 int_val=5 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-M16S] src=21 val_type=1 int_val=6 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-M16S] src=21 val_type=1 int_val=7 dest=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-C16] dest=3 lit=8 rf_size=33
+[W15-C16] dest=21 lit=0 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[W15-C16] dest=3 lit=8 rf_size=33
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.NewBmpWrap
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/BubbleFont;.<init>
+[REC-MISS] Landroid/content/res/Resources;.getDrawable caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[RES] getDrawable resid=0x7f020026 name= path=res/drawable/launcher.png
+[BITMAP-FACTORY] decoded res/drawable/launcher.png -> Bitmap obj=121 (100x100, palette→rgba)
+[REC-MISS] Landroid/media/SoundPool;.<init> caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/media/SoundPool;.load caller=Lorg/jfedor/frozenbubble/SoundManager;.<init>
+[REC-MISS] Landroid/app/Activity;.getAssets caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getAssets caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/content/Context;.getAssets caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/content/Context;.getAssets caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getAssets class=Landroid/app/Activity;
+[S71-ANCESTRY] re-dispatch Lorg/jfedor/frozenbubble/FrozenBubble; as Landroid/app/Activity; for .getAssets
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getAssets class=Landroid/app/Activity;
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getAssets class=Landroid/app/Activity;
+[EXP071-ASSET-ARGS] open argc=2 arg[0]type=7 obj=125 arg[1]type=5 str="levels.txt"
+[EXP071-ASSET] AssetManager.open("levels.txt") → InputStream id=126
+[STREAM-READ] asset=levels.txt read(byte[]) → 29099
+[REC-MISS] Landroid/app/Activity;.getSharedPreferences caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/content/ContextWrapper;.getSharedPreferences caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[REC-MISS] Landroid/content/Context;.getSharedPreferences caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.<init>
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getSharedPreferences class=Landroid/app/Activity;
+[F-NEW-801-PREFS-A] getInt key=level handled_heap=0
+[REC-MISS] Ljava/util/Vector;.<init> caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(0,289) of "6   6   4   4   2   2   3   3
+  6   6   " → "6   6   4   4   2   2   3   3
+  6   6   "
+[F817-LIVE-PROBE] class=Ljava/lang/Byte; field=TYPE
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#134 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,29099) of "6   6   4   4   2   2   3   3
+  6   6   " → "
+
+-   7   7   7   7   7   7   -
+  -   1 "
+[STR] substring(0,289) of "-   7   7   7   7   7   7   -
+  -   1   " → "-   7   7   7   7   7   7   -
+  -   1   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#145 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[S27-W5-DUAL-SYNC] recv=o131 materialized 1 elements (F-036 mirror) into the S24 slot store
+[STR] substring(289,28807) of "-   7   7   7   7   7   7   -
+  -   1   " → "
+
+-   -   7   -   -   7   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   7   -   -   7   -   -
+  -   -   " → "-   -   7   -   -   7   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#156 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,28516) of "-   -   7   -   -   7   -   -
+  -   -   " → "
+
+-   -   -   0   0   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   0   0   -   -   -
+  -   -   " → "-   -   -   0   0   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#167 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,28225) of "-   -   -   0   0   -   -   -
+  -   -   " → "
+
+-   -   0   0   0   0   -   -
+  -   0 "
+[STR] substring(0,289) of "-   -   0   0   0   0   -   -
+  -   0   " → "-   -   0   0   0   0   -   -
+  -   0   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#178 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,27934) of "-   -   0   0   0   0   -   -
+  -   0   " → "
+
+-   4   4   4   6   6   6   -
+  4   - "
+[STR] substring(0,289) of "-   4   4   4   6   6   6   -
+  4   -   " → "-   4   4   4   6   6   6   -
+  4   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#189 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,27643) of "-   4   4   4   6   6   6   -
+  4   -   " → "
+
+-   4   4   4   6   6   6   -
+  4   - "
+[STR] substring(0,289) of "-   4   4   4   6   6   6   -
+  4   -   " → "-   4   4   4   6   6   6   -
+  4   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#200 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,27352) of "-   4   4   4   6   6   6   -
+  4   -   " → "
+
+-   0   0   -   -   2   2   -
+  -   5 "
+[STR] substring(0,289) of "-   0   0   -   -   2   2   -
+  -   5   " → "-   0   0   -   -   2   2   -
+  -   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#211 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,27061) of "-   0   0   -   -   2   2   -
+  -   5   " → "
+
+3   -   -   -   -   -   -   3
+  6   3 "
+[STR] substring(0,289) of "3   -   -   -   -   -   -   3
+  6   3   " → "3   -   -   -   -   -   -   3
+  6   3   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#222 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,26770) of "3   -   -   -   -   -   -   3
+  6   3   " → "
+
+-   2   -   1   -   1   -   2
+  1   2 "
+[STR] substring(0,289) of "-   2   -   1   -   1   -   2
+  1   2   " → "-   2   -   1   -   1   -   2
+  1   2   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#233 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,26479) of "-   2   -   1   -   1   -   2
+  1   2   " → "
+
+-   7   7   -   -   5   5   -
+  1   - "
+[STR] substring(0,289) of "-   7   7   -   -   5   5   -
+  1   -   " → "-   7   7   -   -   5   5   -
+  1   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#244 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,26188) of "-   7   7   -   -   5   5   -
+  1   -   " → "
+
+7   7   -   -   -   -   5   5
+  1   5 "
+[STR] substring(0,289) of "7   7   -   -   -   -   5   5
+  1   5   " → "7   7   -   -   -   -   5   5
+  1   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#255 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,25897) of "7   7   -   -   -   -   5   5
+  1   5   " → "
+
+-   -   -   0   0   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   0   0   -   -   -
+  -   -   " → "-   -   -   0   0   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#266 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,25606) of "-   -   -   0   0   -   -   -
+  -   -   " → "
+
+-   -   0   -   -   0   -   -
+  -   3 "
+[STR] substring(0,289) of "-   -   0   -   -   0   -   -
+  -   3   " → "-   -   0   -   -   0   -   -
+  -   3   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#277 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,25315) of "-   -   0   -   -   0   -   -
+  -   3   " → "
+
+-   -   -   1   1   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   1   1   -   -   -
+  -   -   " → "-   -   -   1   1   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#288 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,25024) of "-   -   -   1   1   -   -   -
+  -   -   " → "
+
+-   -   -   2   5   -   -   -
+  -   4 "
+[STR] substring(0,289) of "-   -   -   2   5   -   -   -
+  -   4   " → "-   -   -   2   5   -   -   -
+  -   4   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#299 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,24733) of "-   -   -   2   5   -   -   -
+  -   4   " → "
+
+-   -   -   5   5   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   5   5   -   -   -
+  -   -   " → "-   -   -   5   5   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#310 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,24442) of "-   -   -   5   5   -   -   -
+  -   -   " → "
+
+-   -   -   0   1   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   0   1   -   -   -
+  -   -   " → "-   -   -   0   1   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#321 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,24151) of "-   -   -   0   1   -   -   -
+  -   -   " → "
+
+-   1   -   -   -   -   -   -
+  1   - "
+[STR] substring(0,289) of "-   1   -   -   -   -   -   -
+  1   -   " → "-   1   -   -   -   -   -   -
+  1   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#332 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,23860) of "-   1   -   -   -   -   -   -
+  1   -   " → "
+
+-   6   -   -   -   -   -   -
+  5   - "
+[STR] substring(0,289) of "-   6   -   -   -   -   -   -
+  5   -   " → "-   6   -   -   -   -   -   -
+  5   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#343 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,23569) of "-   6   -   -   -   -   -   -
+  5   -   " → "
+
+3   2   1   0   0   1   2   3
+  3   2 "
+[STR] substring(0,289) of "3   2   1   0   0   1   2   3
+  3   2   " → "3   2   1   0   0   1   2   3
+  3   2   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#354 [[B
+[PROGRESS] 100000 total instructions executed (currently in Lorg/jfedor/frozenbubble/LevelManager;.getLevel PC=42/97) RSS=40 MB
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,23278) of "3   2   1   0   0   1   2   3
+  3   2   " → "
+
+-   -   -   5   5   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   5   5   -   -   -
+  -   -   " → "-   -   -   5   5   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#365 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,22987) of "-   -   -   5   5   -   -   -
+  -   -   " → "
+
+-   -   -   -   1   -   -   -
+  7   4 "
+[STR] substring(0,289) of "-   -   -   -   1   -   -   -
+  7   4   " → "-   -   -   -   1   -   -   -
+  7   4   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#376 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,22696) of "-   -   -   -   1   -   -   -
+  7   4   " → "
+
+-   -   -   -   7   3   6   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   -   7   3   6   -
+  -   -   " → "-   -   -   -   7   3   6   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#387 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,22405) of "-   -   -   -   7   3   6   -
+  -   -   " → "
+
+5   -   -   -   -   -   -   5
+  5   - "
+[STR] substring(0,289) of "5   -   -   -   -   -   -   5
+  5   -   " → "5   -   -   -   -   -   -   5
+  5   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#398 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,22114) of "5   -   -   -   -   -   -   5
+  5   -   " → "
+
+-   7   0   -   -   0   7   -
+  7   - "
+[STR] substring(0,289) of "-   7   0   -   -   0   7   -
+  7   -   " → "-   7   0   -   -   0   7   -
+  7   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#409 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,21823) of "-   7   0   -   -   0   7   -
+  7   -   " → "
+
+-   3   -   1   -   7   -   6
+  5   - "
+[STR] substring(0,289) of "-   3   -   1   -   7   -   6
+  5   -   " → "-   3   -   1   -   7   -   6
+  5   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#420 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,21532) of "-   3   -   1   -   7   -   6
+  5   -   " → "
+
+-   -   -   -   1   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   -   1   -   -   -
+  -   -   " → "-   -   -   -   1   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#431 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,21241) of "-   -   -   -   1   -   -   -
+  -   -   " → "
+
+-   -   -   5   4   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   5   4   -   -   -
+  -   -   " → "-   -   -   5   4   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#442 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,20950) of "-   -   -   5   4   -   -   -
+  -   -   " → "
+
+-   -   -   -   1   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   -   1   -   -   -
+  -   -   " → "-   -   -   -   1   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#453 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,20659) of "-   -   -   -   1   -   -   -
+  -   -   " → "
+
+-   -   -   6   3   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   6   3   -   -   -
+  -   -   " → "-   -   -   6   3   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#464 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,20368) of "-   -   -   6   3   -   -   -
+  -   -   " → "
+
+6   6   6   6   6   6   6   6
+  4   - "
+[STR] substring(0,289) of "6   6   6   6   6   6   6   6
+  4   -   " → "6   6   6   6   6   6   6   6
+  4   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#475 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,20077) of "6   6   6   6   6   6   6   6
+  4   -   " → "
+
+1   -   7   -   -   6   -   2
+  6   - "
+[STR] substring(0,289) of "1   -   7   -   -   6   -   2
+  6   -   " → "1   -   7   -   -   6   -   2
+  6   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#486 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,19786) of "1   -   7   -   -   6   -   2
+  6   -   " → "
+
+6   6   6   -   -   6   6   6
+  -   - "
+[STR] substring(0,289) of "6   6   6   -   -   6   6   6
+  -   -   " → "6   6   6   -   -   6   6   6
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#497 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,19495) of "6   6   6   -   -   6   6   6
+  -   -   " → "
+
+-   -   -   5   5   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   5   5   -   -   -
+  -   -   " → "-   -   -   5   5   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#508 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,19204) of "-   -   -   5   5   -   -   -
+  -   -   " → "
+
+1   -   -   -   -   -   -   1
+  1   - "
+[STR] substring(0,289) of "1   -   -   -   -   -   -   1
+  1   -   " → "1   -   -   -   -   -   -   1
+  1   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#519 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,18913) of "1   -   -   -   -   -   -   1
+  1   -   " → "
+
+-   -   7   7   7   -   -   -
+  -   7 "
+[STR] substring(0,289) of "-   -   7   7   7   -   -   -
+  -   7   " → "-   -   7   7   7   -   -   -
+  -   7   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#530 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,18622) of "-   -   7   7   7   -   -   -
+  -   7   " → "
+
+-   3   3   -   3   3   3   -
+  3   7 "
+[STR] substring(0,289) of "-   3   3   -   3   3   3   -
+  3   7   " → "-   3   3   -   3   3   3   -
+  3   7   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#541 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,18331) of "-   3   3   -   3   3   3   -
+  3   7   " → "
+
+-   6   5   -   -   -   -   -
+  3   1 "
+[STR] substring(0,289) of "-   6   5   -   -   -   -   -
+  3   1   " → "-   6   5   -   -   -   -   -
+  3   1   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#552 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,18040) of "-   6   5   -   -   -   -   -
+  3   1   " → "
+
+6   3   7   4   5   1   6   3
+  5   1 "
+[STR] substring(0,289) of "6   3   7   4   5   1   6   3
+  5   1   " → "6   3   7   4   5   1   6   3
+  5   1   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#563 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,17749) of "6   3   7   4   5   1   6   3
+  5   1   " → "
+
+-   -   -   -   -   -   4   4
+  -   - "
+[STR] substring(0,289) of "-   -   -   -   -   -   4   4
+  -   -   " → "-   -   -   -   -   -   4   4
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#574 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,17458) of "-   -   -   -   -   -   4   4
+  -   -   " → "
+
+-   -   4   -   -   -   -   -
+  -   7 "
+[STR] substring(0,289) of "-   -   4   -   -   -   -   -
+  -   7   " → "-   -   4   -   -   -   -   -
+  -   7   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#585 [[B
+[PROGRESS] 200000 total instructions executed (currently in Lorg/jfedor/frozenbubble/LevelManager;.getLevel PC=94/97) RSS=41 MB
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,17167) of "-   -   4   -   -   -   -   -
+  -   7   " → "
+
+0   -   -   -   -   -   -   6
+  6   1 "
+[STR] substring(0,289) of "0   -   -   -   -   -   -   6
+  6   1   " → "0   -   -   -   -   -   -   6
+  6   1   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#596 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,16876) of "0   -   -   -   -   -   -   6
+  6   1   " → "
+
+3   3   4   6   6   4   3   3
+  0   3 "
+[STR] substring(0,289) of "3   3   4   6   6   4   3   3
+  0   3   " → "3   3   4   6   6   4   3   3
+  0   3   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#607 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,16585) of "3   3   4   6   6   4   3   3
+  0   3   " → "
+
+6   6   -   -   -   -   4   4
+  4   0 "
+[STR] substring(0,289) of "6   6   -   -   -   -   4   4
+  4   0   " → "6   6   -   -   -   -   4   4
+  4   0   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#618 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,16294) of "6   6   -   -   -   -   4   4
+  4   0   " → "
+
+-   5   -   -   -   -   4   -
+  -   5 "
+[STR] substring(0,289) of "-   5   -   -   -   -   4   -
+  -   5   " → "-   5   -   -   -   -   4   -
+  -   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#629 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,16003) of "-   5   -   -   -   -   4   -
+  -   5   " → "
+
+-   6   -   -   -   -   2   -
+  1   7 "
+[STR] substring(0,289) of "-   6   -   -   -   -   2   -
+  1   7   " → "-   6   -   -   -   -   2   -
+  1   7   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#640 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,15712) of "-   6   -   -   -   -   2   -
+  1   7   " → "
+
+7   7   7   7   7   7   7   7
+  7   - "
+[STR] substring(0,289) of "7   7   7   7   7   7   7   7
+  7   -   " → "7   7   7   7   7   7   7   7
+  7   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#651 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,15421) of "7   7   7   7   7   7   7   7
+  7   -   " → "
+
+-   -   1   -   -   1   -   -
+  -   4 "
+[STR] substring(0,289) of "-   -   1   -   -   1   -   -
+  -   4   " → "-   -   1   -   -   1   -   -
+  -   4   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#662 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,15130) of "-   -   1   -   -   1   -   -
+  -   4   " → "
+
+-   7   7   -   -   7   7   -
+  6   - "
+[STR] substring(0,289) of "-   7   7   -   -   7   7   -
+  6   -   " → "-   7   7   -   -   7   7   -
+  6   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#673 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,14839) of "-   7   7   -   -   7   7   -
+  6   -   " → "
+
+-   0   0   -   -   0   0   -
+  7   4 "
+[STR] substring(0,289) of "-   0   0   -   -   0   0   -
+  7   4   " → "-   0   0   -   -   0   0   -
+  7   4   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#684 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,14548) of "-   0   0   -   -   0   0   -
+  7   4   " → "
+
+-   -   -   -   -   7   7   7
+  -   - "
+[STR] substring(0,289) of "-   -   -   -   -   7   7   7
+  -   -   " → "-   -   -   -   -   7   7   7
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#695 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,14257) of "-   -   -   -   -   7   7   7
+  -   -   " → "
+
+4   -   -   7   -   6   -   7
+  7   6 "
+[STR] substring(0,289) of "4   -   -   7   -   6   -   7
+  7   6   " → "4   -   -   7   -   6   -   7
+  7   6   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#706 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,13966) of "4   -   -   7   -   6   -   7
+  7   6   " → "
+
+-   5   -   -   -   -   5   -
+  0   - "
+[STR] substring(0,289) of "-   5   -   -   -   -   5   -
+  0   -   " → "-   5   -   -   -   -   5   -
+  0   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#717 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,13675) of "-   5   -   -   -   -   5   -
+  0   -   " → "
+
+-   -   -   6   5   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   6   5   -   -   -
+  -   -   " → "-   -   -   6   5   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#728 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,13384) of "-   -   -   6   5   -   -   -
+  -   -   " → "
+
+7   7   -   2   2   -   6   6
+  6   - "
+[STR] substring(0,289) of "7   7   -   2   2   -   6   6
+  6   -   " → "7   7   -   2   2   -   6   6
+  6   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#739 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,13093) of "7   7   -   2   2   -   6   6
+  6   -   " → "
+
+-   -   -   6   6   -   -   -
+  -   0 "
+[STR] substring(0,289) of "-   -   -   6   6   -   -   -
+  -   0   " → "-   -   -   6   6   -   -   -
+  -   0   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#750 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,12802) of "-   -   -   6   6   -   -   -
+  -   0   " → "
+
+-   -   4   1   3   -   -   -
+  -   1 "
+[STR] substring(0,289) of "-   -   4   1   3   -   -   -
+  -   1   " → "-   -   4   1   3   -   -   -
+  -   1   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#761 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,12511) of "-   -   4   1   3   -   -   -
+  -   1   " → "
+
+-   6   4   -   3   2   5   -
+  0   - "
+[STR] substring(0,289) of "-   6   4   -   3   2   5   -
+  0   -   " → "-   6   4   -   3   2   5   -
+  0   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#772 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,12220) of "-   6   4   -   3   2   5   -
+  0   -   " → "
+
+-   -   -   6   6   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   6   6   -   -   -
+  -   -   " → "-   -   -   6   6   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#783 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,11929) of "-   -   -   6   6   -   -   -
+  -   -   " → "
+
+4   -   5   -   -   3   -   6
+  2   - "
+[STR] substring(0,289) of "4   -   5   -   -   3   -   6
+  2   -   " → "4   -   5   -   -   3   -   6
+  2   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#794 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,11638) of "4   -   5   -   -   3   -   6
+  2   -   " → "
+
+2   6   0   5   5   1   3   4
+  1   - "
+[STR] substring(0,289) of "2   6   0   5   5   1   3   4
+  1   -   " → "2   6   0   5   5   1   3   4
+  1   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#805 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,11347) of "2   6   0   5   5   1   3   4
+  1   -   " → "
+
+-   -   -   -   5   1   1   3
+  0   5 "
+[STR] substring(0,289) of "-   -   -   -   5   1   1   3
+  0   5   " → "-   -   -   -   5   1   1   3
+  0   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#816 [[B
+[PROGRESS] 300000 total instructions executed (currently in Lorg/jfedor/frozenbubble/LevelManager;.getLevel PC=96/97) RSS=42 MB
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,11056) of "-   -   -   -   5   1   1   3
+  0   5   " → "
+
+-   0   7   3   -   -   2   2
+  -   0 "
+[STR] substring(0,289) of "-   0   7   3   -   -   2   2
+  -   0   " → "-   0   7   3   -   -   2   2
+  -   0   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#827 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,10765) of "-   0   7   3   -   -   2   2
+  -   0   " → "
+
+-   -   -   7   7   7   7   -
+  3   4 "
+[STR] substring(0,289) of "-   -   -   7   7   7   7   -
+  3   4   " → "-   -   -   7   7   7   7   -
+  3   4   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#838 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,10474) of "-   -   -   7   7   7   7   -
+  3   4   " → "
+
+-   7   -   -   -   -   2   -
+  1   1 "
+[STR] substring(0,289) of "-   7   -   -   -   -   2   -
+  1   1   " → "-   7   -   -   -   -   2   -
+  1   1   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#849 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,10183) of "-   7   -   -   -   -   2   -
+  1   1   " → "
+
+-   4   -   -   -   -   4   -
+  2   - "
+[STR] substring(0,289) of "-   4   -   -   -   -   4   -
+  2   -   " → "-   4   -   -   -   -   4   -
+  2   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#860 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,9892) of "-   4   -   -   -   -   4   -
+  2   -   " → "
+
+-   1   -   -   2   3   4   -
+  2   - "
+[STR] substring(0,289) of "-   1   -   -   2   3   4   -
+  2   -   " → "-   1   -   -   2   3   4   -
+  2   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#871 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,9601) of "-   1   -   -   2   3   4   -
+  2   -   " → "
+
+2   -   -   1   1   -   -   2
+  2   - "
+[STR] substring(0,289) of "2   -   -   1   1   -   -   2
+  2   -   " → "2   -   -   1   1   -   -   2
+  2   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#882 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,9310) of "2   -   -   1   1   -   -   2
+  2   -   " → "
+
+4   2   3   5   7   1   3   6
+  1   - "
+[STR] substring(0,289) of "4   2   3   5   7   1   3   6
+  1   -   " → "4   2   3   5   7   1   3   6
+  1   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#893 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,9019) of "4   2   3   5   7   1   3   6
+  1   -   " → "
+
+-   5   4   -   1   1   -   -
+  5   - "
+[STR] substring(0,289) of "-   5   4   -   1   1   -   -
+  5   -   " → "-   5   4   -   1   1   -   -
+  5   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#904 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,8728) of "-   5   4   -   1   1   -   -
+  5   -   " → "
+
+-   -   -   6   6   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   6   6   -   -   -
+  -   -   " → "-   -   -   6   6   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#915 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,8437) of "-   -   -   6   6   -   -   -
+  -   -   " → "
+
+-   -   7   3   -   -   -   -
+  -   1 "
+[STR] substring(0,289) of "-   -   7   3   -   -   -   -
+  -   1   " → "-   -   7   3   -   -   -   -
+  -   1   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#926 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,8146) of "-   -   7   3   -   -   -   -
+  -   1   " → "
+
+-   -   1   -   -   1   -   -
+  -   5 "
+[STR] substring(0,289) of "-   -   1   -   -   1   -   -
+  -   5   " → "-   -   1   -   -   1   -   -
+  -   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#937 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,7855) of "-   -   1   -   -   1   -   -
+  -   5   " → "
+
+4   -   -   -   5   -   -   4
+  6   6 "
+[STR] substring(0,289) of "4   -   -   -   5   -   -   4
+  6   6   " → "4   -   -   -   5   -   -   4
+  6   6   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#948 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,7564) of "4   -   -   -   5   -   -   4
+  6   6   " → "
+
+1   -   -   -   0   0   -   -
+  2   - "
+[STR] substring(0,289) of "1   -   -   -   0   0   -   -
+  2   -   " → "1   -   -   -   0   0   -   -
+  2   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#959 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,7273) of "1   -   -   -   0   0   -   -
+  2   -   " → "
+
+-   -   3   -   -   1   7   -
+  -   7 "
+[STR] substring(0,289) of "-   -   3   -   -   1   7   -
+  -   7   " → "-   -   3   -   -   1   7   -
+  -   7   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#970 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,6982) of "-   -   3   -   -   1   7   -
+  -   7   " → "
+
+1   -   -   -   1   -   -   -
+  2   - "
+[STR] substring(0,289) of "1   -   -   -   1   -   -   -
+  2   -   " → "1   -   -   -   1   -   -   -
+  2   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#981 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,6691) of "1   -   -   -   1   -   -   -
+  2   -   " → "
+
+2   -   -   6   -   2   5   1
+  5   - "
+[STR] substring(0,289) of "2   -   -   6   -   2   5   1
+  5   -   " → "2   -   -   6   -   2   5   1
+  5   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#992 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,6400) of "2   -   -   6   -   2   5   1
+  5   -   " → "
+
+6   -   -   -   4   -   -   3
+  0   3 "
+[STR] substring(0,289) of "6   -   -   -   4   -   -   3
+  0   3   " → "6   -   -   -   4   -   -   3
+  0   3   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1003 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,6109) of "6   -   -   -   4   -   -   3
+  0   3   " → "
+
+6   1   2   5   1   6   3   0
+  -   - "
+[STR] substring(0,289) of "6   1   2   5   1   6   3   0
+  -   -   " → "6   1   2   5   1   6   3   0
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1014 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,5818) of "6   1   2   5   1   6   3   0
+  -   -   " → "
+
+-   -   -   0   1   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   0   1   -   -   -
+  -   -   " → "-   -   -   0   1   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1025 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,5527) of "-   -   -   0   1   -   -   -
+  -   -   " → "
+
+-   -   -   5   6   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   5   6   -   -   -
+  -   -   " → "-   -   -   5   6   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1036 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,5236) of "-   -   -   5   6   -   -   -
+  -   -   " → "
+
+-   6   -   -   -   -   2   -
+  -   2 "
+[STR] substring(0,289) of "-   6   -   -   -   -   2   -
+  -   2   " → "-   6   -   -   -   -   2   -
+  -   2   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1047 [[B
+[PROGRESS] 400000 total instructions executed (currently in Lorg/jfedor/frozenbubble/LevelManager;.getLevel PC=77/97) RSS=43 MB
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,4945) of "-   6   -   -   -   -   2   -
+  -   2   " → "
+
+0   7   -   -   -   -   -   -
+  1   5 "
+[STR] substring(0,289) of "0   7   -   -   -   -   -   -
+  1   5   " → "0   7   -   -   -   -   -   -
+  1   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1058 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,4654) of "0   7   -   -   -   -   -   -
+  1   5   " → "
+
+-   -   2   6   6   2   -   -
+  -   2 "
+[STR] substring(0,289) of "-   -   2   6   6   2   -   -
+  -   2   " → "-   -   2   6   6   2   -   -
+  -   2   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1069 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,4363) of "-   -   2   6   6   2   -   -
+  -   2   " → "
+
+-   -   0   -   -   0   -   -
+  1   0 "
+[STR] substring(0,289) of "-   -   0   -   -   0   -   -
+  1   0   " → "-   -   0   -   -   0   -   -
+  1   0   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1080 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,4072) of "-   -   0   -   -   0   -   -
+  1   0   " → "
+
+-   6   3   -   -   3   6   -
+  6   - "
+[STR] substring(0,289) of "-   6   3   -   -   3   6   -
+  6   -   " → "-   6   3   -   -   3   6   -
+  6   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1091 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,3781) of "-   6   3   -   -   3   6   -
+  6   -   " → "
+
+6   1   -   -   -   -   4   0
+  2   7 "
+[STR] substring(0,289) of "6   1   -   -   -   -   4   0
+  2   7   " → "6   1   -   -   -   -   4   0
+  2   7   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1102 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,3490) of "6   1   -   -   -   -   4   0
+  2   7   " → "
+
+5   -   -   1   1   -   -   5
+  5   - "
+[STR] substring(0,289) of "5   -   -   1   1   -   -   5
+  5   -   " → "5   -   -   1   1   -   -   5
+  5   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1113 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,3199) of "5   -   -   1   1   -   -   5
+  5   -   " → "
+
+2   2   -   -   -   -   5   5
+  5   - "
+[STR] substring(0,289) of "2   2   -   -   -   -   5   5
+  5   -   " → "2   2   -   -   -   -   5   5
+  5   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1124 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,2908) of "2   2   -   -   -   -   5   5
+  5   -   " → "
+
+0   6   5   2   3   4   1   7
+  -   - "
+[STR] substring(0,289) of "0   6   5   2   3   4   1   7
+  -   -   " → "0   6   5   2   3   4   1   7
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1135 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,2617) of "0   6   5   2   3   4   1   7
+  -   -   " → "
+
+-   -   1   -   -   1   -   -
+  -   2 "
+[STR] substring(0,289) of "-   -   1   -   -   1   -   -
+  -   2   " → "-   -   1   -   -   1   -   -
+  -   2   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1146 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,2326) of "-   -   1   -   -   1   -   -
+  -   2   " → "
+
+1   -   -   2   2   -   -   2
+  1   3 "
+[STR] substring(0,289) of "1   -   -   2   2   -   -   2
+  1   3   " → "1   -   -   2   2   -   -   2
+  1   3   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1157 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,2035) of "1   -   -   2   2   -   -   2
+  1   3   " → "
+
+-   -   -   5   6   -   -   -
+  -   - "
+[STR] substring(0,289) of "-   -   -   5   6   -   -   -
+  -   -   " → "-   -   -   5   6   -   -   -
+  -   -   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1168 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,1744) of "-   -   -   5   6   -   -   -
+  -   -   " → "
+
+-   0   -   1   -   2   -   -
+  -   4 "
+[STR] substring(0,289) of "-   0   -   1   -   2   -   -
+  -   4   " → "-   0   -   1   -   2   -   -
+  -   4   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1179 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,1453) of "-   0   -   1   -   2   -   -
+  -   4   " → "
+
+1   1   2   2   3   3   4   4
+  5   5 "
+[STR] substring(0,289) of "1   1   2   2   3   3   4   4
+  5   5   " → "1   1   2   2   3   3   4   4
+  5   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1190 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,1162) of "1   1   2   2   3   3   4   4
+  5   5   " → "
+
+7   4   -   1   2   -   4   7
+  5   5 "
+[STR] substring(0,289) of "7   4   -   1   2   -   4   7
+  5   5   " → "7   4   -   1   2   -   4   7
+  5   5   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1201 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,871) of "7   4   -   1   2   -   4   7
+  5   5   " → "
+
+1   5   1   0   0   1   5   1
+  1   2 "
+[STR] substring(0,289) of "1   5   1   0   0   1   5   1
+  1   2   " → "1   5   1   0   0   1   5   1
+  1   2   "
+[SGET] class=Lorg/jfedor/frozenbubble/LevelManager; method=getLevel pc=11 field=Ljava/lang/Byte;.TYPE obj_id=0
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1212 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,580) of "1   5   1   0   0   1   5   1
+  1   2   " → "
+
+3   0   2   7   5   7   6   5
+  6   - "
+[STR] substring(0,289) of "3   0   2   7   5   7   6   5
+  6   -   " → "3   0   2   7   5   7   6   5
+  6   -   "
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/LevelManager;.getLevel
+[R358-ANEW] newInstance(B, dims=[8,12]) -> obj#1223 [[B
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[STR] substring(289,289) of "3   0   2   7   5   7   6   5
+  6   -   " → ""
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/LevelManager;.<init>
+[EXP062-INIT] Lorg/jfedor/frozenbubble/FrozenGame; static_fields=10 with_defaults=8
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/FrozenGame; method=<clinit> bytecode_size=9
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/FrozenGame; method=<clinit> result=OK engine=0x7fffbf5650c0 storage_size=60
+[REC-MISS] Ljava/util/Vector;.<init> caller=Lorg/jfedor/frozenbubble/GameScreen;.<init>
+[REC-MISS] Ljava/lang/System;.currentTimeMillis caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Random;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/Sprite; method=<clinit> bytecode_size=13
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/Sprite; method=<clinit> result=OK engine=0x7fffbf5650c0 storage_size=64
+[EXP062-INIT] Lorg/jfedor/frozenbubble/PenguinSprite; static_fields=8 with_defaults=7
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/PenguinSprite; method=<clinit> bytecode_size=264
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/PenguinSprite; method=<clinit> result=OK engine=0x7fffbf5650c0 storage_size=72
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/PenguinSprite;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/lang/reflect/Array;.newInstance caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[R358-ANEW] newInstance(Lorg/jfedor/frozenbubble/BubbleSprite;, dims=[8,13]) -> obj#1263 [[Lorg/jfedor/frozenbubble/BubbleSprite;
+[REC-MISS] Ljava/util/Vector;.size caller=Lorg/jfedor/frozenbubble/LevelManager;.getCurrentLevel
+[REC-MISS] Ljava/util/Vector;.elementAt caller=Lorg/jfedor/frozenbubble/LevelManager;.getCurrentLevel
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/BubbleSprite; method=<clinit> bytecode_size=16
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/BubbleSprite; method=<clinit> result=OK engine=0x7fffbf5650c0 storage_size=75
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S27-W5-DUAL-SYNC] recv=o1233 materialized 1 elements (F-036 mirror) into the S24 slot store
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Landroid/graphics/Rect;.<init> caller=Lorg/jfedor/frozenbubble/FrozenGame;.<init>
+[REC-MISS] Ljava/util/Vector;.removeElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[REC-MISS] Ljava/util/Vector;.addElement caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[EXP062-INIT] Lorg/jfedor/frozenbubble/FrozenBubble; static_fields=31 with_defaults=26
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/FrozenBubble; method=<clinit> bytecode_size=11
+[CLASS_INIT] class=Lorg/jfedor/frozenbubble/FrozenBubble; method=<clinit> result=OK engine=0x7fffbf5650c0 storage_size=105
+[C8-MONITOR] monitor-enter on class-token/no-heap monitor — not tracked (caller=Lorg/jfedor/frozenbubble/FrozenBubble;.getMode)
+[SGET] class=Lorg/jfedor/frozenbubble/FrozenBubble; method=getMode pc=3 field=Lorg/jfedor/frozenbubble/FrozenBubble;.gameMode value=0
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.addSprite
+[S186I-STUB] Ljava/util/Vector;.removeElement argc=2 caller=Lorg/jfedor/frozenbubble/GameScreen;.spriteToBack
+[S186I-STUB] Ljava/util/Vector;.insertElementAt argc=3 caller=Lorg/jfedor/frozenbubble/GameScreen;.spriteToBack
+[THREAD-START] thread_oid=21 (subclass self-run law) → pending inline run
+[C013-HIER] start dispatched via superclass chain: Lorg/jfedor/frozenbubble/GameView$GameThread; -> Ljava/lang/Thread; (declared=Lorg/jfedor/frozenbubble/GameView$GameThread; receiver=Lorg/jfedor/frozenbubble/GameView$GameThread;)
+[IGET-MISS-DIAG] asked="Lorg/jfedor/frozenbubble/GameView$GameThread;->mLastTime" obj#21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; keys: mFrozenGame Lorg/jfedor/frozenbubble/GameView$GameThread;->mFrozenGame Lorg/jfedor/frozenbubble/GameView$GameThread;->mLevelManager mFont mFontImage Lorg/jfedor/frozenbubble/GameView$GameThread;->mFontImage caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M3-LONG-PUT] field=Lorg/jfedor/frozenbubble/GameView$GameThread;.mLastTime caller=Lorg/jfedor/frozenbubble/GameView$GameThread;.run value=1600000000036
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 4 api rows (total 4)
+[F868-SHAPE] thread o21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; classified WORK-first at first park (app_invoke_seen=1)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[DEFAULT-MEASURE] class=Lorg/jfedor/frozenbubble/GameView; view=18 node=FOUND overrides_onMeasure=0 flag=1
+[U007-INFLATE] root_id=17 views=2 strings=0 ids=0 unresolved=0
+[P0-1-ORDER] setContentView(res) root=17 recorded for first-traversal attach+measure
+[C013-HIER] setContentView dispatched via superclass chain: Lorg/jfedor/frozenbubble/FrozenBubble; -> Landroid/app/Activity; (declared=Lorg/jfedor/frozenbubble/FrozenBubble; receiver=Lorg/jfedor/frozenbubble/FrozenBubble;)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity;
+[EXP075-ACTIVITY] ActivityShadow.dispatch: method=findViewById class=Landroid/app/Activity; args=1 arg0_kind=0 arg0_int=2131099648
+[EXP088-B-DBG] findViewById: target=0x7f060000 content_view_id=11 registry=YES
+[EXP088-B] findViewById(0x7f060000) → view_id=18
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Lorg/jfedor/frozenbubble/FrozenBubble; recv_oid=15 act_oid=15)
+[EXP088-B-DISPATCH] ActivityShadow.dispatch: method=getWindow class=Landroid/app/Activity;
+[S134-F134A] getWindow answered (RECEIVER IDENTITY ref_class=Lorg/jfedor/frozenbubble/FrozenBubble; recv_oid=15 act_oid=15)
+[S186I-STUB] Landroid/view/Window;.clearFlags argc=2 caller=Lorg/jfedor/frozenbubble/FrozenBubble;.setFullscreen
+[FRAGMENT-LIFECYCLE] method=onStart declared_in=Lorg/jfedor/frozenbubble/FrozenBubble; runtime_class=Lorg/jfedor/frozenbubble/FrozenBubble;
+[G07-LIFECYCLE] Lorg/jfedor/frozenbubble/FrozenBubble;.onStart() dispatched via DEX engine (ok=0, instructions=0)
+[FRAGMENT-LIFECYCLE] method=onResume declared_in=Lorg/jfedor/frozenbubble/FrozenBubble; runtime_class=Lorg/jfedor/frozenbubble/FrozenBubble;
+[G07-LIFECYCLE] Lorg/jfedor/frozenbubble/FrozenBubble;.onResume() dispatched via DEX engine (ok=0, instructions=0)
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=23 nodes=3 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=560
+[BOOT-RSS] stage=execute_application rss_mb=45.9141
+[F384-ROOTINSETS] root=o17 cls=Landroid/widget/FrameLayout; insets=o1340 dispatched=false
+[TRACE] 10 RENDER_START state=measure/layout/draw pass result=PENDING
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 53/72
+[IMG-RES-RENDER] populated resource_drawable_paths_: 0/72 R-names matched to APK drawable assets
+[ECR-ROOT] scalar content_view_id root=17
+[P0-1-ORDER] first-traversal attach wave root=17 attached=0 (attach strictly precedes measure)
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[LIFEWIN-OPEN] Lorg/jfedor/frozenbubble/GameView; view=18
+[LIFEWIN-CLOSE] Lorg/jfedor/frozenbubble/GameView; view=18 dispatched=NO
+[F096-LIFECYCLE] Lorg/jfedor/frozenbubble/GameView; view=18 rect=(0,0 320x480) dispatched=NO
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[F-NEW-164] surfaceCreated dispatched view=18 callback=Lorg/jfedor/frozenbubble/GameView;
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 13 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 16 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=567
+[BOOT-RSS] stage=render_frame rss_mb=47.1797
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[TRACE] 19 FRAME_ANALYSIS state=DEFAULT_BACKGROUND_ONLY result=OK rf=CLASSIC_CANVAS
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=577
+[BOOT-RSS] stage=capture_output rss_mb=47.1797
+[F645-REBATE] frame-sequence wall rebate +120000 ms (session deadline shifted)
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 6)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 1: started=0 resumed=1
+[T61-REBATE] scripted tap wall rebate +600000 ms (session deadline shifted)
+[ECR-ROOT] scalar content_view_id root=17
+[UI-EVENT] event=TOUCH action=0 view_object=18 view_class=Lorg/jfedor/frozenbubble/GameView; arm=onTouchEvent attached=1
+[UI-EVENT] event=TOUCH action=0 result=DISPATCHED consumed=true
+[F117-TAP] frame 1 DOWN (210,300) target=18
+[TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[ECR-ROOT] scalar content_view_id root=17
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 23 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 26 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[S224-TAPDRAIN] marks=0 scope=o0 delegate=o0 drain=NO
+[UI-EVENT] event=TOUCH action=1 view_object=18 view_class=Lorg/jfedor/frozenbubble/GameView; arm=onTouchEvent attached=1
+[UI-EVENT] event=TOUCH action=1 result=DISPATCHED consumed=true
+[TRACE] 27 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[ECR-ROOT] scalar content_view_id root=17
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 29 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 32 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_1: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 8)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 2: started=0 resumed=1
+[TRACE] 33 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[ECR-ROOT] scalar content_view_id root=17
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 35 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 38 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_2: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 10)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 3: started=0 resumed=1
+[TRACE] 39 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[ECR-ROOT] scalar content_view_id root=17
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 41 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 44 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_3: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 12)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 4: started=0 resumed=1
+[TRACE] 45 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 47 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 50 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_4: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 14)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 5: started=0 resumed=1
+[TRACE] 51 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 53 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 56 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_5: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 16)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 6: started=0 resumed=1
+[TRACE] 57 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 59 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 62 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_6: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 18)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 7: started=0 resumed=1
+[TRACE] 63 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 65 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 68 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_7: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 20)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 8: started=0 resumed=1
+[TRACE] 69 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 71 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 74 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_8: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 22)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 9: started=0 resumed=1
+[TRACE] 75 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 77 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 80 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_9: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 24)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 10: started=0 resumed=1
+[TRACE] 81 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 83 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 86 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_10: runnables_fired=0, diff_px=0
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[SLEEP-YIELD] thread body suspended at sleep (drain depth=1) at Lorg/jfedor/frozenbubble/GameView$GameThread;.run
+[M70-DRAIN-API] body o21 (Lorg/jfedor/frozenbubble/GameView$GameThread;) collected 2 api rows (total 26)
+[F921-DIAG] cls=Lorg/jfedor/frozenbubble/GameView$GameThread; run_found=1 list=1
+[THREAD-START] drained oid=21 cls=Lorg/jfedor/frozenbubble/GameView$GameThread; (self-run law) → REAL DEX run() executed
+[F150-THREAD] boundary frame 11: started=0 resumed=1
+[TRACE] 87 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 89 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 92 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[FRAME-SEQ] frame_11: runnables_fired=0, diff_px=0
+[FRAME-SEQ] done: runnables_fired=0 frames=12 dir=/tmp/m76_mini/out_fb2/frames
+[TRACE] 93 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[CONT48-F1] eager R$ harvest: 6 classes, 72 resids
+[ARSC-VALUES] drawable paths resolved via canonical resolver: 0/72
+[V1-CONTENT-BOUNDS] root=17 rect=(0,0,320,480)
+[EXP092-RENDER] node=17 class=Landroid/widget/FrameLayout; text="" children=1 depth=0 pos=(0,0) size=(320x480)
+[EXP092-RENDER] node=18 class=Lorg/jfedor/frozenbubble/GameView; text="" children=0 depth=1 pos=(0,0) size=(320x480)
+[C013-LEAFCHK] Lorg/jfedor/frozenbubble/GameView; children=0 own_content=0 img_resid=0 bg=0x0 vis=0 w=320 h=480
+[C013-ONDRAW] view=18 class=Lorg/jfedor/frozenbubble/GameView; dispatched=NO ops=0
+[C013-CUSTOMVIEW] surface-family: placeholder SUPPRESSED for Lorg/jfedor/frozenbubble/GameView; — surface pixels are owned by the surface pipeline (F-NEW-162)
+[EXP092-COPY] fb has 153600 non-white pixels out of 153600 total
+[EXP092-COPY] framebuffer_ updated, checking...
+[EXP092-COPY] framebuffer_ has 153600 non-white pixels
+[TRACE] 95 RENDER_OK state=nonwhite=153600 total=153600 app_ops=0 diag_regions=0 result=NO_APP_OPS rf=CLASSIC_CANVAS
+[TRACE] 98 DRAW_END state=app_ops=0 result=NOT_RUN rf=CLASSIC_CANVAS
+[TRACE] 100 FRAME_ANALYSIS state=DEFAULT_BACKGROUND_ONLY result=OK rf=CLASSIC_CANVAS
+[TRACE] 102 RUN_END state=Partial execution completed [F-NEW-200 stub-census: 91310 IMPLEMENTED, 46 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] [F-NEW-233 frame truth: verdict=DEFAULT_BACKGROUND_ONLY, first_missing_stage=APP_DRAW_OPS — SUCCESS requires authoritative app content] result=FAIL rf=CLASSIC_CANVAS [FRONTIER]
+
+=== Execution Result ===
+
+Status: PARTIAL SUCCESS ⚠️
+
+Message: Partial execution completed [F-NEW-200 stub-census: 91310 IMPLEMENTED, 46 STUBBED, 0 MISSING, 0 ERROR — success claim is stubby-bounded; per-call truth in api_calls.json] [F-NEW-233 frame truth: verdict=DEFAULT_BACKGROUND_ONLY, first_missing_stage=APP_DRAW_OPS — SUCCESS requires authoritative app content]
+
+--- Metrics ---
+API Calls: 91356
+Frames Rendered: 14
+Execution Time: 737ms
+Errors: 0
+Warnings: 1
+
+Screenshot: /tmp/m76_mini/out_fb2/screenshot.png
+Report: /tmp/m76_mini/out_fb2/report.md
+[DEVICE-CLOCK] persist=3300ms (prev=0)
