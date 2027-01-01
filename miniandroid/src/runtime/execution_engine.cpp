@@ -313,11 +313,15 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
                 if (ok) {
                     lc.pass(LS::APK_DISCOVERY);
                     lc.pass(LS::ZIP_INSPECTION);
-                    // manifest: the parser labels an identity-less decode
-                    if (result.apk_info.parse_failure_stage ==
-                        apk::ApkInfo::ParseFailureStage::MANIFEST_DECODE)
+                    // #835 Slice 1 (finding A): the PARTIAL decode outcome
+                    // is the honest lifecycle face (the old identity-less
+                    // case now fails the stage and lands in the else branch).
+                    if (result.apk_info.manifest_outcome ==
+                        apk::ApkInfo::ManifestOutcome::PARTIAL)
                         lc.partial(LS::MANIFEST_DECODE,
-                                   "manifest decoded no package identity");
+                                   result.apk_info.manifest_error.empty()
+                                       ? std::string("manifest decoded with recoverable loss")
+                                       : result.apk_info.manifest_error);
                     else
                         lc.pass(LS::MANIFEST_DECODE,
                                 result.apk_info.package_name);
@@ -783,6 +787,22 @@ bool ExecutionEngine::stage_load_apk(const std::string& path, ExecutionResult& r
     apk_path_ = path;  // F-NEW-341: theme-attr resolution needs the path
     
     if (!result.apk_info.is_valid) {
+        // #835 Slice 1 (finding A): when the failed edge is the manifest,
+        // emit the canonical MANIFEST_FAILED event — an APK_LOAD_FAILURE
+        // alone never said WHICH ingress gate failed.
+        if (result.apk_info.manifest_outcome ==
+                apk::ApkInfo::ManifestOutcome::FAILED ||
+            result.apk_info.manifest_outcome ==
+                apk::ApkInfo::ManifestOutcome::MISSING_ENTRY) {
+            auto m = trace_engine_.make_event(
+                diagnostics::ev::MANIFEST_FAILED,
+                diagnostics::EventSev::FAILURE, "boot",
+                result.apk_info.manifest_error.empty()
+                    ? std::string("manifest ingress failed")
+                    : result.apk_info.manifest_error,
+                "FAIL");
+            trace_engine_.runtime_event(std::move(m));
+        }
         set_error("APK parsing failed: " + result.apk_info.validation_error);
         trace_engine_.record_error("PARSE_ERROR", result.apk_info.validation_error,
                                    "ApkParser", "parse");
@@ -800,10 +820,26 @@ bool ExecutionEngine::stage_load_apk(const std::string& path, ExecutionResult& r
                                           diagnostics::EventSev::CONFIRMED, "boot",
                                           "pkg=" + result.apk_info.package_name, "OK");
         trace_engine_.runtime_event(std::move(e));
-        auto m = trace_engine_.make_event(diagnostics::ev::MANIFEST_PARSED,
-                                          diagnostics::EventSev::CONFIRMED, "boot",
-                                          "activity=" + result.apk_info.main_activity, "OK");
-        trace_engine_.runtime_event(std::move(m));
+        // #835 Slice 1 (finding A): MANIFEST_PARSED CONFIRMED requires an
+        // actually-decoded manifest. A PARTIAL decode (recoverable loss)
+        // gets its own PENDING event with the reason — never a confirmed
+        // clean-parse claim.
+        if (result.apk_info.manifest_outcome ==
+            apk::ApkInfo::ManifestOutcome::DECODED) {
+            auto m = trace_engine_.make_event(diagnostics::ev::MANIFEST_PARSED,
+                                              diagnostics::EventSev::CONFIRMED, "boot",
+                                              "activity=" + result.apk_info.main_activity, "OK");
+            trace_engine_.runtime_event(std::move(m));
+        } else {  // PARTIAL (FAILED never reaches here — the stage failed)
+            auto m = trace_engine_.make_event(
+                diagnostics::ev::MANIFEST_PARTIAL,
+                diagnostics::EventSev::PENDING, "boot",
+                result.apk_info.manifest_error.empty()
+                    ? std::string("manifest decoded with recoverable loss")
+                    : result.apk_info.manifest_error,
+                "PENDING");
+            trace_engine_.runtime_event(std::move(m));
+        }
     }
 
     return true;
@@ -998,11 +1034,24 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
     // with the manifest-authoritative class name, no rename guessing.
     trace_engine_.set_activity_label(result.apk_info.main_activity_full);
     {
-        auto e = trace_engine_.make_event(diagnostics::ev::ACTIVITY_RESOLVED,
-                                          diagnostics::EventSev::CONFIRMED,
-                                          "activity",
-                                          result.apk_info.main_activity_full, "OK");
-        trace_engine_.runtime_event(std::move(e));
+        // #835 Slice 1 (finding A): a valid APK with NO launchable activity
+        // is NO_LAUNCH_COMPONENT — never a confirmed ACTIVITY_RESOLVED
+        // carrying an empty component name (the old event claimed a
+        // resolution that never happened).
+        if (result.apk_info.main_activity_full.empty()) {
+            auto e = trace_engine_.make_event(
+                diagnostics::ev::NO_LAUNCH_COMPONENT,
+                diagnostics::EventSev::INFO, "activity",
+                "app declares no launchable activity (AOSP tile/service law)",
+                "SKIPPED");
+            trace_engine_.runtime_event(std::move(e));
+        } else {
+            auto e = trace_engine_.make_event(diagnostics::ev::ACTIVITY_RESOLVED,
+                                              diagnostics::EventSev::CONFIRMED,
+                                              "activity",
+                                              result.apk_info.main_activity_full, "OK");
+            trace_engine_.runtime_event(std::move(e));
+        }
         auto a = trace_engine_.make_event(diagnostics::ev::APPLICATION_CREATE,
                                           diagnostics::EventSev::PENDING,
                                           "activity", "dex interpreter", "PENDING");

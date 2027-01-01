@@ -657,6 +657,9 @@ const char* stage_for_event(const std::string& e) {
     if (e == ev::RUN_START) return stage::BOOT;
     // APK
     if (e == ev::APK_LOADED || e == ev::MANIFEST_PARSED) return stage::APK;
+    // #835 Slice 1 (finding A): manifest ingress outcomes map to the APK
+    // stage — failures and partials advance (and color) the same stage.
+    if (e == ev::MANIFEST_FAILED || e == ev::MANIFEST_PARTIAL) return stage::APK;
     if (e == ev::APK_LOAD_FAILURE) return stage::APK;
     // DEX
     if (e == ev::DEX_PARSED) return stage::DEX;
