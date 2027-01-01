@@ -2099,9 +2099,25 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
     if (class_name == "Ljava/security/MessageDigest;") {
         static std::unordered_map<uint32_t, std::vector<uint8_t>>
             s297_bufs;   // per-receiver running input (cleared at digest/reset)
-        if (method == "getInstance" && args.size() >= 2 &&
-            args[1].type == DalvikType::STRING_REF) {
-            const std::string alg = args[1].string_val;
+        if (method == "getInstance") {
+            // F-S297D-c (M75): the DIRECT STATIC form has NO receiver slot
+            // (args[0] IS the algorithm — the invoke-static frame convention
+            // the Arrays.stream arm uses). The old `args.size() >= 2 &&
+            // args[1]` gate only matched receiver-first relays, so every
+            // direct static caller fell through to the S186I typed-default
+            // null (MDLAW probe, measured 2027-01-01: getInstance-SHA-256
+            // FAIL null x4). Accept BOTH shapes.
+            int f297c_idx = -1;
+            if (args.size() == 1 && args[0].type == DalvikType::STRING_REF)
+                f297c_idx = 0;
+            else if (args.size() >= 2 &&
+                     args[1].type == DalvikType::STRING_REF)
+                f297c_idx = 1;
+            if (f297c_idx < 0) {
+                // Neither shape matches: fall through to the instance arms
+                // below (update/digest/reset on a receiver).
+            } else {
+            const std::string alg = args[f297c_idx].string_val;
             const bool known = alg == "SHA-256" || alg == "SHA-1" ||
                                alg == "MD5" || alg == "SHA-512" ||
                                alg == "SHA256" || alg == "SHA1";
@@ -2130,6 +2146,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                 oid, "Ljava/security/MessageDigest;");
             status = ApiCallTrace::Status::IMPLEMENTED;
             return true;
+            }
         }
         if (args.size() >= 1 && args[0].type == DalvikType::OBJECT_REF &&
             args[0].object_id != 0) {
@@ -2165,12 +2182,14 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                                 args[1].object_id,
                                 "array[" + std::to_string(off + i) + "]");
                             buf.push_back(
-                                ev && ev->type == DalvikType::INT32
+                                ev && (ev->type == DalvikType::INT32 ||
+                                                                      ev->type == DalvikType::BYTE)
                                     ? (uint8_t)ev->int_val : (uint8_t)0);
                         }
                     }
                 } else if (args.size() >= 2 &&
-                           args[1].type == DalvikType::INT32) {
+                           args[1].type == DalvikType::INT32 ||
+                            args[1].type == DalvikType::BYTE) {
                     buf.push_back((uint8_t)args[1].int_val);
                 }
                 result = DalvikValue::make_void();
@@ -2191,7 +2210,7 @@ bool DalvikExecutionEngine::bridge_domain_jdk(
                         auto ev = heap_.get_object_field(
                             args[1].object_id,
                             "array[" + std::to_string(i) + "]");
-                        buf.push_back(ev && ev->type == DalvikType::INT32
+                        buf.push_back(ev && (ev->type == DalvikType::INT32 || ev->type == DalvikType::BYTE)
                                           ? (uint8_t)ev->int_val : (uint8_t)0);
                     }
                 }
