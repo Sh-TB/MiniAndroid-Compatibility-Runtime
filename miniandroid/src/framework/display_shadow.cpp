@@ -50,9 +50,9 @@ CallResult DisplayShadow::dispatch(const CallContext& ctx) {
     // ── Display instance methods ────────────────────────────────────────
     if (ctx.class_name.find("Landroid/view/Display;") != std::string::npos ||
         ctx.class_name.find("android/view/Display") != std::string::npos) {
-        // The engine's fixed-portrait model: 1080x1920 (matches the run
-        // config the frame pump and canvas laws already use).
-        const int w = 1080, h = 1920;
+        // F-NEW-953: the configured surface (main.cpp seeds it from
+        // device_config(); the 1080x1920 default keeps legacy runs identical).
+        const int w = screen_w_, h = screen_h_;
         if (m == "getRealMetrics" || m == "getMetrics") {
             // AOSP: getRealMetrics(DisplayMetrics outMetrics) — fills the
             // CALLER's object and returns void. args[0] = the metrics.

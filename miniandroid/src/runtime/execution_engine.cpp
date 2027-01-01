@@ -4472,6 +4472,53 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                     renderer::SoftwareCanvas canvas(&fb);
                     renderer::BitmapFont font;
 
+                    resources::ResourceRuntime::DecorActionBar decor_ab;
+                    static const bool decor_ab_enabled = [] {
+                        const char* e = std::getenv("MINIANDROID_DECOR_ACTIONBAR");
+                        return e != nullptr && e[0] != '0';
+                    }();
+                    if (decor_ab_enabled) {
+                        decor_ab = resources::ResourceRuntime::instance()
+                                       .resolve_decor_action_bar(result.apk_info.apk_path);
+                        if (decor_ab.present) {
+                            std::cerr << "[F952-AB] decor ActionBar h="
+                                      << decor_ab.height_px << " color=#"
+                                      << std::hex << (decor_ab.color_argb & 0xFFFFFF)
+                                      << " title=\"" << decor_ab.title << "\""
+                                      << std::dec << std::endl;
+                        }
+                    }
+                    // Painted AFTER the content walk (the activity's root
+                    // background covers the full window rect; the decor bar
+                    // sits on the overlay layer in AOSP).
+                    auto draw_decor_ab = [&]() {
+                        if (!decor_ab.present) return;
+                        renderer::RGBA bar{
+                            (uint8_t)((decor_ab.color_argb >> 16) & 0xFF),
+                            (uint8_t)((decor_ab.color_argb >> 8) & 0xFF),
+                            (uint8_t)(decor_ab.color_argb & 0xFF),
+                            (uint8_t)((decor_ab.color_argb >> 24) & 0xFF)};
+                        canvas.draw_rect(0.0f, 0.0f, (float)fb.get_width(),
+                                         (float)decor_ab.height_px, bar);
+                        if (!decor_ab.title.empty()) {
+                            renderer::RGBA ink{
+                                (uint8_t)((decor_ab.text_argb >> 16) & 0xFF),
+                                (uint8_t)((decor_ab.text_argb >> 8) & 0xFF),
+                                (uint8_t)(decor_ab.text_argb & 0xFF),
+                                (uint8_t)((decor_ab.text_argb >> 24) & 0xFF)};
+                            // AOSP ActionBar title = 20sp
+                            // (actionBarTitleTextStyle); 16dp start pad.
+                            const float dens = 2.625f;
+                            const float pad = 16.0f * dens;
+                            const float size_px = 20.0f * dens;
+                            const float baseline =
+                                decor_ab.height_px * 0.5f + size_px * 0.35f;
+                            fonts::TextShaper::instance().draw(
+                                fb, decor_ab.title, pad, baseline, size_px, ink);
+                        }
+                    };
+
+
                     // EXP-088 A4 FIX: Convert recursive lambda to iterative
                     // traversal with visited-set to prevent cycles and a hard
                     // node-visit limit. This fixes the intermittent segfault
@@ -4802,7 +4849,15 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             return {tw, th};
                         };
 
-                        queue.push_back({root_id, 0, 0, config.screen_width, config.screen_height, 0, 0, 0, 0, 0});
+                        // F-NEW-952: the decor ActionBar insets the content
+                        // view (AOSP PhoneWindow.generateLayout adds the
+                        // content FrameLayout below the ActionBarView).
+                        const int decor_ab_inset =
+                            decor_ab.present ? decor_ab.height_px : 0;
+                        queue.push_back({root_id, 0, decor_ab_inset,
+                                         config.screen_width,
+                                         config.screen_height - decor_ab_inset,
+                                         0, 0, 0, 0, 0});
 
                         // ── SECONDARY CAMPAIGN V1/V7 (content-bounds law) ──
                         // The authoritative content bounds are the laid-out
@@ -7713,6 +7768,8 @@ bool ExecutionEngine::stage_render_frame_impl(ExecutionResult& result, const Exe
                             }
                             }  // !children_pushed
                         }
+
+                        draw_decor_ab();
 
                         // ── F-NEW-877a/878 (S41, #599): the ACTION-BAR
                         // SEAT overlay. AOSP hosts the toolbar's action

@@ -115,6 +115,7 @@ struct SampleProfiler {
 #include "shadow_activity.h"
 #include "shadow_view.h"
 #include "shadow_app.h"
+#include "framework/display_shadow.h"
 #include "framework/dialog_shadow.h"
 // GATE A (issue #370): installed-environment inspection surface.
 #include "diagnostics/install_inspection.h"
@@ -1721,6 +1722,11 @@ int main(int argc, char* argv[]) {
         if (config.screen_width > 0 && config.screen_height > 0)
             resources::override_device_screen(config.screen_width,
                                               config.screen_height);
+        // F-NEW-953: the app-visible Display/DisplayMetrics size is the SAME
+        // configured surface (DisplayShadow used to answer a hardcoded
+        // 1080x1920 while the frame was any other size).
+        framework::DisplayShadow::set_screen(config.screen_width,
+                                             config.screen_height);
         int rc = cmd_run(apk_path, config, run_package);
         // FIX-TTT (CONT-120) teardown law: when a native fault poisoned the
         // loader this process (fork-probe missed, guarded dlopen faulted),

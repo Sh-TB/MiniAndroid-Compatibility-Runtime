@@ -25,6 +25,14 @@ class DisplayShadow : public Shadow {
 public:
     std::string name() const override { return "DisplayShadow"; }
 
+    // F-NEW-953: the app-visible display size is the CONFIGURED surface, not a
+    // constant. main.cpp sets this from the same device_config() the resource
+    // selection and the inflater use (defaults keep 1080x1920 byte-identical).
+    static void set_screen(int w, int h) {
+        screen_w_ = w > 0 ? w : 1080;
+        screen_h_ = h > 0 ? h : 1920;
+    }
+
     bool handles_class(const std::string& cls) const override {
         return cls.find("hardware/display/DisplayManager") !=
                    std::string::npos ||
@@ -40,6 +48,9 @@ public:
     }
 
 private:
+    static inline int screen_w_ = 1080;   // F-NEW-953: configured surface
+    static inline int screen_h_ = 1920;
+
     // Fill the AOSP DisplayMetrics field set on `metrics_id`; false when
     // the object is absent (honest REC-MISS — no fabricated object).
     bool fill_metrics(uint32_t metrics_id, int w, int h);

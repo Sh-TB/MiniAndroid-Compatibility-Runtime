@@ -155,6 +155,25 @@ public:
     // Returns nullopt when the APK declares no resolvable theme item
     // (caller falls back to the plain default surface).
     std::optional<uint32_t> resolve_window_background_argb(const std::string& apk_path);
+
+    // ── F-NEW-952 (M55): AOSP PhoneWindow.installDecor → ActionBar ───────
+    // Android materialises the platform ActionBar in the window DECOR when
+    // the theme keeps the default (windowActionBar absent ⇒ true) and
+    // windowNoTitle is not set: PhoneWindow.generateLayout() asks
+    // hasFeature(FEATURE_ACTION_BAR), then DecorView.addView(mActionBar).
+    // Its height is android:actionBarSize (0x010102eb), its background
+    // android:colorPrimary (0x01010433) on Material, its title the
+    // ActivityInfo.loadLabel text. Apps that never call any ActionBar API
+    // (gmdice, Hungarian Rings — 0 DEX hits) depend on exactly this decor
+    // node; MiniAndroid rendered only AppCompat seats and no bar.
+    struct DecorActionBar {
+        bool present = false;
+        int height_px = 0;
+        uint32_t color_argb = 0;
+        uint32_t text_argb = 0xFFFFFFFFu;
+        std::string title;
+    };
+    DecorActionBar resolve_decor_action_bar(const std::string& apk_path);
     // S125 FRAMEWORK-RES FILE LAW: package-0x01 references whose entry is a
     // res/ FILE (theme windowBackground selectors — files the arsc-only
     // framework package does not carry) resolve from the committed
