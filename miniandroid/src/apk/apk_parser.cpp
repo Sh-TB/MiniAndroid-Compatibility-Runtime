@@ -253,8 +253,15 @@ ApkInfo ApkParser::parse_apk_data(const std::vector<uint8_t>& data, const std::s
         if (entry.name == "AndroidManifest.xml") {
             info.resource_files.push_back(entry.name);
         }
-        else if (entry.name == "classes.dex" || 
-                 (entry.name.find("classes") == 0 && entry.name.find(".dex") != std::string::npos)) {
+        else if (is_canonical_dex_entry_name(entry.name)) {
+            // #835 Slice 2b (@8288526133): ONE shared grammar — the old
+            // predicate (name starts with "classes" and contains ".dex"
+            // anywhere) admitted "classes.dex.bak", "classesZ.dex",
+            // "classes2.dex.tmp", "classes01.dex", "classes.dex.extra"
+            // as phantom DEX slots; a corrupt one then downgraded the
+            // whole APK's DEX verdict even though its real classes*.dex
+            // members were fine. Foreign names stay in all_entries
+            // (provenance) but are NOT executable DEX inventory rows.
             info.dex_files.push_back(entry.name);
         }
         else if (entry.name.find("lib/") == 0 && entry.name.find(".so") != std::string::npos) {
@@ -272,6 +279,31 @@ ApkInfo ApkParser::parse_apk_data(const std::vector<uint8_t>& data, const std::s
     log("Found " + std::to_string(cached_dex_files_.size()) + " DEX files: ");
     for (const auto& dex : cached_dex_files_) {
         log("  - " + dex);
+    }
+
+    // #835 Slice 2b (@8288579019): the PRIMARY-MEMBER law. AOSP 2.2
+    // dvmJarFileOpen looks up exactly kDexInJarName == "classes.dex";
+    // when it is absent the archive fails to open — a secondary member
+    // is NEVER a substitute primary. Record the state structurally: the
+    // engine's DEX stage consumes dex_inventory_error and fails honestly
+    // instead of silently sorting classes2.dex into slot 0.
+    info.has_primary_dex = std::find(info.dex_files.begin(),
+                                     info.dex_files.end(), "classes.dex") !=
+                           info.dex_files.end();
+    if (!info.dex_files.empty() && !info.has_primary_dex) {
+        info.dex_inventory_error =
+            "APK carries DEX members but no primary classes.dex (AOSP 2.2 "
+            "JarFile kDexInJarName law): found " +
+            std::to_string(info.dex_files.size()) +
+            " secondary member(s) (" + [&] {
+                std::string joined;
+                for (const auto& n : info.dex_files) {
+                    if (!joined.empty()) joined += ", ";
+                    joined += n;
+                }
+                return joined;
+            }() + ")";
+        log("DEX inventory error: " + info.dex_inventory_error);
     }
     
     // Validate required entries exist
@@ -745,10 +777,12 @@ std::vector<ZipEntry> ApkParser::list_entries_from_data(const std::vector<uint8_
 // ── M27 (#582 RUNTIME-STRUCT-003): the AOSP multidex entry-order law ──────
 namespace {
 
-// Parses "classes.dex" → rank 0 (the primary), "classes<N>.dex" → N (N >= 1,
-// leading zeros rejected so the ART-generated names — and only those — rank
-// numerically). Every other name (foreign/malformed, e.g. "classesZ.dex",
-// "classes.dex.bak") → rank -1: after all numeric entries, lexicographic.
+// #835 Slice 2b (@8288526133): the shared grammar body. Grammar:
+// "classes.dex" → rank 0 (the primary); "classes<N>.dex" → N
+// (N >= 1, no leading zero, at most 9 digits — overflow-checked so a
+// 20-digit suffix can never wrap the rank). Every other name
+// ("classesZ.dex", "classes.dex.bak", "classes01.dex", ...) is
+// foreign/malformed → rank -1.
 bool dex_entry_numeric_rank(const std::string& name, long long& rank_out) {
     const std::string prefix = "classes";
     const std::string suffix = ".dex";
@@ -759,7 +793,8 @@ bool dex_entry_numeric_rank(const std::string& name, long long& rank_out) {
     const std::string digits =
         name.substr(prefix.size(), name.size() - prefix.size() - suffix.size());
     if (digits.empty()) { rank_out = 0; return true; }  // "classes.dex"
-    if (digits.size() > 1 && digits[0] == '0') return false;  // "classes01.dex" is not ART-generated
+    if (digits.size() > 9) return false;                // overflow guard (>999999999: not an ART name)
+    if (digits[0] == '0') return false;                 // "classes01.dex" is not ART-generated
     for (char c : digits)
         if (c < '0' || c > '9') return false;
     rank_out = 0;
@@ -768,6 +803,15 @@ bool dex_entry_numeric_rank(const std::string& name, long long& rank_out) {
 }
 
 }  // namespace
+
+// #835 Slice 2b: the public one-grammar authority — the SAME predicate
+// backs the APK inventory (parse_apk_data) and the numeric sort, so a
+// name can never be a DEX row at one layer and a foreign tail at the
+// other (the @8288526133 split-brain).
+bool is_canonical_dex_entry_name(const std::string& name) {
+    long long rank = -1;
+    return dex_entry_numeric_rank(name, rank);
+}
 
 int compare_dex_entry_names(const std::string& a, const std::string& b) {
     long long ra = -1, rb = -1;
