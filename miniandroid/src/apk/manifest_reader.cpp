@@ -75,6 +75,13 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
     namespace_stack_.clear();
     depth_ = 0;
     in_activity_ = false;
+    // #835 Slice 1 continuation: per-parse reset of the recoverable-loss
+    // flags (a reader instance may be reused across manifests).
+    attributes_truncated_ = false;
+    attributes_lost_elements_ = 0;
+    resource_map_failed_ = false;
+    declared_size_overrun_ = false;
+    declared_size_ = 0;
     
     if (data.empty()) {
         result_.error_message = "Empty manifest data";
@@ -130,6 +137,27 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
     // skipped 4 bytes into the middle of the STRING_POOL chunk header,
     // corrupting all subsequent chunk parsing.
     size_t offset = 8;  // was: sizeof(AxmlHeader) — wrong, that's 12 bytes
+
+    // #835 Slice 1 continuation (finding C — header/chunk boundary law):
+    // the outer header declares the document size; the chunk stream lives
+    // INSIDE that extent (AOSP ResXMLTree iterates within header.size).
+    //   declared > actual → the document is truncated (recorded; the
+    //                        usable extent is the actual byte count)
+    //   declared < actual → trailing bytes beyond the document extent are
+    //                        anomalous (recorded; never parsed as chunks)
+    size_t extent = size;
+    if (declared_size_ > size) {
+        declared_size_overrun_ = true;
+        log("AXML declared size " + std::to_string(declared_size_) +
+            " exceeds the actual " + std::to_string(size) +
+            " bytes — document truncated");
+    } else if (declared_size_ < size) {
+        extent = declared_size_;
+        log("AXML: " + std::to_string(size - extent) +
+            " trailing byte(s) beyond the declared document size " +
+            std::to_string(declared_size_) +
+            " — excluded from the chunk stream");
+    }
     
     // #835 Slice 1 (finding A): structural-decode accounting. The loop
     // used to break on malformed chunks and STILL finish with an
@@ -144,8 +172,8 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
     bool chunk_stream_truncated = false;
     size_t elements_decoded = 0;
     
-    while (offset < size) {
-        if (offset + sizeof(AxmlChunkHeader) > size) {
+    while (offset < extent) {
+        if (offset + sizeof(AxmlChunkHeader) > extent) {
             log("Trailing bytes at offset " + std::to_string(offset) +
                 " cannot form a chunk header");
             chunk_stream_truncated = true;
@@ -181,7 +209,7 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
             }
         }
         
-        if (chunk->size < sizeof(AxmlChunkHeader) || offset + chunk->size > size) {
+        if (chunk->size < sizeof(AxmlChunkHeader) || offset + chunk->size > extent) {
             log("Invalid chunk size at offset " + std::to_string(offset) +
                 " (type=0x" + int_to_hex(chunk->type) + " size=" + std::to_string(chunk->size) + ")");
             chunk_stream_truncated = true;
@@ -204,7 +232,15 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
                 break;
                 
             case AxmlToken::RESOURCE_MAP:
-                parse_resource_ids(ptr + offset, chunk->size);
+                // #835 Slice 1 continuation (finding B): a failed
+                // RESOURCE_MAP sub-parser is a RECORDED recoverable loss —
+                // the attribute-name→resid mapping is degraded and the
+                // verdict must say PARTIAL. Never silently ignored.
+                if (!parse_resource_ids(ptr + offset, chunk->size)) {
+                    resource_map_failed_ = true;
+                    log("RESOURCE_MAP decode failed at offset " +
+                        std::to_string(offset) + " — recorded as PARTIAL loss");
+                }
                 break;
                 
             case AxmlToken::START_NAMESPACE:
@@ -251,13 +287,41 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
         return result_;
     }
     result_.parse_success = true;
-    if (chunk_stream_truncated) {
+    // #835 Slice 1 continuation: every recoverable loss escalates the
+    // verdict to PARTIAL with its exact reason — a clean DECODED now
+    // requires the WHOLE document to have decoded lawfully.
+    const size_t trailing_beyond_declared =
+        (extent < size) ? (size - extent) : 0;
+    std::string first_loss;
+    int loss_count = 0;
+    auto note_loss = [&](const std::string& reason) {
+        loss_count++;
+        if (first_loss.empty()) first_loss = reason;
+        log("PARTIAL loss: " + reason);
+    };
+    if (chunk_stream_truncated)
+        note_loss("AXML element stream truncated after " +
+                  std::to_string(elements_decoded) + " element(s) at offset " +
+                  std::to_string(offset));
+    if (declared_size_overrun_)
+        note_loss("AXML declared size " + std::to_string(declared_size_) +
+                  " exceeds the actual " + std::to_string(size) + " bytes");
+    if (trailing_beyond_declared > 0)
+        note_loss(std::to_string(trailing_beyond_declared) +
+                  " trailing byte(s) beyond the declared document size " +
+                  std::to_string(declared_size_));
+    if (attributes_truncated_)
+        note_loss("attribute array truncated/invalid on " +
+                  std::to_string(attributes_lost_elements_) + " element(s)");
+    if (resource_map_failed_)
+        note_loss("RESOURCE_MAP chunk failed to decode");
+    if (loss_count > 0) {
         result_.partial = true;
-        result_.recoverable_warnings++;
+        result_.recoverable_warnings += loss_count;
         result_.error_message =
-            "AXML element stream truncated after " +
-            std::to_string(elements_decoded) + " element(s) at offset " +
-            std::to_string(offset) + " - decode is PARTIAL";
+            first_loss + (loss_count > 1
+                ? " (+" + std::to_string(loss_count - 1) + " more loss(es))"
+                : "") + " - decode is PARTIAL";
         log(result_.error_message);
     }
     log("Manifest parsing complete. Package: " + result_.package_name);
@@ -307,8 +371,16 @@ bool ManifestReader::parse_header(const uint8_t* data, size_t size) {
     }
 
     // The file size encoded at offset 4 should match the actual data size.
-    // (Optional sanity check — some AXML files pad the size, so we log only.)
-    uint32_t declared_size = header->header.size;
+    // (#835 correction of a latent struct/file mismatch: AxmlHeader places
+    // header.size at STRUCT offset 8, but the AXML file layout puts the
+    // document size at FILE bytes 4-7 — the struct field read file bytes
+    // 8-11, i.e. the first inner chunk's type+header_size, e.g.
+    // 0x001C0001 for a string-pool-first document. The old code only
+    // LOGGED the mismatch, so the garbage read went unnoticed; the extent
+    // law makes it authoritative, so it must read the real field.)
+    uint32_t declared_size;
+    std::memcpy(&declared_size, data + 4, sizeof(uint32_t));
+    declared_size_ = declared_size;  // #835: the extent law in parse()
     if (declared_size != size) {
         log("AXML header size mismatch: declared=" + std::to_string(declared_size) +
             ", actual=" + std::to_string(size) + " (continuing anyway)");
@@ -348,6 +420,14 @@ bool ManifestReader::parse_resource_ids(const uint8_t* chunk, size_t size) {
     const AxmlResourceIdsHeader* res_header = reinterpret_cast<const AxmlResourceIdsHeader*>(chunk);
     (void)res_header;  // T9-M11: layout-documenting cast, value unused
     
+    // #835 Slice 1 continuation (finding B): the id array is u32-aligned;
+    // a payload that is not 4-byte whole carries a TRUNCATED final id —
+    // a real mapping loss, reported to the caller (verdict: PARTIAL).
+    if ((size - sizeof(AxmlResourceIdsHeader)) % sizeof(uint32_t) != 0) {
+        log("RESOURCE_MAP chunk carries a truncated id array (size " +
+            std::to_string(size) + " is not 8+4k)");
+        return false;
+    }
     size_t id_count = (size - sizeof(AxmlResourceIdsHeader)) / sizeof(uint32_t);
     resource_ids_.resize(id_count);
     
@@ -369,6 +449,16 @@ bool ManifestReader::parse_element(const uint8_t* data, size_t size, size_t& off
     switch (token_type) {
         case AxmlToken::START_NAMESPACE: {
             if (offset + sizeof(AxmlStartNamespace) > size) return false;
+            // #835 Slice 1 continuation (finding C): the node payload must
+            // fit inside its OWN chunk — an undersized chunk previously
+            // read body bytes out of the NEXT chunk's header.
+            if (chunk->size < sizeof(AxmlStartNamespace)) {
+                log("START_NAMESPACE chunk too small at offset " +
+                    std::to_string(offset) + " (size=" +
+                    std::to_string(chunk->size) + ", need " +
+                    std::to_string(sizeof(AxmlStartNamespace)) + ")");
+                return false;
+            }
             
             const AxmlStartNamespace* ns = reinterpret_cast<const AxmlStartNamespace*>(data + offset);
             std::string prefix = get_string(ns->prefix_index);
@@ -381,6 +471,13 @@ bool ManifestReader::parse_element(const uint8_t* data, size_t size, size_t& off
         
         case AxmlToken::END_NAMESPACE: {
             if (offset + sizeof(AxmlEndNamespace) > size) return false;
+            // #835 Slice 1 continuation (finding C): same chunk-payload law.
+            if (chunk->size < sizeof(AxmlEndNamespace)) {
+                log("END_NAMESPACE chunk too small at offset " +
+                    std::to_string(offset) + " (size=" +
+                    std::to_string(chunk->size) + ")");
+                return false;
+            }
             
             const AxmlEndNamespace* ns = reinterpret_cast<const AxmlEndNamespace*>(data + offset);
             std::string prefix = get_string(ns->prefix_index);
@@ -436,6 +533,45 @@ bool ManifestReader::parse_element(const uint8_t* data, size_t size, size_t& off
             //   → total chunk size = 36 + 140 = 176 ✓ matches chunk.size
             size_t attr_array_offset = offset + chunk->header_size + elem->attribute_start;
             size_t attr_array_end = offset + chunk->size;
+
+            // #835 Slice 1 continuation (finding A — the attribute
+            // boundary law): the declared attribute array must fit inside
+            // the chunk: header_size >= 16 (ResXMLTree_node), stride
+            // (attribute_size) >= sizeof(ResXMLTree_attribute)=20 when
+            // attributes are declared, and the array must start inside
+            // the chunk. A violated law previously produced a silently
+            // EMPTY or PARTIAL attribute list on a "successful" element
+            // decode — the element is still processed (recoverable) but
+            // the loss is RECORDED and the verdict escalates to PARTIAL.
+            if (chunk->header_size < 16) {
+                log("START_ELEMENT header_size " +
+                    std::to_string(chunk->header_size) + " < 16 at offset " +
+                    std::to_string(offset) + " — structurally invalid node");
+                return false;
+            }
+            if (elem->attribute_count > 0 &&
+                elem->attribute_size < sizeof(AxmlAttribute)) {
+                log("attribute_size " + std::to_string(elem->attribute_size) +
+                    " < sizeof(ResXMLTree_attribute)=20 at offset " +
+                    std::to_string(offset) + " — attribute array law violated");
+                attributes_truncated_ = true;
+                attributes_lost_elements_++;
+                process_start_element(ns, name, {});
+                depth_++;
+                break;
+            }
+            if (elem->attribute_count > 0 && attr_array_offset > attr_array_end) {
+                log("attribute_start " + std::to_string(elem->attribute_start) +
+                    " points outside the node at offset " +
+                    std::to_string(offset) + " (array start " +
+                    std::to_string(attr_array_offset) + " > chunk end " +
+                    std::to_string(attr_array_end) + ")");
+                attributes_truncated_ = true;
+                attributes_lost_elements_++;
+                process_start_element(ns, name, {});
+                depth_++;
+                break;
+            }
             
             // EXP-038 DEBUG: print the offset calculation for category elements
             if (name == "category") {
@@ -459,16 +595,27 @@ bool ManifestReader::parse_element(const uint8_t* data, size_t size, size_t& off
             std::vector<AxmlAttribute> attrs;
             attrs.reserve(elem->attribute_count);
             
+            // #835 Slice 1 continuation (finding A): walk with the DECLARED
+            // stride (attribute_size — AOSP ResXMLTree_attrExt semantics;
+            // 20 in every aapt2 file, larger strides are legal padding).
+            // A truncated array is a RECORDED recoverable loss on this
+            // element — never a clean decode of the declared attribute set.
+            const uint16_t attr_stride = elem->attribute_size;
             const uint8_t* attr_ptr = data + attr_array_offset;
             for (uint16_t i = 0; i < elem->attribute_count; i++) {
                 if (attr_ptr + sizeof(AxmlAttribute) > data + attr_array_end) {
-                    log("Attribute " + std::to_string(i) + " extends beyond chunk");
+                    log("Attribute " + std::to_string(i) + "/" +
+                        std::to_string(elem->attribute_count) +
+                        " extends beyond chunk at offset " +
+                        std::to_string(offset) + " — element decoded PARTIAL");
+                    attributes_truncated_ = true;
+                    attributes_lost_elements_++;
                     break;
                 }
                 AxmlAttribute attr;
                 std::memcpy(&attr, attr_ptr, sizeof(AxmlAttribute));
                 attrs.push_back(attr);
-                attr_ptr += sizeof(AxmlAttribute);
+                attr_ptr += attr_stride;
             }
             
             process_start_element(ns, name, attrs);
@@ -478,6 +625,13 @@ bool ManifestReader::parse_element(const uint8_t* data, size_t size, size_t& off
         
         case AxmlToken::END_ELEMENT: {
             if (offset + sizeof(AxmlEndElement) > size) return false;
+            // #835 Slice 1 continuation (finding C): same chunk-payload law.
+            if (chunk->size < sizeof(AxmlEndElement)) {
+                log("END_ELEMENT chunk too small at offset " +
+                    std::to_string(offset) + " (size=" +
+                    std::to_string(chunk->size) + ")");
+                return false;
+            }
             
             const AxmlEndElement* elem = reinterpret_cast<const AxmlEndElement*>(data + offset);
             
@@ -494,6 +648,15 @@ bool ManifestReader::parse_element(const uint8_t* data, size_t size, size_t& off
         
         case AxmlToken::CDATA: {
             // CDATA section - skip for now
+            // #835 Slice 1 continuation (finding C): the CDATA body is
+            // lineNumber(4)+comment(4)+data(4)+typedValue(8) = 24 bytes;
+            // the chunk must carry at least that much.
+            if (chunk->size < 24) {
+                log("CDATA chunk too small at offset " +
+                    std::to_string(offset) + " (size=" +
+                    std::to_string(chunk->size) + ", need 24)");
+                return false;
+            }
             log("CDATA section found");
             break;
         }
@@ -1476,6 +1639,10 @@ ManifestInfo ManifestReader::parse_plain_xml(const std::vector<uint8_t>& data) {
     // (garbage/empty content between the outer checks) must not finish
     // with parse_success=true.
     size_t plain_elements_seen = 0;
+    // #835 Slice 1 continuation (finding D): a truncated tag/comment/CDATA
+    // after previously decoded elements must not finish as a clean parse —
+    // the verdict becomes PARTIAL with the exact reason.
+    std::string plain_truncation_reason;
     
     size_t pos = 0;
     while (pos < xml_content.size()) {
@@ -1484,7 +1651,44 @@ ManifestInfo ManifestReader::parse_plain_xml(const std::vector<uint8_t>& data) {
         if (tag_start == std::string::npos) break;
         
         size_t tag_end = xml_content.find('>', tag_start);
-        if (tag_end == std::string::npos) break;
+        if (tag_end == std::string::npos) {
+            // #835 Slice 1 continuation (finding D): a truncated final tag
+            // is RECORDED — never a silent clean parse.
+            plain_truncation_reason =
+                "plain-XML document truncated inside a tag at offset " +
+                std::to_string(tag_start);
+            break;
+        }
+
+        // Comments, processing instructions and CDATA blocks are document
+        // structure, not elements — skipped entirely. An unclosed one at
+        // EOF is a recorded truncation, not a zero-element manifest.
+        if (xml_content.compare(tag_start, 4, "<!--") == 0) {
+            size_t close = xml_content.find("-->", tag_start);
+            if (close == std::string::npos) {
+                plain_truncation_reason =
+                    "plain-XML document truncated inside a comment at offset " +
+                    std::to_string(tag_start);
+                break;
+            }
+            pos = close + 3;
+            continue;
+        }
+        if (xml_content.compare(tag_start, 2, "<?") == 0) {
+            pos = tag_end + 1;
+            continue;
+        }
+        if (xml_content.compare(tag_start, 9, "<![CDATA[") == 0) {
+            size_t close = xml_content.find("]]>", tag_start);
+            if (close == std::string::npos) {
+                plain_truncation_reason =
+                    "plain-XML document truncated inside CDATA at offset " +
+                    std::to_string(tag_start);
+                break;
+            }
+            pos = close + 3;
+            continue;
+        }
         
         std::string tag = xml_content.substr(tag_start, tag_end - tag_start + 1);
         pos = tag_end + 1;
@@ -1677,6 +1881,14 @@ ManifestInfo ManifestReader::parse_plain_xml(const std::vector<uint8_t>& data) {
         return result_;
     }
     result_.parse_success = true;
+    // #835 Slice 1 continuation (finding D): the recorded truncation
+    // escalates the verdict — a usable decode with a documented loss.
+    if (!plain_truncation_reason.empty()) {
+        result_.partial = true;
+        result_.recoverable_warnings++;
+        result_.error_message = plain_truncation_reason + " - decode is PARTIAL";
+        log(result_.error_message);
+    }
     log("Plain XML manifest parsing complete. Package: " + result_.package_name + 
         ", Main Activity: " + result_.main_activity_full);
     

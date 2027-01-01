@@ -664,9 +664,20 @@ const char* stage_for_event(const std::string& e) {
     // DEX
     if (e == ev::DEX_PARSED) return stage::DEX;
     if (e == ev::DEX_FAILURE) return stage::DEX;
+    // #835 Slice 2 (finding B): per-entry DEX inventory events advance the
+    // DEX stage (accepted AND skipped — a skipped entry must be visible).
+    if (e == ev::DEX_ENTRY_ACCEPTED || e == ev::DEX_ENTRY_SKIPPED ||
+        e == ev::NO_DEX_ENTRIES) return stage::DEX;
+    // #835 Slice 2 (finding D): CLASSES_DISCOVERED is a DEX-metadata fact —
+    // it advances the DEX stage, NOT CLASS-INIT. Runtime class events own
+    // CLASS-INIT: CLASS_INITIALIZED (engine receipts) and
+    // CLASS_INIT_FAILURE. CLASSES_LOADED stays mapped for historical logs.
+    if (e == ev::CLASSES_DISCOVERED || e == ev::NO_CLASS_DEFINITIONS)
+        return stage::DEX;
     // CLASS-INIT
     if (e == ev::CLASSES_LOADED) return stage::CLASSINIT;
     if (e == ev::CLASS_INIT_FAILURE) return stage::CLASSINIT;
+    if (e == ev::CLASS_INITIALIZED) return stage::CLASSINIT;
     // LIFECYCLE
     if (e == ev::ACTIVITY_RESUME) return stage::LIFECYCLE;
     if (e == ev::LIFECYCLE_STATE) return stage::LIFECYCLE;
@@ -695,7 +706,10 @@ EventSev sev_for_stage_event(const std::string& e, EventSev in) {
         e == ev::RENDER_OK || e == ev::FRAME_CAPTURE || e == ev::APK_LOADED ||
         e == ev::MANIFEST_PARSED || e == ev::DEX_PARSED ||
         e == ev::CLASSES_LOADED || e == ev::ACTIVITY_RESUME ||
-        e == ev::VIEWTREE_CREATED;
+        e == ev::VIEWTREE_CREATED ||
+        // #835 Slice 2: the new truth events are confirmable stage ends.
+        e == ev::CLASSES_DISCOVERED || e == ev::DEX_ENTRY_ACCEPTED ||
+        e == ev::CLASS_INITIALIZED;
     if (is_end && in == EventSev::INFO) return EventSev::CONFIRMED;
     if (is_start && in == EventSev::INFO) return EventSev::PENDING;
     return in;

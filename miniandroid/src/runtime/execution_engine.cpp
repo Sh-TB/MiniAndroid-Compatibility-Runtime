@@ -23,6 +23,7 @@
 #include "../diagnostics/crash_entry_class.h"  // F-BG-48: propagation vs app-boundary escape
 #include "../diagnostics/execution_lifecycle.h"  // S20 §2.1/§2.3: 18-stage lifecycle + failure frontier
 #include <cstdlib>                           // CODER7 WAVE-5: MINIANDROID_PKG_STORE
+#include <openssl/evp.h>                    // #835 Slice 2: DEX-inventory SHA-256
 #include "../storage/data_root.h"           // F-NEW-234: per-package context law
 #include "../diagnostics/trace_overlay.h"   // S135: visual runtime boot/trace logger
 // EXP-086 Phase 3 (B1 FIX): PNGWriter for direct PNG output
@@ -772,6 +773,25 @@ ExecutionResult ExecutionEngine::execute(const std::string& path, const Executio
     return result;
 }
 
+// #835 Slice 2 (finding B): DEX-entry identity for the inventory —
+// SHA-256 of the extracted bytes (OpenSSL EVP, the BUILD-TRAIN law
+// pattern from c7_package_index.cpp).
+static std::string m835_sha256_hex(const std::vector<uint8_t>& data) {
+    unsigned char md[EVP_MAX_MD_SIZE];
+    unsigned int md_len = 0;
+    if (!EVP_Digest(data.data(), data.size(), md, &md_len, EVP_sha256(),
+                    nullptr))
+        return "";
+    static const char* hex = "0123456789abcdef";
+    std::string out;
+    out.reserve(md_len * 2);
+    for (unsigned int i = 0; i < md_len; i++) {
+        out.push_back(hex[md[i] >> 4]);
+        out.push_back(hex[md[i] & 0x0f]);
+    }
+    return out;
+}
+
 bool ExecutionEngine::stage_load_apk(const std::string& path, ExecutionResult& result) {
     trace_engine_.info("ExecutionEngine", "stage_load_apk", "Loading APK: " + path);
     
@@ -848,53 +868,136 @@ bool ExecutionEngine::stage_load_apk(const std::string& path, ExecutionResult& r
 bool ExecutionEngine::stage_parse_dex( ExecutionResult& result) {
     trace_engine_.info("ExecutionEngine", "stage_parse_dex", "Parsing DEX files");
     
+    // #835 Slice 2 (finding B): a no-DEX APK is classified honestly as
+    // NOT_APPLICABLE for the DEX stage — never a successful DEX parse and
+    // never a silent one. Native libraries, when present, are named in
+    // the event (their x86 usability is the native loader's decision,
+    // not this stage's).
     if (result.apk_info.dex_files.empty()) {
-        trace_engine_.warning("ExecutionEngine", "stage_parse_dex", 
-                              "No DEX files found in APK");
-        // Continue anyway - might be native-only
+        auto e = trace_engine_.make_event(
+            diagnostics::ev::NO_DEX_ENTRIES,
+            diagnostics::EventSev::INFO, "boot",
+            std::string("APK declares no DEX entries") +
+            (result.apk_info.native_libraries.empty()
+                 ? std::string(" (resource-only package)")
+                 : std::string(" (native libs declared: ") +
+                       std::to_string(result.apk_info.native_libraries.size()) +
+                       " — x86 usability decided by the native loader)"),
+            "SKIPPED");
+        trace_engine_.runtime_event(std::move(e));
+        trace_engine_.warning("ExecutionEngine", "stage_parse_dex",
+                              "No DEX files found in APK (classified NO_DEX_ENTRIES)");
         return true;
     }
-    
-    // Parse first DEX file (classes.dex)
-    std::string dex_path = result.apk_info.apk_path;  // Will extract from APK
-    
-    // Extract classes.dex from APK
-    auto dex_data = apk_parser_.extract_entry(dex_path, "classes.dex");
-    
-    if (dex_data.empty()) {
-        set_error("Failed to extract classes.dex from APK");
-        trace_engine_.record_error("DEX_ERROR", "Cannot extract classes.dex",
-                                   "DexParser", "parse");
-        return false;
-    }
-    
-    // EXP-031.6: verbose DEX parser logging is now opt-in via
+
+    // #835 Slice 2 (finding B): parse EVERY discovered DEX entry — one
+    // inventory row each (name, declared+actual sizes, SHA-256, parse
+    // verdict, class/method counts, first failure). The primary (slot 0)
+    // report remains result.dex_report for downstream consumers. A
+    // secondary entry that is missing, empty, corrupt or partial
+    // escalates the aggregate DEX_PARSED claim — it can never silently
+    // disappear (the old stage parsed classes.dex alone and the real
+    // engine handoff appended only non-empty extractions).
+    std::vector<std::string> sorted_dex_files = result.apk_info.dex_files;
+    apk::sort_dex_entry_names_numerically(sorted_dex_files);
+
+    // EXP-031.6: verbose DEX parser logging is opt-in via
     // MINIANDROID_PARSE_VERBOSE (S60 hygiene — see the note above).
     static const bool parse_verbose =
         std::getenv("MINIANDROID_PARSE_VERBOSE") != nullptr;
-    dex_parser_.set_verbose(parse_verbose);
-    
-    result.dex_report = dex_parser_.parse_data(dex_data, "classes.dex");
-    
-    if (!result.dex_report.is_valid) {
-        set_error("DEX parsing failed: " + result.dex_report.validation_error);
-        trace_engine_.record_error("PARSE_ERROR", result.dex_report.validation_error,
-                                   "DexParser", "parse");
-        return false;
+
+    std::map<std::string, apk::ZipEntry> entry_meta;
+    for (const auto& ze : apk_parser_.list_entries_cached())
+        entry_meta[ze.name] = ze;
+
+    bool any_secondary_loss = false;
+    std::string aggregate_reason;
+    for (size_t i = 0; i < sorted_dex_files.size(); i++) {
+        const std::string& dex_name = sorted_dex_files[i];
+        ExecutionResult::DexInventoryEntry row;
+        row.name = dex_name;
+        auto meta_it = entry_meta.find(dex_name);
+        if (meta_it != entry_meta.end()) {
+            row.compressed_size = meta_it->second.compressed_size;
+            row.uncompressed_size = meta_it->second.uncompressed_size;
+        }
+        auto dex_data = apk_parser_.extract_entry_cached(dex_name);
+        row.extracted_bytes = dex_data.size();
+        if (dex_data.empty()) {
+            row.first_failure =
+                "entry discovered in the APK inventory but extracted 0 bytes";
+            any_secondary_loss = true;
+            if (aggregate_reason.empty())
+                aggregate_reason = dex_name + ": " + row.first_failure;
+            result.dex_inventory.push_back(std::move(row));
+            continue;
+        }
+        row.extracted = true;
+        row.sha256 = m835_sha256_hex(dex_data);
+
+        dex::DexParser entry_parser;
+        entry_parser.set_verbose(parse_verbose);
+        auto rep = entry_parser.parse_data(dex_data, dex_name);
+        row.parse_ok = rep.is_valid;
+        row.parse_partial = rep.partial;
+        row.classes = rep.classes_count;
+        row.methods = rep.methods_count;
+        row.dex_version = rep.dex_version;
+        if (!rep.is_valid) {
+            row.first_failure = rep.validation_error;
+            if (i == 0) {
+                // The primary DEX is unusable — the stage fails honestly.
+                result.dex_report = std::move(rep);
+                result.dex_inventory.push_back(std::move(row));
+                set_error("DEX parsing failed: " + result.dex_report.validation_error);
+                auto ev = trace_engine_.make_event(
+                    diagnostics::ev::DEX_FAILURE,
+                    diagnostics::EventSev::FAILURE, "boot",
+                    "classes.dex: " + result.dex_report.validation_error, "FAIL");
+                trace_engine_.runtime_event(std::move(ev));
+                trace_engine_.record_error("PARSE_ERROR",
+                                           result.dex_report.validation_error,
+                                           "DexParser", "parse");
+                return false;
+            }
+            any_secondary_loss = true;
+            if (aggregate_reason.empty())
+                aggregate_reason = dex_name + ": " + rep.validation_error;
+        } else if (rep.partial) {
+            // #835 Slice 2 (finding C): recoverable structural loss — the
+            // entry is usable but NOT cleanly decoded.
+            row.first_failure = rep.first_code_failure;
+            any_secondary_loss = true;
+            if (aggregate_reason.empty())
+                aggregate_reason = dex_name + ": " + rep.first_code_failure;
+        }
+        if (i == 0)
+            result.dex_report = std::move(rep);  // primary slot (compat)
+        result.dex_inventory.push_back(std::move(row));
     }
-    
+
     trace_engine_.info("ExecutionEngine", "stage_parse_dex",
                        "Parsed " + std::to_string(result.dex_report.classes_count) +
                        " classes, " + std::to_string(result.dex_report.methods_count) +
-                       " methods");
+                       " methods (primary) across " +
+                       std::to_string(sorted_dex_files.size()) + " DEX entries");
 
-    // S135: DEX stage confirmation (classes/methods counts = state).
+    // #835 Slice 2 (finding B): the confirmed aggregate claim requires
+    // EVERY discovered entry to have parsed clean; anything else is a
+    // PENDING/PARTIAL claim carrying the exact skipped entry + reason.
     {
-        auto e = trace_engine_.make_event(diagnostics::ev::DEX_PARSED,
-                                          diagnostics::EventSev::CONFIRMED, "boot",
-                                          "classes=" + std::to_string(result.dex_report.classes_count) +
-                                          " methods=" + std::to_string(result.dex_report.methods_count),
-                                          "OK");
+        const bool all_clean = !any_secondary_loss && !result.dex_report.partial;
+        auto e = trace_engine_.make_event(
+            diagnostics::ev::DEX_PARSED,
+            all_clean ? diagnostics::EventSev::CONFIRMED
+                      : diagnostics::EventSev::PENDING,
+            "boot",
+            "entries=" + std::to_string(sorted_dex_files.size()) +
+            " classes=" + std::to_string(result.dex_report.classes_count) +
+            " methods=" + std::to_string(result.dex_report.methods_count) +
+            (all_clean ? std::string()
+                       : " PARTIAL: " + aggregate_reason),
+            all_clean ? "OK" : "PENDING");
         trace_engine_.runtime_event(std::move(e));
     }
 
@@ -977,20 +1080,36 @@ bool ExecutionEngine::stage_initialize_runtime(ExecutionResult& result, const Ex
 }
 
 bool ExecutionEngine::stage_load_classes(ExecutionResult& result) {
-    trace_engine_.info("ExecutionEngine", "stage_load_classes", "Loading class definitions");
+    trace_engine_.info("ExecutionEngine", "stage_load_classes",
+                       "Indexing class definitions");
 
-    // In v0.1, we don't actually load real classes - we use stubs
-    // This stage would be expanded in future versions
-
+    // #835 Slice 2 (finding D): THIS STAGE ONLY INDEXES METADATA. It does
+    // not load, link, resolve or initialize any class at runtime — real
+    // class loading happens inside the Dalvik engine during application
+    // execution, and the runtime receipts are reported separately via
+    // ev::CLASS_INITIALIZED (the engine's completed-<clinit> count). The
+    // old event claimed CLASSES_LOADED (confirmed) from metadata alone;
+    // the vocabulary now states exactly what was proved.
     if (result.dex_report.classes.empty()) {
         trace_engine_.warning("ExecutionEngine", "stage_load_classes",
-                              "No classes in DEX report");
-    } else {
-        // S135: CLASS-INIT stage confirmation (class count = state).
-        auto e = trace_engine_.make_event(diagnostics::ev::CLASSES_LOADED,
-                                          diagnostics::EventSev::CONFIRMED, "boot",
-                                          "classes=" + std::to_string(result.dex_report.classes.size()),
-                                          "OK");
+                              "No class definitions in DEX report");
+        auto e = trace_engine_.make_event(
+            diagnostics::ev::NO_CLASS_DEFINITIONS,
+            diagnostics::EventSev::INFO, "boot",
+            "no class definitions discovered in DEX metadata", "SKIPPED");
+        trace_engine_.runtime_event(std::move(e));
+        return true;
+    }
+
+    {
+        auto e = trace_engine_.make_event(
+            diagnostics::ev::CLASSES_DISCOVERED,
+            diagnostics::EventSev::CONFIRMED, "boot",
+            "class definitions discovered in DEX metadata: " +
+                std::to_string(result.dex_report.classes.size()) +
+                " (metadata index only — runtime resolution/registration/"
+                "initialization is NOT claimed by this stage)",
+            "OK");
         trace_engine_.runtime_event(std::move(e));
         // Log class information
         for (const auto& cls : result.dex_report.classes) {
@@ -1011,7 +1130,25 @@ bool ExecutionEngine::stage_execute_application(ExecutionResult& result, const E
     // EXP-031: CRITICAL MODE SWITCH - This determines real vs fake execution
     // ====================================================================
     if (config.execution_mode == ExecutionMode::REAL_DALVIK) {
-        return stage_execute_application_real_dalvik(result, config);
+        const bool ok = stage_execute_application_real_dalvik(result, config);
+        // #835 Slice 2 (finding D): CLASS-INIT confirms on RUNTIME
+        // receipts — the count of classes whose <clinit> actually
+        // completed in the Dalvik engine — never on parsed metadata
+        // alone. No receipts (e.g. a no-launcher APK that never ran app
+        // code) leaves the stage PENDING, honestly.
+        {
+            const size_t initialized = dalvik_engine_.initialized_classes_count();
+            auto e = trace_engine_.make_event(
+                diagnostics::ev::CLASS_INITIALIZED,
+                initialized > 0 ? diagnostics::EventSev::CONFIRMED
+                                : diagnostics::EventSev::PENDING,
+                "vm",
+                "runtime-initialized classes: " + std::to_string(initialized) +
+                    " (completed <clinit> receipts)",
+                initialized > 0 ? "OK" : "PENDING");
+            trace_engine_.runtime_event(std::move(e));
+        }
+        return ok;
     } else {
         return stage_execute_application_legacy(result, config);
     }
@@ -1083,6 +1220,35 @@ bool ExecutionEngine::stage_execute_application_real_dalvik(ExecutionResult& res
             if (!raw.empty()) {
                 per_dex_raw.push_back(std::move(raw));
                 per_dex_names.push_back(dex_name);  // stays index-aligned
+                // #835 Slice 2 (finding B): every entry HANDED to the
+                // live engine is a named accepted event (entry identity:
+                // bytes + SHA-256 prefix). The inventory row marks it.
+                for (auto& row : result.dex_inventory) {
+                    if (row.name == dex_name) { row.supplied_to_engine = true; break; }
+                }
+                auto ev_ok = trace_engine_.make_event(
+                    diagnostics::ev::DEX_ENTRY_ACCEPTED,
+                    diagnostics::EventSev::CONFIRMED, "boot",
+                    dex_name + " bytes=" + std::to_string(per_dex_raw.back().size()) +
+                        " sha256=" + m835_sha256_hex(per_dex_raw.back()).substr(0, 16),
+                    "OK");
+                trace_engine_.runtime_event(std::move(ev_ok));
+            } else {
+                // #835 Slice 2 (finding B): a discovered entry that
+                // extracts empty is a NAMED skipped event — it can no
+                // longer vanish behind the old non-empty check. The run
+                // record says exactly which DEX the engine never received.
+                auto ev_skip = trace_engine_.make_event(
+                    diagnostics::ev::DEX_ENTRY_SKIPPED,
+                    diagnostics::EventSev::FAILURE, "boot",
+                    dex_name + ": entry discovered but extracted 0 bytes — "
+                             "NOT supplied to the engine",
+                    "FAIL");
+                trace_engine_.runtime_event(std::move(ev_skip));
+                trace_engine_.record_error(
+                    "DEX_ENTRY_LOST", dex_name +
+                    " discovered in APK inventory but extraction yielded 0 bytes",
+                    "ExecutionEngine", "stage_execute_application_real_dalvik");
             }
         }
         dalvik_engine_.set_per_dex_raw_data(std::move(per_dex_raw));

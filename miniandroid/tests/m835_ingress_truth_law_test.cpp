@@ -40,6 +40,7 @@
 #include "../src/apk/manifest_reader.h"
 
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -180,6 +181,41 @@ static std::vector<uint8_t> craft_start_element(uint32_t name_idx,
         out.push_back(a.data_type);         // dataType
         put32z(out, a.data);                // data
     }
+    return out;
+}
+
+// #835 Slice 1 continuation: START_ELEMENT with FULL control over the
+// header fields — the boundary-law fixtures need deliberately lawless
+// values (truncated attr arrays, out-of-node attribute_start, undersized
+// attribute_size, undersized header_size).
+static std::vector<uint8_t> craft_start_element_lawless(
+        uint32_t name_idx, uint16_t header_size, uint16_t attr_start,
+        uint16_t attr_size, uint16_t attr_count,
+        size_t attr_bytes_present) {
+    // chunk size covers exactly the bytes we ACTUALLY provide — which may
+    // be fewer than attr_count * attr_size declares (the truncation law).
+    const uint32_t body_bytes = 20;  // the fixed attrExt body (after node hdr)
+    const uint32_t fixed = header_size > 16 ? header_size : 16;
+    const uint32_t chunk =
+        fixed + (attr_start > body_bytes ? attr_start : body_bytes) +
+        (uint32_t)attr_bytes_present;
+    std::vector<uint8_t> out;
+    put16z(out, 0x0102);                    // RES_XML_START_ELEMENT
+    put16z(out, header_size);               // may be lawless (< 16)
+    put32z(out, chunk);
+    put32z(out, 1);                         // lineNumber
+    put32z(out, NO_INDEX);                  // comment
+    put32z(out, NO_INDEX);                  // namespace
+    put32z(out, name_idx);                  // name
+    put16z(out, attr_start);                // may point outside the node
+    put16z(out, attr_size);                 // may be < 20
+    put16z(out, attr_count);                // may exceed available records
+    put16z(out, 0xFFFF); put16z(out, 0xFFFF); put16z(out, 0xFFFF);
+    // padding between the fixed body and the declared attribute array
+    const uint32_t fixed_end = 16 + body_bytes;  // node hdr + attrExt body
+    const uint32_t array_at = fixed + attr_start;
+    for (uint32_t p = fixed_end; p < array_at; p++) out.push_back(0x00);
+    for (size_t b = 0; b < attr_bytes_present; b++) out.push_back(0x11);
     return out;
 }
 
@@ -477,6 +513,304 @@ int main() {
             }
         } else {
             std::cout << "  SKIP  A10 real-APK wall (set M835_REAL_APK to enable)\n";
+        }
+    }
+
+    // ── A11: attribute_count exceeds the available attribute records ───
+    {
+        AxmlPool pool({"manifest", "package", "com.example.attrcut",
+                       "application"});
+        // The application node DECLARES 3 attributes but the chunk carries
+        // room for exactly 1 — the old loop broke silently and the element
+        // still "successfully" decoded with a partial attribute set.
+        auto axml = craft_axml(pool.s, {
+            pool.pool_chunk,
+            craft_start_element(pool.idx("manifest"),
+                                {{pool.idx("package"), 0x03, pool.idx("com.example.attrcut")}}),
+            craft_start_element_lawless(pool.idx("application"), 16, 20, 20,
+                                        /*attr_count=*/3,
+                                        /*attr_bytes_present=*/20),
+            craft_end_element(pool.idx("application")),
+            craft_end_element(pool.idx("manifest")),
+        });
+        auto zip = craft_stored_zip({
+            {"AndroidManifest.xml", axml},
+            {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+        });
+        ApkParser parser;
+        const std::string apk = kFixtureDir + "/a11_attr_count_overrun.apk";
+        check(write_file(apk, zip), "A11 fixture written");
+        ApkInfo info = parser.parse(apk);
+        check(info.is_valid, "A11a attr-overrun APK stays VALID (usable decode)");
+        check(info.manifest_outcome == MO::PARTIAL,
+              "A11b outcome=PARTIAL (was: silent clean DECODED)");
+        check(contains(info.manifest_error, "attribute"),
+              "A11c manifest_error names the attribute loss");
+        check(info.package_name == "com.example.attrcut",
+              "A11d the intact manifest element's identity survived");
+    }
+
+    // ── A12: attribute_start points outside the node ────────────────────
+    {
+        AxmlPool pool({"manifest", "package", "com.example.attrout",
+                       "application"});
+        auto axml = craft_axml(pool.s, {
+            pool.pool_chunk,
+            craft_start_element(pool.idx("manifest"),
+                                {{pool.idx("package"), 0x03, pool.idx("com.example.attrout")}}),
+            craft_start_element_lawless(pool.idx("application"), 16, 200, 20,
+                                        /*attr_count=*/1,
+                                        /*attr_bytes_present=*/0),
+            craft_end_element(pool.idx("application")),
+            craft_end_element(pool.idx("manifest")),
+        });
+        auto zip = craft_stored_zip({
+            {"AndroidManifest.xml", axml},
+            {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+        });
+        ApkParser parser;
+        const std::string apk = kFixtureDir + "/a12_attr_start_outside.apk";
+        check(write_file(apk, zip), "A12 fixture written");
+        ApkInfo info = parser.parse(apk);
+        check(info.is_valid, "A12a attr-outside APK stays VALID");
+        check(info.manifest_outcome == MO::PARTIAL,
+              "A12b outcome=PARTIAL (out-of-node attribute_start recorded)");
+        check(contains(info.manifest_error, "attribute"),
+              "A12c manifest_error names the attribute law violation");
+    }
+
+    // ── A13: attribute_size smaller than ResXMLTree_attribute ───────────
+    {
+        AxmlPool pool({"manifest", "package", "com.example.attrsize",
+                       "application"});
+        auto axml = craft_axml(pool.s, {
+            pool.pool_chunk,
+            craft_start_element(pool.idx("manifest"),
+                                {{pool.idx("package"), 0x03, pool.idx("com.example.attrsize")}}),
+            craft_start_element_lawless(pool.idx("application"), 16, 20, 8,
+                                        /*attr_count=*/2,
+                                        /*attr_bytes_present=*/40),
+            craft_end_element(pool.idx("application")),
+            craft_end_element(pool.idx("manifest")),
+        });
+        auto zip = craft_stored_zip({
+            {"AndroidManifest.xml", axml},
+            {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+        });
+        ApkParser parser;
+        const std::string apk = kFixtureDir + "/a13_attr_size_invalid.apk";
+        check(write_file(apk, zip), "A13 fixture written");
+        ApkInfo info = parser.parse(apk);
+        check(info.is_valid, "A13a undersized-attribute_size APK stays VALID");
+        check(info.manifest_outcome == MO::PARTIAL,
+              "A13b outcome=PARTIAL (stride law violation recorded)");
+        check(contains(info.manifest_error, "attribute"),
+              "A13c manifest_error names the stride law");
+    }
+
+    // ── A14: START_ELEMENT header_size < 16 (structurally invalid node) ─
+    {
+        AxmlPool pool({"manifest", "package", "com.example.hdrsize",
+                       "application"});
+        auto axml = craft_axml(pool.s, {
+            pool.pool_chunk,
+            craft_start_element(pool.idx("manifest"),
+                                {{pool.idx("package"), 0x03, pool.idx("com.example.hdrsize")}}),
+            craft_start_element_lawless(pool.idx("application"), /*header_size=*/8,
+                                        20, 20, 0, 0),
+            craft_end_element(pool.idx("manifest")),
+        });
+        auto zip = craft_stored_zip({
+            {"AndroidManifest.xml", axml},
+            {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+        });
+        ApkParser parser;
+        const std::string apk = kFixtureDir + "/a14_header_size_invalid.apk";
+        check(write_file(apk, zip), "A14 fixture written");
+        ApkInfo info = parser.parse(apk);
+        check(info.is_valid, "A14a invalid-node APK stays VALID (usable prefix)");
+        check(info.manifest_outcome == MO::PARTIAL,
+              "A14b outcome=PARTIAL (structurally invalid node recorded)");
+    }
+
+    // ── A15: valid manifest package + malformed child element ───────────
+    {
+        AxmlPool pool({"manifest", "package", "com.example.childbad",
+                       "application", "activity", "name"});
+        auto axml = craft_axml(pool.s, {
+            pool.pool_chunk,
+            craft_start_element(pool.idx("manifest"),
+                                {{pool.idx("package"), 0x03, pool.idx("com.example.childbad")}}),
+            craft_start_element(pool.idx("application"), {}),
+            // The child declares its name attribute but the record is cut.
+            craft_start_element_lawless(pool.idx("activity"), 16, 20, 20,
+                                        /*attr_count=*/1,
+                                        /*attr_bytes_present=*/0),
+            craft_end_element(pool.idx("application")),
+            craft_end_element(pool.idx("manifest")),
+        });
+        auto zip = craft_stored_zip({
+            {"AndroidManifest.xml", axml},
+            {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+        });
+        ApkParser parser;
+        const std::string apk = kFixtureDir + "/a15_malformed_child.apk";
+        check(write_file(apk, zip), "A15 fixture written");
+        ApkInfo info = parser.parse(apk);
+        check(info.is_valid, "A15a malformed-child APK stays VALID");
+        check(info.manifest_outcome == MO::PARTIAL,
+              "A15b outcome=PARTIAL (the malformed child is a recorded loss)");
+        check(info.package_name == "com.example.childbad",
+              "A15c the valid parent identity survived the child loss");
+        check(info.main_activity_full.empty(),
+              "A15d the truncated activity contributed no launcher");
+    }
+
+    // ── A16: RESOURCE_MAP with a truncated id array ─────────────────────
+    {
+        AxmlPool pool({"manifest", "package", "com.example.resmap",
+                       "application"});
+        std::vector<uint8_t> resmap;
+        put16z(resmap, 0x0180);            // RES_XML_RESOURCE_MAP_TYPE
+        put16z(resmap, 8);                 // chunk header size
+        put32z(resmap, 8 + 5);             // 8-byte header + 5 bytes: NOT 4k
+        resmap.push_back(0x01); resmap.push_back(0); resmap.push_back(0);
+        resmap.push_back(0);
+        resmap.push_back(0xA5);            // the truncated tail byte
+        auto axml = craft_axml(pool.s, {
+            pool.pool_chunk,
+            resmap,
+            craft_start_element(pool.idx("manifest"),
+                                {{pool.idx("package"), 0x03, pool.idx("com.example.resmap")}}),
+            craft_start_element(pool.idx("application"), {}),
+            craft_end_element(pool.idx("application")),
+            craft_end_element(pool.idx("manifest")),
+        });
+        auto zip = craft_stored_zip({
+            {"AndroidManifest.xml", axml},
+            {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+        });
+        ApkParser parser;
+        const std::string apk = kFixtureDir + "/a16_resmap_truncated.apk";
+        check(write_file(apk, zip), "A16 fixture written");
+        ApkInfo info = parser.parse(apk);
+        check(info.is_valid, "A16a truncated-RESOURCE_MAP APK stays VALID");
+        check(info.manifest_outcome == MO::PARTIAL,
+              "A16b outcome=PARTIAL (the failed sub-parser is no longer ignored)");
+        check(contains(info.manifest_error, "RESOURCE_MAP"),
+              "A16c manifest_error names the RESOURCE_MAP loss");
+    }
+
+    // ── A17: plain-XML truncation family (finding D) ────────────────────
+    {
+        // (a) elements decoded, then a truncated final tag
+        const char* a17a_txt =
+            "<manifest package=\"com.example.plaint\">"
+            "<application></application></manifest";
+        {
+            auto zip = craft_stored_zip({
+                {"AndroidManifest.xml",
+                 std::vector<uint8_t>(a17a_txt, a17a_txt + strlen(a17a_txt))},
+                {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+            });
+            ApkParser parser;
+            const std::string apk = kFixtureDir + "/a17a_plain_truncated_tag.apk";
+            check(write_file(apk, zip), "A17a fixture written");
+            ApkInfo info = parser.parse(apk);
+            check(info.is_valid, "A17a-1 truncated-tag plain XML stays VALID");
+            check(info.manifest_outcome == MO::PARTIAL,
+                  "A17a-2 outcome=PARTIAL (truncated tag recorded — was: clean)");
+            check(info.package_name == "com.example.plaint",
+                  "A17a-3 the decoded identity survived");
+        }
+        // (b) comment-only document: zero start tags
+        const char* a17b_txt = "<!-- a manifest with no elements at all -->";
+        {
+            auto zip = craft_stored_zip({
+                {"AndroidManifest.xml",
+                 std::vector<uint8_t>(a17b_txt, a17b_txt + strlen(a17b_txt))},
+                {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+            });
+            ApkParser parser;
+            const std::string apk = kFixtureDir + "/a17b_plain_comment_only.apk";
+            check(write_file(apk, zip), "A17b fixture written");
+            ApkInfo info = parser.parse(apk);
+            check(!info.is_valid, "A17b-1 comment-only plain XML is INVALID");
+            check(info.manifest_outcome == MO::FAILED,
+                  "A17b-2 outcome=FAILED (comments are not elements)");
+        }
+        // (c) valid elements, then an unclosed comment
+        const char* a17c_txt =
+            "<manifest package=\"com.example.plainc\">"
+            "<application></application></manifest><!-- dangling";
+        {
+            auto zip = craft_stored_zip({
+                {"AndroidManifest.xml",
+                 std::vector<uint8_t>(a17c_txt, a17c_txt + strlen(a17c_txt))},
+                {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+            });
+            ApkParser parser;
+            const std::string apk = kFixtureDir + "/a17c_plain_unclosed_comment.apk";
+            check(write_file(apk, zip), "A17c fixture written");
+            ApkInfo info = parser.parse(apk);
+            check(info.is_valid, "A17c-1 unclosed-comment plain XML stays VALID");
+            check(info.manifest_outcome == MO::PARTIAL,
+                  "A17c-2 outcome=PARTIAL (unclosed comment recorded)");
+        }
+    }
+
+    // ── A18: outer declared-size extent law (finding C) ─────────────────
+    {
+        AxmlPool pool({"manifest", "package", "com.example.extent",
+                       "application"});
+        auto base = craft_axml(pool.s, {
+            pool.pool_chunk,
+            craft_start_element(pool.idx("manifest"),
+                                {{pool.idx("package"), 0x03, pool.idx("com.example.extent")}}),
+            craft_start_element(pool.idx("application"), {}),
+            craft_end_element(pool.idx("application")),
+            craft_end_element(pool.idx("manifest")),
+        });
+        // (a) declared size LARGER than the actual bytes
+        {
+            auto axml = base;
+            const uint32_t declared =
+                8 + (uint32_t)(axml.size() - 8) + 100;
+            axml[4] = declared & 0xFF;
+            axml[5] = (declared >> 8) & 0xFF;
+            axml[6] = (declared >> 16) & 0xFF;
+            axml[7] = (declared >> 24) & 0xFF;
+            auto zip = craft_stored_zip({
+                {"AndroidManifest.xml", axml},
+                {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+            });
+            ApkParser parser;
+            const std::string apk = kFixtureDir + "/a18a_declared_overrun.apk";
+            check(write_file(apk, zip), "A18a fixture written");
+            ApkInfo info = parser.parse(apk);
+            check(info.is_valid, "A18a-1 declared-overrun APK stays VALID");
+            check(info.manifest_outcome == MO::PARTIAL,
+                  "A18a-2 outcome=PARTIAL (declared size exceeds actual bytes)");
+            check(contains(info.manifest_error, "exceeds"),
+                  "A18a-3 manifest_error names the declared-size overrun");
+        }
+        // (b) declared size SMALLER than the file + trailing garbage
+        {
+            auto axml = base;
+            for (int i = 0; i < 64; i++) axml.push_back(0xA5);
+            auto zip = craft_stored_zip({
+                {"AndroidManifest.xml", axml},
+                {"classes.dex", {'d', 'e', 'x', '\n', 0, 0, 0, 1}},
+            });
+            ApkParser parser;
+            const std::string apk = kFixtureDir + "/a18b_trailing_beyond_declared.apk";
+            check(write_file(apk, zip), "A18b fixture written");
+            ApkInfo info = parser.parse(apk);
+            check(info.is_valid, "A18b-1 trailing-garbage APK stays VALID");
+            check(info.manifest_outcome == MO::PARTIAL,
+                  "A18b-2 outcome=PARTIAL (bytes beyond the declared extent)");
+            check(contains(info.manifest_error, "trailing"),
+                  "A18b-3 manifest_error names the trailing bytes");
         }
     }
 

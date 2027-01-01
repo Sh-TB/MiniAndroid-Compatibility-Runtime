@@ -1669,6 +1669,14 @@ public:
         return "dex_slot_" + std::to_string(di);
     }
 
+    // #835 Slice 2 (finding D): runtime class-initialization receipts —
+    // the count of classes whose <clinit> actually COMPLETED in this
+    // engine. This is the number that may back a CLASS_INITIALIZED claim;
+    // parsed metadata counts never may.
+    size_t initialized_classes_count() const {
+        return initialized_classes_.size();
+    }
+
 
     // EXP-038 (BLOCKER-033): Map class descriptor → source DEX index.
     // Built during execute_apk() by scanning dex_report.classes.

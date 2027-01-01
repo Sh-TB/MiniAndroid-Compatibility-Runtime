@@ -594,6 +594,16 @@ private:
     // MAIN+HOME as a launchable entry point.
     bool activity_has_home_category_ = false;
     
+    // #835 Slice 1 continuation (findings A/B/C): recoverable-loss flags.
+    // Every one of these escalates the binary-AXML verdict to PARTIAL —
+    // a clean DECODED requires the WHOLE document to decode lawfully.
+    // Reset per parse().
+    bool attributes_truncated_ = false;    // attr array truncated/invalid
+    size_t attributes_lost_elements_ = 0;  // elements whose attrs were cut
+    bool resource_map_failed_ = false;     // RESOURCE_MAP chunk failed
+    bool declared_size_overrun_ = false;   // declared size > actual bytes
+    uint32_t declared_size_ = 0;           // outer header declared size
+
     bool verbose_ = false;
 };
 

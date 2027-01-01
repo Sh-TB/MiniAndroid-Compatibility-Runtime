@@ -226,6 +226,27 @@ struct ExecutionResult {
     // Parsed data
     apk::ApkInfo apk_info;
     dex::DexReport dex_report;
+
+    // #835 Slice 2 (finding B): the per-entry DEX inventory — one row for
+    // EVERY dex entry discovered in the APK (accepted AND skipped). A
+    // missing/corrupt/empty secondary DEX is a named row here; it can no
+    // longer vanish behind a non-empty extraction check.
+    struct DexInventoryEntry {
+        std::string name;                 // exact ZIP entry name
+        uint32_t compressed_size = 0;     // declared in central directory
+        uint32_t uncompressed_size = 0;   // declared
+        size_t extracted_bytes = 0;       // actual bytes extracted
+        std::string sha256;               // of the extracted bytes ("" if none)
+        bool extracted = false;
+        bool parse_ok = false;            // structural DEX parse verdict
+        bool parse_partial = false;       // recoverable loss (finding C)
+        uint32_t classes = 0;
+        uint32_t methods = 0;
+        std::string dex_version;
+        std::string first_failure;        // exact reason when !parse_ok/partial
+        bool supplied_to_engine = false;  // handed to the live Dalvik engine
+    };
+    std::vector<DexInventoryEntry> dex_inventory;
     
     // Runtime objects
     std::shared_ptr<api::Activity> activity;
