@@ -1,0 +1,58 @@
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[TRACE] 1 RUN_START state=apk=/tmp/m835_dex_truth/b1_multidex.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=11.1914
+[TRACE] 4 DEX_PARSED state=entries=3 classes=1 methods=2 PARTIAL: classes3.dex: Data too small for DEX header result=PENDING
+[BOOT-ORDER] 2/7 stage=parse_dex ok=1 ms=1
+[BOOT-RSS] stage=parse_dex rss_mb=13.457
+[BOOT-ORDER] 3/7 stage=initialize_runtime ok=1 ms=3
+[BOOT-RSS] stage=initialize_runtime rss_mb=14.9141
+[BOOT-ORDER] 4/7 stage=load_classes ok=1 ms=3
+[BOOT-RSS] stage=load_classes rss_mb=14.9141
+[TRACE] 8 APPLICATION_CREATE state=dex interpreter result=PENDING
+[DATA-ROOT] fresh-data-per-run: reset com.example.b1 (removed 0 entries)
+[S123-ACTION-REG] activities=0 action_targets=0
+FONT_SOURCE apk=/tmp/m835_dex_truth/b1_multidex.apk font_files=0 registered=0 first=<none>
+[EXP068] Built class→superclass map: 51 entries (1 from APK + 50 framework) — LinearLayout present: YES
+[EXP086-P1] Configured dalvik_engine_ with 3 DEX files for ''
+[ARSC-VALUES] ResourceRuntime unavailable for /tmp/m835_dex_truth/b1_multidex.apk (no sidecar exists — ARSC is the only source)
+[EXP093-APP] No custom Application class declared in manifest
+[BMF-RESOLVER] registering resolver EARLY (entries=4)
+[S1-PROVIDER] manifest providers transferred: 0
+[C7-STORE-AUTO] /tmp/my-project/m835_evidence2/b1_multidex/data/data/app ok=1 install store absent — nothing to auto-index
+[C7-W8] install-store auto-index root=/tmp/my-project/m835_evidence2/b1_multidex/data packages=0 cold=0 warm=0 failed=0
+[C7-STORE-OWN] com.example.b1 ok=1 components: a=0 s=0 r=0 p=0
+[ALARM-MANAGER] clock providers installed (wall, elapsed, virtual) — alarms deliver on the virtual timeline
+[EXP088-MD-INJECT] Injected 1 classes from secondary DEX files (0 duplicates skipped) — total classes now: 2
+[EXP095-HIER] superclass map extended by 0 secondary-DEX classes (total 51)
+[S102-IFACE-CLOSURE] declared-interfaces index extended by 0 secondary-DEX classes (total 1)
+[F087-MD-ANN] class-annotation index extended by 0 secondary-DEX classes (total 0)
+[R341-APP] default Application bound: obj#14
+[R341-APP] bound application obj#14 (Landroid/app/Application;)
+[MEM] method_exit: Lcom/t/A;.<init> insns=1 RSS=14.9141 MB
+[TRACE] 12 LIFECYCLE_STATE state=PROCESS_CREATED result=PENDING
+[TRACE] 13 LIFECYCLE_STATE state=lifecycle provenance missing result=NO_DEX_LIFECYCLE m=onCreate/onStart/onResume [FRONTIER]
+[EXP088-PHASE-B] ViewShadow found: 0x55f6c9507900 clickables: 0
+[EXP088-PHASE-B] No views with click listeners found
+[UC009-WIRE] view-attach dispatch (dispatchAttachedToWindow)...
+[UC009-ATTACH-DIAG] dex_report=SET classes_indexed=2 nodes=0 depth=0
+[UC009-ATTACH-DIAG] ComposeView NOT in class index
+[UC009-ATTACH] attach dispatch complete ok=false
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[TRACE] 14 CLASS_INITIALIZED state=runtime-initialized classes: 0 (completed <clinit> receipts) result=PENDING
+[BOOT-ORDER] 5/7 stage=execute_application ok=1 ms=609
+[BOOT-RSS] stage=execute_application rss_mb=14.9141
+[TRACE] 15 RENDER_START state=measure/layout/draw pass result=PENDING
+[ECR-ROOT] scan root=0 candidates=0 cur_act=0
+[BOOT-ORDER] 6/7 stage=render_frame ok=1 ms=610
+[BOOT-RSS] stage=render_frame rss_mb=17.9648
+[F100-STATE] pump entry: pending_cb=0 queue_size=0
+[F100-STATE] quiescence at tick=0 pending_cb=0 queue_size=0
+[TRACE] 19 FRAME_ANALYSIS state=NO_ROOT result=OK rf=CLASSIC_CANVAS
+[BOOT-ORDER] 7/7 stage=capture_output ok=1 ms=776
+[BOOT-RSS] stage=capture_output rss_mb=18.5898
+[TRACE] 21 RENDER_START state=measure/layout/draw pass result=PENDING rf=CLASSIC_CANVAS
+[ECR-ROOT] scan root=0 candidates=0 cur_act=0
+[TRACE] 23 FRAME_ANALYSIS state=NO_ROOT result=OK rf=CLASSIC_CANVAS
+[TRACE] 25 RUN_END state=Partial execution completed [F-NEW-233 frame truth: verdict=NO_ROOT, first_missing_stage=WINDOW_ROOT — SUCCESS requires authoritative app content] result=FAIL rf=CLASSIC_CANVAS [FRONTIER]

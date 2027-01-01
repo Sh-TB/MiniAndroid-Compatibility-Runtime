@@ -1,0 +1,9 @@
+[TG-SQLITE] registered 20 org.telegram.SQLite natives over real sqlite3
+[TRACE] 1 RUN_START state=apk=/tmp/m835_ingress/a7_no_launcher.apk result=PENDING
+[BOOT-ORDER] 1/7 stage=load_apk ok=1 ms=0
+[BOOT-RSS] stage=load_apk rss_mb=11.2188
+[TRACE] 4 DEX_FAILURE state=classes.dex: Data too small for DEX header result=FAIL [FRONTIER]
+[TRACE] 5 EXCEPTION state=nonfatal result=FAIL exc=[PARSE_ERROR] Data too small for DEX header cls=DexParser m=parse [FRONTIER]
+[BOOT-ORDER] 2/7 stage=parse_dex ok=0 ms=1
+[BOOT-RSS] stage=parse_dex rss_mb=13.5625
+[TRACE] 6 RUN_END state=Execution failed result=FAIL [FRONTIER]

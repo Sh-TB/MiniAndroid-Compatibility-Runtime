@@ -999,7 +999,18 @@ bool DexParser::parse_class_defs(const uint8_t* data, DexReport& report) {
         // Parse class data (fields and methods)
         if (class_def.class_data_off != 0 && class_def.class_data_off < current_size_) {
             log("  → Parsing class_data at 0x" + std::to_string(class_def.class_data_off));
-            parse_class_data(data, class_def, info);
+            // #835 Slice 2 (finding C): a class whose class_data could not
+            // even be entered (header ULEB128 unreadable) is a recorded
+            // failure — the class entry survives at name level but the
+            // aggregate verdict is PARTIAL.
+            if (!parse_class_data(data, class_def, info, report)) {
+                report.classes_with_truncated_data++;
+                report.partial = true;
+                if (report.first_code_failure.empty())
+                    report.first_code_failure =
+                        info.name + ": class_data header unreadable at 0x" +
+                        std::to_string(class_def.class_data_off);
+            }
         } else {
             log("  → NO class_data (off=0x" + std::to_string(class_def.class_data_off) + 
                 ", size=0x" + std::to_string(current_size_) + ")");
@@ -1177,8 +1188,12 @@ bool DexParser::parse_static_values(const uint8_t* data, uint32_t offset, ClassI
     return true;
 }
 
-bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_def, ClassInfo& info) {
+bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_def, ClassInfo& info, DexReport& report) {
     size_t offset = class_def.class_data_off;
+    // #835 Slice 2 (finding C): a malformed ULEB128 or incomplete encoded
+    // entry inside a class-data list must not silently become a successful
+    // class parse — the list is INCOMPLETE and the report says so.
+    bool class_data_truncated = false;
     
     // ====================================================================
     // EXP-031.6 DEBUG: Trace class_data parsing
@@ -1235,8 +1250,8 @@ bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_d
     uint32_t field_idx = 0;
     for (uint32_t i = 0; i < header.static_fields_size; i++) {
         DexEncodedField encoded_field;
-        if (!read_uleb128(encoded_field.field_idx_diff, "sf_field_diff")) break;
-        if (!read_uleb128(encoded_field.access_flags, "sf_access_flags")) break;
+        if (!read_uleb128(encoded_field.field_idx_diff, "sf_field_diff")) { class_data_truncated = true; break; }
+        if (!read_uleb128(encoded_field.access_flags, "sf_access_flags")) { class_data_truncated = true; break; }
         
         field_idx += encoded_field.field_idx_diff;
         
@@ -1256,8 +1271,8 @@ bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_d
     field_idx = 0;
     for (uint32_t i = 0; i < header.instance_fields_size; i++) {
         DexEncodedField encoded_field;
-        if (!read_uleb128(encoded_field.field_idx_diff, "if_field_diff")) break;
-        if (!read_uleb128(encoded_field.access_flags, "if_access_flags")) break;
+        if (!read_uleb128(encoded_field.field_idx_diff, "if_field_diff")) { class_data_truncated = true; break; }
+        if (!read_uleb128(encoded_field.access_flags, "if_access_flags")) { class_data_truncated = true; break; }
         
         field_idx += encoded_field.field_idx_diff;
         
@@ -1278,14 +1293,28 @@ bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_d
     for (uint32_t i = 0; i < header.direct_methods_size; i++) {
         DexEncodedMethod encoded_method;
         log("  → Direct method[" + std::to_string(i) + "]:");
-        if (!read_uleb128(encoded_method.method_idx_diff, "dm_method_diff")) break;
-        if (!read_uleb128(encoded_method.access_flags, "dm_access_flags")) break;
-        if (!read_uleb128(encoded_method.code_off, "dm_code_off")) break;
+        if (!read_uleb128(encoded_method.method_idx_diff, "dm_method_diff")) { class_data_truncated = true; break; }
+        if (!read_uleb128(encoded_method.access_flags, "dm_access_flags")) { class_data_truncated = true; break; }
+        if (!read_uleb128(encoded_method.code_off, "dm_code_off")) { class_data_truncated = true; break; }
         
         method_idx += encoded_method.method_idx_diff;
         
         MethodInfo mi;
         mi.method_idx = method_idx;  // F-NEW-191 join key
+        if (method_idx >= methods_.size() && !methods_.empty()) {
+            // #835 Slice 2 (finding C): an out-of-range method index delta
+            // is recorded corruption — never an anonymous empty method.
+            report.invalid_method_indices++;
+            report.partial = true;
+            if (report.first_code_failure.empty())
+                report.first_code_failure =
+                    info.name + ": method_idx " + std::to_string(method_idx) +
+                    " out of range (method_ids size " +
+                    std::to_string(methods_.size()) + ")";
+            mi.name = "<invalid method idx:" + std::to_string(method_idx) + ">";
+            info.direct_methods.push_back(mi);
+            continue;
+        }
         if (method_idx < methods_.size()) {
             mi.name = get_string(methods_[method_idx].name_idx);
             
@@ -1343,7 +1372,34 @@ bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_d
         
         // Parse code item if present
         if (encoded_method.code_off != 0 && !mi.is_native && !mi.is_abstract) {
-            parse_code_item(data, encoded_method.code_off, mi);
+            // #835 Slice 2 (finding C): the code-item decode result is
+            // AUTHORITATIVE — a concrete method whose declared bytecode
+            // cannot be decoded within the DEX bounds is a recorded
+            // method-level failure that escalates the aggregate verdict,
+            // never a silent metadata success.
+            if (!parse_code_item(data, encoded_method.code_off, mi)) {
+                report.code_items_failed++;
+                report.partial = true;
+                mi.code_decode_failed = true;
+                if (mi.code_error.empty())
+                    mi.code_error = "code_item decode failed at offset 0x" +
+                                    std::to_string(encoded_method.code_off);
+                if (report.first_code_failure.empty()) {
+                    report.first_code_failure =
+                        info.name + "->" + mi.name + mi.descriptor +
+                        " code_off=0x" + std::to_string(encoded_method.code_off) +
+                        ": " + mi.code_error;
+                }
+                log("  CODE-ITEM FAILURE: " + report.first_code_failure);
+            } else if (mi.tries_truncated) {
+                // Recoverable: bytecode decoded, exception table incomplete.
+                report.code_items_recovered++;
+                report.partial = true;
+                if (report.first_code_failure.empty())
+                    report.first_code_failure =
+                        info.name + "->" + mi.name + mi.descriptor +
+                        " tries[] beyond DEX bounds";
+            }
         }
         
         info.direct_methods.push_back(mi);
@@ -1354,14 +1410,28 @@ bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_d
     for (uint32_t i = 0; i < header.virtual_methods_size; i++) {
         DexEncodedMethod encoded_method;
         log("  → Virtual method[" + std::to_string(i) + "]:");
-        if (!read_uleb128(encoded_method.method_idx_diff, "vm_method_diff")) break;
-        if (!read_uleb128(encoded_method.access_flags, "vm_access_flags")) break;
-        if (!read_uleb128(encoded_method.code_off, "vm_code_off")) break;
+        if (!read_uleb128(encoded_method.method_idx_diff, "vm_method_diff")) { class_data_truncated = true; break; }
+        if (!read_uleb128(encoded_method.access_flags, "vm_access_flags")) { class_data_truncated = true; break; }
+        if (!read_uleb128(encoded_method.code_off, "vm_code_off")) { class_data_truncated = true; break; }
         
         method_idx += encoded_method.method_idx_diff;
         
         MethodInfo mi;
         mi.method_idx = method_idx;  // F-NEW-191 join key
+        if (method_idx >= methods_.size() && !methods_.empty()) {
+            // #835 Slice 2 (finding C): virtual-loop twin of the direct
+            // invalid-method-index law.
+            report.invalid_method_indices++;
+            report.partial = true;
+            if (report.first_code_failure.empty())
+                report.first_code_failure =
+                    info.name + ": method_idx " + std::to_string(method_idx) +
+                    " out of range (method_ids size " +
+                    std::to_string(methods_.size()) + ")";
+            mi.name = "<invalid method idx:" + std::to_string(method_idx) + ">";
+            info.virtual_methods.push_back(mi);
+            continue;
+        }
         if (method_idx < methods_.size()) {
             mi.name = get_string(methods_[method_idx].name_idx);
             
@@ -1408,12 +1478,44 @@ bool DexParser::parse_class_data(const uint8_t* data, const DexClassDef& class_d
         mi.access_flags = encoded_method.access_flags;
         
         if (encoded_method.code_off != 0 && !mi.is_native && !mi.is_abstract) {
-            parse_code_item(data, encoded_method.code_off, mi);
+            // #835 Slice 2 (finding C): same authoritative-result law as
+            // the direct-method loop above.
+            if (!parse_code_item(data, encoded_method.code_off, mi)) {
+                report.code_items_failed++;
+                report.partial = true;
+                mi.code_decode_failed = true;
+                if (mi.code_error.empty())
+                    mi.code_error = "code_item decode failed at offset 0x" +
+                                    std::to_string(encoded_method.code_off);
+                if (report.first_code_failure.empty()) {
+                    report.first_code_failure =
+                        info.name + "->" + mi.name + mi.descriptor +
+                        " code_off=0x" + std::to_string(encoded_method.code_off) +
+                        ": " + mi.code_error;
+                }
+                log("  CODE-ITEM FAILURE: " + report.first_code_failure);
+            } else if (mi.tries_truncated) {
+                report.code_items_recovered++;
+                report.partial = true;
+                if (report.first_code_failure.empty())
+                    report.first_code_failure =
+                        info.name + "->" + mi.name + mi.descriptor +
+                        " tries[] beyond DEX bounds";
+            }
         }
         
         info.virtual_methods.push_back(mi);
     }
     
+    // #835 Slice 2 (finding C): a cut-short class-data list is a recorded
+    // partial — the class's member list is incomplete.
+    if (class_data_truncated) {
+        report.classes_with_truncated_data++;
+        report.partial = true;
+        if (report.first_code_failure.empty())
+            report.first_code_failure =
+                info.name + ": class-data list truncated (malformed ULEB128 / incomplete encoded entry)";
+    }
     return true;
 }
 
@@ -1461,6 +1563,14 @@ bool DexParser::parse_code_item(const uint8_t* data, uint32_t offset, MethodInfo
         log("  ERROR: code_item header extends beyond file (off=0x" + std::to_string(offset) + 
             ", need=0x" + std::to_string(sizeof(DexCodeItem)) + 
             ", have=0x" + std::to_string(current_size_) + ")");
+        // #835 Slice 2 (finding C): the failure carries the exact reason;
+        // the caller makes it authoritative on the method + the report.
+        method.code_decode_failed = true;
+        method.code_error =
+            "code_item header extends beyond DEX (offset 0x" +
+            std::to_string(offset) + ", need " +
+            std::to_string(sizeof(DexCodeItem)) + " bytes, have " +
+            std::to_string(current_size_) + ")";
         return false;
     }
     
@@ -1503,9 +1613,19 @@ bool DexParser::parse_code_item(const uint8_t* data, uint32_t offset, MethodInfo
         
     } else {
         if (code_item.insns_size == 0) {
-            log("  ⚠️ insns_size = 0 (empty method body)");
+            log("  insns_size = 0 (empty method body — legal: a concrete method may declare no instructions)");
         } else {
-            log("  ❌ Instructions extend beyond file! insns_size=" + std::to_string(code_item.insns_size));
+            log("  Instructions extend beyond file! insns_size=" + std::to_string(code_item.insns_size));
+            // #835 Slice 2 (finding C): instructions that extend beyond
+            // the DEX are an INVALID code item — the method cannot run as
+            // declared. Never a silent success with an empty bytecode
+            // vector.
+            method.code_decode_failed = true;
+            method.code_error =
+                "instructions extend beyond DEX (insns_size=" +
+                std::to_string(code_item.insns_size) + " units at code offset 0x" +
+                std::to_string(offset) + ")";
+            return false;
         }
     }
 
@@ -1541,7 +1661,10 @@ bool DexParser::parse_code_item(const uint8_t* data, uint32_t offset, MethodInfo
             method.tries_data.resize(to_copy);
             std::memcpy(method.tries_data.data(), data + tries_start, to_copy);
         } else {
-            log("  ⚠️ tries[] extends beyond file — skipping tries capture");
+            log("  tries[] extends beyond file — skipping tries capture");
+            // #835 Slice 2 (finding C): the bytecode itself is valid; the
+            // exception table is incomplete — a RECORDED recoverable loss.
+            method.tries_truncated = true;
         }
     }
 

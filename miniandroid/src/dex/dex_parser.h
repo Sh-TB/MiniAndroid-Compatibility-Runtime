@@ -207,6 +207,16 @@ struct MethodInfo {
     // throw inside it must propagate to the caller.
     uint16_t tries_size = 0;
     std::vector<uint8_t> tries_data;
+
+    // #835 Slice 2 (finding C): code-item decode truth. A concrete method
+    // (non-abstract/non-native, code_off != 0) whose code item could NOT
+    // be decoded within the DEX bounds carries the exact failure here —
+    // the aggregate DEX verdict escalates to PARTIAL, never a silent
+    // success. tries_truncated means the bytecode itself decoded but the
+    // exception table did not fit (recoverable, still recorded).
+    bool code_decode_failed = false;
+    std::string code_error;          // exact reason + offset
+    bool tries_truncated = false;    // tries[]/handler data out of bounds
 };
 
 // Parsed field information
@@ -342,6 +352,19 @@ struct DexReport {
     // Validation
     bool is_valid = false;
     std::string validation_error;
+
+    // #835 Slice 2 (findings B/C): per-DEX structural truth. partial means:
+    // metadata decoded, but at least one concrete method's code item or
+    // class-data list was truncated/invalid — the DEX is NOT cleanly
+    // decoded and no downstream stage may claim so. The first-failure
+    // string carries the exact class/method/offset/reason.
+    bool partial = false;
+    std::string partial_reason;
+    uint32_t code_items_failed = 0;           // undecodable code items
+    uint32_t code_items_recovered = 0;        // decoded with recorded loss
+    uint32_t classes_with_truncated_data = 0; // class-data lists cut short
+    uint32_t invalid_method_indices = 0;      // method_idx deltas out of range
+    std::string first_code_failure;
     
     // Raw header for debugging
     DexHeader header;
@@ -444,7 +467,7 @@ private:
     bool parse_fields(const uint8_t* data, DexReport& report);
     bool parse_methods(const uint8_t* data, DexReport& report);
     bool parse_class_defs(const uint8_t* data, DexReport& report);
-    bool parse_class_data(const uint8_t* data, const DexClassDef& class_def, ClassInfo& info);
+    bool parse_class_data(const uint8_t* data, const DexClassDef& class_def, ClassInfo& info, DexReport& report);
     // EXP-062: Parse static field default values from encoded_array_item
     bool parse_static_values(const uint8_t* data, uint32_t offset, ClassInfo& info);
     

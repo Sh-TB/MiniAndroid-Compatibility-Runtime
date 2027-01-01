@@ -43,6 +43,19 @@ namespace ev {
     constexpr const char* NO_LAUNCH_COMPONENT = "NO_LAUNCH_COMPONENT";
     constexpr const char* DEX_PARSED      = "DEX_PARSED";
     constexpr const char* DEX_FAILURE     = "DEX_FAILURE";
+    // #835 Slice 2 (findings B/D): the DEX-ingress + class-truth
+    // vocabulary. Inventory events name EVERY discovered entry (a
+    // missing/corrupt secondary DEX can no longer vanish silently);
+    // CLASSES_DISCOVERED states exactly what the load_classes stage
+    // proved — metadata availability, never runtime loading. CLASSES_LOADED
+    // stays defined for historical-log compatibility but is no longer
+    // emitted by the boot stages.
+    constexpr const char* DEX_ENTRY_ACCEPTED  = "DEX_ENTRY_ACCEPTED";
+    constexpr const char* DEX_ENTRY_SKIPPED   = "DEX_ENTRY_SKIPPED";
+    constexpr const char* NO_DEX_ENTRIES      = "NO_DEX_ENTRIES";
+    constexpr const char* CLASSES_DISCOVERED  = "CLASSES_DISCOVERED";
+    constexpr const char* NO_CLASS_DEFINITIONS = "NO_CLASS_DEFINITIONS";
+    constexpr const char* CLASS_INITIALIZED   = "CLASS_INITIALIZED";
     constexpr const char* RUNTIME_READY   = "RUNTIME_READY";
     constexpr const char* CLASSES_LOADED  = "CLASSES_LOADED";
     // lifecycle (AOSP order)
