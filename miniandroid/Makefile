@@ -903,6 +903,7 @@ TEST_LAW = f_bg_alarm_law_test lifecycle_law_test input_pipeline_law_test linear
 	m27_multidex_ordering_law_test \
 	m835_ingress_truth_law_test \
 	m835_dex_truth_law_test \
+	m835_f902_scheduler_law_test \
 	m28_array_type_law_test \
 	m28_757_audit_test \
 	m29_f776_handler_point_law_test \

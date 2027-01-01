@@ -35,9 +35,13 @@ Crafted by `tests/m835_ingress_truth_law_test.cpp` (A-family) and `tests/m835_de
 
 ## walls/ — regression walls (default profile, fresh data-root)
 
-cpustats_26 / mancala_12 / notepad_122 / basicsnakegame_1 — all rc=0, verdict REAL_APP_CONTENT, matching the recorded F-M76-902-era baseline.
+cpustats_26 / mancala_12 / notepad_122 / basicsnakegame_1 — all rc=0, verdict REAL_APP_CONTENT, matching the recorded F-M76-902-era baseline. com.better.alarm_31504 — rc=1 REAL_APP_CONTENT (its own standing F-016 exception-honesty class, unchanged from the F-902 record).
 
 ## Battery
 
 `make run-battery TESTS="m835_ingress_truth_law_test m835_dex_truth_law_test m27_multidex_ordering_law_test s20_report_honesty_law_test s20_stage_lifecycle_law_test mutf8_string_pool_test"` →
-m835 ingress 87/87 (89/89 with `M835_REAL_APK`), m835 dex 54/54, m27 31/31, s20 honesty 29/29, s20 lifecycle 25/25, mutf8 14/14 — 240/240 total.
+m835 ingress 87/87 (89/89 with `M835_REAL_APK`), m835 dex 54/54, m835 f902 scheduler (NEW, follow-up commit) 32/32, m27 31/31, s20 honesty 29/29, s20 lifecycle 25/25, mutf8 14/14 — 272/272 total.
+
+## F-M76-902 scheduler-law fixtures (follow-up commit)
+
+`tests/m835_f902_scheduler_law_test.cpp` — deterministic host-side laws for the merged PR #863 semantics: park/resume ordering (earliest wake, deterministic ties), due-gating probes, the F-BG unpark law, the COMPLETE skip-condition matrix (sleep-first dominates; no-loop-head ⇒ skip — the FB pc=0-restart family; recorded loop head ⇒ NO skip — the anuto/cpustats head-resume family), sticky shape classification, the pc=0 sentinel law (documented as equivalent semantics for entry loops), and the skip-token identity protocol (stale tokens never skip an unrelated body; exactly-once consumption; second sleep parks fresh; parks don't consume tokens). The known continuation limitation is recorded in the test header: the model RESTARTS the body (fields survive, locals do not) — not a suspended-frame continuation.
