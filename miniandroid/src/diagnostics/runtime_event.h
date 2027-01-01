@@ -56,6 +56,9 @@ namespace ev {
     constexpr const char* CLASSES_DISCOVERED  = "CLASSES_DISCOVERED";
     constexpr const char* NO_CLASS_DEFINITIONS = "NO_CLASS_DEFINITIONS";
     constexpr const char* CLASS_INITIALIZED   = "CLASS_INITIALIZED";
+    // #835/#859: scheduled key injection receipt (frame, keycode,
+    // consumer). CONFIRMED = a view consumed the DOWN edge.
+    constexpr const char* KEY_INJECTED       = "KEY_INJECTED";
     constexpr const char* RUNTIME_READY   = "RUNTIME_READY";
     constexpr const char* CLASSES_LOADED  = "CLASSES_LOADED";
     // lifecycle (AOSP order)

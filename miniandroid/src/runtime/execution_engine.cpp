@@ -11199,6 +11199,81 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
             dalvik_engine_.open_classic_options_menu(
                 config.screen_width, config.screen_height, config.density);
         }
+        // #835/#859 — the generic scheduled KEY injection (the --key law).
+        // AOSP shape: ACTION_DOWN then ACTION_UP; the UP follows the
+        // DOWN's consumer. No focus model exists yet, so the key is
+        // offered to every view node DEEPEST-FIRST (children before
+        // containers — the focus-over-container approximation); the first
+        // consumer wins and the rest are not offered (AOSP: one key, one
+        // receiver). Honest receipt: KEY_INJECTED CONFIRMED only when a
+        // view consumed the DOWN edge.
+        for (const auto& key_evt_pair : config.scheduled_keys) {
+            const int key_frame = key_evt_pair.first;
+            const int key_code = key_evt_pair.second;
+            if (key_frame != k) continue;
+            bool any_consumed = false;
+            std::string consumer_desc;
+            if (shadow_registry_) {
+                auto* vs_key =
+                    shadow_registry_->find_as<framework::ViewShadow>();
+                if (vs_key) {
+                    // depth per node (parent chain), then deepest-first.
+                    std::vector<std::pair<int, uint32_t>> ordered;
+                    for (const auto& vid_node : vs_key->all_nodes()) {
+                        int depth = 0;
+                        uint32_t p = vid_node.second->parent_id;
+                        while (p != 0 && depth < 64) {
+                            const auto* pn = vs_key->find_node(p);
+                            if (!pn) break;
+                            p = pn->parent_id;
+                            depth++;
+                        }
+                        ordered.push_back({-depth, vid_node.first});
+                    }
+                    std::sort(ordered.begin(), ordered.end());
+                    uint32_t down_consumer = 0;
+                    for (size_t koi = 0; koi < ordered.size(); koi++) {
+                        const uint32_t vid = ordered[koi].second;
+                        bool consumed = false;
+                        dalvik_engine_.dispatch_key_event(vid, 0, key_code,
+                                                          0, 0, consumed);
+                        if (consumed) {
+                            down_consumer = vid;
+                            any_consumed = true;
+                            if (const auto* cn = vs_key->find_node(vid))
+                                consumer_desc = cn->class_desc;
+                            break;
+                        }
+                    }
+                    if (down_consumer != 0) {
+                        bool consumed_up = false;
+                        dalvik_engine_.dispatch_key_event(
+                            down_consumer, 1, key_code, 0, 0, consumed_up);
+                    } else {
+                        // No consumer: AOSP completes the press (UP edge
+                        // is delivered too, even unhandled).
+                        for (size_t koi = 0; koi < ordered.size(); koi++) {
+                            bool consumed_up = false;
+                            dalvik_engine_.dispatch_key_event(
+                                ordered[koi].second, 1, key_code, 0, 0,
+                                consumed_up);
+                        }
+                    }
+                }
+            }
+            auto key_ev = trace_engine_.make_event(
+                diagnostics::ev::KEY_INJECTED,
+                any_consumed ? diagnostics::EventSev::CONFIRMED
+                             : diagnostics::EventSev::PENDING,
+                "activity",
+                "keycode=" + std::to_string(key_code) +
+                    " frame=" + std::to_string(k) +
+                    (any_consumed
+                         ? " CONSUMED by " + consumer_desc
+                         : " no consumer in the view tree"),
+                any_consumed ? "OK" : "PENDING");
+            trace_engine_.runtime_event(std::move(key_ev));
+        }
         std::vector<size_t> f117_due;
         if (config.tap_enabled && touch_dispatcher_ && shadow_registry_) {
             if (config.tap_at_frames.empty()) {

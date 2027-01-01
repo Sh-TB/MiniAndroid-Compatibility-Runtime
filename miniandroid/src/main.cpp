@@ -1516,6 +1516,22 @@ int main(int argc, char* argv[]) {
                               ? (") after frame " + std::to_string(tap_at_frame))
                               : "")
                       << ") — frames + touch trace saved to <output>/frames/\n";
+        } else if (arg == "--key" && i + 1 < argc) {
+            // #835/#859: generic scheduled key press (`<code>[@<frame>]`,
+            // default frame 1) — e.g. `--key 23@8` = DPAD_CENTER after
+            // frame 8 renders. DOWN then UP through the canonical key
+            // pipeline (OnKeyListener -> onKeyDown/onKeyUp), deepest view
+            // first, first consumer wins.
+            std::string spec = argv[++i];
+            int at = 1;
+            auto at_sign = spec.rfind('@');
+            if (at_sign != std::string::npos) {
+                at = std::stoi(spec.substr(at_sign + 1));
+                spec = spec.substr(0, at_sign);
+            }
+            config.scheduled_keys.push_back({at, std::stoi(spec)});
+            std::cout << "[*] KEY " << spec << " queued after frame " << at
+                      << std::endl;
         } else if (arg == "--menu" && i + 1 < argc) {
             // F-NEW-879 (#124): the classic options-menu key — the
             // hardware MENU press, scheduled like a tap (after frame N

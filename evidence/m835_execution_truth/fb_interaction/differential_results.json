@@ -1,0 +1,54 @@
+{
+ "profile": "320x480 density160 API8",
+ "regions": {
+  "hud_top": {
+   "mini_mean_rgb": [
+    147,
+    136,
+    132
+   ],
+   "mini_distinct_colors": 26,
+   "ref_mean_rgb": [
+    146,
+    136,
+    130
+   ],
+   "ref_distinct_colors": 27,
+   "mean_delta": 3
+  },
+  "bubble_board": {
+   "mini_mean_rgb": [
+    118,
+    124,
+    161
+   ],
+   "mini_distinct_colors": 19,
+   "ref_mean_rgb": [
+    129,
+    132,
+    153
+   ],
+   "ref_distinct_colors": 32,
+   "mean_delta": 27
+  },
+  "launcher_zone": {
+   "mini_mean_rgb": [
+    115,
+    107,
+    119
+   ],
+   "mini_distinct_colors": 37,
+   "ref_mean_rgb": [
+    121,
+    108,
+    120
+   ],
+   "ref_distinct_colors": 35,
+   "mean_delta": 8
+  }
+ },
+ "mini_bubble_row_bands": 1,
+ "ref_bubble_row_bands": 1,
+ "ref_menu_bubble_row_bands": 1
+}
+

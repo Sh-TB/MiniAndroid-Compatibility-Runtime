@@ -1,0 +1,14 @@
+[UI-EVENT] event=KEY action=0 keycode=23 view_object=18 view_class=Lorg/jfedor/frozenbubble/GameView;
+[SYNTH-EXC] f141-null-recv (deferred): Ljava/lang/NullPointerException; (Attempt to invoke virtual method 'Lorg/jfedor/frozenbubble/GameView$GameThread;.doKeyDown' on a null object reference) method=Lorg/jfedor/frozenbubble/GameView;.onKeyDown pc=2 → uncaught (deferred frame unwind + propagate)
+[EXC-PROPAGATE] Ljava/lang/NullPointerException; uncaught at caller Lorg/jfedor/frozenbubble/FrozenBubble;.onCreate invoke_pc=76 → APP BOUNDARY unwind (ART process-death law; status downgraded, see crash.log)
+[UI-EVENT] event=KEY result=UNHANDLED
+--
+[UI-EVENT] event=KEY action=0 keycode=23 view_object=18 view_class=Lorg/jfedor/frozenbubble/GameView;
+[UI-EVENT] event=KEY action=0 keycode=23 view_object=18 view_class=Lorg/jfedor/frozenbubble/GameView;
+[UI-EVENT] event=KEY result=UNHANDLED
+[UI-EVENT] event=KEY action=0 keycode=23 view_object=15 view_class=Lorg/jfedor/frozenbubble/FrozenBubble;
+[UI-EVENT] event=KEY result=UNHANDLED
+[UI-EVENT] event=KEY action=0 keycode=23 view_object=17 view_class=Landroid/widget/FrameLayout;
+[UI-EVENT] event=KEY result=UNHANDLED
+[UI-EVENT] event=KEY action=1 keycode=23 view_object=18 view_class=Lorg/jfedor/frozenbubble/GameView;
+[UI-EVENT] event=KEY result=UNHANDLED

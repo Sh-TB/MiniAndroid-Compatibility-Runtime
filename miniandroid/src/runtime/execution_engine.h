@@ -175,6 +175,14 @@ struct ExecutionConfig {
     // onCreateOptionsMenu fills it, every visible item a tappable
     // bottom-anchored panel row (the 877b panel re-anchored).
     int menu_at_frame = -1;
+    // #835/#859: generic scheduled KEY injection (--key <code>[@<frame>]).
+    // Each entry: (frame, keycode). Fires after that frame renders — the
+    // same scheduled cadence as the F117 tap / --menu laws — through the
+    // R-NEW-432 key pipeline (OnKeyListener -> onKeyDown/onKeyUp). No
+    // focus model: the key is offered to every view node, DEEPEST-FIRST
+    // (children before containers — the focus-over-container shape);
+    // first consumer wins, the UP edge follows the DOWN's consumer.
+    std::vector<std::pair<int, int>> scheduled_keys;
     // S129 (R-NEW-425/426): generic swipe/drag gesture — canonical AOSP
     // cadence DOWN → N MOVEs (16ms virtual apart — 60Hz, linear interpolation) →
     // UP, all through the TouchDispatcher law pipeline. Drives the MOVE
