@@ -10983,7 +10983,24 @@ bool ExecutionEngine::stage_frame_sequence( ExecutionResult& result, const Execu
                 // resumes, 0 samples). The channel carries the body's oid;
                 // the sleep arms consume it only when the active drained
                 // identity matches (identity law).
-                if (ts150->thread_is_sleep_first(y_oid))
+                //
+                // F-M76-902 (#835 Slice-3 precursor, M76 APP-01 Frozen
+                // Bubble): the SAME law holds for every timed resume of a
+                // body with NO recorded F-NEW-921 loop head — i.e. every
+                // body that restarts at pc=0 (either no single backward
+                // target, or the single target IS pc=0, which the 0
+                // sentinel cannot distinguish — both mean "restart at
+                // entry"). A pc=0 restart re-enters the code BEFORE the
+                // parked sleep; without consuming the elapsed sleep the
+                // body re-parks at the SAME sleep on EVERY resume and
+                // never revisits the loop condition (live ground truth:
+                // GameView$GameThread.run, 377 resumes in a 15 s window,
+                // surfaceOK() evaluated exactly ONCE, app draw ops 0).
+                // Bodies WITH a recorded loop head keep the existing
+                // head-resume cadence (work before the tail sleep; the
+                // skip must NOT fire there — anuto/cpustats laws).
+                if (ts150->thread_is_sleep_first(y_oid) ||
+                    ts150->thread_loop_head_of(y_oid) == 0)
                     miniandroid::framework::g_f868_skip_sleep_once.store(
                         static_cast<int>(y_oid), std::memory_order_relaxed);
                 dalvik_engine_.run_thread_start_body(y_oid, yr_oid);
@@ -11612,7 +11629,13 @@ bool ExecutionEngine::stage_drain_to_deadline(ExecutionResult& result,
                    ts->take_due_yielded(now866, y_oid, yr_oid)) {
                 ++resumed_here;
                 // F-NEW-868: the sleep-first resume skip channel.
-                if (ts->thread_is_sleep_first(y_oid))
+                // F-M76-902: extended to every timed resume of a body
+                // with NO recorded loop head (pc=0 restart — the parked
+                // sleep is re-entered BEFORE the loop condition; it must
+                // be consumed as already-elapsed or the body can never
+                // pass it). Loop-head bodies keep their existing cadence.
+                if (ts->thread_is_sleep_first(y_oid) ||
+                    ts->thread_loop_head_of(y_oid) == 0)
                     miniandroid::framework::g_f868_skip_sleep_once.store(
                         static_cast<int>(y_oid), std::memory_order_relaxed);
                 dalvik_engine_.run_thread_start_body(y_oid, yr_oid);
