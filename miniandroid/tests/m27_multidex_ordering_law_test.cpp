@@ -126,6 +126,36 @@ static std::vector<uint8_t> craft_stored_zip(
     return out;
 }
 
+// #835 Slice 1 (finding A) fixture modernization: the zip fixtures used a
+// 4-byte garbage AndroidManifest.xml — accepted only while the parser
+// fail-open set is_valid=true for ANY manifest. The ingress-truth law now
+// rejects it, so the DEX-ordering fixtures carry a REAL minimal AXML
+// manifest (package com.example.nolaunch, 250 bytes, crafted by the
+// m835_ingress_truth_law_test AXML builder — identical bytes).
+static const uint8_t kValidManifestAxml[] = {
+    3, 0, 8, 0, 250, 0, 0, 0, 1, 0, 28, 0,
+    102, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 0, 0, 44, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 11, 0, 0, 0, 21, 0, 0, 0,
+    44, 0, 0, 0, 8, 8, 109, 97, 110, 105, 102, 101,
+    115, 116, 0, 7, 7, 112, 97, 99, 107, 97, 103, 101,
+    0, 20, 20, 99, 111, 109, 46, 101, 120, 97, 109, 112,
+    108, 101, 46, 110, 111, 108, 97, 117, 110, 99, 104, 0,
+    11, 11, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111,
+    110, 0, 2, 1, 16, 0, 56, 0, 0, 0, 1, 0,
+    0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0,
+    0, 0, 20, 0, 20, 0, 1, 0, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 1, 0, 0, 0, 2, 0,
+    0, 0, 8, 0, 0, 3, 2, 0, 0, 0, 2, 1,
+    16, 0, 36, 0, 0, 0, 1, 0, 0, 0, 255, 255,
+    255, 255, 255, 255, 255, 255, 3, 0, 0, 0, 20, 0,
+    20, 0, 0, 0, 255, 255, 255, 255, 255, 255, 3, 1,
+    16, 0, 24, 0, 0, 0, 1, 0, 0, 0, 255, 255,
+    255, 255, 255, 255, 255, 255, 3, 0, 0, 0, 3, 1,
+    16, 0, 24, 0, 0, 0, 1, 0, 0, 0, 255, 255,
+    255, 255, 255, 255, 255, 255, 0, 0, 0, 0
+};
+
 // ── minimal VALID DEX writer ──────────────────────────────────────────────
 // Layout: header(0x70) | string_ids | type_ids | class_defs | string data.
 // Each class_def carries class_data_off=0 (no methods) — the DexParser and
@@ -362,7 +392,9 @@ int main() {
     const std::string apk_hostile = dir + "/hostile_order.apk";
     check(write_file(apk_hostile, craft_stored_zip({
               {"classes10.dex", dex_tenth},
-              {"AndroidManifest.xml", {1, 2, 3, 4}},
+              {"AndroidManifest.xml",
+               std::vector<uint8_t>(kValidManifestAxml,
+                                    kValidManifestAxml + sizeof(kValidManifestAxml))},
               {"classes3.dex", dex_third},
               {"classes.dex", dex_primary},
               {"classes2.dex", dex_second},
@@ -410,7 +442,9 @@ int main() {
     // ── L1 (friendly layout): zip order must not matter ──────────────────
     const std::string apk_friendly = dir + "/friendly_order.apk";
     check(write_file(apk_friendly, craft_stored_zip({
-              {"AndroidManifest.xml", {1, 2, 3, 4}},
+              {"AndroidManifest.xml",
+               std::vector<uint8_t>(kValidManifestAxml,
+                                    kValidManifestAxml + sizeof(kValidManifestAxml))},
               {"classes.dex", dex_primary},
               {"classes2.dex", dex_second},
               {"classes3.dex", dex_third},

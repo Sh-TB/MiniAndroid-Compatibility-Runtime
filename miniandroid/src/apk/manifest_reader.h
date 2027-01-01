@@ -244,6 +244,14 @@ struct ManifestInfo {
     bool parse_success = false;
     std::string error_message;
 
+    // #835 Slice 1 (finding A): explicit decode quality. `partial` marks a
+    // decode that produced a usable element stream but hit recoverable loss
+    // (trailing truncation after elements, string-pool warnings). Callers
+    // must surface PARTIAL instead of silently claiming a clean decode.
+    // recoverable_warnings counts the loss sites (report evidence).
+    bool partial = false;
+    int recoverable_warnings = 0;
+
     // S-1 FIX (LOADING-CAMPAIGN): manifest <provider> components (AOSP
     // PackageParser keeps every <provider> android:name; ActivityThread
     // installs them BEFORE Application.onCreate — androidx.startup's

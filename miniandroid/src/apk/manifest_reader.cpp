@@ -131,8 +131,24 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
     // corrupting all subsequent chunk parsing.
     size_t offset = 8;  // was: sizeof(AxmlHeader) — wrong, that's 12 bytes
     
+    // #835 Slice 1 (finding A): structural-decode accounting. The loop
+    // used to break on malformed chunks and STILL finish with an
+    // unconditional parse_success=true — a truncated or garbled manifest
+    // could never fail, and every downstream gate inherited the lie.
+    // New law:
+    //   - string pool undecodable AND no strings survived  → hard FAIL
+    //   - zero START_ELEMENTs decoded (any reason)          → hard FAIL
+    //   - elements decoded but the chunk stream truncated   → PARTIAL
+    //   - everything else                                    → clean success
+    bool pool_failed = false;
+    bool chunk_stream_truncated = false;
+    size_t elements_decoded = 0;
+    
     while (offset < size) {
         if (offset + sizeof(AxmlChunkHeader) > size) {
+            log("Trailing bytes at offset " + std::to_string(offset) +
+                " cannot form a chunk header");
+            chunk_stream_truncated = true;
             break;
         }
         
@@ -168,6 +184,7 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
         if (chunk->size < sizeof(AxmlChunkHeader) || offset + chunk->size > size) {
             log("Invalid chunk size at offset " + std::to_string(offset) +
                 " (type=0x" + int_to_hex(chunk->type) + " size=" + std::to_string(chunk->size) + ")");
+            chunk_stream_truncated = true;
             break;
         }
         
@@ -182,6 +199,7 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
             case AxmlToken::STRING_POOL:
                 if (!parse_string_pool(ptr + offset, chunk->size)) {
                     log("Failed to parse string pool at offset " + std::to_string(offset));
+                    pool_failed = true;
                 }
                 break;
                 
@@ -194,7 +212,16 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
             case AxmlToken::START_ELEMENT:
             case AxmlToken::END_ELEMENT:
             case AxmlToken::CDATA:
-                parse_element(ptr, size, offset);
+                if (parse_element(ptr, size, offset)) {
+                    if (static_cast<AxmlToken>(chunk->type) == AxmlToken::START_ELEMENT)
+                        elements_decoded++;
+                } else {
+                    // #835 Slice 1 (finding A): structural bail inside the
+                    // element stream — the parse result must say so.
+                    log("Element chunk decode failed at offset " +
+                        std::to_string(offset));
+                    chunk_stream_truncated = true;
+                }
                 break;
                 
             default:
@@ -206,7 +233,33 @@ ManifestInfo ManifestReader::parse(const std::vector<uint8_t>& data) {
         offset += chunk->size;
     }
     
+    // #835 Slice 1 (finding A): the honest binary-AXML verdict. The old
+    // code fell through to an unconditional parse_success=true here.
+    if (pool_failed && strings_.empty()) {
+        result_.parse_success = false;
+        result_.error_message =
+            "AXML string pool undecodable - no element name can resolve";
+        log(result_.error_message);
+        return result_;
+    }
+    if (elements_decoded == 0) {
+        result_.parse_success = false;
+        result_.error_message = chunk_stream_truncated
+            ? "AXML truncated before any element was decoded"
+            : "AXML contained no start elements";
+        log(result_.error_message);
+        return result_;
+    }
     result_.parse_success = true;
+    if (chunk_stream_truncated) {
+        result_.partial = true;
+        result_.recoverable_warnings++;
+        result_.error_message =
+            "AXML element stream truncated after " +
+            std::to_string(elements_decoded) + " element(s) at offset " +
+            std::to_string(offset) + " - decode is PARTIAL";
+        log(result_.error_message);
+    }
     log("Manifest parsing complete. Package: " + result_.package_name);
     
     return result_;
@@ -1419,6 +1472,11 @@ ManifestInfo ManifestReader::parse_plain_xml(const std::vector<uint8_t>& data) {
     std::vector<XmlState> state_stack;
     state_stack.push_back(XmlState::ROOT);
     
+    // #835 Slice 1 (finding A): a plain-XML manifest with zero start tags
+    // (garbage/empty content between the outer checks) must not finish
+    // with parse_success=true.
+    size_t plain_elements_seen = 0;
+    
     size_t pos = 0;
     while (pos < xml_content.size()) {
         // Find next tag
@@ -1487,6 +1545,7 @@ ManifestInfo ManifestReader::parse_plain_xml(const std::vector<uint8_t>& data) {
         };
         
         // Handle different elements
+        plain_elements_seen++;
         if (tag_name == "manifest") {
             state_stack.push_back(XmlState::MANIFEST);
             result_.package_name = extract_attr("package");
@@ -1609,6 +1668,14 @@ ManifestInfo ManifestReader::parse_plain_xml(const std::vector<uint8_t>& data) {
         }
     }
     
+    if (plain_elements_seen == 0) {
+        // #835 Slice 1 (finding A): nothing was decoded — the old code
+        // still reported success.
+        result_.parse_success = false;
+        result_.error_message = "plain-XML manifest contained no elements";
+        log(result_.error_message);
+        return result_;
+    }
     result_.parse_success = true;
     log("Plain XML manifest parsing complete. Package: " + result_.package_name + 
         ", Main Activity: " + result_.main_activity_full);

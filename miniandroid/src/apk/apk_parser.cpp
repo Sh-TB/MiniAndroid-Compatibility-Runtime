@@ -288,6 +288,9 @@ ApkInfo ApkParser::parse_apk_data(const std::vector<uint8_t>& data, const std::s
         info.validation_error = "APK missing AndroidManifest.xml";
         info.is_valid = false;
         info.parse_failure_stage = ApkInfo::ParseFailureStage::MANIFEST_DECODE;  // S20
+        // #835 Slice 1 (finding A): the precise ingress outcome.
+        info.manifest_outcome = ApkInfo::ManifestOutcome::MISSING_ENTRY;
+        info.manifest_error = "zip contains no AndroidManifest.xml entry";
         return info;
     }
     
@@ -302,20 +305,41 @@ ApkInfo ApkParser::parse_apk_data(const std::vector<uint8_t>& data, const std::s
     if (!manifest_data.empty()) {
         analyze_manifest(manifest_data, info);
     } else {
-        log("Warning: Could not extract AndroidManifest.xml");
-        // S20: an unextractable manifest is a MANIFEST_DECODE failure face
-        // (the entry exists but its bytes are unreadable). is_valid is
-        // unchanged (pre-existing semantics); the lifecycle reads the label.
+        log("Failed to extract AndroidManifest.xml entry bytes");
+        // #835 Slice 1 (finding A): the entry exists but its bytes are
+        // unreadable — a MANIFEST_DECODE FAILURE. The old code only set
+        // the S20 label and still ended is_valid=true (fail-open).
         info.parse_failure_stage = ApkInfo::ParseFailureStage::MANIFEST_DECODE;
+        info.manifest_outcome = ApkInfo::ManifestOutcome::FAILED;
+        info.manifest_error =
+            "AndroidManifest.xml entry present but extracted 0 bytes "
+            "(corrupt/unsupported zip entry)";
     }
     
-    // S20: a manifest that decodes NO package identity is the honest
-    // MANIFEST_DECODE failure face (corrupt AXML). Label only — behavior
-    // unchanged (the label feeds the stage lifecycle, never is_valid).
-    if (info.is_valid && info.package_name.empty()) {
+    // #835 Slice 1 (finding A): derive validity from the manifest outcome.
+    // The old code fell through to an unconditional is_valid=true —
+    // ZIP-ok implied valid even with an undecodable manifest.
+    using MO = ApkInfo::ManifestOutcome;
+    if (info.manifest_outcome == MO::FAILED) {
+        info.is_valid = false;
+        info.validation_error = "Manifest decode failed: " + info.manifest_error;
         info.parse_failure_stage = ApkInfo::ParseFailureStage::MANIFEST_DECODE;
+        log("APK rejected at ingress: " + info.validation_error);
+        return info;
     }
-    
+    if (info.package_name.empty()) {
+        // A manifest that decodes NO package identity is corrupt/foreign
+        // (AOSP PackageParser: "<manifest> has no package name"). This is
+        // NOT the same as a legitimate no-launcher APK, which decodes a
+        // package identity and stays valid.
+        info.manifest_outcome = MO::FAILED;
+        info.manifest_error = "manifest decoded but carries no package identity";
+        info.is_valid = false;
+        info.validation_error = "Manifest decode failed: " + info.manifest_error;
+        info.parse_failure_stage = ApkInfo::ParseFailureStage::MANIFEST_DECODE;
+        log("APK rejected at ingress: " + info.validation_error);
+        return info;
+    }
     info.is_valid = true;
     log("APK parsing complete: " + info.package_name + " (" + std::to_string(entries.size()) + " entries)");
     
@@ -644,6 +668,24 @@ std::vector<uint8_t> ApkParser::extract_entry_using_central_dir_(
 void ApkParser::analyze_manifest(const std::vector<uint8_t>& manifest_data, ApkInfo& info) {
     ManifestReader reader;
     auto manifest_info = reader.parse(manifest_data);
+    
+    // #835 Slice 1 (finding A): propagate the ManifestReader verdict.
+    // analyze_manifest used to copy every decoded field but DROP
+    // parse_success/error_message — parse_apk_data() then set is_valid
+    // true unconditionally, so an undecodable manifest still passed the
+    // validity gate. The reader's outcome now decides ApkInfo state.
+    if (!manifest_info.parse_success) {
+        info.manifest_outcome = ApkInfo::ManifestOutcome::FAILED;
+        info.manifest_error = manifest_info.error_message.empty()
+            ? std::string("manifest decode failed")
+            : manifest_info.error_message;
+    } else if (manifest_info.partial) {
+        info.manifest_outcome = ApkInfo::ManifestOutcome::PARTIAL;
+        info.manifest_error = manifest_info.error_message;
+    } else {
+        info.manifest_outcome = ApkInfo::ManifestOutcome::DECODED;
+        info.manifest_error.clear();
+    }
     
     info.package_name = manifest_info.package_name;
     info.version_name = manifest_info.version_name;

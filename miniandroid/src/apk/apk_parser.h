@@ -77,6 +77,29 @@ struct ApkInfo {
     };
     ParseFailureStage parse_failure_stage = ParseFailureStage::NONE;
 
+    // #835 Slice 1 (finding A): the honest manifest outcome, separate from
+    // the ZIP-level validity. The old code set is_valid=true
+    // unconditionally after the manifest block — a ZIP-ok APK with an
+    // unextractable/undecodable/identity-less manifest passed the gate and
+    // stage_load_apk() then emitted MANIFEST_PARSED as CONFIRMED. Law now:
+    //   MISSING_ENTRY — zip has no AndroidManifest.xml        (invalid)
+    //   FAILED        — unextractable / decode failed / no
+    //                   package identity                      (invalid)
+    //   PARTIAL       — decoded with recoverable loss          (valid)
+    //   DECODED       — clean decode + package identity        (valid)
+    // A valid APK with NO launchable activity is NOT corrupt — the engine
+    // classifies it NO_LAUNCH_COMPONENT (never a confirmed
+    // ACTIVITY_RESOLVED with an empty component name).
+    enum class ManifestOutcome {
+        NOT_EVALUATED = 0,
+        MISSING_ENTRY,
+        FAILED,
+        PARTIAL,
+        DECODED,
+    };
+    ManifestOutcome manifest_outcome = ManifestOutcome::NOT_EVALUATED;
+    std::string manifest_error;  // reason for FAILED / PARTIAL
+
     // Basic info
     std::string apk_name;
     std::string apk_path;

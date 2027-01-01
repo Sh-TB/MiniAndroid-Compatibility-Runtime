@@ -35,6 +35,12 @@ namespace ev {
     constexpr const char* APK_LOADED      = "APK_LOADED";
     constexpr const char* APK_LOAD_FAILURE= "APK_LOAD_FAILURE";
     constexpr const char* MANIFEST_PARSED = "MANIFEST_PARSED";
+    // #835 Slice 1 (finding A): the manifest ingress verdict is its own
+    // canonical event — a confirmed MANIFEST_PARSED may never stand in
+    // for a failed or recoverable-loss decode.
+    constexpr const char* MANIFEST_FAILED = "MANIFEST_FAILED";
+    constexpr const char* MANIFEST_PARTIAL = "MANIFEST_PARTIAL";
+    constexpr const char* NO_LAUNCH_COMPONENT = "NO_LAUNCH_COMPONENT";
     constexpr const char* DEX_PARSED      = "DEX_PARSED";
     constexpr const char* DEX_FAILURE     = "DEX_FAILURE";
     constexpr const char* RUNTIME_READY   = "RUNTIME_READY";
