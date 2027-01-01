@@ -49,6 +49,21 @@ enum class ApkError {
 // defined in BOTH classes2.dex and classes10.dex must resolve from
 // classes2.dex (ART element order), not classes10.dex.
 //
+// #835 Slice 2b (findings @8288526133 + @8288579019): the ONE shared
+// DEX-entry filename grammar used by BOTH the APK inventory and the
+// sort. ART-generated names — and only those — are executable DEX
+// members:
+//   "classes.dex"      (the primary; AOSP 2.2 JarFile.c looks up exactly
+//                       kDexInJarName)
+//   "classes<N>.dex"   N = [1-9][0-9]* (no leading zero, at most 9
+//                       digits — overflow-checked)
+// Everything else ("classesZ.dex", "classes.dex.bak", "classes2.dex.tmp",
+// "classes01.dex", "classes.dex.extra", ...) is a foreign/asset name:
+// NOT a DEX inventory row, never a phantom slot for DexParser or the
+// live engine. The old inventory predicate
+// (find("classes")==0 && find(".dex")!=npos) admitted all of those.
+bool is_canonical_dex_entry_name(const std::string& name);
+
 // compare_dex_entry_names reproduces ART's element order for well-formed
 // entry names: "classes.dex" first, then "classesN.dex" by ascending N.
 // Names that do not match the classes[0-9]*.dex shape (a host APK may
@@ -151,6 +166,15 @@ struct ApkInfo {
     std::vector<ApkProviderInfo> providers;
 
     // Contents
+    // #835 Slice 2b (@8288579019): the primary-member law. AOSP 2.2
+    // dvmJarFileOpen looks up exactly "classes.dex"; a secondary entry
+    // is never a substitute primary. When the APK carries DEX members
+    // but no classes.dex, has_primary_dex stays false and
+    // dex_inventory_error carries the exact reason (the engine's DEX
+    // stage then fails honestly instead of silently sorting
+    // classes2.dex into slot 0).
+    bool has_primary_dex = false;
+    std::string dex_inventory_error;
     std::vector<std::string> dex_files;
     std::vector<std::string> native_libraries;
     std::vector<std::string> resource_files;

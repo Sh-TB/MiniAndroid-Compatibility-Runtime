@@ -890,6 +890,25 @@ bool ExecutionEngine::stage_parse_dex( ExecutionResult& result) {
         return true;
     }
 
+    // #835 Slice 2b (@8288579019): the PRIMARY-MEMBER law at the engine
+    // boundary. AOSP 2.2 dvmJarFileOpen looks up exactly "classes.dex";
+    // an APK whose DEX members are all secondary (e.g. only classes2.dex)
+    // fails to open as an archive — the numeric sort must NEVER quietly
+    // promote classes2.dex into slot 0 as a substitute primary. The old
+    // path did exactly that (has_dex was merely "dex_files non-empty").
+    if (!result.apk_info.dex_inventory_error.empty()) {
+        set_error("DEX inventory failed: " + result.apk_info.dex_inventory_error);
+        auto ev = trace_engine_.make_event(
+            diagnostics::ev::DEX_FAILURE,
+            diagnostics::EventSev::FAILURE, "boot",
+            result.apk_info.dex_inventory_error, "FAIL");
+        trace_engine_.runtime_event(std::move(ev));
+        trace_engine_.record_error("DEX_INVENTORY_ERROR",
+                                   result.apk_info.dex_inventory_error,
+                                   "ApkParser", "parse_apk_data");
+        return false;
+    }
+
     // #835 Slice 2 (finding B): parse EVERY discovered DEX entry — one
     // inventory row each (name, declared+actual sizes, SHA-256, parse
     // verdict, class/method counts, first failure). The primary (slot 0)

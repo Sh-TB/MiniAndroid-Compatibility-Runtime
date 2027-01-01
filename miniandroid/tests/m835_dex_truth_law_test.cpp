@@ -642,6 +642,119 @@ int main() {
         // exact fixture (see the delivery comment).
     }
 
+    // ── B4: #835 Slice 2b (@8288526133) — strict DEX filename grammar ───
+    // A host APK may legally carry backup/asset files whose names merely
+    // RESEMBLE DEX members. They are NOT executable DEX entries: the old
+    // inventory predicate (starts-with "classes" && contains ".dex")
+    // admitted them as phantom slots.
+    {
+        auto dex_primary = craft_method_dex("B4_slot0", {});
+        const std::string apk = kDir + "/b4_foreign_names.apk";
+        check(write_file(apk, craft_stored_zip({
+                  {"AndroidManifest.xml",
+                   manifest_no_launcher("com.example.b4")},
+                  {"classes.dex", dex_primary},
+                  // ── the five foreign shapes from the finding ──
+                  {"classes.dex.bak", {'B', 'A', 'K'}},
+                  {"classesZ.dex", {0xde, 0xad}},
+                  {"classes2.dex.tmp", {0x01, 0x02}},
+                  {"classes01.dex", {0x03}},
+                  {"classes.dex.extra", {0x04}},
+              })), "B4 fixture written");
+        ApkParser parser;
+        auto info = parser.parse(apk);
+        check(info.is_valid, "B4a the APK stays valid (manifest clean)");
+        check(info.dex_files.size() == 1 &&
+                  info.dex_files[0] == "classes.dex",
+              "B4b ONLY classes.dex is a DEX inventory row (no phantom slots)");
+        for (const char* foreign :
+             {"classes.dex.bak", "classesZ.dex", "classes2.dex.tmp",
+              "classes01.dex", "classes.dex.extra"}) {
+            bool in_all = false;
+            for (const auto& n : info.all_entries) in_all |= (n == foreign);
+            check(in_all,
+                  std::string("B4c provenance kept: ") + foreign +
+                      " remains in all_entries (not vanished, not DEX)");
+        }
+        check(info.has_primary_dex && info.dex_inventory_error.empty(),
+              "B4d primary present — no inventory error");
+        // The grammar helper itself (one shared authority for inventory
+        // AND sort).
+        using miniandroid::apk::is_canonical_dex_entry_name;
+        check(is_canonical_dex_entry_name("classes.dex") &&
+                  is_canonical_dex_entry_name("classes2.dex") &&
+                  is_canonical_dex_entry_name("classes10.dex") &&
+                  is_canonical_dex_entry_name("classes999999999.dex"),
+              "B4e canonical positives: classes.dex/classes2/classes10/9-digit");
+        check(!is_canonical_dex_entry_name("classes.dex.bak") &&
+                  !is_canonical_dex_entry_name("classesZ.dex") &&
+                  !is_canonical_dex_entry_name("classes2.dex.tmp") &&
+                  !is_canonical_dex_entry_name("classes01.dex") &&
+                  !is_canonical_dex_entry_name("classes.dex.extra") &&
+                  !is_canonical_dex_entry_name("classes0.dex") &&
+                  !is_canonical_dex_entry_name("classes.dexdex") &&
+                  !is_canonical_dex_entry_name("myclasses.dex") &&
+                  !is_canonical_dex_entry_name("classes1000000000.dex"),
+              "B4f foreign/negative grammar: bak/Z/tmp/leading-zero/10-digit");
+    }
+
+    // ── B5: #835 Slice 2b (@8288579019) — classes2.dex is NOT a primary ─
+    // AOSP 2.2 dvmJarFileOpen looks up exactly kDexInJarName; an archive
+    // with only classes2.dex FAILS to open. The old engine silently
+    // sorted classes2.dex into slot 0 as the primary.
+    {
+        auto dex_second = craft_method_dex("B5_slot_second", {});
+        const std::string apk = kDir + "/b5_no_primary.apk";
+        check(write_file(apk, craft_stored_zip({
+                  {"AndroidManifest.xml",
+                   manifest_no_launcher("com.example.b5")},
+                  {"classes2.dex", dex_second},
+                  {"classes3.dex", dex_second},   // both secondary
+              })), "B5 fixture written");
+        ApkParser parser;
+        auto info = parser.parse(apk);
+        check(info.dex_files.size() == 2,
+              "B5a both secondary members are discovered rows");
+        check(!info.has_primary_dex,
+              "B5b has_primary_dex is FALSE (classes.dex absent)");
+        check(contains(info.dex_inventory_error, "no primary classes.dex"),
+              "B5c the structured inventory error names the exact law");
+        check(contains(info.dex_inventory_error, "classes2.dex") &&
+                  contains(info.dex_inventory_error, "classes3.dex"),
+              "B5d the error lists every secondary member");
+        // (The engine-side gate — stage_parse_dex fails with
+        // DEX_FAILURE/DEX_INVENTORY_ERROR instead of promoting
+        // classes2.dex to slot 0 — is proven by the stage fixtures in
+        // the ingress test + run evidence in the delivery comment.)
+    }
+
+    // ── B6: positive control — canonical multidex set stays intact ──────
+    {
+        auto d0 = craft_method_dex("B6_slot0", {});
+        auto d2 = craft_method_dex("B6_slot2", {});
+        auto d10 = craft_method_dex("B6_slot10", {});
+        const std::string apk = kDir + "/b6_canonical_multidex.apk";
+        check(write_file(apk, craft_stored_zip({
+                  {"AndroidManifest.xml",
+                   manifest_no_launcher("com.example.b6")},
+                  {"classes10.dex", d10},   // hostile lexicographic order
+                  {"classes.dex", d0},
+                  {"classes2.dex", d2},
+              })), "B6 fixture written");
+        ApkParser parser;
+        auto info = parser.parse(apk);
+        check(info.is_valid, "B6a the canonical multidex APK stays valid");
+        check(info.dex_files.size() == 3,
+              "B6b all three canonical members discovered");
+        check(info.has_primary_dex && info.dex_inventory_error.empty(),
+              "B6c primary present, no inventory error");
+        std::vector<std::string> sorted = info.dex_files;
+        miniandroid::apk::sort_dex_entry_names_numerically(sorted);
+        check(sorted == std::vector<std::string>(
+                  {"classes.dex", "classes2.dex", "classes10.dex"}),
+              "B6d numeric order preserved: 0 < 2 < 10 (not lexicographic)");
+    }
+
     std::cout << "\nM835 DEX TRUTH: passed=" << g_pass
               << " failed=" << g_fail << "\n";
     return g_fail == 0 ? 0 : 1;
