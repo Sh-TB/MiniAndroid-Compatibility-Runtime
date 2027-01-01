@@ -9,6 +9,7 @@
 // S20 lifecycle: the RESOURCE_TABLE_DECODE stage marker (header-only,
 // first terminal result wins — the lazy-load law is unchanged)
 #include "../diagnostics/execution_lifecycle.h"
+#include <cmath>
 #include <fstream>
 #include <iostream>
 // S14 G4 (IWYU): direct narrow shadow includes — was transitive via carriers
@@ -87,7 +88,19 @@ bool ResourceRuntime::ensure_loaded(const std::string& apk_path) {
     if (!row_terminal())
         lc.pass(diagnostics::ExecutionLifecycle::RESOURCE_TABLE_DECODE,
                 "resources.arsc parsed (" + std::to_string(arsc_data.size()) + " bytes)");
-    metrics_ = DeviceMetrics{};  // default 1080x1920 @420dpi
+    // F-NEW-953: ONE device identity. DeviceMetrics (the inflater's dp/sp
+    // authority) must mirror the SAME surface the resource selection and the
+    // frame pump use — device_config() carries --width/--height and
+    // MINIANDROID_DENSITY. The old `DeviceMetrics{}` reset silently restored
+    // 1080x1920 @420dpi, so a run at any other size laid out in a 1080-wide
+    // space and clipped (gmdice text centred at x=540 in a 768 frame).
+    metrics_ = DeviceMetrics{};
+    {
+        const ResTableConfig& dc = device_config();
+        if (dc.screenWidth > 0) metrics_.screen_width = dc.screenWidth;
+        if (dc.screenHeight > 0) metrics_.screen_height = dc.screenHeight;
+        if (dc.density > 0) metrics_.density = float(dc.density) / 160.0f;
+    }
     inflater_ = std::make_unique<LayoutInflater>(arsc_, apk_, apk_path_, metrics_);
     // G11 FIX-G11-001 (AOSP Factory law): a freshly created LayoutInflater
     // starts factory-less — re-apply the process-wide custom-view ctor hook
@@ -535,6 +548,124 @@ std::optional<uint32_t> ResourceRuntime::resolve_window_background_argb(
         return color_data_to_argb((uint8_t)fb->type, fb->data);
     }
     return std::nullopt;
+}
+
+// ── F-NEW-952 (M55): AOSP PhoneWindow.installDecor → platform ActionBar ──
+//
+// AOSP chain (frameworks/base core/java/com/android/internal/policy):
+//   PhoneWindow.generateLayout(): if (a.getBoolean(R.styleable.Window_windowActionBar, false))
+//       requestFeature(FEATURE_ACTION_BAR); DecorView.addView(mActionBar).
+//   PhoneWindow.installDecor() → mDecor.setWindowTitle(getTitle())
+//   ActionBarView measures with com.android.internal.R.attr.actionBarSize and
+//   paints android:colorPrimary on Material (Holo: @color/action_bar_solid).
+//
+// Manifest ground truth used here (never guessed):
+//   windowNoTitle     = 0x01010057  (theme_engine.h F-NEW-491 probe table)
+//   windowActionBar   = 0x010100ab  (same table)
+//   actionBarSize     = 0x010102eb  (framework_theme_attrs.h F-NEW-491 row)
+//   colorPrimary      = 0x01010433  (framework_theme_attrs.h row)
+//   textColorPrimary  = 0x01010036  (AOSP public-final; ink of the bar title)
+// Absent windowActionBar ⇒ the theme keeps the platform default (true); a
+// NoTitleBar / NoActionBar theme answers false and the decor stays bare.
+ResourceRuntime::DecorActionBar ResourceRuntime::resolve_decor_action_bar(
+        const std::string& apk_path) {
+    DecorActionBar ab;
+    if (!ensure_loaded(apk_path)) return ab;
+    std::vector<uint8_t> mf = apk_.extract_entry_cached("AndroidManifest.xml");
+    if (mf.empty()) return ab;
+    apk::ManifestReader mr;
+    apk::ManifestInfo mi = mr.parse(mf);
+    const uint32_t theme_resid = mi.activity_theme_resid != 0
+                                     ? mi.activity_theme_resid
+                                     : mi.application_theme_resid;
+    if (theme_resid == 0) return ab;
+
+    // Theme flavor from the window background luminance (AOSP picks the
+    // dark/light framework table row by the theme family, not by name
+    // string). A dark window ⇒ Theme.Material/Holo dark ⇒ dark row.
+    int flavor_hint = -1;
+    if (auto wb = resolve_window_background_argb(apk_path)) {
+        const int lum = (int)((((*wb >> 16) & 0xFF) * 299 +
+                               ((*wb >> 8) & 0xFF) * 587 +
+                               (*wb & 0xFF) * 114) / 1000);
+        flavor_hint = lum < 128 ? 0 : 1;
+    }
+
+    auto attr_bool = [&](uint32_t key) -> std::optional<bool> {
+        auto v = resolve_theme_attr_typed(apk_path, key, flavor_hint);
+        if (!v) return std::nullopt;
+        if (v->is_bool() || v->is_int()) return v->data != 0;
+        return std::nullopt;
+    };
+    if (auto nt = attr_bool(0x01010057u); nt && *nt) return ab;   // windowNoTitle
+    if (auto wa = attr_bool(0x010100abu); wa && !*wa) return ab;  // windowActionBar=false
+
+    // actionBarSize: Material declares @dimen/action_bar_default_height_material
+    // = 56dp; the framework table row carries the same complex word.
+    int h_px = (int)std::lround(56.0f * metrics().density);
+    if (auto sv = resolve_theme_attr_typed(apk_path, 0x010102ebu, flavor_hint)) {
+        const float v = sv->is_dimension() ? sv->dim_value
+                                          : complex_to_float(sv->data);
+        const uint8_t unit = sv->is_dimension() ? sv->dim_unit
+                                                : (uint8_t)(sv->data & 0xFu);
+        if (v > 0.0f) {
+            if (unit == 0)      h_px = (int)std::lround(v);                       // px
+            else if (unit == 2) h_px = (int)std::lround(v * metrics().density *
+                                                       metrics().scale_fonts);    // sp
+            else                h_px = (int)std::lround(v * metrics().density);    // dp/pt/in/mm
+        }
+    }
+    if (h_px <= 0 || h_px > metrics().screen_height / 3) return ab;
+
+    auto resolve_argb = [&](uint32_t key) -> std::optional<uint32_t> {
+        auto v = resolve_theme_attr_typed(apk_path, key, flavor_hint);
+        if (!v) return std::nullopt;
+        if (v->is_reference()) {
+            if ((v->ref_id >> 24) == 0x01) {
+                if (auto fc = resolve_framework_file_color(v->ref_id)) return fc;
+            }
+            return resolve_color_reference_argb(v->ref_id);
+        }
+        if (v->is_int()) return (uint32_t)v->data;
+        if (v->is_color()) return color_data_to_argb((uint8_t)v->type, v->data);
+        return std::nullopt;
+    };
+
+    // Material themes declare colorPrimary in the APP theme bag; Holo /
+    // DeviceDefault themes do not (the attr is API 21+). AOSP law for the
+    // Holo bar is @color/action_bar_solid (colors_holo.xml / device
+    // defaults): #ff303030 dark, #ffdddddd light — the theme family's own
+    // values, not invented. Family comes from the theme entry name
+    // (Theme.DeviceDefault.Light etc.).
+    bool theme_light = false;
+    if (auto tr = arsc_.resolve_full(theme_resid, device_config()); tr.ok) {
+        theme_light = tr.entry_name.find("Light") != std::string::npos;
+    }
+    const bool material_theme =
+        arsc_.bag_value(theme_resid, 0x01010433u, device_config()).has_value();
+    uint32_t color = material_theme
+                         ? resolve_argb(0x01010433u).value_or(
+                               theme_light ? 0xFFF5F5F5u : 0xFF212121u)
+                         : (theme_light ? 0xFFDDDDDDu : 0xFF303030u);
+    uint32_t ink = 0;
+    if (auto t = resolve_argb(0x01010036u)) ink = *t;                  // textColorPrimary
+    if (!material_theme)  // Holo bar ink follows the bar's own family
+        ink = theme_light ? 0xFF000000u : 0xFFFFFFFFu;
+    if (ink == 0) {
+        const int lum = (int)((((color >> 16) & 0xFF) * 299 +
+                               ((color >> 8) & 0xFF) * 587 +
+                               (color & 0xFF) * 114) / 1000);
+        ink = lum > 150 ? 0xFF000000u : 0xFFFFFFFFu;
+    }
+
+    ab.present = true;
+    ab.height_px = h_px;
+    ab.color_argb = color;
+    ab.text_argb = ink;
+    const std::string& cls = mi.main_activity_full.empty() ? mi.main_activity
+                                                           : mi.main_activity_full;
+    ab.title = cls.empty() ? std::string() : resolve_activity_label(apk_path, cls);
+    return ab;
 }
 
 // F-093 (R-NEW-326, S25): theme attribute resolution — see resource_runtime.h.

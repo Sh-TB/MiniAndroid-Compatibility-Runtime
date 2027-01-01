@@ -6623,10 +6623,33 @@ void DalvikExecutionEngine::seed_framework_device_statics() {
         // framework metadata the engine models with this seed registry).
         framework_declared_fields_.insert(key);
     };
-    seed("Landroid/os/Build$VERSION;.SDK_INT", DalvikValue::make_int(35));
-    seed("Landroid/os/Build$VERSION;.RELEASE", DalvikValue::make_string("15", 0));
+    // F-NEW-954 (#809/#811, M75 correction): API-level profile
+    // (MINIANDROID_API_LEVEL). Default 35 keeps the F-NEW-473 Android-15
+    // identity byte-identical; a legacy profile (e.g. 19) makes
+    // SDK_INT-gated app branches take the same path the reference device
+    // takes. The #811 candidate diff carried this law only in the DORMANT
+    // dalvik_engine.cpp mirror — this is the LIVE seed site (the modular
+    // build links dalvik_opcodes_invoke.o).
+    int api_level_954 = 35;
+    std::string release_954 = "15";
+    if (const char* api954 = std::getenv("MINIANDROID_API_LEVEL")) {
+        int a = std::atoi(api954);
+        if (a >= 1 && a <= 99) {
+            api_level_954 = a;
+            static const std::pair<int, const char*> kRel954[] = {
+                {19, "4.4"}, {21, "5.0"}, {22, "5.1"}, {23, "6.0"},
+                {24, "7.0"}, {25, "7.1"}, {26, "8.0"}, {27, "8.1"},
+                {28, "9"},   {29, "10"},  {30, "11"},  {31, "12"},
+                {32, "12"},  {33, "13"},  {34, "14"},  {35, "15"}};
+            release_954 = std::to_string(a);
+            for (const auto& r : kRel954)
+                if (r.first == a) release_954 = r.second;
+        }
+    }
+    seed("Landroid/os/Build$VERSION;.SDK_INT", DalvikValue::make_int(api_level_954));
+    seed("Landroid/os/Build$VERSION;.RELEASE", DalvikValue::make_string(release_954, 0));
     seed("Landroid/os/Build$VERSION;.CODENAME", DalvikValue::make_string("REL", 0));
-    seed("Landroid/os/Build$VERSION;.SDK", DalvikValue::make_string("35", 0));
+    seed("Landroid/os/Build$VERSION;.SDK", DalvikValue::make_string(std::to_string(api_level_954), 0));
     seed("Landroid/os/Build$VERSION;.INCREMENTAL", DalvikValue::make_string("miniandroid.20260905", 0));
     seed("Landroid/os/Build;.MODEL", DalvikValue::make_string("MiniAndroid", 0));
     seed("Landroid/os/Build;.MANUFACTURER", DalvikValue::make_string("MiniAndroid", 0));

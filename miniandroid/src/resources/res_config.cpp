@@ -451,7 +451,16 @@ static ResTableConfig build_device_config() {
     c.uiMode        = 0x01 | 0x10;   // TYPE_NORMAL | NIGHT_NO
     c.screenLayout2 = 0x01;          // SCREENROUND_NO
     c.colorMode     = 0x01 | 0x04;   // WIDE_GAMUT_NO | HDR_NO
+    // F-NEW-954: the emulated API level is a PROFILE, not a constant. Legacy
+    // apps branch on Build.VERSION.SDK_INT (rings targets SDK 15); the API19
+    // reference profile needs both the resource sdkVersion and the
+    // Build.VERSION seeds to agree. Default 34 keeps every existing run
+    // byte-identical.
     c.sdkVersion = 34;               // runtime target API level
+    if (const char* api = std::getenv("MINIANDROID_API_LEVEL")) {
+        int a = std::atoi(api);
+        if (a >= 1 && a <= 99) c.sdkVersion = (uint16_t)a;
+    }
     c.minorVersion = 0;
     // G31 session fix: requested.size MUST be non-zero — AOSP isBetterThan
     // gates its entire comparison body on `if (requested.size != 0)`
